@@ -283,7 +283,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור קריאת שמע ושינוי לשון קל מזיכרון בשימור עיקר המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -339,7 +341,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל קיצור השם הא וכתיב מלא לעבוד"
       },
       "verification": {
         "status": "verified_exact",
@@ -430,7 +434,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט כמעט מדויק עם פתיחת ראשי תיבות ושינוי סיומת קל"
       },
       "verification": {
         "status": "verified_exact",
@@ -465,6 +471,30 @@
           21,
           203
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:3",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור כלל הכרת הטובה בבריאה",
+          "one_line_note_he": "המפרש מסביר שאין עושים טובה למי שאינו מכיר בה ומיישב מדוע נבראו הדשאים קודם לאדם",
+          "excerpt_he": "ואין מכיר בטובתם. כלומר, ואסור לעשות טובה לאיש שאין מכיר בטובה, ולפיכך כל זמן שלא היה האדם – לא המטיר. אבל מה שברא את כל הנמצאים ואין מי שמכיר בטובתם, שהרי ברא הדשאים ואין מכיר בטובתן, לפי שלעצמם הם נבראים, ולא נקרא זה 'טובה', שלא יקרא 'טובה' רק מה שנותן לאחר, כמו גשמים שהוא לצורך הנבראים:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רשי ליסוד כללי בגדר עשיית טובה"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:4",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חובת התפילה לאחר הכרה",
+          "one_line_note_he": "מבאר שאם הכיר בטובת הגשמים ולא התפלל היה נחשב כפוי טובה",
+          "excerpt_he": "והתפלל עליהן. כלומר, שאם לא התפלל עליהן מכל שכן שלא היה נותן המטר, שהרי האדם מכיר בטובתן, ואפילו הכי לא התפלל עליהן – אם כן הוא כפוי טובה, והוא יותר גרוע מן מי שלא מכיר בטובת המטר:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בהיגיון קל וחומר המבסס את הצורך בתפילה"
+        }
       ]
     },
     {
@@ -651,7 +681,9 @@
       "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם קיצור באמצעות וכו ודילוג על תיבות באמצע"
       },
       "verification": {
         "status": "verified_exact",

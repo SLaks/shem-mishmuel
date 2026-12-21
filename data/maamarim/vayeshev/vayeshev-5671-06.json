@@ -329,7 +329,9 @@
         "diyuk_span": [
           0,
           12
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הפסוק בדילוג מילות ביניים ובכתיב מלא בתיבת אדוני"
       },
       "verification": {
         "status": "verified_exact",
@@ -410,7 +412,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשלב תחילת הפסוק עם סיכום המענה"
       },
       "verification": {
         "status": "verified_exact",
@@ -477,11 +481,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "...נָא אֶת בִּנְךָ, אֶשָׁמַע",
-        "girsa_variant_note_he": "שינויי לשון קלים ('אשמע ליך', 'למוד הקב״ה', 'אוהבי' לעומת 'אשמע לך', 'למוד הוא הקב״ה', 'אהובי'), וסיום הטענה השנייה ('ושמא יגלה... וימצא אותי טמא') נקטע בסוף הקטע בנוסח המקור.",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשמיט פתיחת דבר אחר והראיה וכולל ראשי תיבות",
         "diyuk_span": [
           236,
           261
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -536,6 +541,19 @@
           67,
           466
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:5:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הבחנה בין מיאון במצוה ובעבירה",
+          "one_line_note_he": "המפרש מבאר שמיוסף נלמד לסרב בעבירה גם כשיש צד היתר או חשש סכנה",
+          "excerpt_he": "בדבר מצוה כו'. דהיינו אפילו בדבר מצוה ששאינו חיוב גמור ויש צד היתר אפ\"ה אין מסרבין וממאנין מצד היושר והטוב. ויליף לה מדכתיב מאן יבמי שהיא מתרעמת עליו בפני ב\"ד. אבל בדבר עבירה ממאנין אע\"פ שיש ג\"כ צד היתר בדבר. וילפינן לה מיוסף דכתיב ביה וימאן שבא לרבות מיאון גמור אף בשכיבה בלא תשמיש אע\"פ שהיה לו קצת היתר בדבר שלא להכניס עצמו לסכנה על דבר כזה שאינו זנות גמור אפ\"ה היה ממאן כדי להתרחק מן העבירה בכל יכולתו וכאמור (נזה\"ק).",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מעמיק בדרשת וימאן במדרש ומבדיל בין דבר מצוה לדבר עבירה"
+        }
       ]
     },
     {
@@ -560,7 +578,9 @@
         "diyuk_span": [
           116,
           125
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק עם קיצור השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -745,11 +765,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
-        "girsa_variant_note_he": "ברמב\"ם בנוסח המקור הגירסא 'גדולה מכל זאת' (ולא 'מזאת'), 'מחשבת עריות' (ולא 'מחשבות העריות'), 'בלב פנוי' (ולא 'הפנוי'), ו'ירוך'",
+        "girsa_variant_note_he": "ציטוט מדויק ברובו מהזיכרון בשינויי ייחוס וריבוי קלים והשמטת מראה מקום",
         "diyuk_span": [
           505,
           536
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",

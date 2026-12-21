@@ -1064,7 +1064,9 @@
         "diyuk_span": [
           18,
           45
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הפסוק מדויק בכתיב מלא בצירוף פתיחה קצרה משוח מלחמה כתיב"
       },
       "verification": {
         "status": "verified_exact",
@@ -1126,7 +1128,9 @@
         "diyuk_span": [
           20,
           31
-        ]
+        ],
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "השמטת תיבת אתם ושינוי סדר המלים אגב דיוק לשוני"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1171,7 +1175,42 @@
         }
       ],
       "angle_id": "ang-dc84a98b",
-      "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
+      "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Deuteronomy 20:3:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור דברי רשי מסוטה",
+          "one_line_note_he": "מציין למקור הדרשה במסכת סוטה ומבאר את יתור לשון שמע ישראל אחר ודבר אל העם",
+          "excerpt_he": "שמע ישראל אפי' אין בכם אלא זכות ק\"ש בלבד כדאים אתם שיסייע אתכם. בסוטה פרק משוח מלחמה דאל\"כ שמע ישראל למה לי הרי כבר כתיב לעיל מיניה ונגש הכהן ודבר אל העם ואחר אליהם והיה די לומר אתם קרבים היום למלחמה:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר את רשי בהצגת המקור התלמודי ויתור הכתוב"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Devarim 20:3:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יחוד זכות קריאת שמע",
+          "one_line_note_he": "מבאר מדוע דווקא קריאת שמע מספיקה לנצח כי דבקותם בכח האחד גוברת על האומות",
+          "excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי זכות קריאת שמע די להם לנצח, כי האחדות שהם מאמינים בו – שהם מנצחים את כח האומות, לפי שהם דבקים בכח אחד, שהאחד מורה על שאין מבלעדו. ומאחר שאין מבלעדו, נמצא כי הוא גובר על הכל, עד שאין הכל נחשב אצלו, רק כח אחד. וישראל דבקים באחד, לכך הם גוברים על האומות, כמו שהוא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי ומשיב על שאלת המאמר מדוע נפרטה קריאת שמע"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Deuteronomy 20:3:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הוכחת רשי מיתור שמע ישראל",
+          "one_line_note_he": "המפרש מציין את ההוכחה הלשונית לפירוש רשי שכן תיבות שמע ישראל מיותרות אחר ודבר אל העם",
+          "excerpt_he": "אלא קריאת שמע כו'. דאל\"כ שמע ישראל ל\"ל הא כתיב ונגש הכהן ודבר אל העם וגו':",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר את פירוש רשי בהצגת הדיוק המקראי שעליו נשענים דבריו"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-03",
@@ -1190,7 +1229,9 @@
       "canonical_excerpt_he": "שֶׁאֵין כּוֹתְבִין כְּתוּבָּה לִזְכָרִים, וְאַחַת שֶׁאֵין שׁוֹקְלִין בְּשַׂר הַמֵּת בְּמָקוֹלִין, וְאַחַת שֶׁמְּכַבְּדִין אֶת הַתּוֹרָה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת פרט אחד מהמאמר וקיצור ההמשך בתיבת וכדומה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1247,7 +1288,9 @@
       "canonical_excerpt_he": "כָּל הַמְקַבֵּל שֶׁבַע מִצְוֹת וְנִזְהָר לַעֲשׂוֹתָן הֲרֵי זֶה מֵחֲסִידֵי אֻמּוֹת הָעוֹלָם. וְיֵשׁ לוֹ חֵלֶק לָעוֹלָם הַבָּא. וְהוּא שֶׁיְּקַבֵּל אוֹתָן וְיַעֲשֶׂה אוֹתָן מִפְּנֵי שֶׁצִּוָּה בָּהֶן הַקָּדוֹשׁ בָּרוּךְ הוּא בַּתּוֹרָה וְהוֹדִיעָנוּ עַל יְדֵי משֶׁה רַבֵּנוּ שֶׁבְּנֵי נֹחַ מִקֹּדֶם נִצְטַוּוּ בָּהֶן. אֲבָל אִם עֲשָׂאָן מִפְּנֵי הֶכְרֵעַ הַדַּעַת אֵין זֶה גֵּר תּוֹשָׁב וְאֵינוֹ מֵחֲסִידֵי אֻמּוֹת הָעוֹלָם וְלֹא מֵחַכְמֵיהֶם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח ידוע ברמבם בין ולא מחכמיהם לאלא מחכמיהם עם סיכום הלשון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1361,7 +1404,9 @@
       "canonical_excerpt_he": "וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הבדל בכתיב מלא וקיצור בראשי תיבות על פני בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1474,7 +1519,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וצירוף של שני חלקי הדרשה ושינוי לשון מגלות יון ליוונים"
+      }
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-04",
@@ -1494,7 +1545,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במדרש שלפנינו הגירסא 'שאין לישראל חלק' ובשם משמואל 'שאין לכם חלק'."
+        "girsa_variant_note_he": "חילוף נוסח מהותי בין באלקי ישראל לנוסח לעולם הבא שבמקור",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1608,7 +1660,9 @@
       "canonical_excerpt_he": "אַנְטִיגְנוֹס אִישׁ סוֹכוֹ קִבֵּל מִשִּׁמְעוֹן הַצַּדִּיק. הוּא הָיָה אוֹמֵר, אַל תִּהְיוּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב עַל מְנָת לְקַבֵּל פְּרָס, אֶלָּא הֱווּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב שֶׁלֹּא עַל מְנָת לְקַבֵּל פְּרָס, וִיהִי מוֹרָא שָׁמַיִם עֲלֵיכֶם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת פרט לקיצור ראשי תיבות וחילוף סיומת"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1722,7 +1776,9 @@
       "canonical_excerpt_he": "אָמַר רַבִּי יִצְחָק: הָרוֹצֶה שֶׁיַּחְכִּים – יַדְרִים, וְשֶׁיַּעֲשִׁיר – יַצְפִּין, וְסִימָנָיךְ: שֻׁלְחָן בַּצָּפוֹן וּמְנוֹרָה בַּדָּרוֹם. וְרַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי אָמַר: לְעוֹלָם יַדְרִים, שֶׁמִּתּוֹךְ שֶׁמִּתְחַכֵּם מִתְעַשֵּׁר – שֶׁנֶּאֱמַר: אֹרֶךְ יָמִים בִּימִינָהּ, בִּשְׂמֹאלָהּ עֹשֶׁר וְכָבוֹד״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מאמר חזל מהזיכרון תוך דילוג על חלקו האמצעי"
       },
       "verification": {
         "status": "verified_exact",
@@ -2007,7 +2063,9 @@
       "canonical_excerpt_he": "ואמר שאלת החכם. חצי החכמה. ופיוס בני אדם. חצי השכל. וסדר ההוצאה. חצי הספוק:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון מהזיכרון מחצי החכמה לחצי תשובה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2068,7 +2126,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מלבד תוספת אותיות שימוש וכתיב מלא בתיבת שמונה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2127,7 +2187,9 @@
         "diyuk_span": [
           224,
           239
-        ]
+        ],
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "השמטת תיבת מצות מתוך הנוסח תוך דיוק לשוני בקדושת הימים והנרות"
       },
       "verification": {
         "status": "verified_exact",
@@ -2306,6 +2368,21 @@
       "theme_id": "auto-theme-top-0152",
       "centrality": "core",
       "distinctive_contribution_he": "כוח כ\"ה תיבות דקריאת שמע (עבודה בלא תנאי שכלי ותועלת) בקע את חושך יוון וכלל את שמונת הימים בכ\"ה בכסלו."
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "פסק הרמבם בבן נח ומחלוקת בית שמאי ובית הלל",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "פסק הרמב\"ם בבן נח המקיים ז' מצוות מהכרע הדעת (מלכים ח׳:י״א) ומחלוקת בית שמאי ובית הלל בסדר ההדלקה (רמב״ם הלכות מלכים ח׳:י״א; שבת כ״א ע״ב)",
+          "target_he": "פסק הרמב\"ם מבדיל תהומה בין מוסר אנושי-שכלי לבין קבלת עול מלכות שמים אלוקית שבקריאת שמע, והכרעת ההלכה כבית הלל מורה שאין להסתפק בהתפעלות הניתנת מן השמים ביום הראשון אלא יש לקנותה",
+          "seg_index": 3,
+          "anchor_text_he": "רמב״ם הלכות מלכים ח׳:י״א; שבת כ״א ע״ב"
+        }
+      ]
     }
   ]
 }

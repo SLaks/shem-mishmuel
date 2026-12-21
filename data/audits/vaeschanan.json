@@ -10227,6 +10227,50 @@
         "ngram_jaccard_overlap": 0.9
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-c268f721",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-c268f721",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:24",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Lech Lecha 31:3",
+        "input_payload_sha256": "b35c846d67c501dbdb8411d4ab6e2a6bfa75af3f40aa1b99ef7bd559987463c9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-96fea857",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-96fea857",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:20",
+        "candidate_sefaria_ref": "Tanya, Part I; Likkutei Amarim 1:5",
+        "input_payload_sha256": "ad5c770711aed08427a975a96206f4d4de041a9ec1c8d0740927f1fd823f6db5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
     }
   ]
 }

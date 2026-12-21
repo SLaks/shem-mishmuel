@@ -3110,7 +3110,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נכתב 'למרגליות' לעומת 'למרגלית' ברש\"י, וציטוט ספריא נקטע בהמשך המשל."
+        "girsa_variant_note_he": "קיצור לשון רשי בכמה מקומות באמצעות תיבת וכו תוך שמירת המבנה",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -3140,7 +3141,20 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:1:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיית ההפסקה בישובי עשו",
+          "one_line_note_he": "המפרש מעמיד את שאלת רשי שראוי היה להסמיך פרשה זו לביאת יעקב אל יצחק",
+          "excerpt_he": "אחר שכתב לך כו'. פירוש דהוי למכתב פרשה זאת למעלה אצל \"ויבא יעקב אל יצחק אביו\" (לעיל לה, כז), ואז בודאי נתיישב, ולמה הפסיק בישובי עשו ותולדותיו, ותירץ דהוא 'משל וכו\":",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר ומבהיר את השאלה העומדת ביסוד משל המרגליות ברשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-01",
@@ -3164,7 +3178,9 @@
         "diyuk_span": [
           444,
           478
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון המדרש והפרשן בהבדלי כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -3219,7 +3235,9 @@
       "canonical_excerpt_he": "אָמַר רָבָא: אַטּוּ צַדִּיקֵי אִי אָכְלִי תְּרֵי עָלְמֵי מִי סְנֵי לְהוּ? אֶלָּא אָמַר רָבָא: אַשְׁרֵיהֶם לַצַּדִּיקִים שֶׁמַּגִּיעַ אֲלֵיהֶם כְּמַעֲשֵׂה הָרְשָׁעִים שֶׁל עוֹלָם הַזֶּה בָּעוֹלָם הַזֶּה, אוֹי לָהֶם לָרְשָׁעִים שֶׁמַּגִּיעַ אֲלֵיהֶם כְּמַעֲשֵׂה הַצַּדִּיקִים שֶׁל עוֹלָם הַזֶּה בָּעוֹלָם הַזֶּה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת המימרא מהזיכרון בשינוי סדר המילים ומילות השאלה תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -3274,7 +3292,9 @@
       "canonical_excerpt_he": "...תִּכָּרֵת הַנֶּפֶשׁ הַהִיא עֲוֹנָהּ בָּהּ\". מַהוּ זֶה שֶׁכָּתוּב בְּכָל הַתּוֹרָה כֻּלָּהּ אִם תִּשְׁמְעוּ יַגִּיעַ לָכֶם כָּךְ (ויקרא כו יד) \"וְאִם לֹא תִּשְׁמְעוּ\" יִקְרֶה אֶתְכֶם כָּךְ. וְכָל אוֹתָן הַדְּבָרִים בָּעוֹלָם הַזֶּה. כְּגוֹן שֹׂבַע וְרָעָב וּמִלְחָמָה וְשָׁלוֹם וּמַלְכוּת וְשִׁפְלוּת וִישִׁיבַת הָאָרֶץ וְגָלוּת וְהַצְלָחַת מַעֲשֶׂה וְהֶפְסֵדוֹ וּשְׁאָר כָּל דִּבְרֵי הַבְּרִית. כָּל אוֹתָן הַדְּבָרִים אֱמֶת הָיוּ וְיִהְיוּ וּבִזְמַן שֶׁאָנוּ עוֹשִׂים כָּל מִצְוֹת הַתּוֹרָה יַגִּיעוּ אֵלֵינוּ טוֹבוֹת הָעוֹלָם הַזֶּה כֻּלָּן. וּבִזְמַן...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תמציתי של לשון הרמבם בכל התורה כולה במילים בכל יעודים שבתורה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3396,11 +3416,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "דקדוק לשון רוגזו של יוסף",
-        "girsa_variant_note_he": "במדרש שלפנינו הסדר הוא מעשו מלבן ומדינה (ולא מלבן מעשו), והלשון היא ׳ויבא רגז, בא עלי רגזו של יוסף׳ בכתיב חסר (ולא ׳ויבוא עלי רוגז זה רוגזו של יוסף׳).",
+        "girsa_variant_note_he": "סידור מחדש של פסוקי המדרש וצירוף השמות יחדיו בקיצור מהזיכרון",
         "diyuk_span": [
           543,
           562
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -3532,7 +3553,9 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "דקדוק לשון להשלים"
+        "diyuk_phrase_he": "דקדוק לשון להשלים",
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על כפילות במדרש וקיצור לשון שהיה קבור להקבור"
       },
       "verification": {
         "status": "verified_exact",
@@ -3799,7 +3822,9 @@
       "canonical_excerpt_he": "וַיַּצְמַ֞ח יְהֹוָ֤ה אֱלֹהִים֙ מִן־הָ֣אֲדָמָ֔ה כׇּל־עֵ֛ץ נֶחְמָ֥ד לְמַרְאֶ֖ה וְט֣וֹב לְמַאֲכָ֑ל וְעֵ֤ץ הַֽחַיִּים֙ בְּת֣וֹךְ הַגָּ֔ן וְעֵ֕ץ הַדַּ֖עַת ט֥וֹב וָרָֽע׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג תיבות בתוך הגן וקיצור טוב ורע בראשי תיבות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3856,7 +3881,9 @@
       "canonical_excerpt_he": "זְד֤וֹן לִבְּךָ֙ הִשִּׁיאֶ֔ךָ שֹׁכְנִ֥י בְחַגְוֵי־סֶ֖לַע מְר֣וֹם שִׁבְתּ֑וֹ אֹמֵ֣ר בְּלִבּ֔וֹ מִ֥י יוֹרִדֵ֖נִי אָֽרֶץ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הסבת לשון נוכח שבפסוק ללשון נסתר עם אזכור עשו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3911,7 +3938,9 @@
       "canonical_excerpt_he": "אָמַר רַב יְהוּדָה: הַאי מַאן דְּבָעֵי לְמֶהֱוֵי חֲסִידָא – לְקַיֵּים מִילֵּי דִּנְזִיקִין. רָבָא אָמַר: מִילֵּי דְאָבוֹת. וְאָמְרִי לַהּ: מִילֵּי דִּבְרָכוֹת.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור שם האמורא לראשי תיבות ושינוי קל ואמרו לה"
       },
       "verification": {
         "status": "verified_exact",
@@ -3965,7 +3994,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בש\"ס: גדול מהן (ולא: יותר מהם)"
+        "girsa_variant_note_he": "שינוי קל מהזיכרון בסיומת מהם במקום מהן ובכתיב חסר",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -4077,7 +4107,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של שלושת מרכיבי הפסוק בלשון קצרה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4134,7 +4166,9 @@
       "canonical_excerpt_he": "...מַר לֵיהּ קוּדְשָׁא בְּרִיךְ הוּא, אָדָם, שַׁבְקָת חַיֵּי, וְאִתְדַבְּקַת בְּמוֹתָא. חַיֵּי, דִּכְתִּיב וְעֵץ הַחַיִּים בְּתוֹךְ הַגָּן, עֵץ דְּאִתְקְרֵי חַיִּים, דְּמַאן דְּאָחִיד בֵּיהּ, לָא טָעִים טַעֲמָא דְּמוֹתָא לְעָלְמִין. וְאִתְדַּבְּקַת בְּאִילָנָא אָחֳרָא, הָא וַדַּאי מוֹתָא הוּא לָקֳבְלָךְ. הֲדָא הוּא דִכְתִיב, (משלי ה׳:ה׳) רַגְלֶיהָ יוֹרְדוֹת מָוְת וְגוֹ'. וּכְתִיב (קהלת ז׳:כ״ו) וּמוֹצֶא אֲנִי מַר מִמָוְת אֶת הָאִשָּׁה. וַדַּאי בַּאֲתַר דְּמוֹתָא אִתְדְּבַק, וְשָׁבַק אֲתַר דְּחַיֵּי, בְּגִין כָּךְ אִתְגְּזַר עָלֵיהּ וְעַל כָּל עָלְמָא מוֹתָא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תרגום ופרפרזה חופשית של דברי הזוהר הקדוש מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4295,7 +4329,9 @@
       "canonical_excerpt_he": "אָמַר רַבִּי לֵוִי בַּר חָמָא, אָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יַעֲסוֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: ״אִמְרוּ בִלְבַבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִקְרָא קְרִיאַת שְׁמַע, שֶׁנֶּאֱמַר: ״עַל מִשְׁכַּבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִזְכּוֹר לוֹ יוֹם הַמִּיתָה, שֶׁנֶּאֱמַר: ״וְדֹמּוּ סֶלָה״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון הגמרא מלבד שימוש בראשי תיבות יצר טוב ויצר הרע"
       },
       "verification": {
         "status": "verified_exact",
@@ -4411,7 +4447,9 @@
       "canonical_excerpt_he": "...שִׁירָה וּמַאן דְּלָא בְעֵי בָּכֵי. אָמַר רַבִּי בֶּרֶכְיָה כַּלָּשׁוֹן הַזֶּה הֱשִׁיבָהּ רַבִּי יוֹסֵי בַּר חֲלַפְתָּא, הַקָּדוֹשׁ בָּרוּךְ הוּא יוֹשֵׁב וְעוֹשֶׂה סֻלָּמוֹת מַשְׁפִּיל לָזֶה וּמֵרִים לָזֶה, וּמוֹרִיד לָזֶה וּמַעֲלֶה לָזֶה. הֱוֵי אוֹמֵר (תהלים עה, ח): אֱלֹהִים שֹׁפֵט זֶה יַשְׁפִּיל וְזֶה יָרִים, יֵשׁ שֶׁהוּא הוֹלֵךְ אֵצֶל זִוּוגוֹ וְיֵשׁ שֶׁזִּוּוּגוֹ בָּא אֶצְלוֹ, יִצְחָק בָּא זִוּוּגוֹ אֶצְלוֹ, שֶׁנֶּאֱמַר (בראשית כד, סג): וַיֵּצֵא יִצְחָק לָשׂוּחַ בַּשָּׂדֶה, יַעֲקֹב הָלַךְ אֵצֶל זִוּוּגוֹ, שֶׁנֶּאֱמַר: וַיֵּצֵא יַעֲקֹב מִבְּאֵר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מאמר חזל בכתיב מלא עם לשון הקדמה והסבר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4450,6 +4488,19 @@
           316,
           351
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 68:4:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פירוש משל עשיית סולמות",
+          "one_line_note_he": "המפרש מסביר כיצד ההשפלה וההגבהה בממון ובכבוד מכניעות את המתעקשים בזיווגם",
+          "excerpt_he": "בלשון הזה השיבה. על מה שאמרה לו לית אלהא כאלהכון כו' שהקב\"ה עושה סולמות כו'. ור\"ל אותן המתעקשים מלהזדווג אל אשר נגזר להם קודם היצירה. שמגאון לבבם אינם יכולים להשוות רצונם אל רצון הבורא יתב'. מה הקב\"ה עושה משפיל לזה הגאון ומרים לזה השני. ומוריד לזה הגאון ומעשיר לזה השני. עד שזה שהיה מתגאה תחלה מצפה ומשתוקק למתי יבא המתרומם להזדווג לו ויקחנו באהבה רבה. משפיל ומרומם הוא ביחוס וכבוד. ומוריד ומעלה הוא בענין ממון ונסכים.",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש ומבחין בין ייחוס וכבוד לבין ממון"
+        }
       ]
     },
     {
@@ -4469,7 +4520,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של סוף הפסוק בצירוף מילת המספור השני מהמאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4746,7 +4799,9 @@
       "canonical_excerpt_he": "וַיְהִי כַּאֲשֶׁר יָלְדָה רָחֵל אֶת יוֹסֵף (בראשית ל, כה), כֵּיוָן שֶׁנּוֹלַד יוֹסֵף נוֹלַד שִׂטְנוֹ שֶׁל עֵשָׂו, שֶׁנֶּאֱמַר (בראשית ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל לָבָן שַׁלְּחֵנִי וְאֵלְכָה אֶל מְקוֹמִי וּלְאַרְצִי, דְּאָמַר רַבִּי פִּינְחָס בְּשֵׁם רַבִּי שְׁמוּאֵל בַּר נַחְמָן מָסוֹרֶת הִיא שֶׁאֵין עֵשָׂו נוֹפֵל אֶלָּא בְּיַד בָּנֶיהָ שֶׁל רָחֵל, הֲדָא הוּא דִכְתִיב (ירמיה מט, כ): אִם לוֹא יִסְחָבוּם צְעִירֵי הַצֹּאן, וְלָמָּה הוּא קוֹרֵא אוֹתָן צְעִירֵי הַצֹּאן, שֶׁהֵם צְעִירִים שֶׁבַּשְּׁבָטִים.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה מקוצרת מהזיכרון והחלפת השם עשו בכינוי אותו איש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4782,6 +4837,19 @@
           59,
           112
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 73:7:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חיבור לידת יוסף ושטנו של עשו",
+          "one_line_note_he": "המפרש מיישב את גירסת המדרש ומבאר מדוע בקש יעקב לשוב דווקא אחר לידת יוסף עם דוגמאות נפילת עמלק",
+          "excerpt_he": "כיון שנולד יוסף נולד שטנו של עשו שנא' כו' אמר ר\"פ כו'. גירסת הילקוט יותר מחוור דגריס דאמר ר' פנחס בשם כו' (וכן הוא בקצת מדרשים) ולפי זה בא לתת טעם מאי שנא דווקא אחר שנולד יוסף בקש ללכת לבית אביו ואמר לפי שנולד שטנו של עשו שהוא ירא ממנו ומייתי ראיה דיוסף הוא שטנו מדכתיב אם לא יסחבום צעירי הצאן. ומצינו שעמלק נפל ביד יהושע וביד שאול והמן ביד מרדכי:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המדרש בראיות מהכתוב ומתולדות יהושע שאול ומרדכי"
+        }
       ]
     },
     {
@@ -4801,7 +4869,9 @@
       "canonical_excerpt_he": "...אלהים (שם). ר' פנחס בשם ר' שמואל בר' נחמן מסורת אגדה היא שאין זרעו של עשו נופל אלא ביד בניה של רחל, אם לא יסחבום צעירי הצאן (ירמיה מט:כ), ולמה הוא קורא אותם צעירי הצאן, שהיו קטניהם של שבטים. זה כתוב בו נער וזה כתוב בו קטן. זה כתוב בו נער, והוא נער (בראשית לז:ב). וזה כתוב בו קטן, הנה קטן נתתיך בגוים (עובדיה א:ב). זה גדל בין שני צדיקים ולא עשה כמעשיהם, וזה גדל בין שני רשעים ולא עשה כמעשיהם, יבוא זה ויפול ביד זה. זה חס על כבוד קונו, וזה בזה את כבוד קונו, יבוא זה ויפול ביד זה. וזה כתוב בו ולא ירא אלהים (דברים כה:יח), וזה כתוב בו את האלהים אני ירא (בראשית...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של המדרש מלבד אות חיבור בראש וקיצור תיבת בניה"
       },
       "verification": {
         "status": "verified_exact",
@@ -5030,7 +5100,9 @@
       "canonical_excerpt_he": "וַיַּגִּ֨דוּ ל֜וֹ לֵאמֹ֗ר ע֚וֹד יוֹסֵ֣ף חַ֔י וְכִֽי־ה֥וּא מֹשֵׁ֖ל בְּכׇל־אֶ֣רֶץ מִצְרָ֑יִם וַיָּ֣פׇג לִבּ֔וֹ כִּ֥י לֹא־הֶאֱמִ֖ין לָהֶֽם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של תיבות הפסוק בתוספת תיבת הקישור בסוד"
       },
       "verification": {
         "status": "verified_exact",
@@ -5089,7 +5161,9 @@
       "canonical_excerpt_he": "תָּא חֲזֵי, עֵשָׂו נָפַק סוּמָק כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ה) וַיֵּצֵא הָרִאשׁוֹן אַדְמוֹנִי כֻּלּוֹ וְגו', וְאִיהוּ זִינָא דְיִצְחָק דְּאִיהוּ דִינָא קַשְׁיָא דִלְעֵילָא, וְנָפַק מִנֵּיהּ עֵשָׂו, דִּינָא קַשְׁיָא לְתַתָּא דְּדַמְיָא לְזִינֵיהּ, וְכָל זִינָא אָזִיל לְזִינֵיהּ, וְעַל דָּא רָחִים לֵיהּ לְעֵשָׂו יַתִּיר מִיַּעֲקֹב כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ח) וַיֶּאֱהַב יִצְחָק אֶת עֵשָׂו כִּי צַיִד בְּפִיו. כְּתִיב הָכָא כִּי צַיִד בְּפִיו, וּכְתִיב הָתָם (בראשית י׳:ט׳) עַל כֵּן יֵאָמַר כְּנִמְרֹד גִּבּוֹר צַיִד לִפְנֵי יְיָ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי סדר המשפטים בזוהר וניסוח קל אזיל בתר"
       },
       "verification": {
         "status": "verified_exact",
@@ -5146,7 +5220,9 @@
       "canonical_excerpt_he": "...נ': רָזָא לְמִדְחַל מִּקוּדְשָׁא בְּרִיךְ הוּא, וּלְמִנְדַּע דְּאִית דִּין וְאִית דַּיָּין, וְאִית אֲגָר טָב לְצַדִּיקַיָּיא וּפוּרְעָנוּת לְרַשִׁיעַיָּא, בְּגִין דְרָזָא דִּילֵיהּ ה' תַּתָּאָה. כ': לְקַדְּשָׁא שְׁמָא קַדִּישָׁא בְּכָל יוֹמָא, לְאִתְקַדְּשָׁא בְּדַרְגִּין קַדִּישִׁין, וּלְצַלָּאָה צְלוֹתָא לְגַבֵּיהּ בְּכָל זִמְנָא, לְאִסְתַּלְּקָא כִּתְרָא עִלָּאָה, רָזָא דְּכוּרְסְיָּיא עִלָּאָה, עַל גַּבֵּי חִיוָון עִלָּאִין, כְּדְקָא יֵאוֹת, וְרָזָא דִּילֵיהּ ה' עִלָּאָה. י': לְאִשְׁתַּדְּלָא בְּאוֹרַיְיתָא יְמָמָא וְלֵילֵי, וּלְמִגְזַר גְּזִירוּ,...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב פתיחה עברית עם הציטוט הארמי מדברי הזוהר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -5201,7 +5277,9 @@
       "canonical_excerpt_he": "בן זקנים. שֶׁנּוֹלַד לוֹ לְעֵת זִקְנָתוֹ. וְאֻנְקְלוֹס תִּרְגֵּם בַּר חַכִּים הוּא לֵהּ – כָּל מַה שֶּׁלָּמַד מִשֵּׁם וָעֵבֶר מָסַר לוֹ. דָּ\"אַ, שֶׁהָיָה זִיו אִיקוֹנִין שֶׁלוֹ דּוֹמֶה לוֹ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק ופירוש רשי מהזיכרון בדילוג אמצע הדיבור"
       },
       "verification": {
         "status": "verified_exact",
@@ -5367,7 +5445,9 @@
       "canonical_excerpt_he": "...וְעַל כֵּן לֹא יֵלֵךְ עִם הַצֹּאן בִּרְעוֹתָם בְּמָקוֹם רָחוֹק. וְאוּנְקְלוֹס שֶׁאָמַר \"בַּר חַכִּים\" יִרְצֶה לוֹמַר שֶׁהָיָה בֶּן דַּעַת וְחָכָם בְּעֵינֵי אָבִיו, וְטַעְמוֹ כְּטַעַם זְקֵנִים, וְתִרְגֵּם בְּיֶלֶד זְקוּנִים \"בַּר סֵבְתִין\" כִּי לֹא אָמַר הַכָּתוּב בְּכָאן \"כִּי בֶן זְקוּנִים הָיָה\" אֲבָל אָמַר \"הוּא לוֹ\", שֶׁהָיָה כֵּן בְּעֵינָיו, וְזֹאת כַּוָּנָתָם בְּאָמְרָם (ב\"ר פד ח), כָּל מָה שֶׁלָּמַד מִשֵּׁם וָעֵבֶר מָסַר לוֹ, לוֹמַר שֶׁמָּסַר לוֹ חָכְמוֹת וְסִתְרֵי תּוֹרָה וּמְצָאוֹ מַשְׂכִּיל וּבַעַל סוֹד בָּהֶם כְּאִלּוּ הָיָה זָקֵן וְרַב...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח מקוצר בלשון המחבר המסכם את דברי המפרש שמצאו משכיל ובעל סוד"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -5420,7 +5500,9 @@
       "canonical_excerpt_he": "...אִין. אֲפִילּוּ בְּדִידִי וְדִידָךְ? אֲמַר לֵיהּ: אַטּוּ אֲנַן קָטְלֵי קְנֵי בְּאַגְמָא אֲנַן? הֵיכִי דָּמֵי שִׁיקּוּל הַדַּעַת? אָמַר רַב פָּפָּא: כְּגוֹן תְּרֵי תַּנָּאֵי אוֹ תְּרֵי אָמוֹרָאֵי דִּפְלִיגִי אַהֲדָדֵי, וְלָא אִיתְּמַר הִלְכְתָא לָא כְּמָר וְלָא כְּמָר, וְאִיקְּרִי וַעֲבַד כְּחַד מִינַּיְיהוּ, וְסוּגְיָא דִּשְׁמַעְתָּא אָזְלִי כְּאִידַּךְ – הַיְינוּ שִׁיקּוּל הַדַּעַת. אֵיתִיבֵיהּ רַב הַמְנוּנָא לְרַב שֵׁשֶׁת: מַעֲשֶׂה בְּפָרָה שֶׁל בֵּית מְנַחֵם שֶׁנִּיטְּלָה הָאֵם שֶׁלָּהּ, וְהֶאֱכִילָהּ רַבִּי טַרְפוֹן לִכְלָבִים. וּבָא מַעֲשֶׂה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה של ביטוי הגמרא בשינוי הנסוח מאטו אנן ללאו הוי"
       },
       "verification": {
         "status": "verified_exact",
@@ -5532,7 +5614,9 @@
       "canonical_excerpt_he": "לאחיו. הֵם בָּנָיו שֶׁהָיוּ לוֹ אַחִים, נִגָּשִׁים אֵלָיו לְצָרָה וּלְמִלְחָמָה (בראשית רבה):",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח קל בין שהיו ברבים לבין שהיה ביחיד בתוספת שימוש קלה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -5585,7 +5669,9 @@
       "canonical_excerpt_he": "...אִם תְּעַנֶּה אֶת בְּנֹתַי, הֲרֵי שְׁתַּיִם, (בראשית לא, נ): וְאִם תִּקַּח נָשִׁים עַל בְּנֹתַי, הֲרֵי אַרְבַּע. (בראשית לא, מה): וַיִּקַּח יַעֲקֹב אֶבֶן וגו', אָמַר רַבִּי יוֹחָנָן כַּשֵּׁן הַזֶּה שֶׁל טְבֶרְיָא הָיְתָה. (בראשית לא, מו): וַיֹּאמֶר יַעֲקֹב אֶל אֶחָיו לִקְטוּ אֲבָנִים, כַּמָּה אַחִין הָיוּ לוֹ, חַד, וּלְוַי קְבָרֵיהּ, אֶלָּא אֵלּוּ בָּנָיו שֶׁהוּא קוֹרֵא אוֹתָן בִּלְשׁוֹן הַקֹּדֶשׁ אֶחָיו. אָמַר רַב הוּנָא גִּבּוֹרִים כַּיּוֹצֵא בוֹ, צַדִּיקִים כַּיּוֹצֵא בוֹ. אָמַר רַבִּי יוּדָן לָבַשׁ אָדָם לְבוּשׁוֹ שֶׁל אָבִיו הֲרֵי הוּא כַּיּוֹצֵא...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון המדרש ללא שינוי"
       },
       "verification": {
         "status": "verified_exact",
@@ -5700,7 +5786,9 @@
       "canonical_excerpt_he": "...מַרְגְּלָא בְּפוּמֵּיהּ דְּרַב: לֹא כָּעוֹלָם הַזֶּה הָעוֹלָם הַבָּא. הָעוֹלָם הַבָּא אֵין בּוֹ לֹא אֲכִילָה וְלֹא שְׁתִיָּהּ וְלֹא פְּרִיָּה וּרְבִיָּה וְלֹא מַשָּׂא וּמַתָּן וְלֹא קִנְאָה וְלֹא שִׂנְאָה וְלֹא תַּחֲרוּת, אֶלָּא צַדִּיקִים יוֹשְׁבִין וְעַטְרוֹתֵיהֶם בְּרָאשֵׁיהֶם וְנֶהֱנִים מִזִּיו הַשְּׁכִינָה, שֶׁנֶּאֱמַר: ״וַיֶּחֱזוּ אֶת הָאֱלֹהִים וַיֹּאכְלוּ וַיִּשְׁתּוּ״. גְּדוֹלָה הַבְטָחָה שֶׁהִבְטִיחָן הַקָּדוֹשׁ בָּרוּךְ הוּא לְנָשִׁים יוֹתֵר מִן הָאֲנָשִׁים, שֶׁנֶּאֱמַר: ״נָשִׁים שַׁאֲנַנּוֹת קֹמְנָה שְׁמַעְנָה קוֹלִי בָּנוֹת בֹּטְחוֹת...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינויי לשון קלים בסיומת ובפתיחת המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -5827,7 +5915,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בזוהר שלפנינו הגרסה היא 'הוה דחיל' (ביו\"ד), לעומת 'הוה דחול' (בו\"ו) שבשם משמואל."
+        "girsa_variant_note_he": "חילוף נוסח בין דחול לדחיל בצירוף מילת הקישור ובזוה\"ק וקיצור כד\"א",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -6122,7 +6211,9 @@
         "diyuk_span": [
           339,
           359
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פתיחת הציטוט בתיבות וזה שאמר וכתיב מלא בתיבת רוגזו"
       },
       "verification": {
         "status": "verified_exact",
@@ -6192,7 +6283,9 @@
       "canonical_excerpt_he": "אָמַר רַבִּי לֵוִי בַּר חָמָא, אָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יַעֲסוֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: ״אִמְרוּ בִלְבַבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִקְרָא קְרִיאַת שְׁמַע, שֶׁנֶּאֱמַר: ״עַל מִשְׁכַּבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִזְכּוֹר לוֹ יוֹם הַמִּיתָה, שֶׁנֶּאֱמַר: ״וְדֹמּוּ סֶלָה״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון לצורת מקור וקיצור בראשי תיבות מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -6249,7 +6342,9 @@
       "canonical_excerpt_he": "יוֹסֵף מַאי הִיא — דִּכְתִיב: ״וַיְהִי כְּהַיּוֹם הַזֶּה וַיָּבֹא הַבַּיְתָה לַעֲשׂוֹת מְלַאכְתּוֹ״, אָמַר רַבִּי יוֹחָנָן: מְלַמֵּד שֶׁשְּׁנֵיהֶם לִדְבַר עֲבֵירָה נִתְכַּוְּונוּ. ״וַיָּבֹא הַבַּיְתָה לַעֲשׂוֹת מְלַאכְתּוֹ״. רַב וּשְׁמוּאֵל, חַד אָמַר: לַעֲשׂוֹת מְלַאכְתּוֹ מַמָּשׁ, וְחַד אָמַר: לַעֲשׂוֹת צְרָכָיו נִכְנַס.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף שני קטעים סמוכים בסוגיית הגמרא מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -6432,7 +6527,9 @@
       "canonical_excerpt_he": "...לָמֵד מִיהוּדָה, וַיִּרְאֶהָ יְהוּדָה וגו', לָמָּה (בראשית לח, טו): כִּי כִּסְתָה אֶת פָּנֶיהָ עַד שֶׁהִיא בְּבֵית חָמִיהָ. דָּבָר אַחֵר, וַיִּרְאֶהָ יְהוּדָה, לֹא הִשְׁגִּיחַ כֵּיוָן שֶׁכִּסְּתָה פָנֶיהָ, אָמַר אִלּוּ הָיְתָה זוֹנָה הָיְתָה מְכַסָּה פָנֶיהָ. אָמַר רַבִּי יוֹחָנָן בִּקֵּשׁ לַעֲבֹר וְזִמֵּן לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא מַלְאָךְ שֶׁהוּא מְמֻנֶּה עַל הַתַּאֲוָה, אָמַר לוֹ, יְהוּדָה, הֵיכָן אַתָּה הוֹלֵךְ מֵהֵיכָן מְלָכִים עוֹמְדִים, מֵהֵיכָן גְּדוֹלִים עוֹמְדִים. (בראשית לח, טז): וַיֵּט אֵלֶיהָ אֶל הַדֶּרֶךְ, בְּעַל כָּרְחוֹ שֶׁלֹא...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה סגנונית מהזיכרון לסיפור המדרש על יהודה והמלאך"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -6487,7 +6584,9 @@
       "canonical_excerpt_he": "וַיֹּ֗אמֶר לֹ֤א יַעֲקֹב֙ יֵאָמֵ֥ר עוֹד֙ שִׁמְךָ֔ כִּ֖י אִם־יִשְׂרָאֵ֑ל כִּֽי־שָׂרִ֧יתָ עִם־אֱלֹהִ֛ים וְעִם־אֲנָשִׁ֖ים וַתּוּכָֽל׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של סוף הפסוק בצירוף מילת ההפניה ביעקב"
       },
       "verification": {
         "status": "verified_exact",
@@ -6544,7 +6643,9 @@
       "canonical_excerpt_he": "״וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ לֵאמֹר וְגוֹ׳״, בְּאוֹתָהּ שָׁעָה בָּאתָה דְּיוֹקְנוֹ שֶׁל אָבִיו וְנִרְאֲתָה לוֹ בַּחַלּוֹן, אָמַר לוֹ יוֹסֵף! עֲתִידִין אַחֶיךָ שֶׁיִּכָּתְבוּ עַל אַבְנֵי אֵפוֹד וְאַתָּה בֵּינֵיהֶם, רְצוֹנְךָ שֶׁיִּמָּחֶה שִׁמְךָ מִבֵּינֵיהֶם, וְתִקָּרֵא רוֹעֶה זוֹנוֹת? דִּכְתִיב: ״וְרֹעֶה זוֹנוֹת יְאַבֶּד הוֹן״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בתוספת תיבת דמות ושינוי סדר"
       },
       "verification": {
         "status": "verified_exact",
@@ -6657,7 +6758,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בנוסח ספריא לא כתוב \"הייתי\" אחר \"ביצרי\" ולא \"יותר\" לפני \"מיוסף\", וכן סיום הדברים (\"נמצא יוסף מחייב את הרשעים\") מצוי בהמשך הסוגיה מעבר לקטע המצוטט."
+        "girsa_variant_note_he": "הבאת הסוגיא בדילוג ובתיבות וכו תוך שמירת המבנה והתוכן",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -6717,7 +6819,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נכתב 'כהר גבוה וקשה' ו'אוך לא יכלנו... חוט השערה זו', ובנוסח הגמרא שבספאריא 'כהר גבוה' ו'היאך לא יכולנו... את חוט השערה הזה'."
+        "girsa_variant_note_he": "תמצות הסוגיה מהזיכרון תוך דילוג על הפתיחה ועל בכיית הצדיקים",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -6784,7 +6887,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "קיצור יהי ותוספת אות וו החיבור בתיבת ובארץ"
       },
       "verification": {
         "status": "verified_exact",
@@ -6900,7 +7005,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קלה של לשון הפסוק בהתאמה למשפט"
       },
       "verification": {
         "status": "verified_exact",
@@ -6957,7 +7064,9 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "דקדוק לשון להשלים"
+        "diyuk_phrase_he": "דקדוק לשון להשלים",
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט קרוב מן הזיכרון עם קיצור מראה המקום ושינוי קל"
       },
       "verification": {
         "status": "verified_exact",
@@ -7073,7 +7182,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה וניסוח חופשי של לשון רשי תוך שילוב בדברי המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -7186,7 +7297,9 @@
       "canonical_excerpt_he": "ולא יכלה ארץ מגוריהם. לְהַסְפִּיק מִרְעֶה לַבְּהֵמוֹת שֶׁלָּהֶם (ב\"ר). וּמִ\"אַ: מפני יעקב אחיו. מִפְּנֵי שְׁטַר חוֹב שֶׁל גְּזֵרַת \"כִּי גֵר יִהְיֶה זַרְעֲךָ\" הַמֻּטָּל עַל זַרְעוֹ שֶׁל יִצְחָק, אָמַר אֵלֵךְ לִי מִכָּאן, אֵין לִי חֵלֶק לֹא בַּמַּתָּנָה, שֶׁנִּתְּנָה לוֹ הָאָרֶץ הַזֹּאת, וְלֹא בְּפִרְעוֹן הַשְּׁטָר, וּמִפְּנֵי הַבּוּשָׁה שֶׁמָּכַר בְּכוֹרָתוֹ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ופרפרזה של דברי רשי תוך שמירת משמעות המתנה והשטר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -7222,6 +7335,19 @@
           221,
           315
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 36:7:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שילוב שתי דעות המדרש ברשי",
+          "one_line_note_he": "מבאר מדוע הביא רשי יחד את שני טעמי המדרש החלוקים מפני שניהם יחדיו קרובים לפשט",
+          "excerpt_he": "ומפני הבושה. אף על פי שנחלקו בזה בב\"ר רבי אלעזר אמר מפני שטר חוב ור' יהושע בן לוי אמר מפני הבושה רש\"י תפס את דברי שניהם מפני שדברי שניהם יחד קרובים לפשוטו של מקרא:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומסביר את דרך פירושו של רשי בשילוב דעות התנאים והאמוראים"
+        }
       ]
     }
   ],

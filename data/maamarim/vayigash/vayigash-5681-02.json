@@ -705,7 +705,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של הפסוק בכתיב מלא בצירוף דרשת חזל חורש זה יהודה"
       },
       "verification": {
         "status": "verified_exact",
@@ -786,7 +788,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב המשך הפסוק והשמטת דברי הביניים מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -991,7 +995,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר של הפסוק בתוספת מילות הקדמה וסיום מתוך ענין המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1442,6 +1448,19 @@
           288,
           318
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:5:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור רמז איחוד יהודה ויוסף",
+          "one_line_note_he": "מבאר שפגישת יהודה ויוסף נדרשת כסימן לאיחוד מלכות יהודה ואפרים לעתיד",
+          "excerpt_he": "הנה ימים באים כו'. דריש שרמז בזה ענין יהודה ויוסף שנועדו יחדיו וזה סימן על העתיד להתאחדות המלכות של יהודה ואפרים. שכל מעשה האבות והשבטים סימן על הבנים:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מוסיף את הטעם הכללי לרמז הפסוק בעמוס על יהודה ויוסף"
+        }
       ]
     },
     {
@@ -1545,7 +1564,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וניסוח חופשי של לשון הגמרא תוך שילוב המשך הענין"
       },
       "verification": {
         "status": "verified_exact",
@@ -1601,7 +1622,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מדרש ושינוי קל מלשון במשך הזרע למושך הזרע"
       },
       "verification": {
         "status": "verified_exact",
@@ -1735,6 +1758,17 @@
           "angle_label_he": "זכות יוסף שנס החוצה בסתר",
           "one_line_note_he": "מפרש במדרש פ״ד ה׳ שמעלת יוסף וקריעת הים באו בזכות וינס החוצה כשקידש שם שמים.",
           "excerpt_he": "אף הירדן כו'. כמו שדרשו חז\"ל הים ראה וינס בזכות וינס החוצה זה יוסף כדלקמן בפרשה פ\"ז וסמיך ליה הירדן יסוב לאחור:"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:5:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות הורדת ישראל בכבוד",
+          "one_line_note_he": "המפרש מבהיר שמי הורידן למצרים פירושו בכבוד שאילולא יוסף היו יורדים למצרים בשלשלאות",
+          "excerpt_he": "מי הורידן למצרים ר\"ל מי הורידן למצרי' בכבוד יוסף. שאילולא יוסף היו באים למצרים בשלשלאות וכדאי' באגד\"ב:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בביאור חסד הורדת ישראל בידי יוסף"
         }
       ]
     },
@@ -2048,7 +2082,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת התיבות נאם השם באמצע הפסוק וכתיב מלא בתיבת בקוצר"
       },
       "verification": {
         "status": "verified_exact",

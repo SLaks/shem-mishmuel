@@ -1237,7 +1237,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מקוצר של דיבור המתחיל מקץ בצירוף כותרת השנה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1348,7 +1350,9 @@
         "diyuk_span": [
           26,
           44
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם פירוש הכינוי והחלפת מלה נרדפת"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1385,6 +1389,30 @@
           26,
           106
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 40:23:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור רשי וטעם השנתיים",
+          "one_line_note_he": "מבאר מדוע נזקק רשי לומר שהשכחה היתה עונש משמים ומתייחס למספר השנתיים",
+          "excerpt_he": "הוזקק להיות עוד אסור שתי שנים. דאם לא כן מאי נפקא מיניה דכתב \"ולא זכר שר המשקים את יוסף וישכחהו\", אם בא לומר שלא עשה אתו חסד – זה נכתב כבר, דהרי כתיב (להלן מא, א) \"ויהי מקץ שנתים ימים\" שזה בהדיא שלא הזכירו עד שנתים ימים, אלא לומר שסבה היתה מאת השם יתברך שלא יזכיר אותו עתה – מפני שתלה בטחונו בשר המשקים. ואם תאמר מאי טעמא דווקא שתי שנים, ויש מפרשים דכתיב (פסוק יד) \"והזכרתני\" \"והוצאתני\" ונגד אלו שני דברים נגזר עליו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את פירוש רשי בראיה מלשון הכתוב ומעלה טעם למניין שתי השנים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 40:23:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור וטעם שתי השנים",
+          "one_line_note_he": "המפרש מבאר את דיוק הכפילות בפסוק ומביא משמות רבה את חשבון עשר השנים והתוספת על כפל ההזכרה",
+          "excerpt_he": "לאחר מכאן מפני שתלה בו יוסף כו'. דאל\"כ מנ\"מ דכתב ולא זכר אם בא לומר שלא עשה עמו חסד זה נכתב כבר ויהי מקץ שנתים אלא לומר שסבה היתה מאת הש\"י שלא הזכירו עד אחר שתי שנים מפני שתלה בטחוני בשר המשקים. [קיצור מזרחי]: מבואר היא בשמו\"ר פ\"ז אתה מוצא שלא היה יוסף ראוי להיות בבית האסורים אלא עשר שנים מפני שהוציא דבה על עשרה אחיו וע\"י שאמר לשר המשקים כי אם זכרתני וגו' והזכרתני ניתוסף לי' עוד שתי שנים פירוש מפני שהזכיר שני פעמים",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את רשי בהשלמת חשבון שנות המאסר מתוך שמות רבה"
+        }
       ]
     },
     {
@@ -1411,7 +1439,9 @@
         "diyuk_span": [
           490,
           522
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מהזיכרון והחלפת על ידי בתיבת בשביל תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1446,6 +1476,19 @@
           490,
           522
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:2:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם הבאת הפסוק ופשוטו",
+          "one_line_note_he": "מבאר שהמדרש מביא פסוק בכל עצב כסמך לעונש יוסף על חטא דיבורו ומתחיל בפשוטו",
+          "excerpt_he": "בכל עצב כו'. מייתי האי קרא לסמך שבחטא דבורו היה עונשו. ומפרש ליה ברישא כפשטיה כדרך המדרש (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את מבנה המדרש והקשר בין פשוטו של מקרא לעונש דיבור יוסף"
+        }
       ]
     },
     {
@@ -1467,7 +1510,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת עד וחילוף קל לדרגי תמורת לדרגא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1523,7 +1568,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על הפתיחה האמצעית של על הנסים בהמשך התפילה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1720,7 +1767,64 @@
         ]
       ],
       "angle_id": "ang-31cb5e67",
-      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:12:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מחשבת מצרים כנגד מחשבת המקום",
+          "one_line_note_he": "מבאר את הכרח רשי ואת לשון העתיד שהמחשבה שלהם לענות קדמה ובוטלה בידי השם",
+          "excerpt_he": "בכל מה שהם נותנים לב לענות כן לב המקום להרבות. הוצרך לפרש כן משום דאי אפשר שיהיה כמשמעו שכל מה שהיו מענין אותו היה רבה ופורץ דאיך יתכן שיהיה המקבל הענוי פרה ורבה רק פירושו כל מה שהיו נותני' לב שיענו אותו היה לב הקב\"ה להרבות' כלומר שלא יצא לפעול מה שהיו במחשבתם ויהיה יו\"ד יענו וירבה ויפרוץ מורה על העתיד שחשבו הם שיענו וחשב המקום שיפרה ויפרוץ כי המחשבה קודמת על הפעול ויבא אחריה בלשון עתיד וכן כתב הר' בפר' בשלח אז ישיר",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דיוק רשי בהסבר דקדוקי ורעיוני של יחס הכוונות"
+        },
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:12:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פירוש מקביל בכן ירבה",
+          "one_line_note_he": "מביא את ביאור רשי על רוח הקודש שאין השעבוד מועיל וירבו כמו בטרם העינוי",
+          "excerpt_he": "רוח הקדש אומרת כן ירבה. בסוטה ובש\"ר כן רבה וכן פורץ לא נאמר אלא כן ירבה וכן יפרוץ רוח הקדש מבשרתו כן ירבה וכן יפרוץ ופי' רש\"י מבשרתן לישראל ואומרה למצרי' אין מועיל לכם שעבודכם ויהיה פי' כן ירבה וכן יפרוץ כמו בטרם הענוי:",
+          "stance": "parallel_reading",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מציע קריאה מקבילה לדברי רשי המוסבת על לשון הפסוק כן ירבה וכן יפרוץ"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Shemot 1:12:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "זמן עתיד כמחשבה וכוונה",
+          "one_line_note_he": "המפרש מסביר מדוע נקט הכתוב יענו וירבה בלשון עתיד להורות שהמדה כנגד מדה נמדדת לפי כוונת הלב",
+          "excerpt_he": "בכל מה שהם נותנים לב לענות וכו'. פירוש הא דכתיב \"יענו\" דמשמע לשון עתיד, והוי למכתב 'וכאשר ענו אותם' לא לשון עתיד, אלא 'כל מה שנותנים לב לענות' דהיינו לעתיד. ומפני שקשה \"כן ירבה\", דלא יתכן לומר \"כאשר יענו\" שנותנים לב לענות – כן היו רבין, דאין ענין זה אצל זה לומר כאשר היו נותנים לב לענות כן היו רבים, אלא פירוש הכתוב 'כן לב הקב\"ה להרבות ולהפריץ', ופירוש הכתוב כאשר לב המצריים לענות – \"כן ירבה וכן יפרץ\" על ידי שהיה לב הקב",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומדייק את הכרח פירושו של רשי בלשון נתינת לב"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Exodus 1:12:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ייחוס הריבוי למחשבת המצרים",
+          "one_line_note_he": "מיישב שעינוי ממעט ריבוי ולכן פירש רשי שהכתוב מכוון למחשבתם לענות",
+          "excerpt_he": "בכל מה שהם נותנים לב לענות כו'. רצונו לתרץ, דקשה ליה דבפסוק משמע מתוך שהיו מענין אותן לכך היו מרבין, וכי לא סגי בלאו הכי. ועוד קשה, דאדרבה עינוי ממעט פריה ורביה. ועל זה פירש בכל וכו', ר\"ל לא היו מענין אותן, אלא מחשבתן היה כן:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומחדד את דברי רשי בהעמדת הכתוב על כוונת הלב של המענים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Exodus 1:12:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות לשון ההווה ברבה ופרץ",
+          "one_line_note_he": "המפרש מבאר שהיות ומחשבת המקום להרבות היא תמידית נקט רשי לשון הווה המתמשך ולא עתיד",
+          "excerpt_he": "כן רבה וכן פרץ. כיון דכן ירבה קאי אמחשבת המקום, ומחשבת המקום שירבו תמיד, וא\"כ קשה, למה כתיב ירבה ל' עתיד. לכן פי' כן רבה וכן פרץ, שהוא ל' הוה תמיד:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומדייק את ניסוח רשי בכוונתו המתמדת של הקדוש ברוך הוא"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5676-01-11",
@@ -1741,7 +1845,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק בכתיב מלא בתוספת תיבה קטועה בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -1897,7 +2003,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב פתיחת המדרש עם לשון הפסוק אשר קרך בדרך"
       },
       "verification": {
         "status": "verified_exact",
@@ -1953,7 +2061,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון רשי ומעבר לגוף שלישי בציטוט חופשי מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2080,7 +2190,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק מראש המדרש ותמצות המשכו מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2197,7 +2309,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "כפילת התיבות החמס קם והוספת תיבת אתמהה להבלטת הקושיא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2262,7 +2376,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור פתיחת הפסוק בצירוף המשך לשון המדרש וכתיב שונה בתיבת אתמהא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2329,7 +2445,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של הפסוק בשינוי קל על לבו במקום על לב"
       },
       "verification": {
         "status": "verified_exact",
@@ -2400,7 +2518,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת כינוי הגוף מאלי לאליו מתוך הזיכרון והשמטת פתיחת הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -2452,7 +2572,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של דברי רשי מלבד קיצור תיבה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2487,7 +2609,20 @@
         ]
       ],
       "angle_id": "ang-eff24bf4",
-      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת"
+      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 20:9:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור המכילתא בדברי רשי",
+          "one_line_note_he": "המפרש מביא את לשון המכילתא המבססת את פירוש רשי על שביתה ממחשבת עבודה",
+          "excerpt_he": "ועשית כל מלאכתך כשתבא שבת יהא בעיניך כאילו כל מלאכתך עשויה כו'. ובמכילתא אמרו וכי אפשר לבשר ודם לעשות כל מלאכתו בששה ימים אלא שבות כאילו מלאכתך עשויה דבר אחר שבות ממחשבת עבודה:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר את פירוש רשי על פי מקורו במכילתא"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s07-01",
@@ -2788,6 +2923,30 @@
           0,
           42
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 30:23:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שלילת פירוש קיבוץ באסף",
+          "one_line_note_he": "מבהיר שאסף פירושו הטמנה והסתרה ולא קיבוץ שהרי קיבוץ החרפה מבליט אותה יותר",
+          "excerpt_he": "הכניסה במקום שלא תראה. לא שקבץ אותה במקום א' כי זה הוא לרעתה מפני שאז תראה חרפתה יותר:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר ומחדד את פירוש רשי לתיבת אסף ומסיר משמעות מטעה"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 30:23:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק משמעות ההעלמה",
+          "one_line_note_he": "המפרש מבהיר שהפירוש הוא הכנסה למקום נסתר ולא קיבוץ במקום אחד שהיה מבליט את החרפה יותר",
+          "excerpt_he": "הכניסה במקום שלא תראה כו'. לא שקבץ אותה במקום אחד כי זה היא לרעתה שאז תראה חרפתה יותר:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר את פשט דברי הפירוש ושולל הבנה חלופית הסותרת את כוונתו"
+        }
       ]
     },
     {
@@ -2880,7 +3039,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ועיבוד מהזיכרון של לשון הזוהר תוך צירוף תיבות דרגא ושכחה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2938,7 +3099,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון הגמרא מהזיכרון תוך השמטת התיבות שבאמצע"
       },
       "verification": {
         "status": "verified_exact",
@@ -3046,7 +3209,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "שינוי סיומת ארמית בציטוט מהזוהר בין לדרגיה לבין לדרגא"
       },
       "verification": {
         "status": "verified_exact",

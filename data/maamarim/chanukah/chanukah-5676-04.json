@@ -447,7 +447,9 @@
       "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בהיפוך סדר הצלעות וקיצור תיבת נר חנוכה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -498,7 +500,9 @@
       "canonical_excerpt_he": "מזוזה בימין ונ\"ח בשמאל ובהלכות ובעה\"ב בטלית מצויצת ביניהם אר\"י אמר רב אסור להרצות מעות כנגד נ\"ח שלא יהא מצות בזויות עליו ודוקא תשמיש חול אבל תשמיש קדושה שרי אמר אביי כל מילי דמר עביד כרב לבר מהני תלת עביד כשמואל מחזרין מבגד לבגד ומדליקין מנר לנר והלכה כר\"ש בגרירה וכן הלכתא ואסיקנא הדלקה עו",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של הנוסחא בליווי תיבות הקדמה של המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1038,6 +1042,21 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5676-04",
       "target_seg_index": 2
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מהלכה לחסידות: נוסחת בעל העיטור בציצית וביטול התכלת",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "נוסחת בעל העיטור 'ובעל הבית בטלית מצויצת ביניהם' ואי-נהיגת המנהג בזמן שאין תכלת (שבת כ״ב ע״א; ברכות י״ב ע״א; מנחות ל״ט ע״ב)",
+          "target_he": "ציצית שלמה של תכלת ולבן מאחדת אמונה והשגה ולכן עמדה בפתח לחבר בין מזוזה (אמונה) לנר חנוכה (שכל); משבטלה התכלת ונותר רק הלבן, שוב אין בציצית אות לחיבור שתי הבחינות ולכן לא נהגו",
+          "seg_index": 2,
+          "anchor_text_he": "שבת כ״ב ע״א; ברכות י״ב ע״א; מנחות ל״ט ע״ב"
+        }
+      ]
     }
   ]
 }

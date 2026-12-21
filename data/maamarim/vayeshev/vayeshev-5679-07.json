@@ -368,7 +368,31 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 39:6:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם כתיבת יופי יוסף",
+          "one_line_note_he": "המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב",
+          "excerpt_he": "כיון שראה כו'. דאם לא כן למה ליה למכתב \"ויהי יוסף יפה תואר\", אי למסמך אחריו \"ויהי אחר הדברים האלה\" לומר בשביל כך נשאה עיניה אליו, מאי נפקא מיניה אי בשביל זה או שכך היתה חפיצה לשכב עמו, דמאי נפקא מיניה – סוף סוף רצתה שתשכב עמו, אבל לפירוש רז\"ל (ב\"ר פז, ג-ד) אתי שפיר, מגיד לך בשביל שעשה יוסף דבר זה וסלסל בשערו כו' – גירה הקב\"ה בו את הדוב:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את הצורך בדרשה שבפירוש רש״י מצד מבנה הפסוקים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 39:6:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון ויהי",
+          "one_line_note_he": "מיישב מדוע נאמר ויהי המורה על חידוש בהסבר רשי שהתחיל להתגאות כשראה עצמו מושל",
+          "excerpt_he": "כיון שראה עצמו מושל כו'. דאל\"כ מה ענין זה לכאן: ק\"ל דבכל מקום ויהי פירושו שנתהוה עכשיו ולא קודם לכן ויוסף משעת לידתו היה יפה תואר ומסתמא גם יפה מראה וע\"ז תירץ כיון שראה עצמו מושל וכו' ולא עשה זה קודם לכן. [נח\"י]:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר ומסביר את הכרח פירוש רשי מלשון המקרא"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-01",
@@ -387,7 +411,9 @@
       "canonical_excerpt_he": "...בְּפִתְרוֹן הַחֲלוֹמוֹת, כִּי יֵשׁ לִתְמֹהַּ, אַחַר שֶׁעָמַד יוֹסֵף בְּמִצְרַיִם יָמִים רַבִּים וְהָיָה פָּקִיד וְנָגִיד בְּבֵית שַׂר גָּדוֹל בְּמִצְרַיִם, אֵיךְ לֹא שָׁלַח כְּתָב אֶחָד לְאָבִיו לְהוֹדִיעוֹ וּלְנַחֲמוֹ, כִּי מִצְרַיִם קָרוֹב לְחֶבְרוֹן כְּשִׁשָּׁה יָמִים, וְאִלּוּ הָיָה מַהֲלַךְ שָׁנָה הָיָה רָאוּי לְהוֹדִיעוֹ לִכְבוֹד אָבִיו, וְיֵקַר פִּדְיוֹן נַפְשׁוֹ וְיִפְדֶנּוּ בְּרוֹב מָמוֹן. אֲבָל הָיָה רוֹאֶה כִּי הִשְׁתַּחֲוָיַת אֶחָיו לוֹ וְגַם אָבִיו וְכָל זַרְעוֹ אִתּוֹ אִי אֶפְשָׁר לִהְיוֹת בְּאַרְצָם, וְהָיָה מְקַוֶּה לִהְיוֹתוֹ שָׁם...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום וקיצור דברי הרמבן תוך השמטת פרטים באמצע ושינויי לשון קלים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -442,7 +468,9 @@
       "canonical_excerpt_he": "...לְךָ תַּעֲשֶׂה עַתָּה עִמָּדִי חֶסֶד וֶאֱמֶת וְתִזְכְּרֵנִי אֶל פַּרְעֹה. וְאִם יִהְיֶה נָא לְשׁוֹן בַּקָּשָׁה, כִּי אִם זְכַרְתַּנִי וְעָשִׂיתָ כְּחַסְדֶּךָ חֶסֶד עִמָּדִי תִּזְכְּרֵנִי אֶל פַּרְעֹה. וְטַעַם \"אִתְּךָ\" שֶׁתִּזְכְּרֵנִי לַעֲשׂוֹת עִמִּי בַּטּוֹב אֲשֶׁר יִיטַב לָךְ שֶׁיָּצָאתָ מִבֵּית הַסֹּהַר, אוֹ יִהְיֶה פֵּרוּשׁוֹ שֶׁתִּזְכְּרֵנִי בְּלִבְּךָ כְּאִלּוּ אֲנִי עִמְּךָ. וְהַזְּכִירָה אֶל פַּרְעֹה, שֶׁיְּהַלֵּל אוֹתוֹ אֵלָיו לֵאמֹר הִנֵּה בְּבֵית שַׂר הַטַּבָּחִים עֶבֶד יָפֶה, לִפְנֵי מְלָכִים יִתְיַצָּב....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של דברי הפירוש מהזיכרון תוך שמירת הרעיון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -491,7 +519,9 @@
       "canonical_excerpt_he": "חָזִ֡יתָ אִ֤ישׁ ׀ מָ֘הִ֤יר בִּמְלַאכְתּ֗וֹ לִֽפְנֵי־מְלָכִ֥ים יִתְיַצָּ֑ב בַּל־יִ֝תְיַצֵּ֗ב לִפְנֵ֥י חֲשֻׁכִּֽים׃ {פ}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של חלק הפסוק פרט לאות שין ולכתיב מלא יתייצב"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -548,7 +578,9 @@
       "canonical_excerpt_he": "...תנחום בי רבי חייא רבי מני בשם רבי יוסי בר זבידא מייתי לה הכי נואף אשה חסר לב (שם ו' ל\"ב) הא כל המקבל עליו שררה בשביל ליהנות ממנה אינו אלא כנואף הזה שהוא נהנה מגופה של אשה משחית נפשו הוא יעשנה (שם) [משחית נפשו] כמשה שאמר ועתה אם תשא חטאתם (שמות ל\"ב ל\"א) כיהושע שאמר בי ה' (יהושע ז' ח') בי ולא בהן כדוד שאמר ה' אלקים תהי נא ידך בי ובבית אבי ובעמך לא למגפה (דהי\"א כ\"א י\"ז) [הוא יעשנה] אמר רבי אבהו אני נקראתי קדוש ואתה נקראת קדוש הא אם אין בך כל המדות שיש בי לא תקבל עליך שררה:...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית מהזיכרון והיפוך סדר הדרשה והפסוק תוך שמירת הרעיון"
       },
       "verification": {
         "status": "verified_paraphrase",

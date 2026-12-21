@@ -266,7 +266,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הפניה לפתיחת הפרשה וקיצור המדרש בתוספת ביאור הדלקת הנרות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -301,6 +303,30 @@
           240,
           273
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פירוש הרמבן על נרות חנוכה",
+          "one_line_note_he": "מביא את דברי הרמבן שהבטחת הנרות לעולם רומזת לנרות חנוכה הקיימים לדור דור",
+          "excerpt_he": "הנרות לעולם. הרמב\"ן ז\"ל הביא מדרש שדרשו על נרות חנוכה הנעשה על ידי כהנים בני אהרן וקיים הוא אותו מצוה לדור דור מה שאין כן חנכת המזבח שברוב עונינו חלף הלך לו:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את נחמת המדרש לאהרן בקישור לנרות חנוכה הנעשים בידי הכהנים"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bamidbar Rabbah 15:6:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "נחמת אהרן במצות הנרות",
+          "one_line_note_he": "מבאר את פסוק הפתיחה על אהרן והלויים שניתנה להם מצות הנרות שאין לה הפסק",
+          "excerpt_he": "זש\"ה יראו את ה' קדושיו כי אין מחסור ליראיו. קדושיו זה אהרן קדוש ה'. ליראיו אלו הלוים (כדלעיל ר\"פ ה') בני שבטו שניתנה להם מצות הנרות שאין לה מחסור כדמפרש לקמן שאין להם הפסק (רד\"ל):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את פשר המדרש ומקשר בין אהרן לשבט לוי ומצות המנורה"
+        }
       ]
     },
     {
@@ -322,7 +348,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום קצר מהזיכרון של כוונת הרמז האמור בדברי המקור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -582,5 +610,20 @@
       "one_line_note_he": "פירוש המגיד מקאזניץ לנשמת אהרן ככלי המקיים את אור הנרות בימי החורבן"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "הדלקת נר חנוכה בגבולין ובזר לפי האבני נזר",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "אבני נזר אורח חיים, פרק ח' מהלכות ביאת המקדש הלכה ז' דאם הטיב",
+          "target_he": "באבני נזר מתברר היסוד ההלכתי שקביעת הכלים בפנים היא עבודת הכהן, ואילו פעולת ההדלקה עצמה כשרה גם מחוץ למקדש ובזר.",
+          "seg_index": 1,
+          "anchor_text_he": "הוציאן לחוץ מותר לזר"
+        }
+      ]
+    }
+  ]
 }

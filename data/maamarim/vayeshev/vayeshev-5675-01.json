@@ -982,7 +982,9 @@
       "canonical_excerpt_he": "ואמרו אנוס על פי הדיבור, כי היה יודע הגזירה הבאה ואעפ\"כ לא שב לאחור.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת למקור מלבד קיצור ראשי תיבות עפי במקום על פי"
       },
       "verification": {
         "status": "verified_exact",
@@ -1111,7 +1113,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק: 'למה הרעתם לי להגיד לאיש העוד לכם אח' ('העוד' במקום 'היש', ו'הרעתם' חסר וא\"ו)."
+        "girsa_variant_note_he": "עירוב לשון היש במקום העוד מפסוק סמוך בציטוט מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1164,7 +1167,9 @@
       "canonical_excerpt_he": "...דְּבָרִים שֶׁל אֱמֶת וְאָנוּ מְשִׁיבִים אוֹתוֹ דְּבָרִים שֶׁל בַּטָּלָה. (בראשית מג, ו): וַיֹּאמֶר יִשְׂרָאֵל לָמָּה הֲרֵעֹתֶם לִי וגו', רַבִּי לֵוִי בְּשֵׁם רַבִּי חָמָא בַּר חֲנִינָא מֵעוֹלָם לֹא אָמַר יַעֲקֹב אָבִינוּ דָּבָר שֶׁל בַּטָּלָה, אֶלָּא כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, אֲנִי עוֹסֵק לְהַמְלִיךְ אֶת בְּנוֹ בְּמִצְרַיִם וְהוּא אוֹמֵר לָמָּה הֲרֵעֹתֶם לִי, הִיא דְּהוּא אָמַר (ישעיה מ, כז): נִסְתְּרָה דַּרְכִּי מֵה' וּמֵאֱלֹהַי וגו'. (בראשית מג, ז): וַיֹּאמְרוּ שָׁאוֹל שָׁאַל הָאִישׁ וגו', אָמַר רַבִּי אַבָּא בַּר כַּהֲנָא אֲפִלּוּ עֲצֵי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי לשון קל תוך שמירת המשמעות המקורית"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1202,7 +1207,20 @@
         ]
       ],
       "angle_id": "ang-8fff46cb",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 91:10:3",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות דבר של בטלה ביעקב",
+          "one_line_note_he": "המפרש מסביר שדבר של בטלה הוא תליית ההנהגה במקרה בעוד המכירה היתה בהשגחה פרטית",
+          "excerpt_he": "מעולם לא אמר יעקב אבינו דבר של בטלה אלא כאן אמר הקב\"ה. כצ\"ל (יפ\"ת) ור\"ל מעולם לא אמר יעקב דבר של בטלה היינו שיתלה הנהגתו במקרה ח\"ו. אלא כאן והיינו במה שאמר למה הרעותם לי שלא ה\"ל לתלות הרעה בהם אלא בהשגחה פרטית מאת ה'. ויעקב תלה במקרה שחשב שממכירת יוסף ואילך סילק הקב\"ה השגחתו מעליו. ועז\"א אמר הקב\"ה אני עוסק להמליך בנו במצרים ועבור זה היה מכירת יוסף ומעולם לא סלקתי השגחתי ממנו והוא אומר למה הרעותם לי. כאילו סלקתי",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את דברי המדרש בביאור תוכחת הקדוש ברוך הוא על אמונת ההשגחה"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s02-06",
@@ -1221,7 +1239,9 @@
       "canonical_excerpt_he": "עשר ספירות בלימה מספר עשר אצבעות חמש כנגד חמש וברית יחיד מכוונת באמצע כמלת הלשון וכמילת מעור:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תמציתי של לשון ספר יצירה מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1282,7 +1302,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת דברי המדרש בקיצור ובפרפרזה מהזיכרון תוך שמירת המסקנה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1338,7 +1360,9 @@
       "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת כינוי הקניין ללשון רבים לידם ושינוי שם האלוקים מהמקור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1397,7 +1421,9 @@
       "canonical_excerpt_he": "וְנָתַ֣תִּי אֶת־לִבִּ֗י לִדְר֤וֹשׁ וְלָתוּר֙ בַּֽחׇכְמָ֔ה עַ֛ל כׇּל־אֲשֶׁ֥ר נַעֲשָׂ֖ה תַּ֣חַת הַשָּׁמָ֑יִם ה֣וּא ׀ עִנְיַ֣ן רָ֗ע נָתַ֧ן אֱלֹהִ֛ים לִבְנֵ֥י הָאָדָ֖ם לַעֲנ֥וֹת בּֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ודילוג על תיבות אמצעיות בפסוק תוך שמירת עיקר הכתוב"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1700,7 +1726,9 @@
       "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון פסוק מהזיכרון מהאלקים לידו להשם לידם להתאמה ללשון רבים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1825,7 +1853,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום דברי המהרל בלשון המחבר מהזיכרון תוך קיצור והסבר התוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1949,7 +1979,9 @@
       "canonical_excerpt_he": "וְנָתַ֣תִּי אֶת־לִבִּ֗י לִדְר֤וֹשׁ וְלָתוּר֙ בַּֽחׇכְמָ֔ה עַ֛ל כׇּל־אֲשֶׁ֥ר נַעֲשָׂ֖ה תַּ֣חַת הַשָּׁמָ֑יִם ה֣וּא ׀ עִנְיַ֣ן רָ֗ע נָתַ֧ן אֱלֹהִ֛ים לִבְנֵ֥י הָאָדָ֖ם לַעֲנ֥וֹת בּֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר של שני חלקי הפסוק בהשמטת התיבות שביניהם"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2006,7 +2038,9 @@
       "canonical_excerpt_he": "אֶלָּא, שֶׁאֵין הַקָּדוֹשׁ בָּרוּךְ הוּא בָּא בִּטְרוּנְיָא עִם בְּרִיּוֹתָיו. וְאַמַּאי קָרֵי לֵיהּ ״מִצְוָה קַלָּה״? מִשּׁוּם דְּלֵית בַּיהּ חֶסְרוֹן כִּיס.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "שימוש בראשי תיבות הקב\"ה במקום הקדוש ברוך הוא והשמטת שין"
       },
       "verification": {
         "status": "verified_exact",
@@ -2175,7 +2209,9 @@
       "canonical_excerpt_he": "...לְהִזְדַּוֵּג לְבָנָיו. (בראשית לב, כו): וַיִּגַּע בְּכַף יְרֵכוֹ, נָגַע בַּצַּדִּיקִים וּבַצַּדִּיקוֹת בַּנְּבִיאִים וּבַנְּבִיאוֹת שֶׁהֵן עֲתִידִין לַעֲמֹד מִמֶּנּוּ, וְאֵיזֶה זֶה, זֶה דוֹרוֹ שֶׁל שְׁמַד. (בראשית לב, כו): וַתֵּקַע כַּף יֶרֶךְ יַעֲקֹב, רַבִּי בֶּרֶכְיָה וְרַבִּי אֱלִיעֶזֶר, רַבִּי אֱלִיעֶזֶר אָמַר שְׁעָיָא, רַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי אַסֵּי אָמַר סִידְקָהּ כְּדָג. רַב נַחְמָן בַּר יַעֲקֹב אָמַר פֵּרְשָׁהּ מִמְּקוֹמָהּ, כְּדִכְתִיב (יחזקאל כג, יח): וַתֵּקַע נַפְשִׁי וגו' כַּאֲשֶׁר נָקְעָה נַפְשִׁי, אָמַר רַבִּי חֲנִינָא בַּר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המדרש והחלפת הסיום בלשון קצרה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2295,7 +2331,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "כת\"ת: טעות דפוס, צ\"ל כת\"ח (תלמיד חכם)"
+        "girsa_variant_note_he": "קיצור דברי הגמרא בסדר הפוך בלשון חד אמר וחד אמר",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2409,7 +2446,9 @@
       "canonical_excerpt_he": "ה֣וֹי הָאֹמְרִ֥ים לָרַ֛ע ט֖וֹב וְלַטּ֣וֹב רָ֑ע שָׂמִ֨ים חֹ֤שֶׁךְ לְאוֹר֙ וְא֣וֹר לְחֹ֔שֶׁךְ שָׂמִ֥ים מַ֛ר לְמָת֖וֹק וּמָת֥וֹק לְמָֽר׃ {ס}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה תחבירית של לשון הפסוק מהבינוני האומרים למקור לומר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2515,7 +2554,9 @@
       "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת לשון הפסוק לרבים ושינוי שם האלהות לצורכי המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2572,7 +2613,9 @@
       "canonical_excerpt_he": "וַיַּ֗רְא כִּ֣י לֹ֤א יָכֹל֙ ל֔וֹ וַיִּגַּ֖ע בְּכַף־יְרֵכ֑וֹ וַתֵּ֙קַע֙ כַּף־יֶ֣רֶךְ יַעֲקֹ֔ב בְּהֵאָֽבְק֖וֹ עִמּֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "המרת לשון המקרא ויגע ללשון דיווח שנגע וכתיב מלא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2684,7 +2727,9 @@
       "canonical_excerpt_he": "וּפָקַדְתִּ֨י עַל־בֵּ֜ל בְּבָבֶ֗ל וְהֹצֵאתִ֤י אֶת־בִּלְעוֹ֙ מִפִּ֔יו וְלֹא־יִנְהֲר֥וּ אֵלָ֛יו ע֖וֹד גּוֹיִ֑ם גַּם־חוֹמַ֥ת בָּבֶ֖ל נָפָֽלָה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי צורת הפועל לשם הפועל לצורך המשפט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2796,7 +2841,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה בגוף שלישי של דברי המדרש תוך שמירת עיקר הדימוי"
       },
       "verification": {
         "status": "verified_paraphrase",

@@ -30083,6 +30083,28 @@
         "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-dffa8fea",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-dffa8fea",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:6",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Vayishlach 27:3",
+        "input_payload_sha256": "97afae2f02d4a95e965e5f5d698c31cea1bf589d1b52122f2104c37a7ace48a3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
     }
   ]
 }

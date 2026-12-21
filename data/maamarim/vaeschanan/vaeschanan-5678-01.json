@@ -555,7 +555,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "קיצור גרפי בתיבת שהיה וכתיב מלא בתיבת מותר בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -696,7 +698,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב דברי פתיחה ופרפרזה של השאלה עם שמירת עיקר הציטוט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -756,7 +760,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הפניה קצרה לדברי רשי תוך ציטוט הדיבור המתחיל בלבד"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -791,6 +797,30 @@
           0,
           8
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:5",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "גדר שליט ושופט בשם אלקים",
+          "one_line_note_he": "מבאר את שתי המלים ברשי שחוזק ומשפט יחדיו יוצרים את הוראת שם אלקים ולשון הרבים",
+          "excerpt_he": "שליט ושופט. מפני כי לשון \"אלקים\" מלשון חוזק, כמו \"ואת אילי הארץ לקח\" (יחזקאל יז, יג), לכך פירושו שליט. והוסיף 'שופט' לומר שאין כל שליט נקרא \"אלקים\", שלא מצאנו זה רק אצל דיין, לכך כתב 'ושופט', כלומר השליט מפני כח המשפט שיש לו נקרא \"אלקים\", אבל המושל לבד לא נקרא \"אלקים\". ולפיכך הוא לשון רבים, וזה מפני שהוא משפיל ומרומם במשפט, כדכתיב (תהילים עה, ח) \"כי אלקים שופט זה ישפיל וזה ירים\", כי יש לו חלוף כחות להשפיל זה ולהרים",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רשי בהטעמה לשונית ותוכנית"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:6",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הבחנה בין שם העצם לשם התואר",
+          "one_line_note_he": "המפרש מבהיר בשם הראם ששם הויה הוא שם העצם ושם אלהים הוא שם התואר",
+          "excerpt_he": "ה' ששמו אלהים. פירוש \"ה'\" הוא שם העצם שלו, ו\"אלהים\" הוא שם התואר (כ\"ה ברא\"ם):",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מחדד ומאשר את חילוק רשי בין שמו המיוחד לבין תארו כשליט ושופט"
+        }
       ]
     },
     {
@@ -812,7 +842,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הפסוק בתיבת וגו והשמטת תחילתו וסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -898,7 +930,9 @@
       "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.481.15",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון של לשון הזוהר בעניין הייחוד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1013,7 +1047,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת לשון הפסוק להווה מתגלה תמורת ונגלה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1138,7 +1174,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הציטוט מביא את סיום המימרא שנקטע בקטע המקור המוצג"
       },
       "verification": {
         "status": "verified_exact",
@@ -1219,7 +1257,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בתוספת מילת הוא ואות הידיעה כהיום"
       },
       "verification": {
         "status": "verified_exact",
@@ -1272,7 +1312,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "כתיב אלקינו לשם כבוד וכתיב מלא בקראינו ללא שינוי נוסח"
       },
       "verification": {
         "status": "verified_exact",
@@ -1457,7 +1499,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המדרש ושינוי סגנון קל מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1528,7 +1572,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי ניסוח קל מהזיכרון והחלפת יהא בתיבת לו"
       },
       "verification": {
         "status": "verified_exact",

@@ -1526,7 +1526,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בתוספת שתי תיבות פירוש בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -1592,7 +1594,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט נאמן למקור בהבדלי קיצורים מקובלים ובהשמטת ציון פסוק ערוך"
       },
       "verification": {
         "status": "verified_exact",
@@ -1643,6 +1647,41 @@
             ]
           ]
         }
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק מילת לפרעה בכתוב",
+          "one_line_note_he": "המפרש מדייק מן התיבה לפרעה שהחרטומים אכן פתרו את החלום אלא שלא נכנס הפתרון באזניו",
+          "excerpt_he": "פתרין היו אותו גרסינן ודייק מדכתיב אין פותר אותם לפרעה וגו' שלא נכנס הפתרון באזניו:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר את גרסת המדרש ומראה את מקורה בלשון הכתוב"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:6:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון לפרעה",
+          "one_line_note_he": "מבאר את הדיוק מן התיבה לפרעה שלא נחה דעתו בפתרון החרטומים",
+          "excerpt_he": "פתרין היו אותו. דאל\"כ לפרעה למה לי. אלא לומר שלא היה קורת רוח לפרעה בפתרונם וכאילו לא פתרו כלל:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבהיר את פשט המדרש ודיוקו מן הכתוב"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:6:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם טרוף חכמת החרטומים",
+          "one_line_note_he": "מבאר שנטרפה חכמתם להגדיל את יוסף ובא אחרון שלא יטענו שהיו פותרים כמותו",
+          "excerpt_he": "וכשהקב\"ה דן את העולם כו'. וכן כאן לצורך השעה נטרפה חכמתם כדי להגדיל את יוסף וא\"ת למה סבב הי\"ת שיבא יוסף באחרונה. עז\"א שלא יאמרו אילו שאלת לנו ג\"כ היינו פותרים לך כך:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את טעם ההשגחה שמאחורי כשלון פתרונות החרטומים במדרש"
+        }
       ]
     },
     {
@@ -1664,7 +1703,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט כמעט מילולי בהקדמת הקשר ובשינוי קל של חכמי לחכמים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1921,7 +1962,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור דברי המדרש באמצעות תיבת וכו ושינויי לשון קלים נוטלן"
       },
       "verification": {
         "status": "verified_exact",
@@ -1966,7 +2009,20 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:6:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם ביאת יוסף באחרונה",
+          "one_line_note_he": "המפרש מסביר שנטרפה חכמת החרטומים כדי להגדיל את יוסף ושיבוא באחרונה למנוע טענתם",
+          "excerpt_he": "וכשהקב\"ה דן את העולם כו'. וכן כאן לצורך השעה נטרפה חכמתם כדי להגדיל את יוסף וא\"ת למה סבב הי\"ת שיבא יוסף באחרונה. עז\"א שלא יאמרו אילו שאלת לנו ג\"כ היינו פותרים לך כך:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מבאר את המשך דברי המדרש מדוע המתין יוסף להיקרא אחרון"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s04-01",
@@ -2043,7 +2099,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט משולב בביאור המאמר תוך שמירה על עיקר לשון המקור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2095,7 +2153,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה מקוצרת של לשון המדרש והשמטת פרטים מהאמצע"
       },
       "verification": {
         "status": "verified_exact",
@@ -2205,7 +2265,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "מיזוג שני לשונות במדרש וציטוט מקוצר מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2333,7 +2395,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה מהזיכרון והעברה ללשון סביל תוך דילוג על מילים אמצעיות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2513,7 +2577,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור המדרש מהזיכרון עם שינוי קל מתאמין במקום האמן"
       },
       "verification": {
         "status": "verified_exact",
@@ -2619,7 +2685,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של המטבע בתוספת תיבות קישור בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2737,7 +2805,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "השמטת אותיות החיבור בלבד בין שלוש המידות ללא שינוי במשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -2830,7 +2900,20 @@
         ]
       ],
       "angle_id": "ang-1e7fb692",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:6:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון לפרעה",
+          "one_line_note_he": "מבאר את הדיוק מן התיבה לפרעה שלא נתקבל פתרון החרטומים בדעתו",
+          "excerpt_he": "פתרין היו אותו. דאל\"כ לפרעה למה לי. אלא לומר שלא היה קורת רוח לפרעה בפתרונם וכאילו לא פתרו כלל:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבהיר את פשט המדרש ודיוקו מן הפסוק"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s08-258",
@@ -2851,7 +2934,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של לשון הזהר עם הוספת השבלים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2967,7 +3052,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מתוך הקטע תוך קיצור ביטוי בראשי תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -3023,7 +3110,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי סדר תיבות והטיה דקדוקית קלה בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3073,7 +3162,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הסבת לשון הגמרא מציווי לסיפור בגוף שלישי"
       },
       "verification": {
         "status": "verified_exact",
@@ -3133,7 +3224,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון הגמרא והשמטת תיבת כל בציטוט תמציתי מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3249,7 +3342,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום וניסוח חופשי של דברי הגמרא מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3467,7 +3562,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של לשון הפסוק המשולב בדיבור המתחיל במילת הקישור אלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -3518,7 +3615,9 @@
       "attribution_note_he": "מבואר בשער היחוד פרק כ\"א כ\"ה שעולה עד בחינת פנימית הכתר שלמעלה מהתחלקות הקווין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה מהזיכרון והשמטת תיבת בחינת עם ייחוס למקובלים"
       },
       "verification": {
         "status": "verified_paraphrase",

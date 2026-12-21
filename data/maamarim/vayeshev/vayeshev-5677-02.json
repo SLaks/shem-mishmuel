@@ -1380,7 +1380,9 @@
       "canonical_excerpt_he": "וַיֹּ֤אמֶר הָאִישׁ֙ נָסְע֣וּ מִזֶּ֔ה כִּ֤י שָׁמַ֙עְתִּי֙ אֹֽמְרִ֔ים נֵלְכָ֖ה דֹּתָ֑יְנָה וַיֵּ֤לֶךְ יוֹסֵף֙ אַחַ֣ר אֶחָ֔יו וַיִּמְצָאֵ֖ם בְּדֹתָֽן׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה לכתוב מלבד שינויי כתיב מלא וחסר בתיבות אומרים ודותינה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1469,7 +1471,65 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-cce76e1d",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:17:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביסוס דרשת רשי מלשון הפסוק",
+          "one_line_note_he": "המפרש מביא שני קשיים לשוניים בפסוק המכריחים את דברי רשי שהסיעו עצמן מן האחוה",
+          "excerpt_he": "נסעו מזה הסיעו את עצמן מן האחווה. ב\"ר דאל\"כ מאי נסעו מזה דקאמר ליה הרי הוא עצמו רואה שנסעו משם מכיון שלא היו שם ולפיכך היה שואל איפה הם רועים ועוד מאי האי דקא מהדר ליה איהו קבעי מיניה איפה הם רועים ואיהו קא מהדר ליה נסעו מזה לא הוה ליה למימר אלא שמעתי אומרים נלכה דותינה:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מחזק ומרחיב את לשון רשי בהוכחות מכתוב וממדרש"
+        },
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:17:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הגנת המדרש מול אבן עזרא",
+          "one_line_note_he": "המפרש דוחה את השגת אבן עזרא על דותינה ומבאר שנכלי דתות מוכרח לראיית הסיעו מן האחוה",
+          "excerpt_he": "לבקש לך נכלי דתות שימיתוך בהם. דאל\"כ מה ראיה מביא על שהסיעו עצמן מן האחוה ממה ששמע שהיו אומרים כו' לא כאשר חשב החכם ן' עזרא שמה שדרשו רז\"ל על נלכה דותינה לבקש לך נכלי דתות הוא ממלת דותינה ביו\"ד ולכן טען ואמר דותינה ביו\"ד גם בלא יו\"ד והמקום אחד ושמא לא כיון לטעון רק לפרש:",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "חולק על פירוש אבן עזרא המתחרה כדי להצדיק את דברי רש״י ורבותינו",
+          "disputed_phrase_he": "פירוש אבן עזרא על דותינה"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:17:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הכרח הדרשה בלשון נסעו מזה",
+          "one_line_note_he": "המפרש מבאר בשם הראם שתיבות נסעו מזה מיותרות אחר שמעתי אומרים נלכה דותינה",
+          "excerpt_he": "הסיעו עצמן מן האחוה. דאם לא כן כיון דלא שאל אותו רק איפה הם רועים הוי ליה להשיב \"שמעתי אומרים נלכה דותינה\", ולא הוי צריך לומר \"נסעו מזה\", אלא לכך אמר \"נסעו מזה\" שאמר 'הסיעו עצמן מן האחוה' (כ\"ה ברא\"ם):",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומנמק את קושיית הכתוב שממנה דרש רשי הסיעו עצמן מן האחוה"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:17:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הכרח פירוש רשי וראייתו",
+          "one_line_note_he": "מבאר מה קשה לרשי בתשובת האיש ומביא שני מקורות לפירוש מן האחוה",
+          "excerpt_he": "הסיעו עצמן מן האחוה. דקשה לרש\"י מה ענין תשובה זו על שאלתו דהא יוסף לא בקש אלא שיגיד לו איפה הם והמלאך השיב לו נסעו מזה ועוד הא יוסף נמי היה יודע שנסעו מזה כיון שלא מצאן שם לכך פירש הסיעו עצמן מן האחוה פירוש רוצין להרגך ואל תלך לשם ומנ\"ל לרש\"י לפרש כן י\"ל זה בגימ' י\"ב והכי פירושו נסעו מי\"ב ר\"ל אינם רוצין שיהיו י\"ב ורוצין להרגך ולא יהיו אלא י\"א דהיינו נסעו מזה. א\"נ הוכחת רש\"י ממלת מזה כלומר נסעו מזה שאתה אומר את אחי",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי ביישוב הקושיה ובראיות מגימטריה ומהלשון"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:17:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קשר הנתינת טעם ברשי",
+          "one_line_note_he": "המפרש מבאר מדוע נזקק רשי לפרש נכלי דתות כדי שהתיבה כי תתפקד כנתינת טעם לנסעו מן האחוה",
+          "excerpt_he": "לבקש לך נכלי דתות כו'. דק\"ל כיון שאמר לו המלאך נסעו מזה כלומר נסעו מן האחוה מאי כי שמעתי אומרים וגו' והא כל כי נתינת טעם היא והכא מאי נתינת טעם איכא ולפיכך פי' נכלי דתות איך יהרגוך:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את הבנת הזיקה ההכרחית בין שני פירושי רשי בפסוק"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-03",
@@ -1488,7 +1548,9 @@
       "canonical_excerpt_he": "נלכה דתינה. לְבַקֵּשׁ לְךָ נִכְלֵי דָתוֹת שֶׁיְּמִיתוּךָ בָהֶם. וּלְפִי פְשׁוּטוֹ שֵׁם מָקוֹם הוּא, וְאֵין מִקְרָא יוֹצֵא מִידֵי פְשׁוּטוֹ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט זהה למקור מלבד כתיב מלא במילה דותינה ופיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -1528,7 +1590,65 @@
         ]
       ],
       "angle_id": "ang-3373d1b0",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:17:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דחית השגת אבן עזרא",
+          "one_line_note_he": "מנמק את הכרח דרשת רשי ודוחה את טענת האבן עזרא שתלה אותה בכתיב היוד בלבד",
+          "excerpt_he": "לבקש לך נכלי דתות שימיתוך בהם. דאל\"כ מה ראיה מביא על שהסיעו עצמן מן האחוה ממה ששמע שהיו אומרים כו' לא כאשר חשב החכם ן' עזרא שמה שדרשו רז\"ל על נלכה דותינה לבקש לך נכלי דתות הוא ממלת דותינה ביו\"ד ולכן טען ואמר דותינה ביו\"ד גם בלא יו\"ד והמקום אחד ושמא לא כיון לטעון רק לפרש:",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מחזק את פירוש רשי וחולק על דברי האבן עזרא שהשיג על הדרשה",
+          "disputed_phrase_he": "דותינה ביו\"ד"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:17:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור הקשר הסיבתי בדברי רשי",
+          "one_line_note_he": "המפרש מסביר שלאחר פירוש נסעו מן האחוה הוצרך רשי לפרש נלכה דותינה כטעם לדבר נכלי דתות",
+          "excerpt_he": "לבקש נכלי דתות. כי אחר שצריכין למדרש \"נסעו מזה\" 'הסיעו עצמן מן האחוה', דאם לא כן למה הוצרך להשיב \"נסעו מזה\" – ואם כן מה טעם דקאמר \"כי שמעתי אומרים נלכה דותינה\", אלא כך פירושו – כי שמעתי אומרים שרוצים לבקש לך נכלי דתות, ולפיכך הסיעו עצמן מן האחוה:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומבאר את המבנה הלוגי שבין שני חלקי פירוש רשי"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:17:3",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב היחס בין שכם לדותן",
+          "one_line_note_he": "המפרש מיישב את הקושיא שרשי תלה את הקלקול בשכם ולא בדותן בכך שדותן טפלה לכרך שכם",
+          "excerpt_he": "ולפי פשוטו שם מקום. ויהיה \"דותינה\" מקום אחר זולת שכם. ואף על גב דעכשיו לא היה הקלקול בשכם אלא בדותן, ולעיל פירש (רש\"י פסוק יד) כי בשכם קלקלו והוא מקום מוכן לפורענות, ואין זה קשיא, דשכם הוא עיקר מפני שהוא כרך, ודותינה הוא טפל, ואמרינן לענין מגילה (מגילה ב ע\"ב) דכרך וכל הסמוך לה וכל הנראה עמה נדון ככרך, וקוראים את המגילה בט\"ו אם היא מוקפת חומה (שו\"ע אור\"ח סי' תרפח ס\"ב), ולפיכך דותינה הסמוכה לשכם נדון כמו שכם, ונקרא כי",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומיישב את פשוטו של רשי באמצעות דין כרך והסמוך לו"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:17:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור פירוש הסיעו עצמן",
+          "one_line_note_he": "המפרש מבאר מדוע פירש רש\"י נסעו מזה כהסעה מן האחווה ברמז למזימת ההריגה",
+          "excerpt_he": "הסיעו עצמן מן האחוה. דקשה לרש\"י מה ענין תשובה זו על שאלתו דהא יוסף לא בקש אלא שיגיד לו איפה הם והמלאך השיב לו נסעו מזה ועוד הא יוסף נמי היה יודע שנסעו מזה כיון שלא מצאן שם לכך פירש הסיעו עצמן מן האחוה פירוש רוצין להרגך ואל תלך לשם ומנ\"ל לרש\"י לפרש כן י\"ל זה בגימ' י\"ב והכי פירושו נסעו מי\"ב ר\"ל אינם רוצין שיהיו י\"ב ורוצין להרגך ולא יהיו אלא י\"א דהיינו נסעו מזה. א\"נ הוכחת רש\"י ממלת מזה כלומר נסעו מזה שאתה אומר את אחי",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רש\"י בפסוק זה בראיית הגימטריה ודיוק לשון מזה"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:17:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב נתינת הטעם בכתוב",
+          "one_line_note_he": "המפרש מבאר שללא פירוש נכלי דתות אין מלת כי משמשת נתינת טעם לנסעו מן האחוה",
+          "excerpt_he": "לבקש לך נכלי דתות כו'. דק\"ל כיון שאמר לו המלאך נסעו מזה כלומר נסעו מן האחוה מאי כי שמעתי אומרים וגו' והא כל כי נתינת טעם היא והכא מאי נתינת טעם איכא ולפיכך פי' נכלי דתות איך יהרגוך:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף הנמקה תחבירית לפירושו של רש״י"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-04",
@@ -1547,7 +1667,9 @@
       "canonical_excerpt_he": "נָסְעוּ מִזֶּה הִסִּיעוּ עַצְמָן מִן הָאַחְוָה. \"נֵלְכָה דֹּתָיְנָה\", לְבַקֵּשׁ לְךָ נִכְלֵי דָתוֹת שֶׁיְּמִיתוּךָ בָהֶם. וּלְפִי פְּשׁוּטוֹ שֵׁם מָקוֹם הוּא, וְאֵין מִקְרָא יוֹצֵא מִידֵי פְשׁוּטוֹ, לְשׁוֹן ר' שְׁלֹמֹה. וְאֵין הַכַּוָּנָה לְרַבּוֹתֵינוּ שֶׁיְּפָרֵשׁ לוֹ הָאִישׁ נָסְעוּ מִזֶּה מִן הָאַחְוָה וְהָלְכוּ לְעוֹרֵר עָלֶיךָ דִּינִין וְתַרְעוֹמוֹת, שֶׁאִם כֵּן הָיָה נִמְנָע לָלֶכֶת וְלֹא הָיָה מְסַכֵּן בְּעַצְמוֹ....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור דברי הרמבן באמצעות תיבת וכו וראשי תיבות מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1606,7 +1728,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר ומעובד של דברי המדרש מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1664,7 +1788,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של דברי המקור על ההבדל בין זה לכה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1719,7 +1845,9 @@
       "canonical_excerpt_he": "תַּנְיָא, רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב אוֹמֵר: שָׁמַעְתִּי שֶׁבֵּית דִּין מַכִּין וְעוֹנְשִׁין שֶׁלֹּא מִן הַתּוֹרָה, וְלֹא לַעֲבוֹר עַל דִּבְרֵי תוֹרָה, אֶלָּא כְּדֵי לַעֲשׂוֹת סְיָיג לַתּוֹרָה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ופרפרזה של דברי הגמרא מהזיכרון תוך שמירת עיקר הדין"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1780,7 +1908,9 @@
       "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הציטוט תואם למקור למעט כתיב מלא והשמטת אות שימוש"
       },
       "verification": {
         "status": "verified_exact",
@@ -1837,7 +1967,9 @@
       "canonical_excerpt_he": "...אֹמֵר. (בראשית לז, ז): וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים, אַתֶּם כּוֹנְסִין פֵּרוֹת, וַאֲנִי כּוֹנֵס פֵּרוֹת, שֶׁלָּכֶם רְקֵיבִים וְשֶׁלִּי עוֹמְדִין. (בראשית לז, ז): וְהִנֵּה קָמָה אֲלֻמָּתִי וְגַם נִצָּבָה, רַבִּי לֵוִי וְרַבִּי אַחָא, רַבִּי לֵוִי אָמַר עֲתִידִין אַתֶּם לַעֲשׂוֹת אֱלִילִים אִלְמִים לִפְנֵי עֲגָלָיו שֶׁל יָרָבְעָם וְלֵאמֹר (שמות לב, ד): אֵלֶּה אֱלֹהֶיךָ יִשְׂרָאֵל. אָמַר רַב אַחָא עֲתִידִים אַתֶּם לְהַעֲלִים עָלַי דְבָרִים לִפְנֵי אַבָּא לוֹמַר (בראשית לז, לג): חַיָּה רָעָה אֲכָלָתְהוּ, וּמַאן קָאֵים לֵיהּ מִשְׁתִּיקוּתָא...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חופשי מהזיכרון המחליף את הביטוי ושלי עומדין בביטוי ושלי אינו מרקבת"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1892,7 +2024,9 @@
       "canonical_excerpt_he": "...וְהָלְכוּ לְעוֹרֵר עָלֶיךָ דִּינִין וְתַרְעוֹמוֹת, שֶׁאִם כֵּן הָיָה נִמְנָע לָלֶכֶת וְלֹא הָיָה מְסַכֵּן בְּעַצְמוֹ. אֲבָל הַכַּוָּנָה לָהֶם כִּי הָאִישׁ גַּבְרִיאֵל אֲשֶׁר הִגִּיד לוֹ הִגִּיד אֱמֶת, וְאָמַר לָשׁוֹן מְשַׁמֵּשׁ לִשְׁנֵי פָּנִים וּשְׁנֵיהֶם אֱמֶת, וְהוּא לֹא הֵבִין הַנִּסְתָּר בּוֹ וְהָלַךְ אַחַר הַנִּגְלֶה מִמֶּנּוּ, וַיֵּלֶךְ אַחַר אֶחָיו וַיִּמְצָאֵם בְּדֹתָן כַּאֲשֶׁר אָמַר לוֹ. וְדָרְשׁוּ זֶה מִפְּנֵי שֶׁהָאִישׁ הַזֶּה הוּא מַלְאָךְ, וְאִם כֵּן יוֹדֵעַ הוּא אָנָה הֵם, וְלָמָּה לֹא אָמַר הִנָּם בְּדוֹתָן וְאָמַר כְּמִסְתַּפֵּק...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי אות שימוש וקיצור תיבת היה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1947,7 +2081,9 @@
       "canonical_excerpt_he": "שׁוֹמֵ֣ר מִצְוָ֔ה לֹ֥א יֵדַ֖ע דָּבָ֣ר רָ֑ע וְעֵ֣ת וּמִשְׁפָּ֔ט יֵדַ֖ע לֵ֥ב חָכָֽם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בתוספת מראה מקום קהלת ח ה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2063,7 +2199,9 @@
       "canonical_excerpt_he": "כִּ֣י אֶת־כׇּל־זֶ֞ה נָתַ֤תִּי אֶל־לִבִּי֙ וְלָב֣וּר אֶת־כׇּל־זֶ֔ה אֲשֶׁ֨ר הַצַּדִּיקִ֧ים וְהַחֲכָמִ֛ים וַעֲבָדֵיהֶ֖ם בְּיַ֣ד הָאֱלֹהִ֑ים גַּֽם־אַהֲבָ֣ה גַם־שִׂנְאָ֗ה אֵ֤ין יוֹדֵ֙עַ֙ הָֽאָדָ֔ם הַכֹּ֖ל לִפְנֵיהֶֽם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק למעט כתיב האלקים וציון המראה מקום"
       },
       "verification": {
         "status": "verified_exact",
@@ -2170,7 +2308,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ט\"ס בדפוס: תלעומות חכמה, וצ\"ל: תַּעֲלוּמוֹת חָכְמָה"
+        "girsa_variant_note_he": "ציטוט מקוצר ומשולב בפרפרזה והמשך תוכן מהמקור",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2288,7 +2427,9 @@
       "canonical_excerpt_he": "וַיֵּשְׁבוּ לֶאֱכָל לֶחֶם (בראשית לז, כה), אָמַר רַבִּי אַחְוָה בַּר זְעֵירָא עֲבֵרָתָן שֶׁל שְׁבָטִים זְכוּרָה הִיא לְעוֹלָם, תִּקְוָה הִיא לָעוֹלָם. וַיֵּשְׁבוּ לֶאֱכָל לֶחֶם, מַאֲכִיל לֶחֶם לְכָל בָּאֵי הָעוֹלָם. (בראשית לז, כה): וַיִּשְׂאוּ עֵינֵיהֶם וַיִּרְאוּ, אָמַר רַבִּי אַבָּא בַּר כַּהֲנָא וַהֲלֹא אֵין דַּרְכָּן שֶׁל יִשְׁמְעֵאלִים לִהְיוֹת טְעוּנִים אֶלָּא עוֹרוֹת וְעִטְּרָן, אֶלָּא רְאֵה מַה זִּמֵּן הַקָּדוֹשׁ בָּרוּךְ הוּא לְאוֹתוֹ צַדִּיק בְּאוֹתָהּ שָׁעָה, שַׂקִּים מְלֵאִים בְּשָׂמִים כְּדֵי שֶׁתְּהֵא הָרוּחַ מְנַשֶּׁבֶת בָּהֶם מִפְּנֵי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "מיזוג וקיצור דברי המדרש מהזיכרון למשפט אחד תוך שימור הרעיון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2358,7 +2499,9 @@
       "canonical_excerpt_he": "רִבִּי שִׁמְעוֹן אָמַר, עַד לָא אֵירַע לְיוֹסֵף הַהוּא עוֹבָדָא, לָא אִקְרֵי צַדִּיק. כֵּיוָן דְּנָטַר הַהוּא בְּרִית קַיָּימָא, אִקְרֵי צַדִּיק. וְהַהוּא דַּרְגָּא דִּבְרִית קַדִּישָׁא אִתְעַטַּר בַּהֲדֵיהּ, וּמַאי דְּהֲוָה (עביד) בַּבּוֹר בְּקַדְמִיתָא, אִסְתַּלַּק בַּהֲדֵיהּ, וּכְתִיב וַיְרִיצֻהוּ מִן הַבּוֹר. אִסְתַּלַּק מִן דָּא, וְאִתְעַטַּר בִּבְאֵר מַיִם חַיִּים.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה כללית המתרגמת ומקצרת את לשון הזוהר מהמקור הארמי"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2525,7 +2668,9 @@
       "canonical_excerpt_he": "...לָכֶם הַשַּׁבָּת, מַאי שַׁבָּת. יוֹמָא דְּבֵיהּ נַיְיחִין שְׁאַר יוֹמִין, וְהוּא כְּלָלָא דְּכָל אִינּוּן שִׁיתָא אַחֲרָנִין, וּמִנֵּיהּ מִתְבָּרְכִין. רִבִּי יֵיסָא אָמַר, וְכֵן נָמֵי כְּנֶסֶת יִשְׂרָאֵל אִקְרֵי שַׁבָּת, בְּגִין דְּאִיהִי בַּת זוּגוֹ, וְדָא הִיא כַּלָּה. דִּכְתִּיב (שמות ל״א:י״ד) וּשְׁמַרְתֶּם אֶת הַשַּׁבָּת כִּי קֹדֶשׁ הִיא לָכֶם. לָכֶם וְלָא לִשְׁאַר עַמִּין, הֲדָא הוּא דִכְתִיב, (שמות ל״א:י״ד) בֵּינִי וּבֵין בְּנֵי יִשְׂרָאֵל. וְדָא הִיא אַחֲסָנַת יְרוּתַת עָלְמִין לְיִשְׂרָאֵל. וְעַל דָּא, כְּתִיב (ישעיהו נ״ח:י״ג) אִם תָּשִׁיב...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון הממזג את לשון הזוהר בשינוי סדר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2644,7 +2789,9 @@
         "diyuk_span": [
           28,
           76
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הפסוק פרט לכתיב מלא בתיבת אותו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2707,7 +2854,9 @@
         "diyuk_span": [
           133,
           161
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות המדרש ללא כל שינוי"
       },
       "verification": {
         "status": "verified_exact",
@@ -2743,6 +2892,19 @@
           133,
           173
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:2",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור מידותיו של מקום",
+          "one_line_note_he": "המפרש מבאר שהכינוי זה רומז לקב״ה שדרכיו חסד וחמלה והאחים נהגו בהפך",
+          "excerpt_he": "מדותיו של הקב\"ה. שנקרא זה כד\"א זה אלי ואנוהו ומדותיו הם דרכי חסד וחמלה והם נהגו עמו בהפך זה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את דרשת המדרש בראיה מן הכתוב ובביאור אופי המידות"
+        }
       ]
     },
     {
@@ -2762,7 +2924,9 @@
       "canonical_excerpt_he": "ושחד לא תקח. אֲפִלּוּ לִשְׁפֹּט אֱמֶת, וְכָל שֶׁכֵּן כְּדֵי לְהַטּוֹת אֶת הַדִּין, שֶׁהֲרֵי לְהַטּוֹת אֶת הַדִּין נֶאֱמַר כְּבָר (דברים ט\"ז) לֹא תַטֶּה מִשְׁפָּט (כתובות ק\"ה):",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה של פתיחת דברי רשי המבארת לא תקח כלשון שוחד אסור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2821,7 +2985,9 @@
       "canonical_excerpt_he": "וְשָֽׁפְטוּ֙ הָֽעֵדָ֔ה בֵּ֚ין הַמַּכֶּ֔ה וּבֵ֖ין גֹּאֵ֣ל הַדָּ֑ם עַ֥ל הַמִּשְׁפָּטִ֖ים הָאֵֽלֶּה׃ וְהִצִּ֨ילוּ הָעֵדָ֜ה אֶת־הָרֹצֵ֗חַ מִיַּד֮ גֹּאֵ֣ל הַדָּם֒ וְהֵשִׁ֤יבוּ אֹתוֹ֙ הָֽעֵדָ֔ה אֶל־עִ֥יר מִקְלָט֖וֹ אֲשֶׁר־נָ֣ס שָׁ֑מָּה וְיָ֣שַׁב בָּ֗הּ עַד־מוֹת֙ הַכֹּהֵ֣ן הַגָּדֹ֔ל אֲשֶׁר־מָשַׁ֥ח אֹת֖וֹ בְּשֶׁ֥מֶן הַקֹּֽדֶשׁ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וצירוף שני קטעים מן הפסוק מהזיכרון תוך דילוג על תיבות הביניים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2944,7 +3110,9 @@
         "diyuk_span": [
           74,
           117
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל כתיב מלא וחסר בלבד בתיבת כתונת"
       },
       "verification": {
         "status": "verified_exact",
@@ -3031,7 +3199,44 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-f1ccd8b9",
-      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם"
+      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:23:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ראיית החלוק מכתנות הכהנים",
+          "one_line_note_he": "המפרש מוכיח כרשי שכתונת היא חלוק מכתנות הכהנים ומיישב את הקושיה מכתונת הפסים של תמר",
+          "excerpt_he": "את כתנתו זה חלוק. וראיה מכתנות הכהנים. אבל מכתונת תמר דכתיב בה ועליה כתונת פסים כי כן תלבשנה בנות המלך הבתולות מעילים דמשמע שהכתונת הוא המעיל. לא קשיא דשמא מנהג בנות המלך הבתולות ללבוש כדמות החלוק מלמעלה במקום מעיל:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בראיה ובתשובה להשגה מכתוב מקביל"
+        },
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:23:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ערעור על פירוש שתי כתנות",
+          "one_line_note_he": "המפרש מקשה על התיבה אשר עליו ודוחה את ההבנה שלבש יוסף שני בגדי כתונת נפרדים",
+          "excerpt_he": "את כתונת הפסים הוא שהוסיף לו אביו. כלומר לקחו נקמתם והפשיטוה ממנו דאם לא כן לא היה צריך לכתוב אלא ויפשיטו את יוסף את כתנתו מת\"ל את כתונת הפסים אבל לא ידעתי מה יעשו במלת אשר עליו שהיה די לומר את כתונת הפסים להורות על נטילת נקמתם ממנו הא ליכא למימר ששני כתנות היו לו אחת לחלוק ואחת למעיל ולפיכך כתב את כתונת הפסים אשר עליו להבדילה מהאחר' שהיא החלוק שהרי הכתונת בכל מקום הוא החלוק הדבק בבשרו כדלעיל לא המעיל אשר עליו ועוד",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "חולק על החילוק בין חלוק לכתונת פסים כשני בגדים נפרדים",
+          "disputed_phrase_he": "את כתנתו זה חלוק"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:23:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מחלוקת על שני כתונות",
+          "one_line_note_he": "חולק על הראם וסובר שהיו שני כתונות והאחים הפשיטו את שניהם כאחד",
+          "excerpt_he": "היא שהוסיף לו אביו יותר על אחיו. פירש הרא\"ם שהכל אחד הוא שלא היה עליו אלא כתונת אחד של פסים וכך אמר הכתוב את כתנתו ואיזה זה כתונת הפסים שעליו דאין לומר שהיה לו שני כתונות זה על גב זה דאין נקרא כתונת אלא זה שעל גבי בשרו. אבל לא נראה לי אלא שהיו לו שני כתונות זה על גב זה אחד על גבי בשרו משום הזיעה שלא יקלקל את כתונת הפסים. והם הפשיטו שניהם כאחד שהיו אוחזין בתחתונה והיו מפשיטים כאחד ולכך אמר אשר עליו רוצה לומר הכתונת",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "דוחה את פירוש הראם הממעט לבגד אחד ומבסס את שיטת רשי בשני בגדים",
+          "disputed_phrase_he": "דאין לומר שהיה לו שני כתונות זה על גב זה"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-03",
@@ -3105,7 +3310,9 @@
       "canonical_excerpt_he": "...ובטרם תצא מרחם. שבעון זה נתגלגלו הגליות ונתנגפו רגליהם. ובטרם תצא מדחם כדאיתא במדרש שנולד יוסף מהול: {כג} כתנתו. ב' במסורה הכא ואידך קרוע את כתנתו. גבי שאול לומר שגם בכאן קרעו כתנתו מעליו למהר הדבר: {כד} ויקחהו. כתיב חסר וי''ו שלא לקחו אלא אחד והוא שמעון ועל כן ויקח מאתם את שמעון: רק. ב' במסורה הכא ואידך כי לא דבר רק הוא. שלא היה הבור ריקן שהרי היו בו נחשים ועקרבים מים אין בו אבל יש בו נחשים ועקרבים ועוד גמרינן אין בו מים דהכא ממאי דכתיב נחש שרף ועקרב וצמאון אשר אין מים: {כו} מה בצע. ב' במסורה הכא ואידך מה בצע בדמי. וזהו מה בצע בדמי אם אהרוג את אחי: {כח}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קלה של דברי בעל הטורים עם תוספת מילת הקישור את"
       },
       "verification": {
         "status": "verified_exact",
@@ -3162,7 +3369,9 @@
       "canonical_excerpt_he": "ואמר מי שיוכל למנוע עצמו מארבע. ניצל מארבע. נמנע מארבע. המהירות והעקשות. והגאוה. והעצלות. כי פרי המהירות חרטה. ופרי העקשות העזות. ופרי הגאוה השנאה. ופרי העצלות הכשלון:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "השמטת ה הידיעה מתיבת מהירות בלבד ללא שינוי משמעות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3218,7 +3427,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק כתוב \"אשר ראינו צרת נפשו\" ללא המילה \"את\" שהובאה בשם משמואל."
+        "girsa_variant_note_he": "תוספת תיבת את בתוך הפסוק בציטוט מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -3275,7 +3485,9 @@
       "canonical_excerpt_he": "...החקירה במצוה שאם ישהה מלעשותה יהיה בה הכשר ויתרון אם יש בזה הכלל מצוה הבאה לידך אל תחמיצנה. והבאתי בחיבורי הע״ש סימן קנ״ד אות א׳ חבל הפוסקים בשו״ת ובאחרונים ז״ל בזה. ולמ״ד דמצוה להקדים יותר ודאי ניחא שהיו חכמי לב הזריזין ומקדימין ואפי׳ למ״ד דיותר טוב להשהות ולעשות מן המובחר אינו אלא במצוה אחת שבשהוי יעשנה מן המובחר. אבל כאן שיש לפנינו שתי מצות ודאי יש להזדרז להקודמת. ומכש״כ לפי סברת הגמ׳ יומא דל״ג א׳ דמכשיר עדיף להקדים. וכן במעשה המשכן ותכליתו לא היו הכלים משמשין בלא הכשר מחיצות של המשכן. ולא דמי לבהמ״ק שאמר ר׳ יהושע שמעתי שמקריבין אע״פ שאין בית....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון קל מהזיכרון בתיבת שבא במקום הבאה בלשון המאמר"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -3345,7 +3557,9 @@
       "canonical_excerpt_he": "יִרְאֶה אָדָם עַצְמוֹ כְּאִילּוּ חֶצְיוֹ חַיָּיב וְחֶצְיוֹ זַכַּאי. עָשָׂה מִצְוָה אַחַת – אַשְׁרָיו, שֶׁהִכְרִיעַ עַצְמוֹ לְכַף זְכוּת, עָבַר עֲבֵירָה אַחַת – אוֹי לוֹ, שֶׁהִכְרִיעַ אֶת עַצְמוֹ לְכַף חוֹבָה, שֶׁנֶּאֱמַר: ״וְחוֹטֶא אֶחָד יְאַבֵּד טוֹבָה הַרְבֵּה״ – בִּשְׁבִיל חֵטְא יְחִידִי שֶׁחָטָא אוֹבֵד מִמֶּנּוּ טוֹבוֹת הַרְבֵּה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה של לשון המקור והתאמתה לסגנון המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3544,5 +3758,20 @@
       "one_line_note_he": "עיין ברמב״ם הלכות סנהדרין ה ג בגדרי עדה שופטת ועדה מצלת לאיזון מוחלט בדיני נפשות."
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מהלכה לחסידות: דין סנהדרין ודיני נפשות במשפט השבטים ביוסף",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "רמב\"ם, הלכות סנהדרין והעונשין המסורין להם ה׳:ג׳",
+          "target_he": "הרמב״ם בהלכות סנהדרין פוסק את הלימוד מהכתובים ושפטו העדה והצילו העדה שמחייבים בבית דין של דיני נפשות עשרה המזכים מול עשרה המחייבים כדי שלא יהיה הדין שקול לרעה. מקור הלכתי זה מאיר",
+          "seg_index": 4,
+          "anchor_text_he": "ושפטו העדה והצילו העדה"
+        }
+      ]
+    }
+  ]
 }

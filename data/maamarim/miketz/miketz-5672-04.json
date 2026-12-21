@@ -617,7 +617,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח מחודש של המימרא להתאמה להקשר המאמר ושמירת הפסוק"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -673,7 +675,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק בתוספת מילת קישור מן המאמר בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -710,7 +714,20 @@
         ]
       ],
       "angle_id": "ang-7e392080",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 79:1:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חשבון שנות יעקב ודרשת ולא תחטא",
+          "one_line_note_he": "המפרש מסביר כיצד נלמד מן הפסוק ופקדת נוך ולא תחטא שיעקב לא ראה קרי עד שנתו השמונים וארבע",
+          "excerpt_he": "בן פ\"ד שנה היה כו'. שהרי בן פ\"ד שנה היה כשנשא את לאה כדלעיל פ\"ע וראובן הי' כחו וראשית אונו. וקדריש הכא בהא ופקדת נוך ולא תחטא שפקד את אשתו מבלי שחטא קודם בראיית קרי. ואין זה מענין הצרות דפתח בהו קרא אלא איידי דמיירי במעלות יעקב סיפר שבחו. וכן וידעת כי רב זרעך. ושבע הצרות הן הרעב ומלחמת לבן על עסקי נפשות. וצרות עשו ואלופיו. וביאת לבן על עסקי ממון. וחיה רעה הרי ה'. ומעשה ראובן הרי ששה. ומעשה יהודה הרי ז' (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המדרש בראיית החשבון משעת נישואי לאה ובחיבורו לכתובים באיוב"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s02-02",

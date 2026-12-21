@@ -1218,7 +1218,9 @@
       "canonical_excerpt_he": "אֵ֚לֶּה הָֽעֵדֹ֔ת וְהַֽחֻקִּ֖ים וְהַמִּשְׁפָּטִ֑ים אֲשֶׁ֨ר דִּבֶּ֤ר מֹשֶׁה֙ אֶל־בְּנֵ֣י יִשְׂרָאֵ֔ל בְּצֵאתָ֖ם מִמִּצְרָֽיִם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "כתיב מלא והשמטת אותיות הידיעה מן המילים שבפסוק"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1560,7 +1562,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק בנוסח המקרא הנוסח הוא 'דבר אתה עמנו ונשמעה', בתוספת המילה 'עמנו'."
+        "girsa_variant_note_he": "ציטוט מקוצר של הפסוק מהזיכרון תוך השמטת תיבת עמנו שבאמצעו",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1718,7 +1721,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בתיבות וכו תוך דילוג על פסוקים ופרטים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1780,6 +1785,30 @@
           512,
           550
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Shir HaShirim Rabbah 1:2:4:3",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור הדרשה ליצר הרע",
+          "one_line_note_he": "המפרש מביא את הדרשה על אל זר בתוך גופו של אדם כבסיס לעקירת יצר הרע בדיבר לא יהיה לך",
+          "excerpt_he": "נעקר יצר הרע כו'. שדרשו ז\"ל לא יהיה בך אל זר איזהו אל זר שהוא בתוך גופו של אדם הוי אומר זה יצר הרע:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המדרש בצירוף אסמכתא נוספת מדברי חזל"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Shir HaShirim Rabbah 1:2:4:1",
+          "display_he": "עץ יוסף / ענף יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הקבלת עשה ולא תעשה",
+          "one_line_note_he": "מבאר בשם הגרא כי אנכי כולל מצות עשה ונקבעה תורה ולא יהיה לך עוקר יצר הרע",
+          "excerpt_he": "בשעה ששמעו כו'. ולקמן אמר בשעה ששמעו ישראל לא יהיה לך נעקר מלבם יצר הרע כו', כי שתי דברות הראשונות הם כלל התורה והמצות, ואנכי כולל כל מצות עשה, ולא יהיה לך כולל מצות לא תעשה, ולכן מחמת אנכי נקבע התורה בלבם והוא חלק העשה, ומחמת לא יהיה לך פסקה היצר הרע והוא חלק הלא תעשה (הגר\"א):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומאחד את שתי דעות האמוראים המובאות במאמר ליסוד אחד"
+        }
       ]
     },
     {
@@ -1859,7 +1888,9 @@
       "canonical_excerpt_he": "...מִשּׁוּם חִילְפָא בַּר אַגְרָא שֶׁאָמַר מִשּׁוּם רַבִּי יוֹחָנָן בֶּן נוּרִי: הַמְקָרֵע בְּגָדָיו בַּחֲמָתוֹ, וְהַמְשַׁבֵּר כֵּלָיו בַּחֲמָתוֹ, וְהַמְפַזֵּר מְעוֹתָיו בַּחֲמָתוֹ, יְהֵא בְּעֵינֶיךָ כְּעוֹבֵד עֲבוֹדָה זָרָה. שֶׁכָּךְ אוּמָּנוּתוֹ שֶׁל יֵצֶר הָרָע: הַיּוֹם אוֹמֵר לוֹ עֲשֵׂה כָּךְ, וּלְמָחָר אוֹמֵר לוֹ עֲשֵׂה כָּךְ, עַד שֶׁאוֹמֵר לוֹ עֲבוֹד עֲבוֹדָה זָרָה וְהוֹלֵךְ וְעוֹבֵד. אָמַר רַבִּי אָבִין: מַאי קְרָאָה — ״לֹא יִהְיֶה בְךָ אֵל זָר וְלֹא תִשְׁתַּחֲוֶה לְאֵל נֵכָר״, אֵיזֶהוּ אֵל זָר שֶׁיֵּשׁ בְּגוּפוֹ שֶׁל אָדָם? הֱוֵי אוֹמֵר, זֶה יֵצֶר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח קל שבגופו במקום שיש בגופו וקיצור בראשי תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -1914,7 +1945,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר יְהֹוָ֔ה אַתָּ֥ה חַ֙סְתָּ֙ עַל־הַקִּ֣יקָי֔וֹן אֲשֶׁ֛ר לֹא־עָמַ֥לְתָּ בּ֖וֹ וְלֹ֣א גִדַּלְתּ֑וֹ שֶׁבִּן־לַ֥יְלָה הָיָ֖ה וּבִן־לַ֥יְלָה אָבָֽד׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון עם חילוף כתיב בין לילה במקום בן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2024,7 +2057,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי קל מלשון יחידה שהחשיכה ללשון רבים החשיכו להתאמת המשפט"
       },
       "verification": {
         "status": "verified_exact",
@@ -2079,7 +2114,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במדרש הגירסא \"כתבו על קרן השור שאין לישראל חלק באלהי ישראל\", ובשם משמואל נדפס \"כחבו\" (טעות דפוס מ\"כתבו\") ונאמר \"שאין לכם חלק\" במקום \"שאין לישראל חלק\"."
+        "girsa_variant_note_he": "חילוף גרסה במדרש באלקי ישראל במקום לעולם הבא וכתיב כחבו",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2304,7 +2340,9 @@
       "canonical_excerpt_he": "כָּל הַמְקַבֵּל שֶׁבַע מִצְוֹת וְנִזְהָר לַעֲשׂוֹתָן הֲרֵי זֶה מֵחֲסִידֵי אֻמּוֹת הָעוֹלָם. וְיֵשׁ לוֹ חֵלֶק לָעוֹלָם הַבָּא. וְהוּא שֶׁיְּקַבֵּל אוֹתָן וְיַעֲשֶׂה אוֹתָן מִפְּנֵי שֶׁצִּוָּה בָּהֶן הַקָּדוֹשׁ בָּרוּךְ הוּא בַּתּוֹרָה וְהוֹדִיעָנוּ עַל יְדֵי משֶׁה רַבֵּנוּ שֶׁבְּנֵי נֹחַ מִקֹּדֶם נִצְטַוּוּ בָּהֶן. אֲבָל אִם עֲשָׂאָן מִפְּנֵי הֶכְרֵעַ הַדַּעַת אֵין זֶה גֵּר תּוֹשָׁב וְאֵינוֹ מֵחֲסִידֵי אֻמּוֹת הָעוֹלָם וְלֹא מֵחַכְמֵיהֶם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של דברי הרמבם מהזיכרון תוך שמירת ההבחנה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2420,7 +2458,9 @@
       "canonical_excerpt_he": "...מִשּׁוּם חִילְפָא בַּר אַגְרָא שֶׁאָמַר מִשּׁוּם רַבִּי יוֹחָנָן בֶּן נוּרִי: הַמְקָרֵע בְּגָדָיו בַּחֲמָתוֹ, וְהַמְשַׁבֵּר כֵּלָיו בַּחֲמָתוֹ, וְהַמְפַזֵּר מְעוֹתָיו בַּחֲמָתוֹ, יְהֵא בְּעֵינֶיךָ כְּעוֹבֵד עֲבוֹדָה זָרָה. שֶׁכָּךְ אוּמָּנוּתוֹ שֶׁל יֵצֶר הָרָע: הַיּוֹם אוֹמֵר לוֹ עֲשֵׂה כָּךְ, וּלְמָחָר אוֹמֵר לוֹ עֲשֵׂה כָּךְ, עַד שֶׁאוֹמֵר לוֹ עֲבוֹד עֲבוֹדָה זָרָה וְהוֹלֵךְ וְעוֹבֵד. אָמַר רַבִּי אָבִין: מַאי קְרָאָה — ״לֹא יִהְיֶה בְךָ אֵל זָר וְלֹא תִשְׁתַּחֲוֶה לְאֵל נֵכָר״, אֵיזֶהוּ אֵל זָר שֶׁיֵּשׁ בְּגוּפוֹ שֶׁל אָדָם? הֱוֵי אוֹמֵר, זֶה יֵצֶר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור טבעי מהזיכרון והמרת שיש בגופו בתיבת שבגופו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2480,7 +2520,9 @@
         "diyuk_span": [
           69,
           110
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה לנוסח התפילה למעט השמטת וו פותחת וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2584,7 +2626,9 @@
       "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי קל בכינוי ובהשמטת אות שימוש"
       },
       "verification": {
         "status": "verified_exact",
@@ -2695,7 +2739,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום פרפרסטי מהזיכרון של דברי ההלכה בענין מגילת תענית ופרסום הנס"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2875,7 +2921,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל: 'שנתעטף הקב\"ה כבשלמה והבהוק זיו', ובמדרש: 'שנתעטף בה הקב\"ה כשלמה והבהיק זיו הדרו'."
+        "girsa_variant_note_he": "קיצור הציטוט מהזיכרון בדילוג תיבות ביניים ובקיצור מקרא שנאמר",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2926,6 +2973,30 @@
           254,
           278
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 3:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מהות האור הגנוז",
+          "one_line_note_he": "מבאר שאין מדובר באור המאורות אלא באור הראשון הגנוז לצדיקים שנברא בהויה חדשה",
+          "excerpt_he": "מהיכן נבראת האורה האור הזה אינו אור המאורות הנזכר ברביעי. אלא אור הנברא תחלה לכל הדברים כדלעיל סי' א'. והוא אור הגנוז לצדיקים כדאי' לקמן פי\"א. על כן שאל מהיכן נבראת האורה. דליכא למימר דהיא מאור העליון. איך יאמר יהי אור. שיורה על הויה חדשה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בהבחנה בין האור הראשון לאור המאורות"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 3:4:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מהות האור הקדמון והאצלתו",
+          "one_line_note_he": "מבאר שהאורה הנבראת אינה חומרית אלא מושפעת מאתו יתברך ונחשבת כהתהוות חדשה",
+          "excerpt_he": "א\"ל מלמד פי' מאמרו יהי אור מלמד שנתעטף כו'. וכן צריך להיות מלמד שנתעטף הקב\"ה כשלמה והבהיק זיו הדרו מסוף העולם ועד סופו. וכן גרס העקידה. והכי גרסינן בשוח\"ט כיצד ברא הקב\"ה את האורה. א\"ל נתעטף בטלית לבנה והבהיק את העולם באורו. ור\"ל שהשיבו שאורה זו אינה נתפסת בחומר. אלא מושפעת מאתו יתב'. ועל ידי שלא היה אותה האורה בעצמיות אור העליון. כי אם כדבר מתהוה מחדש כתיב יהי אור. שזה יתייחס בצד מה להויה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בביאור מהות עיטוף האור ומאשר הנוסח לפי העקידה"
+        }
       ]
     },
     {
@@ -3056,7 +3127,9 @@
       "canonical_excerpt_he": "הפעם אודה. שֶׁנָּטַלְתִּי יוֹתֵר מֵחֶלְקִי, מֵעַתָּה יֵשׁ לִי לְהוֹדוֹת:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח מחודש מהזיכרון בתיבת כאלו במקום האות ש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3162,7 +3235,9 @@
       "canonical_excerpt_he": "...כְּשֶׁעָמְ֒דָה מַלְכוּת יָוָן הָרְ֒שָׁעָה עַל־עַמְּ֒ךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶֽךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור תפילת על הנסים בגוף שלישי מהזיכרון עם שמירת נוסח הסיום"
       },
       "verification": {
         "status": "verified_exact",

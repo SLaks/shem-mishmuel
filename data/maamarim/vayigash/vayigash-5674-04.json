@@ -265,7 +265,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדרשי מהזיכרון תוך השמטת תיבת בראשית לקיצור הלשון"
       },
       "verification": {
         "status": "verified_exact",
@@ -431,5 +433,20 @@
       "one_line_note_he": "המלבי״ם מפרש את תיבת הוא בתורת כהנים הממעטת את שבת מעינוי האכילה ומבדילה בין שביתת מלאכה לשביתת הגוף"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "שביתת מלאכה ושביתת הגוף במיעוט עינוי בשבת",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "מלבי\"ם על ויקרא, אחרי מות ע״ח:א׳",
+          "target_he": "המלבי״ם מפרש את תיבת הוא בתורת כהנים הממעטת את שבת מעינוי האכילה ומבדילה בין שביתת מלאכה לשביתת הגוף.",
+          "seg_index": 1,
+          "anchor_text_he": "אין שבת אסור בכולם"
+        }
+      ]
+    }
+  ]
 }

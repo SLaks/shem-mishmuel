@@ -1502,7 +1502,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על אמצע משל המדרש באמצעות תיבת וכו תוך שמירת הענין"
       },
       "verification": {
         "status": "verified_exact",
@@ -1608,7 +1610,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על אמצע מאמר הזוהר באמצעות תיבת וכו והמשך ואיש"
       },
       "verification": {
         "status": "verified_exact",
@@ -1725,7 +1729,9 @@
         "diyuk_span": [
           14,
           46
-        ]
+        ],
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "הצמדת פירוש דרשני אל תיבות הפסוק להסבתו אל יהודה ויוסף"
       },
       "verification": {
         "status": "verified_exact",
@@ -1789,7 +1795,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט תחילת הפסוק בכתיב מלא בצרוף דרשת חזל עליו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2156,7 +2164,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת מילת הקישור אשר בתחילת הציטוט וכתיב מלא בתיבת יבואו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2214,7 +2224,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של ראשית המאמר מן המדרש ללא שינוי מילים"
       },
       "verification": {
         "status": "verified_exact",
@@ -2264,7 +2276,55 @@
         ]
       ],
       "angle_id": "ang-a4df5e2b",
-      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:5:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיה על קריאת רשי בפסוק",
+          "one_line_note_he": "המפרש מקשה על הנחת רשי שהיה יוסף בכלל שבעים ועל מה ששאל מה בא ללמדנו",
+          "excerpt_he": "והלא הוא ובניו היו בכלל שבעים. פירוש ואיך כתב שבעים נפש ויוסף דמשמע שהיה חוץ מהע' דאם לא כן שבעים נפש עם יוסף מיבעי ליה. אך קשה דמהכא משמע דסבירא ליה ויוסף היה במצרים ויוסף שהיה במצרים וחסר שי\"ן כמו מן ילכו בה דאם לא כן מאי קושיא ואם כן מאי ומה בא ללמדנו דקאמר דמשמע שבא להודיענו שהיה במצרים הרי לא בא ללמד אלא שלא היה הוא בכלל שבעים ועוד מי הכריחו לרש\"י לחשוב שפי' ויוסף היה במצרים שהיה במצרים וחסר שי\"ן אם מפני קושיית",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מקשה וחולק על מבנה דברי רשי והכרח פירושו בכתוב",
+          "disputed_phrase_he": "והלא הוא ובניו היו בכלל שבעים"
+        },
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הוראת שם העצם על קביעות מדותיו",
+          "one_line_note_he": "המפרש מסביר שחזרת השם יוסף מורה על קביעות חיבור מדותיו ואמונתו שלא נשתנו בגדולתו",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו וגם לא יצא מצדקותו ומאמונתו אעפ\"י שנתערב בין האומות וקרא חבור המדות והאמונות שהיו לו בעודו עם אביו בשם יוסף להיות ששם העצם הפרטי הוא המורה על האיש המחובר מתכונות שאי אפשר חבור' בעצ' לזולתו מן האישי' בעת מן העתי':",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את משמעות דברי רשי בביאור לשוני למהות שם העצם הפרטי"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Shemot 1:5:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מבנה קושיית רשי הכפולה",
+          "one_line_note_he": "המפרש מפרט את הצדדים ההגיוניים בקושיית רשי מדוע נאמר ויוסף היה במצרים אף שהיה בכלל שבעים",
+          "excerpt_he": "והלא הוא ובניו וכו'. פירוש דקשה ממה נפשך למה כתב \"ויוסף היה במצרים\", דאם בא לומר שהיו שבעים נפש חוץ מיוסף שהיה במצרים, זה אינו, דהרי 'הוא ובניו וכו\", ואם רוצה לומר עם יוסף היו שבעים נפש, קשיא 'והלא הוא ובניו בכלל שבעים נפש', והוי ליה לומר 'ויוסף ובניו היו במצרים', וכדי שלא תתרץ הקושיא כי \"ויוסף היה במצרים\" מלתא בפני עצמו לומר שיוסף היה במצרים, מקשה 'וכי מה בא ללמדנו שהיה במצרים וכו\". והא דלא התחיל בהך קשיא ד'מה בא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומנתח את מהלך ההוכחה הפותחת את דברי רשי"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Exodus 1:5:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מחלוקת על הבנת הראם",
+          "one_line_note_he": "המפרש מנתח את שתי קושיות רשי וחולק על אריכות פירוש הראם בדבריו",
+          "excerpt_he": "וכי לא היינו יודעים שהוא היה במצרים וכו'. את\"ל דראשונה אינו קושיא, דצריך למכתב יוסף משום שהיה במצרים, מ\"מ קשה וכי לא היינו יודעים וכו': הרא\"ם האריך במקום שהוה ליה לקצר. דהרב ס\"ל דחוזר למעלה, הא דקאמר ויוסף ר\"ל עם יוסף היו ע'. וכן הוא בשמ\"ר (א, ז). ועל זה מקשה והלא וכו' ולמה אמר יוסף לחוד. בשלמא שאר השבטים נכללו במאמר איש וביתו, אבל יוסף לא נכלל בזה, וא\"כ כשם שהזכיר יוסף הוה ליה למיכתב גם את בניו. ואם תפרש שאינו חוזר",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "חולק על דרך ביאור הראם ומעמיד את פשטות קושיות רשי",
+          "disputed_phrase_he": "דברי הראם על קושית רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5673-01-s04-380",
@@ -2285,7 +2345,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ותיאור כללי מהזיכרון של מניין בחינות הלב במדרש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2398,7 +2460,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הקדמת מילת קישור מדברי המחבר לפני ציטוט מדויק של תחילת הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -2684,7 +2748,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם קיצור בתיבת וכו והשמטת פסוקי הראיה שבאמצע המדרש"
       },
       "verification": {
         "status": "verified_exact",
@@ -2820,7 +2886,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה בלשון הגמרא במקום לשון הפרשן עם הוספת תיבת וארז"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3057,7 +3125,9 @@
       "attribution_note_he": "בישמח משה מבואר שמתחילה חשבו שנענשו בעוון מכירת יוסף עד שראו שרק בנימין נלכד.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום חופשי של דברי המפרשים מהזיכרון והרחבת הטעם"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3134,7 +3204,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תוכן המקור בצירוף תמציתי חטא מכירת יוסף במקום לשונו הארוכה"
       },
       "verification": {
         "status": "verified_exact",
@@ -3654,7 +3726,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון בהיפוך סדר שני חלקי הכתוב"
       },
       "verification": {
         "status": "verified_exact",
@@ -3712,7 +3786,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מדרש האריות והצמדת הכתוב ליהודה מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3906,7 +3982,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק בכתיב מלא בצירוף תיבות קישור מהמשך המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4010,7 +4088,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזהר המשולב בדברי המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4086,7 +4166,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט נאמן ברובו עם הקדמה והסבר קצר בלשון המחבר וכתיב מלא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4339,7 +4421,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בהשמטת המילה לשון וסוף המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4466,7 +4550,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצות לשון הפסוק מהזיכרון תוך שילוב המשך לשון המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4796,7 +4882,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח מהותי בזיהוי הנשוא בין יעקב ועשו ליוסף הצדיק"
       },
       "verification": {
         "status": "verified_exact",
@@ -4854,7 +4942,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה תמציתית של רעיון המקור בלשון המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4946,7 +5036,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות הזמר בתוספת תיבות פתיחה"
       },
       "verification": {
         "status": "verified_exact",
@@ -5078,7 +5170,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח ידוע בפיוט בין כי הוא לכי היא"
       },
       "verification": {
         "status": "verified_paraphrase",

@@ -580,7 +580,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה פרט לכתיב מלא בתיבת הוזקק"
       },
       "verification": {
         "status": "verified_exact",
@@ -617,7 +619,31 @@
         ]
       ],
       "angle_id": "ang-dd4df115",
-      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 40:23:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הכרח הדרשה וטעם שתי השנים",
+          "one_line_note_he": "המפרש מוכיח שהשכחה נאמרה כסיבה אלוקית ומסביר שתי שנים כנגד והזכרתני והוצאתני",
+          "excerpt_he": "הוזקק להיות עוד אסור שתי שנים. דאם לא כן מאי נפקא מיניה דכתב \"ולא זכר שר המשקים את יוסף וישכחהו\", אם בא לומר שלא עשה אתו חסד – זה נכתב כבר, דהרי כתיב (להלן מא, א) \"ויהי מקץ שנתים ימים\" שזה בהדיא שלא הזכירו עד שנתים ימים, אלא לומר שסבה היתה מאת השם יתברך שלא יזכיר אותו עתה – מפני שתלה בטחונו בשר המשקים. ואם תאמר מאי טעמא דווקא שתי שנים, ויש מפרשים דכתיב (פסוק יד) \"והזכרתני\" \"והוצאתני\" ונגד אלו שני דברים נגזר עליו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את פירוש רשי בביאור כפילות הכתוב ומידת העונש"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 40:23:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק הכפל וטעם שתי השנים",
+          "one_line_note_he": "המפרש מסביר את הצורך בכפל הכתוב ומביא משמות רבה שנוספו שתי שנים כנגד שתי ההזכרות",
+          "excerpt_he": "לאחר מכאן מפני שתלה בו יוסף כו'. דאל\"כ מנ\"מ דכתב ולא זכר אם בא לומר שלא עשה עמו חסד זה נכתב כבר ויהי מקץ שנתים אלא לומר שסבה היתה מאת הש\"י שלא הזכירו עד אחר שתי שנים מפני שתלה בטחוני בשר המשקים. [קיצור מזרחי]: מבואר היא בשמו\"ר פ\"ז אתה מוצא שלא היה יוסף ראוי להיות בבית האסורים אלא עשר שנים מפני שהוציא דבה על עשרה אחיו וע\"י שאמר לשר המשקים כי אם זכרתני וגו' והזכרתני ניתוסף לי' עוד שתי שנים פירוש מפני שהזכיר שני פעמים",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף ביסוס תחבירי ומקור מדרשי לדברי רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s19-03",
@@ -636,7 +662,9 @@
       "canonical_excerpt_he": "וַיַּ֣רְא אֲדֹנָ֔יו כִּ֥י יְהֹוָ֖ה אִתּ֑וֹ וְכֹל֙ אֲשֶׁר־ה֣וּא עֹשֶׂ֔ה יְהֹוָ֖ה מַצְלִ֥יחַ בְּיָדֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה וסיכום עניני של הפסוק והסיפור בתוך שטף הדברים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -695,7 +723,9 @@
       "canonical_excerpt_he": "...ונמצא כי שם שר כולל ב' בחי', פנים ואחור דאלהים דיודי\"ן. ואעפ\"י ששלשה מוחין אלו מחולקים זה מזה, כי הימני הוא דיודי\"ן, והשמאלי דההי\"ן, והאמצעי דאלפי\"ן. עכ\"ז, להיות כי הגדול שבהם הוא ביודי\"ן, כלם נכללים בו, ונקראים על שמו ש\"ר: ונבאר עתה שמות, של משקים, ואופים, וטבחים, כי החכמה נקראת שר, המתפשט בקנה הנקרא משקה המלך, כנז\"ל כי ריאה שואבת כל מיני משקין, ע\"י הקנה שבו. והבינה נקראת שר, המתפשט בושט, הנקרא אופה, כי הוא האופה כל המאכל, כי דרך בו עובר אל האצטומכא, כנודע. והדעת נקרא שר, המתפשט בוורידין, ובמזרקים, שבהם הדם מתפשט בכל איברי הגוף, ובהם ענין הטביחה והשחיטה:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של דברי לקוטי תורה תוך שימור הלשון בסיום הענין"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -804,7 +834,9 @@
       "canonical_excerpt_he": "וְאִלֵּין שִׁיתָּא יוֹמִין עִלָּאִין קְרָא פָּרִישׁ לוֹן דִּכְתִיב, (דברי הימים א כ״ט:י״א) לְךָ יְיָ הַגְּדוּלָה וְהַגְּבוּרָה וְהַתִּפְאֶרֶת וְגו'. כִּי כֹל דָּא צַדִּיק. בַּשָּׁמַיִם דָּא תִּפְאֶרֶת. וּבָאָרֶץ דָּא כְּנֶסֶת יִשְׂרָאֵל. כְּתַרְגּוּמוֹ דִּי אָחִיד בִּשְׁמַיָא וּבְאַרְעָא. כְּלוֹמַר דִּיסוֹדָא דְעָלְמָא דְּאִקְרֵי כֹּל, אִיהוּ אָחִיד בְּתִפְאֶרֶת דְּאִקְרֵי שָׁמָיִם, וּבָאָרְץ דְּאִקְרֵי כְּנֶסֶת יִשְׂרָאֵל.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הבדל קל באות השימוש בלבד בין בשמיא ובארעא לבשמיא וארעא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -918,7 +950,9 @@
       "canonical_excerpt_he": "אֶת־כׇּל־זֶ֤ה רָאִ֙יתִי֙ וְנָת֣וֹן אֶת־לִבִּ֔י לְכׇֽל־מַעֲשֶׂ֔ה אֲשֶׁ֥ר נַעֲשָׂ֖ה תַּ֣חַת הַשָּׁ֑מֶשׁ עֵ֗ת אֲשֶׁ֨ר שָׁלַ֧ט הָאָדָ֛ם בְּאָדָ֖ם לְרַ֥ע לֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פתיחה בתיבת בסוד וציטוט חלקו האחרון של הפסוק כהווייתו"
       },
       "verification": {
         "status": "verified_exact",
@@ -975,7 +1009,9 @@
       "canonical_excerpt_he": "...וחיצונים, ומוציאם אותם משם, וממשיכים אותה משם, בבחי' צלם על האדם ההוא שחטא, כדי להחטיאו יותר. ולפעמים יארע כי הנשמה הזאת שהמשיכוה עליו, היא נשמה גדולה, אלא שהיתה טבועה בעמקי הקליפות, והקליפות חשבו כי כבר היא אבודה ביניהם ולא תשוב לקדמותה, והקב\"ה עוזרה, ומתנערת מקליפתה, ומראה כחה וקדושתה, ואדרבה מסייעת את האדם ההוא להיטיב. וז\"ס פסוק עת אשר שלט האדם באדם לרע לו, ר\"ל, עת אשר שלט האדם הבליעל של הקליפה, באדם שהיא הנשמה הקדושה, והוא טעה, כי חשב שהיתה לטובתו של הקליפה, ואדרבה הוא לרע לו, כנזכר בסבא דמשפטים. ואח\"כ הנשמה ההיא מזדככת ונטהרת, ובאה גם היא אח\"כ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום וקיצור לשון המפרשים מהזיכרון תוך שמירת התוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1030,7 +1066,9 @@
       "canonical_excerpt_he": "כִּֽי־מִבֵּ֥ית הָסוּרִ֖ים יָצָ֣א לִמְלֹ֑ךְ כִּ֛י גַּ֥ם בְּמַלְכוּת֖וֹ נוֹלַ֥ד רָֽשׁ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק בשילוב דרשת חזל מהזיכרון שאינה בקטע הקנוני"
       },
       "verification": {
         "status": "verified_exact",
@@ -1082,7 +1120,9 @@
       "canonical_excerpt_he": "בְּכׇל־עֶ֭צֶב יִהְיֶ֣ה מוֹתָ֑ר וּדְבַר־שְׂ֝פָתַ֗יִם אַךְ־לְמַחְסֽוֹר׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי בקיצור תיבת יהיה והוספת תיבת המשך"
       },
       "verification": {
         "status": "verified_exact",
@@ -1142,7 +1182,9 @@
       "canonical_excerpt_he": "...דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי מַיִם. אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר: וַיְהִי מִקֵּץ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "שינויי קיצור יהי והי ותוספת אות שימוש בכל ללא שינוי תוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1208,7 +1250,9 @@
       "canonical_excerpt_he": "וַיְהִ֤י יְהֹוָה֙ אֶת־יוֹסֵ֔ף וַיְהִ֖י אִ֣ישׁ מַצְלִ֑יחַ וַיְהִ֕י בְּבֵ֖ית אֲדֹנָ֥יו הַמִּצְרִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון הממזג את פרטי הפסוק בשם פוטיפר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1385,7 +1429,9 @@
       "canonical_excerpt_he": "וַיְסַפֵּר שַׂר הַמַּשְׁקִים (בראשית מ, ט), וְהִנֵּה גֶּפֶן לְפָנָי, אֵלּוּ יִשְׂרָאֵל, שֶׁנֶּאֱמַר (תהלים פ, ט): גֶּפֶן מִמִּצְרַיִם תַּסִּיעַ. (בראשית מ, י): וּבַגֶּפֶן שְׁלשָׁה שָׂרִיגִם, משֶׁה אַהֲרֹן וּמִרְיָם. (בראשית מ, י): הִוא כְפֹרַחַת, הִפְרִיחָה גְּאֻלָּתָן שֶׁל יִשְׂרָאֵל. (בראשית מ, י): עָלְתָה נִצָּהּ, הֵנֵצָה גְּאֻלָּתָן שֶׁל יִשְׂרָאֵל. (בראשית מ, י): הִבְשִׁילוּ אַשְׁכְּלֹתֶיהָ עֲנָבִים, גֶּפֶן שֶׁהִפְרִיחָה מִיָּד הֵנֵצָה, עֲנָבִים שֶׁהֵנֵצוּ מִיָּד בָּשָׁלוּ. (בראשית מ, יא): וְכוֹס פַּרְעֹה בְּיָדִי, מִכָּאן קָבְעוּ חֲכָמִים אַרְבַּע...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור דברי המדרש והשמטת הראיה מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1458,7 +1504,9 @@
       "canonical_excerpt_he": "עוֹדֶ֣נּוּ מְדַבֵּ֔ר וְהִנֵּ֧ה יוֹנָתָ֛ן בֶּן־אֶבְיָתָ֥ר הַכֹּהֵ֖ן בָּ֑א וַיֹּ֤אמֶר אֲדֹנִיָּ֙הוּ֙ בֹּ֔א כִּ֣י אִ֥ישׁ חַ֛יִל אַ֖תָּה וְט֥וֹב תְּבַשֵּֽׂר׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "החלפת תיבת חיל בתיבת טוב בציטוט הפסוק מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1513,7 +1561,9 @@
       "canonical_excerpt_he": "וַיְהִ֤י יְהֹוָה֙ אֶת־יוֹסֵ֔ף וַיְהִ֖י אִ֣ישׁ מַצְלִ֑יחַ וַיְהִ֕י בְּבֵ֖ית אֲדֹנָ֥יו הַמִּצְרִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "איחוד תחילת הפסוק והמשכו בכינוי אתו וכתיב מלא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1564,7 +1614,9 @@
       "canonical_excerpt_he": "וַיְהִי מִקֵּץ, מַאי מִקֵּץ. רִבִּי שִׁמְעוֹן אָמַר, אֲתַר דְּלֵית בָּהּ זְכִירָה, וְדָא הוּא קֵץ דִּשְׂמָאלָא. מַאי טַעְמָא, בְּגִין דִּכְתִיב, (בראשית מ׳:י״ד) כִּי אִם זְכַרְתַּנִי אִתְּךָ כַּאֲשֶׁר יִיטַב לָךְ. וְכִי הָכִי אִתְחֲזֵי לֵיהּ לְיוֹסֵף צַדִּיקָא, דְּאִיהוּ אָמַר כִּי אִם זְכַרְתַּנִי אִתְּךָ. אֶלָּא כֵּיוָן דְּאִסְתַּכַּל יוֹסֵף בְּחֶלְמֵיהּ. אָמַר, וַדַּאי חֶלְמָא דִזְכִירָה אִיהוּ. וְאִיהוּ טָעָה בְּהַאי, דְּהָא בֵּיהּ בְּקוּדְשָׁא בְּרִיךְ הוּא הֲוֵי כֹלָּא. וְעַל דָּא אֲתַר דְּהֲוָה בֵּיהּ נַשְׁיוּ קָם קַמֵּיהּ, מַה כְּתִיב וְלֹא...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הפניה כללית לתחילת הזוהר בפרשת מקץ ללא ציטוט מילולי"
       },
       "verification": {
         "status": "verified_paraphrase",

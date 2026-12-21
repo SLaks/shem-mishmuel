@@ -201,7 +201,9 @@
         "diyuk_span": [
           0,
           20
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק ללא כל שינוי תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -258,7 +260,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום קצר של דרשת הזוהר בשם ישראל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -312,7 +316,9 @@
       "canonical_excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם? אֶלָּא לְהוֹדִיעֲךָ צִדְקָתוֹ שֶׁל יוֹסֵף, הוּא יוֹסֵף הָרוֹעֶה אֶת צֹאן אָבִיו, הוּא יוֹסֵף שֶׁהָיָה בְּמִצְרַיִם, וְנַעֲשָׂה מֶלֶךְ, וְעוֹמֵד בְּצִדְקוֹ (שמות רבה):",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון המדרש בתוספת ציון המקום וקיצור שהי"
       },
       "verification": {
         "status": "verified_exact",
@@ -348,6 +354,19 @@
           191,
           302
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קביעות מידות יוסף בשמו",
+          "one_line_note_he": "המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו וגם לא יצא מצדקותו ומאמונתו אעפ\"י שנתערב בין האומות וקרא חבור המדות והאמונות שהיו לו בעודו עם אביו בשם יוסף להיות ששם העצם הפרטי הוא המורה על האיש המחובר מתכונות שאי אפשר חבור' בעצ' לזולתו מן האישי' בעת מן העתי':",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רשי בהבנה עיונית של עקביות יוסף"
+        }
       ]
     },
     {
@@ -367,7 +386,9 @@
       "canonical_excerpt_he": "...קָאֲמַרְתְּ, אֶלָּא כָּל זִינָא רָחִים לֵיהּ לְזִינֵיהּ וְאִתְמְשִׁיךְ וְאָזִיל זִינָא בָּתַר זִינֵיהּ. תָּא חֲזֵי, עֵשָׂו נָפַק סוּמָק כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ה) וַיֵּצֵא הָרִאשׁוֹן אַדְמוֹנִי כֻּלּוֹ וְגו', וְאִיהוּ זִינָא דְיִצְחָק דְּאִיהוּ דִינָא קַשְׁיָא דִלְעֵילָא, וְנָפַק מִנֵּיהּ עֵשָׂו, דִּינָא קַשְׁיָא לְתַתָּא דְּדַמְיָא לְזִינֵיהּ, וְכָל זִינָא אָזִיל לְזִינֵיהּ, וְעַל דָּא רָחִים לֵיהּ לְעֵשָׂו יַתִּיר מִיַּעֲקֹב כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ח) וַיֶּאֱהַב יִצְחָק אֶת עֵשָׂו כִּי צַיִד בְּפִיו. כְּתִיב הָכָא כִּי צַיִד בְּפִיו,...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מאמר הזוהר מהזיכרון והשמטת מילות אמצע"
       },
       "verification": {
         "status": "verified_exact",

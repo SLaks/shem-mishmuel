@@ -300,7 +300,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מדברי רשי בהבדל כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -356,6 +358,29 @@
           "angle_label_he": "מקור דרשת רש״י על שני מקדשות",
           "one_line_note_he": "המשכיל לדוד דן בהכרח דברי רש״י לדרוש ויבך על צוארי בנימין על חורבן שני המקדשות.",
           "excerpt_he": "ויפל וכו׳ שני מקדשות וכו׳ לאו מל׳ רבים דצוארי נפ״ל כמ״ש הרא״ם מל׳ המדרש שכבר הק׳ הנח״י ממ״ש רש״י גופיה בפ״ק דמגילה דל״ג לשון זה וכי כמה צוארים הי״ל וכו׳ שכן דרך הכתוב בל׳ צואר כמו על חלקת צואריו אלא נ״ל דע״כ ליכא למימר שלשאר אחיו נשק ולבנימין לא נשק דאטו יציבא בארעא וכו׳ אלא ע״כ כי כתיב בתר הכי וינשק לכל אחיו גם בנימין"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 45:14:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיה מן ההבחנה בין צוארי בנימין לצואריו",
+          "one_line_note_he": "המפרש מתמה מדוע דרש המדרש ריבוי בצוארי בנימין ולא בצואריו ומביא את ביאור הרדק",
+          "excerpt_he": "צוארי בנימין על שני מקדשים וכו'. בב\"ר (צג, יב) קאמר שם – וכי כמה צוארים היו לבנימין, אלא על שני מקדשים שעתידין להיות בחלקו ועתידין ליחרב, ובנימן בכה על צוואריו – ראה שמשכן שילה עתיד בחלקו ועתיד ליחרב, עד כאן. ויש לתמוה על מדרש זה דמאי שנא מ\"צואריו\" דגם הוא לשון רבים כמו 'ידיו ורגליו', ואם כן מה חלוק יש בין \"צוארי בנימין\" ובין \"צואריו\", ופירש הרד\"ק דלכך יבא לשון 'צואר' בלשון רבים מפני שיש בצואר שני צדדים, ומפני שיש בו",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מעלה תמיהה לשונית על דרשת המדרש שברשי",
+          "disputed_phrase_he": "על שני מקדשות"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 45:14:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור דרשת שני המקדשות",
+          "one_line_note_he": "המפרש מראה את מקור דברי רשי מריבוי לשון צוארי ומגזירה שווה משיר השירים",
+          "excerpt_he": "על שני מקדשות שעתידין להיות וכו'. מדכתיב כאן צוארי ולא כתיב צואריו ונאמר בשיר השירים (ז ה) צוארך כמגדל השן מה להלן מקדש אף כאן מקדש:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף את הראיה הדרשנית לדברי רשי בענין שני המקדשות"
         }
       ]
     },
@@ -438,7 +463,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה של לשון הזוהר מלבד קיצור הכתיב בי במקום ביה"
       },
       "verification": {
         "status": "verified_exact",
@@ -494,7 +521,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הציטוט על ידי השמטת מילים אמצעיות תוך שמירת עיקר המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -638,7 +667,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה למקור מלבד ראשי תיבות הקבה קיצור בכי וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -694,6 +725,17 @@
           "angle_label_he": "בכי יוסף על חורבן המקדשות",
           "one_line_note_he": "מבאר על פי בראשית רבה שבכי יוסף על צווארי בנימין היה על צרת זרעו בחורבן המקדשות ולא על צערו.",
           "excerpt_he": "ויהי כראותו כי כל זה איננו שוה לשידברו אתו. בקש לעשות הוראה שיכירו בה כי לבו שלם אתם שעל בנימין בכה על צוואריו הוא על צרת זרעו כאשר נבאר ולא על מה שהצר לעצמו. גם לא נשק לו ואל כל יתר אחיו נשק ובכה על צרת עצמם וכאשר נבאר בס\"ד ועל ידי כן דברו. והנה הקשו רז\"ל (ב\"ר פ' צ\"ג) וכי שני צוארים הי' לבנימין. אלא ראה ברוח הקודש שבה"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור דימוי המקדש לצואר",
+          "one_line_note_he": "מציין שבית המקדש נקרא צואר ומפנה לטעמי הדבר במדרש חזית",
+          "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר את לשון המדרש בהפניה למקור הקשר שבין צואר למקדש"
         }
       ]
     }

@@ -1723,7 +1723,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "ציטוט ארוך מהמדרש בשינוי נוסח קל כן במקום כך ובכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1795,7 +1797,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח קל בין שאתה לשאת וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1842,6 +1846,17 @@
           "angle_label_he": "התוודעות יוסף והערכת צדקות אחיו",
           "one_line_note_he": "השל\"ה מביא את המדרש בבראשית רבה צג ט ומדגיש שיוסף ידע צדקן של אחיו כשביקש להתוודע אליהם.",
           "excerpt_he": "ובב\"ר פרשת ויגש (צג, ט) אמרו (בראשית מה, א) ולא יכול יוסף להתאפק, ר' חמא בר חנינא אמר לא עשה יוסף כשורה, שאלו בעט בו אחד מהם מיד היה מת. ר' שמואל בר נחמן אומר כהוגן וכשורה עשה, יודע היה צדקן של אחיו, אמר ח\"ו אין אחי חשודין על שפיכת דמים, עד כאן. הרי שלא היו חשודין להרוג אפילו איש מצרי שהעליל עליהם כי הם היו סבורין שהוא"
+        },
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:9:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור חמלת יהודה לבני רחל",
+          "one_line_note_he": "המפרש מוסיף שחמלת יהודה על בני רחל ניכרה כבר בעצת המכירה שכוונתו היתה להציל את יוסף ממוות בבור",
+          "excerpt_he": "על בניה של רחל. וכך היתה כוונתו בשעה שאמר לכו ונמכרנו כדי שלא ימות בתוך הבור וכמו שהעיד עליו הכתוב וידינו אל תהי בו:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המשך המדרש על פיוס יהודה בביאור כוונתו המוקדמת"
         }
       ]
     },
@@ -1864,7 +1879,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מהמדרש בהבדל קיצור דפוס בלבד בתיבת מימיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1899,6 +1916,19 @@
           148,
           175
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חשיפת עצת יוסף בטענות יהודה",
+          "one_line_note_he": "המפרש מבאר את משל המים העמוקים בכך שיהודה דלה בטענותיו את כוונת יוסף המוסתרת",
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם היות יוסף מסתיר עצה ולא רצה להתגלות לאחיו אלא לצערם. מ\"מ ע\"י טענות יהודה הוצרך יוסף לגלות ענינו (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומבהיר את משל הבאר והשלכתו על מעמד יהודה ויוסף"
+        }
       ]
     },
     {
@@ -2065,7 +2095,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וניסוח חופשי של המדרש מהזיכרון תוך שמירת עיקר המשמעות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2143,7 +2175,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על לשון הגמרא לא קשיא הא בבתי גואי וקיצור מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2253,7 +2287,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור דברי רשי מהזיכרון עם הוספת התיבות עליהם ויותר"
       },
       "verification": {
         "status": "verified_exact",
@@ -2288,6 +2324,19 @@
           327,
           364
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Chakhamim, Leviticus 10:3:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב טעותו של משה בנדב ואביהוא",
+          "one_line_note_he": "המפרש מקשה ומיישב מתוך דיוק לשון רבים בכתוב כיצד טעה משה במדרגת נדב ואביהוא",
+          "excerpt_he": "שהם גדולים ממני וממך. מקשים דלמא הוצרך להתקדש בשניהם דאחד מהם לא סגי ושניהם כאחד טובים, לכן הוצרך ב', והם טובים ממשה לבד או אהרן לבד, ומנ\"ל שהם טובים ממשה ואהרן ביחד, ועוד קשה היאך יטעה משה טעות גדול כסבור שהוא ואהרן גדולים מהם והמה גדולים, הלא די' שהי' סבור שכולם שוים ויטעה מדריגה אחת, ונראה דכתיב בקרובי אקדש, בקרובי בפתח הוא לשון רבים, ומשה הי' סבור שכולם שוים לטובה, ואמר יודע הייתי שיתקדש הבית במיודעיו של מקום",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בהבנת גדלות נדב ואביהוא"
+        }
       ]
     },
     {
@@ -2309,7 +2358,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המדרש שהיה בהם דעה לביטוי דור דעה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2365,7 +2416,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על דברי הביניים בציטוט מהזיכרון בתוספת תיבת שהם"
       },
       "verification": {
         "status": "verified_exact",
@@ -2427,6 +2480,17 @@
           "angle_label_he": "דרגת נדב ואביהוא במיתתם",
           "one_line_note_he": "הרמב\"ן מפרש את דברי משה לאהרן על קידוש השם במכובדיו ובגדלותם של נדב ואביהוא.",
           "excerpt_he": "הוּא אֲשֶׁר דִּבֶּר ה' לֵאמֹר - הֵיכָן דִּבֵּר? \"וְנִקְדַּשׁ בִּכְבוֹדִי\" (שמות כט, מג). אַל תִּקְרֵי \"בִּכְבוֹדִי\" אֶלָּא \"בִּמְכֻבָּדַי\". אָמַר לוֹ מֹשֶׁה לְאַהֲרֹן: \"אַהֲרֹן אָחִי, יוֹדֵעַ הָיִיתִי שֶׁיִּתְקַדֵּשׁ הַבַּיִת בִּמְיֻדָּעָיו שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, וְהָיִיתִי סָבוּר אוֹ בִּי אוֹ בְךָ. עַכְשָׁו"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Leviticus 10:3:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מדרגת נדב ואביהוא לעומת משה ואהרן",
+          "one_line_note_he": "דן כיצד הסיק משה שנדב ואביהוא גדולים משניהם יחד וכיצד ייתכן שטעה בהערכת מעלתם",
+          "excerpt_he": "שהם גדולים ממני וממך. מקשים דלמא הוצרך להתקדש בשניהם דאחד מהם לא סגי ושניהם כאחד טובים, לכן הוצרך ב', והם טובים ממשה לבד או אהרן לבד, ומנ\"ל שהם טובים ממשה ואהרן ביחד, ועוד קשה היאך יטעה משה טעות גדול כסבור שהוא ואהרן גדולים מהם והמה גדולים, הלא די' שהי' סבור שכולם שוים ויטעה מדריגה אחת, ונראה דכתיב בקרובי אקדש, בקרובי בפתח הוא לשון רבים, ומשה הי' סבור שכולם שוים לטובה, ואמר יודע הייתי שיתקדש הבית במיודעיו של מקום",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בניתוח היקף השבח והלשון בקרובי"
         }
       ]
     },
@@ -2449,7 +2513,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוטע המשלב מילות קישור של המחבר בתוך הלשון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2553,7 +2619,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי בתוספת הסבר קצר מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2640,7 +2708,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר של דברי הזהר בלשון המחבר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2753,7 +2823,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר בלשון עקיפה מתוך המדרש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2794,6 +2866,17 @@
           "angle_label_he": "עמידת יהודה על לב יוסף",
           "one_line_note_he": "מתנות כהונה מפרש את סיום המדרש שיהודה הגיע לעצמות לבו של יוסף וריכך את קשיותו.",
           "excerpt_he": "עד שעמד על לבו. שנצחו ורכך את לבבו מקשיותו וזהו ויגש אליו יהודה כלומר אל עצמותו ולבו נגש גם יכול לו:"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משל הבאר ודברי יהודה",
+          "one_line_note_he": "המפרש מבאר איך דברי יהודה וטענותיו הקשורים זה בזה משכו את עצת יוסף העמוקה כחבל הדולה מן הבאר",
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם היות יוסף מסתיר עצה ולא רצה להתגלות לאחיו אלא לצערם. מ\"מ ע\"י טענות יהודה הוצרך יוסף לגלות ענינו (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את משל הבאר והקשר שבין ויגש להשגת עצה שבלב"
         }
       ],
       "extra_anchors": [
@@ -2835,7 +2918,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פתיחה מקשרת ודילוג על אמצע הפסוק בציטוט חופשי עם כתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2968,7 +3053,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בתוספת הירדן וריבוי הפועל נקרעו"
       },
       "verification": {
         "status": "verified_exact",
@@ -3026,7 +3113,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת קישור שבכה וקיצור סוף דברי רשי מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3084,6 +3173,17 @@
           "angle_label_he": "בכי יוסף על שני המקדשים",
           "one_line_note_he": "המפרש מברר כיצד למד רש\"י מהפסוק שיוסף בכה על חורבן שני המקדשים",
           "excerpt_he": "ויפל וכו׳ שני מקדשות וכו׳ לאו מל׳ רבים דצוארי נפ״ל כמ״ש הרא״ם מל׳ המדרש שכבר הק׳ הנח״י ממ״ש רש״י גופיה בפ״ק דמגילה דל״ג לשון זה וכי כמה צוארים הי״ל וכו׳ שכן דרך הכתוב בל׳ צואר כמו על חלקת צואריו אלא נ״ל דע״כ ליכא למימר שלשאר אחיו נשק ולבנימין לא נשק דאטו יציבא בארעא וכו׳ אלא ע״כ כי כתיב בתר הכי וינשק לכל אחיו גם בנימין"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 45:14:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור הדרשה מצוארי ומשיר השירים",
+          "one_line_note_he": "מביא את המקור לדיוק רשי מלשון צוארי ומהגזרה השוה משיר השירים למקדש",
+          "excerpt_he": "על שני מקדשות שעתידין להיות וכו'. מדכתיב כאן צוארי ולא כתיב צואריו ונאמר בשיר השירים (ז ה) צוארך כמגדל השן מה להלן מקדש אף כאן מקדש:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף את הראיה הכתובה המבססת את דברי רשי על שני המקדשות"
         }
       ],
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
@@ -3107,7 +3207,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור וסיכום מהלך המקור עם ציטוט חלקי של תחילת הפסוק המובא שם"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3163,7 +3265,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם שינוי מלת אל לאות היחס ל"
       },
       "verification": {
         "status": "verified_exact",
@@ -3244,7 +3348,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי סדר האיברים וייחוס ישיר ליוסף"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3454,7 +3560,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזוהר בהוספת אות חיבור והשמטת תיבה אחת מהאמצע"
       },
       "verification": {
         "status": "verified_exact",
@@ -3622,6 +3730,19 @@
           336,
           362
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משל הבאר והשגת דעת יוסף",
+          "one_line_note_he": "המפרש מבאר את משל המים העמוקים כיצד על ידי חיבור הטענות הוציא יהודה את מחשבת יוסף",
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם היות יוסף מסתיר עצה ולא רצה להתגלות לאחיו אלא לצערם. מ\"מ ע\"י טענות יהודה הוצרך יוסף לגלות ענינו (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המדרש בביאור קורבת הלבבות וקשירת חבל בחבל כמשל למשא ומתן"
+        }
       ]
     },
     {
@@ -3643,7 +3764,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת אות בסוף תיבה בציטוט הפסוק מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3701,7 +3824,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי עם שינוי סיומת קל והמשך לשון המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",

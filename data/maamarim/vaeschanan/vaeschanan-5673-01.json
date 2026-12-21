@@ -451,7 +451,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון הפירוש תוך התחלת הציטוט מאמצע המשפט"
       },
       "verification": {
         "status": "verified_exact",
@@ -489,7 +491,42 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Deuteronomy 3:23:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "עשר לשונות תפלה ותחנונים",
+          "one_line_note_he": "משווה בין הספרי לדברים רבה ומדגיש שמשה בחר בלשון תחנונים להורות שאין לבריה כלום אצל בוראה",
+          "excerpt_he": "ואתחנן אין חנון בכל מקום אלא לשון מתנת חנם אע\"פ שיש להם לצדיקים לתלות במעשיהם כו' ד\"א זה אחד מעשר' לשונו' שנקרא' תפלה. ואלו הן שועה צעקה נאקה רנה בצור וקריאה נפול ופלול ופגיעה ותחינה שתי הלשונת הללו בספרי אבל בדברים רבה אמרו שתי הלשונות הללו בלשון אחד א\"ר יותנן י' לשונות נקראת תפלה ואלו הן שועה צעקה כו' ומכלן לא נתפלל משה אלא בלשון תחנונים אמר ר' יותנן מכאן אתה למד שאין לבריה כלום אצל בוראה שהרי משה רבן של כל הנביאים",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את יסוד רשי במקורות חזל מקבילים"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Devarim 3:23:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "חילוק בתפילה עצמית וזולתית",
+          "one_line_note_he": "המפרש מיישב את הקושיה מפרשת עקב ומחלק שהצדיקים מבקשים מתנת חנם על עצמם ומזכירים זכות על אחרים",
+          "excerpt_he": "אין מבקשים אלא מתנת חנם. ובודאי הא דכתיב אצל משה לשון תפלה, \"ואתפלל אל ה'\" בפרשת עקב (להלן ט, כו), אין זה קשיא, שהצדיקים אינם מבקשים אלא מתנת חנם כאשר מתפללים על עצמם, שאינם מתגאים הצדיקים לומר שיש להם זכות. וכשהם מתפללים על אחרים, אינם מבקשים מתנת חנם, אדרבא, כשהוא מתפלל על אחר – מזכיר זכות אותו האחר שהוא מתפלל עליו, ואין בזה שום גאוה: אבל קשה עדיין מחנה, שכתב אצלה (ר' ש\"א א, י) \"ותתפלל חנה אל ה'\", וכן בחזקיה, שהיה",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף חילוק עקרוני וגבול לדברי רש\"י בתפילת הצדיקים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Deuteronomy 3:23:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור הראיה מוחנותי",
+          "one_line_note_he": "מסביר שרשי הביא את הפסוק וחנותי כדי לברר מנין ידע משה לבקש מתנת חנם",
+          "excerpt_he": "לפי שא\"ל וחנותי את אשר אחון כו'. רצונו לומר מהיכן ידע משה לבקש מהקב\"ה בקשה אף במתנת חנם ולא בשביל מעשים טובים, ועל זה פי' וחנותי וגו':",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר ומבהיר את תפקיד הראיה שהביא רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s02-013",
@@ -585,7 +622,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת שמועה בעל פה בניסוח חופשי השונה מן הלשון הכתובה במקור"
+      }
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-02",
@@ -606,7 +649,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה לפסוק מלבד קיצור תיבת כי ופיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -721,7 +766,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תיאור תמציתי של תוכן המדרש סביב ציטוט הפסוק המדויק"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -886,7 +933,9 @@
       "canonical_excerpt_he": "...שֶׁאֶהְיֶה זָקֵן וְאֵשֵׁב בַּיְּשִׁיבָה אֶלָּא לְמֹד מֵאַהֲבָה וְסוֹף הַכָּבוֹד לָבֹא. וְאָמְרוּ עֲשֵׂה דְּבָרִים לְפָעֳלָם וְדַבֵּר בָּהֶן לִשְׁמָן. וְאַל תַּעֲשֵׂם עֲטָרָה לְהִתְגַּדֵּל בָּהֶם וְלֹא קַרְדֹּם לַחְתֹּךְ בָּהֶם. וְאָמְרוּ (תהלים קיב) אַשְׁרֵי אִישׁ יָרֵא אֶת ה׳ בְּמִצְוֹתָיו חָפֵץ מְאֹד אָמַר רַבִּי אֶלְעָזָר בְּמִצְוֹתָיו וְלֹא בִּשְׂכַר מִצְוֹתָיו....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר המשלב את לשון הפסוק והדרשה בדילוג על שם האמורא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1037,7 +1086,20 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Chakhamim, Deuteronomy 3:23:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור מקור בקשת מתנת חנם",
+          "one_line_note_he": "המפרש מבהיר שהפסוק וחנותי את אשר אחון מלמד מהיכן ידע משה לבקש אף במתנת חנם",
+          "excerpt_he": "לפי שא\"ל וחנותי את אשר אחון כו'. רצונו לומר מהיכן ידע משה לבקש מהקב\"ה בקשה אף במתנת חנם ולא בשביל מעשים טובים, ועל זה פי' וחנותי וגו':",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר ומבהיר את תפקידה של הראיה המובאת בסוף דברי רש״י"
+        }
+      ]
     }
   ],
   "parallels": [

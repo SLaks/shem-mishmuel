@@ -216,7 +216,9 @@
         "diyuk_span": [
           269,
           275
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת למקור בהבדל כתיב מלא וחסר בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -284,7 +286,9 @@
       "canonical_excerpt_he": "רִבִּי חִיָּיא אָמַר, בְּגִין דְּשָׁרֵי לְמֶעְבַּד בְּהוֹן עֲבִידְתָא, וּבְגִין דָּא לָא אִקְרוּן קֹדֶשׁ. וּמַאן דְּלָאו אִקְרוּן קֹדֶשׁ, חוֹל אִקְרוּן. וְעַל דָּא אַתְקִינוּ חַבְרַיָּיא בְּהַבְדָּלָה, בֵּין קֹדֶשׁ לְחוֹל. מַאי הַבְדָּלָה הָכָא. אֶלָּא קֹדֶשׁ מִלָּה בְּגַרְמֵיהּ הוּא, וְשַׁארָא מִנֵּיהּ אַתְיָין. וְעַל דָּא אִלֵּין לְעוֹבָדָא, וְאִלֵּין לְנַטְרָא. וְאֵימָתַי אִשְׁתְּכַח נְטִירוּ בְּהוּ. כַּד זְמִינִין מִקֹּדֶשׁ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי סדר מילים קל וכתיב מלא מהזיכרון עם ציון המקור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -396,7 +400,9 @@
       "canonical_excerpt_he": "כִּֽי־נָסַ֨ךְ עֲלֵיכֶ֤ם יְהֹוָה֙ ר֣וּחַ תַּרְדֵּמָ֔ה וַיְעַצֵּ֖ם אֶת־עֵינֵיכֶ֑ם אֶת־הַנְּבִיאִ֛ים וְאֶת־רָאשֵׁיכֶ֥ם הַחֹזִ֖ים כִּסָּֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי סדר המילים נסך השם עליכם במקום עליכם השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -455,7 +461,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון הפסוק והשמטת תיבות אמצעיות מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -558,6 +566,19 @@
           "display_he": "במדבר ח׳:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
+        }
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bamidbar Rabbah 15:5:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם הציווי בהדלקת הנרות",
+          "one_line_note_he": "מבאר קושיית ישראל מדברי רשי ומסביר שהדלקת הנרות נועדה להעלותם בפני האומות",
+          "excerpt_he": "ואתה אומר אל מול פני המנורה כו' הוא לחזק הקושיא. והוא ע\"ד שפרש\"י אל מול פני המנורה שיהיו כולם פונים לאמצעי שלא יאמרו לאורה הוא צריך. וזהו שאמרו ישראל ואתה אומר אל מול פני המנורה וגו' הרי שאין אתה צריך לאורה שלנו. אמר להם הקב\"ה כו' רק להעלות אתכם בפני האומות כו' פי' שיהיה לכם מעלה לפני או\"ה שיאמרו ראו האיך ישראל מאירים כו'. פי' שאינם כפויי טובה שמתאמצים בכל כחם לשלם טובה תחת טובה. ואע\"פ שלא נחשב לגבי הקב\"ה טובה. מ\"מ",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בביאור מטרת ההדלקה כביטוי להכרת הטוב כלפי השם"
         }
       ]
     }

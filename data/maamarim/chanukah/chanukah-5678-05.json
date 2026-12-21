@@ -437,11 +437,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "ניתנה לכתוב",
-        "girsa_variant_note_he": "בשם משמואל: 'אמר רב אסי' (וכן 'קאמרינן'), ובגמרא בנוסח המקור הנוסח: 'אמר רבי אסי' ('קא אמרינן').",
+        "girsa_variant_note_he": "חילוף תואר האמורא בין רב אסי לרבי אסי כגירסאות שונות",
         "diyuk_span": [
           425,
           444
-        ]
+        ],
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -500,7 +501,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בגמרא (שבת פ\"ח ע\"א): \"הדר קבלוה\" (וכאן: \"דהדר קבלוהו\")"
+        "girsa_variant_note_he": "שינויים קלים בלשון הגמרא מהזיכרון כגון דהדר קבלוהו ושנאמר",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -610,7 +612,9 @@
       "canonical_excerpt_he": "...בַּר חָמָא בַּר חַסָּא: מְלַמֵּד שֶׁכָּפָה הַקָּדוֹשׁ בָּרוּךְ הוּא עֲלֵיהֶם אֶת הָהָר כְּגִיגִית, וְאָמַר לָהֶם: אִם אַתֶּם מְקַבְּלִים הַתּוֹרָה מוּטָב, וְאִם לָאו — שָׁם תְּהֵא קְבוּרַתְכֶם. אָמַר רַב אַחָא בַּר יַעֲקֹב: מִכָּאן מוֹדָעָא רַבָּה לְאוֹרָיְיתָא. אָמַר רָבָא: אַף עַל פִּי כֵן הֲדוּר קַבְּלוּהָ בִּימֵי אֲחַשְׁוֵרוֹשׁ, דִּכְתִיב: ״קִיְּמוּ וְקִבְּלוּ הַיְּהוּדִים״ — קִיְּימוּ מַה שֶּׁקִּיבְּלוּ כְּבָר. אָמַר חִזְקִיָּה, מַאי דִּכְתִיב: ״מִשָּׁמַיִם הִשְׁמַעְתָּ דִּין אֶרֶץ יָרְאָה וְשָׁקָטָה״, אִם יָרְאָה — לָמָּה שָׁקְטָה? וְאִם שָׁקְטָה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור וקיצור לשון הגמרא מהזיכרון עם שינוי קל בסיומת"
       },
       "verification": {
         "status": "verified_paraphrase",

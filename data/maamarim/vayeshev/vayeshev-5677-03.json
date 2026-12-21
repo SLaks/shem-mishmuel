@@ -548,7 +548,9 @@
         "diyuk_span": [
           0,
           30
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בשינוי כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -661,7 +663,9 @@
       "canonical_excerpt_he": "לֹא שָׁנוּ אֶלָּא שֶׁלֹּא יָצָא בּוֹ, אֲבָל יָצָא בּוֹ — חַיָּיב. הָא מִדְּאַגְבְּהֵיהּ נְפַק בֵּיהּ! אָמַר אַבָּיֵי: כְּשֶׁהֲפָכוֹ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הבדלי כתיב מלא וקיצור תיבות בלבד ללא שינוי משמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -721,7 +725,9 @@
       "canonical_excerpt_he": "וַיִּקַּ֛ח יְהֹוָ֥ה אֱלֹהִ֖ים אֶת־הָֽאָדָ֑ם וַיַּנִּחֵ֣הוּ בְגַן־עֵ֔דֶן לְעׇבְדָ֖הּ וּלְשׇׁמְרָֽהּ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הפסוק מהזיכרון תוך השמטת שמות השם באמצעו"
       },
       "verification": {
         "status": "verified_exact",
@@ -810,7 +816,31 @@
         ]
       ],
       "angle_id": "ang-7d73a8e0",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 16:5:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור לשון לקיחה",
+          "one_line_note_he": "המפרש מבאר שלשון עילה אותו שבמדרש עניינו הגבהה במעלה ובכבוד על הכל ומציין לחילוק בין וישם לויקח",
+          "excerpt_he": "עילה אותו כו'. הגביה אותו במעלה וכבוד על הכל. ולעיל דרש וישם וכאן דרש ויקח:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבאר את כוונת המדרש שלשון לקיחה פירושו הגבהה ומעלה"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 16:5:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם דרישת לשון לקיחה באדם",
+          "one_line_note_he": "המפרש מסביר שלא נאה לשון לקיחה כפשוטה באדם ולכן דרשוה כעילוי או פיתוי",
+          "excerpt_he": "ויקח ה' אלהים מפני שלא יאות לשון לקיחה על האדם. לכן דרשו לשון עילוי או לשון פיתוי (יפ\"ת):",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומנמק את דרשות רבי יהודה ורבי נחמיה בלשון לקיחה"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-06",
@@ -829,7 +859,9 @@
       "canonical_excerpt_he": "וַיִּרְא֤וּ אֹתָהּ֙ שָׂרֵ֣י פַרְעֹ֔ה וַיְהַֽלְל֥וּ אֹתָ֖הּ אֶל־פַּרְעֹ֑ה וַתֻּקַּ֥ח הָאִשָּׁ֖ה בֵּ֥ית פַּרְעֹֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של סוף הפסוק ללא שינוי מלבד סימן הפיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -886,7 +918,9 @@
       "canonical_excerpt_he": "נֵר שֶׁל חֲנוּכָּה שֶׁהִנִּיחָה לְמַעְלָה מֵעֶשְׂרִים אַמָּה — פְּסוּלָה, כְּסוּכָּה וּכְמָבוֹי. וְאָמַר רַב כָּהֲנָא, דָּרֵשׁ רַב נָתָן בַּר מִנְיוֹמֵי מִשְּׁמֵיהּ דְּרַב תַּנְחוּם: מַאי דִכְתִיב ״וְהַבּוֹר רֵק אֵין בּוֹ מָיִם״? מִמַּשְׁמַע שֶׁנֶּאֱמַר ״וְהַבּוֹר רֵק״ אֵינִי יוֹדֵעַ שֶׁאֵין בּוֹ מָיִם? אֶלָּא מַה תַּלְמוּד לוֹמַר ״אֵין בּוֹ מָיִם״ — מַיִם אֵין בּוֹ, אֲבָל נְחָשִׁים וְעַקְרַבִּים יֵשׁ בּוֹ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצות לשון הגמרא לציון קיום נחשים ועקרבים בבור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -943,7 +977,9 @@
       "canonical_excerpt_he": "וְלֹא תַשְׁבִּית מֶלַח בְּרִית אֱלֹהֶיךָ שֶׁהַבְּרִית כְּרוּתָה לַמֶּלַח מִשֵּׁשֶׁת יְמֵי בְּרֵאשִׁית שֶׁהֻבְטְחוּ הַמַּיִם הַתַּחְתּוֹנִים לִקְרַב בַּמִּזְבֵּחַ בַּמֶּלַח וְנִסּוּךְ הַמַּיִם בֶּחָג, לְשׁוֹן רַשִׁ\"י (רש\"י על ויקרא ב':י\"ג). וּמִדְרַשׁ חֲכָמִים הוּא. וְר\"א אָמַר (אבן עזרא על ויקרא ב':י\"ג) עַל דֶּרֶךְ הַפְּשָׁט הִכְנַסְתִּיךָ בִּבְרִית וְהִשְׁבַּעְתִּיךָ שֶׁלֹּא תַּקְרִיב תָּפֵל וְלֹא יֵאָכֵל, כִּי הוּא דֶּרֶךְ בִּזָּיוֹן. וּבַעֲבוּר שֶׁהוּא בְּרִית בַּקָּרְבָּנוֹת יַעֲשֶׂה הַכָּתוּב זֹאת הַבְּרִית אָב לְכָל הַבְּרִיתוֹת, וְיֹאמַר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום רעיוני קצר בלשון המחבר המוסב על דברי הרמבן בויקרא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -992,7 +1028,9 @@
       "canonical_excerpt_he": "וּמוֹרַאֲכֶ֤ם וְחִתְּכֶם֙ יִֽהְיֶ֔ה עַ֚ל כׇּל־חַיַּ֣ת הָאָ֔רֶץ וְעַ֖ל כׇּל־ע֣וֹף הַשָּׁמָ֑יִם בְּכֹל֩ אֲשֶׁ֨ר תִּרְמֹ֧שׂ הָֽאֲדָמָ֛ה וּֽבְכׇל־דְּגֵ֥י הַיָּ֖ם בְּיֶדְכֶ֥ם נִתָּֽנוּ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה פרט לקיצור התיבה יהיה וסימני פיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -1062,7 +1100,9 @@
       "canonical_excerpt_he": "אָמַר רַב פָּפָּא, נְקִיטִינַן: אַרְיֵה אַבֵּי תְּרֵי — לָא נָפֵיל. הָא קָא חָזֵינַן דְּנָפֵיל? הָהוּא כִּדְרָמֵי בַּר אַבָּא. דְּאָמַר רָמֵי בַּר אַבָּא: אֵין חַיָּה שׁוֹלֶטֶת בָּאָדָם עַד שֶׁנִּדְמָה לוֹ כִּבְהֵמָה, שֶׁנֶּאֱמַר: ״אָדָם בִּיקָר בַּל יָלִין נִמְשַׁל כַּבְּהֵמוֹת נִדְמוּ״. אָמַר רַבִּי חֲנִינָא: אָסוּר לִישַׁן בַּבַּיִת יְחִידִי, וְכׇל הַיָּשֵׁן בַּבַּיִת יְחִידִי — אֹחַזְתּוֹ לִילִית.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "שינוי גרסה משמעותי מהגמרא בין באדם לעל האדם ובין נדמה לו לנדמה לה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1120,7 +1160,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק: אל אביהם"
+        "girsa_variant_note_he": "צירוף אות ד השימוש והחלפת מילת היחס אל במילת על מן הזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1177,7 +1218,9 @@
       "canonical_excerpt_he": "עשר ספירות בלימה מספר עשר אצבעות חמש כנגד חמש וברית יחיד מכוונת באמצע כמלת הלשון וכמילת מעור:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה של לשון ספר יצירה מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1234,7 +1277,9 @@
       "canonical_excerpt_he": "וַיָּקֻ֩מוּ֩ כׇל־בָּנָ֨יו וְכׇל־בְּנֹתָ֜יו לְנַחֲמ֗וֹ וַיְמָאֵן֙ לְהִתְנַחֵ֔ם וַיֹּ֕אמֶר כִּֽי־אֵרֵ֧ד אֶל־בְּנִ֛י אָבֵ֖ל שְׁאֹ֑לָה וַיֵּ֥בְךְּ אֹת֖וֹ אָבִֽיו׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תוכן הפסוק בלשון פרפרזה על מיאון יעקב לקבל תנחומים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1453,7 +1498,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בנוסח המסורה הכתיב הוא 'אלהי שלח מלאכה וסגר פם אריותא', ובשם משמואל נכתב 'אלקי... מלאכי'... פום'."
+        "girsa_variant_note_he": "חילוף כתיב ונוסח בתיבת מלאכי תמורת מלאכה ובכתיב מלא פום",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1512,7 +1558,9 @@
       "canonical_excerpt_he": "אָמַר לֵיהּ, בְּגִין דָא לָא אִתְחַבַּל, דְּהָא הַהוּא דִיוּקְנֵיהּ דְּבַר נָשׁ זַכָּאָה, אִיהוּ מַלְאָכָא מַמָּשׁ, דִּסְגִיר פּוּמָא, וְקָשִׁיר לוֹן, לְנַטְרָא לֵיהּ, דְּלָא יְחַבְּלוּן לֵיהּ. וּבְּגִין כָּךְ אֱלָהִי שְׁלַח מַלְאֲכֵיהּ, הַהוּא דְּכָל דִּיוּקְנִין דְּעַלְמָא מִתְחַקְּקָן בֵּיהּ, וְאִיהוּ אַתְקִיף דִּיוּקְנִי בִּי, וְלָא יָכִילוּ לְשַׁלְטָאָה בִּי, וְסָגַר פּוּמַיְיהוּ, וְעַל דָּא שָׁלַח מַלְאֲכֵיהּ וַדַּאי.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה עברית מקוצרת של דברי הזוהר על הדיוקן והמלאך"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1618,7 +1666,9 @@
       "canonical_excerpt_he": "וַיִּקַּ֛ח יְהֹוָ֥ה אֱלֹהִ֖ים אֶת־הָֽאָדָ֑ם וַיַּנִּחֵ֣הוּ בְגַן־עֵ֔דֶן לְעׇבְדָ֖הּ וּלְשׇׁמְרָֽהּ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר של הפסוק תוך השמטת שמות השם באמצע"
       },
       "verification": {
         "status": "verified_exact",
@@ -1703,6 +1753,19 @@
           67,
           80
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 16:5:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סיבת הדרשה בלשון לקיחה",
+          "one_line_note_he": "המפרש מבאר כי משום שאין לשון לקיחה נאה כלפי האדם דרשו המדרש כעילוי או פיתוי",
+          "excerpt_he": "ויקח ה' אלהים מפני שלא יאות לשון לקיחה על האדם. לכן דרשו לשון עילוי או לשון פיתוי (יפ\"ת):",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומסביר את ההנחה הלשונית שביסוד שתי דעות המדרש"
+        }
       ]
     }
   ],

@@ -1088,7 +1088,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הפסוק בהבדלי כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1141,7 +1143,9 @@
       "source_url": "https://www.sefaria.org/Zohar,_Miketz_2.12",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ותמצות של דברי הזוהר מהזיכרון בקיצור הלשון הארמית"
       },
       "verification": {
         "status": "verified_exact",
@@ -1197,7 +1201,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת בהו בתחילה וכתיב חסר בתיבת פרודא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1253,7 +1259,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מילולית מלאה למעט סיומת יודעין וציון הפסוק בראש"
       },
       "verification": {
         "status": "verified_exact",
@@ -1311,7 +1319,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מילולי של הזוהר בהבדלי ראשי תיבות וקיצורים בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1367,7 +1377,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת מלת הפתיחה והוספת מלות ההסבר בלשון המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1437,7 +1449,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף תמציתי ופרפרזה קצרה של לשון הכתוב מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1504,7 +1518,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה למקור מלבד כתיב מלא בתיבת ביקש וציוני פסוק בסוגריים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1568,6 +1584,19 @@
           186,
           311
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:6:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סיבת אבדן חכמת חרטומים ואיחור יוסף",
+          "one_line_note_he": "מבאר שחכמת החרטומים נטרפה לשעה כדי להגדיל את יוסף ולמנוע טענתם",
+          "excerpt_he": "וכשהקב\"ה דן את העולם כו'. וכן כאן לצורך השעה נטרפה חכמתם כדי להגדיל את יוסף וא\"ת למה סבב הי\"ת שיבא יוסף באחרונה. עז\"א שלא יאמרו אילו שאלת לנו ג\"כ היינו פותרים לך כך:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומסביר את הנהגת השם בביטול חכמת חרטומים והקדמתם ליוסף"
+        }
       ]
     },
     {
@@ -1589,7 +1618,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וניסוח מהזיכרון של לשון המדרש תוך שמירת עיקר עניינו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1816,7 +1847,9 @@
         "diyuk_span": [
           14,
           34
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור המדרש מהזיכרון באמצעות תיבת וכו וראשי תיבות תוך שמירת הלשון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1885,7 +1918,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ציטוט התפילה וחיבורו ללשון המדרש כענין בהשמטת דברי ביניים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1990,7 +2025,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בצירוף מילות הפתיחה של הדרשה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2143,7 +2180,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תמציתי של לשון הכתוב לצירוף קצר מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2210,7 +2249,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "חילוף לשון מתון תאמין במקום האמן בציטוט המדרש מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2403,7 +2444,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף תיבת פתיחה והבאת ראש הפסוק המובא בגמרא מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2461,7 +2504,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור תחילת הדרשה והתאמת מילת הקישור להמשך המשפט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2498,7 +2543,20 @@
         ]
       ],
       "angle_id": "ang-e26385d0",
-      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
+      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Shemot Rabbah 41:3:1",
+          "display_he": "עץ יוסף / ענף יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מדרגת דעת ותבונה כסתרי תורה",
+          "one_line_note_he": "מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה",
+          "excerpt_he": "הה\"ד כי ה' יתן חכמה. כדמסיק שנדרש מקרא זה על ישראל שלמדם ה' מפה לפה דהיינו מפיו דעת ותבונה והיינו סתרי תורה. ואיידי דמייתי לה דריש ליה בהא דר' יצחק ור' לוי:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את הבחנת המדרש בין חכמה לבין הדעת והתבונה שניתנו לישראל"
+        }
+      ]
     },
     {
       "citation_id": "cit-vag-miketz-5673-03-06-015",
@@ -2518,7 +2576,9 @@
       "attribution_note_he": "כוונת מכת צפרדע שבסידור האריז״ל מקורה בפרי עץ חיים שער חג המצות ז׳ ס״ה, ושם מובא שמכת צפרדע פגעה בדעת דמלכות הקליפה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הפניה כללית לנושא בסידור האריזל ללא ציטוט מילולי של לשון המקור"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2574,7 +2634,9 @@
         "diyuk_span": [
           197,
           227
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא פרט לתוספת אות השימוש שין"
       },
       "verification": {
         "status": "verified_exact",
@@ -2632,7 +2694,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ופרפרזה של לשון המדרש בהתאמה להקשר המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2688,7 +2752,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המדרש מהזיכרון והחלפת צורת הציווי תאמין"
       },
       "verification": {
         "status": "verified_exact",

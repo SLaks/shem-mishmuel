@@ -866,7 +866,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הבדלים של קיצורי תיבות וכתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -949,7 +951,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הגמרא מהזיכרון בראשי תיבות ותוספת מילת הקישור לפיכך"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1390,7 +1394,9 @@
       "source_url": "https://www.sefaria.org/Ohr_Chadash%2C_Introduction_1",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור שם הספר והמחבר בקיצור במקום פירוט השער"
       },
       "verification": {
         "status": "verified_exact",
@@ -1544,7 +1550,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב שני פסוקים סמוכים יחד לצורך ההשוואה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1633,7 +1641,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב מקוצר מהזיכרון של לשון הזוהר יוסף צדיק יסוד עולם"
       },
       "verification": {
         "status": "verified_exact",
@@ -1891,7 +1901,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף הפסוק הקודם ללשון הזוהר מהזיכרון עם כתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1956,7 +1968,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהמשך המשל שבזוהר מעבר לקטע המקור המצוטט כאן"
       },
       "verification": {
         "status": "verified_exact",
@@ -2020,7 +2034,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל קיצור תיבת ושביה בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -2187,7 +2203,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פתיחה קצרה בלשון המחבר להפניה כללית לתוכן דברי המקור"
       },
       "verification": {
         "status": "verified_exact",
@@ -2291,7 +2309,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבות לך לעץ אחד באמצע הפסוק וכתיב מלא אותם בידיך"
       },
       "verification": {
         "status": "verified_exact",
@@ -2347,7 +2367,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור המשל מהזיכרון בדילוג על התיבות צונן והיו מימיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2382,6 +2404,19 @@
           108,
           175
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משל הבאר העמוקה והגשת יהודה",
+          "one_line_note_he": "מבאר כיצד משל קשירת החבלים בבאר עמוקה מדמה את טענות יהודה החושפות את עצת לב יוסף",
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם היות יוסף מסתיר עצה ולא רצה להתגלות לאחיו אלא לצערם. מ\"מ ע\"י טענות יהודה הוצרך יוסף לגלות ענינו (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את משל המדרש לביאור משמעות הגשת יהודה אל דעתו הסתומה של יוסף"
+        }
       ]
     }
   ],

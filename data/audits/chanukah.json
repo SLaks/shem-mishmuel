@@ -51246,6 +51246,72 @@
         "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-47e63702",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-47e63702",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:5",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Vayigash 8:6",
+        "input_payload_sha256": "f096d2a77b5423612b3576d1224b61d29aaf36d6a041dfb22d45b960fd6d4679"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-379ad9af",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-379ad9af",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:3",
+        "candidate_sefaria_ref": "Zohar, Pinchas 129:889",
+        "input_payload_sha256": "b3957ced467c92a832426a669c3832fd778068b2da6943a6d75d0f1ff8d1aa13"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-550daa3b",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-550daa3b",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 75:2",
+        "candidate_sefaria_ref": "Sefat Emet, Leviticus, Bechukotai 21:2",
+        "input_payload_sha256": "69579205d7798476b5306b21bfa3fb693f205ef49b549445f90d9d5b1c6e580b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
     }
   ]
 }

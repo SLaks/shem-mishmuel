@@ -468,7 +468,9 @@
       "canonical_excerpt_he": "...נָתַתָּ בְּלִבָּם לֶאֱהֹב וּכְשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לִשְׂנֹא, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כֶּסֶף מָעוֹת שֶׁהֵן חָמֵשׁ סְלָעִים, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַפְרִישׁ עֵרֶךְ בְּנוֹ חָמֵשׁ סְלָעִים בְּמָנֶה צוֹרִי. אָמַר רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לַשְּׁבָטִים אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כָּסֶף, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַגִּיעוֹ בֶּקַע לַגֻּלְגֹּלֶת, הֲדָא הוּא דִכְתִיב (שמות לח, כו): בֶּקַע לַגֻּלְגֹּלֶת מַחֲצִית...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט קרוב למדויק בשינוי קיצורים והמרת תיבת שהן לשהם"
       },
       "verification": {
         "status": "verified_exact",
@@ -547,7 +549,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי בצירוף מילת קישור הדא הוא דכתיב וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -603,7 +607,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המפרש מהזיכרון ממפני מכירת יוסף שהיה חטא לצירוף חטא מכירת יוסף"
       },
       "verification": {
         "status": "verified_exact",
@@ -838,7 +844,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "תקוה היא"
+        "girsa_variant_note_he": "ציטוט מהזיכרון תוך השמטת דיבור המתחיל ושינוי קל בכינוי",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -885,6 +892,30 @@
           78,
           214
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:17:3",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור תקוה וגרסת תקנה",
+          "one_line_note_he": "מפרש שתקוה היינו אחרית טובה בהצלת העולם ברעב ומביא את גרסת תקנה ואת סיום התנחומא בזכות השבטים",
+          "excerpt_he": "תקוה. תקוה ואחרית טובה שעל ידי מכירה זו ירד למצרים והציל כל העולם בבר ולחם ורש\"י ז\"ל גרס תקנה ובתנחומא פרשת כי תשא מסיים ביה זכותיהן על אחת כמה וכמה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את דברי המדרש בגרסת רשי ומקור מקביל"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:17:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור לשון זכורה ותקוה",
+          "one_line_note_he": "המפרש מבהיר שזכירה ותקוה כאן נאמרו לטובה שהציל יוסף את העולם בלחם",
+          "excerpt_he": "זכורה היא פירוש זכירה ופקידה טובה. ותקוה פי' תקוה ואחרית טובה לעולם שע\"י זכירה זו ירד למצרים והציל כל העולם בבר ולחם:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מפרש את לשון המדרש כפשוטו לטובת הצלת העולם ברעב"
+        }
       ]
     },
     {

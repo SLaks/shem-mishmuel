@@ -37268,6 +37268,28 @@
         "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-8edffabb",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-8edffabb",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:7",
+        "candidate_sefaria_ref": "Sefat Emet, Leviticus, Passover 19:3",
+        "input_payload_sha256": "916c09ae77c2dc5e2949150edc0c5bf7fe09dcf9ece9f444cfa5a89ef264e3ab"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
     }
   ]
 }

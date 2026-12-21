@@ -393,7 +393,9 @@
       "canonical_excerpt_he": "אָמַר רָבָא: פְּשִׁיטָא לִי, נֵר בֵּיתוֹ וְנֵר חֲנוּכָּה — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. נֵר בֵּיתוֹ וְקִידּוּשׁ הַיּוֹם — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. בָּעֵי רָבָא: נֵר חֲנוּכָּה וְקִידּוּשׁ הַיּוֹם מַהוּ? קִידּוּשׁ הַיּוֹם עֲדִיף — דִּתְדִיר, אוֹ דִילְמָא נֵר חֲנוּכָּה עֲדִיף — מִשּׁוּם פַּרְסוֹמֵי נִיסָּא? בָּתַר דְּבַעְיַהּ, הֲדַר פַּשְׁטַהּ: נֵר חֲנוּכָּה עֲדִיף, מִשּׁוּם פַּרְסוֹמֵי נִיסָּא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה המפרשת נר ביתו כנר של שבת תוך שמירת הביטוי משום שלום ביתו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -450,7 +452,9 @@
       "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הפסוק בכתיב מלא של תיבת ירושלים"
       },
       "verification": {
         "status": "verified_exact",
@@ -509,7 +513,9 @@
       "canonical_excerpt_he": "כִּ֣י מִ֣י בַז֮ לְי֣וֹם קְטַנּוֹת֒ וְשָׂמְח֗וּ וְרָא֞וּ אֶת־הָאֶ֧בֶן הַבְּדִ֛יל בְּיַ֥ד זְרֻבָּבֶ֖ל שִׁבְעָה־אֵ֑לֶּה עֵינֵ֣י יְהֹוָ֔ה הֵ֥מָּה מְשׁוֹטְטִ֖ים בְּכׇל־הָאָֽרֶץ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מהזיכרון ההופך את המה משוטטים לתיבת המשוטטים וקיצור שם ה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -615,7 +621,9 @@
       "canonical_excerpt_he": "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של דברי רשי בקיצור סיומת תיבת עשויה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -651,7 +659,20 @@
         ]
       ],
       "angle_id": "ang-eff24bf4",
-      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת"
+      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 20:9:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור דברי רש״י במכילתא",
+          "one_line_note_he": "המפרש מביא את לשון המכילתא השואלת האם אפשר להשלים כל מלאכה בששה ימים ומציינת שביתה ממחשבה",
+          "excerpt_he": "ועשית כל מלאכתך כשתבא שבת יהא בעיניך כאילו כל מלאכתך עשויה כו'. ובמכילתא אמרו וכי אפשר לבשר ודם לעשות כל מלאכתו בששה ימים אלא שבות כאילו מלאכתך עשויה דבר אחר שבות ממחשבת עבודה:",
+          "stance": "agrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מאשר את פירוש רש״י ומראה את מקורו והנמקתו במכילתא"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5673-03-s02-01",
@@ -724,7 +745,9 @@
       "canonical_excerpt_he": "וְכָבְתָה אֵין זָקוּק לָהּ? וּרְמִינְהוּ: מִצְוָתָהּ מִשֶּׁתִּשְׁקַע הַחַמָּה עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. מַאי לָאו, דְּאִי כָּבְתָה הֲדַר מַדְלֵיק לָהּ! לָא, דְּאִי לָא אַדְלֵיק — מַדְלֵיק. וְאִי נָמֵי לְשִׁיעוּרַהּ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא בהשמטת ויו החיבור בראש התיבה"
       },
       "verification": {
         "status": "verified_exact",
@@ -781,7 +804,9 @@
       "canonical_excerpt_he": "וְאָמַר רַבָּה, כִּי הֲוֵינַן בֵּי רַב הוּנָא אִיבַּעְיָא לַן: בַּר בֵּי רַב דְּיָתֵיב בְּתַעֲנִיתָא בְּמַעֲלֵי שַׁבְּתָא, מַהוּ לְאַשְׁלוֹמֵי? לָא הֲוָה בִּידֵיהּ. אֲתַאי לְקַמֵּיהּ דְּרַב יְהוּדָה וְלָא הֲוָה בִּידֵיהּ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון הגמרא מיחיד לרבים והוספת תיבת יומא בצירוף במעלי שבתא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -938,6 +963,27 @@
       "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "flagship",
       "distinctive_contribution_he": "מהות נר של שבת המאיר את עיני השכל עד שגם הגוף מרגיש בקדושה."
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מהלכה לחסידות: סדר נר חנוכה ונר שבת ומשנה ברורה",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "סדר קדימת נר חנוכה לנר שבת בערב שבת, קדימת הבדלה במוצאי שבת, ודין כבתה בשבת (שולחן ערוך אורח חיים סימן תרע״ט וסימן תרפ״א; שבת כ״א ע״ב)",
+          "target_he": "בערב שבת קודם נר חנוכה כי חשבון הנפש והכרת הריחוק הם הפרוזדור ההכרחי לקדושת שבת; בשבת עצמה אין זקוק לה כי שבת כולה התבוננות בגדלות ה' בלא צער וביקורת עצמית; ובמוצאי שבת קודמת הבדלה",
+          "seg_index": 2,
+          "anchor_text_he": "שולחן ערוך אורח חיים סימן תרע״ט וסימן תרפ״א; שבת כ״א ע״ב"
+        },
+        {
+          "source_he": "משנה ברורה תרע״ט:א׳",
+          "target_he": "המשנה ברורה מבאר את ההלכה להדליק נר חנוכה תחילה בערב שבת מתוך שבהדלקת נר שבת יש שמקבלים שבת ונאסרים במלאכה. השם משמואל מלביש על גבי דין זה משמעות פנימית: נר חנוכה הוא עבודת ההכנה",
+          "seg_index": 2,
+          "anchor_text_he": "שנר של שבת הוא משום שלום ביתו"
+        }
+      ]
     }
   ]
 }

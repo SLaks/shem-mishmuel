@@ -579,7 +579,9 @@
         "diyuk_span": [
           121,
           158
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה ללשון המקרא מלבד השמטת מקפים וסימני פיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -713,7 +715,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בצירוף פתיחה קצרה ושינוי בשם האמורא וקיצורי לשון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -818,7 +822,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי בכתיב מלא תועה תחת תעה עם פתיחת דרשה אר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -899,7 +905,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה פרט לראשי תיבות וכתיב מלא ודילוג מראי מקומות"
       },
       "verification": {
         "status": "verified_exact",
@@ -943,6 +951,19 @@
           8,
           111
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור פירוש איש למלאכים",
+          "one_line_note_he": "מבאר שאיש נדרש על מלאכים כפי פרקי דרבי אליעזר והפסוק והאיש גבריאל",
+          "excerpt_he": "ג' מלכים כו'. איש דרש לשון מלאכים כדאיתא בפרקי ר\"א וימצאהו איש זה גבריאל המלאך שנאמר והאיש גבריאל אשר מועף ביעף ועיין ברמב\"ן:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מביא ראיה ממקורות נוספים המבססים את דרשת המדרש על שלשה מלאכים"
+        }
       ]
     },
     {
@@ -1093,7 +1114,9 @@
         "diyuk_span": [
           121,
           135
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מילולית מלאה ללשון הפסוק ללא כל שינוי"
       },
       "verification": {
         "status": "verified_exact",

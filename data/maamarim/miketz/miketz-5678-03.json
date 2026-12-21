@@ -506,7 +506,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה ללשון הגמרא מלבד קיצור תיבת לי ושינוי קידומת"
       },
       "verification": {
         "status": "verified_exact",
@@ -665,7 +667,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת לכם וכתיב כינוי השם מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -774,7 +778,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של שלוש מילים מהפסוק בכתיב מלא בתיבת כולם"
       },
       "verification": {
         "status": "verified_exact",
@@ -833,7 +839,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של חתימת המשפט בהשמטת ויו החיבור הראשונה בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -999,7 +1007,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף פתיחת הפסוק ושינוי קל בסדר תיבת כל מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1032,7 +1042,20 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-d43ef36d",
-      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Shemot 2:2:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב סיבת הצפנת התינוק",
+          "one_line_note_he": "המפרש מסביר שלא הצפינה את בנה מחמת רחמים בלבד בגלל סכנת הגזירה אלא מחמת האור הניסי",
+          "excerpt_he": "נתמלא הבית אורה כו'. דאם לא כן קשה דמשמע דבשביל שהיה טוב – הצפינו, והרי כל אדם חס על בנו לחפש כל דבר שאפשר לו לעשות, ולמה לא תצפין אותו אחר שהיה אפשר לה להחיות את הילד, ועל כרחך צריך לומר שהיתה הגזירה עליהם כל מי שמטמין את הילד שלו הרוג יהרג, ואם לא שראתה הבית נתמלא אורה, שנעשה לו נס, לא היתה מצפינו, דמאי חזית דדמך דידך סומק טפי וכו' (פסחים כה ע\"ב), וכאשר ראתה האור בנס שמע מינה שהקב\"ה עם הנער להצילו, אז ידעה וסמכה",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף הנמקה עמוקה והלכתית לדברי רש״י על נתמלא הבית אורה"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s03-01",
@@ -1053,7 +1076,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "המרת שיחכים בצורת המקור להחכים בציטוט מקוצר מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",

@@ -265,7 +265,9 @@
       "canonical_excerpt_he": "אָמַר רַבָּה: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ בְּטֶפַח הַסָּמוּךְ לַפֶּתַח. וְהֵיכָא מַנַּח לֵיהּ? רַב אַחָא בְּרֵיהּ דְּרָבָא אָמַר: מִיָּמִין רַב שְׁמוּאֵל מִדִּפְתִּי אָמַר: מִשְּׂמֹאל. וְהִילְכְתָא מִשְּׂמֹאל, כְּדֵי שֶׁתְּהֵא נֵר חֲנוּכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הסוגיא בפרפרזה תוך שינוי סדר האיברים והיפוך אותיות השימוש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -373,7 +375,9 @@
       "canonical_excerpt_he": "...בְּרָכָה רִאשׁוֹנָה לִשְׁנִיָּה, בֵּין שְׁנִיָּה לִשְׁמַע, וּבֵין שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, בֵּין וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב. רַבִּי יְהוּדָה אוֹמֵר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב לֹא יַפְסִיק. אָמַר רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה, לָמָּה קָדְמָה שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, אֶלָּא כְדֵי שֶׁיְּקַבֵּל עָלָיו עֹל מַלְכוּת שָׁמַיִם תְּחִלָּה, וְאַחַר כָּךְ יְקַבֵּל עָלָיו עֹל מִצְוֹת. וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, שֶׁוְהָיָה אִם שָׁמֹעַ נוֹהֵג בַּיּוֹם וּבַלַּיְלָה, וַיֹּאמֶר אֵינוֹ נוֹהֵג אֶלָּא בַּיּוֹם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מקוצר של פרשיות קריאת שמע בלשון המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -430,7 +434,9 @@
       "canonical_excerpt_he": "וְעִם חֻלְשָׁתוֹ כְּבָר סִפֵּר מְהִירַת תְּשׁוּקַת הַיֵּצֶר אֵלָיו בְּהִלָּחֲמוֹ בּוֹ וְשֶׁהַזָּקָתוֹ מִסְתַּלֶּקֶת מֵעַל הָאָדָם בִּנְקַלָּה, כִּי הַמְּעַט מִן הָאֱמֶת יְנַצַּח הַרְבֵּה מִן הַשֶּׁקֶר כַּאֲשֶׁר הַמְּעַט מִן הָאוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח פתגם מפורסם מהזיכרון בקיצור ובשינוי זמן הפועל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -489,7 +495,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה וקיצור מדברי הזוהר והפסוק בלשון המחבר תוך שמירת התוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -727,6 +735,21 @@
       "theme_id": "auto-theme-top-0036",
       "centrality": "flagship",
       "distinctive_contribution_he": "ימין מקרבת במזוזה לעומת שמאל דוחה בנר חנוכה הדוחה את קליפת יוון."
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מזוזה בימין כימין מקרבת ונר חנוכה בשמאל כשמאל דוחה",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "קביעת מזוזה בימין הפתח והנחת נר חנוכה בשמאל הפתח (שבת כ״ב ע״א; סוטה מ״ז ע״א)",
+          "target_he": "מזוזה בימין (קבלת עול מלכות שמים בקריאת שמע) היא 'ימין מקרבת', ונר חנוכה בשמאל הוא 'שמאל דוחה' הדוחה ומברר את קליפת הגאות והעזות לאחר שהוכנעה בשורשה בידי החשמונאים.",
+          "seg_index": 2,
+          "anchor_text_he": "שבת כ״ב ע״א; סוטה מ״ז ע״א"
+        }
+      ]
     }
   ]
 }

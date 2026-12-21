@@ -238,7 +238,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של המדרש תוך קיצור הזמנים ותוספת קין להבל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -273,6 +275,30 @@
           182,
           224
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מקור זמן חנוכה במדרש",
+          "one_line_note_he": "מבהיר את מקור דברי המדרש לפי פירוש רשי שהמילה ימים רומזת למועד ראשון",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבאר את יסוד לשון המדרש בקביעת זמן הקרבן בחנוכה"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 22:4:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות מקץ ימים בחנוכה",
+          "one_line_note_he": "מבאר שהביטוי מקץ ימים מורה על סוף זמן כשנכנס עיקר הסתיו בחנוכה",
+          "excerpt_he": "מ\"ד בתשרי כו' מן החג ועד החנוכה. ומקץ ימים משמע בסוף זמן והיינו חנוכה שאז הזמן משתנה ונכנס עיקר הסתיו:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את קביעת המדרש בזיקה שבין חנוכה לשינוי התקופה השנתית"
+        }
       ]
     },
     {
@@ -395,7 +421,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה עברית קצרה המסכמת את לשון הזוהר בענין שלשה חדשים"
       },
       "verification": {
         "status": "verified_paraphrase",

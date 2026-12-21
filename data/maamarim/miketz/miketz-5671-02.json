@@ -168,7 +168,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של הרישא וקיצור ההמשך בתיבת וכו וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -203,6 +205,19 @@
           115,
           176
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 90:3:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "בחירת האדם ויראת שמים",
+          "one_line_note_he": "מבאר שהלשון משלו רומזת לשמירת המצווה שבבחירת האדם ועל כן זכה לכבודו",
+          "excerpt_he": "יוסף משלו כו'. כלו' על דבר שלו ששמר הברית מילה שלו בטהרה ששמירת המצוה זה הוא מהאדם דהכל בידי שמים חוץ מיראת שמים. בשביל זה שהיה לו שמירה זו ובבחירתו זכה לכל הכבוד הזה מכ\"מ בכל פרטי פריעת העבירה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש ביסוד שהכל בידי שמים חוץ מיראת שמים"
+        }
       ]
     },
     {

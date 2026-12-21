@@ -689,7 +689,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סדר התיבות שונה מעט עם כתיב מלא והמשמעות נשמרת"
       },
       "verification": {
         "status": "verified_exact",
@@ -757,7 +759,9 @@
         "diyuk_span": [
           0,
           32
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון המדרש מלבד כתיב מלא במילה יחדיו וציון הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -824,6 +828,17 @@
           "angle_label_he": "חיבור שתי המדות יהודה ויוסף",
           "one_line_note_he": "מביא את מדרש בראשית רבה על כי הנה המלכים ומבארו בסוד התקשרות מדות יהודה ויוסף.",
           "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון עברו מלשון עברה",
+          "one_line_note_he": "המפרש מבאר את הכרח המדרש לפרש עברו מלשון כעס לפי שמלכים הנועדים עומדים ואינם עוברים",
+          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומצדיק את קריאת המדרש על פי פשט הכתוב"
         }
       ]
     },
@@ -846,7 +861,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "החלפת תיבת ולא בתיבת לולא וכתיב מלא של יכול"
       },
       "verification": {
         "status": "verified_exact",
@@ -913,7 +930,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת לפני לפני יוסף וקיצור מראי המקום מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -959,6 +978,19 @@
           13,
           255
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:9:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור הפיוס על בניה של רחל",
+          "one_line_note_he": "המפרש מוסיף שחמלת יהודה על בניה של רחל גילתה ליוסף שכוונתו במכירה היתה לטובה",
+          "excerpt_he": "על בניה של רחל. וכך היתה כוונתו בשעה שאמר לכו ונמכרנו כדי שלא ימות בתוך הבור וכמו שהעיד עליו הכתוב וידינו אל תהי בו:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את המשך המדרש בהסבר כוונת יהודה בשעה שאמר לכו ונמכרנו"
+        }
       ]
     },
     {
@@ -980,7 +1012,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור תמציתי של מאמר חזל והסתמכות עליו כדבר ידוע"
       },
       "verification": {
         "status": "verified_exact",
@@ -1183,7 +1217,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "הסבת לשון הגמרא מהריון לתאווה לצורך המהלך העיוני במאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1244,7 +1280,9 @@
         "diyuk_span": [
           73,
           84
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה של הציטוט למקור בהבדל אות שימוש תחילית בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1309,7 +1347,9 @@
         "diyuk_span": [
           62,
           94
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מילה במילה מן הפסוק ללא כל שינוי לשוני"
       },
       "verification": {
         "status": "verified_exact",
@@ -1386,7 +1426,9 @@
         "diyuk_span": [
           74,
           102
-        ]
+        ],
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "המרת סביביו בצדיקים לצורך הדיוק והדרוש בהשמטת תיבת אפילו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1466,7 +1508,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של תחילת הפסוק עם קיצור שם השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -1659,7 +1703,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור המדרש באמצעות וגו ודילוג אל המשך הדרשה על הפסוק"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1720,7 +1766,9 @@
         "diyuk_span": [
           14,
           56
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק פרט לכתיב מלא בתיבת יכול"
       },
       "verification": {
         "status": "verified_exact",
@@ -1798,7 +1846,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדרש מהזיכרון בהשמטת מילים ושינוי לשון קל"
       },
       "verification": {
         "status": "verified_exact",
@@ -1835,7 +1885,20 @@
         ]
       ],
       "angle_id": "ang-4605afa2",
-      "angle_label_he": "קושיות על רצון יוסף להתאפק ועל המשך צער אביו ואחיו"
+      "angle_label_he": "קושיות על רצון יוסף להתאפק ועל המשך צער אביו ואחיו",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:8:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם אזהרת האחים ליהודה",
+          "one_line_note_he": "מבאר שהחרבת מצרים נחשבת כחרבן העולם מפני התלות בה ברעב או מדרך רחמנות",
+          "excerpt_he": "תחריב את כל העולם. כי כל העולם עתה תלוי במצרים לשבור רעבונם. ואם נלחמים אתם יקומו כל אנשי העולם כי הכרתנו מחייתם. או אמרו כן דרך רחמנות. כי יש לחוס על עיר אשר יש בה הרבה ב\"א כמעט כל העולם שם:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מוסיף שני ביאורים לטענת האחים המופיעה במדרש רגע לפני התגלות יוסף"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-02-16",
@@ -1856,7 +1919,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה על דברי המדרש תוך ציון שמות יוסף ויהודה במפורש"
       },
       "verification": {
         "status": "verified_exact",
@@ -1912,6 +1977,17 @@
           "angle_label_he": "גישת יהודה למלחמה פיוס ותפילה",
           "one_line_note_he": "הפרי צדיק מבאר את שלוש בחינות ההגשה של יהודה למלחמה לפיוס ולתפילה בהשוואה להכנות יעקב מול עשו.",
           "excerpt_he": "ויש אליו יהודה במד\"ר רי\"א הגשה למלחמה רנ\"א הגשה לפיוס רבנן אמרו הגשה לתפלה כו' רא\"א פשט להון אם למלחמה אני בא אם לפיוס אני בא אם לתפלה אני בא. והנה ביעקב עם עשו אי' שהתקין עצמו לדורן ולתפלה ומלחמה אך שם דורן ותפלה נזכר בכתוב ומלחמה נרמז במש\"נ והיה המחנה הנשאר לפליטה בעל כרחו. ולא הוצרך לו ולכן לא נזכרה. משא\"כ כאן שנזכר"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור חילוף משמעות עברו",
+          "one_line_note_he": "המפרש מסביר שהמדרש דורש עברו מלשון עברה משום שאין דרך מלכים נועדים לעבור אלא לעמוד יחד",
+          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מוסיף את הטעם הלשוני והענייני לדרשת המדרש על המילה עברו"
         }
       ]
     },
@@ -1934,7 +2010,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום חופשי ופרפרזה של דברי המקור על קבלת עול העבודה"
       },
       "verification": {
         "status": "verified_exact",

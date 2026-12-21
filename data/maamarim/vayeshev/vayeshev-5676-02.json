@@ -676,7 +676,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במדרש רבה: 'ראובן היה עסוק בשקו ותעניתו... בורא אורו של מלך המשיח'"
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בקיצורים ובשינויי לשון קלים כגון אור של משיח",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -806,11 +807,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "תיבת עני מורה הכנעה",
-        "girsa_variant_note_he": "בפסוק: 'עני ורכב על חמור'",
+        "girsa_variant_note_he": "שינוי קל בכתיב מלא ובאות השימוש ה הידיעה בלבד",
         "diyuk_span": [
           121,
           127
-        ]
+        ],
+        "girsa_variant_kind": "exact_match"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -867,7 +869,9 @@
       "canonical_excerpt_he": "וְהִשְׁאַרְתִּ֣י בְקִרְבֵּ֔ךְ עַ֥ם עָנִ֖י וָדָ֑ל וְחָס֖וּ בְּשֵׁ֥ם יְהֹוָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בצירוף ציון המראה מקום וקיצור השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -918,7 +922,9 @@
       "canonical_excerpt_he": "וְאַשְׁאַר בְּגַוֵיךְ עַם עִנְוְתָן וּמְקַבֵּל עוּלְבָן וְיִתְרַחֲצוּן בִּשְׁמָא דַיָי:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב שם המתרגם יונתן בראש הציטוט החלקי וכתיב מלא בתיבת ומקביל"
       },
       "verification": {
         "status": "verified_exact",
@@ -969,7 +975,9 @@
       "canonical_excerpt_he": "אַנְטִיגְנוֹס אִישׁ סוֹכוֹ קִבֵּל מִשִּׁמְעוֹן הַצַּדִּיק. הוּא הָיָה אוֹמֵר, אַל תִּהְיוּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב עַל מְנָת לְקַבֵּל פְּרָס, אֶלָּא הֱווּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב שֶׁלֹּא עַל מְנָת לְקַבֵּל פְּרָס, וִיהִי מוֹרָא שָׁמַיִם עֲלֵיכֶם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק בשינוי קל של סיומת המשמשים וראשי תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -1075,7 +1083,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "הסבת מאמר חזל ממשה למשיח ושינוי המספר ממאה לאלף"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1129,7 +1139,9 @@
       "canonical_excerpt_he": "אבל שאלה. כִּפְשׁוּטוֹ לְשׁוֹן קֶבֶר הוּא – בְּאֶבְלִי אֶקָּבֵר, וְלֹא אֶתְנַחֵם כָּל יָמַי. וּמִדְרָשׁוֹ, גֵּיהִנֹּם; סִימָן זֶה הָיָה מָסוּר בְּיָדִי מִפִּי הַגְּבוּרָה, אִם לֹא יָמוּת אֶחָד מִבָּנַי בְּחַיַּי, מֻבְטָח אֲנִי שֶׁאֵינִי רוֹאֶה גֵיהִנֹּם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "העברת דברי רשי מגוף ראשון לגוף שלישי וקיצורם מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1165,6 +1177,19 @@
           176,
           192
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:35:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יחס השבטים לשני עשר חודש",
+          "one_line_note_he": "מבאר כי שנים עשר שבטים עומדים כנגד שנים עשר חדשי דין גיהנום ומונעים שליטתו",
+          "excerpt_he": "סימן מסר וכו'. יש לפרש כי דין האדם בגיהנם י\"ב חדש (שבת לג ע\"ב), ואם כל בניו קיימים שהם י\"ב שבטים נגד י\"ב חדשי השנה – שהוא דין האדם בגיהנם, אז אין גיהנם שולט בו:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את סימן רשי בהסבר קבלי ומספרי מבוסס על סוגיה בשבת"
+        }
       ]
     },
     {
@@ -1184,7 +1209,9 @@
       "canonical_excerpt_he": "...הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן,...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ופרפרזה מהזיכרון המכלילים את השבטים בעיסוק בשק ובתענית"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1284,7 +1311,9 @@
         "diyuk_span": [
           6,
           45
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של תחילת הפסוק בהבדל כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",

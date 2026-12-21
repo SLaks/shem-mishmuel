@@ -1026,7 +1026,9 @@
       "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מלאה ללשון הגמרא מלבד השמטת אות היחס בית בתיבת והודאה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1145,7 +1147,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח פרפרסטי מהזיכרון המסכם את ענין אור יום ראשון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1194,7 +1198,9 @@
       "canonical_excerpt_he": "...בָּזֶה? הָנֵי מִילֵּי בְּהֶסְפֵּד וּבְתַעֲנִית, אֲבָל מְלָאכָה — יוֹם אֶחָד וְתוּ לָא. אִינִי? וְהָא רַב חַזְיֵיהּ לְהָהוּא גַּבְרָא דַּהֲוָה קָא שָׁדֵי כִּיתָּנָא בְּפוּרַיָּא, וְלַטְיֵיהּ וְלָא צְמַח כִּיתָּנֵיהּ! הָתָם, בַּר יוֹמָא הֲוָה. רַבָּה בְּרֵיהּ דְּרָבָא אָמַר: אֲפִילּוּ תֵּימָא בְּיוֹמֵיהּ — הֶסְפֵּד וְתַעֲנִית קַבִּילוּ עֲלַיְיהוּ, מְלָאכָה לָא קַבִּילוּ עֲלַיְיהוּ. דְּמֵעִיקָּרָא כְּתִיב: ״שִׂמְחָה וּמִשְׁתֶּה וְיוֹם טוֹב״, וּלְבַסּוֹף כְּתִיב: ״לַעֲשׂוֹת אוֹתָם יְמֵי מִשְׁתֶּה וְשִׂמְחָה״, וְאִילּוּ ״יוֹם טוֹב״ לָא כְּתִיב. וְאֶלָּא רַב...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום וקיצור מהזיכרון של סוגיית הגמרא בלשון פרפרזה עניינית"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1253,7 +1259,9 @@
       "canonical_excerpt_he": "וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בכתיב מלא ובקיצור ראשי תיבות על פני"
       },
       "verification": {
         "status": "verified_exact",
@@ -1314,7 +1322,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בחילופי לשון קלים בין גלות למלכות"
       },
       "verification": {
         "status": "verified_exact",
@@ -1350,6 +1360,19 @@
           63,
           110
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יסוד דרשת הבריאה בגלויות",
+          "one_line_note_he": "המפרש מביא דברי רבינו בחיי שהבריאה רומזת מראשית לאחרית ולגאולה העתידה",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ (נזה\"ק): וז\"ל רבינו בחיי ביאור המדרש הוא כי השי\"ת בפרש' זו מגיד מראשית אחרית והכתוב כללן לרמוז סוף הזמן בתחילת הזמן להורות כי תכלית כוונת הבריאה הוא לימות המשיח. וזהו תכלית המחשב' סוף המעשה עכ\"ל:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את דרשת ריש לקיש על חשך וגלות יון ביסוד תכלית הבריאה"
+        }
       ]
     },
     {
@@ -1369,7 +1392,9 @@
       "canonical_excerpt_he": "וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח רעיוני קצר בלשון המחבר המוסב על בריאת האור ביום הראשון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1423,7 +1448,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק: יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם"
+        "girsa_variant_note_he": "קיצור הפסוק מהזיכרון תוך איחוד התיבות להבדיל במקום בתוך המים ויהי מבדיל",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1474,7 +1500,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר אֱלֹהִ֗ים יִקָּו֨וּ הַמַּ֜יִם מִתַּ֤חַת הַשָּׁמַ֙יִם֙ אֶל־מָק֣וֹם אֶחָ֔ד וְתֵרָאֶ֖ה הַיַּבָּשָׁ֑ה וַֽיְהִי־כֵֽן׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבות אמצעיות מתוך הפסוק בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1592,7 +1620,9 @@
       "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה מהזיכרון של הנוטריקון ושינוי סדר שלוש המילים לפי אותיות חשך"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1653,7 +1683,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תרגום ותמצות ענייני בלשון הקודש של דברי הזוהר בארמית"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1828,7 +1860,9 @@
       "canonical_excerpt_he": "וַתִּתְפַּלֵּ֤ל חַנָּה֙ וַתֹּאמַ֔ר עָלַ֤ץ לִבִּי֙ בַּֽיהֹוָ֔ה רָ֥מָה קַרְנִ֖י בַּֽיהֹוָ֑ה רָ֤חַב פִּי֙ עַל־א֣וֹיְבַ֔י כִּ֥י שָׂמַ֖חְתִּי בִּישׁוּעָתֶֽךָ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מן הכתוב בהבדל קיצור שם השם בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1944,7 +1978,9 @@
       "canonical_excerpt_he": "וּדְמ֣וּת פְּנֵיהֶם֮ פְּנֵ֣י אָדָם֒ וּפְנֵ֨י אַרְיֵ֤ה אֶל־הַיָּמִין֙ לְאַרְבַּעְתָּ֔ם וּפְנֵי־שׁ֥וֹר מֵהַשְּׂמֹ֖אול לְאַרְבַּעְתָּ֑ן וּפְנֵי־נֶ֖שֶׁר לְאַרְבַּעְתָּֽן׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של סיומת הפסוק מהזיכרון בכתיב מהשמאל במקום מהשמאול"
       },
       "verification": {
         "status": "verified_exact",
@@ -2002,7 +2038,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק כתוב \"מי העיר ממזרח\" (בעי\"ן), ובשם משמואל הובא \"מי האיר\" (באל\"ף) על פי דרשת המדרש שהובאה בהמשך."
+        "girsa_variant_note_he": "חילוף תיבה מהותי בין האיר לתיבת העיר שבמקרא",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2059,7 +2096,9 @@
       "canonical_excerpt_he": "וַיֵּחָלֵק עֲלֵיהֶם לַיְלָה (בראשית יד, טו), רַבִּי בִּנְיָמִין בַּר יֶפֶת מִשֵּׁם רַבִּי יוֹנָתָן הַלַּיְלָה נֶחְלַק מֵאֵלָיו. וְרַבָּנָן אָמְרֵי יוֹצְרוֹ חִלְּקוֹ, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אֲבִיהֶם פָּעַל עִמִּי בַּחֲצִי הַלַּיְלָה, אַף אֲנִי פּוֹעֵל עִם בָּנָיו בַּחֲצִי הַלַּיְלָה. וְאֵימָתַי בְּמִצְרַיִם, שֶׁנֶּאֱמַר (שמות יב, כט): וַיְהִי בַּחֲצִי הַלַּיְלָה וַה' הִכָּה כָל בְּכוֹר וגו'. אָמַר רַבִּי תַּנְחוּמָא אִית דְּמַפְקִין לִישְׁנָא אַחֲרִינָא אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אֲבִיהֶם יָצָא בַּחֲצִי הַלַּיְלָה אַף אֲנִי אֵצֵא עִם בָּנָיו...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח חופשי וקצר מהזיכרון המסכם את תוכן המדרש"
       },
       "verification": {
         "status": "verified_exact",
@@ -2170,7 +2209,9 @@
       "canonical_excerpt_he": "...בְּכוֹר, אֲנִי בֶּן שְׁמוֹנִים וְאַרְבַּע שָׁנָה לֹא רָאִיתִי טִפַּת קֶרִי, וְאַתְּ (בראשית לה, כב): וַיֵּלֶךְ וַיִּשְׁכַּב אֶת בִּלְהָה. כֹּחִי וְרֵאשִׁית אוֹנִי, שֵׁרוּי חֵילִי וְשֵׁרוּי צַעֲרִי. (בראשית מט, ג): יֶתֶר שְׂאֵת וְיֶתֶר עָז, הַבְּכוֹרָה הָיְתָה שֶׁלְךָ וְהַכְּהֻנָּה הָיְתָה שֶׁלְךָ וְהַמַּלְכוּת הָיְתָה שֶׁלְךָ, וְעַכְשָׁיו שֶׁחָטָאתָ נִתְּנָה הַבְּכוֹרָה לְיוֹסֵף, וְהַכְּהֻנָּה לְלֵוִי, וְהַמַּלְכוּת לִיהוּדָה. אָמַר רַבִּי אַחָא לֹא שֶׁלְךָ הָיְתָה הַבְּכוֹרָה, כְּלוּם הָלַךְ יַעֲקֹב אֵצֶל לָבָן אֶלָּא בִּשְׁבִיל רָחֵל, כָּל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי מגוף ראשון לשלישי והוספת תיבת מימיו בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2227,7 +2268,9 @@
       "canonical_excerpt_he": "מִזְמ֡וֹר שִׁיר־חֲנֻכַּ֖ת הַבַּ֣יִת לְדָוִֽד׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל אות שימוש וכתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -2283,7 +2326,9 @@
         "diyuk_span": [
           0,
           30
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של רישא דקרא בשינוי קיצור שם הוויה בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -2474,7 +2519,9 @@
       "canonical_excerpt_he": "...יְרַנֵּנוּ. (ר\"ל ע\"ב, רל\"ד ע\"א) וַחֲסִידֶיךָ יְרַנֵּנוּ, לְוִיֶּיךָ יְרַנֵּנוּ מִבָּעֵי לֵיהּ, דְּהָא לֵיוָאֵי אִינוּן בְּדִיחֵי מַלְכָּא. וְהַשְׁתָּא דָּוִד דְּזַמִּין לֵיהּ לְנַיְיחָא, עֲבַד כֹּהֲנֵי וַחֲסִידֵי דְּלֶיהווּ אִינוּן בְּדִיחֵי מַלְכָּא. אָמַר לֵיהּ קוּדְשָׁא בְּרִיךְ הוּא, דָּוִד, לָא בָעֵינָא לְאַטְרָחָא עֲלָךְ. (אלין) (נ\"א אמר ליה קודשא בריך הוא, דוד, לאו הכי) אָמַר לֵיהּ דָּוִד, מָארִי (לאו הכי אלא), כַּד אַנְתְּ בְּהֵיכָלָךְ, אַתְּ עָבִיד רְעוּתָךְ. הַשְׁתָּא דְּזַמִּינְנָא לָךְ, בִּרְעוּתִי קַיְימָא מִלָּה לְאַקְרָבָא אִלֵּין,...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון מדברי הזוהר עם דילוג ותיבת וכו תוך שמירת הענין"
       },
       "verification": {
         "status": "verified_exact",
@@ -2557,7 +2604,9 @@
       "canonical_excerpt_he": "...לָרָקִ֔יעַ וּבֵ֣ין הַמַּ֔יִם אֲשֶׁ֖ר מֵעַ֣ל לָרָקִ֑יעַ וַֽיְהִי־כֵֽן׃ וַיִּקְרָ֧א אֱלֹהִ֛ים לָֽרָקִ֖יעַ שָׁמָ֑יִם וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם שֵׁנִֽי׃ {פ} וַיֹּ֣אמֶר אֱלֹהִ֗ים יִקָּו֨וּ הַמַּ֜יִם מִתַּ֤חַת הַשָּׁמַ֙יִם֙ אֶל־מָק֣וֹם אֶחָ֔ד וְתֵרָאֶ֖ה הַיַּבָּשָׁ֑ה וַֽיְהִי־כֵֽן׃ וַיִּקְרָ֨א אֱלֹהִ֤ים ׀ לַיַּבָּשָׁה֙ אֶ֔רֶץ וּלְמִקְוֵ֥ה הַמַּ֖יִם קָרָ֣א יַמִּ֑ים וַיַּ֥רְא אֱלֹהִ֖ים כִּי־טֽוֹב׃ וַיֹּ֣אמֶר אֱלֹהִ֗ים תַּֽדְשֵׁ֤א הָאָ֙רֶץ֙ דֶּ֗שֶׁא עֵ֚שֶׂב מַזְרִ֣יעַ זֶ֔רַע עֵ֣ץ פְּרִ֞י עֹ֤שֶׂה פְּרִי֙ לְמִינ֔וֹ אֲשֶׁ֥ר זַרְעוֹ־ב֖וֹ עַל־הָאָ֑רֶץ וַֽיְהִי־כֵֽן׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מרוכז ותמציתי של סדר הבריאה בדילוג על פרטי הפסוקים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2748,7 +2797,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בגמרא שם הגרסה בלשון יחיד: 'כיון דקאי גילדי גילדי', ולא 'דקיימי'."
+        "girsa_variant_note_he": "פתיחה מקוצרת וחילוף דקאי בדקיימי ומתחזי בהבאה מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2866,7 +2916,9 @@
       "canonical_excerpt_he": "וַתִּתְפַּלֵּ֤ל חַנָּה֙ וַתֹּאמַ֔ר עָלַ֤ץ לִבִּי֙ בַּֽיהֹוָ֔ה רָ֥מָה קַרְנִ֖י בַּֽיהֹוָ֑ה רָ֤חַב פִּי֙ עַל־א֣וֹיְבַ֔י כִּ֥י שָׂמַ֖חְתִּי בִּישׁוּעָתֶֽךָ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק למעט קיצור שם הויה"
       },
       "verification": {
         "status": "verified_exact",
@@ -3258,6 +3310,21 @@
       "target_seg_index": 3,
       "shared_source_refs": [
         "Micah 7:20"
+      ]
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "פסול שופר של פרה ומהות ההבדלה של שור",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "פסול שופר של פרה בראש השנה וגדר קביעת ימים טובים בחנוכה בלא איסור מלאכה (ראש השנה כ״ו ע״א; שבת כ״א ע״ב; מגילה ה׳ ע״ב)",
+          "target_he": "פסול קרן פרה לשופר ('גילדי גילדי מתחזי כשנים ושלשה שופרות') מבטא לפי ה'אבני נזר' את מהות ה'שור' שעניינו הבדלה ופירוד – בטומאה להפריד בין הדבקים ובקדושה להרחיק את הרע כרקיע המבדיל",
+          "seg_index": 3,
+          "anchor_text_he": "ראש השנה כ״ו ע״א; שבת כ״א ע״ב; מגילה ה׳ ע״ב"
+        }
       ]
     }
   ]

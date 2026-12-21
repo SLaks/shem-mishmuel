@@ -324,7 +324,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור פסוקי המקרא בעזרת תיבת וגו והבדל כתיב מלא ביוספים"
       },
       "verification": {
         "status": "verified_exact",
@@ -410,7 +412,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת למקור מלבד קיצור תיבות הקדוש ברוך הוא"
       },
       "verification": {
         "status": "verified_exact",
@@ -466,7 +470,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של חלק הפסוק בהבדל כתיב מלא לעבוד וציון המקור"
       },
       "verification": {
         "status": "verified_exact",
@@ -554,7 +560,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "גרסה קרובה בשינוי סיומת בטובתן במקום בטובתם וכתיב מלא בצורך"
       },
       "verification": {
         "status": "verified_exact",
@@ -591,6 +599,30 @@
           79,
           203
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:3",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הגדרה של טובה והכרתה",
+          "one_line_note_he": "המפרש מיישב מדוע נבראו שאר הנמצאים בלא מכיר בטובתם ומגדיר שרק הניתן לאחר נקרא טובה",
+          "excerpt_he": "ואין מכיר בטובתם. כלומר, ואסור לעשות טובה לאיש שאין מכיר בטובה, ולפיכך כל זמן שלא היה האדם – לא המטיר. אבל מה שברא את כל הנמצאים ואין מי שמכיר בטובתם, שהרי ברא הדשאים ואין מכיר בטובתן, לפי שלעצמם הם נבראים, ולא נקרא זה 'טובה', שלא יקרא 'טובה' רק מה שנותן לאחר, כמו גשמים שהוא לצורך הנבראים:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רשי בביאור ההבדל בין בריאת הדשאים לירידת הגשמים"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 2:5:4",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "התעוררות בתפילה מן התחתונים",
+          "one_line_note_he": "מבאר שאילו הכיר אדם בטובת המטר ולא התפלל היה גרוע ממי שאינו מכיר",
+          "excerpt_he": "והתפלל עליהן. כלומר, שאם לא התפלל עליהן מכל שכן שלא היה נותן המטר, שהרי האדם מכיר בטובתן, ואפילו הכי לא התפלל עליהן – אם כן הוא כפוי טובה, והוא יותר גרוע מן מי שלא מכיר בטובת המטר:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי ומחזק את יסוד הצורך בהתעוררות תפילת האדם"
+        }
       ]
     },
     {
@@ -612,7 +644,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון המקור על קבלת נס ואין עושין לו נס"
       },
       "verification": {
         "status": "verified_exact",

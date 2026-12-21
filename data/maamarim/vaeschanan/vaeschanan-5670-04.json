@@ -679,7 +679,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט רישא דקרא בצירוף מילות פתיחה והמשך של המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -738,7 +740,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון תוך שינוי סדר החלקים ומעבר לגוף ראשון ושימוש בתיבות קיצור"
       },
       "verification": {
         "status": "verified_exact",
@@ -774,6 +778,19 @@
           54,
           273
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Shemot Rabbah 21:5:2",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור השבח בתיבת פותה",
+          "one_line_note_he": "מבאר שפותה כאן נדרש לשבח שישראל נפתים ונכנעים לשמוע לכל מצוות השם",
+          "excerpt_he": "כיונה פותה. לשון פתוי שהם נפתים לשמוע לי לכל אשר אצוה אותם:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבהיר את הכוונה החיובית בדרשת הפסוק שבמדרש"
+        }
       ]
     },
     {

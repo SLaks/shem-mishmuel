@@ -326,7 +326,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט תואם למקור מלבד קיצור תיבת שהיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -384,6 +386,18 @@
           "angle_label_he": "ביאור קריאת שמע שבפגישה",
           "one_line_note_he": "השפת אמת דן בדברי הגור אריה על יעקב שקרא שמע מתוך דביקות באהבת הבורא בעת השמחה.",
           "excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב'"
+        },
+        {
+          "sefaria_ref": "Mizrachi, Genesis 46:29:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דחיית הקבלה מדרך הלשון",
+          "one_line_note_he": "המפרש חולק על דברי רשי שיעקב לא נפל על צוארי יוסף וטוען שאין זה נכון מדרך הלשון",
+          "excerpt_he": "וירא אליו יוסף נראה אל אביו. לא אביו אל יוסף דא\"כ יהיה ויאסר ויעל שב אל יוסף ווירא אליו שב אל ישראל אביו וויפול על צואריו ויבך שב אל יוסף על פי קבלת רז\"ל שאמרו אבל יעקב לא נפל על צוארי יוסף מפני שהיה קורא ק\"ש ואין זה נכון מדרך הלשון ומה שנסתפקו רבותי' ז\"ל במכילתא גבי ויצא משה לקראת חותנו וישתחו מי השתחוה למי עד שהוצרכו להביא ראיה מאיש לרעהו מי הוא הקרוי איש זה משה ולא אמרו שהוא משה מדכתיב לעיל מיניה ויצא משה ואין",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "חולק על פירוש רשי וקבלת חזל מטעמי תחביר הפסוק",
+          "disputed_phrase_he": "אבל יעקב לא נפל על צוארי יוסף מפני שהיה קורא קריאת שמע"
         }
       ]
     },
@@ -406,7 +420,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצות לשון הרמבן בשינוי מבנה המשפט תוך שמירת המונחים העיקריים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -497,7 +513,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קצרה מהזיכרון המשלבת את לשון הכתוב במקום בפחד אביו יצחק"
       },
       "verification": {
         "status": "verified_exact",
@@ -564,7 +582,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבות וכל קדושין ושינוי סדר קל מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",

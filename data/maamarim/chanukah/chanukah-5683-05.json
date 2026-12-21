@@ -372,7 +372,9 @@
       "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שיכול סדר האיברים מהזיכרון וקיצור נר חנוכה לתיבת נח"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -528,7 +530,9 @@
       "canonical_excerpt_he": "מַאי הִיא? דְּתַנְיָא: ״בֵּיתֶךָ״ – ״בִּיאָתְךָ״, מִן הַיָּמִין. אַתָּה אוֹמֵר מִן הַיָּמִין, אוֹ אֵינוֹ אֶלָּא מִשְּׂמֹאל? תַּלְמוּד לוֹמַר: ״בֵּיתֶךָ״. מַאי תַּלְמוּדָא? אָמַר רַבָּה: דֶּרֶךְ בִּיאָתְךָ מִן הַיָּמִין, דְּכִי עָקַר אִינִישׁ כַּרְעֵיהּ דְּיַמִּינָא עָקַר.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חופשי מהגמרא בהשמטת שתי תיבות ותוספת ברישא ושינויי כתיב ארמיים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -833,6 +837,27 @@
       "theme_id": "auto-theme-top-0036",
       "centrality": "core",
       "distinctive_contribution_he": "קביעת הימין והשמאל בפתח ביחס לעמידת השכינה מבחוץ (ימין מקרבת ושמאל דוחה) והתהפכותם ביחס לבעל הבית שבפנים."
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "קביעת מזוזה בימין דרך ביאתך ונר חנוכה בשמאל מבחוץ",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "קביעת מזוזה בימין דרך ביאתך והנחת נר חנוכה בשמאל על פתח ביתו מבחוץ (שבת כ״ב ע״א; מנחות ל״ד ע״א)",
+          "target_he": "מדידת הימין והשמאל בהלכה ביחס לנכנס מן החוץ מגלה שהציר הקובע בפתח הבית הוא עמידת השכינה מבחוץ המקרבת בימינה ודוחה בשמאלה, בעוד עמידת בעל הבית מולה יוצרת הקבלה הפוכה של התפשטות",
+          "seg_index": 3,
+          "anchor_text_he": "שבת כ״ב ע״א; מנחות ל״ד ע״א"
+        },
+        {
+          "source_he": "שולחן ערוך, אורח חיים תרע״א:ז׳",
+          "target_he": "השולחן ערוך והרמ\"א באורח חיים סימן תרעא סעיף ז מעגנים את ההלכה המעשית העומדת ברקע המאמר: מצווה להניח את נר חנוכה בטפח הסמוך לפתח משמאל כדי שתהא מזוזה מימין ונר חנוכה משמאל, ואף",
+          "seg_index": 3,
+          "anchor_text_he": "הוא להיפוך נ\"ח מימין ומזוזה לשמאל"
+        }
+      ]
     }
   ]
 }

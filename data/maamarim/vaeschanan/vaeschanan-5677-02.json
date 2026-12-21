@@ -820,7 +820,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של פתיחת המדרש מלבד קיצור תיבת שהיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -876,7 +878,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ציטוט באמצעות וכו ודילוג על דברי אמצע"
       },
       "verification": {
         "status": "verified_exact",
@@ -919,6 +923,19 @@
           472,
           561
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Devarim Rabbah 2:10:2",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "גרסאות מקבילות בשכר הסמיכה",
+          "one_line_note_he": "מציין גרסאות מקבילות בירושלמי ובבבלי המנסחות את השכר כהצלה מקטרוג ומנזק",
+          "excerpt_he": "שתפלתו נשמעת כו'. בירושלמי בפ\"ק דברכות גרס אין השטן מקטרג באותו יום ובבבלי בפרק אין עומדין גורס אינו ניזוק כל אותו יום וכן הביאו כל הפוסקים:",
+          "stance": "parallel_reading",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מציג נוסחאות מקבילות בחזל ללשון המדרש שתפילתו נשמעת"
+        }
       ]
     },
     {
@@ -940,7 +957,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בשינוי סגנון ופתיחה תוך שמירת המסקנה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1080,7 +1099,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תיאור עיוני בלשון המחבר ללא התאמה מילולית בקטע המקביל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1263,7 +1284,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בתוספת אות שימוש וקיצור השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -1326,7 +1349,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה ותמצות של דרשת הספרי בלשון קצרה מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1382,7 +1407,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון עם פתיחת הפניה והשמטת תיבות בני והעולם"
       },
       "verification": {
         "status": "verified_exact",
@@ -1504,7 +1531,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של עיקר התיבות בכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1560,7 +1589,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של סוף דברי המקור בשילוב דברי המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1616,7 +1647,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תרגום ותמצית ענינית בעברית של דברי הזוהר הקדוש בארמית"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1754,6 +1787,60 @@
           "recommended_action": "resolve_external_source_text"
         }
       }
+    },
+    {
+      "citation_id": "cit-allusion-96fea857",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 168,
+        "char_end": 194,
+        "exact_text": "שופטן בינונים זה וזה שופטן"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "supporting_illustration",
+      "display_ref_he": "תניא, חלק ראשון; ליקוטי אמרים א׳:ה׳",
+      "sefaria_ref": "Tanya, Part I; Likkutei Amarim 1:5",
+      "sefaria_url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim_1:5",
+      "canonical_excerpt_he": "וּפֵירְשׁוּ בַּגְּמָרָא: ״צַדִּיק וְטוֹב לוֹ – צַדִּיק גָּמוּר, צַדִּיק וְרַע לוֹ – צַדִּיק שֶׁאֵינוֹ גָמוּר״. וּבְרַעְיָא מְהֵימְנָא פָּרָשַׁת מִשְׁפָּטִים פֵּירַשׁ: צַדִּיק וְרַע לוֹ – שֶׁהָרָע שֶׁבּוֹ כָּפוּף לַטּוֹב וְכוּ׳, וּבַגְּמָרָא סוֹף פֶּרֶק ט׳ דִּבְרָכוֹת: ״צַדִּיקִים – יֵצֶר טוֹב שׁוֹפְטָן כוּ׳, רְשָׁעִים – יֵצֶר הָרָע שׁוֹפְטָן, בֵּינוֹנִים –",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-allusion-96fea857",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8672,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_chronological_plausibility"
+        }
+      },
+      "quote_spans": [
+        [
+          334,
+          356
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Kehot Publication Society",
+      "source_version_url": "http://kehot.com"
     }
   ],
   "parallels": [

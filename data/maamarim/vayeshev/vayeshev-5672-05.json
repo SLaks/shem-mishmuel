@@ -746,7 +746,9 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "מדוע הקדים וירד יהודה"
+        "diyuk_phrase_he": "מדוע הקדים וירד יהודה",
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג באמצע המדרש באמצעות וכו וקיצור תיבות תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -809,6 +811,30 @@
           0,
           251
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 85:2:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ראיה מסדר הזמנים",
+          "one_line_note_he": "המפרש מחזק את סמיכות ירידה לירידה מן העובדה שנישואי יהודה קדמו למכירת יוסף בשנים רבות",
+          "excerpt_he": "ירידה לירידה. דאל\"כ הרי נשואי יהודה היו הרבה קודם מכירתו של יוסף כמה שנים כמו שהוכיח יפה מהר\"ר אליהו מזרחי:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מביא ראיה כרונולוגית בשם המזרחי לחיזוק דברי רבי אלעזר"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 85:2:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הרחבת ביאור ירידת המדרגה",
+          "one_line_note_he": "המפרש מסביר שסמיכות הירידות מורה על ירידת מדרגה של יוסף ושל יהודה ומביא גם ביאור נוסף על הורדתו מגדולתו",
+          "excerpt_he": "כדי לסמוך ירידה. דכי היכי דירידת יוסף ירידת מדרגה. כן ירידת יהודה ירידת מדרגה כדאמ' ירידה היא לו שנשא לנכרית וקבר אשתו ובניו ורש\"י בחומש פי' כדי לסמוך ירידה לירידה לומר שבשבילו הורידוהו מגדולתו כשראו בצרת אביהם אמרו אתה אמרת למכרו אילו אמרת להשיבו היינו שומעים לך. והכי אי' בש\"ר פ' מ\"א (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בהסבר משמעות הירידה ומצרף הקבלה לפירוש נוסף בחומש"
+        }
       ]
     },
     {
@@ -868,7 +894,31 @@
         ]
       ],
       "angle_id": "ang-ddb07b93",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 38:1:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיית הפסק הפרשה",
+          "one_line_note_he": "המפרש מחדד שלולא הדרשה על ירידת יהודה לא היה שום צורך להפסיק פרשת יוסף בציון הזמן",
+          "excerpt_he": "והפסיק בפרשתו של יוסף. דאי לומר לך ד\"בעת ההיא\" היה המעשה של יהודה – מאי איכפת לך באיזה זמן היה, והוי למכתב פרשתו של יוסף ולגמור אותה, דמאי מלמדינו שהיה זה מעשה יהודה \"בעת ההיא\", אלא ללמוד כו':",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף הנמקה ספרותית לקושיית רש״י על סמיכות הפרשיות"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 39:1:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "נחיצות שני הטעמים לסמיכות",
+          "one_line_note_he": "המפרש מבאר מדוע הוצרך רש\"י הן לטעם הורדת יהודה מגדולתו והן לטעם סמיכות ירידה לירידה ליישב את הפסקת הפרשה",
+          "excerpt_he": "ועוד כדי לסמוך וכו'. הוצרך לשני הטעמים, מפני דאי מטעם ראשון – לא הוי להפסיק רק עד \"וירבו הימים\" (לעיל לח, יב), אבל \"וירבו הימים\" הוא מעשה אחר, והיה לו להשלים שם מעשה יוסף, אלא 'כדי לסמוך וגו\". ובהך טעמא לא סגי, דאם לא כן לא הוי ליה להפסיק ב\"וירד יהודה\" (לעיל לח, א), רק \"וירבו הימים\" דהוא מעשה תמר, לכך צריך לשני הטעמים; דהשתא סמך \"ויהי בעת ההיא\" (שם) לפרשה של למעלה – מפני מכירת יוסף הורידו אותו מגדולתו. וסמך אחריו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב בביאור הצורך ההכרחי בשני הטעמים שהביא רש\"י"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-05",
@@ -887,7 +937,9 @@
       "canonical_excerpt_he": "בֶּן עַזַּאי אוֹמֵר, הֱוֵי רָץ לְמִצְוָה קַלָּה כְבַחֲמוּרָה, וּבוֹרֵחַ מִן הָעֲבֵרָה. שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה. שֶׁשְּׂכַר מִצְוָה, מִצְוָה. וּשְׂכַר עֲבֵרָה, עֲבֵרָה:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט פתגם המשנה מהזיכרון בשילוב המשך דברי המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1012,7 +1064,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום דברי השלה מהזיכרון בתוספת תיבת רמז ושינוי קישור קל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1076,7 +1130,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במדרש סדר הדברים הפוך (\"כשרצית נתת בלבם לאהב וכשרצית נתת בלבם לשנא\") ובכתיב חסר."
+        "girsa_variant_note_he": "היפוך סדר הצלעות בין שנאה לאהבה וכתיב מלא מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1182,7 +1237,9 @@
       "canonical_excerpt_he": "...רַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר, לְפָרָה שֶׁהָיוּ מוֹשְׁכִין אוֹתָהּ לְמַקּוּלִין וְלֹא הָיְתָה נִמְשֶׁכֶת, מֶה עָשׂוּ לָהּ, מָשְׁכוּ אֶת בְּנָהּ לְפָנֶיהָ וְהָיְתָה מְהַלֶּכֶת אַחֲרָיו עַל כָּרְחָהּ שֶׁלֹא בְטוֹבָתָהּ. כָּךְ הָיָה יַעֲקֹב אָבִינוּ רָאוּי לֵירֵד לְמִצְרַיִם בְּשַׁלְשְׁלָאוֹת וּבְקוֹלָרִין, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא בְּנִי בְּכוֹרִי וַאֲנִי מוֹרִידוֹ בְּבִזָּיוֹן, וְאִם לִתֵּן בְּלִבּוֹ שֶׁל פַּרְעֹה אֵינִי מוֹרִידוֹ פּוּמְבִּי, אֶלָּא הֲרֵינִי מוֹשֵׁךְ אֶת בְּנוֹ לְפָנָיו, וְהוּא יוֹרֵד אַחֲרָיו עַל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום לשון המשל מהזיכרון והשמטת שאלת הביניים מה עשו לה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1237,7 +1294,9 @@
       "canonical_excerpt_he": "אָמַר רַב אַמֵּי: אֵין מִיתָה בְּלֹא חֵטְא, וְאֵין יִסּוּרִין בְּלֹא עָוֹן.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "מיזוג שתי צלעות המאמר מהזיכרון לניסוח אין יסורין בלא חטא במקום עון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1447,7 +1506,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "כתיב מלא של תיבת ידוע עם כפילות התיבה לצורך ההסבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1510,7 +1571,9 @@
       "canonical_excerpt_he": "וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ (בראשית טו, יג), יָדֹעַ שֶׁאֲנִי מְפַזְּרָן, תֵּדַע שֶׁאֲנִי מְכַנְסָן. יָדֹעַ שֶׁאֲנִי מְמַשְׁכְּנָן, תֵּדַע שֶׁאֲנִי פּוֹרְקָן. יָדֹעַ שֶׁאֲנִי מְשַׁעְבְּדָן, תֵּדַע שֶׁאֲנִי גּוֹאֲלָן. כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם, מִשֶּׁיֵּרָאֶה לְךָ זָרַע. אָמַר רַבִּי יוּדָן גֵּרוּת בְּאֶרֶץ לֹא לָהֶם, עַבְדּוּת עִנּוּי לְאַסְפַּטְיָא שֶׁלָּהֶם.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "חיבור הפסוק והמדרש מהזיכרון תוך השמטת מילות הביניים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1557,6 +1620,30 @@
           20,
           130
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 44:18:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קיום הפיזור כערובה לכינוס",
+          "one_line_note_he": "המפרש מבאר שקיום הבטחת הפיזור מעיד על קיום הכינוס בהקבלה לעדות אוריה וזכריה במסכת מכות",
+          "excerpt_he": "תדע שאני מפזרן. ממה שתדע שאני מפזרן תדע ג\"כ שאכנסם. וזה ע\"ד מ\"ש במכות פ\"ג ואעידה לי עדים נאמנים את אוריה הכהן וגו' אם תראה שנתקיימה נבואה זו תתקיים גם זו:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש בהוכחה מדברי חזל במסכת מכות"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 44:18:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שלש מדרגות הגלות",
+          "one_line_note_he": "המפרש מחלק בין שלש לשונות המדרש פיזור משכון ושעבוד לשלשה שלבים היסטוריים של גלות מצרים",
+          "excerpt_he": "שאני מפזרן כו'. ג' לשונות הללו פזור ומשכון ושעבוד. משום שמתחלה לא היו אלא בגירות בארץ לא להם והיינו פזור. ואח\"כ נתנו בעול העבדות למצרים והיינו משכון להיותם ממושכנים תחת ידם לבל יוכלו לצאת מרשותם ולהיות להם למס עובד. ואח\"כ עינוי היינו קושי השעבוד מעת שנולדה מרים. ומאמר ידוע תדע קאי אכולהו (יפ\"ת):",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את לשון המדרש במיפוי מדויק של שלבי הירידה והעינוי"
+        }
       ]
     },
     {
@@ -1576,7 +1663,9 @@
       "canonical_excerpt_he": "...הפיזור ולהיות ישראל אחד. לכך אותיות 'גלה' הם אותיות 'גאל', רק שנעשה הפיזור לאחדות, שהוא נרמז באל\"ף של 'גאל'. ובמה שיש ה\"א במלת 'גלה', אשר הה\"א מורה על שישראל הם פזורים בכל ד' קצוות ובאמצע, בשביל זה נשאר בהם אחדות אף בגלותן, שהרי האחד שהוא באמצע בתוך הארבע, הוא מאחד ומקשר פיזור הארבע אליו. כי לעולם האמצעי מאחד ומקשר הכל. ודבר זה מורה כי עדיין יש כח אחדות בישראל בגלותן, ולא נחלקו לגמרי, ובשביל כח אחדות זה שנשאר אצלם יתאחדו עוד. שאם כבר חס ושלום לא נשאר בהם כח אחדות, כבר נתחלקו, ולא היה להם כח להיות חוזרים להתאחד. אבל עתה יתאחדו מכח אחדות שהוא נשאר אצל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המקור וסיכום הרמז בתיבת גלה מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1631,7 +1720,9 @@
       "canonical_excerpt_he": "...נָמֵי מִתְבָּעֵי מֵימַר וְיוֹסֵף הוּרַד מִצְרַיְמָה, וּכְתִיב וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, אָמַר בּוֹאוּ וּנְפַזֵּר עַצְמֵנוּ, שֶׁכָּל זְמַן שֶׁאָנוּ מְכֻנָּסִין הַשְּׁטָר מָצוּי לְהִגָּבוֹת, אָמַר לָהֶם הַקָּדוֹשׁ בָּרוּךְ הוּא עֲשָׂרָה בְּנֵי אָדָם שֶׁנִּמְצְאוּ בִּגְנֵבָה אֵין אֶחָד נִתְּפַס עַל יְדֵי כֻלָּם, וְכֵיוָן שֶׁנִּמְצְאוּ בַּגָּבִיעַ, אָמְרוּ (בראשית מד, טז): הָאֱלֹהִים מָצָא אֶת עֲוֹן עֲבָדֶיךָ, אָמַר רַבִּי יִצְחָק מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ. אָמַר רַבִּי לֵוִי כָּזֶה שֶׁהוּא מְמַצֶּה אֶת הֶחָבִית וּמַעֲמִיד...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ציטוט מהזיכרון תוך השמטת מלים באמצע המשפט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1667,6 +1758,19 @@
           65,
           131
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 85:2:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סמיכות ירידת יהודה לירידת יוסף",
+          "one_line_note_he": "המפרש מבהיר בשם המזרחי שההסמכה היא לשון ירידה לירידה שכן נישואי יהודה קדמו למכירה",
+          "excerpt_he": "ירידה לירידה. דאל\"כ הרי נשואי יהודה היו הרבה קודם מכירתו של יוסף כמה שנים כמו שהוכיח יפה מהר\"ר אליהו מזרחי:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומדייק ביסוד הסמיכות שעליו נשען המדרש"
+        }
       ]
     },
     {
@@ -1835,7 +1939,9 @@
       "canonical_excerpt_he": "וְיוֹסֵ֖ף הוּרַ֣ד מִצְרָ֑יְמָה וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר הוֹרִדֻ֖הוּ שָֽׁמָּה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של פתיחת הפסוק בהבדל אות שימוש בראשו בלבד"
       },
       "verification": {
         "status": "verified_exact",

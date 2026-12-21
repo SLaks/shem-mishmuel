@@ -485,7 +485,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח בין לשון יחיד ללשון רבים בתיבת שהחשיכו וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -520,6 +522,19 @@
           45,
           109
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יסוד רמיזת הגליות בבריאה",
+          "one_line_note_he": "מסביר בשם רבינו בחיי שתחילת הבריאה כללה רמזי ארבע גלויות ותכליתה לימות המשיח",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ (נזה\"ק): וז\"ל רבינו בחיי ביאור המדרש הוא כי השי\"ת בפרש' זו מגיד מראשית אחרית והכתוב כללן לרמוז סוף הזמן בתחילת הזמן להורות כי תכלית כוונת הבריאה הוא לימות המשיח. וזהו תכלית המחשב' סוף המעשה עכ\"ל:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומבאר את היסוד הרעיוני של דרשת ריש לקיש על הגליות"
+        }
       ]
     },
     {
@@ -708,7 +723,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הלשון המופיעה במקור ללא שינוי"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -774,7 +791,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום דברי המהרשא עם חילוף הניחו בהניחם ושינוי סדר הייתי עולה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -892,7 +911,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מקוצר של הלשון בהשמטת תיבת יום והתאמת ההקשר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -952,7 +973,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון הגמרא והבאת עיקר הדין עם תוספת הפניה בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -1008,7 +1031,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציון שם האומרת לאה לפני ציטוט הפסוק במדויק"
       },
       "verification": {
         "status": "verified_exact",

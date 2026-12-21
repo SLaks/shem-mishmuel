@@ -549,7 +549,9 @@
       "canonical_excerpt_he": "...אחד סלקא דעתך אלא אימא אפילו עלה אחד בבד אחד. כי אמנם עלה אחד לבדו ובד אחד ריקן לא סלקא דעתך אבל הכוונה בלשון ראשון למצוה מן המובחר שיהיו ב' דברים ובכל אחד מהן כל שהוא והיינו דאמרינן חביט חביט דמשמע בזה ובזה. ולמדנו שאין לאגדן כל עיקר והרמז לא תאמרון קשר שאינו מן המנין כמו שיבא ומדאסקה למלתיה קמייתא בזה האופן מהמעוט גמרינן מינה אפילו עלה אחד בבד אחד לעכובא דבציר מהכי אי אפשר. אמת נכון הדבר שיהיו שני בדי ערבה על שם שני אחיו בחוץ האמורים בחם שראה והגיד והמשיך להם ערות אביו להגביר הכח השמאל אלא שנתגברו כנגדם שם ויפת ויכסו את ערות אביהם ופניהם אחורנית לקדש מדת אחוריים וגם אלה לחכמים שנים אנשים מרגלים והם השני זכרים חצונים אשר אמרנו כקוף בפני אדם...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשלב את תיבות עשרה מאמרות עם לשון שני אחיו בחוץ"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -608,7 +610,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מלבד כתיב מלא בתיבת ואגיד לעומת ואגד"
       },
       "verification": {
         "status": "verified_exact",
@@ -643,6 +647,19 @@
           49,
           71
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 36:5:1",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק הלשון ויגד",
+          "one_line_note_he": "מבאר שחם משך לב אחיו בדברי טעם ומציין את הדיוק בלשון הגדה כדברי רשי",
+          "excerpt_he": "אמר להון וכו'. משך לבם בדברי טעם וכדמפרש ואזיל ודייק ויגד לשון הגדה וכן פירש רש\"י:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבהיר את דיבור המדרש ואת הקשרו ללשון הכתוב ויגד"
+        }
       ]
     },
     {
@@ -774,7 +791,9 @@
       "canonical_excerpt_he": "וְהָיָ֣ה לָכֶם֮ לְצִיצִת֒ וּרְאִיתֶ֣ם אֹת֗וֹ וּזְכַרְתֶּם֙ אֶת־כׇּל־מִצְוֺ֣ת יְהֹוָ֔ה וַעֲשִׂיתֶ֖ם אֹתָ֑ם וְלֹֽא־תָת֜וּרוּ אַחֲרֵ֤י לְבַבְכֶם֙ וְאַחֲרֵ֣י עֵֽינֵיכֶ֔ם אֲשֶׁר־אַתֶּ֥ם זֹנִ֖ים אַחֲרֵיהֶֽם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הפסוק בדילוג על התיבות האמצעיות תוך שמירת הלשון"
       },
       "verification": {
         "status": "verified_exact",

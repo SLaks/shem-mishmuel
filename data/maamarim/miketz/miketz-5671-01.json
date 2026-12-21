@@ -835,7 +835,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון קל מהזיכרון והתאמת מין הפועל לעצתן"
       },
       "verification": {
         "status": "verified_exact",
@@ -956,7 +958,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה תחבירית באמצעות אותיות שימוש שהצדיקים ללא שינוי בלשון הגמרא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1014,7 +1018,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "זהה ללשון המשנה מלבד ראשי תיבות בעוהב והשמטת אות החיבור"
       },
       "verification": {
         "status": "verified_exact",
@@ -1132,7 +1138,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות הפסוק בהבדל ו החיבור וקיצור האות האחרונה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1190,7 +1198,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור הציטוט להצמדת שני המושגים תוך השמטת הא ובית השימוש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1248,7 +1258,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום משולב מהזיכרון של ענין בתי בראי ובתי גואי"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1381,7 +1393,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חופשי מהזיכרון בתוספת מילות ביאור והשלמת הפסוק עמו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1439,7 +1453,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצית עברית חופשית של דברי תיקוני הזוהר הארמיים במאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1489,7 +1505,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט עיקרי של דברי המדרש עם תוספת הקשר והשמטת ציון הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -1995,7 +2013,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון המדרש למעט ראשי תיבות וכתיב מלא והשמטת ציונים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2061,7 +2081,20 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב הבאת פסוק הבטחון לעניין יוסף",
+          "one_line_note_he": "המפרש מסביר שאמיתות הפסוק נלמדת בדרך השלילה ממה שלא עלתה ביד יוסף ומקשר רהבים למצרים",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח בשר המשקים ולא עלתה לו. ולא די שלא הזכירו אף נענש על זה ממיעוט בטחונו בה' בתוספת ב' שנים במאסר. וכל עיקר אסמכתא שדרשוהו נגד יוסף הוא ממלת רהבים שפירושו על המצרים הנקרא בשם רהב. וכן כתב רש\"י וישכחהו מפני שתלה בו יוסף לזוכרו הוזקק להיות אסור ב' שנים שנא' אשרי הגבר אשר שם ה' מבטחו",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומיישב את קושיית הקריאה במדרש ומחבר לרשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5671-01-s04-01",
@@ -2082,7 +2115,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי גוף ממלאכתך למלאכתו וקיצור תיבת עשויה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2145,7 +2180,9 @@
         "diyuk_span": [
           62,
           94
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מילולית מלאה ומדויקת ללשון הפסוק במקורו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2503,5 +2540,20 @@
       "one_line_note_he": "הסבר האגרא דכלה מדוע צדיק שבחינתו שם הוי״ה אינו צריך להלביש ענייניו בהנהגת הטבע"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מהלכה לחסידות: איסור סמיכה על הנס וביטחון יוסף",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "קונטרס חיבה יתירה מ׳:י״ד:ב׳",
+          "target_he": "בקונטרס חיבה יתירה מתרץ מדוע אסור לסמוך על הנס לצורך אחרים אך יוסף בגפו נתבע לביטחון גמור.",
+          "seg_index": 4,
+          "anchor_text_he": "לסמוך על הנס להציל עצמו"
+        }
+      ]
+    }
+  ]
 }

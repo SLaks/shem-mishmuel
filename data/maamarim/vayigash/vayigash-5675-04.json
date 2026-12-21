@@ -349,7 +349,9 @@
         "diyuk_span": [
           70,
           92
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הציטוט תואם למקור מלבד כתיב השם באות קוף"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -407,7 +409,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח חופשי ותמציתי של רעיון אותיות התורה מתוך המקור שבזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -653,7 +657,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב פסוק בלשון המאמר בשינוי בניין וזמן מן המקור תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -713,7 +719,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב ופרפרזה של דברי רשי והמדרש מהזיכרון בלשון קצרה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -748,6 +756,20 @@
           392,
           415
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 46:26:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הערה על מנין נפשות עשו",
+          "one_line_note_he": "מפקפק במספר ששה שברשי ומעיר שלפי הפסוק היו לעשו חמש נפשות בלבד",
+          "excerpt_he": "עשו שש נפשות היו לו כו'. כדכתיב לעיל בפ' וישלח (לו ו) ויקח עשו את נשיו וגו' ואת כל נפשו ביתו. וצריך לומר דטעות יש ברש\"י דהא נפשות עשו לא היו אלא חמשה ומהמדרש מביא ששה וצריך עיון:",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "חולק על חשבון ששה נפשות ומעלה שהדבר צריך עיון",
+          "disputed_phrase_he": "עשו שש נפשות היו לו"
+        }
       ]
     },
     {
@@ -769,7 +791,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה מקוצרת של דברי הגמרא בקיצור תיבת בני נח"
       },
       "verification": {
         "status": "verified_paraphrase",

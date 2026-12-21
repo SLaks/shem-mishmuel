@@ -632,7 +632,9 @@
       "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בהיפוך סדר האיברים ובשינוי קל של מילות היחס"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -683,7 +685,9 @@
       "canonical_excerpt_he": "כאשר ילדה רחל את יוסף. מִשֶּׁנּוֹלַד שְׂטָנוֹ שֶׁל עֵשָׂו, שֶׁנֶּאֱמַר וְהָיָה בֵית יַעֲקֹב אֵשׁ וּבֵית יוֹסֵף לֶהָבָה וּבֵית עֵשָׂו לְקַשׁ (עובדיה א'), אֵשׁ בְּלֹא לֶהָבָה אֵינוֹ שׁוֹלֵט לְמֵרָחוֹק, מִשֶּׁנּוֹלַד יוֹסֵף בָּטַח יַעֲקֹב בְּהַקָּבָּ\"ה וְרָצָה לָשׁוּב:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פתיחה מקוצרת ודילוג על סוף הפסוק תוך הבאת לשון המדרש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -732,7 +736,31 @@
         ]
       ],
       "angle_id": "ang-3d367b53",
-      "angle_label_he": "מזוזה כשמירת אש יעקב ונר חנוכה כלהבת יוסף הדוחה חיצונים"
+      "angle_label_he": "מזוזה כשמירת אש יעקב ונר חנוכה כלהבת יוסף הדוחה חיצונים",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 30:25:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הנמקת דרשת רשי",
+          "one_line_note_he": "המפרש מציין למדרש ומסביר מדוע הוצרך רשי לדרשה זו לעומת פירוש תום שנות העבודה",
+          "excerpt_he": "נולד שטנו של עשו. ב\"ר פי' ולפיכך בטח עכשו לחזור אל מקומו ולא קודם דאל\"כ ויהי כאשר ילדה רחל את יוסף למה לי וליכא למימ' מפני שאז שלמו שני עבודת האמהו' דא\"כ ויהי כאשר תמו שני העבודה מיבעי ליה:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף את מקור המדרש ואת הקושיה הכתובית המצריכה את פירוש רשי"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 30:25:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור משל האש והלהבה",
+          "one_line_note_he": "מבאר מדוע יעקב נמשל לאש ויוסף ללהבה היוצאת ממנו ומוציאה כוחו לפועל כנגד עשו",
+          "excerpt_he": "משנולד שטנו וכו'. נראה מפני כי יעקב ועשו הם שני הפכים בכל דבר כדמוכח קרא, ויוסף עיקר תולדתו של יעקב, כדכתיב (להלן לז, ב ורש\"י שם) \"אלה תולדות יעקב יוסף\", ולפיכך מדמה הכתוב (עובדיה א, יח) יעקב לאש ובית יוסף ללהבה, לפי שיוסף יצא מיעקב, והלהב יוצא מן האש (ר' ב\"ק נט ע\"ב). ופירוש זה כי עשו מתנגד ליעקב, ובעבור שיעקב הוא חלק לבד, שהרי יעקב ועשו נולדו בבטן אחד, ויעקב חלק, אין הכח מן יעקב על עשו. אבל כאשר יצא כח יעקב לפעל",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בביאור עומק ההנגדה בין יעקב לעשו ויציאת כוח יעקב לפועל"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-02",
@@ -751,7 +779,9 @@
       "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בהשמטת תיבת והיה והכפלת המילה אש בסוף"
       },
       "verification": {
         "status": "verified_exact",
@@ -819,7 +849,9 @@
       "canonical_excerpt_he": "וַאֲנִ֤י אֶֽהְיֶה־לָּהּ֙ נְאֻם־יְהֹוָ֔ה ח֥וֹמַת אֵ֖שׁ סָבִ֑יב וּלְכָב֖וֹד אֶהְיֶ֥ה בְתוֹכָֽהּ׃ {פ}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון תוך השמטת התיבות נאם השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -876,7 +908,9 @@
       "canonical_excerpt_he": "...לָקֳבְלַיְיכוּ, אִשְׁתְּדָלוּ בְּפוּלְחָנִי, וַאֲנָא אֱהֵא נָטִיר לְכוּ לְבַר. וְאַתּוּן תֶּהֱווֹן זְמִינִין בְּבָתֵּיכוֹן מִלְּגוֹ, וְנַיְימֵי בְּעַרְסֵיכוֹן, וַאֲנָא אֱהֵא נָטִיר לְכוּ לְבַר, וְסוֹחֲרָנֵי עַרְסַיְיכוּ. וְתָּא חֲזֵי, בְּשַׁעֲתָא דְּאִינּוּן זִינִין בִּישִׁין קְרִיבִין לְפִתְחָא דְּבַּר נָשׁ זַקְפָן רֵישָׁא, וּמִסְתַּכְּלָן בִּשְׁמָא קַדִּישָׁא דְּאִתְחָזֵי לְבַר, דְּאִיהוּ שַׁדַּי, דְּמִתְעַטָּר בְּעִטְרוֹי, שְׁמָא דָּא שַׁלִּיט עַל כֻּלְּהוּ, מִנֵּיהּ דַּחֲלִין וְעַרְקִין, וְלָא קְרָבִין לְפִתְחָא דְּבַּר נָשׁ. אָמַר לֵיהּ רִבִּי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "כתיב מלא וחסר ראשי תיבות ופירוט אותיות השם ליראת הכבוד"
       },
       "verification": {
         "status": "verified_exact",
@@ -931,7 +965,9 @@
       "canonical_excerpt_he": "...(בראשית מא, לו): וְהָיָה הָאֹכֶל לְפִקָּדוֹן וגו'. (בראשית מא, נד): וַיְהִי רָעָב בְּכָל הָאֲרָצוֹת, בְּשָׁלשׁ אֲרָצוֹת, בְּפֶנִקְיָא וּבַעֲרָבְיָא וּבְפַלַסְטִינִי. (בראשית מא, נה): וַתִּרְעַב כָּל אֶרֶץ מִצְרַיִם וגו' אֲשֶׁר יֹאמַר לָכֶם תַּעֲשׂוּ, רַבִּי אַבָּא בַּר כַּהֲנָא אָמַר כְּפָאָן לִמּוֹל, רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר חִיִּיתָנוּ אֵין כְּתִיב כָּאן אֶלָּא (בראשית מז, כה): הֶחֱיִתָנוּ, נָתַתָּ לָנוּ חַיִּים בָּעוֹלָם הַזֶּה וְחַיִּים בָּעוֹלָם הַבָּא. (בראשית מא, נו): וְהָרָעָב הָיָה וגו' אֶת כָּל אֲשֶׁר בָּהֶם, אֶת הַמְאֻשָּׁרִין...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת תורף המדרש בלשון המחבר עם תוספת ביאור קצרה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1091,7 +1127,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במדרש: מלכות יון שהחשיכה את עיניהם ... כתבו לכם על קרן השור"
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בשינויי מספר וקיצור קל",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1146,7 +1183,9 @@
       "canonical_excerpt_he": "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה, נֵר אִישׁ וּבֵיתוֹ. וְהַמְהַדְּרִין, נֵר לְכׇל אֶחָד וְאֶחָד. וְהַמְהַדְּרִין מִן הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום מקוצר של מחלוקת בית שמאי ובית הלל בסדר הפוך"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1309,6 +1348,21 @@
       "theme_id": "auto-theme-top-0036",
       "centrality": "core",
       "distinctive_contribution_he": "הקבלת מזוזה לאש יעקב השומרת על פנים הבית, ונר חנוכה ללהבת יוסף השולטת למרחוק ודוחה את החיצונים מרשות הרבים."
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "מזוזה מימין ונר חנוכה משמאל לעומת יעקב ויוסף",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "קביעת מזוזה מימין ונר חנוכה משמאל ומחלוקת בית שמאי ובית הלל במוסיף והולך (שבת כ״א ע״ב – כ״ב ע״א)",
+          "target_he": "הימין פועל את ביצור הקדושה במקומה (מזוזה), ואילו השמאל ('שמאל דוחה') פועל את התפשטות הלהבה החוצה לרשות הרבים לדחות את כוחות הטומאה מגבולם (נר חנוכה).",
+          "seg_index": 2,
+          "anchor_text_he": "שבת כ״א ע״ב – כ״ב ע״א"
+        }
+      ]
     }
   ]
 }

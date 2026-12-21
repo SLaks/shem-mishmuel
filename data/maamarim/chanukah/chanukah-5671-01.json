@@ -711,7 +711,9 @@
       "canonical_excerpt_he": "ר' יְהוּדָה אָמַר, מוּסַר אָבִיךָ: דָּא הִיא חָכְמָה. וְאַל תִּטּוֹשׁ תּוֹרַת אִמֶּךָ: דָּא הִיא בִּינָה. ר' יִצְחָק אָמַר, הָא וְהָא, חַד מִלָּה אִתְפְּרָשׁוּ. דְּתָנֵינָן, (בראשית מ\"ז ע\"ב) אוֹרַיְיתָא מֵחָכְמָה דִּלְעֵילָּא נַפְקַת. ר' יוֹסֵי אָמַר, מִבִּינָה נַפְקַת, דִּכְתִּיב לְהָבִין אִמְרֵי בִינָה, וּכְתִיב וְאַל תִּטּוֹשׁ תּוֹרַת אִמֶּךָ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף נוסח ארמי בין התיבות עלאה ודלעילא בציטוט מאמר הזוהר"
       },
       "verification": {
         "status": "verified_exact",
@@ -768,7 +770,9 @@
       "canonical_excerpt_he": "מָה־רַבּ֬וּ מַעֲשֶׂ֨יךָ ׀ יְֽהֹוָ֗ה כֻּ֭לָּם בְּחׇכְמָ֣ה עָשִׂ֑יתָ מָלְאָ֥ה הָ֝אָ֗רֶץ קִנְיָנֶֽךָ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות הפסוק בהבדל כתיב מלא בתיבת כולם בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -855,6 +859,19 @@
           377,
           409
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 1:1:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "שתי הבחינות באמון ואומן",
+          "one_line_note_he": "מבאר שהתורה היא גם אומן וגם כלי אומנות ומענוותנותה הזכירה הבחינה הקטנה",
+          "excerpt_he": "ד\"א אמון אומן כו' כי הקשה להם שמהראוי יאמר אמונה בחט\"ף האל\"ף שהיתה מגודלת אצלו יתב'. על כן אמר כי אמון הוא כאומרו אומן. ומפני שהרגיש שהו\"ל למימר אומן בפירוש. לזה אמר התורה אומרת כו'. כלומר גם כי יש בחינה שהתורה תקרא אומן. עם כל זה למה שהתורה עצמה היא המדברת. אינה אומרת על עצמה הבחינה הגדולה ההיא כי אם הקטנה הימנה (ללמד דעת ענותנותה על לומדיה). היינו היותה רק כלי אומנות. אבל באמת שניהם היו בה:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את משל המדרש בהסבר כפל הלשון אמון ואומן"
+        }
       ]
     },
     {
@@ -1048,7 +1065,9 @@
       "attribution_note_he": "בשער הפסוקים (ספר קהלת ח׳–ט׳) מבאר האר\"י ז\"ל את הפסוק \"עת אשר שלט האדם באדם לרע לו\", שכאשר אדם הבליעל של הקליפות שולט באדם הקדוש הדבר הוא לרע לו, כי חלקי הטוב מתגברים בסופו ויוצאים מן הקליפה ומניחים אותה ריקנית מכל טוב.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק וסיכום פירוש המקור מהזיכרון בלשון המחבר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1112,7 +1131,9 @@
       "canonical_excerpt_he": "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה, נֵר אִישׁ וּבֵיתוֹ. וְהַמְהַדְּרִין, נֵר לְכׇל אֶחָד וְאֶחָד. וְהַמְהַדְּרִין מִן הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום מקוצר של המחלוקת בראשי תיבות תוך השמטת פירוט הימים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1174,7 +1195,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק: מָרוֹם וְקָדוֹשׁ אֶשְׁכּוֹן וְאֶת־דַּכָּא"
+        "girsa_variant_note_he": "ציטוט מקוצר של הפסוק בהוספת תיבת אני ושינוי סדר",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1234,7 +1256,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בירושלמי שלפנינו הגרסה היא 'כך היא גאולתן של ישראל בתחילה קימאה קימאה' (בתוספת תיבת 'בתחילה', ובכתיב 'היא... קימאה')."
+        "girsa_variant_note_he": "ציטוט מהזיכרון בהשמטת תיבת בתחילה ובשינוי הוא וכתיב קימעא",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1293,7 +1316,9 @@
       "canonical_excerpt_he": "וְאֹ֣רַח צַ֭דִּיקִים כְּא֣וֹר נֹ֑גַהּ הוֹלֵ֥ךְ וָ֝א֗וֹר עַד־נְכ֥וֹן הַיּֽוֹם׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של סוף הפסוק בצירוף תיבת קישור בפתיחה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1413,7 +1438,9 @@
       "canonical_excerpt_he": "הָיוּ בְּמִצְרַיִם — יְשִׁיבָה עִמָּהֶם, שֶׁנֶּאֱמַר: ״לֵךְ וְאָסַפְתָּ אֶת זִקְנֵי יִשְׂרָאֵל״. הָיוּ בַּמִּדְבָּר — יְשִׁיבָה עִמָּהֶם, שֶׁנֶּאֱמַר: ״אֶסְפָה לִּי שִׁבְעִים אִישׁ מִזִּקְנֵי יִשְׂרָאֵל״. אַבְרָהָם אָבִינוּ, זָקֵן וְיוֹשֵׁב בִּישִׁיבָה, שֶׁנֶּאֱמַר: ״וְאַבְרָהָם זָקֵן בָּא בַּיָּמִים״. יִצְחָק אָבִינוּ, זָקֵן וְיוֹשֵׁב בִּישִׁיבָה הָיָה, שֶׁנֶּאֱמַר: ״וַיְהִי כִּי זָקֵן יִצְחָק״. יַעֲקֹב אָבִינוּ, זָקֵן וְיוֹשֵׁב בִּישִׁיבָה הָיָה, שֶׁנֶּאֱמַר: ״וְעֵינֵי יִשְׂרָאֵל כָּבְדוּ מִזּוֹקֶן״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום לשון הגמרא על יצחק בקיצור ובהתאמה לתוך רצף המשפט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1618,7 +1645,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של חלק המשנה בהשמטת פתילות וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1671,7 +1700,9 @@
       "attribution_note_he": "בשפת אמת (בראשית, חנוכה ו׳:ו׳) מצוטט פירוש זה משם קודמיו (\"עכ\"ד ז\"ל\"), שפתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה רומז לנפשות שאין להן עלייה בשבת ובכל זאת יש להן עלייה בחנוכה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תוכן דברי המקור בלשון המחבר תוך שמירת הרעיון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1734,7 +1765,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נדפס 'אתר' (ט\"ס במקום 'אחר'), וכן כלל פתילות ושמנים יחד תחת הטעם של שמנים שבגמרא"
+        "girsa_variant_note_he": "קיצור ומיזוג שתי בבות מהגמרא בראשי תיבות תוך שמירת המשמעות",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",

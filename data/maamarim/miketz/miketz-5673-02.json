@@ -424,7 +424,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הבדלי ראשי תיבות מט ודרה ופיסוק בלבד מול לשון הגמרא"
       },
       "verification": {
         "status": "verified_exact",
@@ -550,7 +552,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון התוספות תוך דילוג על משפט הביניים מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -611,7 +615,9 @@
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_11.2",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מקוצר של לשון המדרש בצירוף מילת ההקשר דשבת"
       },
       "verification": {
         "status": "verified_exact",
@@ -667,7 +673,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המדלג על תחילת המימרא ומשלב שתי שורות"
       },
       "verification": {
         "status": "verified_exact",
@@ -821,7 +829,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור סוף המשנה מהזיכרון תוך דילוג על תיבות הביניים"
       },
       "verification": {
         "status": "verified_exact",
@@ -873,7 +883,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "שינוי גרסה בתיבה ארמית אחת בין לשמעתא לבין לשמעתיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1033,5 +1045,20 @@
       "one_line_note_he": "תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "תירוץ המהרשא לקושיית התוספות בפתילות ונרות שבת וחנוכה",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "חדושי הלכות מהרש\"א על שבת כ״א ע״א:ג׳",
+          "target_he": "המהרש״א מיישב את קושיית התוספות על רבא באמצעות הפרדה בין גדר מצוות חנוכה לאיסורי שבת.",
+          "seg_index": 1,
+          "anchor_text_he": "דיני חנוכה מול דין שבת"
+        }
+      ]
+    }
+  ]
 }

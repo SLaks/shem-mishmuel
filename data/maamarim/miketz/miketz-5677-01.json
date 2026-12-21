@@ -1927,7 +1927,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חלקי של הפסוק בקיצור שם ה ותיבת קישור זה בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -2027,7 +2029,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מילה במילה בהשמטת מראי מקומות וקיצור על ידי"
       },
       "verification": {
         "status": "verified_exact",
@@ -2080,6 +2084,19 @@
           0,
           227
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב הבאת פסוק הבטחון לעניין יוסף",
+          "one_line_note_he": "המפרש מסביר שאמיתות פסוק הבטחון נראית ממה שנענש יוסף על בטחונו בשר המשקים ומפרש רהבים על מצרים",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח בשר המשקים ולא עלתה לו. ולא די שלא הזכירו אף נענש על זה ממיעוט בטחונו בה' בתוספת ב' שנים במאסר. וכל עיקר אסמכתא שדרשוהו נגד יוסף הוא ממלת רהבים שפירושו על המצרים הנקרא בשם רהב. וכן כתב רש\"י וישכחהו מפני שתלה בו יוסף לזוכרו הוזקק להיות אסור ב' שנים שנא' אשרי הגבר אשר שם ה' מבטחו",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומיישב את קושיית הדרשה במדרש בהשוואה לרשי"
+        }
       ]
     },
     {
@@ -2101,7 +2118,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב וקיצור לשון המדרש מהזיכרון בשינוי סדר והשמטת תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -2177,7 +2196,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבת אלהיך בציטוט הפסוק מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2302,7 +2323,9 @@
       "attribution_note_he": "מבואר בשפת אמת בראשית מקץ ו׳ ג׳ שיוסף הצדיק הוא בחינת שבת קודש לעומת השבטים שהם בחינת ימי המעשה והעבודה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "החלפת תיבת ענין בקיצור בחינת תוך שמירת משמעות ההשוואה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2397,6 +2420,19 @@
           113,
           154
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Devarim 12:28:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם קריאת המשנה בשם שמירה",
+          "one_line_note_he": "מבאר שהמשנה היא הלכות פסוקות האצורות בלב האדם ומביאות לידי מעשה ולכן שייכת בה שמירה",
+          "excerpt_he": "זו משנה. פירוש, משנה נקרא עיקר המצות איך שיעשה אותם, ולימוד המשנה מביא לידי מעשה, שמתוך שהוא יודע עיקרי הדינים יעשה המצות. לכך נקראת המשנה 'שמירה', ששומר את המשנה לעשות המצוה. ועוד, שהמשנה נקראת 'שמירה' לפי שהמשנה הם הם ההלכות הפסוקות, והם אצורות אצלו בשכלו, ובם השמירה שייך. אבל בתלמוד לא שייך שמירה, לפי שהתלמוד הוא תירוץ קושיות וסברות, ולא שייך בזה שמירה, כי אינו אוצר בדעתו אלא צורת הדברים, וזהו המשנה. ונקראת 'משנה'",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את רשי בהבחנה מושגית בין משנה לתלמוד"
+        }
       ]
     },
     {
@@ -2519,7 +2555,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת ייחוס הדברים ליוסף והשבטים ומילת הקישור כמש לפני הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -2707,7 +2745,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבת אלהיך וקיצור השם בציטוט הפסוק מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2814,7 +2854,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ותמצות השקלא וטריא בתוספות בלשון חופשית מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2870,7 +2912,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט פסוק מהזיכרון בהשמטת תיבת אלקיך מן הנוסח המקורי"
       },
       "verification": {
         "status": "verified_exact",
@@ -2879,21 +2923,23 @@
         "audit_id": "aud-cit-mem-miketz-5677-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7065,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2997,7 +3043,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של דברי המפרש מהזיכרון תוך שילוב לשון הכתוב"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3062,7 +3110,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מילות הפסוק בתוספת ציון שם הדובר יוסף"
       },
       "verification": {
         "status": "verified_exact",
@@ -3120,7 +3170,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבות ימים רבים ושינויי כתיב ואותיות קלות בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -3391,7 +3443,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה כמעט מלאה בשינוי אות שימוש קלה בלבד בין מיום לוומיום"
       },
       "verification": {
         "status": "verified_exact",
@@ -3422,7 +3476,42 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "תירוץ קושיית שתיית האחים",
+          "one_line_note_he": "המפרש דוחה את ההסבר מפני כבוד המלכות ומתרץ שחשדו כי השליט מנסה לבדקם ביין",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומיישב את התמיהה על דברי רשי המובאת גם במאמר"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם שתיית האחים",
+          "one_line_note_he": "מיישב את התמיהה מדוע שתו האחים שחששו מחשד המרגלים ורצו להפיג אותו",
+          "excerpt_he": "וישכרו. ומיום. וקשה למה שתו עכשיו כיון שלא ידעו שיוסף הוא כי יותר היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שותין יין ונ\"ל כי היו מתמיהים מה היה יוסף רוצה אתמול החזיק אותנו כמרגלים ועכשיו שותה עמנו אלא עדיין אנחנו בעיניו מרגלים ולפיכך הוא שותה עמנו יין כי נכנס יין יצא סוד ויתפוס אותנו בדבור אחד ואמרו הם אם לא נשתה יאמר שיראים אתם לשתות שלא תגלו סוד שלכם אדרב' נשתה ולא ישמע מאתנו שום דבר ונצא מהחשד לפיכך נשתכרו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את פירוש רשי ביישוב הקושיה העולה גם במאמר על שתייתם"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון עמו ברשי",
+          "one_line_note_he": "המפרש מבאר את דיוקו של רשי מהמילה עמו להוכיח שגם יוסף לא שתה יין עד אותו היום",
+          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף ראיה מפסוק וישימו לו לבדו לטעם שפירש רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-181",
@@ -3443,7 +3532,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח מקוצר ומעובד של לשון הזוהר מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3548,7 +3639,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט סוף הפסוק בצירוף דרשת חזל אין והכן אלא שבת"
       },
       "verification": {
         "status": "verified_exact",
@@ -3663,7 +3756,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת לשון הפסוק במדויק בצירוף פתיחת הדרשה אין והכן"
       },
       "verification": {
         "status": "verified_exact",
@@ -3802,7 +3897,9 @@
       "attribution_note_he": "מבואר בשפת אמת בראשית וישב י״ט ג׳ שהשבטים הם בחינת ימי המעשה ושבת קודש היא בחינת יוסף.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פראפרזה מקוצרת של דברי המקור בלשון המחבר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3855,7 +3952,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון קל בפועל ותוספת תיבה בסוף הציטוט"
       },
       "verification": {
         "status": "verified_exact",
@@ -3991,7 +4090,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם פתיחה מסכמת ושינוי סדר תיבות קל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4199,7 +4300,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על דרשת הביניים וקיצור הסיום עם שימוש בקיצורים"
       },
       "verification": {
         "status": "verified_exact",
@@ -4340,7 +4443,9 @@
       "attribution_note_he": "בשפת אמת מביא בשם המפרשים שיש בפסוק וטבוח טבח והכן רמז על חנוכה ומבאר ענין ההכנה לשבת",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה של דברי המפרשים עם הרחבת ההסבר בלשון המאמר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -4400,7 +4505,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשוני קל מהזיכרון בתיבת וכשגברו במקום וכשגברה"
       },
       "verification": {
         "status": "verified_exact",
@@ -4456,7 +4563,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף תיבה אחת תחת ראשונה כנוסח גרסה שונה בדברי חזל"
       },
       "verification": {
         "status": "verified_exact",
@@ -4465,23 +4574,24 @@
         "audit_id": "aud-cit-miketz-5677-01-28",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7857,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.6553,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
             "relevance": 0.8647,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "LITURGY_VARIANT_CONFLICT",
             "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "blind_review_span_boundary_integrity"
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_license": "CC-BY-NC",
@@ -4514,7 +4624,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור מקוצר של דברי המדרש תוך שילוב במשפט המאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -4570,7 +4682,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת הפועל וימת ללשון המאמר בצורת שמת"
       },
       "verification": {
         "status": "verified_exact",
@@ -4624,7 +4738,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בשינוי סדר ותיבת מן השבטים"
       },
       "verification": {
         "status": "verified_exact",
@@ -4682,7 +4798,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת תיבת אלהיך מתוך הפסוק בציטוט שגור מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -4740,7 +4858,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט קרוב מהזיכרון בהשמטת המילים איניש וליה וקיצור ביה וליה"
       },
       "verification": {
         "status": "verified_exact",
@@ -5024,7 +5144,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "דילוג על תיבות במצרים ונעשה וקיצור לשון המדרש מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -5063,7 +5185,20 @@
         ]
       ],
       "angle_id": "ang-a4df5e2b",
-      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "משמעות השם הפרטי יוסף",
+          "one_line_note_he": "המפרש מסביר שלא נשתנה יוסף ממידותיו במלוכה ושהשם יוסף מורה על חיבור תכונותיו הקבוע",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו וגם לא יצא מצדקותו ומאמונתו אעפ\"י שנתערב בין האומות וקרא חבור המדות והאמונות שהיו לו בעודו עם אביו בשם יוסף להיות ששם העצם הפרטי הוא המורה על האיש המחובר מתכונות שאי אפשר חבור' בעצ' לזולתו מן האישי' בעת מן העתי':",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מעמיק בדברי רש״י בביאור עיוני על מהות השם העצמי"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-06",
@@ -5138,7 +5273,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון המדרש מהזיכרון בהקדמת עיקר הדין לפני טעמו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -5262,7 +5399,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף תיבות מהותי בין לא תשכח לשמור בנוסח הדרשה"
       },
       "verification": {
         "status": "verified_exact",
@@ -5271,21 +5410,23 @@
         "audit_id": "aud-cit-miketz-5677-01-40",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7232,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -5299,6 +5440,61 @@
           410
         ]
       ]
+    },
+    {
+      "citation_id": "cit-allusion-0f163dcc",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 66,
+        "exact_text": "הברכה ומיני' שיתא יומין מתברכין"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "supporting_illustration",
+      "display_ref_he": "שפת אמת, במדבר, נשא תר\"נ",
+      "sefaria_ref": "Sefat Emet, Numbers, Nasso 15:5",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Numbers,_Nasso_15:5",
+      "canonical_excerpt_he": "בענין ברכת כהנים. דאיתא אין כלי מחזיק ברכה אלא שלום. ולכן כתיב ויברך כו' את יום השביעי שבת שנקרא שלום ומיני' מתברכין כל שיתא יומין. ולא נתן הקב\"ה ברכת כל יום ביומו כי אין מחזיקין ברכה ימי המעשה רק השבת שהוא שלום. ואיתא בזוה\"ק מאי טעמא לא אשתכח מנא בשביעאה דכל ברכאין בי' תליין כו' ע\"ש. וכבר נתבאר בדברינו בכמה מקומות כי הברכה תליא בשורש נקודה פנימיות ועקרית",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-allusion-0f163dcc",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6589,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.64,
+            "relevance": 1.0,
+            "topic_alignment": 0.7392,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.35
+          },
+          "action_flags": [
+            "UNATTRIBUTED_LATE_CONCURRENCY",
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "quote_spans": [
+        [
+          102,
+          130
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
     }
   ],
   "parallels": [

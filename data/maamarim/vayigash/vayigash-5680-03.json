@@ -264,7 +264,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי סדר חלקי הפסוק בציטוט מהזיכרון וכתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -491,7 +493,9 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "כִּי הִנֵּה הַמְּלָכִים,"
+        "diyuk_phrase_he": "כִּי הִנֵּה הַמְּלָכִים,",
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור מדרש חזל באמצעות תיבת וכו והשמטת פסוקי הביניים"
       },
       "verification": {
         "status": "verified_exact",
@@ -566,6 +570,17 @@
           "angle_label_he": "חיבור שני המלכים יהודה ויוסף",
           "one_line_note_he": "הכתם פז מבאר על פי המדרש והזוהר את פגישת שני המלכים יהודה ויוסף והתקשרות שתי המידות זו בזו.",
           "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור עברו מלשון עברה",
+          "one_line_note_he": "המפרש מוסיף נימוק מדוע המדרש דורש עברו מלשון כעס ולא מלשון מעבר מאחר שמלכים נועדים עומדים במקומם",
+          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומוכיח את לשון הדרשה בראש המדרש"
         }
       ],
       "quote_spans": [
@@ -704,7 +719,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תרגום ופרפרזה מקוצרת של דרשת הזוהר בשינוי לשון קל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -853,7 +870,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שילוב פירוש המדרש בתוך הפסוק וחילוף תבונה לתבונות מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",

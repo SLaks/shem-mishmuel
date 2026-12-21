@@ -757,7 +757,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הבאת המדרש מהזיכרון תוך הוספת תיבות כי אם וקיצור מראי מקומות"
       },
       "verification": {
         "status": "verified_exact",
@@ -812,6 +814,30 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:3",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פירוש רהבים ודברי המדרש",
+          "one_line_note_he": "מבאר את משמעות המלה רהבים במצרים ומוסיף פירושים וגירסאות בהמשך אותו מדרש",
+          "excerpt_he": "רהבים. המצריים נקראו רהב: המון ריבי רברביא. נראה פירושו כמו ריבי רבבות ודריש רהבים בלשון נוטריקון: ה\"ג אי לו למי. פירוש אוי לו למי שבוטח כו': מי מתקיים כו'. מי תולה במי הוא תולה בי ואני מתקיים עליו או בהיפוך: אמרו לו אתה כו'. בחלום הראו לו כך: הה\"ד כו'. סיפיה דקרא דייק מדכתיב והנה עומד על היאור והיאור אלוהו כדאיתא בש\"ר בפ' ט': מבית האסורים גרסינן: הכי גרסינן זה יוסף שיצא מבית האסורים כו'. הסורים דרש כמו האסורים",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומפרש את פשט לשון המדרש והגירסאות שבו"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב הדרשה על יוסף",
+          "one_line_note_he": "המפרש מיישב את הקושיה על הכתוב ולא פנה אל רהבים ומבאר שהדרשה נלמדת ממיעוט בטחונו במצרים",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח בשר המשקים ולא עלתה לו. ולא די שלא הזכירו אף נענש על זה ממיעוט בטחונו בה' בתוספת ב' שנים במאסר. וכל עיקר אסמכתא שדרשוהו נגד יוסף הוא ממלת רהבים שפירושו על המצרים הנקרא בשם רהב. וכן כתב רש\"י וישכחהו מפני שתלה בו יוסף לזוכרו הוזקק להיות אסור ב' שנים שנא' אשרי הגבר אשר שם ה' מבטחו",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומברר את הנוסח ואת הסמך מן המילה רהבים ומפירוש רשי"
+        }
       ]
     },
     {
@@ -834,7 +860,9 @@
       "attribution_note_he": "בית הלוי מביא שמפרשים רבים חקרו על המדרש איך נאמר על יוסף אשרי הגבר ולא פנה אל רהבים כשביקש משר המשקים",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט המדרש והמפרש מהזיכרון תוך קיצור וסיכום שאלת המפרשים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -910,7 +938,9 @@
       "attribution_note_he": "מובא בישמח משה מקץ ב׳ א׳ שתמהו המפרשים על המדרש דאדרבה יוסף פנה אל רהבים כביכול, והביא שם את תירוץ ידי משה.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של קושיית המפרש בסגנון המחבר"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1033,7 +1063,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הזוהר בשינויי כתיב מלא וקיצורי תיבות בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1147,7 +1179,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון בהשמטת שם אלהות וקיצור השם"
       },
       "verification": {
         "status": "verified_exact",
@@ -1254,7 +1288,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית המסכמת את טעם הרמבן בפירושו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1306,7 +1342,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח מחודש ותמצות של דברי רשי תוך שמירת תוכן המעשה"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1343,7 +1381,31 @@
         ]
       ],
       "angle_id": "ang-14a0f9bb",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:33:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "נצנוץ רוח הקודש ביעקב",
+          "one_line_note_he": "מסביר את ההכרח בלשון רשי ומיישב את ההבדל בין שריית השכינה לבין נצנוץ בלבד",
+          "excerpt_he": "נצנצה בו רוח הקודש. דאם לא כן הרי כבר כתיב \"טרוף טרף יוסף\", למה לי \"חיה רעה אכלתהו\" (כ\"ה ברא\"ם). ואף על גב דרוח הקודש היה מסתלק ממנו, כדכתיב לקמן (מה, כז) \"ותחי רוח יעקב אביהם\", ש'שרתה עליו שכינה שפירשה הימנו כו\" (ר' רש\"י שם), זה דוקא שריית שכינה – רוח הקודש לגמרי, אבל 'נצנצה בו רוח הקודש' אין זה שריית שכינה ממש. והא ד'נצנצה בו רוח הקודש' אף על גב שלא היה בו תועלת, דהא לא היה מבין דבר רוח הקודש שנצנצה בו, אלא מפני כי",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומיישב סתירה לכאורה בענין הסתלקות רוח הקודש מיעקב"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:33:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם שיתוף הקדוש ברוך הוא בחרם",
+          "one_line_note_he": "מיישב כיצד הועיל שיתוף השם בחרם שלא יוכל יעקב לבטל את ההסתרה בתפילתו",
+          "excerpt_he": "ושתפו להקב\"ה עמהם. ואם תאמר וכי בשביל שהיו משתפים להקב\"ה עמהם לא יגלה הקב\"ה, ומה היה מועיל שתוף שלהם, ויש לומר דחשבו שמא הסכמת הקב\"ה עמנו הוא כדי שלא יהיה יעקב מקלל את בניו, והשתא אם יהיה הקב\"ה מסכים עמנו שעה אחת בחרם יהיה החרם והשבועה חל – לא יכול יעקב לבטל הגזירה בתפילתו שיתפלל לה' שיהא מודיע לו היכן הוא בנו, אבל אם לא היו משתתפים הקב\"ה עמהם היה יעקב מבטל בתפילתו, והקב\"ה עושה רצונו, ואפילו אם דעת השם יתברך שלא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רשי ומסביר את קושיית המאמין בשיתוף"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s04-140",
@@ -1496,7 +1558,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של סיום הפסוק ללא שינוי מלבד מקף"
       },
       "verification": {
         "status": "verified_exact",
@@ -1563,7 +1627,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט תואם בהבדלי כתיב מלא וחסר וקיצור ראשי תיבות בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1765,7 +1831,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הזוהר שנקטע בסוף המובאה המוצגת"
       },
       "verification": {
         "status": "verified_exact",
@@ -1823,7 +1891,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי לשון קל מהזיכרון בתיבת ולקתה במקום ולקו במדרש"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1879,7 +1949,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון בשינויי לשון קלים כגון עשו ובאיות מלא"
       },
       "verification": {
         "status": "verified_exact",

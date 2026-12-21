@@ -819,7 +819,9 @@
         "diyuk_span": [
           120,
           128
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות הפסוק בלא שינוי לשוני"
       },
       "verification": {
         "status": "verified_exact",
@@ -900,11 +902,12 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "לשון 'הלך להשלים' שבמדרש",
-        "girsa_variant_note_he": "במדרש: 'אמר רב אחא... שהיה קבור בחברון'",
+        "girsa_variant_note_he": "שינוי נוסח קל בין רבי אחא לרב אחא והקבור במקום שהיה קבור",
         "diyuk_span": [
           382,
           401
-        ]
+        ],
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1002,7 +1005,44 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-ea7a3699",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Genesis 37:14:1",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "פקפוק על ראיית רשי",
+          "one_line_note_he": "חולק על ראיית רשי מויעלו בנגב ומציע שהוכחת המדרש היא מקבורת המתים במקום טרשים",
+          "excerpt_he": "והלא חברון בהר שנאמר ויעלו בנגב ויבא עד חברון. נ\"ל שאין זו ראיה שחברון היתה בהר שאם מפני שכתוב בה לשון עליה ויעלו בנגב ויבא עד חברון דילמא הא דכתב בה לשון עליה מפני שא\"י גבוהה מכל הארצות כדפרש\"י בפסוק מהרו ועלו אל אבי שא\"י גבוהה מכל הארצות אבל בב\"ר אמרו והלא אין חברון נתונה אלא בהר ואת אמר' מעמק חברון ולא הביאו ראיה מהיכן למדו לומר כן. ויש לומר שראית' היא ממה שהיתה מקום קבורה למתים שאין מקצין לקבורה אלא מקום טרשים",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "דוחה את הראיה הלשונית שהביא רשי ומציע ראיה חלופית",
+          "disputed_phrase_he": "והלא חברון בהר שנאמר ויעלו בנגב ויבא עד חברון"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:14:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב קושית הראם על ראית חברון בהר",
+          "one_line_note_he": "המפרש מיישב את קושית הראם ומראה שתיבת עד חברון מוכיחה עלייה רצופה עד חברון עצמה",
+          "excerpt_he": "ויעלו בנגב ויבאו עד חברון. והקשה הרא\"ם דשמא מפני שארץ ישראל גבוה מכל הארצות כדפירש רש\"י אצל \"מהרו ועלו אל אבי\" (להלן מה, ט), ואפשר כי דעת רש\"י מאחר דכתיב (במדבר יג, כב) \"ויבא עד חברון\" משמע דהכל עלייה עד חברון, דאם לא כן הוי למכתב 'ויבא לחברון', ואם חברון יושב בעמק כדכתיב \"מעמק חברון\" לא היה הכל עלייה, ומדכתיב \"ויעלו בנגב ויבאו עד חברון\" משמע דהכל עלייה עד חברון, כי לשון \"עד\" משמש על עלייה ממקום שהלך למקום שבא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את ראיית רשי ביישוב קושית הראם מתוך דיוק הלשון ויבא עד חברון"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 37:14:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הערה על ראיית רשי",
+          "one_line_note_he": "הראם חולק על הראיה מלשון עליה ומציע ראיה חלופית מכך שחברון מקום טרשין",
+          "excerpt_he": "והלא חברון בהר כו'. כתב רא\"ם נ\"ל שאין זו ראייה שחברון היתה בהר שאם מפני שכתב בה ל' עלייה דלמא הא דכתב בה לשון עלייה מפני שא\"י גבוה מכל הארצות כדפירש רש\"י בפסוק מהרו ועלו אל אבי (להלן מה ט) שארץ ישראל גבוה מכל הארצות וכו'. ויש לומר דראייתם הוא כיון שהקצוהו לבית הקברות ואין מקצין לבית הקברות אלא מקום טרשין כמו שאמרו בשלהי כתובות (קיב.) ומקום טרשין אינו אלא בהר. עכ\"ל: א\"נ מדכתיב (במדבר יג כא) ויעלו ויתורו את הארץ וגו'",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "דוחה את הראיה שמביא רשי מלשון ויעלו בנגב",
+          "disputed_phrase_he": "שנאמר ויעלו בנגב ויבא עד חברון"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-06",
@@ -1173,7 +1213,9 @@
         "diyuk_span": [
           12,
           28
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "הציטוט תואם למקור מלבד ציון הפרשה בראשו ושינויי כתיב קלים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1242,7 +1284,9 @@
       "canonical_excerpt_he": "אִי הָכִי, פַּר נָמֵי עַל חֵטְא הוּא דְּאָתֵי! פַּר, כֵּיוָן דְּעָלָיו וְעַל אֶחָיו הַכֹּהֲנִים הוּא דְּאָתֵי, בְּאֶחָיו הַכֹּהֲנִים, אִי אִיכָּא אִינִישׁ דְּאִית בֵּיהּ מִילְּתָא — מִידָּע יָדַע לֵיהּ וּמַהְדַּר לֵיהּ בִּתְשׁוּבָה. בְּכוּלְּהוּ יִשְׂרָאֵל — לָא יָדַע.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "שינוי קל מן הזיכרון של תיבת ליה לתיבת ביה בהשפעת הרישא"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1299,7 +1343,9 @@
       "canonical_excerpt_he": "...שִׁמְעוֹן, רַבִּי מֵאִיר אוֹמֵר חֲשׁוּדִים הֵן בָּנֶיךָ עַל אֵבָר מִן הֶחָי. רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "alternative_girsa",
+        "girsa_variant_note_he": "חילוף אות בנוסח הדפוס בין האי לתיבת החי"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1357,7 +1403,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בגמרא: 'בן אבקולס... ושרפה את היכלנו והגליתנו מארצנו'"
+        "girsa_variant_note_he": "דילוג על הצלע ושרפה את היכלנו ושינויי כתיב וראשי תיבות בציטוט מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1416,7 +1463,9 @@
       "canonical_excerpt_he": "...שיעקב מדעתו ולא ברצון גבוה שלח מלאכים והשלים עם עשו כן מלכי בית שני באו בברית עם אדומים והיא היתה סבת נפילתם בידם כמו שזכרו חכמים זכרונם לברכה. וכמו שאמר אם יבא עשו אל המחנה האחת והכהו והי' המחנה הנשאר לפלטה. כן היה בגלות שלא עשו בני עשו כליה עמנו למחות שמנו אבל עשו רעות עם קצתנו בקצת ארצות שהיה שם מלך אכזרי ומלך אחר מרחם בארצו ומציל את הפלטים וכמו ששרו של עשו לא יכול ליעקב להפילו ולהרגו אבל נגע בכף ירכו. כן מלכות אדום לא יכול לכלותם מעל פני האדמה אבל נגע בכף ירכו שהם כמו שאמר בב\"ר הצדיקים העתידים לצאת ממנו זה דורו של מקדשי י\"י....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה חופשית של דברי הספורנו בלשון המחבר מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1586,7 +1635,9 @@
         "diyuk_span": [
           11,
           22
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה מדויקת למקור בהבדל כתיב מלא וחסר בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1661,7 +1712,9 @@
         "diyuk_span": [
           59,
           75
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הפסוק ללא כל שינוי"
       },
       "verification": {
         "status": "verified_exact",
@@ -1795,7 +1848,9 @@
       "canonical_excerpt_he": "...חַטָּאתָם״, תָּנָא מִשּׁוּם רַבִּי יוֹסֵי: עֵת הִיא מְזוּמֶּנֶת לְפוּרְעָנוּת. ״וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו״, תָּנָא מִשּׁוּם רַבִּי יוֹסֵי: עֵת מְזוּמֶּנֶת לְפוּרְעָנוּת. ״וַיֵּלֶךְ רְחַבְעָם שְׁכֶם כִּי שְׁכֶם בָּא כׇל יִשְׂרָאֵל לְהַמְלִיךְ אֹתוֹ״. תָּנָא מִשּׁוּם רַבִּי יוֹסֵי: מָקוֹם מְזוּמָּן לְפוּרְעָנוּת. בִּשְׁכֶם עִינּוּ אֶת דִּינָה, בִּשְׁכֶם מָכְרוּ אֶחָיו אֶת יוֹסֵף, בִּשְׁכֶם נֶחְלְקָה מַלְכוּת בֵּית דָּוִד. ״וְיָרׇבְעָם יָצָא מִירוּשָׁלָיִם״, אָמַר רַבִּי חֲנִינָא בַּר פָּפָּא: שֶׁיָּצָא מִפִּיתְקָהּ שֶׁל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי נוסח קל מוכן במקום מזומן וקלקלו השבטים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1858,7 +1913,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצות רעיון הזוהר בעברית והתאמתו לרצף המשפט במאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1917,7 +1974,9 @@
       "canonical_excerpt_he": "״אַחַר הַדָּבָר הַזֶּה לֹא שָׁב יָרׇבְעָם מִדַּרְכּוֹ הָרָעָה״. מַאי ״אַחַר״? אָמַר רַבִּי אַבָּא: אַחַר שֶׁתְּפָשׂוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא לְיָרׇבְעָם בְּבִגְדוֹ, וְאָמַר לוֹ: חֲזוֹר בְּךָ, וַאֲנִי וְאַתָּה וּבֶן יִשַׁי נְטַיֵּיל בְּגַן עֵדֶן. אָמַר לוֹ: מִי בָּרֹאשׁ? בֶּן יִשַׁי בָּרֹאשׁ. אִי הָכִי, לָא בָּעֵינָא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה קלה מהזיכרון בחילוף תפשו לתפס אותו ואי הכי לאם כן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1974,7 +2033,9 @@
       "canonical_excerpt_he": "...אֲנָא אֲמַר לָךְ צֵדוּ בִּישָׁא אַתְּ זָבַן לִי לִשָּׁן. אֲמַר לֵיהּ מִינָּהּ טָבְתָּא וּמִינָהּ בִּישְׁתָּא, כַּד הֲוָה טַב לֵית טָבָה מִנֵּיהּ, וְכַד בִּישׁ לֵית בִּישׁ מִנֵּיהּ. רַבִּי עָשָׂה סְעוּדָה לְתַלְמִידָיו, הֵבִיא לִפְנֵיהֶם לְשׁוֹנוֹת רַכִּים וּלְשׁוֹנוֹת קָשִׁים, הִתְחִילוּ בּוֹרְרִין בָּרַכִּים וּמַנִּיחִין הַקָּשִׁים, אָמַר לָהֶם דְּעוּ מָה אַתֶּם עוֹשִׂין כְּשֵׁם שֶׁאַתֶּם בּוֹרְרִין אֶת הָרַכִּין וּמַנִּיחִין אֶת הַקָּשִׁים כָּךְ יִהְיֶה לְשׁוֹנְכֶם רַךְ אֵלּוּ לָאֵלּוּ, לְפִיכָךְ משֶׁה מַזְהִיר אֶת יִשְׂרָאֵל וְכִי תִמְכְּרוּ מִמְכָּר.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ושינוי קל בלשון הארמית של המדרש בהבאתו מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2032,7 +2093,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במשנה באבות ה׳ כ׳ סדר המידות הוא 'עז כנמר, וקל כנשר, ורץ כצבי, וגבור כארי', ואילו בשם משמואל מובא בסדר 'עז כנמר גבור כארי רץ כצבי קל כנשר'."
+        "girsa_variant_note_he": "ציטוט מהזיכרון בהיפוך סדר האברים והשמטת אותיות החיבור",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2089,7 +2151,9 @@
       "canonical_excerpt_he": "וַיַּקְדִּ֜שׁוּ אֶת־קֶ֤דֶשׁ בַּגָּלִיל֙ בְּהַ֣ר נַפְתָּלִ֔י וְאֶת־שְׁכֶ֖ם בְּהַ֣ר אֶפְרָ֑יִם וְאֶת־קִרְיַ֥ת אַרְבַּ֛ע הִ֥יא חֶבְר֖וֹן בְּהַ֥ר יְהוּדָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור פרפרזטי של תוכן הפסוק בעניין ערי המקלט ללא ציטוט מילולי"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2147,7 +2211,9 @@
         "diyuk_span": [
           0,
           29
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מילה במילה מלבד פיסוק ומקף במקור"
       },
       "verification": {
         "status": "verified_exact",
@@ -2203,7 +2269,9 @@
         "diyuk_span": [
           14,
           37
-        ]
+        ],
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "השמטת דברי המתחיל ושינוי סיומת קל מן עצמן לתיבת עצמם"
       },
       "verification": {
         "status": "verified_exact",
@@ -2254,7 +2322,9 @@
       "canonical_excerpt_he": "זה הדבר – מגיד שכשם שנתנבא משה בכה אמר – כך נתנבא נביאים בכה אמר, ומוסיף עליהם זה הדבר: ד\"א זה הדבר אשר צוה ה' – הבעל מפר ואין חכם מפר, חכם מתיר ואין בעל מתיר. והרי דברים ק\"ו: ומה אם מי שאינו מפר מתיר, מי שהוא מפר אינו דין שיהא מתיר? והרי דברים ק\"ו: ואם מי שאין מתיר מפר, מי שהוא מתיר אינו דין שיפר? ת\"ל זה הדבר אשר צוה ה': הבעל מיפר ואין חכם מיפר, חכם מתיר ואין הבעל מתיר:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המצרף את תחילת הדרשה וסופה בלשון קצרה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2375,7 +2445,9 @@
         "diyuk_span": [
           29,
           88
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדלי כתיב מלא בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -2470,7 +2542,20 @@
         ]
       ],
       "angle_id": "ang-3373d1b0",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:17:2",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב קשר הדרשות",
+          "one_line_note_he": "המפרש מסביר שמדרש נכלי דתות נצרך כדי לקשר בין נסעו מזה לבין כי שמעתי אומרים",
+          "excerpt_he": "לבקש נכלי דתות. כי אחר שצריכין למדרש \"נסעו מזה\" 'הסיעו עצמן מן האחוה', דאם לא כן למה הוצרך להשיב \"נסעו מזה\" – ואם כן מה טעם דקאמר \"כי שמעתי אומרים נלכה דותינה\", אלא כך פירושו – כי שמעתי אומרים שרוצים לבקש לך נכלי דתות, ולפיכך הסיעו עצמן מן האחוה:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את טעם רש״י ביישוב מבנה הכתוב והדרשה"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s15-01",
@@ -2489,7 +2574,9 @@
       "canonical_excerpt_he": "יִשמַח משֶׁה בְּמַתְּנַת חֶלְקו. כִּי עֶבֶד נֶאֱמָן קָרָאתָ לּו. כְּלִיל תִּפְאֶרֶת בְּראשׁו נָתַתָּ. בְּעָמְדו לְפָנֶיךָ עַל הַר סִינַי. וּשְׁנֵי לֻחות אֲבָנִים הורִיד בְּיָדו. וְכָתוּב בָּהֶם שְׁמִירַת שַׁבָּת. וְכֵן כָּתוּב בְּתורָתֶךָ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מקוצר של הפתיחה ושילובו בלשון המחבר"
       },
       "verification": {
         "status": "verified_exact",
@@ -2551,7 +2638,9 @@
         "diyuk_span": [
           182,
           186
-        ]
+        ],
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק של מילות הפסוק ללא שינוי מילולי מהנוסח המקורי"
       },
       "verification": {
         "status": "verified_exact",

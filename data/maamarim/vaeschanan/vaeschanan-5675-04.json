@@ -571,7 +571,20 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Devarim 3:23:5",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הבנת היקף שבועת מניעת הכניסה",
+          "one_line_note_he": "המפרש מקשה על סברת היתר הנדר ומסביר שסבר משה שארץ סיחון ועוג נכללת בכלל שבועת הארץ",
+          "excerpt_he": "שמא הותר הנדר וכו'. וקשה, אחר שהיה סבור שהותר הנדר, אם כן לא היה צריך להתפלל, שהרי כבר הנדר הותר. ועוד קשה, למה הנדר הותר בלא תפילה, שלא התפלל, ויהיה הנדר מותר: ונראה, שמשה היה סובר שהקדוש ברוך הוא נשבע שלא יביא משה את ישראל אל הארץ אשר נשבע לאבותם (ר' במדבר כ, יב), ובכלל שבועה זאת היא כל הארץ, אף ארץ סיחון ועוג, שהרי נתן הקדוש ברוך הוא לאברהם, כמו שפירש רש\"י אצל \"ההוא יקרא ארץ רפאים\" (פסוק יג). ומה שבא משה אל ארץ",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומנתח את הנחתו של משה המשתמעת מדברי רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5675-04-05",
@@ -662,7 +675,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בכתיב מלא ובצירוף תיבת שפרשי בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -731,7 +746,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מילולי של סוף הפסוק עם קיצור ותיבת המשך"
       },
       "verification": {
         "status": "verified_exact",

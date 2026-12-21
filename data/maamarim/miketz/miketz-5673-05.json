@@ -297,6 +297,19 @@
           65,
           105
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "רמז הגלויות בתחילת הבריאה",
+          "one_line_note_he": "מבאר בשם רבינו בחיי שארבעת מצבי הבריאה רומזים לארבע הגלויות ולתכלית ימות המשיח",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ (נזה\"ק): וז\"ל רבינו בחיי ביאור המדרש הוא כי השי\"ת בפרש' זו מגיד מראשית אחרית והכתוב כללן לרמוז סוף הזמן בתחילת הזמן להורות כי תכלית כוונת הבריאה הוא לימות המשיח. וזהו תכלית המחשב' סוף המעשה עכ\"ל:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את יסוד דרשת רבי שמעון בן לקיש בקישור מעשה בראשית לגלויות ולגאולה"
+        }
       ]
     },
     {
@@ -318,7 +331,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "התאמה למקור מלבד כתיב מלא וחילוף מם בנון"
       },
       "verification": {
         "status": "verified_exact",

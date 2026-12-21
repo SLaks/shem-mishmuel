@@ -632,7 +632,9 @@
       "canonical_excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ אָמַר בְּנִיסָן נִבְרָא הָעוֹלָם. מַאן דְּאָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם עָשָׂה הֶבֶל קַיָּם מִן הַחַג וְעַד הַחֲנֻכָּה. מַאן דְּאָמַר בְּנִיסָן נִבְרָא הָעוֹלָם עָשָׂה הֶבֶל קַיָּים מִן הַפֶּסַח וְעַד הָעֲצֶרֶת. בֵּין לְדִבְרֵי אֵלּוּ בֵּין לְדִבְרֵי אֵלּוּ הַכֹּל מוֹדִים שֶׁלֹא עָשָׂה הֶבֶל בָּעוֹלָם יוֹתֵר מֵחֲמִשִּׁים יוֹם.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ניסוח חופשי מהזיכרון המקצר את לשון המדרש תוך שמירת עיקר עניינו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -683,7 +685,31 @@
         ]
       ],
       "angle_id": "ang-90ba4166",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ראיית המדרש מלשון ימים",
+          "one_line_note_he": "מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר את פירוש המדרש ומבאר את יסוד הדרשה"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 22:4:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "זמן מקץ ימים בחנוכה",
+          "one_line_note_he": "המפרש מבהיר שחנוכה נקרא מקץ ימים מפני שבו משתנה הזמן ונכנס עיקר הסתיו",
+          "excerpt_he": "מ\"ד בתשרי כו' מן החג ועד החנוכה. ומקץ ימים משמע בסוף זמן והיינו חנוכה שאז הזמן משתנה ונכנס עיקר הסתיו:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבאר את כוונת המדרש בקישור מקץ ימים לחנוכה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-03",
@@ -702,7 +728,9 @@
       "canonical_excerpt_he": "וְהָ֣אָדָ֔ם יָדַ֖ע אֶת־חַוָּ֣ה אִשְׁתּ֑וֹ וַתַּ֙הַר֙ וַתֵּ֣לֶד אֶת־קַ֔יִן וַתֹּ֕אמֶר קָנִ֥יתִי אִ֖ישׁ אֶת־יְהֹוָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "החלפת תיבת ותאמר במילת קישור כי לקיצור מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -830,7 +858,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל הובאו המידות בסדר שונה ('גבור כארי רץ כצבי קל כנשר' בלא וי\"ו החיבור) לעומת נוסח המשנה ('וקל כנשר ורץ כצבי וגבור כארי')"
+        "girsa_variant_note_he": "שינוי סדר האיברים והשמטת אותיות חיבור מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -946,7 +975,9 @@
       "canonical_excerpt_he": "...עוֹלָם מָלֵא. וּמִפְּנֵי שְׁלוֹם הַבְּרִיּוֹת, שֶׁלֹּא יֹאמַר אָדָם לַחֲבֵרוֹ אַבָּא גָדוֹל מֵאָבִיךָ. וְשֶׁלֹּא יְהוּ מִינִין אוֹמְרִים, הַרְבֵּה רָשֻׁיּוֹת בַּשָּׁמָיִם. וּלְהַגִּיד גְּדֻלָּתוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁאָדָם טוֹבֵעַ כַּמָּה מַטְבְּעוֹת בְּחוֹתָם אֶחָד וְכֻלָּן דּוֹמִין זֶה לָזֶה, וּמֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא טָבַע כָּל אָדָם בְּחוֹתָמוֹ שֶׁל אָדָם הָרִאשׁוֹן וְאֵין אֶחָד מֵהֶן דּוֹמֶה לַחֲבֵרוֹ. לְפִיכָךְ כָּל אֶחָד וְאֶחָד חַיָּב לוֹמַר, בִּשְׁבִילִי נִבְרָא הָעוֹלָם. וְשֶׁמָּא תֹאמְרוּ מַה לָּנוּ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וניסוח שגור מהזיכרון במקום תיבות כל אחד ואחד"
       },
       "verification": {
         "status": "verified_exact",
@@ -1062,7 +1093,9 @@
       "canonical_excerpt_he": "...אֲנָא אֲמַר לָךְ צֵדוּ בִּישָׁא אַתְּ זָבַן לִי לִשָּׁן. אֲמַר לֵיהּ מִינָּהּ טָבְתָּא וּמִינָהּ בִּישְׁתָּא, כַּד הֲוָה טַב לֵית טָבָה מִנֵּיהּ, וְכַד בִּישׁ לֵית בִּישׁ מִנֵּיהּ. רַבִּי עָשָׂה סְעוּדָה לְתַלְמִידָיו, הֵבִיא לִפְנֵיהֶם לְשׁוֹנוֹת רַכִּים וּלְשׁוֹנוֹת קָשִׁים, הִתְחִילוּ בּוֹרְרִין בָּרַכִּים וּמַנִּיחִין הַקָּשִׁים, אָמַר לָהֶם דְּעוּ מָה אַתֶּם עוֹשִׂין כְּשֵׁם שֶׁאַתֶּם בּוֹרְרִין אֶת הָרַכִּין וּמַנִּיחִין אֶת הַקָּשִׁים כָּךְ יִהְיֶה לְשׁוֹנְכֶם רַךְ אֵלּוּ לָאֵלּוּ, לְפִיכָךְ משֶׁה מַזְהִיר אֶת יִשְׂרָאֵל וְכִי תִמְכְּרוּ מִמְכָּר.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מן הזיכרון בנוסח מקוצר ושגור תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1183,7 +1216,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשמ״ש 'אע״ג דלא יכול' ובזוהר בנוסח המקור 'אף על גב דלא יכיל', וכן סיום המשפט שאחרי הערת הנ״א נקטע בקטע בנוסח המקור."
+        "girsa_variant_note_he": "דילוג על פסקת ביניים בזוהר והבדלי קיצור וכתיב",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1255,7 +1289,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט המשל מהזיכרון בשינוי אותיות יחס קלים והשמטת תיבת עמו"
       },
       "verification": {
         "status": "verified_exact",
@@ -1311,7 +1347,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "intentional_reframe",
+        "girsa_variant_note_he": "דיוק מילולי ודרשני בכתיב תיבת חצה כתיבת חיצה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1369,7 +1407,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במדרש שלפנינו: 'הן אראלם צעקו חצה' (ולא ה'), ו'למכס ית בריה'"
+        "girsa_variant_note_he": "קיצור לשון המדרש והשמטת דברי הפתיחה מהזיכרון",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1497,7 +1536,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נרשם בטעות פרשה נ״ז במקום פ״ז, והובא ״וינס ויצא החוצה״ ו״האיך״ לעומת ״ותתפשהו בבגדו וגו׳ ויצא החוצה״ ו״היאך״ בנוסח המקור."
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי פתיחת הפסוק והשמטת ציונים וכתיב מלא",
+        "girsa_variant_kind": "memory_paraphrase"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1641,7 +1681,9 @@
       "canonical_excerpt_he": "...כָּכָה וגו'. וְלֹא שָׁמַע אֵלֶיהָ לִשְׁכַּב אֶצְלָהּ, בָּעוֹלָם הַזֶּה. לִהְיוֹת עִמָּהּ, שֶׁיִהְיֶה עִמָּהּ בַּגֵּיהִנֹּם לֶעָתִיד לָבוֹא. דָּבָר אַחֵר, וְלֹא שָׁמַע אֵלֶיהָ, אֲפִלּוּ בִּשְׁכִיבָה בְּלֹא תַשְׁמִישׁ. מַטְרוֹנָה שָׁאֲלָה אֶת רַבִּי יוֹסֵי, אָמְרָה לוֹ, אֶפְשָׁר יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה הָיָה עוֹמֵד בְּכָל חֻמְאוֹ וְהָיָה עוֹשֶׂה הַדָּבָר הַזֶּה, הוֹצִיא לְפָנֶיהָ סֵפֶר בְּרֵאשִׁית וְהִתְחִיל קוֹרֵא לְפָנֶיהָ מַעֲשֵׂה רְאוּבֵן וּבִלְהָה, מַעֲשֵׂה יְהוּדָה וְתָמָר, אָמַר לָהּ מָה אִם אֵלּוּ שֶׁהֵם גְּדוֹלִים וּבִרְשׁוּת אֲבִיהֶן...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פראפרזה קלה של סיפור המדרש בתוספת תיבות לא האמינה וקיצורים מקובלים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1755,7 +1797,9 @@
       "canonical_excerpt_he": "וְאָ֣הַבְתָּ֔ אֵ֖ת יְהֹוָ֣ה אֱלֹהֶ֑יךָ בְּכׇל־לְבָבְךָ֥ וּבְכׇל־נַפְשְׁךָ֖ וּבְכׇל־מְאֹדֶֽךָ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הטיה מנוכח לנסתר וכתיב מלא תוך שמירת לשון הפסוק"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1863,7 +1907,9 @@
       "canonical_excerpt_he": "...וְרָהַט וּנְחַת לְמִצְרַיִם וְאָתָא בְּהַהוּא יוֹמָא וְאַיְיתִי אוּנִיתָא דְכָתַב עֵשָו לְיַעֲקב אָחוּי עַל פַּלְגוּת מְעָרַת כָּפֵילְתָּא וּמִן יַד רָמַז לְחוּשִׁים בַּר דָן וְנָטַל סַיְיפָא וְקָטַע רֵישֵׁיהּ דְעֵשָו רַשִׁיעָא וַהֲוָה רֵישֵׁיהּ דְעֵשָו מִתְגַלְגַל עַד דְעַל לְגוֹ מְעַרְתָּא וְאַתְנַח בְּגוֹ עִיטְפֵיהּ דְיִצְחָק אָבוֹי וְגוּפֵיהּ קְבָרוּ בְּנוֹ דְעֵשָו בַּחֲקַל כְּפֵילְתָּא וּבָתַר כֵּן קְבָרוּ יָתֵיהּ בְּנוֹי לְיַעֲקב בִּמְעָרַת חֲקַל כָּפֵילְתָּא דִיזְבַן אַבְרָהָם יַת חַקְלָא לְאַחֲסָנַת קְבוּרְתָּא מִן עֶפְרוֹן חִתָּאָה עַל אַנְפֵּי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ותמצות לשון הזוהר מהזיכרון עם קיצור תיבות"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2010,6 +2056,21 @@
       "confidence": 0.85,
       "shared_source_refs": [
         "Genesis 4:1"
+      ]
+    }
+  ],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "קפיצת הכלב והגדי מול תנועת הנפש בקפיצה",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "משנת 'הכלב והגדי שקפצו מראש הגג ושברו את הכלים' (טבע הקפיצה בגדי) (בבא קמא כ״א ע״ב)",
+          "target_he": "הגדרת המשנה שטבע הגדי הוא הקפיצה שלא בהדרגה מתורגמת על פי חכמת האמת לשני כיוונים הפוכים: קפיצת הנפילה ממעלה למטה של קין והבל (שבירת הכלים), ולעומתה קפיצת ההעפלה ממטה למעלה של",
+          "seg_index": 2,
+          "anchor_text_he": "בבא קמא כ״א ע״ב"
+        }
       ]
     }
   ]

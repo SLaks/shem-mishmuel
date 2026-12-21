@@ -641,7 +641,42 @@
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "תמיהת שתיית היין ויישובה",
+          "one_line_note_he": "המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את לשון רש\"י בשאלת שתייתם וביישוב פסיכולוגי מעמיק"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב קושיית שתיית היין",
+          "one_line_note_he": "המפרש מיישב מדוע שתו האחים יין אף שלא הכירו את יוסף מחמת חשד הריגול",
+          "excerpt_he": "וישכרו. ומיום. וקשה למה שתו עכשיו כיון שלא ידעו שיוסף הוא כי יותר היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שותין יין ונ\"ל כי היו מתמיהים מה היה יוסף רוצה אתמול החזיק אותנו כמרגלים ועכשיו שותה עמנו אלא עדיין אנחנו בעיניו מרגלים ולפיכך הוא שותה עמנו יין כי נכנס יין יצא סוד ויתפוס אותנו בדבור אחד ואמרו הם אם לא נשתה יאמר שיראים אתם לשתות שלא תגלו סוד שלכם אדרב' נשתה ולא ישמע מאתנו שום דבר ונצא מהחשד לפיכך נשתכרו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רש\"י בתמיהת המפרשים ובביאור שיקול דעת האחים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק תיבת עמו",
+          "one_line_note_he": "מדייק שלמרות שישבו בנפרד נכתב עמו ללמד שגם יוסף נמנע מיין עד אותו יום",
+          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומביא ראיה מדקדוק הכתוב למקור דברי רשי"
+        }
+      ]
     },
     {
       "citation_id": "cit-vag-miketz-5681-02-01-040",
@@ -663,7 +698,9 @@
       "attribution_note_he": "בגור אריה ומפרשים נוספים מקשים על דברי רשי מדוע שתו האחים יין והלא עדיין לא ידעו שהוא יוסף",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור וניסוח חופשי של קושיית המפרשים תוך שמירת עיקר התוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -768,7 +805,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "התאמת הפסוק בכתיב מלא בתיבת בבואו בתוספת תיבת הסבר בסופו"
       },
       "verification": {
         "status": "verified_exact",
@@ -829,7 +868,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הקדמת פתיחת הפסוק והשלמת תיבת שניתנה בציטוט המדרש מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -894,7 +935,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום ופרפרזה של דברי הרמבן בשינויי לשון וקיצור בחול"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -964,7 +1007,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור תחילת הפסוק והשמטת ה הידיעה בתיבת וארץ בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1074,7 +1119,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט בלשון עקיפין שיהיו במקום ועשיתי אתם לשילוב במאמר"
       },
       "verification": {
         "status": "verified_exact",
@@ -1130,7 +1177,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור ושינוי סדר המלים מלשון המדרש בציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_exact",
@@ -1169,7 +1218,42 @@
         ]
       ],
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיה ותירוץ מדוע שתו עכשיו",
+          "one_line_note_he": "מקשה מדוע שתו האחים יין קודם שידעו שזה יוסף ומבאר טעם הדבר",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי ביישוב תמיהה מהותית על הנהגת האחים"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סיבת שתיית האחים ביום ההוא",
+          "one_line_note_he": "המפרש מתרץ ששתו כדי להסיר חשד הריגול מעליהם שלא ייראה כמי שחוששים לגלות סודם ביין",
+          "excerpt_he": "וישכרו. ומיום. וקשה למה שתו עכשיו כיון שלא ידעו שיוסף הוא כי יותר היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שותין יין ונ\"ל כי היו מתמיהים מה היה יוסף רוצה אתמול החזיק אותנו כמרגלים ועכשיו שותה עמנו אלא עדיין אנחנו בעיניו מרגלים ולפיכך הוא שותה עמנו יין כי נכנס יין יצא סוד ויתפוס אותנו בדבור אחד ואמרו הם אם לא נשתה יאמר שיראים אתם לשתות שלא תגלו סוד שלכם אדרב' נשתה ולא ישמע מאתנו שום דבר ונצא מהחשד לפיכך נשתכרו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מיישב קושי המתעורר מדברי רשי מדוע שתו אף שלא הכירוהו"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון הכתוב וישכרו עמו",
+          "one_line_note_he": "מבאר שמהכתוב עמו אף שישבו לבדם למד רשי שגם יוסף לא שתה יין עד אז",
+          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בביאור הדיוק הלשוני של הפסוק"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s03-287",
@@ -1324,6 +1408,41 @@
           79,
           102
         ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "יישוב שתיית היין של האחים",
+          "one_line_note_he": "המפרש מעלה את השאלה מדוע שתו האחים יין קודם שנודע להם יוסף ומבאר מתוך חששם ממנו",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מגן על לשון רשי ומיישב את התמיהה עליה"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם שתיית האחים מחשש המרגלים",
+          "one_line_note_he": "המפרש מיישב מדוע שתו האחים בלא לדעת שזה יוסף שחששו שמא סירובם יחזק את חשד הריגול",
+          "excerpt_he": "וישכרו. ומיום. וקשה למה שתו עכשיו כיון שלא ידעו שיוסף הוא כי יותר היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שותין יין ונ\"ל כי היו מתמיהים מה היה יוסף רוצה אתמול החזיק אותנו כמרגלים ועכשיו שותה עמנו אלא עדיין אנחנו בעיניו מרגלים ולפיכך הוא שותה עמנו יין כי נכנס יין יצא סוד ויתפוס אותנו בדבור אחד ואמרו הם אם לא נשתה יאמר שיראים אתם לשתות שלא תגלו סוד שלכם אדרב' נשתה ולא ישמע מאתנו שום דבר ונצא מהחשד לפיכך נשתכרו",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב את דברי רשי בביאור פשטי לשאלה כיצד הסכימו להשתכר באותו היום"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דיוק לשון עמו בפרישות יוסף",
+          "one_line_note_he": "המפרש מצביע שמלשון וישכרו עמו מוכח שגם יוסף לא שתה יין מאז המכירה שהרי אכלו בנפרד",
+          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מוסיף את הראיה הלשונית שבבסיס קביעת רשי והמדרש"
+        }
       ]
     },
     {
@@ -1548,5 +1667,20 @@
       "one_line_note_he": "דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "סעודות רשות בחנוכה והזכרת על הניסים בברכת המזון",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "טור, אורח חיים תר״ע:א׳",
+          "target_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים.",
+          "seg_index": 5,
+          "anchor_text_he": "שבת חנוכה וסעודה"
+        }
+      ]
+    }
+  ]
 }

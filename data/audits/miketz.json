@@ -21342,6 +21342,116 @@
         "ngram_jaccard_overlap": 0.9
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-d218ab97",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-d218ab97",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:8",
+        "candidate_sefaria_ref": "Sefat Emet, Numbers, Sh'lach 23:3",
+        "input_payload_sha256": "00e24c63603828fe1d5f3562d0b979a36a150e200ecb42963b94606cac8d51c2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-31b759da",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-31b759da",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:19",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Bereshit 19:6",
+        "input_payload_sha256": "cce072fbbb2cd0eb2b198296ce4b0eeb7ea6c39852f29e2a8a8abea2889c9b8c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-0f163dcc",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-0f163dcc",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:4",
+        "candidate_sefaria_ref": "Sefat Emet, Numbers, Nasso 15:5",
+        "input_payload_sha256": "02dc85ff77a76f2e97eb1dfc1f9b5b503f7a16c8274084b91b806c2fea625f8c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-a9f251c5",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-a9f251c5",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:14",
+        "candidate_sefaria_ref": "Sefat Emet, Exodus, Tetzaveh 3:3",
+        "input_payload_sha256": "955689e2897f2ee7ea6fc4c3b11831b6841429374f5dd297b32ffe54cd4e2528"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-allusion-4e8ffa8b",
+      "connection_class": "citation",
+      "target_object_id": "cit-allusion-4e8ffa8b",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:13",
+        "candidate_sefaria_ref": "Zohar, Kedoshim 18:5",
+        "input_payload_sha256": "38b5eeb78560e8dc05620c2d2955eae1412dd80422c9b2deb96b0149d5086e1b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "verdict": "accepted"
     }
   ]
 }

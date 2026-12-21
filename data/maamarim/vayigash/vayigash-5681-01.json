@@ -878,7 +878,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "exact_match",
+        "girsa_variant_note_he": "ציטוט מדויק מלבד כתיב מלא וקיצור הקבה במקום השם המלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1143,7 +1145,9 @@
       "attribution_note_he": "בישמח משה מבואר שמתחילה חשבו שנענשו בעוון מכירת יוסף עד שראו שרק בנימין נלכד.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום דברי המפרשים בלשון חופשית מהזיכרון תוך שמירת התוכן"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1278,7 +1282,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון הממזג לשונות פסוקים והחלפת לך לעבדים בעבדים לאדוני"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1332,7 +1338,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט חופשי מהזיכרון בשינוי סדר ותיבת כאן במקום מקום עם קיצור בעח"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1410,7 +1418,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "תמצות תנאי הגביע בתיבת לבדו תוך המשך ציטוט מדויק של סיום הפסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -1606,7 +1616,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "אזכור ענייני של תוכן הפסוק בלשון עבר בגוף שלישי"
       },
       "verification": {
         "status": "verified_exact",
@@ -1667,7 +1679,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מהזיכרון המחליף את המילה מתקיים במילה נרדפת עומד"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1775,7 +1789,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תוכן המדרש במילים מתיירא יעקב אבינו על יסוד אל תירא עבדי יעקב"
       },
       "verification": {
         "status": "verified_exact",
@@ -1896,6 +1912,18 @@
           "angle_label_he": "פירוש רש״י לחשש מיתת בנימין בדרך",
           "one_line_note_he": "מפרש את לשון רש״י שמפרש ועזב את אביו ומת כחשש שימות בנימין בדרך כמות אמו.",
           "excerpt_he": "אם יעזוב את אביו דואגים אנו שמא ימות בדרך שהרי אמו בדרך מתה. הוסיף מלת אם על מלת ועזב כאלו אמר ואם יעזוב את אביו ומת מפני שמאמר ועזב את אביו ומת הוא נתינת הסבה למאמר לא יוכל לעזוב את אביו כאילו אמר ולמה לא יוכל לעזוב את אביו מפני שאם יעזבנו ימות ובזולת תוספת מלת אם על מלת ועזב יהי' פירושו ויעזבנו וימות גם פירש מלת ומת"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 44:22:1",
+          "display_he": "שפתי חכמים",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "קושיה על תליית הסכנה בעזיבת האב",
+          "one_line_note_he": "מקשה על רשי שאם החשש הוא מסכנת הדרך כמות אמו מדוע נתלה הדבר בעזיבת אביו",
+          "excerpt_he": "שמא ימות בדרך שהרי אמו בדרך מתה. קשה לי דא\"כ למה תלה בעזיבת אביו שהרי גם אם אביו ירד עמו לא יבא מפני טרחת הדרך שהרי רחל מתה על פני יעקב. וע\"ק למה הזכיר יהודה עזיבת אביו ויעקב אמר פן יקראנו אסון ותלה הדבר בטורח ובחולשת הדרך. [נח\"י]:",
+          "stance": "disagrees",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מקשה על פירוש רשי שהרי רחל מתה על פני יעקב ולא מחמת עזיבתו",
+          "disputed_phrase_he": "אם יעזב את אביו דואגים אנו שמא ימות בדרך"
         }
       ]
     },
@@ -2162,7 +2190,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק בעיקרו בראשי תיבות ההד ובשינוי קל של איהו במקום הוא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2258,7 +2288,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "צירוף וקיצור שני ביטויים סמוכים מדברי הזוהר הקדוש"
       },
       "verification": {
         "status": "verified_exact",
@@ -2430,7 +2462,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בתוספת תיבת הוא"
       },
       "verification": {
         "status": "verified_exact",
@@ -2499,7 +2533,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "הוספת תיבת וגו בקיצור הפסוק שבמדרש תוך שמירה על הלשון"
       },
       "verification": {
         "status": "verified_exact",
@@ -2555,7 +2591,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "ציטוט מדברי המדרש בקיצור תיבות כתיב מלא והמשך המשפט"
       },
       "verification": {
         "status": "verified_exact",

@@ -374,7 +374,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "סיכום תמציתי של לשון התוספות בראשי תיבות ושינויי לשון קלים"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -548,7 +550,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "קיצור לשון הגמרא ושימוש בראשי תיבות נר חנוכה תוך שמירת התוכן"
       },
       "verification": {
         "status": "verified_exact",
@@ -667,7 +671,9 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "memory_paraphrase",
+        "girsa_variant_note_he": "פרפרזה הלכתית מקוצרת של דברי המקור בראשי תיבות"
       },
       "verification": {
         "status": "verified_exact",
@@ -745,5 +751,20 @@
       "guiding_question_he": "כיצד מקביל ביאורו ההלכתי של האבני נזר בכח ההדלקה להבדל הפנימי שבין חול לשבת?"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "correspondences": [
+    {
+      "kind": "halacha_chassidus",
+      "title_he": "דין כבתה אין זקוק לה בחנוכה לפי האבני נזר",
+      "verified_by": "blind_mashgiach",
+      "pairs": [
+        {
+          "source_he": "אבני נזר אורח חיים",
+          "target_he": "האבני נזר מבאר שדין כבתה אין זקוק לה בחנוכה תלוי בכך שההדלקה עצמה כבר כוללת בכחה את כל שיעור ההארה, שלא כבמקדש.",
+          "seg_index": 1,
+          "anchor_text_he": "כבתה אין זקוק לה"
+        }
+      ]
+    }
+  ]
 }
