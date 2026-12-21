@@ -36,7 +36,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await occasionsTab.click();
     await expect(page).toHaveURL(/axis=occasions/);
     await expect(occasionsTab).toHaveAttribute("aria-current", "true");
-    await expect(toc.getByText(/זאת חנוכה/).first()).toBeVisible();
+    await expect(toc.getByRole("button", { name: /זאת חנוכה/ }).first()).toBeVisible();
 
     await headersTab.click();
     await expect(page).toHaveURL(/axis=headers/);
@@ -82,8 +82,10 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
       toc.getByText("לא נמצאו מאמרים התואמים לחיפוש.")
     ).toBeVisible();
 
-    // Clear restores list
+    // Clear restores list (expand first section/year since ToC defaults to collapsed)
     await searchBox.fill("");
+    await toc.locator(".toc-section-header").first().click();
+    await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
     await expect(
       toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) })
     ).toBeVisible();
@@ -96,6 +98,11 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
     const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await toc.getByRole("button", { name: /פרשת וישב/ }).click();
+    const richSectionHeader = toc.locator(".toc-section-header").first();
+    await expect(richSectionHeader).toHaveAttribute("aria-expanded", "true");
+    // Expand the year group containing richMaamar (vayeshev-5680-01 -> year 5680 / תר״פ)
+    await toc.locator(".toc-section-block").first().getByRole("button", { name: /תר״פ|תר"פ/ }).click();
     const richLink = toc.getByRole("link", {
       name: new RegExp(`מקורות.*${richMaamar.title.header_he}`),
     });
@@ -159,10 +166,25 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     const firstSectionBlock = toc.locator(".toc-section-block").first();
     const firstLinkInSection = firstSectionBlock.locator(".toc-maamar-btn").first();
 
+    // All ToC nodes default to collapsed
+    await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "false");
+    await expect(firstSectionBlock).toHaveClass(/collapsed/);
+    await expect(firstLinkInSection).toBeHidden();
+
+    // Expand the section and its first year group
+    await firstSectionHeader.click();
     await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "true");
+    const firstYearToggle = firstSectionBlock.locator(".toc-year-toggle").first();
+    const firstYearGroup = firstSectionBlock.locator(".toc-year-group").first();
+    const firstYearItem = firstYearGroup.locator(".toc-maamar-btn").first();
+    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(firstYearItem).toBeHidden();
+
+    await firstYearToggle.click();
+    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "true");
     await expect(firstLinkInSection).toBeVisible();
 
-    // Collapse the section
+    // Collapse the section again
     await firstSectionHeader.click();
     await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "false");
     await expect(firstSectionBlock).toHaveClass(/collapsed/);
@@ -180,17 +202,11 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "false");
     await expect(firstLinkInSection).toBeHidden();
 
-    // Expand section again
+    // Re-expand section (year remains expanded) and verify year toggle collapse/expand
     await firstSectionHeader.click();
     await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "true");
-    await expect(firstLinkInSection).toBeVisible();
+    await expect(firstYearItem).toBeVisible();
 
-    // Collapse and expand an individual year subheader in parsha axis
-    const firstYearToggle = firstSectionBlock.locator(".toc-year-toggle").first();
-    const firstYearGroup = firstSectionBlock.locator(".toc-year-group").first();
-    const firstYearItem = firstYearGroup.locator(".toc-maamar-btn").first();
-
-    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "true");
     await firstYearToggle.click();
     await expect(firstYearToggle).toHaveAttribute("aria-expanded", "false");
     await expect(firstYearItem).toBeHidden();
@@ -210,6 +226,8 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     const firstBlock = tocTree.locator(".toc-section-block").first();
     const firstSectionHeader = firstBlock.locator(":scope > .toc-section-header");
     const firstYearToggle = firstBlock.locator(".toc-year-toggle").first();
+    await firstSectionHeader.click();
+    await firstYearToggle.click();
 
     const scrollMetrics = await tocTree.evaluate((tree) => {
       const block = tree.querySelector(".toc-section-block");

@@ -23,28 +23,34 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - Flag any `queryClient.getQueryData()` read inside a render body (non-reactive); require `useQuery` + `select` or restricting `getQueryData` to imperative callbacks.
    - Verify Playwright tests assert **resolved** content (not just `<details[open]>` or loading placeholders).
 
-2. **BiDi, RTL/LTR Chrome & Directional CSS (BLOCKING)**
+2. **BiDi, RTL/LTR Chrome, Directional Arrows & CSS (BLOCKING)**
    - BLOCK any new descendant CSS selector of the form `[dir="rtl"] .some-class` or `[dir="ltr"] .some-class` used for mirroring icons, arrows, or directional borders, because `<html dir="rtl">` remains set in English mode (`data-ui-lang="en"`). Require `:dir(rtl)` / `:dir(ltr)`.
+   - BLOCK any hardcoded directional arrow glyph (`←`, `→`) in JSX/TSX that is not branched on `uiLang`/`dir`, any ASCII arrow (`->`, `<-`) in user-facing UI, and any hardcoded `dir="rtl"` on horizontal flow containers (such as lineage triads or shortest-path bridges) that invert reading direction in English mode. Require `<ArrowEndIcon />` (`.icon-directional:dir(rtl)`) or explicit `uiLang === "en" ? "→" : "←"`.
    - Verify Hebrew corpus refs, excerpts, and *biur* blocks carry explicit `dir="rtl"` inside English UI chrome, and interactive English controls inside RTL pages carry `dir={dir}` (`getUiDir(uiLang)`).
    - Prefer logical properties (`*-inline-start`, `*-inline-end`, `text-align: start`) over new physical `left`/`right` layout properties; flag mixed-direction dynamic text missing `dir="auto"` / `<bdi>` or explicit `dir`.
 
-3. **Citation Span Highlighting & Offset Projection (BLOCKING)**
+3. **Interactive Affordances & User-Facing Label Hygiene (BLOCKING)**
+   - BLOCK any `cursor: pointer` (or hover highlight/border/underline) declared on a base CSS class that is also applied to non-clickable elements (`<div>`, `<span>`, `<section>` without `onClick` / `role="button"` / `href`), such as static cards in `ThemesView` or stats rows in `ProvenanceModal`. Require scoping `cursor: pointer` and `:hover` rules strictly to interactive elements (`a.cls`, `button.cls`, `.cls[role="button"]`, `.cls[data-cit-id]`).
+   - BLOCK any user-facing rendering of raw lowercase internal slug IDs (`occ.parsha_id`, `section_id`, `maamar_id` like `"vayeshev"`). Require localized display labels via `sectionTitleUi()` or equivalent formatter.
+   - Verify clickable filter tags/chips use semantic `<button type="button">` with `aria-pressed` (not clickable `<span>` or inert badges).
+
+4. **Citation Span Highlighting & Offset Projection (BLOCKING)**
    - Verify active/hover highlighting sweeps **every** sibling `.cit-phrase` slice matching `data-cit-ids` (fallback `data-cit-id`), plus matching `.cit-sup`, `.self-ref-link`, and `.ayen-od-link` — never only a single clicked `anchorEl`.
    - Verify any raw-to-nikud offset slicing uses `buildRawToPointedMap()` (preserving *maqaf* `U+05BE`) and snaps snippet windows to word boundaries without chopping Hebrew words.
 
-4. **Stacked Nested Slips, Focus, A11y & Keyboard Flow**
+5. **Stacked Nested Slips, Focus, A11y & Keyboard Flow**
    - Verify links opening nested footnotes inside `CitationSlip` check plain left-click (`button === 0 && !ctrlKey && !metaKey && !shiftKey && !altKey`), preserve per-card tab state, deduplicate cycles, cap stack depth, and render the newest slip above previous context slips inside `#citation-slip`.
    - Verify every `<aside role="dialog">` has a unique `aria-labelledby` ID, `Close` / `Escape` pops one nested level before closing the stack (`popNestedSlipIfAny()`), and outside-click dismissal ignores clicks on every card in the stack.
    - Verify no `tabIndex`, `aria-expanded`, `aria-controls`, or `aria-selected` regressions break WAI-ARIA navigation.
 
-5. **React 19 Hygiene, Selection Stability & Security**
+6. **React 19 Hygiene, Selection Stability & Security**
    - No `setState` synchronously inside `useEffect` and no ref reads/writes during render.
    - No hover/preview/popover/selection state lifted into `SeferReader`, `SegmentCard`, or `SegmentMakor` (must stay in `popoverStore.ts`).
    - Verify `useSyncExternalStore` `subscribe`/`getSnapshot` references are stable (module-scoped or memoized), and any `useEffectEvent` is never passed to children or called during render.
    - Zero `innerHTML` / `dangerouslySetInnerHTML`, and every external URL passes through `safeHttpUrl()`.
    - CSS changes use semantic Two-Ink tokens (`--paper-*`, `--ink-*`, `--rule-*`, `--slate`, `--rubric`, `--seal`, `--btn-*`) with readable contrast across Light, Sepia, and Dark themes.
 
-6. **Tests, Docs & Commit Hygiene**
+7. **Tests, Docs & Commit Hygiene**
    - Pure helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
    - BLOCK any `node:fs` / `fs` import or live `data/` read inside `tests/js/**/*.test.ts` (enforced by ESLint), and flag exact live-corpus counts or floors (`kushyaTethers.length === 2`, `>= 1700`) even inside `tests/js/*.contract.ts` (contract tests may assert structural invariants only).
    - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).

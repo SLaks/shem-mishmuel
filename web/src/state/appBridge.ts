@@ -163,7 +163,7 @@ export interface AppBridgeSnapshot {
     readonly themes: string;
   };
   readonly provenanceHref: string;
-  readonly collapsedTocGroups: ReadonlySet<string>;
+  readonly expandedTocGroups: ReadonlySet<string>;
 
   readonly topicSubtab: TopicSubtab;
   readonly topicQuery: string;
@@ -398,7 +398,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
     themes: "/themes",
   },
   provenanceHref: "/?modal=provenance",
-  collapsedTocGroups: new Set(),
+  expandedTocGroups: new Set(),
 
   topicSubtab: "concepts",
   topicQuery: "",

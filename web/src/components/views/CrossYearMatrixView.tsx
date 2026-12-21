@@ -1,4 +1,4 @@
-import { memo, useMemo, useState, type ReactNode } from "react";
+import { memo, useCallback, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   getUiDir,
   getUiStrings,
@@ -83,6 +83,41 @@ function bandLabel(band: CrossYearEraBandId, uiLang: UiLang): string {
   return dict.riverEraOtwock;
 }
 
+/**
+ * Shorten the end of a quadratic curve slightly so the SVG marker arrowhead
+ * sits cleanly at the outer rim of the target node circle instead of inside it.
+ */
+function shortenQuadEnd(
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  trimPx: number,
+): { readonly ex: number; readonly ey: number } {
+  const dx = x1 - cx;
+  const dy = y1 - cy;
+  const len = Math.hypot(dx, dy);
+  if (len < 1) {
+    const fdx = x1 - x0;
+    const fdy = y1 - y0;
+    const flen = Math.hypot(fdx, fdy);
+    if (flen < 1) return { ex: x1, ey: y1 };
+    const ratio = Math.min(trimPx, flen * 0.4) / flen;
+    return { ex: x1 - fdx * ratio, ey: y1 - fdy * ratio };
+  }
+  const dist = Math.min(trimPx, len * 0.6);
+  return {
+    ex: Math.round((x1 - (dx / len) * dist) * 10) / 10,
+    ey: Math.round((y1 - (dy / len) * dist) * 10) / 10,
+  };
+}
+
+function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
+  return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+}
+
 export const CrossYearMatrixView = memo(function CrossYearMatrixView({
   uiLang,
   groups,
@@ -94,11 +129,33 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
+  const markerBaseId = useId();
 
-  const [displayMode, setDisplayMode] = useState<"river" | "matrix">("river");
+  const [showFullDetails, setShowFullDetails] = useState(false);
   const [bridgesOnly, setBridgesOnly] = useState(false);
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(initialGroupId);
   const [mobileYearKey, setMobileYearKey] = useState<string>("");
+  const [hoveredMaamarId, setHoveredMaamarId] = useState<string | null>(null);
+  const [selectedMaamarId, setSelectedMaamarId] = useState<string | null>(null);
+  const viewRef = useRef<HTMLElement | null>(null);
+
+  const activeHighlightId = hoveredMaamarId ?? selectedMaamarId;
+
+  const scrollToMaamarBox = useCallback((maamarId: string, block: ScrollLogicalPosition): void => {
+    const root = viewRef.current;
+    if (root === null) return;
+    const escaped = typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(maamarId)
+      : maamarId.replace(/["\\]/g, "\\$&");
+    const cardEl = root.querySelector<HTMLElement>(`.river-stop-card[data-river-maamar="${escaped}"]`);
+    if (cardEl !== null) {
+      cardEl.scrollIntoView({ behavior: "smooth", block, inline: "center" });
+    }
+    const matrixCol = root.querySelector<HTMLElement>(`.matrix-desktop-scroll [data-matrix-col="${escaped}"]`);
+    if (matrixCol !== null && block === "center") {
+      matrixCol.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  }, []);
 
   const filteredGroups = useMemo(() => {
     const qClean = q.trim().toLowerCase();
@@ -197,6 +254,24 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     return sortedRows[0] ?? null;
   }, [mobileYearKey, sortedRows]);
 
+  const launchRiverTrail = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>, startIdx: number): void => {
+      if (!isPlainLeftClick(e) || activeGroup === null || sortedRows.length === 0) return;
+      if (actions.startGraphTrail === undefined) return;
+      e.preventDefault();
+      actions.startGraphTrail({
+        titleHe: activeGroup.titleHe,
+        stops: sortedRows.map((r) => ({
+          maamarId: r.maamarId,
+          segIndex: null,
+          labelHe: `${yearDisplayUi(uiLang, r.yearHe, r.yearNum)} · ${r.headerHe}`,
+        })),
+        currentIndex: Math.max(0, Math.min(sortedRows.length - 1, startIdx)),
+      });
+    },
+    [actions, activeGroup, sortedRows, uiLang],
+  );
+
   if (isLoading) {
     return (
       <div className="loading-state" dir={dir}>
@@ -217,6 +292,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
 
   return (
     <section
+      ref={viewRef}
       className="cross-year-matrix-view"
       data-cross-year-view="1"
       aria-label={dict.riverHeading}
@@ -233,32 +309,17 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         </div>
 
         <div className="cross-year-controls" dir={dir}>
-          <div className="filter-pills" role="tablist" aria-label={dict.riverModeToggleAria}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={displayMode === "river"}
-              data-cross-year-mode="river"
-              className={`pill-filter${displayMode === "river" ? " active" : ""}`}
-              onClick={() => {
-                setDisplayMode("river");
-              }}
-            >
-              {dict.riverModeLabel}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={displayMode === "matrix"}
-              data-cross-year-mode="matrix"
-              className={`pill-filter${displayMode === "matrix" ? " active" : ""}`}
-              onClick={() => {
-                setDisplayMode("matrix");
-              }}
-            >
-              {dict.matrixModeLabel}
-            </button>
-          </div>
+          <button
+            type="button"
+            className={`pill-filter${showFullDetails ? " active" : ""}`}
+            aria-pressed={showFullDetails}
+            data-toggle-full-details="1"
+            onClick={() => {
+              setShowFullDetails((prev) => !prev);
+            }}
+          >
+            {showFullDetails ? dict.riverHideFullDetailsBtn : dict.riverShowFullDetailsBtn}
+          </button>
 
           <button
             type="button"
@@ -293,6 +354,8 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                   onClick={() => {
                     setSelectedGroupId(grp.groupId);
                     setMobileYearKey("");
+                    setHoveredMaamarId(null);
+                    setSelectedMaamarId(null);
                   }}
                 >
                   <span className="cross-year-group-title" dir="rtl">
@@ -333,15 +396,56 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                 </div>
               </div>
 
-              {displayMode === "river" && (
-                <div className="cross-year-river-panel" data-river-panel="1">
+              <div className="cross-year-river-panel" data-river-panel="1">
                   <div className="river-svg-scroll">
                     <svg
                       className="river-timeline-svg"
                       viewBox={`0 0 ${String(RIVER_SVG_W)} ${String(RIVER_SVG_H)}`}
-                      role="img"
+                      role="group"
                       aria-label={dict.riverSvgAria(activeGroup.titleHe)}
                     >
+                      <defs>
+                        <marker
+                          id={`${markerBaseId}-self_ref`}
+                          viewBox="0 0 8 6"
+                          refX="6.5"
+                          refY="3"
+                          markerWidth="6.5"
+                          markerHeight="5"
+                          orient="auto"
+                        >
+                          <path d="M0,0 L8,3 L0,6 Z" className="river-arrow-head is-self_ref" />
+                        </marker>
+                        <marker
+                          id={`${markerBaseId}-cross_year_evolution`}
+                          viewBox="0 0 8 6"
+                          refX="6.5"
+                          refY="3"
+                          markerWidth="6.5"
+                          markerHeight="5"
+                          orient="auto"
+                        >
+                          <path
+                            d="M0,0 L8,3 L0,6 Z"
+                            className="river-arrow-head is-cross_year_evolution"
+                          />
+                        </marker>
+                        <marker
+                          id={`${markerBaseId}-calendar_bridge`}
+                          viewBox="0 0 8 6"
+                          refX="6.5"
+                          refY="3"
+                          markerWidth="6.5"
+                          markerHeight="5"
+                          orient="auto"
+                        >
+                          <path
+                            d="M0,0 L8,3 L0,6 Z"
+                            className="river-arrow-head is-calendar_bridge"
+                          />
+                        </marker>
+                      </defs>
+
                       {/* 3 Historical Era Bands (RTL: Sochatchov right -> Lodz center -> Otwock left) */}
                       <rect
                         x={sochLeft}
@@ -402,22 +506,39 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         className="river-baseline"
                       />
 
-                      {/* Evolution / Calendar Bridge / Explicit Self-Ref curves */}
+                      {/* Evolution / Calendar Bridge / Explicit Self-Ref curves with directional arrowheads */}
                       {activeGroup.edges.map((edge, idx) => {
                         const pFrom = riverPoints.get(edge.fromMaamarId);
                         const pTo = riverPoints.get(edge.toMaamarId);
                         if (pFrom === undefined || pTo === undefined) return null;
-                        const midX = (pFrom.x + pTo.x) / 2;
                         const archDir = edge.kind === "self_ref" ? -1 : 1;
+                        const sameYear = Math.abs(pFrom.x - pTo.x) < 4;
+                        const midX = sameYear ? pFrom.x + archDir * 30 : (pFrom.x + pTo.x) / 2;
                         const archSpan = Math.min(62, 24 + Math.abs(pFrom.x - pTo.x) * 0.14);
-                        const ctrlY = (pFrom.y + pTo.y) / 2 + archDir * archSpan;
-                        const pathD = `M ${String(pFrom.x)} ${String(pFrom.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(pTo.x)} ${String(pTo.y)}`;
+                        const ctrlY = sameYear
+                          ? (pFrom.y + pTo.y) / 2
+                          : (pFrom.y + pTo.y) / 2 + archDir * archSpan;
+                        const { ex, ey } = shortenQuadEnd(
+                          pFrom.x,
+                          pFrom.y,
+                          midX,
+                          ctrlY,
+                          pTo.x,
+                          pTo.y,
+                          9.5,
+                        );
+                        const pathD = `M ${String(pFrom.x)} ${String(pFrom.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(ex)} ${String(ey)}`;
+                        const isEdgeLit =
+                          activeHighlightId !== null &&
+                          (edge.fromMaamarId === activeHighlightId ||
+                            edge.toMaamarId === activeHighlightId);
                         return (
                           <path
                             key={`${edge.id}-${String(idx)}`}
                             d={pathD}
                             fill="none"
-                            className={`river-curve is-${edge.kind}`}
+                            markerEnd={`url(#${markerBaseId}-${edge.kind})`}
+                            className={`river-curve is-${edge.kind}${isEdgeLit ? " is-highlighted" : ""}`}
                             data-river-edge-kind={edge.kind}
                           />
                         );
@@ -431,29 +552,90 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                           const pA = riverPoints.get(row.maamarId);
                           const pB = riverPoints.get(nextRow.maamarId);
                           if (pA === undefined || pB === undefined) return null;
-                          const midX = (pA.x + pB.x) / 2;
-                          const ctrlY = Math.min(pA.y, pB.y) + 26;
+                          const sameYear = Math.abs(pA.x - pB.x) < 4;
+                          const midX = sameYear ? pA.x + 28 : (pA.x + pB.x) / 2;
+                          const ctrlY = sameYear ? (pA.y + pB.y) / 2 : Math.min(pA.y, pB.y) + 26;
+                          const { ex, ey } = shortenQuadEnd(
+                            pA.x,
+                            pA.y,
+                            midX,
+                            ctrlY,
+                            pB.x,
+                            pB.y,
+                            9.5,
+                          );
+                          const isEdgeLit =
+                            activeHighlightId !== null &&
+                            (row.maamarId === activeHighlightId ||
+                              nextRow.maamarId === activeHighlightId);
                           return (
                             <path
                               key={`seq-${row.maamarId}-${nextRow.maamarId}`}
-                              d={`M ${String(pA.x)} ${String(pA.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(pB.x)} ${String(pB.y)}`}
+                              d={`M ${String(pA.x)} ${String(pA.y)} Q ${String(midX)} ${String(ctrlY)}, ${String(ex)} ${String(ey)}`}
                               fill="none"
-                              className="river-curve is-cross_year_evolution"
+                              markerEnd={`url(#${markerBaseId}-cross_year_evolution)`}
+                              className={`river-curve is-cross_year_evolution${isEdgeLit ? " is-highlighted" : ""}`}
                               data-river-edge-kind="cross_year_evolution"
                             />
                           );
                         })}
 
-                      {/* Year nodes */}
+                      {/* Interactive Year nodes */}
                       {sortedRows.map((row) => {
                         const pt = riverPoints.get(row.maamarId);
                         if (pt === undefined) return null;
+                        const isLit = activeHighlightId === row.maamarId;
+                        const isSelected = selectedMaamarId === row.maamarId;
+                        const yrLbl = yearDisplayUi(uiLang, row.yearHe, row.yearNum);
                         return (
-                          <g key={row.maamarId} className="river-node-group">
+                          <g
+                            key={row.maamarId}
+                            className={`river-node-group${isLit ? " is-highlighted" : ""}`}
+                            data-river-node={row.maamarId}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`${yrLbl} — ${row.headerHe}`}
+                            aria-pressed={isSelected}
+                            onMouseEnter={() => {
+                              setHoveredMaamarId(row.maamarId);
+                              scrollToMaamarBox(row.maamarId, "nearest");
+                            }}
+                            onMouseLeave={() => {
+                              setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
+                            }}
+                            onFocus={() => {
+                              setHoveredMaamarId(row.maamarId);
+                            }}
+                            onBlur={() => {
+                              setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
+                            }}
+                            onClick={() => {
+                              setSelectedMaamarId(row.maamarId);
+                              setMobileYearKey(row.maamarId);
+                              scrollToMaamarBox(row.maamarId, "center");
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setSelectedMaamarId(row.maamarId);
+                                setMobileYearKey(row.maamarId);
+                                scrollToMaamarBox(row.maamarId, "center");
+                              }
+                            }}
+                          >
+                            <circle cx={pt.x} cy={pt.y} r={14} className="river-node-hit" />
+                            {isLit && (
+                              <circle
+                                cx={pt.x}
+                                cy={pt.y}
+                                r={10.5}
+                                className={`river-node-ring is-${row.eraBand}`}
+                              />
+                            )}
                             <circle
                               cx={pt.x}
                               cy={pt.y}
-                              r={6.5}
+                              r={isLit ? 7.5 : 6.5}
                               className={`river-node-dot is-${row.eraBand}`}
                             />
                           </g>
@@ -515,7 +697,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
 
                   {/* Interactive RTL chronological node cards below the SVG river */}
                   <div className="river-cards-rail" dir="rtl">
-                    {sortedRows.map((row) => {
+                    {sortedRows.map((row, idx) => {
                       const te = tocById[row.maamarId];
                       const secLbl = sectionTitleUi(
                         uiLang,
@@ -523,12 +705,28 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         te?.section_title_he ?? row.sectionTitleHe,
                       );
                       const yrLbl = yearDisplayUi(uiLang, row.yearHe, row.yearNum);
+                      const isLit = activeHighlightId === row.maamarId;
                       return (
                         <a
                           key={row.maamarId}
                           href={renderMaamarHref(row.maamarId)}
-                          className={`river-stop-card is-${row.eraBand}`}
+                          className={`river-stop-card is-${row.eraBand}${isLit ? " is-river-highlighted" : ""}`}
                           data-river-maamar={row.maamarId}
+                          onMouseEnter={() => {
+                            setHoveredMaamarId(row.maamarId);
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
+                          }}
+                          onFocus={() => {
+                            setHoveredMaamarId(row.maamarId);
+                          }}
+                          onBlur={() => {
+                            setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
+                          }}
+                          onClick={(e) => {
+                            launchRiverTrail(e, idx);
+                          }}
                         >
                           <div className="river-stop-meta" dir={dir}>
                             <strong>{yrLbl}</strong>
@@ -550,9 +748,8 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                     })}
                   </div>
                 </div>
-              )}
 
-              {displayMode === "matrix" && (
+              {showFullDetails && (
                 <div className="cross-year-matrix-panel" data-matrix-panel="1">
                   {/* Desktop Side-by-Side Chronological RTL Columns */}
                   <div className="matrix-desktop-scroll" dir="rtl">
@@ -562,7 +759,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         gridTemplateColumns: `repeat(${String(Math.max(1, sortedRows.length))}, minmax(220px, 1fr))`,
                       }}
                     >
-                      {sortedRows.map((row) => {
+                      {sortedRows.map((row, idx) => {
                         const te = tocById[row.maamarId];
                         const secLbl = sectionTitleUi(
                           uiLang,
@@ -570,11 +767,18 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                           te?.section_title_he ?? row.sectionTitleHe,
                         );
                         const yrLbl = yearDisplayUi(uiLang, row.yearHe, row.yearNum);
+                        const isLit = activeHighlightId === row.maamarId;
                         return (
                           <article
                             key={row.maamarId}
-                            className={`matrix-year-col is-${row.eraBand}`}
+                            className={`matrix-year-col is-${row.eraBand}${isLit ? " is-river-highlighted" : ""}`}
                             data-matrix-col={row.maamarId}
+                            onMouseEnter={() => {
+                              setHoveredMaamarId(row.maamarId);
+                            }}
+                            onMouseLeave={() => {
+                              setHoveredMaamarId((prev) => (prev === row.maamarId ? null : prev));
+                            }}
                           >
                             <header className="matrix-col-head">
                               <div className="matrix-col-year-row" dir={dir}>
@@ -587,6 +791,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                                 className="matrix-col-link"
                                 href={renderMaamarHref(row.maamarId)}
                                 dir="rtl"
+                                onClick={(e) => {
+                                  launchRiverTrail(e, idx);
+                                }}
                               >
                                 {row.headerHe}
                               </a>
@@ -693,6 +900,12 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                             className="matrix-col-link"
                             href={renderMaamarHref(activeMobileRow.maamarId)}
                             dir="rtl"
+                            onClick={(e) => {
+                              const idx = sortedRows.findIndex(
+                                (r) => r.maamarId === activeMobileRow.maamarId,
+                              );
+                              launchRiverTrail(e, idx >= 0 ? idx : 0);
+                            }}
                           >
                             {activeMobileRow.headerHe}
                           </a>

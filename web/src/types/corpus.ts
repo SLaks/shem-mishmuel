@@ -951,6 +951,13 @@ export interface GraphTrailState {
   readonly currentIndex: number;
 }
 
+export interface PinnedPaneLink {
+  readonly id: string;
+  readonly labelHe: string;
+  readonly metaText?: string;
+  readonly href: string;
+}
+
 export interface PinnedStudyPane {
   readonly id: string;
   readonly kind: "citation" | "parallel" | "selfref";
@@ -962,6 +969,8 @@ export interface PinnedStudyPane {
   readonly noteHe?: string;
   readonly externalUrl?: string;
   readonly internalHref?: string;
+  readonly parallelLinks?: readonly PinnedPaneLink[];
+  readonly inSeferLinks?: readonly PinnedPaneLink[];
   readonly collapsed: boolean;
 }
 

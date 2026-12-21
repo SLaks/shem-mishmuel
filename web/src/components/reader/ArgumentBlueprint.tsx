@@ -200,7 +200,7 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
                   />
                 </svg>
                 <span dir={dir}>
-                  {fromLbl} {"->"} {toLbl}
+                  {fromLbl} {uiLang === "en" ? "→" : "←"} {toLbl}
                 </span>
               </button>
             );

@@ -15,11 +15,7 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
-import { LiturgyIcon } from "../common/Icons.tsx";
-import {
-  CrossYearMatrixView,
-  type CrossYearGroupView,
-} from "./CrossYearMatrixView.tsx";
+import { ArrowEndIcon, LiturgyIcon } from "../common/Icons.tsx";
 
 export interface SciteIntentTally {
   readonly intentKey: string;
@@ -72,13 +68,10 @@ export interface ShortestPathBridgeRoute {
 
 export interface GraphExplorerPanelProps {
   readonly uiLang: UiLang;
-  readonly q: string;
   readonly flatTocList: readonly TocEntry[];
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly sciteItems: readonly SciteReverseSourceItem[];
   readonly genealogyRoots: readonly GenealogyTreeNodeView[];
-  readonly crossYearGroups?: readonly CrossYearGroupView[];
-  readonly crossYearLoading?: boolean;
   readonly computeShortestBridges: (
     fromMaamarId: string,
     toMaamarId: string,
@@ -87,22 +80,24 @@ export interface GraphExplorerPanelProps {
 
 export const GraphExplorerPanel = memo(function GraphExplorerPanel({
   uiLang,
-  q,
   flatTocList,
   tocById,
   sciteItems,
   genealogyRoots,
-  crossYearGroups = [],
-  crossYearLoading = false,
   computeShortestBridges,
 }: GraphExplorerPanelProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
 
-  const [mode, setMode] = useState<"scite" | "genealogy" | "bridge" | "river">("scite");
+  const [mode, setMode] = useState<"scite" | "genealogy" | "bridge">("scite");
   const [sciteIntentFilter, setSciteIntentFilter] = useState<string>("all");
   const [sciteLiturgyOnly, setSciteLiturgyOnly] = useState(false);
+  const [hoveredBridgeNodeId, setHoveredBridgeNodeId] = useState<string | null>(null);
+  const [hoveredBridgeEdge, setHoveredBridgeEdge] = useState<{
+    readonly routeId: string;
+    readonly edgeIdx: number;
+  } | null>(null);
 
   const availableSciteIntents = useMemo(() => {
     const map = new Map<string, { readonly labelHe: string; readonly labelEn: string; count: number }>();
@@ -231,7 +226,6 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             ["scite", dict.graphModeScite],
             ["genealogy", dict.graphModeGenealogy],
             ["bridge", dict.graphModeBridge],
-            ["river", dict.subtabRiver],
           ] as const
         ).map(([id, lbl]) => (
           <button
@@ -464,7 +458,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                         dir={dir}
                         onClick={() => {
                           actions.startGraphTrail?.({
-                            titleHe: `${tocById[effectiveFrom]?.header_he ?? effectiveFrom} -> ${tocById[effectiveTo]?.header_he ?? effectiveTo}`,
+                            titleHe: `${tocById[effectiveFrom]?.header_he ?? effectiveFrom}${uiLang === "en" ? " → " : " ← "}${tocById[effectiveTo]?.header_he ?? effectiveTo}`,
                             stops: maamarStops,
                             currentIndex: 0,
                           });
@@ -475,39 +469,68 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                     )}
                   </div>
 
-                  <div className="bridge-hops-flow" dir="rtl">
-                    {route.hops.map((hop, hIdx) => (
-                      <div key={`${route.pathId}-${hop.nodeId}-${String(hIdx)}`} className="bridge-hop-cell">
-                        {hIdx > 0 && (
-                          <span className="bridge-hop-arrow" aria-hidden="true">
-                            {"<-"}
-                          </span>
-                        )}
-                        <div className="triad-tier-box" dir="rtl">
-                          <div className="chip-meta-en">{hop.kindLabelHe}</div>
-                          <strong>{hop.labelHe}</strong>
-                          {hop.edgeToNextHe !== undefined && hop.edgeToNextHe !== "" && (
-                            <div className="text-muted-sm">{hop.edgeToNextHe}</div>
+                  <div className="bridge-hops-flow" dir={dir}>
+                    {route.hops.map((hop, hIdx) => {
+                      const isNodeLit = hoveredBridgeNodeId === hop.nodeId;
+                      const isEdgeLit =
+                        hoveredBridgeEdge !== null &&
+                        hoveredBridgeEdge.routeId === route.pathId &&
+                        hoveredBridgeEdge.edgeIdx === hIdx;
+                      const isEdgeEndpoint =
+                        hoveredBridgeEdge !== null &&
+                        hoveredBridgeEdge.routeId === route.pathId &&
+                        (hoveredBridgeEdge.edgeIdx === hIdx ||
+                          hoveredBridgeEdge.edgeIdx - 1 === hIdx);
+                      return (
+                        <div key={`${route.pathId}-${hop.nodeId}-${String(hIdx)}`} className="bridge-hop-cell">
+                          {hIdx > 0 && (
+                            <span
+                              className={`bridge-hop-arrow${isEdgeLit ? " is-edge-highlighted" : ""}`}
+                              data-bridge-edge={`${route.pathId}:${String(hIdx)}`}
+                              aria-hidden="true"
+                              onMouseEnter={() => {
+                                setHoveredBridgeEdge({ routeId: route.pathId, edgeIdx: hIdx });
+                              }}
+                              onMouseLeave={() => {
+                                setHoveredBridgeEdge(null);
+                              }}
+                            >
+                              <ArrowEndIcon size={16} />
+                            </span>
                           )}
+                          <div
+                            className={`triad-tier-box bridge-hop-node${isNodeLit ? " is-node-highlighted" : ""}${isEdgeEndpoint ? " is-edge-endpoint" : ""}`}
+                            data-bridge-node-id={hop.nodeId}
+                            dir="rtl"
+                            onMouseEnter={() => {
+                              setHoveredBridgeNodeId(hop.nodeId);
+                            }}
+                            onMouseLeave={() => {
+                              setHoveredBridgeNodeId((prev) =>
+                                prev === hop.nodeId ? null : prev,
+                              );
+                            }}
+                          >
+                            <div className="bridge-hop-meta-row" dir={dir}>
+                              <span className="bridge-hop-step-num" dir="ltr">
+                                {String(hIdx + 1)}
+                              </span>
+                              <span className="chip-meta-en">{hop.kindLabelHe}</span>
+                            </div>
+                            <strong>{hop.labelHe}</strong>
+                            {hop.edgeToNextHe !== undefined && hop.edgeToNextHe !== "" && (
+                              <div className="text-muted-sm">{hop.edgeToNextHe}</div>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               );
             })
           )}
         </div>
-      )}
-
-      {mode === "river" && (
-        <CrossYearMatrixView
-          uiLang={uiLang}
-          groups={crossYearGroups}
-          tocById={tocById}
-          isLoading={crossYearLoading}
-          q={q}
-        />
       )}
     </section>
   );

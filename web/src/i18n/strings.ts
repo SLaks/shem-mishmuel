@@ -510,10 +510,12 @@ export interface UiStrings {
   readonly subtabRiver: string;
   readonly riverHeading: string;
   readonly riverSubtitle: string;
-  readonly riverModeToggleAria: string;
-  readonly riverModeLabel: string;
-  readonly matrixModeLabel: string;
+  readonly riverShowFullDetailsBtn: string;
+  readonly riverHideFullDetailsBtn: string;
   readonly riverBridgesOnlyBtn: string;
+  readonly topicsCollapseAllBtn: string;
+  readonly topicsExpandAllBtn: string;
+  readonly conceptsIndexHeading: string;
   readonly riverCalendarBridgeTag: string;
   readonly riverYearsUnit: string;
   readonly riverEraSochatchov: string;
@@ -1114,10 +1116,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverHeading: "נהר השנים ומטריצת ההשוואה (עת״ר–תרפ״ו)",
     riverSubtitle:
       "התפתחות מאמרי שם משמואל על אותו מקור וקושיא לאורך תקופות סוכטשוב, לודז׳ במלחמה ואוטבוצק, כולל גשרי פרשה ומועד",
-    riverModeToggleAria: "תצוגת נהר השנים או מטריצה",
-    riverModeLabel: "נהר השנים (ציר זמן)",
-    matrixModeLabel: "מטריצה השוואתית",
+    riverShowFullDetailsBtn: "הצג פרטים מלאים",
+    riverHideFullDetailsBtn: "הסתר פרטים מלאים",
     riverBridgesOnlyBtn: "גשרי פרשה ומועד בלבד",
+    topicsCollapseAllBtn: "כווץ הכל",
+    topicsExpandAllBtn: "הרחב הכל",
+    conceptsIndexHeading: "מושגים ונושאים",
     riverCalendarBridgeTag: "גשר פרשה–מועד",
     riverYearsUnit: "שנים",
     riverEraSochatchov: "סוכטשוב (עת״ר–תער״ד)",
@@ -1751,10 +1755,12 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     riverHeading: "Cross-Year River & Comparative Matrix (5670–5686)",
     riverSubtitle:
       "Track how Shem MiShmuel revisits the same opening source and question across pre-WWI Sochatchov, wartime Łódź, and post-war Otwock, including Parsha–Moed bridges",
-    riverModeToggleAria: "Cross-Year River or Matrix view",
-    riverModeLabel: "Chronological River",
-    matrixModeLabel: "Comparative Matrix",
+    riverShowFullDetailsBtn: "Show Full Details",
+    riverHideFullDetailsBtn: "Hide Full Details",
     riverBridgesOnlyBtn: "Parsha ↔ Moed Bridges Only",
+    topicsCollapseAllBtn: "Collapse All",
+    topicsExpandAllBtn: "Expand All",
+    conceptsIndexHeading: "Concepts & Topics",
     riverCalendarBridgeTag: "Parsha ↔ Moed Bridge",
     riverYearsUnit: "years",
     riverEraSochatchov: "Sochatchov (5670–5674)",
@@ -2076,8 +2082,23 @@ export function getUiDir(lang: UiLang): "ltr" | "rtl" {
   return lang === "en" ? "ltr" : "rtl";
 }
 
+function humanizeSlug(slug: string): string {
+  const cleaned = slug.replace(/[-_]+/g, " ").trim();
+  if (cleaned === "") return "";
+  return cleaned.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
 export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string): string {
-  return lang === "en" ? SECTION_LABELS_EN[secId] || fallbackHe : fallbackHe;
+  if (lang === "en") {
+    const mapped = SECTION_LABELS_EN[secId];
+    if (mapped !== undefined && mapped !== "") return mapped;
+    if (fallbackHe !== "") return fallbackHe;
+    return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;
+  }
+  if (fallbackHe !== "") return fallbackHe;
+  const enMapped = SECTION_LABELS_EN[secId];
+  if (enMapped !== undefined && enMapped !== "") return enMapped;
+  return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;
 }
 
 export function eraLabelUi(lang: UiLang, eraCode: string, fallbackHe: string): string {

@@ -28,8 +28,18 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(riverView.locator(".river-stop-card").first()).toBeVisible();
     expect(requestedMaamarShards).toHaveLength(0);
 
-    // Switch to Matrix mode -> side-by-side chronological RTL columns
-    await riverView.getByRole("tab", { name: "מטריצה השוואתית" }).click();
+    // River is always visible, has directional arrowheads, and supports node hover/click highlight + guided trail
+    await expect(riverView.locator(".river-curve[marker-end]").first()).toBeVisible();
+    const firstNode = riverView.locator("[data-river-node]").first();
+    const firstNodeId = await firstNode.getAttribute("data-river-node");
+    await firstNode.hover();
+    await expect(
+      riverView.locator(`.river-stop-card[data-river-maamar="${firstNodeId}"]`),
+    ).toHaveClass(/is-river-highlighted/);
+
+    // Show full details toggle reveals the Comparative Matrix BELOW the always-visible River
+    await riverView.locator('[data-toggle-full-details="1"]').click();
+    await expect(riverView.locator('[data-river-panel="1"]')).toBeVisible();
     const matrixPanel = riverView.locator('[data-matrix-panel="1"]');
     await expect(matrixPanel).toBeVisible();
     const cols = matrixPanel.locator(".matrix-desktop-scroll [data-matrix-col]");
@@ -48,12 +58,14 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(mobileSwitcher.getByRole("tabpanel")).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    // GraphExplorerPanel also exposes the "נהר השנים" tab alongside Scite / Genealogy / Bridge
+    // Opening a source from the Cross-Year River launches the guided trail bar
+    await riverView.locator(".river-stop-card").first().click();
+    await expect(page.locator("#graph-trail-bar")).toBeVisible();
+    await page.locator("#graph-trail-bar").getByRole("button", { name: "סיום מסלול" }).click();
+
+    // GraphExplorerPanel does NOT duplicate the "נהר השנים" tab
     await page.goto("/topics/graph");
-    const graphRiverTab = page.getByRole("tab", { name: "נהר השנים" });
-    await expect(graphRiverTab).toBeVisible();
-    await graphRiverTab.click();
-    await expect(page.locator('[data-cross-year-view="1"]')).toBeVisible();
+    await expect(page.locator('.graph-explorer-panel [role="tab"]', { hasText: "נהר השנים" })).toHaveCount(0);
 
     // SeferReader surfaces subtle header badge "עוד שנים על מקור זה (N)" jumping to focused cross-year group
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
@@ -233,5 +245,57 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await page.getByRole("link", { name: /מקור וציון/ }).click();
     await expect(page).toHaveURL(/lens=2/);
     await expect(implicitSup).toBeHidden();
+  });
+
+  test("7. UI Polish: Collapsible /topics sections, clickable tag filters, EN arrow direction, parsha casing, and non-clickable cursor scoping", async ({
+    page,
+  }) => {
+    // Collapsible sections & Collapse All in /topics/questions
+    await page.goto("/topics/questions");
+    const collapseAllBtn = page.locator('[data-topics-collapse-all="1"]');
+    await expect(collapseAllBtn).toBeVisible();
+    await collapseAllBtn.click();
+    await expect(collapseAllBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-topics-section-toggle="kushya-matrix"]')).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await collapseAllBtn.click();
+    await expect(page.locator('[data-topics-section-toggle="kushya-matrix"]')).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+
+    // Clickable tags in /topics/meshalim
+    await page.goto("/topics/meshalim");
+    const firstTag = page.locator("[data-mashal-tag-filter]").first();
+    await expect(firstTag).toBeVisible();
+    await firstTag.click();
+    await expect(firstTag).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/[?&]q=/);
+    await firstTag.click();
+    await expect(firstTag).toHaveAttribute("aria-pressed", "false");
+
+    // /topics/expounders has no raw lowercase "vayeshev" in card metadata
+    await page.goto("/topics/expounders");
+    await expect(page.locator(".index-card .chip-meta-en").first()).toBeVisible();
+    const firstMetaText = await page.locator(".index-card .chip-meta-en").first().innerText();
+    expect(firstMetaText).not.toMatch(/\bvayeshev\b/);
+
+    // /topics/lineage directional SVG arrows are unmirrored in English LTR chrome
+    await page.goto("/topics/lineage");
+    await expect(page.locator(".triad-flow").first()).toBeVisible();
+    await page.keyboard.press("l");
+    await expect(page.locator(".triad-flow").first()).toHaveAttribute("dir", "ltr");
+    const lineageArrow = page.locator(".triad-arrow svg.icon-directional").first();
+    await expect(lineageArrow).toBeVisible();
+    await expect(lineageArrow).toHaveCSS("transform", "none");
+    await page.keyboard.press("l");
+
+    // /themes non-clickable kushya-card does NOT wear cursor:pointer
+    await page.goto("/themes");
+    const themeQuestion = page.locator(".theme-constellation-card .kushya-card").first();
+    await expect(themeQuestion).toBeVisible();
+    expect(await themeQuestion.evaluate((el) => getComputedStyle(el).cursor)).not.toBe("pointer");
   });
 });

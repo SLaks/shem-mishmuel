@@ -2,7 +2,7 @@ import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
-import { CloseIcon, ColumnsIcon, ExternalLinkIcon } from "../common/Icons.tsx";
+import { CloseIcon, CollapsePanelIcon, ExternalLinkIcon, InSeferIcon, ParallelsIcon } from "../common/Icons.tsx";
 
 export const SlidingPaneStack = memo(function SlidingPaneStack(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -59,7 +59,7 @@ export const SlidingPaneStack = memo(function SlidingPaneStack(): ReactNode {
                   aria-label={dict.collapsePaneBtn}
                   onClick={() => actions.toggleCollapseStudyPane?.(pane.id)}
                 >
-                  <ColumnsIcon size={13} />
+                  <CollapsePanelIcon size={14} />
                 </button>
                 <button
                   type="button"
@@ -77,6 +77,50 @@ export const SlidingPaneStack = memo(function SlidingPaneStack(): ReactNode {
               <div className="sliding-pane-excerpt">{pane.excerptHe}</div>
               {pane.noteHe !== undefined && pane.noteHe !== "" && (
                 <div className="sliding-pane-note">{pane.noteHe}</div>
+              )}
+              {(pane.parallelLinks?.length ?? 0) > 0 && (
+                <details className="sliding-pane-links-group" dir={dir}>
+                  <summary>
+                    <ParallelsIcon size={12} />
+                    <span>{dict.slipTabParallels(pane.parallelLinks?.length ?? 0)}</span>
+                  </summary>
+                  <ul className="sliding-pane-links-list">
+                    {(pane.parallelLinks ?? []).map((lk) => (
+                      <li key={lk.id}>
+                        <a className="sliding-pane-link" href={lk.href} dir="rtl">
+                          <span>{lk.labelHe}</span>
+                          {lk.metaText !== undefined && lk.metaText !== "" && (
+                            <span className="sliding-pane-link-meta" dir={dir}>
+                              {lk.metaText}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {(pane.inSeferLinks?.length ?? 0) > 0 && (
+                <details className="sliding-pane-links-group" dir={dir}>
+                  <summary>
+                    <InSeferIcon size={12} />
+                    <span>{dict.slipTabInSefer(pane.inSeferLinks?.length ?? 0)}</span>
+                  </summary>
+                  <ul className="sliding-pane-links-list">
+                    {(pane.inSeferLinks ?? []).map((lk) => (
+                      <li key={lk.id}>
+                        <a className="sliding-pane-link" href={lk.href} dir="rtl">
+                          <span>{lk.labelHe}</span>
+                          {lk.metaText !== undefined && lk.metaText !== "" && (
+                            <span className="sliding-pane-link-meta" dir={dir}>
+                              {lk.metaText}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
             </div>
 

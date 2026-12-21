@@ -63,6 +63,7 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
 
     // Source names and ToC year names stay in Hebrew even when UI language is English
     const toc = page.getByRole("complementary", { name: "Table of Contents" });
+    await toc.locator(".toc-section-header").first().click();
     await expect(toc.getByText('Year תער"א').first()).toBeVisible();
     await expect(toc.getByText("Year 5671")).toHaveCount(0);
 

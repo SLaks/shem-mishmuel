@@ -196,7 +196,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
   const tocQuery = useAppSelector((s) => s.tocQuery);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
   const continueReading = useAppSelector((s) => s.continueReading);
-  const collapsedTocGroups = useAppSelector((s) => s.collapsedTocGroups);
+  const expandedTocGroups = useAppSelector((s) => s.expandedTocGroups);
   const studyRevision = useAppSelector((s) => s.studyRevision);
   const actionsReady = useAppSelector((s) => s.actionsReady);
 
@@ -249,7 +249,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
 
   useLayoutEffect(() => {
     syncStickyOffsets();
-  }, [syncStickyOffsets, toc, tocAxis, q, collapsedTocGroups, uiLang]);
+  }, [syncStickyOffsets, toc, tocAxis, q, expandedTocGroups, uiLang]);
 
   useEffect(() => {
     const container = treeRef.current;
@@ -442,7 +442,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
       return (
         <>
           {parshaGroups.map((sec) => {
-            const secCollapsed = !isSearchActive && collapsedTocGroups.has(sec.secKey);
+            const secCollapsed = !isSearchActive && !expandedTocGroups.has(sec.secKey);
             return (
               <section
                 key={sec.secKey}
@@ -469,7 +469,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
                 <div className="toc-section-body" hidden={secCollapsed}>
                   {sec.years.map((yr) => {
                     const yrCollapsed =
-                      !isSearchActive && collapsedTocGroups.has(yr.yrKey);
+                      !isSearchActive && !expandedTocGroups.has(yr.yrKey);
                     return (
                       <div
                         key={yr.yrKey}
@@ -549,7 +549,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
         );
       }
       return chronYearGroups.map((yr) => {
-        const secCollapsed = !isSearchActive && collapsedTocGroups.has(yr.secKey);
+        const secCollapsed = !isSearchActive && !expandedTocGroups.has(yr.secKey);
         return (
           <section
             key={yr.secKey}
@@ -624,7 +624,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
         );
       }
       return occasionGroups.map((bucket) => {
-        const secCollapsed = !isSearchActive && collapsedTocGroups.has(bucket.secKey);
+        const secCollapsed = !isSearchActive && !expandedTocGroups.has(bucket.secKey);
         const enMeta = OCCASION_BUCKET_LABELS_EN[bucket.bucketId];
         const title =
           uiLang === "en" && enMeta !== undefined ? enMeta.label : bucket.labelHe;
@@ -699,7 +699,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
     }
 
     const allKey = "all:headers";
-    const allCollapsed = !isSearchActive && collapsedTocGroups.has(allKey);
+    const allCollapsed = !isSearchActive && !expandedTocGroups.has(allKey);
 
     return (
       <section

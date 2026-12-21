@@ -18,21 +18,26 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
    - Never call `queryClient.getQueryData()` inside a component render body (it creates no reactive subscription); restrict it to imperative handlers/mutation callbacks and use `useQuery` with `select` for derived reactive UI state.
    - Express dependent queries declaratively via `queryKey` + `enabled` rather than imperatively calling `ensureQueryData` inside another `queryFn`.
 
-2. **BiDi & Directionality Isolation (`:dir(rtl)`, Never Descendant `[dir="rtl"]`)**
+2. **BiDi, Directionality Isolation & Arrows (`:dir(rtl)`, Never Hardcoded Arrows)**
    - `<html lang="he" dir="rtl">` stays `dir="rtl"` even when the UI switches to English (`data-ui-lang="en"`), while English containers set `dir="ltr"` locally.
    - **Never** write descendant CSS selectors such as `[dir="rtl"] .icon-directional` or `[dir="rtl"] .foo` to mirror chevrons, arrows, or directional layout: they match elements inside nested `dir="ltr"` subtrees and flip English `Prev`/`Next` arrows backwards (`> Prev` / `Next <`).
    - Always use the CSS `:dir(rtl)` pseudo-class (for example `.icon-directional:dir(rtl) { transform: scaleX(-1); }`) so directionality follows the element's nearest resolved `dir` ancestor.
+   - **Never** hardcode directional arrow characters (`←`, `→`, `<-`, `->`) in JSX/TSX or force `dir="rtl"` on horizontal flow containers (such as lineage triads or shortest-path bridges) that render inside English `dir="ltr"` chrome. Use `<ArrowEndIcon />` (SVG with `.icon-directional`, mirrored automatically by `:dir(rtl)`) or explicit `uiLang === "en" ? "→" : "←"` for inline text, and **never** render ASCII arrows (`->`, `<-`) in user-facing UI.
    - Keep Hebrew source titles, citations, excerpts, and *biur* text explicitly marked `dir="rtl"` when rendered inside English `dir="ltr"` chrome, and isolate inline LTR numbers/refs cleanly.
    - Prefer flow-relative CSS logical properties (`margin-inline-start`, `padding-inline`, `inset-inline-start`, `text-align: start`) over physical `left`/`right` declarations so `:dir(rtl)` overrides are reserved for directional icons/chevrons.
    - Use `dir="auto"` / `unicode-bidi: plaintext` (or `<bdi>`) on mixed-direction dynamic text fragments whose language is not statically known.
 
-3. **Multi-Slice Citation Spans & Full-Span Highlighting**
+3. **Interactive Affordances & Display Labels (Zero Fake Clickability, Zero Raw Slugs)**
+   - **Never** put `cursor: pointer` or interactive hover affordances (hover background, border-color shift, underline) on a base CSS class shared with non-clickable elements (`<div>`, `<span>`, `<section>`), such as `.kushya-card` rendered by `LabeledHebrewCard` in `ThemesView` or `.heara-item` stats rows in `ProvenanceModal`. Always scope `cursor: pointer` and `:hover` rules to actually interactive selectors (`a.foo, button.foo, .foo[role="button"], .foo[data-cit-id]`).
+   - **Never** render raw lowercase internal slug IDs (`parsha_id`, `section_id`, `maamar_id` such as `vayeshev`) in user-facing UI. Always route section/parsha labels through `sectionTitleUi()` (which maps `SECTION_LABELS_EN` and falls back to Title Case instead of raw lowercase slugs).
+
+4. **Multi-Slice Citation Spans & Full-Span Highlighting**
    - `buildAnnotatedMakorNodes()` (`web/src/reader/makorSegments.ts`) performs an atomic boundary sweep: a single citation or self-ref often emits **multiple sibling** `<a class="cit-phrase">` slices (split by nested `.rt-abbr`, `.term-gloss`, `.text-typo`, `punct_edits`, or overlapping citations where `data-cit-id` holds the innermost citation while `data-cit-ids` holds every overlapping ID).
    - **Never** add `.cit-active` or `.cit-hover` only to the clicked `anchorEl`. Always sweep every `.cit-phrase` whose `data-cit-ids` (falling back to `data-cit-id`) includes the target `citation_id`, plus matching `.cit-sup[data-cit-id=...]`, `.self-ref-link[data-selfref-id=...]`, and `.ayen-od-link[data-par-id=...]`.
    - Use `getLastLineAnchorRect()` for below-span popup anchoring so multi-line phrases position cleanly.
    - Always project raw character offsets (`char_start`, `char_end`) into `source_nikud` using `buildRawToPointedMap()` so *maqaf* (`U+05BE`) and diacritic codepoints never drift.
 
-4. **Stacked Nested Footnotes & Progressive Citation Slip UX**
+5. **Stacked Nested Footnotes & Progressive Citation Slip UX**
    - Keep Layer 1 of `CitationSlip.tsx` focused on source ref, `VerificationSeal`, primary external action, and excerpt; keep metadata/witnesses/expounders/parallels/In Sefer/verification in Layer-2 `role="tablist"` tabs directly above the `role="tabpanel"`.
    - When a user clicks a nested footnote link from inside an open slip (`ChainChips`, header `chainCrumb`, or `Parallels` tab), **stack** the newest slip above previous context slips inside the single `#citation-slip` wrapper instead of replacing context:
      - Check plain left-click (`button === 0 && !ctrlKey && !metaKey && !shiftKey && !altKey`) before pushing.
@@ -42,7 +47,7 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
      - Keep `id="citation-slip"` on the outer stack container so outside-click dismissal ignores clicks inside any stacked card.
      - Register `popNestedSlipIfAny()` in `popoverStore.ts` so `Escape` and the top card's Close button pop one level back to context before closing the whole stack.
 
-5. **React 19, TypeScript Strictness & Text-Selection Survival**
+6. **React 19, TypeScript Strictness & Text-Selection Survival**
    - Never call `setState` synchronously in `useEffect` or read/write refs during render; derive keyed tab and stack views directly during render (matching `tabStates` and `stackState` in `CitationSlip.tsx`).
    - Isolate hover, preview, popover, and selection-toolbar state inside `web/src/reader/popoverStore.ts` (`useSyncExternalStore`) so `SeferReader`, `SegmentCard`, and `SegmentMakor` never re-render on pointer hover, drawer transitions, or selection changes.
    - Zero `innerHTML` / `dangerouslySetInnerHTML` in React components (enforced by ESLint).
@@ -50,7 +55,7 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
    - Keep `subscribe` and `getSnapshot` callbacks passed to `useSyncExternalStore` module-scoped or memoized to avoid re-subscription loops.
    - Use `useEffectEvent` (React 19.2+) for non-reactive callbacks read inside Effects instead of ref workarounds, and never pass Effect Events to child components or call them during render. Consider `<Activity mode="visible" | "hidden">` when hiding tabs/drawers that should preserve state/scroll while pausing effects.
 
-6. **Verification, Testing & Pre-Commit Workflow**
+7. **Verification, Testing & Pre-Commit Workflow**
    - Add unit tests under `tests/js/*.test.ts` (run with `node --test`) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts` (reusing `tests/js/fixtures/sampleMaamar.ts` where appropriate).
    - **Hermetic TS Unit Tests (Zero Live `data/` Reads, ESLint-Enforced)**: Never import `node:fs` / `fs` or read `data/maamarim/**` / `data/indexes/**` from `tests/js/**/*.test.ts`, and never assert exact counts or coverage floors against live corpus shards (such as `kushyaTethers.length === 2` or `primaryQuoted >= 1700`). Put cross-language structural smoke checks against live `data/` exclusively in `tests/js/*.contract.ts` (run via `npm run test:contract` only when `schema/`, `web/src/lib/`, `web/src/reader/makorSegments.ts`, `web/src/types/corpus.ts`, or `web/citation-highlight.js` changes), and rely on `scripts/validate_data.py` for data-only fixes.
    - Add live-UI Playwright coverage under `tests/ui/*.spec.js` using user-facing ARIA roles, labels, visible text, URLs, and computed styles:

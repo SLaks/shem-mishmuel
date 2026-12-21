@@ -200,8 +200,10 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
-    // ToC time/difficulty pill
+    // ToC time/difficulty pill (expand first section & year since ToC defaults to collapsed)
     const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await toc.locator(".toc-section-header").first().click();
+    await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
     await expect(toc.locator(".toc-time-pill").first()).toBeVisible();
 
     // MiniOutline heat-bars & Argument Blueprint

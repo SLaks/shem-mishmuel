@@ -53,6 +53,7 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
+import { ArrowEndIcon } from "../common/Icons.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
 import {
   CrossYearMatrixView,
@@ -192,7 +193,106 @@ interface SingleQuestionItem {
   readonly href: string;
 }
 
-interface TopicsConceptsTabProps {
+const SUBTAB_SECTION_IDS: Readonly<Record<TopicSubtab, readonly string[]>> = {
+  concepts: ["concepts"],
+  questions: ["kushya-matrix", "kushya-single"],
+  bridges: ["halacha-bridges", "rare-pairs"],
+  meshalim: ["meshalim"],
+  lineage: ["lineage"],
+  expounders: ["expounders"],
+  motifs: ["motifs"],
+  graph: ["graph-explorer"],
+  river: ["river"],
+};
+
+function TopicSectionChevron({ collapsed }: { readonly collapsed: boolean }): ReactNode {
+  return (
+    <svg
+      className={`topics-section-chevron${collapsed ? " is-collapsed" : ""}`}
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 6l4 4 4-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+interface CollapsibleTopicSectionProps {
+  readonly id: string;
+  readonly heading: string;
+  readonly dir: "ltr" | "rtl";
+  readonly collapsed: boolean;
+  readonly onToggle: (id: string) => void;
+  readonly marginTop?: string;
+  readonly children: ReactNode;
+}
+
+function CollapsibleTopicSection({
+  id,
+  heading,
+  dir,
+  collapsed,
+  onToggle,
+  marginTop,
+  children,
+}: CollapsibleTopicSectionProps): ReactNode {
+  return (
+    <section
+      className={`topics-collapsible-section${collapsed ? " is-collapsed" : ""}`}
+      data-topics-section={id}
+      style={marginTop !== undefined ? { marginTop } : undefined}
+    >
+      <h3 className="graph-section-heading topics-section-heading-wrap" dir={dir}>
+        <button
+          type="button"
+          className="topics-section-toggle"
+          aria-expanded={!collapsed}
+          data-topics-section-toggle={id}
+          dir={dir}
+          onClick={() => {
+            onToggle(id);
+          }}
+        >
+          <TopicSectionChevron collapsed={collapsed} />
+          <span>{heading}</span>
+        </button>
+      </h3>
+      <div className="topics-section-body" hidden={collapsed}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function formatOccSectionLabel(
+  uiLang: UiLang,
+  tocEntry: TocEntry | undefined,
+  parshaId: string | undefined,
+  maamarId: string,
+): string {
+  const secId = tocEntry?.section_id ?? parshaId ?? "";
+  const secHe = tocEntry?.section_title_he ?? "";
+  if (secId !== "" || secHe !== "") {
+    return sectionTitleUi(uiLang, secId, secHe);
+  }
+  return sectionTitleUi(uiLang, maamarId, "");
+}
+
+interface SectionCollapseProps {
+  readonly collapsedSections: ReadonlySet<string>;
+  readonly onToggleSection: (id: string) => void;
+}
+
+interface TopicsConceptsTabProps extends SectionCollapseProps {
   readonly topics: TopicsDocument | null;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
@@ -206,9 +306,12 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
   uiLang,
   q,
   actions,
+  collapsedSections,
+  onToggleSection,
 }: TopicsConceptsTabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+  const [activeFacetId, setActiveFacetId] = useState<string | null>(null);
 
   const facetsById = useMemo<Readonly<Record<string, TopicFacet>>>(() => {
     const map: Record<string, TopicFacet> = {};
@@ -218,20 +321,22 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
 
   const filtered = useMemo<readonly TopicItem[]>(() => {
     if (topics === null) return [];
-    if (q === "") return topics.topics;
-    return topics.topics.filter((top) =>
-      matchesQuery(
+    return topics.topics.filter((top) => {
+      if (activeFacetId !== null && top.facet_id !== activeFacetId) return false;
+      if (q === "") return true;
+      return matchesQuery(
         [
           top.term_he,
           ...(top.aliases_he ?? []),
           top.glossary_definition_he,
           FACET_LABELS_EN[top.facet_id] ?? "",
+          facetsById[top.facet_id]?.label_he ?? "",
         ],
         q,
         { domain: "topic" },
-      ),
-    );
-  }, [topics, q]);
+      );
+    });
+  }, [activeFacetId, facetsById, topics, q]);
 
   if (topics === null) {
     return (
@@ -250,76 +355,87 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
   }
 
   return (
-    <ProgressiveBatchList
-      key={q}
-      items={filtered}
-      uiLang={uiLang}
-      renderItem={(top) => {
-        const facet = facetsById[top.facet_id];
-        const facetText =
-          uiLang === "en"
-            ? FACET_LABELS_EN[top.facet_id] ?? facet?.label_he ?? ""
-            : facet?.label_he ?? "";
+    <CollapsibleTopicSection
+      id="concepts"
+      heading={`${dict.conceptsIndexHeading} (${String(filtered.length)})`}
+      dir={dir}
+      collapsed={collapsedSections.has("concepts")}
+      onToggle={onToggleSection}
+    >
+      <ProgressiveBatchList
+        key={`${q}\0${activeFacetId ?? ""}`}
+        items={filtered}
+        uiLang={uiLang}
+        renderItem={(top) => {
+          const facet = facetsById[top.facet_id];
+          const facetText =
+            uiLang === "en"
+              ? FACET_LABELS_EN[top.facet_id] ?? facet?.label_he ?? ""
+              : facet?.label_he ?? "";
+          const isFacetActive = activeFacetId === top.facet_id;
 
-        return (
-          <div key={top.topic_id} className="index-card">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.6rem",
-                flexWrap: "wrap",
-                marginBottom: "0.35rem",
-              }}
-            >
-              <h3 dir="rtl">{top.term_he}</h3>
-              {facetText !== "" && (
-                <span className="occ-chip era" dir={dir}>
-                  {facetText}
-                </span>
-              )}
-            </div>
-            <p className="glossary-def" dir="rtl">
-              {top.glossary_definition_he}
-            </p>
-            <div className="locus-chips">
-              {top.occurrences.map((occ, idx) => {
-                const te = tocById[occ.maamar_id];
-                const secLbl =
-                  te !== undefined
-                    ? sectionTitleUi(
-                        uiLang,
-                        te.section_id ?? "",
-                        te.section_title_he ?? "",
-                      )
-                    : occ.maamar_id;
-                const yrLbl =
-                  te !== undefined
-                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : "";
-                const href =
-                  actions.buildMaamarUrl?.(occ.maamar_id, {
-                    seg: occ.seg_indices[0] ?? null,
-                  }) ?? `/maamar/${occ.maamar_id}`;
-                return (
-                  <a
-                    key={`${top.topic_id}-${occ.maamar_id}-${String(idx)}`}
-                    className="locus-chip"
-                    href={href}
+          return (
+            <div key={top.topic_id} className="index-card">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  flexWrap: "wrap",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                <h3 dir="rtl">{top.term_he}</h3>
+                {facetText !== "" && (
+                  <button
+                    type="button"
+                    className={`occ-chip era filter-chip-btn${isFacetActive ? " active" : ""}`}
+                    aria-pressed={isFacetActive}
+                    data-topic-facet-filter={top.facet_id}
+                    dir={dir}
+                    onClick={() => {
+                      setActiveFacetId((prev) => (prev === top.facet_id ? null : top.facet_id));
+                    }}
                   >
-                    <div className="chip-meta-en" dir={dir}>
-                      {te !== undefined ? `${secLbl} · ${yrLbl}` : occ.maamar_id}
-                    </div>
-                    <div dir="rtl">{occ.angle_summary_he ?? ""}</div>
-                  </a>
-                );
-              })}
+                    {facetText}
+                  </button>
+                )}
+              </div>
+              <p className="glossary-def" dir="rtl">
+                {top.glossary_definition_he}
+              </p>
+              <div className="locus-chips">
+                {top.occurrences.map((occ, idx) => {
+                  const te = tocById[occ.maamar_id];
+                  const secLbl = formatOccSectionLabel(uiLang, te, undefined, occ.maamar_id);
+                  const yrLbl =
+                    te !== undefined
+                      ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                      : "";
+                  const href =
+                    actions.buildMaamarUrl?.(occ.maamar_id, {
+                      seg: occ.seg_indices[0] ?? null,
+                    }) ?? `/maamar/${occ.maamar_id}`;
+                  return (
+                    <a
+                      key={`${top.topic_id}-${occ.maamar_id}-${String(idx)}`}
+                      className="locus-chip"
+                      href={href}
+                    >
+                      <div className="chip-meta-en" dir={dir}>
+                        {yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl}
+                      </div>
+                      <div dir="rtl">{occ.angle_summary_he ?? ""}</div>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        );
-      }}
-    />
+          );
+        }}
+      />
+    </CollapsibleTopicSection>
   );
 });
 
@@ -350,7 +466,7 @@ interface KushyaIndexPayload {
   readonly items?: readonly KushyaIndexQuestionRecord[];
 }
 
-interface TopicsQuestionsTabProps {
+interface TopicsQuestionsTabProps extends SectionCollapseProps {
   readonly graph: GraphDocument | null;
   readonly kushyaIndexPath: string;
   readonly tocById: Readonly<Record<string, TocEntry>>;
@@ -366,10 +482,13 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
   uiLang,
   q,
   actions,
+  collapsedSections,
+  onToggleSection,
 }: TopicsQuestionsTabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const hasKushyaShard = hasDataModule(kushyaIndexPath);
+  const [activeAnchorRef, setActiveAnchorRef] = useState<string | null>(null);
 
   const { data: kushyaDoc, isLoading: kushyaLoading } = useQuery({
     ...kushyaIndexQueryOptions<KushyaIndexPayload>(kushyaIndexPath),
@@ -380,12 +499,21 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
 
   const matrixCards = useMemo(() => {
     const raw = matrixSource ?? [];
-    if (q === "") return raw;
-    return raw.filter((km) =>
-      matchesQuery(
+    return raw.filter((km) => {
+      if (
+        activeAnchorRef !== null &&
+        !(km.anchor_refs ?? []).some(
+          (ar) => formatRefUi(ar.sefaria_ref, ar.display_he) === activeAnchorRef,
+        )
+      ) {
+        return false;
+      }
+      if (q === "") return true;
+      return matchesQuery(
         [
           km.label_he,
           km.question_summary_he ?? "",
+          ...(km.anchor_refs ?? []).flatMap((ar) => [ar.display_he ?? "", ar.sefaria_ref]),
           ...km.occurrences.flatMap((o) => [
             o.title_he,
             o.year_he ?? "",
@@ -394,9 +522,9 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
         ],
         q,
         { domain: "topic" },
-      ),
-    );
-  }, [matrixSource, q]);
+      );
+    });
+  }, [activeAnchorRef, matrixSource, q]);
 
   const singleItems = useMemo<readonly SingleQuestionItem[]>(() => {
     const rawList =
@@ -532,112 +660,126 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
 
   return (
     <>
-      <h3 className="graph-section-heading" dir={dir}>
-        {dict.kushyaMatrixHeading} ({matrixCards.length})
-      </h3>
-      {matrixCards.map((km) => (
-        <div key={km.kushya_id} className="index-card">
-          <h3 dir="rtl">{km.label_he}</h3>
-          {(km.anchor_refs?.length ?? 0) > 0 && (
-            <div className="locus-chips" style={{ marginBottom: "0.5rem" }}>
-              {(km.anchor_refs ?? []).map((ar, idx) => (
-                <span key={`${km.kushya_id}-ar-${String(idx)}`} className="occ-chip era" dir="rtl">
-                  {formatRefUi(ar.sefaria_ref, ar.display_he)}
-                </span>
-              ))}
-            </div>
-          )}
-          {km.question_summary_he !== undefined &&
-            km.question_summary_he !== "" && (
-              <p className="glossary-def" dir="rtl">
-                {km.question_summary_he}
-              </p>
-            )}
-          <div className="locus-chips">
-            {km.occurrences.map((occ, idx) => {
-              const te = tocById[occ.maamar_id];
-              const secLbl =
-                te !== undefined
-                  ? sectionTitleUi(
-                      uiLang,
-                      te.section_id ?? "",
-                      te.section_title_he ?? "",
-                    )
-                  : occ.parsha_id ?? occ.maamar_id;
-              const yrLbl =
-                te !== undefined
-                  ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                  : formatHebrewYearDisplay(occ.year_he ?? "");
-              const href =
-                actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
-                `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
-              return (
-                <a
-                  key={`${km.kushya_id}-occ-${occ.maamar_id}-${String(idx)}`}
-                  className="locus-chip"
-                  href={href}
-                >
-                  <div className="chip-meta-en" dir={dir}>
-                    {secLbl} · {yrLbl}
-                  </div>
-                  <div dir="rtl">{occ.title_he}</div>
-                  {occ.kushya_excerpt_he !== undefined &&
-                    occ.kushya_excerpt_he !== "" && (
-                      <div className="text-muted-sm" dir="rtl">
-                        {occ.kushya_excerpt_he}
-                      </div>
-                    )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-
-      <h3
-        className="graph-section-heading"
+      <CollapsibleTopicSection
+        id="kushya-matrix"
+        heading={`${dict.kushyaMatrixHeading} (${String(matrixCards.length)})`}
         dir={dir}
-        style={{ marginTop: "1.4rem" }}
+        collapsed={collapsedSections.has("kushya-matrix")}
+        onToggle={onToggleSection}
       >
-        {dict.kushyaSingleHeading} ({singleItems.length})
-      </h3>
-      <ProgressiveBatchList
-        key={q}
-        items={singleItems}
-        uiLang={uiLang}
-        renderItem={(item) => (
-          <a key={item.key} className="index-card index-card-link" href={item.href}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.5rem",
-                flexWrap: "wrap",
-                marginBottom: "0.35rem",
-              }}
-            >
-              <span className="kushya-badge" dir={dir}>
-                {item.badgeLabel}
-              </span>
-              <span className="occ-chip" dir={dir}>
-                {item.chipText}
-              </span>
+        {matrixCards.map((km) => (
+          <div key={km.kushya_id} className="index-card">
+            <h3 dir="rtl">{km.label_he}</h3>
+            {(km.anchor_refs?.length ?? 0) > 0 && (
+              <div className="locus-chips" style={{ marginBottom: "0.5rem" }}>
+                {(km.anchor_refs ?? []).map((ar, idx) => {
+                  const refLabel = formatRefUi(ar.sefaria_ref, ar.display_he);
+                  const isActiveTag = activeAnchorRef === refLabel;
+                  return (
+                    <button
+                      key={`${km.kushya_id}-ar-${String(idx)}`}
+                      type="button"
+                      className={`occ-chip era filter-chip-btn${isActiveTag ? " active" : ""}`}
+                      aria-pressed={isActiveTag}
+                      data-topic-tag-filter={refLabel}
+                      dir="rtl"
+                      onClick={() => {
+                        setActiveAnchorRef((prev) => (prev === refLabel ? null : refLabel));
+                      }}
+                    >
+                      {refLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {km.question_summary_he !== undefined &&
+              km.question_summary_he !== "" && (
+                <p className="glossary-def" dir="rtl">
+                  {km.question_summary_he}
+                </p>
+              )}
+            <div className="locus-chips">
+              {km.occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : formatHebrewYearDisplay(occ.year_he ?? "");
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                return (
+                  <a
+                    key={`${km.kushya_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {secLbl} · {yrLbl}
+                    </div>
+                    <div dir="rtl">{occ.title_he}</div>
+                    {occ.kushya_excerpt_he !== undefined &&
+                      occ.kushya_excerpt_he !== "" && (
+                        <div className="text-muted-sm" dir="rtl">
+                          {occ.kushya_excerpt_he}
+                        </div>
+                      )}
+                  </a>
+                );
+              })}
             </div>
-            <h3 dir="rtl" style={{ fontSize: "1.05rem", marginBottom: "0.35rem" }}>
-              {item.headerHe}
-            </h3>
-            <p className="glossary-def" dir="rtl" style={{ marginBottom: 0 }}>
-              {item.questionHe}
-            </p>
-          </a>
-        )}
-      />
+          </div>
+        ))}
+      </CollapsibleTopicSection>
+
+      <CollapsibleTopicSection
+        id="kushya-single"
+        heading={`${dict.kushyaSingleHeading} (${String(singleItems.length)})`}
+        dir={dir}
+        collapsed={collapsedSections.has("kushya-single")}
+        onToggle={onToggleSection}
+        marginTop="1.4rem"
+      >
+        <ProgressiveBatchList
+          key={q}
+          items={singleItems}
+          uiLang={uiLang}
+          renderItem={(item) => (
+            <a key={item.key} className="index-card index-card-link" href={item.href}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  flexWrap: "wrap",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                <span className="kushya-badge" dir={dir}>
+                  {item.badgeLabel}
+                </span>
+                <span className="occ-chip" dir={dir}>
+                  {item.chipText}
+                </span>
+              </div>
+              <h3 dir="rtl" style={{ fontSize: "1.05rem", marginBottom: "0.35rem" }}>
+                {item.headerHe}
+              </h3>
+              <p className="glossary-def" dir="rtl" style={{ marginBottom: 0 }}>
+                {item.questionHe}
+              </p>
+            </a>
+          )}
+        />
+      </CollapsibleTopicSection>
     </>
   );
 });
 
-interface TopicsGraphSubtabProps {
+interface TopicsGraphSubtabProps extends SectionCollapseProps {
   readonly topicSubtab: "bridges" | "meshalim" | "lineage" | "expounders";
   readonly graph: GraphDocument | null;
   readonly tocById: Readonly<Record<string, TocEntry>>;
@@ -653,16 +795,22 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   uiLang,
   q,
   actions,
+  collapsedSections,
+  onToggleSection,
 }: TopicsGraphSubtabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+  const [activeBridgeStream, setActiveBridgeStream] = useState<string | null>(null);
 
   const clusters = useMemo(() => {
     if (graph === null || topicSubtab !== "bridges") return [];
     const raw = graph.halacha_bridge_graph ?? [];
-    if (q === "") return raw;
-    return raw.filter((b) =>
-      matchesQuery(
+    return raw.filter((b) => {
+      if (activeBridgeStream !== null && b.halacha_stream !== activeBridgeStream) {
+        return false;
+      }
+      if (q === "") return true;
+      return matchesQuery(
         [
           b.halacha_display_he ?? "",
           b.halacha_work_he ?? "",
@@ -674,9 +822,9 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         ],
         q,
         { domain: "topic" },
-      ),
-    );
-  }, [graph, topicSubtab, q]);
+      );
+    });
+  }, [activeBridgeStream, graph, topicSubtab, q]);
 
   const rarePairs = useMemo(() => {
     if (graph === null || topicSubtab !== "bridges") return [];
@@ -777,10 +925,13 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
       );
     }
     return (
-      <>
-        <h3 className="graph-section-heading" dir={dir}>
-          {dict.expoundersGraphHeading} ({expounders.length})
-        </h3>
+      <CollapsibleTopicSection
+        id="expounders"
+        heading={`${dict.expoundersGraphHeading} (${String(expounders.length)})`}
+        dir={dir}
+        collapsed={collapsedSections.has("expounders")}
+        onToggle={onToggleSection}
+      >
         {expounders.map((entry) => (
           <div key={entry.base_ref} className="index-card">
             <h3 dir="rtl">{entry.display_he}</h3>
@@ -813,6 +964,12 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                 )}
                 <div className="locus-chips">
                   {ang.sm_occurrences.map((occ, idx) => {
+                    const te = tocById[occ.maamar_id];
+                    const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
+                    const yrLbl =
+                      te !== undefined
+                        ? yearDisplayUi(uiLang, te.year_he ?? occ.year_he ?? "", te.year_numeric)
+                        : formatHebrewYearDisplay(occ.year_he ?? "");
                     const href =
                       actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
                       `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
@@ -823,7 +980,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
                         href={href}
                       >
                         <div className="chip-meta-en" dir={dir}>
-                          {occ.parsha_id ?? ""} · <bdi dir="rtl">{formatHebrewYearDisplay(occ.year_he ?? "")}</bdi>
+                          {secLbl} · {yrLbl}
                         </div>
                         <div dir="rtl">{occ.title_he}</div>
                       </a>
@@ -834,7 +991,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
             ))}
           </div>
         ))}
-      </>
+      </CollapsibleTopicSection>
     );
   }
 
@@ -849,134 +1006,140 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
 
     return (
       <>
-        <h3 className="graph-section-heading" dir={dir}>
-          {dict.halachaBridgeGraphHeading} ({clusters.length})
-        </h3>
-        {clusters.map((item) => (
-          <div key={item.bridge_id} className="index-card">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.6rem",
-                flexWrap: "wrap",
-                marginBottom: "0.35rem",
-              }}
-            >
-              <h3 dir="rtl">
-                {item.halacha_display_he ?? item.halacha_work_he ?? item.halacha_ref ?? ""}
-              </h3>
-              {item.halacha_stream !== undefined && item.halacha_stream !== "" && (
-                <span className="occ-chip era" dir={dir}>
-                  {streamLabelUi(uiLang, { intellectual_stream: item.halacha_stream })}
-                </span>
-              )}
-            </div>
-            <div className="locus-chips">
-              {item.occurrences.map((occ, idx) => {
-                const te = tocById[occ.maamar_id];
-                const secLbl =
-                  te !== undefined
-                    ? sectionTitleUi(
-                        uiLang,
-                        te.section_id ?? "",
-                        te.section_title_he ?? "",
-                      )
-                    : occ.parsha_id ?? occ.maamar_id;
-                const yrLbl =
-                  te !== undefined
-                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : formatHebrewYearDisplay(occ.year_he ?? "");
-                const href =
-                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
-                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
-                return (
-                  <a
-                    key={`${item.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
-                    className="locus-chip"
-                    href={href}
-                  >
-                    <div className="chip-meta-en" dir={dir}>
-                      {secLbl} · {yrLbl}
-                    </div>
-                    <div dir="rtl">{occ.title_he}</div>
-                    {occ.synthesis_excerpt_he !== undefined &&
-                      occ.synthesis_excerpt_he !== "" && (
-                        <div className="text-muted-sm" dir="rtl">
-                          {occ.synthesis_excerpt_he}
-                        </div>
-                      )}
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-
-        <h3
-          className="graph-section-heading"
+        <CollapsibleTopicSection
+          id="halacha-bridges"
+          heading={`${dict.halachaBridgeGraphHeading} (${String(clusters.length)})`}
           dir={dir}
-          style={{ marginTop: "1.4rem" }}
+          collapsed={collapsedSections.has("halacha-bridges")}
+          onToggle={onToggleSection}
         >
-          {dict.rarePairBridgeHeading} ({rarePairs.length})
-        </h3>
-        {rarePairs.map((rp) => (
-          <div key={rp.bridge_id} className="index-card">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.6rem",
-                flexWrap: "wrap",
-                marginBottom: "0.35rem",
-              }}
-            >
-              <h3 dir="rtl">
-                {rp.display_a_he ?? rp.ref_a ?? ""} ⇄ {rp.display_b_he ?? rp.ref_b ?? ""}
-              </h3>
-              {rp.pair_idf_score !== undefined && (
-                <span className="occ-chip era" dir="ltr">
-                  IDF {rp.pair_idf_score.toFixed(2)}
-                </span>
-              )}
+          {clusters.map((item) => {
+            const streamKey = item.halacha_stream ?? "";
+            const isStreamActive = streamKey !== "" && activeBridgeStream === streamKey;
+            return (
+              <div key={item.bridge_id} className="index-card">
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "0.6rem",
+                    flexWrap: "wrap",
+                    marginBottom: "0.35rem",
+                  }}
+                >
+                  <h3 dir="rtl">
+                    {item.halacha_display_he ?? item.halacha_work_he ?? item.halacha_ref ?? ""}
+                  </h3>
+                  {streamKey !== "" && (
+                    <button
+                      type="button"
+                      className={`occ-chip era filter-chip-btn${isStreamActive ? " active" : ""}`}
+                      aria-pressed={isStreamActive}
+                      data-bridge-stream-filter={streamKey}
+                      dir={dir}
+                      onClick={() => {
+                        setActiveBridgeStream((prev) => (prev === streamKey ? null : streamKey));
+                      }}
+                    >
+                      {streamLabelUi(uiLang, { intellectual_stream: streamKey })}
+                    </button>
+                  )}
+                </div>
+                <div className="locus-chips">
+                  {item.occurrences.map((occ, idx) => {
+                    const te = tocById[occ.maamar_id];
+                    const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
+                    const yrLbl =
+                      te !== undefined
+                        ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                        : formatHebrewYearDisplay(occ.year_he ?? "");
+                    const href =
+                      actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                      `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                    return (
+                      <a
+                        key={`${item.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                        className="locus-chip"
+                        href={href}
+                      >
+                        <div className="chip-meta-en" dir={dir}>
+                          {secLbl} · {yrLbl}
+                        </div>
+                        <div dir="rtl">{occ.title_he}</div>
+                        {occ.synthesis_excerpt_he !== undefined &&
+                          occ.synthesis_excerpt_he !== "" && (
+                            <div className="text-muted-sm" dir="rtl">
+                              {occ.synthesis_excerpt_he}
+                            </div>
+                          )}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </CollapsibleTopicSection>
+
+        <CollapsibleTopicSection
+          id="rare-pairs"
+          heading={`${dict.rarePairBridgeHeading} (${String(rarePairs.length)})`}
+          dir={dir}
+          collapsed={collapsedSections.has("rare-pairs")}
+          onToggle={onToggleSection}
+          marginTop="1.4rem"
+        >
+          {rarePairs.map((rp) => (
+            <div key={rp.bridge_id} className="index-card">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  flexWrap: "wrap",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                <h3 dir="rtl">
+                  {rp.display_a_he ?? rp.ref_a ?? ""} ⇄ {rp.display_b_he ?? rp.ref_b ?? ""}
+                </h3>
+                {rp.pair_idf_score !== undefined && (
+                  <span className="occ-chip era" dir="ltr">
+                    IDF {rp.pair_idf_score.toFixed(2)}
+                  </span>
+                )}
+              </div>
+              <div className="locus-chips">
+                {rp.maamar_occurrences.map((occ, idx) => {
+                  const te = tocById[occ.maamar_id];
+                  const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
+                  const yrLbl =
+                    te !== undefined
+                      ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                      : formatHebrewYearDisplay(occ.year_he ?? "");
+                  const href =
+                    actions.buildMaamarUrl?.(occ.maamar_id, {
+                      seg: occ.seg_index_a ?? occ.seg_index_b ?? null,
+                    }) ?? `/maamar/${occ.maamar_id}`;
+                  return (
+                    <a
+                      key={`${rp.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                      className="locus-chip"
+                      href={href}
+                    >
+                      <div className="chip-meta-en" dir={dir}>
+                        {secLbl} · {yrLbl}
+                      </div>
+                      <div dir="rtl">{occ.title_he}</div>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-            <div className="locus-chips">
-              {rp.maamar_occurrences.map((occ, idx) => {
-                const te = tocById[occ.maamar_id];
-                const secLbl =
-                  te !== undefined
-                    ? sectionTitleUi(
-                        uiLang,
-                        te.section_id ?? "",
-                        te.section_title_he ?? "",
-                      )
-                    : occ.parsha_id ?? occ.maamar_id;
-                const yrLbl =
-                  te !== undefined
-                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
-                    : formatHebrewYearDisplay(occ.year_he ?? "");
-                const href =
-                  actions.buildMaamarUrl?.(occ.maamar_id, {
-                    seg: occ.seg_index_a ?? occ.seg_index_b ?? null,
-                  }) ?? `/maamar/${occ.maamar_id}`;
-                return (
-                  <a
-                    key={`${rp.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
-                    className="locus-chip"
-                    href={href}
-                  >
-                    <div className="chip-meta-en" dir={dir}>
-                      {secLbl} · {yrLbl}
-                    </div>
-                    <div dir="rtl">{occ.title_he}</div>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+          ))}
+        </CollapsibleTopicSection>
       </>
     );
   }
@@ -991,33 +1154,42 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
     }
 
     return (
-      <>
-        <h3 className="graph-section-heading" dir={dir}>
-          {dict.mashalIndexHeading} ({meshalim.length})
-        </h3>
+      <CollapsibleTopicSection
+        id="meshalim"
+        heading={`${dict.mashalIndexHeading} (${String(meshalim.length)})`}
+        dir={dir}
+        collapsed={collapsedSections.has("meshalim")}
+        onToggle={onToggleSection}
+      >
         {meshalim.map((item) => (
           <div key={item.mashal_id} className="index-card">
             <h3 dir="rtl">{item.title_he}</h3>
             {(item.keywords_he?.length ?? 0) > 0 && (
               <div className="locus-chips" style={{ marginBottom: "0.55rem" }}>
-                {(item.keywords_he ?? []).slice(0, 8).map((kw) => (
-                  <span key={kw} className="occ-chip" dir="rtl">
-                    {kw}
-                  </span>
-                ))}
+                {(item.keywords_he ?? []).slice(0, 8).map((kw) => {
+                  const isActiveTag = q !== "" && q === kw.trim().toLowerCase();
+                  return (
+                    <button
+                      key={kw}
+                      type="button"
+                      className={`occ-chip filter-chip-btn${isActiveTag ? " active" : ""}`}
+                      aria-pressed={isActiveTag}
+                      data-mashal-tag-filter={kw}
+                      dir="rtl"
+                      onClick={() => {
+                        actions.setTopicQuery?.(isActiveTag ? "" : kw, true);
+                      }}
+                    >
+                      {kw}
+                    </button>
+                  );
+                })}
               </div>
             )}
             <div className="locus-chips">
               {item.occurrences.map((occ, idx) => {
                 const te = tocById[occ.maamar_id];
-                const secLbl =
-                  te !== undefined
-                    ? sectionTitleUi(
-                        uiLang,
-                        te.section_id ?? "",
-                        te.section_title_he ?? "",
-                      )
-                    : occ.parsha_id ?? occ.maamar_id;
+                const secLbl = formatOccSectionLabel(uiLang, te, occ.parsha_id, occ.maamar_id);
                 const yrLbl =
                   te !== undefined
                     ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
@@ -1046,7 +1218,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
             </div>
           </div>
         ))}
-      </>
+      </CollapsibleTopicSection>
     );
   }
 
@@ -1060,20 +1232,16 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   }
 
   return (
-    <>
-      <h3 className="graph-section-heading" dir={dir}>
-        {dict.lineageTriadHeading} ({triads.length})
-      </h3>
+    <CollapsibleTopicSection
+      id="lineage"
+      heading={`${dict.lineageTriadHeading} (${String(triads.length)})`}
+      dir={dir}
+      collapsed={collapsedSections.has("lineage")}
+      onToggle={onToggleSection}
+    >
       {triads.map((trd) => {
         const te = tocById[trd.maamar_id];
-        const secLbl =
-          te !== undefined
-            ? sectionTitleUi(
-                uiLang,
-                te.section_id ?? "",
-                te.section_title_he ?? "",
-              )
-            : trd.parsha_id ?? trd.maamar_id;
+        const secLbl = formatOccSectionLabel(uiLang, te, trd.parsha_id, trd.maamar_id);
         const yrLbl =
           te !== undefined
             ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
@@ -1111,7 +1279,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
               ))}
 
               <span className="triad-arrow" aria-hidden="true">
-                ←
+                <ArrowEndIcon size={16} />
               </span>
 
               {(trd.avnei_nezer_nodes ?? []).length > 0 ? (
@@ -1146,7 +1314,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
               )}
 
               <span className="triad-arrow" aria-hidden="true">
-                ←
+                <ArrowEndIcon size={16} />
               </span>
 
               <a
@@ -1175,11 +1343,11 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
           </div>
         );
       })}
-    </>
+    </CollapsibleTopicSection>
   );
 });
 
-interface TopicsMotifsTabProps {
+interface TopicsMotifsTabProps extends SectionCollapseProps {
   readonly collectiveMotifs: CollectiveMotifsDocument | null;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
@@ -1193,6 +1361,8 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
   uiLang,
   q,
   actions,
+  collapsedSections,
+  onToggleSection,
 }: TopicsMotifsTabProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -1241,10 +1411,13 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
   }
 
   return (
-    <>
-      <h3 className="graph-section-heading" dir={dir}>
-        {dict.collectiveMotifsHeading} ({filtered.length})
-      </h3>
+    <CollapsibleTopicSection
+      id="motifs"
+      heading={`${dict.collectiveMotifsHeading} (${String(filtered.length)})`}
+      dir={dir}
+      collapsed={collapsedSections.has("motifs")}
+      onToggle={onToggleSection}
+    >
       {filtered.map((motif) => (
         <div key={motif.motif_id} className="index-card">
           <div
@@ -1334,14 +1507,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
           <div className="locus-chips">
             {motif.occurrences.map((occ, idx) => {
               const te = tocById[occ.maamar_id];
-              const secLbl =
-                te !== undefined
-                  ? sectionTitleUi(
-                      uiLang,
-                      te.section_id ?? "",
-                      te.section_title_he ?? "",
-                    )
-                  : occ.maamar_id;
+              const secLbl = formatOccSectionLabel(uiLang, te, undefined, occ.maamar_id);
               const yrLbl =
                 te !== undefined
                   ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
@@ -1356,10 +1522,10 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
                   href={href}
                 >
                   <div className="chip-meta-en" dir={dir}>
-                    {te !== undefined ? `${secLbl} · ${yrLbl}` : occ.maamar_id}
+                    {yrLbl !== "" ? `${secLbl} · ${yrLbl}` : secLbl}
                   </div>
                   <div dir="rtl">
-                    {occ.anchor_exact_he ?? te?.header_he ?? occ.maamar_id}
+                    {occ.anchor_exact_he ?? te?.header_he ?? secLbl}
                   </div>
                 </a>
               );
@@ -1367,7 +1533,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
           </div>
         </div>
       ))}
-    </>
+    </CollapsibleTopicSection>
   );
 });
 
@@ -1389,6 +1555,36 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const dir = getUiDir(uiLang);
   const q = deferredQuery.trim().toLowerCase();
 
+  const [collapsedSections, setCollapsedSections] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+
+  const toggleSection = useCallback((id: string): void => {
+    setCollapsedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const currentTabSectionIds = SUBTAB_SECTION_IDS[topicSubtab];
+  const areAllCurrentCollapsed =
+    currentTabSectionIds.length > 0 &&
+    currentTabSectionIds.every((id) => collapsedSections.has(id));
+
+  const handleToggleCollapseAll = useCallback((): void => {
+    setCollapsedSections((prev) => {
+      const next = new Set(prev);
+      if (areAllCurrentCollapsed) {
+        for (const id of currentTabSectionIds) next.delete(id);
+      } else {
+        for (const id of currentTabSectionIds) next.add(id);
+      }
+      return next;
+    });
+  }, [areAllCurrentCollapsed, currentTabSectionIds]);
+
   const kushyaIndexPath =
     manifest?.entrypoints.kushya_index ?? "data/indexes/kushya_index.json";
   const topologyPath =
@@ -1405,11 +1601,11 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const hasCrossYearFile = hasDataModule(crossYearPath);
   const { data: crossYearDoc, isLoading: crossYearLoading } = useQuery({
     ...crossYearMatrixQueryOptions(crossYearPath),
-    enabled: (topicSubtab === "river" || topicSubtab === "graph") && hasCrossYearFile,
+    enabled: topicSubtab === "river" && hasCrossYearFile,
   });
 
   const crossYearGroups = useMemo<readonly CrossYearGroupView[]>(() => {
-    if (topicSubtab !== "river" && topicSubtab !== "graph") return [];
+    if (topicSubtab !== "river") return [];
     const groups = filterCrossYearMatrixGroups(
       crossYearDoc,
       {},
@@ -1480,6 +1676,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         uiLang={uiLang}
         q={q}
         actions={actions}
+        collapsedSections={collapsedSections}
+        onToggleSection={toggleSection}
       />
     );
   } else if (topicSubtab === "questions") {
@@ -1491,32 +1689,47 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         uiLang={uiLang}
         q={q}
         actions={actions}
+        collapsedSections={collapsedSections}
+        onToggleSection={toggleSection}
       />
     );
   } else if (topicSubtab === "river") {
     bodyNode = (
-      <CrossYearMatrixView
-        uiLang={uiLang}
-        groups={crossYearGroups}
-        tocById={tocById}
-        isLoading={hasCrossYearFile && crossYearLoading}
-        initialGroupId={exactFocusedGroupId}
-        q={exactFocusedGroupId !== null ? "" : q}
-      />
+      <CollapsibleTopicSection
+        id="river"
+        heading={dict.riverHeading}
+        dir={dir}
+        collapsed={collapsedSections.has("river")}
+        onToggle={toggleSection}
+      >
+        <CrossYearMatrixView
+          uiLang={uiLang}
+          groups={crossYearGroups}
+          tocById={tocById}
+          isLoading={hasCrossYearFile && crossYearLoading}
+          initialGroupId={exactFocusedGroupId}
+          q={exactFocusedGroupId !== null ? "" : q}
+        />
+      </CollapsibleTopicSection>
     );
   } else if (topicSubtab === "graph") {
     bodyNode = (
-      <GraphExplorerPanel
-        uiLang={uiLang}
-        q={q}
-        flatTocList={flatTocList}
-        tocById={tocById}
-        sciteItems={sciteItems}
-        genealogyRoots={genealogyRoots}
-        crossYearGroups={crossYearGroups}
-        crossYearLoading={hasCrossYearFile && crossYearLoading}
-        computeShortestBridges={computeShortestBridges}
-      />
+      <CollapsibleTopicSection
+        id="graph-explorer"
+        heading={dict.graphExplorerHeading}
+        dir={dir}
+        collapsed={collapsedSections.has("graph-explorer")}
+        onToggle={toggleSection}
+      >
+        <GraphExplorerPanel
+          uiLang={uiLang}
+          flatTocList={flatTocList}
+          tocById={tocById}
+          sciteItems={sciteItems}
+          genealogyRoots={genealogyRoots}
+          computeShortestBridges={computeShortestBridges}
+        />
+      </CollapsibleTopicSection>
     );
   } else if (
     topicSubtab === "bridges" ||
@@ -1532,6 +1745,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         uiLang={uiLang}
         q={q}
         actions={actions}
+        collapsedSections={collapsedSections}
+        onToggleSection={toggleSection}
       />
     );
   } else {
@@ -1542,6 +1757,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
         uiLang={uiLang}
         q={q}
         actions={actions}
+        collapsedSections={collapsedSections}
+        onToggleSection={toggleSection}
       />
     );
   }
@@ -1568,16 +1785,28 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
             );
           })}
         </nav>
-        <input
-          type="search"
-          id="topic-search"
-          className="wide-search"
-          placeholder={dict.topicSearchPlaceholder}
-          dir={dir}
-          value={topicQuery}
-          onChange={(e) => actions.setTopicQuery?.(e.target.value, false)}
-          onBlur={(e) => actions.setTopicQuery?.(e.target.value, true)}
-        />
+        <div className="topics-search-toolbar" dir={dir}>
+          <input
+            type="search"
+            id="topic-search"
+            className="wide-search"
+            placeholder={dict.topicSearchPlaceholder}
+            dir={dir}
+            value={topicQuery}
+            onChange={(e) => actions.setTopicQuery?.(e.target.value, false)}
+            onBlur={(e) => actions.setTopicQuery?.(e.target.value, true)}
+          />
+          <button
+            type="button"
+            className="subtle-btn topics-collapse-all-btn"
+            data-topics-collapse-all="1"
+            aria-pressed={areAllCurrentCollapsed}
+            dir={dir}
+            onClick={handleToggleCollapseAll}
+          >
+            {areAllCurrentCollapsed ? dict.topicsExpandAllBtn : dict.topicsCollapseAllBtn}
+          </button>
+        </div>
       </header>
       <div id="topics-content" className="index-results-area">
         {bodyNode}

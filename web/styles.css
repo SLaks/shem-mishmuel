@@ -1163,8 +1163,12 @@ input[dir="ltr"] {
   text-decoration: none;
   border: none;
   border-inline-start: 2px solid var(--rule-2);
-  cursor: pointer;
   transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+
+a.kushya-card,
+button.kushya-card {
+  cursor: pointer;
 }
 
 a.kushya-card:hover,
@@ -1422,7 +1426,12 @@ button.kushya-card:hover,
   text-decoration: none;
   cursor: help;
   border-radius: var(--r1);
-  transition: background-color var(--t-fast) var(--ease-out);
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.term-gloss:not(.term-gloss-has-rt):not(.term-gloss-has-typo) {
+  border-bottom: 1px dotted color-mix(in srgb, var(--slate) 50%, transparent);
+  padding-bottom: 0.06em;
 }
 
 .term-gloss.term-gloss-has-rt {
@@ -1433,6 +1442,7 @@ button.kushya-card:hover,
 .term-gloss.gloss-active,
 .term-gloss.gloss-pulse {
   background: var(--slate-wash);
+  border-bottom-color: var(--slate);
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-color: var(--ink-4);
@@ -1673,11 +1683,18 @@ button.kushya-card:hover,
   color: inherit;
   text-decoration: none;
   border: 1px solid var(--border-subtle);
-  cursor: pointer;
   transition: border-color 0.15s ease;
 }
 
-.heara-item:hover {
+a.heara-item,
+button.heara-item,
+.heara-item[data-cit-id] {
+  cursor: pointer;
+}
+
+a.heara-item:hover,
+button.heara-item:hover,
+.heara-item[data-cit-id]:hover {
   border-color: var(--brand-navy);
 }
 
@@ -3394,8 +3411,86 @@ a.source-license-chip:hover {
 }
 
 .triad-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-weight: 700;
   color: var(--ink-muted);
+}
+
+.filter-chip-btn {
+  cursor: pointer;
+  appearance: none;
+  font-family: var(--font-ui);
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.filter-chip-btn:hover {
+  background: var(--slate-wash);
+  border-color: var(--slate);
+  color: var(--slate);
+}
+
+.filter-chip-btn.active {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+
+.topics-search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.topics-search-toolbar .wide-search {
+  flex: 1 1 280px;
+  max-width: 560px;
+  margin-inline: 0;
+}
+
+.topics-collapse-all-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.topics-section-heading-wrap {
+  margin: 0.35rem 0 0.7rem;
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topics-section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0 0.4rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.topics-section-toggle:hover {
+  color: var(--slate);
+}
+
+.topics-section-chevron {
+  flex-shrink: 0;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.topics-section-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.topics-section-chevron.is-collapsed:dir(rtl) {
+  transform: rotate(90deg);
 }
 
 .graph-section-heading {
@@ -3507,6 +3602,9 @@ a.source-license-chip:hover {
 [data-quiet-markup="true"] .text-typo:focus-visible,
 [data-quiet-markup="true"] .text-typo.typo-active {
   background: var(--rubric-wash);
+}
+[data-quiet-markup="true"] .term-gloss:not(.term-gloss-has-rt):not(.term-gloss-has-typo) {
+  border-bottom-color: transparent;
 }
 [data-quiet-markup="true"] .term-gloss:hover,
 [data-quiet-markup="true"] .term-gloss:focus-visible,
@@ -5405,6 +5503,64 @@ a.mistake-item-loc:hover {
   color: var(--ink-2);
 }
 
+.sliding-pane-links-group {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule-1);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+}
+
+.sliding-pane-links-group > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.sliding-pane-links-group > summary:hover {
+  color: var(--slate);
+}
+
+.sliding-pane-links-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sliding-pane-link {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 8px;
+  border-radius: var(--r1);
+  border: 1px solid var(--rule-1);
+  background: var(--paper-0);
+  color: var(--slate);
+  text-decoration: none;
+  font-family: var(--font-makor);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sliding-pane-link:hover {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.sliding-pane-link-meta {
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
 .sliding-pane-footer {
   padding: var(--s2) var(--s3);
   border-top: 1px solid var(--rule-1);
@@ -5607,20 +5763,72 @@ a.mistake-item-loc:hover {
 
 .bridge-hops-flow {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: var(--s2);
+  gap: 0.55rem var(--s2);
 }
 
 .bridge-hop-cell {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  position: relative;
+}
+
+.bridge-hop-node {
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.bridge-hop-node.is-node-highlighted {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 32%, transparent);
+}
+
+.bridge-hop-node.is-edge-endpoint {
+  border-color: var(--brand-gold, #a07a2c);
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 12%, var(--paper-1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-gold, #a07a2c) 30%, transparent);
+}
+
+.bridge-hop-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.bridge-hop-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .bridge-hop-arrow {
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 5px;
+  border-radius: 999px;
   color: var(--ink-3);
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.bridge-hop-arrow.is-edge-highlighted {
+  color: var(--brand-gold, #a07a2c);
+  background: color-mix(in srgb, var(--brand-gold, #a07a2c) 14%, transparent);
+  transform: scale(1.12);
 }
 
 /* Print Presets & Dual-Band Shabbos Print + Corner QR */
@@ -6483,10 +6691,52 @@ a.mistake-item-loc:hover {
   stroke-dasharray: 3 3;
 }
 
+.river-curve.is-highlighted {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--slate) 45%, transparent));
+}
+
+.river-arrow-head.is-self_ref {
+  fill: var(--brand-gold, #b8860b);
+}
+
+.river-arrow-head.is-cross_year_evolution {
+  fill: var(--slate);
+}
+
+.river-arrow-head.is-calendar_bridge {
+  fill: var(--ink-2);
+}
+
+.river-node-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.river-node-hit {
+  fill: transparent;
+}
+
+.river-node-ring {
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.river-node-ring.is-wwi_refugee_lodz {
+  stroke: var(--rubric);
+}
+
+.river-node-ring.is-post_wwi_poland_otwock {
+  stroke: var(--brand-gold, #b8860b);
+}
+
 .river-node-dot {
   stroke: var(--paper-1);
   stroke-width: 2;
   fill: var(--slate);
+  transition: r var(--t-fast) var(--ease-out);
 }
 
 .river-node-dot.is-wwi_refugee_lodz {
@@ -6495,6 +6745,11 @@ a.mistake-item-loc:hover {
 
 .river-node-dot.is-post_wwi_poland_otwock {
   fill: var(--brand-gold, #b8860b);
+}
+
+.river-node-group:focus-visible .river-node-dot {
+  stroke: var(--slate);
+  stroke-width: 3;
 }
 
 .river-node-year {
@@ -6541,9 +6796,11 @@ a.mistake-item-loc:hover {
   border-top-color: var(--brand-gold, #b8860b);
 }
 
-.river-stop-card:hover {
+.river-stop-card:hover,
+.river-stop-card.is-river-highlighted {
   background: var(--slate-wash);
   border-color: var(--slate);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 28%, transparent);
 }
 
 .river-stop-meta {
@@ -6610,6 +6867,12 @@ a.mistake-item-loc:hover {
 
 .matrix-year-col.is-post_wwi_poland_otwock {
   border-top-color: var(--brand-gold, #b8860b);
+}
+
+.matrix-year-col.is-river-highlighted {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 28%, transparent);
 }
 
 .matrix-col-head {

@@ -47,6 +47,20 @@
   }
 }
 
+.slipInner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--r2, 6px) - 1px);
+  background: var(--paper-1);
+}
+
+.slip.isContextCard .slipInner {
+  background: var(--paper-0);
+}
+
 .slip.hasTickTop::before {
   content: "";
   position: absolute;
@@ -61,6 +75,7 @@
   border-left: 1px solid var(--rule-2);
   transform: translateX(-50%) rotate(45deg);
   pointer-events: none;
+  z-index: 1;
   /* eslint-enable css/prefer-logical-properties */
 }
 
@@ -87,11 +102,27 @@
   border-right: 1px solid var(--rule-2);
   transform: translateX(-50%) rotate(45deg);
   pointer-events: none;
+  z-index: 1;
   /* eslint-enable css/prefer-logical-properties */
 }
 
+.slip.hasTickBottom[data-tick-tone="paper0"]::before,
 .slip.isContextCard.hasTickBottom::before {
   background: var(--paper-0);
+}
+
+.slip.hasTickBottom[data-tick-tone="paper1"]::before {
+  background: var(--paper-1);
+}
+
+.slip.hasTickBottom[data-tick-tone="paper2"]::before {
+  background: var(--paper-2);
+}
+
+.slipStack.hasContext .slip.isTopCard.hasTickBottom::before {
+  border-bottom-color: var(--slate);
+  /* eslint-disable-next-line css/prefer-logical-properties */
+  border-right-color: var(--slate);
 }
 
 .grabber {
@@ -334,7 +365,7 @@
   justify-content: space-between;
   gap: var(--s2, 8px);
   background: var(--paper-2);
-  border-radius: 0 0 var(--r2, 6px) var(--r2, 6px);
+  border-radius: 0 0 calc(var(--r2, 6px) - 1px) calc(var(--r2, 6px) - 1px);
 }
 
 .navCounter {
@@ -521,10 +552,13 @@
   gap: 6px;
   flex-wrap: wrap;
   background: var(--paper-1);
-  border-radius: 0 0 var(--r2, 6px) var(--r2, 6px);
+  border-radius: 0 0 calc(var(--r2, 6px) - 1px) calc(var(--r2, 6px) - 1px);
 }
 
 .tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--btn-ink);
@@ -738,6 +772,14 @@
     border-radius: 0;
     border-top: 1px solid var(--rule-2);
     max-height: 36dvh;
+  }
+
+  .slipInner {
+    border-radius: calc(var(--r3, 12px) - 1px) calc(var(--r3, 12px) - 1px) 0 0;
+  }
+
+  .slip.isContextCard .slipInner {
+    border-radius: 0;
   }
 
   .slip.hasTickTop::before,

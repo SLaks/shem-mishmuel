@@ -1,0 +1,28 @@
+# 73 — UI Polish: Citation Slip Framing & Tick Tone, Term Gloss Indicators, Study Desk Links, River/Bridge Interactivity, Collapsible Topics & BiDi/Affordance Guards
+
+## Summary
+
+Resolves a batch of reader, Topics, Cross-Year River, Shortest-Path Bridge, and BiDi polish bugs across the React 19 UI and codifies the underlying directionality, arrow, slug-casing, and fake-clickability invariants into both frontend skills (`shem-mishmuel-web-dev` and `shem-mishmuel-web-review`):
+
+- **Citation Slip framing, flipped-arrow color, icons & previews**: Wraps card contents in `.slipInner` (`overflow: hidden; border-radius: calc(var(--r2, 6px) - 1px)`) so rounded corners stay crisply framed inside the 1px border while callout diamonds protrude cleanly; adds `data-tick-tone="paper0" | "paper1" | "paper2"` so flipped bottom arrows match the footer surface (`--paper-2` on `.navFooter`); introduces distinctive header and tab icons (`StudyDeskIcon`, `PinInlineIcon`, `CollapsePanelIcon`, `WitnessesIcon`, `ExpoundersIcon`, `ParallelsIcon`, `InSeferIcon`, `VerifyShieldIcon`, redesigned `DiffIcon`); adds toggleable parallel preview snippets inside Citation Slip's Parallels tab; and includes `Parallels` and `In Sefer` links inside pinned Study Desk cards (`SlidingPaneStack.tsx`).
+- **Term gloss visibility & default-collapsed ToC**: Adds a subtle dotted slate bottom border on standalone `.term-gloss` spans (hidden under Quiet Markup mode until hover/focus), and flips ToC state from `collapsedTocGroups` to `expandedTocGroups` (empty by default) so every ToC section/year starts collapsed across all 4 axes while auto-expanding during search.
+- **Cross-Year River, Shortest-Path Bridge & Topics UX**: Removes the duplicate Cross-Year River tab from `GraphExplorerPanel`; replaces the River/Matrix mode switch with a `Show Full Details` toggle keeping the River always visible; adds SVG arrowheads (`markerEnd` with quadratic-end shortening), bidirectional node/card hover highlighting and smooth scrolling, and guided trail launch (`startGraphTrail`) when opening any discourse from the River; fixes Shortest-Path Bridge `dir={dir}` flow direction, swaps ASCII `<-`/`->` for `<ArrowEndIcon />` / Unicode directional arrows, adds step numbers across line wraps, highlights identical `nodeId` hops on hover, and highlights both adjacent nodes when hovering an edge arrow.
+- **Topics collapsibility, clickable tag filters, parsha casing & fake-clickability fixes**: Wraps every `/topics` subtab section in `CollapsibleTopicSection` with a header-level `Collapse All` / `Expand All` button; turns `/topics` facet, anchor-ref, halacha-stream, and `/topics/meshalim` keyword tags into clickable `<button type="button">` filters; routes all section/parsha labels through `sectionTitleUi()` with a Title Case fallback so raw lowercase slugs like `vayeshev` never appear in user-facing UI; fixes `/topics/lineage` arrows in English mode with `<ArrowEndIcon />`; and scopes `cursor: pointer` / `:hover` styles on `.kushya-card` and `.heara-item` strictly to interactive elements (`a`, `button`, `[data-cit-id]`).
+
+## Details
+
+### Files Updated
+
+- **Citation Slip & Study Desk**: `web/src/components/reader/CitationSlip.module.css`, `web/src/components/reader/CitationSlip.tsx`, `web/src/components/reader/SlidingPaneStack.tsx`, `web/src/components/common/Icons.tsx`, `web/src/types/corpus.ts`
+- **ToC Default-Collapsed**: `web/src/state/appBridge.ts`, `web/src/App.tsx`, `web/src/components/toc/TocSidebar.tsx`
+- **Cross-Year River & Shortest-Path Bridge**: `web/src/components/views/CrossYearMatrixView.tsx`, `web/src/components/views/GraphExplorerPanel.tsx`, `web/src/components/reader/ArgumentBlueprint.tsx`
+- **Topics, Localization & Styles**: `web/src/components/views/TopicsView.tsx`, `web/src/i18n/strings.ts`, `web/styles.css`
+- **Frontend Skills & Tests**: `.agents/skills/shem-mishmuel-web-dev/SKILL.md`, `.agents/skills/shem-mishmuel-web-review/SKILL.md`, `tests/ui/toc.spec.js`, `tests/ui/learning-experience-upgrades.spec.js`, `tests/ui/phase2-enhancements.spec.js`
+
+### Key Design Decisions
+
+1. **`.slipInner` clipping container**: Applying `overflow: hidden` directly to `.slip` would clip `.hasTickTop::before` and `.hasTickBottom::before`. Putting `overflow: hidden; border-radius: calc(var(--r2, 6px) - 1px)` on `.slipInner` keeps all four inner corners crisp across every card variant and scroll position while allowing the rotated diamond tick to protrude cleanly.
+2. **Computed bottom-tick surface tone (`data-tick-tone`)**: Because the bottom-most section of a stacked or single card varies (`navFooter` -> `--paper-2`, open `layerTwo` -> `--paper-0`, closed `tabBar` -> `--paper-1`), deriving `tickTone` in JSX guarantees seamless color blending when the popup flips above its anchor span.
+3. **Positive `expandedTocGroups` set**: Storing expanded keys (starting empty) collapses all nodes across all 4 ToC axes immediately without enumerating every axis key during bootstrap.
+4. **Scoped interactivity CSS**: Both `.kushya-card` (rendered as static `<div>` inside `LabeledHebrewCard` on `/themes`) and `.heara-item` (rendered as static `<div>` stats rows in `ProvenanceModal`) previously carried unscoped `cursor: pointer;` rules. Scoping cursor and hover highlights strictly to interactive element selectors eliminates misleading affordances.
+5. **Skill Guardrails**: Updated both `shem-mishmuel-web-dev` and `shem-mishmuel-web-review` to block hardcoded directional arrows, ASCII `->`/`<-` arrows, forced `dir="rtl"` on horizontal flow containers, unscoped `cursor: pointer` on non-clickable elements, and raw lowercase slug rendering in user-facing UI.

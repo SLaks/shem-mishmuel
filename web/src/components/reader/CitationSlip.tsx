@@ -74,14 +74,20 @@ import {
   ChevronEndIcon,
   ChevronStartIcon,
   CloseIcon,
-  ColumnsIcon,
   DiffIcon,
   DisputationIcon,
+  ExpoundersIcon,
   ExternalLinkIcon,
   FlagIcon,
+  InSeferIcon,
   LiturgyIcon,
-  PinBesideIcon,
+  ParallelsIcon,
+  PinInlineIcon,
+  SearchIcon,
+  StudyDeskIcon,
   VerificationSeal,
+  VerifyShieldIcon,
+  WitnessesIcon,
 } from "../common/Icons.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 import styles from "./CitationSlip.module.css";
@@ -1207,17 +1213,23 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const parallelsCount = relatedParallels.length;
     const inSeferCount = otherAppearances.length + motifCrossOccs.length;
 
-    const tabs: { readonly id: CitTabId; readonly label: string }[] = [];
-    if (witnessCount > 0) tabs.push({ id: "witnesses", label: dict.slipTabWitnesses(witnessCount) });
+    const tabs: { readonly id: CitTabId; readonly label: string; readonly icon: ReactNode }[] = [];
+    if (witnessCount > 0) {
+      tabs.push({ id: "witnesses", label: dict.slipTabWitnesses(witnessCount), icon: <WitnessesIcon size={12} /> });
+    }
     if (expoundersCount > 0) {
-      tabs.push({ id: "expounders", label: dict.slipTabExpounders(expoundersCount) });
+      tabs.push({ id: "expounders", label: dict.slipTabExpounders(expoundersCount), icon: <ExpoundersIcon size={12} /> });
     }
     if (parallelsCount > 0) {
-      tabs.push({ id: "parallels", label: dict.slipTabParallels(parallelsCount) });
+      tabs.push({ id: "parallels", label: dict.slipTabParallels(parallelsCount), icon: <ParallelsIcon size={12} /> });
     }
-    if (inSeferCount > 0) tabs.push({ id: "insefer", label: dict.slipTabInSefer(inSeferCount) });
-    if (isUnavail) tabs.push({ id: "search", label: dict.slipTabSearch });
-    tabs.push({ id: "verify", label: dict.slipTabVerification });
+    if (inSeferCount > 0) {
+      tabs.push({ id: "insefer", label: dict.slipTabInSefer(inSeferCount), icon: <InSeferIcon size={12} /> });
+    }
+    if (isUnavail) {
+      tabs.push({ id: "search", label: dict.slipTabSearch, icon: <SearchIcon size={12} /> });
+    }
+    tabs.push({ id: "verify", label: dict.slipTabVerification, icon: <VerifyShieldIcon size={12} /> });
 
     const firstVia = c.cited_via?.[0];
     const viaHref =
@@ -1308,6 +1320,50 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         actions.unpinStudyPane?.(citPaneId, c.seg_index);
         return;
       }
+      const parallelLinks = relatedParallels.map((p) => ({
+        id: `par:${p.parallel_id}`,
+        labelHe: formatRefUi(p.sefaria_ref, p.display_ref_he),
+        metaText: streamLabelUi(uiLang, p.target_work),
+        href:
+          actions.buildMaamarUrl?.(currentMaamarId, {
+            seg: p.seg_index,
+            parallel: p.parallel_id,
+          }) ?? `/maamar/${encodeURIComponent(currentMaamarId)}/${String(p.seg_index)}?parallel=${encodeURIComponent(p.parallel_id)}`,
+      }));
+      const inSeferLinks = [
+        ...otherAppearances.map((a, idx) => {
+          const te = tocById[a.maamar_id];
+          const secLbl = te
+            ? sectionTitleUi(uiLang, te.section_id ?? "", a.section_title_he ?? "")
+            : a.section_title_he ?? "";
+          const yrLbl = yearDisplayUi(uiLang, a.year_he ?? "", te?.year_numeric);
+          return {
+            id: `app:${a.maamar_id}:${String(a.seg_index)}:${String(idx)}`,
+            labelHe: a.maamar_header_he ?? te?.header_he ?? a.maamar_id,
+            metaText: [secLbl, yrLbl].filter(Boolean).join(" · "),
+            href:
+              actions.buildMaamarUrl?.(a.maamar_id, { seg: a.seg_index }) ??
+              `/maamar/${encodeURIComponent(a.maamar_id)}/${String(a.seg_index)}`,
+          };
+        }),
+        ...motifCrossOccs.map((occ, idx) => {
+          const te = tocById[occ.maamar_id];
+          const secLbl = te
+            ? sectionTitleUi(uiLang, te.section_id ?? "", occ.section_title_he)
+            : occ.section_title_he;
+          const yrLbl = yearDisplayUi(uiLang, occ.year_he, occ.year_numeric ?? te?.year_numeric);
+          return {
+            id: `motif:${occ.maamar_id}:${String(occ.seg_index)}:${String(idx)}`,
+            labelHe: occ.maamar_header_he,
+            metaText: [secLbl, yrLbl].filter(Boolean).join(" · "),
+            href:
+              actions.buildMaamarUrl?.(occ.maamar_id, {
+                seg: occ.seg_index,
+                footnote: occ.citation_id ?? null,
+              }) ?? `/maamar/${encodeURIComponent(occ.maamar_id)}/${String(occ.seg_index)}`,
+          };
+        }),
+      ];
       actions.pinStudyPane?.(
         {
           id: citPaneId,
@@ -1323,6 +1379,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             ? { noteHe: c.biur_note_he }
             : {}),
           ...(primaryUrl !== "" ? { externalUrl: primaryUrl } : {}),
+          ...(parallelLinks.length > 0 ? { parallelLinks } : {}),
+          ...(inSeferLinks.length > 0 ? { inSeferLinks } : {}),
           collapsed: false,
         },
         mode,
@@ -1404,7 +1462,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 handleTogglePinCit("desk");
               }}
             >
-              <ColumnsIcon size={13} />
+              <StudyDeskIcon size={14} />
             </button>
             <button
               type="button"
@@ -1417,7 +1475,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                 handleTogglePinCit("popin");
               }}
             >
-              <PinBesideIcon size={13} />
+              <PinInlineIcon size={14} />
             </button>
             {primaryUrl !== "" && (
               <a
@@ -1705,7 +1763,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       }));
                     }}
                   >
-                    {t.label}
+                    {t.icon}
+                    <span>{t.label}</span>
                   </button>
                 );
               })}
@@ -2016,6 +2075,17 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                         <div className={styles["rowNote"] ?? ""} dir="rtl">
                           {p.one_line_note_he ?? p.guiding_question_he}
                         </div>
+                      )}
+                      {(p.target_excerpt_he ?? "").trim() !== "" && (
+                        <details
+                          className={styles["detailsBlock"] ?? ""}
+                          onToggle={recomputePosition}
+                        >
+                          <summary>{dict.showExcerptLabel}</summary>
+                          <div className={styles["detailsExcerpt"] ?? ""} dir="rtl">
+                            {p.target_excerpt_he}
+                          </div>
+                        </details>
                       )}
                     </div>
                   );
@@ -2387,7 +2457,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                     );
                   }}
                 >
-                  <ColumnsIcon size={13} />
+                  <StudyDeskIcon size={14} />
                 </button>
               );
             })()}
@@ -2442,10 +2512,10 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             >
               {(
                 [
-                  ["biur", dict.slipTabBiur],
-                  ["verify", dict.slipTabVerification],
+                  ["biur", dict.slipTabBiur, <ExpoundersIcon key="i-biur" size={12} />],
+                  ["verify", dict.slipTabVerification, <VerifyShieldIcon key="i-verify" size={12} />],
                 ] as const
-              ).map(([id, label]) => {
+              ).map(([id, label, icon]) => {
                 const selected = activeParTab === id;
                 return (
                   <button
@@ -2461,7 +2531,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       }));
                     }}
                   >
-                    {label}
+                    {icon}
+                    <span>{label}</span>
                   </button>
                 );
               })}
@@ -2634,7 +2705,8 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                   }));
                 }}
               >
-                {dict.slipTabContext}
+                <WitnessesIcon size={12} />
+                <span>{dict.slipTabContext}</span>
               </button>
             </div>
             {isTopCard && (
@@ -2714,6 +2786,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             ? `cit:${entry.cit.citation_id}`
             : entry.key;
 
+        const cardTabs = getTabState(entry.key);
+        const hasOpenLayerTwo =
+          (entry.kind === "cit" && cardTabs.citTab !== null) ||
+          (entry.kind === "par" && cardTabs.parTab !== null) ||
+          (entry.kind === "sr" && cardTabs.srTab !== null);
+        const tickTone =
+          placedAbove && isLast
+            ? isTop && entry.kind === "cit"
+              ? "paper2"
+              : hasOpenLayerTwo
+                ? "paper0"
+                : "paper1"
+            : undefined;
+
         return (
           <aside
             key={cardKey}
@@ -2723,13 +2809,16 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
             aria-modal={isMobileViewport && isTop ? "true" : "false"}
             aria-labelledby={titleId}
             data-slip-role={isTop ? "active" : "context"}
+            data-tick-tone={tickTone}
           >
-            {isTop && <div className={styles["grabber"] ?? ""} aria-hidden="true" />}
-            {entry.kind === "cit"
-              ? renderCitationCardBody(entry, isTop, titleId)
-              : entry.kind === "par"
-                ? renderParallelCardBody(entry, isTop, titleId)
-                : renderSelfRefCardBody(entry, isTop, titleId)}
+            <div className={styles["slipInner"] ?? ""}>
+              {isTop && <div className={styles["grabber"] ?? ""} aria-hidden="true" />}
+              {entry.kind === "cit"
+                ? renderCitationCardBody(entry, isTop, titleId)
+                : entry.kind === "par"
+                  ? renderParallelCardBody(entry, isTop, titleId)
+                  : renderSelfRefCardBody(entry, isTop, titleId)}
+            </div>
             {isTop && !isMobileViewport && (
               <>
                 <div

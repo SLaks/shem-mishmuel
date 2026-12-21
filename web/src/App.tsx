@@ -265,7 +265,7 @@ interface ControllerState {
   triadsByMaamarId: Record<string, LineageTriadItem>;
   sourcesByRef: Record<string, readonly SourceAppearance[]>;
   maamarCache: Record<string, Maamar>;
-  collapsedTocGroups: Set<string>;
+  expandedTocGroups: Set<string>;
   openNoteSegs: Set<string>;
   returnTrail: ReturnTrailEntry[];
 
@@ -539,7 +539,7 @@ export function App(): ReactNode {
       triadsByMaamarId: {},
       sourcesByRef: {},
       maamarCache: {},
-      collapsedTocGroups: new Set(),
+      expandedTocGroups: new Set(),
       openNoteSegs: new Set(),
       returnTrail: [],
 
@@ -2429,11 +2429,11 @@ export function App(): ReactNode {
         }
       },
       toggleTocGroupCollapse: (key) => {
-        const next = new Set(st.collapsedTocGroups);
+        const next = new Set(st.expandedTocGroups);
         if (next.has(key)) next.delete(key);
         else next.add(key);
-        st.collapsedTocGroups = next;
-        patchAppBridgeSnapshot({ collapsedTocGroups: next });
+        st.expandedTocGroups = next;
+        patchAppBridgeSnapshot({ expandedTocGroups: next });
       },
       setTopicQuery: (query, immediate = false) => {
         st.topicQuery = query;

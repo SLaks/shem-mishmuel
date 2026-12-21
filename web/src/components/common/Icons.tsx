@@ -414,13 +414,136 @@ export const ColumnsIcon = memo(function ColumnsIcon({
   );
 });
 
+export const ArrowEndIcon = memo(function ArrowEndIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  const cls = ["icon-directional", className ?? ""].filter(Boolean).join(" ");
+  return (
+    <svg {...baseProps(size, cls)}>
+      <line x1="3.5" y1="10" x2="16" y2="10" />
+      <polyline points="11.5,5.5 16,10 11.5,14.5" />
+    </svg>
+  );
+});
+
+export const StudyDeskIcon = memo(function StudyDeskIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" />
+      <line x1="12.25" y1="3.75" x2="12.25" y2="16.25" />
+      <path d="M12.25 3.75h3.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5h-3.5z" fill="currentColor" fillOpacity="0.22" stroke="none" />
+      <line x1="5.25" y1="7.25" x2="9.75" y2="7.25" />
+      <line x1="5.25" y1="10" x2="9.75" y2="10" />
+      <line x1="5.25" y1="12.75" x2="8.5" y2="12.75" />
+    </svg>
+  );
+});
+
+export const PinInlineIcon = memo(function PinInlineIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M7.25 3.75h5.5l-.75 4.25 2 2.25H6L8 8z" />
+      <line x1="10" y1="10.25" x2="10" y2="16.5" />
+    </svg>
+  );
+});
+
+export const CollapsePanelIcon = memo(function CollapsePanelIcon({
+  size = 16,
+  className,
+}: IconProps): ReactNode {
+  const cls = ["icon-directional", className ?? ""].filter(Boolean).join(" ");
+  return (
+    <svg {...baseProps(size, cls)}>
+      <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" />
+      <line x1="12.25" y1="3.75" x2="12.25" y2="16.25" />
+      <polyline points="7,7.5 9.5,10 7,12.5" />
+    </svg>
+  );
+});
+
+export const WitnessesIcon = memo(function WitnessesIcon({
+  size = 14,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h8a1.5 1.5 0 0 1 1.5 1.5v10l-5.5-2.5-5.5 2.5z" />
+      <line x1="7.25" y1="7.25" x2="12.75" y2="7.25" />
+      <line x1="7.25" y1="9.75" x2="11.25" y2="9.75" />
+    </svg>
+  );
+});
+
+export const ExpoundersIcon = memo(function ExpoundersIcon({
+  size = 14,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M3.5 5.25c2.2-.8 4.4-.4 6.5.9 2.1-1.3 4.3-1.7 6.5-.9v9.5c-2.2-.8-4.4-.4-6.5.9-2.1-1.3-4.3-1.7-6.5-.9z" />
+      <line x1="10" y1="6.15" x2="10" y2="15.65" />
+    </svg>
+  );
+});
+
+export const ParallelsIcon = memo(function ParallelsIcon({
+  size = 14,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4.5" width="6" height="11" rx="1" />
+      <rect x="11" y="4.5" width="6" height="11" rx="1" />
+      <line x1="9" y1="10" x2="11" y2="10" />
+    </svg>
+  );
+});
+
+export const InSeferIcon = memo(function InSeferIcon({
+  size = 14,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="5.5" cy="10" r="2" />
+      <circle cx="14.5" cy="5.5" r="2" />
+      <circle cx="14.5" cy="14.5" r="2" />
+      <line x1="7.3" y1="9.1" x2="12.7" y2="6.4" />
+      <line x1="7.3" y1="10.9" x2="12.7" y2="13.6" />
+    </svg>
+  );
+});
+
+export const VerifyShieldIcon = memo(function VerifyShieldIcon({
+  size = 14,
+  className,
+}: IconProps): ReactNode {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M10 3l5.5 2.2v4.3c0 3.4-2.2 6.1-5.5 7.5-3.3-1.4-5.5-4.1-5.5-7.5V5.2z" />
+      <polyline points="7.5,10 9.3,11.8 12.8,8.2" />
+    </svg>
+  );
+});
+
 export const DiffIcon = memo(function DiffIcon({ size = 16, className }: IconProps): ReactNode {
   return (
     <svg {...baseProps(size, className)}>
-      <line x1="4" y1="7" x2="16" y2="7" />
-      <polyline points="7,4.5 4,7 7,9.5" />
-      <line x1="4" y1="13" x2="16" y2="13" />
-      <polyline points="13,10.5 16,13 13,15.5" />
+      <rect x="2.75" y="4" width="6" height="12" rx="1" />
+      <rect x="11.25" y="4" width="6" height="12" rx="1" />
+      <line x1="4.5" y1="8" x2="7" y2="8" />
+      <line x1="5.75" y1="6.75" x2="5.75" y2="9.25" />
+      <line x1="13" y1="8" x2="15.5" y2="8" />
+      <line x1="4.5" y1="12" x2="7" y2="12" />
+      <line x1="13" y1="12" x2="15.5" y2="12" />
     </svg>
   );
 });
