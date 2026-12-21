@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/era-and-lineage.schema.json",
+  "title": "Shem MiShmuel Historical Eras, Dynastic Lineage & Sourced Oral Traditions",
+  "description": "Sochatchov-WWI era context cards (5670-5686), Who-is-Who Chassidic/classical lineage graph seeded from works_registry and chronology, and strictly pre-1932 sourced oral-tradition notes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "copyright_cutoff_year",
+    "eras",
+    "year_milestones",
+    "masters",
+    "oral_traditions",
+    "stats"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "copyright_cutoff_year": { "type": "integer", "const": 1932 },
+    "eras": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "era_id",
+          "year_range_he",
+          "year_range_ce",
+          "location_he",
+          "location_en",
+          "title_he",
+          "title_en",
+          "historical_context_he",
+          "historical_context_en",
+          "intellectual_shift_he",
+          "intellectual_shift_en",
+          "maamar_count"
+        ],
+        "properties": {
+          "era_id": {
+            "type": "string",
+            "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+          },
+          "year_range_he": { "type": "string", "minLength": 1 },
+          "year_range_ce": { "type": "string", "minLength": 1 },
+          "location_he": { "type": "string", "minLength": 1 },
+          "location_en": { "type": "string", "minLength": 1 },
+          "title_he": { "type": "string", "minLength": 1 },
+          "title_en": { "type": "string", "minLength": 1 },
+          "historical_context_he": { "type": "string", "minLength": 1 },
+          "historical_context_en": { "type": "string", "minLength": 1 },
+          "intellectual_shift_he": { "type": "string", "minLength": 1 },
+          "intellectual_shift_en": { "type": "string", "minLength": 1 },
+          "maamar_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "year_milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year_numeric",
+          "year_he",
+          "year_ce",
+          "era_id",
+          "location_he",
+          "location_en",
+          "headline_he",
+          "headline_en",
+          "summary_he",
+          "summary_en",
+          "maamar_count"
+        ],
+        "properties": {
+          "year_numeric": { "type": "integer", "minimum": 5670, "maximum": 5686 },
+          "year_he": { "type": "string", "minLength": 1 },
+          "year_ce": { "type": "integer", "minimum": 1909, "maximum": 1926 },
+          "era_id": {
+            "type": "string",
+            "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+          },
+          "location_he": { "type": "string", "minLength": 1 },
+          "location_en": { "type": "string", "minLength": 1 },
+          "headline_he": { "type": "string", "minLength": 1 },
+          "headline_en": { "type": "string", "minLength": 1 },
+          "summary_he": { "type": "string", "minLength": 1 },
+          "summary_en": { "type": "string", "minLength": 1 },
+          "maamar_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "masters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "master_id",
+          "name_he",
+          "name_en",
+          "title_he",
+          "title_en",
+          "court_id",
+          "era_years",
+          "chronology_tier",
+          "generation_col",
+          "parent_master_ids",
+          "key_works_he",
+          "sefaria_topic_slug",
+          "bio_short_he",
+          "bio_short_en",
+          "corpus_citation_count",
+          "corpus_parallel_count",
+          "sample_maamar_ids"
+        ],
+        "properties": {
+          "master_id": { "type": "string", "minLength": 1 },
+          "name_he": { "type": "string", "minLength": 1 },
+          "name_en": { "type": "string", "minLength": 1 },
+          "title_he": { "type": "string", "minLength": 1 },
+          "title_en": { "type": "string", "minLength": 1 },
+          "court_id": { "type": "string", "minLength": 1 },
+          "era_years": { "type": "string", "minLength": 1 },
+          "death_year_ce": { "type": "integer" },
+          "chronology_tier": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "generation_col": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "parent_master_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "key_works_he": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "sefaria_topic_slug": { "type": "string" },
+          "bio_short_he": { "type": "string", "minLength": 1 },
+          "bio_short_en": { "type": "string", "minLength": 1 },
+          "corpus_citation_count": { "type": "integer", "minimum": 0 },
+          "corpus_parallel_count": { "type": "integer", "minimum": 0 },
+          "sample_maamar_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "oral_traditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note_id",
+          "reliability",
+          "master_id",
+          "master_he",
+          "master_en",
+          "title_he",
+          "title_en",
+          "summary_he",
+          "summary_en",
+          "printed_source_he",
+          "printed_source_en",
+          "printed_year_ce",
+          "license_basis",
+          "related_era_ids",
+          "related_section_ids",
+          "related_maamar_ids"
+        ],
+        "properties": {
+          "note_id": { "type": "string", "minLength": 1 },
+          "reliability": { "type": "string", "const": "oral_tradition" },
+          "master_id": { "type": "string", "minLength": 1 },
+          "master_he": { "type": "string", "minLength": 1 },
+          "master_en": { "type": "string", "minLength": 1 },
+          "title_he": { "type": "string", "minLength": 1 },
+          "title_en": { "type": "string", "minLength": 1 },
+          "summary_he": { "type": "string", "minLength": 1 },
+          "summary_en": { "type": "string", "minLength": 1 },
+          "printed_source_he": { "type": "string", "minLength": 1 },
+          "printed_source_en": { "type": "string", "minLength": 1 },
+          "printed_year_ce": { "type": "integer", "maximum": 1932 },
+          "license_basis": {
+            "type": "string",
+            "enum": ["public_domain_pre_1932", "open_licensed"]
+          },
+          "related_era_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+            }
+          },
+          "related_section_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "related_maamar_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_eras", "total_milestones", "total_masters", "total_oral_traditions", "total_maamarim"],
+      "properties": {
+        "total_eras": { "type": "integer", "minimum": 0 },
+        "total_milestones": { "type": "integer", "minimum": 0 },
+        "total_masters": { "type": "integer", "minimum": 0 },
+        "total_oral_traditions": { "type": "integer", "minimum": 0 },
+        "total_maamarim": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

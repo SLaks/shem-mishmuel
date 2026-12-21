@@ -23,7 +23,9 @@ import {
   saveSegmentNote,
   addSegmentHighlight,
   removeSegmentHighlight,
+  upsertChazarahCards,
 } from "../study-store.js";
+import { generateChazarahCardsForMaamar } from "./lib/chazarahAndTable.ts";
 import {
   formatRefUi,
   getNumberedCitations,
@@ -2536,7 +2538,16 @@ export function App(): ReactNode {
         setTimeout(() => { window.print(); }, 60);
       },
       toggleLearned: (maamarId) => {
-        toggleMaamarLearned(maamarId);
+        const nowLearned = toggleMaamarLearned(maamarId);
+        if (nowLearned) {
+          const doc =
+            st.currentMaamar?.maamar_id === maamarId
+              ? st.currentMaamar
+              : st.maamarCache[maamarId];
+          if (doc !== undefined) {
+            upsertChazarahCards(generateChazarahCardsForMaamar(doc));
+          }
+        }
         bumpStudyRevision();
       },
       toggleBookmarkSeg: (sIdx) => {
@@ -3439,7 +3450,9 @@ export function App(): ReactNode {
         e.key === "sm_learned_v1" ||
         e.key === "sm_bookmarks_v1" ||
         e.key === "sm_notes_v1" ||
-        e.key === "sm_highlights_v1"
+        e.key === "sm_highlights_v1" ||
+        e.key === "sm_chazarah_v1" ||
+        e.key === "sm_study_table_v1"
       ) {
         bumpStudyRevision();
       } else if (e.key === "sm_mistakes_v1") {

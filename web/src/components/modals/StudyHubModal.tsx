@@ -1,10 +1,18 @@
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import {
+  clearStudyTable,
   exportStudyData,
   getAllNotes,
   getBookmarks,
+  getChazarahCards,
   getLearnedSet,
+  getStudyTableItems,
   importStudyData,
+  moveStudyTableItemPosition,
+  removeStudyTableItem,
+  reorderStudyTableItem,
+  updateChazarahCard,
+  upsertChazarahCards,
 } from "../../../study-store.js";
 import {
   getAllDataModulePaths,
@@ -13,20 +21,32 @@ import {
   queryKeys,
 } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import {
+  exportSefariaSourceSheetJson,
+  exportStudyTableMarkdown,
+  generateChazarahCardsForMaamar,
+  getDueChazarahCards,
+  linearizeStudyTableItems,
+  rateChazarahCard,
+} from "../../lib/chazarahAndTable.ts";
 import { bumpStudyRevision, getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { StudyHubTab } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
-import { CheckIcon, DownloadIcon, UploadIcon } from "../common/Icons.tsx";
+import { CheckIcon, CloseIcon, DownloadIcon, PrintIcon, UploadIcon } from "../common/Icons.tsx";
 
 export function StudyHubModal(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const studyHubTab = useAppSelector((s) => s.studyHubTab);
   const flatTocList = useAppSelector((s) => s.flatTocList);
   const tocById = useAppSelector((s) => s.tocById);
-  // Subscribe to studyRevision so bookmark/note/learned/import changes re-render immediately.
+  const currentMaamar = useAppSelector((s) => s.currentMaamar);
+  // Subscribe to studyRevision so bookmark/note/learned/chazarah/table/import changes re-render immediately.
   useAppSelector((s) => s.studyRevision);
 
   const [offlineStatus, setOfflineStatus] = useState("");
+  const [revealedCardIds, setRevealedCardIds] = useState<Readonly<Record<string, boolean>>>({});
+  const [practiceAll, setPracticeAll] = useState(false);
+  const [sheetTitle, setSheetTitle] = useState("");
 
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -36,11 +56,27 @@ export function StudyHubModal(): ReactNode {
   const bookmarks = getBookmarks();
   const allNotes = getAllNotes();
   const learned = getLearnedSet();
+  const chazarahCards = getChazarahCards();
+  const dueChazarah = getDueChazarahCards(chazarahCards);
+  const tableItems = getStudyTableItems();
+  const linearizedTable = linearizeStudyTableItems(tableItems, "tray");
 
   const tabs: readonly (readonly [StudyHubTab, string])[] = [
     ["bookmarks", `${dict.studyTabBookmarks} (${String(bookmarks.length)})`],
     ["notes", `${dict.studyTabNotes} (${String(Object.keys(allNotes).length)})`],
     ["learned", `${dict.studyTabLearned} (${String(learned.size)}/${String(flatTocList.length)})`],
+    [
+      "chazarah",
+      isEn
+        ? `Chazarah (${String(dueChazarah.length)})`
+        : `חזרה (${String(dueChazarah.length)})`,
+    ],
+    [
+      "table",
+      isEn
+        ? `Study Table (${String(tableItems.length)})`
+        : `שולחן לימוד (${String(tableItems.length)})`,
+    ],
     ["backup", dict.studyTabBackup],
   ];
 
@@ -111,10 +147,37 @@ export function StudyHubModal(): ReactNode {
     setOfflineStatus(dict.cacheOfflineDone);
   };
 
+  const handleCopyMarkdown = async (): Promise<void> => {
+    const md = exportStudyTableMarkdown(tableItems, sheetTitle, uiLang, "tray");
+    try {
+      await navigator.clipboard.writeText(md);
+      actions.showToast?.(isEn ? "Copied Markdown" : "הועתק בפורמט Markdown");
+    } catch {
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `shem-mishmuel-sheet-${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  };
+
+  const handleExportSefariaJson = (): void => {
+    const doc = exportSefariaSourceSheetJson(tableItems, sheetTitle, "tray");
+    const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `shem-mishmuel-sefaria-sheet-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    actions.showToast?.(isEn ? "Exported Sefaria Source Sheet JSON" : "יוצא דף מקורות לספאריא");
+  };
+
   const notesList = Object.values(allNotes).sort((a, b) =>
     (b.updatedAt || "").localeCompare(a.updatedAt || ""),
   );
   const learnedPct = flatTocList.length > 0 ? Math.round((learned.size / flatTocList.length) * 100) : 0;
+  const activeReviewQueue = practiceAll ? chazarahCards : dueChazarah;
 
   return (
     <>
@@ -200,7 +263,11 @@ export function StudyHubModal(): ReactNode {
                 if (!entry) return null;
                 return (
                   <a key={id} className="search-result-card" href={makeUrl(id)} data-study-jump="1">
-                    <div className="search-result-meta" dir="rtl" style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                    <div
+                      className="search-result-meta"
+                      dir="rtl"
+                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
+                    >
                       <CheckIcon size={13} />
                       {entry.header_he}
                     </div>
@@ -209,6 +276,276 @@ export function StudyHubModal(): ReactNode {
               })}
             </div>
           </>
+        )}
+
+        {studyHubTab === "chazarah" && (
+          <div className="chazarah-panel" dir={dir}>
+            <div className="chazarah-header">
+              <p className="dynasty-sub" style={{ margin: 0 }}>
+                {isEn
+                  ? "Quiet Pre-Shabbos Chazarah: spaced recall cards derived from discourses you mark Learned (1d → 7d → 30d → annual cycle). Local-only, zero streaks."
+                  : "חזרה שקטה לערב שבת: כרטיסיות שינון מתוך מאמרים שסימנת כנלמדו (יום ← שבוע ← חודש ← מחזור הפרשה הבא)."}
+              </p>
+              <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
+                {currentMaamar !== null && (
+                  <button
+                    type="button"
+                    className="subtle-btn"
+                    onClick={() => {
+                      upsertChazarahCards(generateChazarahCardsForMaamar(currentMaamar));
+                      bumpStudyRevision();
+                      actions.showToast?.(
+                        isEn ? "Added Chazarah cards for current maamar" : "נוספו כרטיסיות חזרה למאמר הנוכחי",
+                      );
+                    }}
+                  >
+                    {isEn ? "+ Add current maamar" : "+ הוסף מאמר נוכחי"}
+                  </button>
+                )}
+                {chazarahCards.length > 0 && (
+                  <button
+                    type="button"
+                    className={`subtle-btn${practiceAll ? " active" : ""}`}
+                    aria-pressed={practiceAll}
+                    onClick={() => {
+                      setPracticeAll((p) => !p);
+                    }}
+                  >
+                    {practiceAll
+                      ? isEn
+                        ? `Due only (${String(dueChazarah.length)})`
+                        : `מיועדים לחזרה (${String(dueChazarah.length)})`
+                      : isEn
+                        ? `Show all (${String(chazarahCards.length)})`
+                        : `הצג הכל (${String(chazarahCards.length)})`}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {activeReviewQueue.length === 0 ? (
+              <p style={{ color: "var(--ink-muted)" }}>
+                {chazarahCards.length === 0
+                  ? isEn
+                    ? "Mark a maamar as Learned (or click '+ Add current maamar') to generate quiet Chazarah cards."
+                    : "סמנו מאמר כ״נלמד״ (או לחצו ״+ הוסף מאמר נוכחי״) ליצירת כרטיסיות חזרה שקטות."
+                  : isEn
+                    ? "All Chazarah cards are up to date for now. Toggle 'Show all' to review early."
+                    : "כל כרטיסיות החזרה מעודכנות לעת עתה. ניתן ללחוץ ״הצג הכל״ לחזרה מוקדמת."}
+              </p>
+            ) : (
+              <div className="chazarah-cards-list">
+                {activeReviewQueue.slice(0, 12).map((card) => {
+                  const isRevealed = revealedCardIds[card.cardId] === true;
+                  return (
+                    <article key={card.cardId} className="chazarah-card" dir={dir}>
+                      <div className="chazarah-card-meta">
+                        <a
+                          href={makeUrl(card.maamarId, card.segIndex)}
+                          className="ext-link"
+                          data-study-jump="1"
+                          dir="rtl"
+                        >
+                          {card.maamarTitleHe}
+                        </a>
+                        <span className="occ-chip">
+                          {card.kind === "kushya"
+                            ? isEn
+                              ? "Kushya"
+                              : "קושיא"
+                            : card.kind === "mashal"
+                              ? isEn
+                                ? "Mashal"
+                                : "משל"
+                              : isEn
+                                ? "Core Yesod"
+                                : "יסוד מרכזי"}
+                        </span>
+                      </div>
+                      <p className="chazarah-prompt" dir="rtl">
+                        {card.promptHe}
+                      </p>
+                      {!isRevealed ? (
+                        <button
+                          type="button"
+                          className="kinyan-reveal-btn"
+                          onClick={() => {
+                            setRevealedCardIds((prev) => ({ ...prev, [card.cardId]: true }));
+                          }}
+                        >
+                          {isEn ? "Reveal Answer" : "הצג תשובה"}
+                        </button>
+                      ) : (
+                        <div className="chazarah-answer-box">
+                          <p className="chazarah-answer" dir="rtl">
+                            {card.answerHe}
+                          </p>
+                          <div className="chazarah-rate-row">
+                            <button
+                              type="button"
+                              className="kinyan-reveal-btn"
+                              onClick={() => {
+                                updateChazarahCard(rateChazarahCard(card, "remembered"));
+                                setRevealedCardIds((prev) => ({ ...prev, [card.cardId]: false }));
+                                bumpStudyRevision();
+                              }}
+                            >
+                              {isEn ? "Remembered" : "זכרתי"}
+                            </button>
+                            <button
+                              type="button"
+                              className="subtle-btn"
+                              onClick={() => {
+                                updateChazarahCard(rateChazarahCard(card, "review_again"));
+                                setRevealedCardIds((prev) => ({ ...prev, [card.cardId]: false }));
+                                bumpStudyRevision();
+                              }}
+                            >
+                              {isEn ? "Review again" : "לחזור שוב"}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {studyHubTab === "table" && (
+          <div className="study-table-panel" dir={dir}>
+            <div className="study-table-toolbar">
+              <input
+                type="text"
+                className="toc-search-input"
+                value={sheetTitle}
+                onChange={(e) => {
+                  setSheetTitle(e.target.value);
+                }}
+                placeholder={isEn ? "Source sheet title..." : "כותרת דף המקורות..."}
+                aria-label={isEn ? "Source sheet title" : "כותרת דף המקורות"}
+              />
+              <div className="study-table-actions">
+                <button
+                  type="button"
+                  className="subtle-btn"
+                  disabled={tableItems.length === 0}
+                  onClick={() => {
+                    void handleCopyMarkdown();
+                  }}
+                >
+                  {isEn ? "Copy Markdown" : "העתק Markdown"}
+                </button>
+                <button
+                  type="button"
+                  className="subtle-btn"
+                  disabled={tableItems.length === 0}
+                  onClick={handleExportSefariaJson}
+                >
+                  <DownloadIcon size={13} />
+                  {isEn ? "Sefaria Sheet (.json)" : "דף ספאריא (.json)"}
+                </button>
+                <button
+                  type="button"
+                  className="subtle-btn"
+                  disabled={tableItems.length === 0}
+                  onClick={() => {
+                    window.print();
+                  }}
+                >
+                  <PrintIcon size={13} />
+                  {isEn ? "Print" : "הדפסה"}
+                </button>
+                {tableItems.length > 0 && (
+                  <button
+                    type="button"
+                    className="subtle-btn"
+                    onClick={() => {
+                      clearStudyTable();
+                      bumpStudyRevision();
+                    }}
+                  >
+                    {isEn ? "Clear" : "נקה"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {linearizedTable.length === 0 ? (
+              <p style={{ color: "var(--ink-muted)" }}>
+                {isEn
+                  ? "Your Study Table is empty. Click '+ Study Table' in any maamar to pin passages and export a Sefaria Source Sheet or Markdown."
+                  : "שולחן הלימוד ריק. לחצו על ״+ לשולחן״ בכל מאמר כדי להצמיד מקורות ולייצא דף מקורות לספאריא או Markdown."}
+              </p>
+            ) : (
+              <div className="study-table-board" role="list" dir={dir}>
+                {linearizedTable.map((item, idx) => (
+                  <article key={item.id} className="study-table-card" role="listitem" dir={dir}>
+                    <div className="study-table-card-head">
+                      <span className="occ-chip">#{String(idx + 1)}</span>
+                      <a
+                        href={makeUrl(item.maamarId, item.segIndex)}
+                        className="ext-link"
+                        data-study-jump="1"
+                        dir="rtl"
+                      >
+                        {item.titleHe}
+                      </a>
+                      <div className="study-table-card-controls">
+                        <button
+                          type="button"
+                          className="seg-tool-btn"
+                          aria-label={isEn ? "Move earlier" : "הזז מעלה"}
+                          disabled={idx === 0}
+                          onClick={() => {
+                            reorderStudyTableItem(item.id, -1);
+                            moveStudyTableItemPosition(item.id, item.x, Math.max(0, item.y - 120));
+                            bumpStudyRevision();
+                          }}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="seg-tool-btn"
+                          aria-label={isEn ? "Move later" : "הזז מטה"}
+                          disabled={idx === linearizedTable.length - 1}
+                          onClick={() => {
+                            reorderStudyTableItem(item.id, 1);
+                            moveStudyTableItemPosition(item.id, item.x, item.y + 120);
+                            bumpStudyRevision();
+                          }}
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          className="seg-tool-btn"
+                          aria-label={isEn ? "Remove from Study Table" : "הסר משולחן הלימוד"}
+                          onClick={() => {
+                            removeStudyTableItem(item.id);
+                            bumpStudyRevision();
+                          }}
+                        >
+                          <CloseIcon size={13} />
+                        </button>
+                      </div>
+                    </div>
+                    <p className="study-table-card-body" dir="rtl">
+                      {item.textHe}
+                    </p>
+                    {item.sourceRef && (
+                      <div className="toc-meta-mini" dir="ltr">
+                        {item.sourceRef}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
         )}
 
         {studyHubTab === "backup" && (

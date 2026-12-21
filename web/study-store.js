@@ -9,6 +9,8 @@ const KEYS = {
   notes: "sm_notes_v1",
   highlights: "sm_highlights_v1",
   lastRead: "sm_last_read_v1",
+  chazarah: "sm_chazarah_v1",
+  studyTable: "sm_study_table_v1",
 };
 
 function readJson(key, fallback) {
@@ -158,6 +160,98 @@ export function setLastRead({ maamarId, segIndex = 1, subIndex = null, titleHe =
   });
 }
 
+export function getChazarahCards() {
+  const arr = readJson(KEYS.chazarah, []);
+  return Array.isArray(arr) ? arr : [];
+}
+
+export function upsertChazarahCards(newCards) {
+  if (!Array.isArray(newCards) || newCards.length === 0) return getChazarahCards();
+  const existing = getChazarahCards();
+  const byId = new Map(existing.map((c) => [c.cardId, c]));
+  for (const card of newCards) {
+    if (card && card.cardId && !byId.has(card.cardId)) {
+      byId.set(card.cardId, card);
+    }
+  }
+  const merged = Array.from(byId.values());
+  writeJson(KEYS.chazarah, merged);
+  return merged;
+}
+
+export function updateChazarahCard(updatedCard) {
+  if (!updatedCard || !updatedCard.cardId) return getChazarahCards();
+  const existing = getChazarahCards();
+  const next = existing.map((c) => (c.cardId === updatedCard.cardId ? updatedCard : c));
+  writeJson(KEYS.chazarah, next);
+  return next;
+}
+
+export function removeChazarahCardsForMaamar(maamarId) {
+  const next = getChazarahCards().filter((c) => c.maamarId !== maamarId);
+  writeJson(KEYS.chazarah, next);
+  return next;
+}
+
+export function getStudyTableItems() {
+  const arr = readJson(KEYS.studyTable, []);
+  return Array.isArray(arr) ? arr : [];
+}
+
+export function addStudyTableItem(item) {
+  if (!item || !item.id) return getStudyTableItems();
+  const list = getStudyTableItems();
+  if (list.some((x) => x.id === item.id)) return list;
+  const idx = list.length;
+  const col = idx % 3;
+  const row = Math.floor(idx / 3);
+  const enriched = {
+    ...item,
+    x: typeof item.x === "number" ? item.x : 740 - col * 300,
+    y: typeof item.y === "number" ? item.y : 20 + row * 150,
+    order: typeof item.order === "number" ? item.order : idx,
+    createdAt: item.createdAt || new Date().toISOString(),
+  };
+  const next = [...list, enriched];
+  writeJson(KEYS.studyTable, next);
+  return next;
+}
+
+export function removeStudyTableItem(itemId) {
+  const next = getStudyTableItems()
+    .filter((x) => x.id !== itemId)
+    .map((x, idx) => ({ ...x, order: idx }));
+  writeJson(KEYS.studyTable, next);
+  return next;
+}
+
+export function moveStudyTableItemPosition(itemId, x, y) {
+  const clampedX = Math.max(0, Math.min(900, Math.round(x)));
+  const clampedY = Math.max(0, Math.min(900, Math.round(y)));
+  const next = getStudyTableItems().map((item) =>
+    item.id === itemId ? { ...item, x: clampedX, y: clampedY } : item
+  );
+  writeJson(KEYS.studyTable, next);
+  return next;
+}
+
+export function reorderStudyTableItem(itemId, delta) {
+  const list = [...getStudyTableItems()].sort((a, b) => a.order - b.order);
+  const idx = list.findIndex((x) => x.id === itemId);
+  const targetIdx = idx + delta;
+  if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return list;
+  const [moved] = list.splice(idx, 1);
+  list.splice(targetIdx, 0, moved);
+  const next = list.map((x, i) => ({ ...x, order: i }));
+  writeJson(KEYS.studyTable, next);
+  return next;
+}
+
+export function clearStudyTable() {
+  writeJson(KEYS.studyTable, []);
+  return [];
+}
+
 export function exportStudyData() {
   return JSON.stringify(
     {
@@ -167,6 +261,8 @@ export function exportStudyData() {
       bookmarks: getBookmarks(),
       notes: getAllNotes(),
       highlights: getAllHighlights(),
+      chazarah: getChazarahCards(),
+      studyTable: getStudyTableItems(),
     },
     null,
     2
@@ -180,4 +276,6 @@ export function importStudyData(rawJson) {
   if (Array.isArray(parsed.bookmarks)) writeJson(KEYS.bookmarks, parsed.bookmarks);
   if (parsed.notes && typeof parsed.notes === "object") writeJson(KEYS.notes, parsed.notes);
   if (parsed.highlights && typeof parsed.highlights === "object") writeJson(KEYS.highlights, parsed.highlights);
+  if (Array.isArray(parsed.chazarah)) writeJson(KEYS.chazarah, parsed.chazarah);
+  if (Array.isArray(parsed.studyTable)) writeJson(KEYS.studyTable, parsed.studyTable);
 }

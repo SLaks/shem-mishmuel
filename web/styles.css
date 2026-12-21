@@ -6983,3 +6983,493 @@ a.mistake-item-loc:hover {
   gap: 6px;
   margin-bottom: var(--s3);
 }
+
+
+/* ============================================================================
+   Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chazarah & Study Table
+   ============================================================================ */
+
+.era-chip-btn {
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.era-chip-btn:hover {
+  border-color: var(--brand-gold);
+  background: color-mix(in srgb, var(--brand-gold) 12%, var(--bg-sheet));
+}
+
+.era-context-card {
+  margin: 0.75rem 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--brand-gold);
+  border-radius: var(--r2, 8px);
+  background: var(--bg-sheet);
+  box-shadow: var(--e1);
+}
+
+.era-context-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.era-context-kicker {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.era-context-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.era-milestone-banner {
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brand-gold) 10%, var(--bg-sheet));
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 35%, var(--border-subtle));
+  margin-bottom: 0.75rem;
+}
+
+.era-milestone-year {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-gold);
+}
+
+.era-milestone-head {
+  display: block;
+  margin: 0.15rem 0 0.25rem;
+  font-size: 0.94rem;
+}
+
+.era-milestone-body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.era-context-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.era-context-block p,
+.musag-detail-block p {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.era-block-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.era-oral-section,
+.dynasty-oral-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.oral-tradition-slip {
+  padding: 0.6rem 0.75rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-canvas, var(--bg-sheet)) 60%, var(--bg-sheet));
+}
+
+.oral-slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.oral-reliability-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.oral-slip-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.oral-slip-source {
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Who-is-Who Dynastic Lineage Map */
+.dynasty-lineage-section,
+.musagim-browser-section {
+  margin-bottom: 1.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r2, 8px);
+  background: var(--bg-sheet);
+}
+
+.dynasty-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.dynasty-sub {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.dynasty-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(145px, 1fr));
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+
+.dynasty-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 145px;
+}
+
+.dynasty-col-header {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dynasty-col-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dynasty-node-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.dynasty-node-btn.is-sochatchov {
+  border-inline-start: 3px solid var(--brand-gold);
+}
+
+.dynasty-node-btn:hover,
+.dynasty-node-btn.active {
+  border-color: var(--brand-gold);
+  background: color-mix(in srgb, var(--brand-gold) 12%, var(--bg-sheet));
+}
+
+.dynasty-node-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dynasty-node-years,
+.dynasty-node-count {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.dynasty-inspector {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-canvas, var(--bg-sheet)) 45%, var(--bg-sheet));
+}
+
+.dynasty-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.dynasty-inspector-name {
+  font-size: 1rem;
+}
+
+.dynasty-inspector-en {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.dynasty-inspector-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}
+
+.dynasty-inspector-badges,
+.dynasty-works-row,
+.dynasty-sample-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dynasty-inspector-bio {
+  margin: 0.35rem 0 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dynasty-works-row,
+.dynasty-samples-row,
+.dynasty-sefaria-live {
+  margin-top: 0.55rem;
+}
+
+.dynasty-live-card {
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+}
+
+/* Biurei Musagim Cards */
+.musagim-browser-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.musagim-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.musagim-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+
+.musag-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-sheet);
+  overflow: hidden;
+}
+
+.musag-card-toggle {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.musag-card-toggle:hover {
+  background: color-mix(in srgb, var(--brand-gold) 7%, var(--bg-sheet));
+}
+
+.musag-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.musag-card-term {
+  font-size: 1rem;
+  font-family: var(--font-makor);
+}
+
+.musag-card-translit {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.musag-card-summary {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.musag-card-details {
+  padding: 0.65rem 0.85rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.musag-roots-list {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.musag-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.musag-popover-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Chazarah & Study Table */
+.chazarah-panel,
+.study-table-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chazarah-header,
+.study-table-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chazarah-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.chazarah-card {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-sheet);
+}
+
+.chazarah-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.chazarah-prompt {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.chazarah-answer-box {
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.chazarah-answer {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.chazarah-rate-row,
+.study-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.study-table-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .study-table-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.study-table-card {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.study-table-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.study-table-card-controls {
+  margin-inline-start: auto;
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.study-table-card-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}

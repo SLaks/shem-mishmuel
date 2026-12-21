@@ -59,6 +59,8 @@ import {
   CrossYearMatrixView,
   type CrossYearGroupView,
 } from "./CrossYearMatrixView.tsx";
+import { BiureiMusagimSection } from "./BiureiMusagimSection.tsx";
+import { DynasticLineageMap } from "./DynasticLineageMap.tsx";
 import { GraphExplorerPanel } from "./GraphExplorerPanel.tsx";
 
 function mapCrossYearGroupToView(
@@ -348,15 +350,20 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
 
   if (filtered.length === 0) {
     return (
-      <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
-        {dict.noTopicsFound}
-      </p>
+      <>
+        <BiureiMusagimSection searchQuery={q} />
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      </>
     );
   }
 
   return (
-    <CollapsibleTopicSection
-      id="concepts"
+    <>
+      <BiureiMusagimSection searchQuery={q} />
+      <CollapsibleTopicSection
+        id="concepts"
       heading={`${dict.conceptsIndexHeading} (${String(filtered.length)})`}
       dir={dir}
       collapsed={collapsedSections.has("concepts")}
@@ -435,7 +442,8 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
           );
         }}
       />
-    </CollapsibleTopicSection>
+      </CollapsibleTopicSection>
+    </>
   );
 });
 
@@ -1738,16 +1746,19 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     topicSubtab === "expounders"
   ) {
     bodyNode = (
-      <TopicsGraphSubtab
-        topicSubtab={topicSubtab}
-        graph={graph}
-        tocById={tocById}
-        uiLang={uiLang}
-        q={q}
-        actions={actions}
-        collapsedSections={collapsedSections}
-        onToggleSection={toggleSection}
-      />
+      <>
+        {topicSubtab === "lineage" && <DynasticLineageMap />}
+        <TopicsGraphSubtab
+          topicSubtab={topicSubtab}
+          graph={graph}
+          tocById={tocById}
+          uiLang={uiLang}
+          q={q}
+          actions={actions}
+          collapsedSections={collapsedSections}
+          onToggleSection={toggleSection}
+        />
+      </>
     );
   } else {
     bodyNode = (

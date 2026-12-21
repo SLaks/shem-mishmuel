@@ -16,6 +16,7 @@ import {
 import { getMistakes } from "../../../mistake-store.js";
 import { serializeRevealedSet } from "../../../router.js";
 import {
+  addStudyTableItem,
   getAllHighlights,
   getAllNotes,
   getBookmarks,
@@ -71,6 +72,7 @@ import {
   triggerSlipPulseIfOpen,
 } from "../../reader/popoverStore.ts";
 import {
+  bumpStudyRevision,
   getAppBridgeActions,
   getAppBridgeSnapshot,
   useAppSelector,
@@ -113,6 +115,7 @@ import {
   type CorrespondenceGroupView,
 } from "./CorrespondenceCard.tsx";
 import { DisputationCompareView } from "./DisputationCompareView.tsx";
+import { EraContextPopover } from "./EraContextPopover.tsx";
 import { GraphTrailBar } from "./GraphTrailBar.tsx";
 import { InlinePopover } from "./InlinePopover.tsx";
 import { MiniOutline } from "./MiniOutline.tsx";
@@ -1215,6 +1218,10 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
   const openNoteSegs = useAppSelector((s) => s.openNoteSegs);
   const returnTrail = useAppSelector((s) => s.returnTrail);
   const studyRevision = useAppSelector((s) => s.studyRevision);
+  const [eraCardOpen, setEraCardOpen] = useState(false);
+  const handleCloseEraCard = useCallback(() => {
+    setEraCardOpen(false);
+  }, []);
   const mistakeRevision = useAppSelector((s) => s.mistakeRevision);
 
   const deferredTocQuery = useDeferredValue(tocQuery);
@@ -2259,9 +2266,45 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             <span className="occ-chip" dir={dir}>
               {occChipText}
             </span>
-            <span className="occ-chip era" dir={dir}>
+            <button
+              type="button"
+              className="occ-chip era era-chip-btn"
+              aria-expanded={eraCardOpen}
+              aria-controls="era-context-card"
+              dir={dir}
+              onClick={() => {
+                setEraCardOpen((prev) => !prev);
+              }}
+            >
               {eraChipText}
-            </span>
+            </button>
+            <button
+              type="button"
+              className="occ-chip era-chip-btn no-print"
+              dir={dir}
+              onClick={() => {
+                const firstSeg = m.segments.find((s) => s.discourse_role !== "year_header");
+                const textHe =
+                  m.mavo?.core_yesod?.statement_he?.trim() ||
+                  firstSeg?.source_raw.slice(0, 260) ||
+                  m.title.header_he;
+                addStudyTableItem({
+                  id: `maamar:${m.maamar_id}`,
+                  kind: "segment",
+                  maamarId: m.maamar_id,
+                  segIndex: firstSeg?.seg_index ?? 1,
+                  titleHe: m.title.header_he,
+                  textHe,
+                  ...(tocEntry?.sefaria_ref ? { sourceRef: tocEntry.sefaria_ref } : {}),
+                  sourceRefHe: m.title.header_he,
+                  url: actions.buildMaamarUrl?.(m.maamar_id) ?? `/maamar/${m.maamar_id}`,
+                });
+                bumpStudyRevision();
+                actions.showToast?.(uiLang === "en" ? "Pinned to Study Table" : "נוסף לשולחן הלימוד");
+              }}
+            >
+              {uiLang === "en" ? "+ Study Table" : "+ לשולחן"}
+            </button>
             {chCount > 1 && chIdx > 0 && (
               <span className="occ-chip sibling" dir={dir}>
                 {dict.chapterSiblingBadge(chIdx, chCount)}
@@ -2311,6 +2354,14 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             <div className="print-qr-caption">{dict.printQrCaption}</div>
           </div>
         </header>
+
+        <EraContextPopover
+          open={eraCardOpen}
+          onClose={handleCloseEraCard}
+          eraId={m.year.historical_era ?? ""}
+          yearNumeric={m.year.numeric}
+          sectionId={m.section_id}
+        />
 
         {showMavo && (
           <>

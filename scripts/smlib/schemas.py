@@ -146,6 +146,23 @@ __all__ = [
     "Phase2BlindKeyEntry",
     "Phase2EnrichmentTaskSummary",
     "Phase2EnrichmentReport",
+    "MUSAG_DOMAINS",
+    "MusagDomain",
+    "MusagRootSource",
+    "MusagCorpusOccurrence",
+    "BiurMusagEntry",
+    "BiureiMusagimStats",
+    "BiureiMusagimDocument",
+    "CuratedMusagRootSource",
+    "CuratedBiurMusagEntry",
+    "BiureiMusagimCuratedSeed",
+    "YearMilestone",
+    "EraContextCard",
+    "DynastyMasterNode",
+    "OralTraditionNote",
+    "EraAndLineageStats",
+    "EraAndLineageDocument",
+    "EraAndLineageCuratedSeed",
     "load_range_plan",
     "extract_run_maamar_ids",
     "resolve_run_scope",
@@ -2227,3 +2244,223 @@ class Phase2EnrichmentReport(_StrictSchemaModel):
     dry_run: bool = False
     scite_intent_refined_count: StrictInt = Field(default=0, ge=0)
     tasks: tuple[Phase2EnrichmentTaskSummary, ...] = ()
+
+
+MUSAG_DOMAINS: tuple[str, ...] = ("kabbalah", "chassidus", "lomdus", "avodah", "machshavah")
+MusagDomain = Literal["kabbalah", "chassidus", "lomdus", "avodah", "machshavah"]
+
+
+class MusagRootSource(_StrictSchemaModel):
+    """Primary classical root source grounding a curated Biur Musag concept primer."""
+
+    sefaria_ref: str = Field(min_length=1)
+    display_ref_he: str = Field(min_length=1)
+    work_he: str = Field(min_length=1)
+    work_en: str = Field(min_length=1)
+    note_he: str = Field(min_length=1)
+    note_en: str = Field(min_length=1)
+    verified_in_sqlite: bool = False
+    chronology_tier: StrictInt = Field(ge=1, le=7)
+
+
+class MusagCorpusOccurrence(_StrictSchemaModel):
+    """Verified occurrence of a curated concept primer inside a Shem MiShmuel segment."""
+
+    maamar_id: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    year_he: str = ""
+    section_id: str = ""
+    snippet_he: str = ""
+    step_he: str = ""
+
+
+class BiurMusagEntry(_StrictSchemaModel):
+    """Single curated two-level Kabbalistic/Chassidic/Lomdic concept primer."""
+
+    musag_id: str = Field(min_length=1)
+    term_he: str = Field(min_length=1)
+    term_pointed_he: str = Field(min_length=1)
+    translit_en: str = Field(min_length=1)
+    title_en: str = Field(min_length=1)
+    domain: MusagDomain
+    aliases_he: tuple[str, ...] = ()
+    plain_intuition_he: str = Field(min_length=1)
+    plain_intuition_en: str = Field(min_length=1)
+    analogy_he: str = ""
+    analogy_en: str = ""
+    sochatchov_angle_he: str = Field(min_length=1)
+    sochatchov_angle_en: str = Field(min_length=1)
+    root_sources: tuple[MusagRootSource, ...] = Field(min_length=1)
+    related_musag_ids: tuple[str, ...] = ()
+    corpus_count: StrictInt = Field(default=0, ge=0)
+    corpus_occurrences: tuple[MusagCorpusOccurrence, ...] = ()
+
+
+class BiureiMusagimStats(_StrictSchemaModel):
+    """Aggregate counters for `data/indexes/biurei_musagim.json`."""
+
+    total_musagim: StrictInt = Field(ge=0)
+    total_root_sources: StrictInt = Field(ge=0)
+    verified_root_sources: StrictInt = Field(ge=0)
+    total_corpus_occurrences: StrictInt = Field(ge=0)
+    domains: dict[str, StrictInt] = Field(default_factory=dict)
+
+
+class BiureiMusagimDocument(_StrictSchemaModel):
+    """Top-level schema for `data/indexes/biurei_musagim.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=1)
+    stats: BiureiMusagimStats
+    musagim: tuple[BiurMusagEntry, ...] = ()
+
+
+class CuratedMusagRootSource(_StrictSchemaModel):
+    """Curated root source record inside `local_db/biurei_musagim_curated.json`."""
+
+    sefaria_ref: str = Field(min_length=1)
+    display_ref_he: str = Field(min_length=1)
+    work_he: str = Field(min_length=1)
+    work_en: str = Field(min_length=1)
+    note_he: str = Field(min_length=1)
+    note_en: str = Field(min_length=1)
+
+
+class CuratedBiurMusagEntry(_StrictSchemaModel):
+    """Curated primer entry inside `local_db/biurei_musagim_curated.json`."""
+
+    musag_id: str = Field(min_length=1)
+    term_he: str = Field(min_length=1)
+    term_pointed_he: str = Field(min_length=1)
+    translit_en: str = Field(min_length=1)
+    title_en: str = Field(min_length=1)
+    domain: MusagDomain
+    aliases_he: tuple[str, ...] = ()
+    plain_intuition_he: str = Field(min_length=1)
+    plain_intuition_en: str = Field(min_length=1)
+    analogy_he: str = ""
+    analogy_en: str = ""
+    sochatchov_angle_he: str = Field(min_length=1)
+    sochatchov_angle_en: str = Field(min_length=1)
+    root_sources: tuple[CuratedMusagRootSource, ...] = Field(min_length=1)
+    related_musag_ids: tuple[str, ...] = ()
+
+
+class BiureiMusagimCuratedSeed(_StrictSchemaModel):
+    """Typed contract for `local_db/biurei_musagim_curated.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    description: str = ""
+    musagim: tuple[CuratedBiurMusagEntry, ...] = Field(min_length=1)
+
+
+class EraContextCard(_StrictSchemaModel):
+    """Historical context band for Sochatchov (5670-5674), wartime Lodz (5675-5678), or Otwock (5679-5686)."""
+
+    era_id: HistoricalEraId
+    year_range_he: str = Field(min_length=1)
+    year_range_ce: str = Field(min_length=1)
+    location_he: str = Field(min_length=1)
+    location_en: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    title_en: str = Field(min_length=1)
+    historical_context_he: str = Field(min_length=1)
+    historical_context_en: str = Field(min_length=1)
+    intellectual_shift_he: str = Field(min_length=1)
+    intellectual_shift_en: str = Field(min_length=1)
+    maamar_count: StrictInt = Field(default=0, ge=0)
+
+
+class YearMilestone(_StrictSchemaModel):
+    """Yearly historical milestone for a Shem MiShmuel discourse year (5670-5686)."""
+
+    year_numeric: StrictInt = Field(ge=5670, le=5686)
+    year_he: str = Field(min_length=1)
+    year_ce: StrictInt = Field(ge=1909, le=1926)
+    era_id: HistoricalEraId
+    location_he: str = Field(min_length=1)
+    location_en: str = Field(min_length=1)
+    headline_he: str = Field(min_length=1)
+    headline_en: str = Field(min_length=1)
+    summary_he: str = Field(min_length=1)
+    summary_en: str = Field(min_length=1)
+    maamar_count: StrictInt = Field(default=0, ge=0)
+
+
+class DynastyMasterNode(_StrictSchemaModel):
+    """Who-is-Who Chassidic or classical master node in the dynastic lineage map."""
+
+    master_id: str = Field(min_length=1)
+    name_he: str = Field(min_length=1)
+    name_en: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    title_en: str = Field(min_length=1)
+    court_id: str = Field(min_length=1)
+    era_years: str = Field(min_length=1)
+    death_year_ce: StrictInt | None = None
+    chronology_tier: StrictInt = Field(ge=1, le=7)
+    generation_col: StrictInt = Field(ge=0, le=5)
+    parent_master_ids: tuple[str, ...] = ()
+    key_works_he: tuple[str, ...] = ()
+    sefaria_topic_slug: str = ""
+    bio_short_he: str = Field(min_length=1)
+    bio_short_en: str = Field(min_length=1)
+    corpus_citation_count: StrictInt = Field(default=0, ge=0)
+    corpus_parallel_count: StrictInt = Field(default=0, ge=0)
+    sample_maamar_ids: tuple[str, ...] = ()
+
+
+class OralTraditionNote(_StrictSchemaModel):
+    """Strictly gated pre-1932 printed oral-tradition / Maaseh Tzaddikim note (never lineage_root)."""
+
+    note_id: str = Field(min_length=1)
+    reliability: Literal["oral_tradition"] = "oral_tradition"
+    master_id: str = Field(min_length=1)
+    master_he: str = Field(min_length=1)
+    master_en: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    title_en: str = Field(min_length=1)
+    summary_he: str = Field(min_length=1)
+    summary_en: str = Field(min_length=1)
+    printed_source_he: str = Field(min_length=1)
+    printed_source_en: str = Field(min_length=1)
+    printed_year_ce: StrictInt = Field(le=1932)
+    license_basis: Literal["public_domain_pre_1932", "open_licensed"] = "public_domain_pre_1932"
+    related_era_ids: tuple[HistoricalEraId, ...] = ()
+    related_section_ids: tuple[str, ...] = ()
+    related_maamar_ids: tuple[str, ...] = ()
+
+
+class EraAndLineageStats(_StrictSchemaModel):
+    """Aggregate counters for `data/indexes/era_and_lineage.json`."""
+
+    total_eras: StrictInt = Field(ge=0)
+    total_milestones: StrictInt = Field(ge=0)
+    total_masters: StrictInt = Field(ge=0)
+    total_oral_traditions: StrictInt = Field(ge=0)
+    total_maamarim: StrictInt = Field(ge=0)
+
+
+class EraAndLineageDocument(_StrictSchemaModel):
+    """Top-level schema for `data/indexes/era_and_lineage.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=1)
+    copyright_cutoff_year: Literal[1932] = 1932
+    eras: tuple[EraContextCard, ...] = Field(min_length=3)
+    year_milestones: tuple[YearMilestone, ...] = ()
+    masters: tuple[DynastyMasterNode, ...] = ()
+    oral_traditions: tuple[OralTraditionNote, ...] = ()
+    stats: EraAndLineageStats
+
+
+class EraAndLineageCuratedSeed(_StrictSchemaModel):
+    """Typed contract for `local_db/era_and_lineage_curated.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    copyright_cutoff_year: Literal[1932] = 1932
+    description: str = ""
+    eras: tuple[EraContextCard, ...] = Field(min_length=3)
+    year_milestones: tuple[YearMilestone, ...] = ()
+    masters: tuple[DynastyMasterNode, ...] = ()
+    oral_traditions: tuple[OralTraditionNote, ...] = ()

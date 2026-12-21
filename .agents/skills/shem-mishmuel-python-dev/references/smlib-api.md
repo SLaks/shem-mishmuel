@@ -278,3 +278,8 @@ Offline canonical Sefaria-chapter -> Hebrew-year mapping for dated *Sefat Emet* 
 
 ## `smlib/disciple_witnesses.py`
 Registry- and `AdaptiveLearningStore`-backed oral-master -> printed disciple-witness resolver (`DEFAULT_REGISTRY_PATH`, `clear_disciple_rules_cache()`, `load_disciple_witness_rules()`, `detect_oral_master_rule()`, `is_registered_disciple_witness_for_window()`, `make_disciple_witness_key()`, `find_disciple_witness_matches()`, `record_disciple_witness_learning()`) matching oral Chassidic masters (`harim_gur`, `kotzk`, `peshischa` in `local_db/authority_cues_registry.json`) to printed disciple works (`Sefat Emet`, `Peri Tzadik`, `Tiferet Shlomo`, `Mei HaShiloach`) via BM25 FTS5 + attribution-marker verification + `core_citation.learned_disciple_witnesses`.
+
+---
+
+## `smlib/phase3_indexes.py`
+Deterministic Phase 3 index builders (`DEFAULT_BIUREI_MUSAGIM_CURATED_PATH`, `DEFAULT_ERA_AND_LINEAGE_CURATED_PATH`, `build_biurei_musagim_index()`, `build_era_and_lineage_index()`) compiling `data/indexes/biurei_musagim.json` (two-level Kabbalistic/Chassidic/Lomdic concept primers with proclitic-aware corpus occurrences and SQLite root-source verification) and `data/indexes/era_and_lineage.json` (Sochatchov–WWI `5670–5686` era cards, yearly milestones, Who-is-Who dynastic lineage nodes, and strictly pre-1932 printed `oral_tradition` notes).

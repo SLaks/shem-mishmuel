@@ -48,6 +48,24 @@ export interface LastReadInput {
   readonly titleHe?: string;
 }
 
+import type { ChazarahCard, StudyTableItem } from "./src/lib/chazarahAndTable.ts";
+
+export interface StudyTableItemInput {
+  readonly id: string;
+  readonly kind: StudyTableItem["kind"];
+  readonly maamarId: string;
+  readonly segIndex: number;
+  readonly titleHe: string;
+  readonly textHe: string;
+  readonly sourceRef?: string;
+  readonly sourceRefHe?: string;
+  readonly url?: string;
+  readonly x?: number;
+  readonly y?: number;
+  readonly order?: number;
+  readonly createdAt?: string;
+}
+
 export interface StudyExport {
   version: 1;
   exportedAt: string;
@@ -55,6 +73,8 @@ export interface StudyExport {
   bookmarks: Bookmark[];
   notes: Record<string, SegmentNote>;
   highlights: Record<string, Highlight[]>;
+  chazarah?: ChazarahCard[];
+  studyTable?: StudyTableItem[];
 }
 
 export function getLearnedSet(): Set<string>;
@@ -77,6 +97,16 @@ export function addSegmentHighlight(maamarId: string, segIndex: number, text: st
 export function removeSegmentHighlight(maamarId: string, segIndex: number, text: string): Highlight[];
 export function getLastRead(): LastRead | null;
 export function setLastRead(input: LastReadInput): void;
+export function getChazarahCards(): ChazarahCard[];
+export function upsertChazarahCards(newCards: readonly ChazarahCard[]): ChazarahCard[];
+export function updateChazarahCard(updatedCard: ChazarahCard): ChazarahCard[];
+export function removeChazarahCardsForMaamar(maamarId: string): ChazarahCard[];
+export function getStudyTableItems(): StudyTableItem[];
+export function addStudyTableItem(item: StudyTableItemInput): StudyTableItem[];
+export function removeStudyTableItem(itemId: string): StudyTableItem[];
+export function moveStudyTableItemPosition(itemId: string, x: number, y: number): StudyTableItem[];
+export function reorderStudyTableItem(itemId: string, delta: number): StudyTableItem[];
+export function clearStudyTable(): StudyTableItem[];
 export function exportStudyData(): string;
 /** @throws {SyntaxError} on malformed JSON; `Error("Invalid study backup JSON")` on non-object roots. */
 export function importStudyData(rawJson: string): void;

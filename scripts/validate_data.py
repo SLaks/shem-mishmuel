@@ -42,8 +42,10 @@ from smlib.hebrew_norm import STOPWORDS_HE
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.schemas import (
+    BiureiMusagimDocument,
     ConcordanceTermsDocument,
     CrossYearMatrixDocument,
+    EraAndLineageDocument,
     GraphSectionDetailsShard,
     GraphTopologyDocument,
     KushyaIndexDocument,
@@ -670,6 +672,86 @@ def validate_sharded_indexes(
                             f"cross_year_matrix.{grp.group_id}",
                             f"Row {row.maamar_id!r} section_id={row.section_id!r} != {m_meta.get('section_id')!r}",
                         )
+
+    # 6. Biurei Musagim Concept Primers (`data/indexes/biurei_musagim.json`)
+    bm_rel = eps.get("biurei_musagim")
+    bm_path = (root_dir / bm_rel) if bm_rel else (indexes_dir / "biurei_musagim.json")
+    if bm_rel and not bm_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing biurei_musagim file: {bm_path}")
+    elif bm_path.is_file():
+        bm_raw = load_json(bm_path)
+        if "biurei_musagim" in schemas:
+            validate_against_schema(
+                bm_raw,
+                schemas["biurei_musagim"],
+                schemas["biurei_musagim"],
+                "biurei_musagim",
+                errs,
+            )
+        try:
+            bm_doc = BiureiMusagimDocument.model_validate(bm_raw)
+        except ValidationError as exc:
+            errs.add("biurei_musagim", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            bm_doc = None
+        if bm_doc is not None:
+            if bm_doc.stats.total_musagim != len(bm_doc.musagim):
+                errs.add("biurei_musagim", "stats.total_musagim != len(musagim)")
+            if bm_doc.stats.total_root_sources != sum(len(m.root_sources) for m in bm_doc.musagim):
+                errs.add("biurei_musagim", "stats.total_root_sources mismatch")
+            if bm_doc.stats.total_corpus_occurrences != sum(m.corpus_count for m in bm_doc.musagim):
+                errs.add("biurei_musagim", "stats.total_corpus_occurrences mismatch")
+            seen_mids: set[str] = set()
+            for entry in bm_doc.musagim:
+                if entry.musag_id in seen_mids:
+                    errs.add("biurei_musagim", f"Duplicate musag_id {entry.musag_id!r}")
+                seen_mids.add(entry.musag_id)
+                for occ in entry.corpus_occurrences:
+                    if occ.maamar_id not in maamarim_by_id:
+                        errs.add(f"biurei_musagim.{entry.musag_id}", f"Unknown maamar_id {occ.maamar_id!r}")
+
+    # 7. Historical Eras, Dynastic Lineage & Pre-1932 Oral Traditions (`data/indexes/era_and_lineage.json`)
+    el_rel = eps.get("era_and_lineage")
+    el_path = (root_dir / el_rel) if el_rel else (indexes_dir / "era_and_lineage.json")
+    if el_rel and not el_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing era_and_lineage file: {el_path}")
+    elif el_path.is_file():
+        el_raw = load_json(el_path)
+        if "era_and_lineage" in schemas:
+            validate_against_schema(
+                el_raw,
+                schemas["era_and_lineage"],
+                schemas["era_and_lineage"],
+                "era_and_lineage",
+                errs,
+            )
+        try:
+            el_doc = EraAndLineageDocument.model_validate(el_raw)
+        except ValidationError as exc:
+            errs.add("era_and_lineage", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            el_doc = None
+        if el_doc is not None:
+            if el_doc.copyright_cutoff_year != 1932:
+                errs.add("era_and_lineage", f"copyright_cutoff_year={el_doc.copyright_cutoff_year} != 1932")
+            if el_doc.stats.total_eras != len(el_doc.eras):
+                errs.add("era_and_lineage", "stats.total_eras != len(eras)")
+            if el_doc.stats.total_masters != len(el_doc.masters):
+                errs.add("era_and_lineage", "stats.total_masters != len(masters)")
+            if el_doc.stats.total_oral_traditions != len(el_doc.oral_traditions):
+                errs.add("era_and_lineage", "stats.total_oral_traditions != len(oral_traditions)")
+            if el_doc.stats.total_maamarim != len(maamarim_by_id):
+                errs.add("era_and_lineage", "stats.total_maamarim != ToC maamarim")
+            master_ids = {m.master_id for m in el_doc.masters}
+            for note in el_doc.oral_traditions:
+                if note.printed_year_ce > 1932 or note.reliability != "oral_tradition":
+                    errs.add(
+                        f"era_and_lineage.{note.note_id}", "Oral tradition violates 1932 cutoff or reliability gate"
+                    )
+                if note.master_id not in master_ids:
+                    errs.add(f"era_and_lineage.{note.note_id}", f"Unknown master_id {note.master_id!r}")
+            for master in el_doc.masters:
+                for mid in master.sample_maamar_ids:
+                    if mid not in maamarim_by_id:
+                        errs.add(f"era_and_lineage.{master.master_id}", f"Unknown sample_maamar_id {mid!r}")
     _ = json  # keep stdlib import active if extended
 
 
@@ -719,6 +801,8 @@ def main(argv: list[str] | None = None) -> int:
         ("sources_manifest", "sources-manifest.schema.json"),
         ("concordance_terms", "concordance-terms.schema.json"),
         ("cross_year_matrix", "cross-year-matrix.schema.json"),
+        ("biurei_musagim", "biurei-musagim.schema.json"),
+        ("era_and_lineage", "era-and-lineage.schema.json"),
     ):
         opt_p = SCHEMA_DIR / opt_filename
         if opt_p.exists():

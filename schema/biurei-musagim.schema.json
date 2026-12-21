@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/biurei-musagim.schema.json",
+  "title": "Shem MiShmuel Biurei Musagim Concept Primers Index",
+  "description": "Curated two-level Kabbalistic, Chassidic, Lomdic, and Machshavah concept primers with verified primary root sources and corpus occurrences.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "stats", "musagim"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_musagim", "total_root_sources", "verified_root_sources", "total_corpus_occurrences", "domains"],
+      "properties": {
+        "total_musagim": { "type": "integer", "minimum": 0 },
+        "total_root_sources": { "type": "integer", "minimum": 0 },
+        "verified_root_sources": { "type": "integer", "minimum": 0 },
+        "total_corpus_occurrences": { "type": "integer", "minimum": 0 },
+        "domains": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "musagim": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "musag_id",
+          "term_he",
+          "term_pointed_he",
+          "translit_en",
+          "title_en",
+          "domain",
+          "aliases_he",
+          "plain_intuition_he",
+          "plain_intuition_en",
+          "sochatchov_angle_he",
+          "sochatchov_angle_en",
+          "root_sources",
+          "related_musag_ids",
+          "corpus_count",
+          "corpus_occurrences"
+        ],
+        "properties": {
+          "musag_id": { "type": "string", "minLength": 1 },
+          "term_he": { "type": "string", "minLength": 1 },
+          "term_pointed_he": { "type": "string", "minLength": 1 },
+          "translit_en": { "type": "string", "minLength": 1 },
+          "title_en": { "type": "string", "minLength": 1 },
+          "domain": {
+            "type": "string",
+            "enum": ["kabbalah", "chassidus", "lomdus", "avodah", "machshavah"]
+          },
+          "aliases_he": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "plain_intuition_he": { "type": "string", "minLength": 1 },
+          "plain_intuition_en": { "type": "string", "minLength": 1 },
+          "analogy_he": { "type": "string" },
+          "analogy_en": { "type": "string" },
+          "sochatchov_angle_he": { "type": "string", "minLength": 1 },
+          "sochatchov_angle_en": { "type": "string", "minLength": 1 },
+          "root_sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sefaria_ref",
+                "display_ref_he",
+                "work_he",
+                "work_en",
+                "note_he",
+                "note_en",
+                "verified_in_sqlite",
+                "chronology_tier"
+              ],
+              "properties": {
+                "sefaria_ref": { "type": "string", "minLength": 1 },
+                "display_ref_he": { "type": "string", "minLength": 1 },
+                "work_he": { "type": "string", "minLength": 1 },
+                "work_en": { "type": "string", "minLength": 1 },
+                "note_he": { "type": "string", "minLength": 1 },
+                "note_en": { "type": "string", "minLength": 1 },
+                "verified_in_sqlite": { "type": "boolean" },
+                "chronology_tier": { "type": "integer", "minimum": 1, "maximum": 7 }
+              }
+            }
+          },
+          "related_musag_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "corpus_count": { "type": "integer", "minimum": 0 },
+          "corpus_occurrences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_id", "seg_index", "year_he", "section_id", "snippet_he"],
+              "properties": {
+                "maamar_id": { "type": "string", "minLength": 1 },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "year_he": { "type": "string" },
+                "section_id": { "type": "string" },
+                "snippet_he": { "type": "string" },
+                "step_he": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

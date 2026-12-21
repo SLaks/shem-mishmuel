@@ -27,6 +27,12 @@ from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_
 from .chronology import classify_witness_chronology
 from .citation_graph import open_citation_graph
 from .cross_year import build_cross_year_matrix, extract_topology_cross_year_edges
+from .phase3_indexes import (
+    DEFAULT_BIUREI_MUSAGIM_CURATED_PATH,
+    DEFAULT_ERA_AND_LINEAGE_CURATED_PATH,
+    build_biurei_musagim_index,
+    build_era_and_lineage_index,
+)
 from .hebrew_norm import (
     STOPWORDS_HE,
     center_excerpt,
@@ -95,6 +101,8 @@ __all__ = [
     "build_kushya_index",
     "build_concordance_terms_index",
     "build_cross_year_matrix",
+    "build_biurei_musagim_index",
+    "build_era_and_lineage_index",
     "build_graph_topology",
     "build_graph_section_details",
     "commit_corpus_files",
@@ -2481,6 +2489,8 @@ def rebuild_and_commit_corpus_indexes(
     eps["kushya_index"] = "data/indexes/kushya_index.json"
     eps["concordance_terms"] = "data/indexes/concordance_terms.json"
     eps["cross_year_matrix"] = "data/indexes/cross_year_matrix.json"
+    eps["biurei_musagim"] = "data/indexes/biurei_musagim.json"
+    eps["era_and_lineage"] = "data/indexes/era_and_lineage.json"
     eps["graph_topology"] = "data/indexes/graph_topology.json"
     eps["graph_details_pattern"] = "data/indexes/graph_details/{section_id}.json"
     if topics_doc is not None or topics_path.exists():
@@ -2542,6 +2552,8 @@ def rebuild_and_commit_corpus_indexes(
     kushya_index_path = d_dir / "indexes" / "kushya_index.json"
     concordance_path = d_dir / "indexes" / "concordance_terms.json"
     cross_year_path = d_dir / "indexes" / "cross_year_matrix.json"
+    biurei_musagim_path = d_dir / "indexes" / "biurei_musagim.json"
+    era_and_lineage_path = d_dir / "indexes" / "era_and_lineage.json"
     topology_path = d_dir / "indexes" / "graph_topology.json"
     graph_details_dir = d_dir / "indexes" / "graph_details"
 
@@ -2563,6 +2575,19 @@ def rebuild_and_commit_corpus_indexes(
         shard_docs,
         generated_at=now_iso,
     )
+    bm_curated = workspace_local_db / "biurei_musagim_curated.json"
+    el_curated = workspace_local_db / "era_and_lineage_curated.json"
+    biurei_musagim_model = build_biurei_musagim_index(
+        shard_docs,
+        curated_path=bm_curated if bm_curated.is_file() else DEFAULT_BIUREI_MUSAGIM_CURATED_PATH,
+        sqlite_path=sqlite_p,
+        generated_at=now_iso,
+    )
+    era_and_lineage_model = build_era_and_lineage_index(
+        shard_docs,
+        curated_path=el_curated if el_curated.is_file() else DEFAULT_ERA_AND_LINEAGE_CURATED_PATH,
+        generated_at=now_iso,
+    )
     topology_model = build_graph_topology(
         shard_docs,
         topics_doc=eff_topics_doc,
@@ -2581,6 +2606,8 @@ def rebuild_and_commit_corpus_indexes(
     index_writes.append((kushya_index_path, kushya_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((concordance_path, concordance_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((cross_year_path, cross_year_model.model_dump(mode="json", exclude_none=True)))
+    index_writes.append((biurei_musagim_path, biurei_musagim_model.model_dump(mode="json", exclude_none=True)))
+    index_writes.append((era_and_lineage_path, era_and_lineage_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((topology_path, topology_model.model_dump(mode="json", exclude_none=True)))
     for sec_id, detail_model in sorted(section_details_map.items()):
         index_writes.append(

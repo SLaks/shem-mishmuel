@@ -20,6 +20,7 @@ Modules:
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
+- `smlib.phase3_indexes`    Deterministic Phase 3 index builders (`biurei_musagim.json` and `era_and_lineage.json`).
 - `smlib.quote_worthiness` Adaptive quote-worthiness, 68-vol *Shem MiShmuel* contrastive prose log-odds, and concept-vs-glue classification.
 - `smlib.red_flags`         Stop-the-Line red-flag clustering, circuit breakers, and pause reporting.
 - `smlib.schemas`           Pydantic v2 typed contracts for blind verdicts, author decisions, zones, and girsa resolution.
@@ -63,6 +64,7 @@ __all__ = [
     "logging_utils",
     "net",
     "obligation_ledger",
+    "phase3_indexes",
     "quote_worthiness",
     "red_flags",
     "schemas",

@@ -30,7 +30,7 @@ export type ModalType =
   | "study"
   | "shortcuts"
   | "mistakes";
-export type StudyHubTab = "bookmarks" | "notes" | "learned" | "backup";
+export type StudyHubTab = "bookmarks" | "notes" | "learned" | "chazarah" | "table" | "backup";
 export type MistakeModalTab = "report" | "queue";
 
 export interface SourceLicenseEntry {
@@ -96,6 +96,8 @@ export interface ManifestEntrypoints {
   readonly sources_shard_pattern?: string;
   readonly concordance_terms?: string;
   readonly cross_year_matrix?: string;
+  readonly biurei_musagim?: string;
+  readonly era_and_lineage?: string;
 }
 
 export interface Manifest {

@@ -1,9 +1,15 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { memo, useMemo, useState, type ReactNode } from "react";
 import {
+  biureiMusagimQueryOptions,
   concordanceTermsQueryOptions,
   hasDataModule,
 } from "../../data/queries.ts";
+import {
+  MUSAG_DOMAIN_META,
+  findMusagForCandidates,
+  type BiureiMusagimDocument,
+} from "../../lib/biureiMusagim.ts";
 import {
   getUiDir,
   getUiStrings,
@@ -80,20 +86,27 @@ export const WordLookupPopover = memo(function WordLookupPopover({
   const dir = getUiDir(uiLang);
 
   const [activeTabByWord, setActiveTabByWord] = useState<
-    Readonly<Record<string, "corpus" | "lexicon">>
+    Readonly<Record<string, "musag" | "corpus" | "lexicon">>
   >({});
 
   const targetKey = target !== null ? `${target.rawWord}:${String(target.segIndex)}` : "";
-  const activeTab =
-    targetKey !== "" ? (activeTabByWord[targetKey] ?? "corpus") : "corpus";
 
   const concordancePath =
     manifest?.entrypoints.concordance_terms ?? "data/indexes/concordance_terms.json";
   const hasConcordanceFile = hasDataModule(concordancePath);
 
+  const musagimPath =
+    manifest?.entrypoints.biurei_musagim ?? "data/indexes/biurei_musagim.json";
+  const hasMusagimFile = hasDataModule(musagimPath);
+
   const { data: concordanceDoc } = useQuery({
     ...concordanceTermsQueryOptions<ConcordanceTermsPayload>(concordancePath),
     enabled: target !== null && hasConcordanceFile,
+  });
+
+  const { data: musagimDoc } = useQuery({
+    ...biureiMusagimQueryOptions<BiureiMusagimDocument>(musagimPath),
+    enabled: target !== null && hasMusagimFile,
   });
 
   const candidates = useMemo<readonly string[]>(() => {
@@ -108,6 +121,15 @@ export const WordLookupPopover = memo(function WordLookupPopover({
     }
     return [...uniq];
   }, [generateWordCandidates, target]);
+
+  const matchedMusag = useMemo(
+    () => findMusagForCandidates(musagimDoc, candidates),
+    [candidates, musagimDoc],
+  );
+
+  const defaultTab: "musag" | "corpus" = matchedMusag !== null ? "musag" : "corpus";
+  const activeTab: "musag" | "corpus" | "lexicon" =
+    targetKey !== "" ? (activeTabByWord[targetKey] ?? defaultTab) : defaultTab;
 
   const localMaamarHits = useMemo(() => {
     if (target === null || currentMaamar === null || candidates.length === 0) {
@@ -253,6 +275,19 @@ export const WordLookupPopover = memo(function WordLookupPopover({
       </header>
 
       <div className="word-lookup-tabs" role="tablist" dir={dir}>
+        {matchedMusag !== null && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "musag"}
+            className={`prefs-opt-btn${activeTab === "musag" ? " active" : ""}`}
+            onClick={() => {
+              setActiveTabByWord((prev) => ({ ...prev, [targetKey]: "musag" }));
+            }}
+          >
+            {uiLang === "en" ? "Concept Primer" : "ביאור מושג"}
+          </button>
+        )}
         <button
           type="button"
           role="tab"
@@ -278,7 +313,52 @@ export const WordLookupPopover = memo(function WordLookupPopover({
       </div>
 
       <div className="word-lookup-body" role="tabpanel" dir={dir}>
-        {activeTab === "corpus" ? (
+        {activeTab === "musag" && matchedMusag !== null ? (
+          <div className="musag-popover-body" dir={dir}>
+            <div className="musag-popover-head">
+              <strong dir="rtl">{matchedMusag.term_pointed_he}</strong>
+              {uiLang === "en" && <span> ({matchedMusag.translit_en})</span>}
+              <span className="occ-chip">
+                {uiLang === "en"
+                  ? MUSAG_DOMAIN_META[matchedMusag.domain].labelEn
+                  : MUSAG_DOMAIN_META[matchedMusag.domain].labelHe}
+              </span>
+            </div>
+            <div className="musag-detail-block">
+              <div className="era-block-label">
+                {uiLang === "en" ? "Plain Intuition" : "הבנה פשוטה"}
+              </div>
+              <p>{uiLang === "en" ? matchedMusag.plain_intuition_en : matchedMusag.plain_intuition_he}</p>
+            </div>
+            {(uiLang === "en" ? matchedMusag.analogy_en : matchedMusag.analogy_he) && (
+              <div className="musag-detail-block">
+                <div className="era-block-label">
+                  {uiLang === "en" ? "Analogy" : "משל"}
+                </div>
+                <p>{uiLang === "en" ? matchedMusag.analogy_en : matchedMusag.analogy_he}</p>
+              </div>
+            )}
+            <div className="musag-detail-block">
+              <div className="era-block-label">
+                {uiLang === "en" ? "In Shem MiShmuel" : "בשם משמואל"}
+              </div>
+              <p>{uiLang === "en" ? matchedMusag.sochatchov_angle_en : matchedMusag.sochatchov_angle_he}</p>
+            </div>
+            <div className="musag-detail-block">
+              <div className="era-block-label">
+                {uiLang === "en" ? "Root Sources" : "מקורות השורש"}
+              </div>
+              <ul className="musag-roots-list">
+                {matchedMusag.root_sources.map((rs) => (
+                  <li key={rs.sefaria_ref}>
+                    <strong dir="rtl">{rs.display_ref_he}</strong> —{" "}
+                    {uiLang === "en" ? rs.note_en : rs.note_he}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : activeTab === "corpus" ? (
           <>
             {corpusGlossaryHint !== "" && (
               <p className="glossary-def" dir="rtl" style={{ margin: "0 0 0.5rem" }}>

@@ -89,6 +89,10 @@ export const queryKeys = {
     ["corpus", "concordanceTerms", normalizeDataPath(path)] as const,
   crossYearMatrix: (path = "data/indexes/cross_year_matrix.json") =>
     ["corpus", "crossYearMatrix", normalizeDataPath(path)] as const,
+  biureiMusagim: (path = "data/indexes/biurei_musagim.json") =>
+    ["corpus", "biureiMusagim", normalizeDataPath(path)] as const,
+  eraAndLineage: (path = "data/indexes/era_and_lineage.json") =>
+    ["corpus", "eraAndLineage", normalizeDataPath(path)] as const,
   collectiveMotifs: (path: string) =>
     ["corpus", "collectiveMotifs", normalizeDataPath(path)] as const,
   unresolved: (path: string) =>
@@ -242,6 +246,24 @@ export function crossYearMatrixQueryOptions<T = unknown>(
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.crossYearMatrix>> {
   return queryOptions({
     queryKey: queryKeys.crossYearMatrix(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function biureiMusagimQueryOptions<T = unknown>(
+  path = "data/indexes/biurei_musagim.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.biureiMusagim>> {
+  return queryOptions({
+    queryKey: queryKeys.biureiMusagim(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
+export function eraAndLineageQueryOptions<T = unknown>(
+  path = "data/indexes/era_and_lineage.json",
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.eraAndLineage>> {
+  return queryOptions({
+    queryKey: queryKeys.eraAndLineage(path),
     queryFn: () => loadData<T>(path),
   });
 }
