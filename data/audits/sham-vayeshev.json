@@ -14,12 +14,12 @@
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:12",
         "candidate_sefaria_ref": "Otzar Midrashim, The Book of Zerubavel 1:4",
-        "input_payload_sha256": "7670fcfd0ee89d73056d08aae7c6321b22828f4ed0ab0f97ed64a791333c383d"
+        "input_payload_sha256": "2a3e2f1146356c036d0aa7109148956690ba22aa1a16f87def891dddcc46f2c4"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.538
+        "ngram_jaccard_overlap": 0.683
       },
       "verdict": "accepted"
     }

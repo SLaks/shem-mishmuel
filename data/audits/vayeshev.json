@@ -784,12 +784,12 @@
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:12",
         "candidate_sefaria_ref": "Otzar Midrashim, The Book of Zerubavel 1:4",
-        "input_payload_sha256": "7670fcfd0ee89d73056d08aae7c6321b22828f4ed0ab0f97ed64a791333c383d"
+        "input_payload_sha256": "2a3e2f1146356c036d0aa7109148956690ba22aa1a16f87def891dddcc46f2c4"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.538
+        "ngram_jaccard_overlap": 0.683
       },
       "verdict": "accepted"
     },
@@ -9014,7 +9014,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:9",
-        "candidate_sefaria_ref": "Berachot 12b",
+        "candidate_sefaria_ref": "Berakhot 12b:22",
         "input_payload_sha256": "3e684ca1e1a128dfe87944c370b1c9974ab66b44679b162e789815c224659d1a"
       },
       "deterministic_checks": {
@@ -9028,7 +9028,7 @@
         "independent_target_claim_he": "בברכות י״ב ע״ב תניא: 'אחרי עיניכם' זה הרהור עבירה (ונלמד משמשון שביקש אשה 'כי היא ישרה בעיני'), ו'אתם זונים' זה הרהור עבודה זרה.",
         "notes": "בברכות י״ב ע״ב הגירסא היא 'אחרי עיניכם — זה הרהור עבירה' (בענייני עריות), ואילו 'אתם זונים' מוסב שם על הרהור עבודה זרה (שלא כלשון 'אחרי עיניכם זה זנות' שבשם משמואל)."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayeshev-5673-01-s09-08",
@@ -22054,7 +22054,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:20",
-        "candidate_sefaria_ref": "Ma'alot HaMiddot, xx; On Diligence and Laziness 7",
+        "candidate_sefaria_ref": "Harchev Davar on Exodus 36:8",
         "input_payload_sha256": "a5c674cadf4b396ee8c5a67b74d2dece25ab758d95ee859cd3ac0e88559134f4"
       },
       "deterministic_checks": {
@@ -30577,7 +30577,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:6",
-        "candidate_sefaria_ref": "Berachot 17a",
+        "candidate_sefaria_ref": "Berakhot 17a:12",
         "input_payload_sha256": "839007165879eaf995c2cff7e4679a463b1f6b99a41d46ddb3188620bda3da36"
       },
       "deterministic_checks": {
@@ -37222,6 +37222,50 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.97
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-02-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-02-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:12:1",
+        "candidate_sefaria_ref": "Zohar Chadash, Vayeshev 16",
+        "input_payload_sha256": "2727830f8ced5c26e4d5a8e15a92b7106f5d220f538a4720a244d6ea476dd453"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-04-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-04-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14-15:1",
+        "candidate_sefaria_ref": "Zohar Chadash, Vayeshev 16",
+        "input_payload_sha256": "8780691c5d02b3f49cb181dddb149c44700bec641184be438bb619926a2f3436"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
     }

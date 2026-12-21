@@ -858,6 +858,94 @@
         "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5675-01-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5675-01-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:1-11:9",
+        "candidate_sefaria_ref": "Ramban on Exodus 20:8:1",
+        "input_payload_sha256": "1855fe7c1063dd1ce511860ffb9df40acc48eaa50429ef2669a1805382006976"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5677-03-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5677-03-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:25-28:2",
+        "candidate_sefaria_ref": "Deuteronomy 6:6",
+        "input_payload_sha256": "3c0336373bec2b2c16e6f430013dd545b42f78616e6ba653b5561cd94c9605c0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5678-02-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5678-02-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 6:10-19:1",
+        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+        "input_payload_sha256": "d942486f21224c2d3d65c3f6ba145188aadd3da82510ae2147cd472b1322e289"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vaeschanan-5675-03-s07-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vaeschanan-5675-03-s07-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:7",
+        "candidate_sefaria_ref": "Midrash Aggadah, Numbers 21:19:2",
+        "input_payload_sha256": "ad35b7c5dfb0fb060030544b9f9c55dbae46af98718b2e74e656b095b781bdf9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
     }
   ]
 }

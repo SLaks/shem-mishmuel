@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T21:06:37.384960+00:00",
+  "generated_at": "2026-12-21T02:17:52.303407+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 347,
-    "unique_sources": 181,
+    "total_unresolved_citations": 346,
+    "unique_sources": 180,
     "by_category": {
-      "acharonim_chassidus": 97,
+      "acharonim_chassidus": 96,
       "bavli": 21,
       "maharal": 28,
       "midrash_aggadah": 52,
@@ -17,7 +17,7 @@
     },
     "by_reason": {
       "general_unspecified_reference": 77,
-      "locus_not_matched_in_available_text": 183,
+      "locus_not_matched_in_available_text": 182,
       "not_in_sefaria_or_open_corpora": 19,
       "oral_or_family_tradition": 68
     },
@@ -25,7 +25,7 @@
       "confirmed_oral_tradition": 43,
       "needs_blind_verification": 162,
       "needs_manual_text": 61,
-      "open": 81
+      "open": 80
     }
   },
   "entries": [
@@ -6208,78 +6208,6 @@
       "pipeline_origin": "legacy_migration",
       "audit_id": "aud-cit-cue-chanukah-5680-05-s01-036",
       "resolution_status": "needs_blind_verification"
-    },
-    {
-      "unresolved_id": "unres-cit-chanukah-5680-04-s02-05",
-      "citation_id": "cit-chanukah-5680-04-s02-05",
-      "maamar_id": "chanukah-5680-06",
-      "section_id": "chanukah",
-      "section_title_he": "חנוכה",
-      "year_he": "תר\"פ",
-      "maamar_header_he": "נר חנוכה לעורר ריב עם היצר ונר שבת לשלום ביתו",
-      "shard_path": "data/maamarim/chanukah/chanukah-5680-06.json",
-      "seg_index": 2,
-      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 59:2",
-      "source_anchor": {
-        "char_start": 508,
-        "char_end": 651,
-        "exact_text": "וכענין שהגיד כ\"ק אדמו\"ר הרי\"ם זצללה\"ה מגור בפסוק והוצאתי אתכם מתחת סבלות מצרים, היינו שלא יוכלו עוד לסבול את גזירות המצריים עד שצעקו אל ה' עכ\"ד"
-      },
-      "surrounding_context_he": "...תקותם הי' ליהרג על קדושת שמו יתברך, אבל השי\"ת אמץ את רוחם והגביה את נפשם עד שחשבו את עצמם לבעלי ריב עם היוונים, וכענין שהגיד כ\"ק אדמו\"ר הרי\"ם זצללה\"ה מגור בפסוק והוצאתי אתכם מתחת סבלות מצרים, היינו שלא יוכלו עוד לסבול את גזירות המצריים עד שצעקו אל ה' עכ\"ד, ובאופן זה יתפרש נמי הא דרבת את ריבם, היינו שעשית אותם בעלי ריב ולא כמתייאשים, ואח\"כ דנת את דינם כמו בין שני...",
-      "display_ref_he": "חידושי הרי\"ם על התורה, וארא",
-      "display_ref_en": "Chiddushei HaRim on Torah",
-      "source_key": "חידושי הרי\"ם על התורה, וארא",
-      "requested_refs": [
-        "External:חידושי הרי\"ם על התורה, וארא"
-      ],
-      "work_title_he": "חידושי הרי\"ם על התורה",
-      "locator_he": "וארא",
-      "author_or_tradition_he": "רבי יצחק מאיר אלתר מגור",
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "step_summary_he": "הגבהת נפש ישראל מייאוש וכניעה למעמד בעלי ריב מול היוונים",
-      "unavailability_reason": "locus_not_matched_in_available_text",
-      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
-      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
-      "checked_providers": [
-        {
-          "provider": "sefaria",
-          "query": "External:חידושי הרי\"ם על התורה, וארא",
-          "status": "not_found",
-          "detail": "Not present in local Sefaria SQLite database."
-        }
-      ],
-      "candidate_leads": [],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%99%22%D7%9D+%D7%A2%D7%9C+%D7%94%D7%AA%D7%95%D7%A8%D7%94+%D7%95%D7%9B%D7%A2%D7%A0%D7%99%D7%9F+%D7%A9%D7%94%D7%92%D7%99%D7%93+%D7%9B%D7%A7&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%99%22%D7%9D+%D7%A2%D7%9C+%D7%94%D7%AA%D7%95%D7%A8%D7%94&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%99%22%D7%9D+%D7%A2%D7%9C+%D7%94%D7%AA%D7%95%D7%A8%D7%94"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%99%22%D7%9D+%D7%A2%D7%9C+%D7%94%D7%AA%D7%95%D7%A8%D7%94+%D7%95%D7%9B%D7%A2%D7%A0%D7%99%D7%9F+%D7%A9%D7%94%D7%92%D7%99%D7%93+%D7%9B%D7%A7"
-        }
-      ],
-      "pipeline_origin": "extraction_pipeline",
-      "audit_id": "aud-cit-chanukah-5680-04-s02-05",
-      "resolution_status": "open"
     },
     {
       "unresolved_id": "unres-cit-chanukah-5680-04-s04-02",
