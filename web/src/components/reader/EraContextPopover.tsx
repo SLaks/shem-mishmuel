@@ -106,7 +106,7 @@ export const EraContextPopover = memo(function EraContextPopover({
         </button>
       </div>
 
-      {isLoading && doc === undefined && (
+      {isLoading && (
         <p className="toc-meta-mini" dir={dir}>
           {isEn ? "Loading historical context..." : "טוען רקע היסטורי..."}
         </p>

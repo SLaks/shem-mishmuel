@@ -64,8 +64,8 @@ export function generateChazarahCardsForMaamar(
   const kushyos = mavo?.kushyos ?? [];
   for (let i = 0; i < Math.min(2, kushyos.length); i += 1) {
     const k = kushyos[i];
-    if (k === undefined || !k.question_he.trim()) continue;
-    const resolvedSegNum = k.resolved_in_segs[0] ?? k.raised_in_seg ?? 1;
+    if (!k?.question_he.trim()) continue;
+    const resolvedSegNum = k.resolved_in_segs[0] ?? k.raised_in_seg;
     const resolvedSeg = maamar.segments.find((s) => s.seg_index === resolvedSegNum);
     const answerHe =
       yesodThesis ||
@@ -77,7 +77,7 @@ export function generateChazarahCardsForMaamar(
       maamarId: maamar.maamar_id,
       maamarTitleHe: titleHe,
       sectionId,
-      segIndex: k.raised_in_seg || 1,
+      segIndex: k.raised_in_seg > 0 ? k.raised_in_seg : 1,
       kind: "kushya",
       promptHe: k.question_he.trim(),
       answerHe,
@@ -202,7 +202,10 @@ export function linearizeStudyTableItems(
 ): readonly StudyTableItem[] {
   const copy = [...items];
   if (mode === "tray") {
-    return copy.sort((a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt));
+    return copy.sort((a, b) => {
+      if (a.order !== b.order) return a.order - b.order;
+      return a.createdAt.localeCompare(b.createdAt);
+    });
   }
   const BAND_H = 110;
   return copy.sort((a, b) => {

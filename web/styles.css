@@ -7559,7 +7559,7 @@ a.mistake-item-loc:hover {
   display: grid;
   grid-template-columns: repeat(6, minmax(145px, 1fr));
   gap: 0.65rem;
-  overflow-x: auto;
+  overflow-inline: auto;
   padding-bottom: 0.4rem;
 }
 

@@ -210,8 +210,12 @@ describe("Phase 3: Study Table RTL linearization & Sefaria/Markdown export", () 
     assert.equal(sheet.title, "שיעור וישב");
     assert.equal(sheet.status, "unlisted");
     assert.equal(sheet.sources.length, 3);
-    assert.ok(sheet.sources[0]?.outsideText?.includes("פתיחת המאמר"));
-    assert.equal(sheet.sources[1]?.ref, "Zohar 1:183b");
-    assert.equal(sheet.sources[1]?.heRef, "זוהר ח״א קפג ע״ב");
+    const s0 = sheet.sources[0];
+    const s1 = sheet.sources[1];
+    assert.ok(s0 !== undefined);
+    assert.ok(s1 !== undefined);
+    assert.equal(s0.outsideText?.includes("פתיחת המאמר"), true);
+    assert.equal(s1.ref, "Zohar 1:183b");
+    assert.equal(s1.heRef, "זוהר ח״א קפג ע״ב");
   });
 });

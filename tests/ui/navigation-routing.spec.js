@@ -201,8 +201,17 @@ test.describe("Navigation & Path Routing", () => {
     await nav.getByRole("link", { name: /עיון בספר/ }).click();
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
-    await page
-      .getByRole("complementary", { name: "תוכן העניינים" })
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    const vayeshevToggle = toc.getByRole("button", { name: /פרשת וישב/ });
+    await vayeshevToggle.click();
+    await expect(vayeshevToggle).toHaveAttribute("aria-expanded", "true");
+    // Expand the year group containing richMaamar (vayeshev-5680-01 -> year 5680 / תר״פ)
+    await toc
+      .locator(".toc-section-block")
+      .first()
+      .getByRole("button", { name: /תר״פ|תר"פ/ })
+      .click();
+    await toc
       .getByRole("link", { name: new RegExp(richMaamar.title.header_he) })
       .click();
     await waitForReaderReady(page, richMaamar.title.header_he);

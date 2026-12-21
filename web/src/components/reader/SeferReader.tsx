@@ -2285,7 +2285,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
               onClick={() => {
                 const firstSeg = m.segments.find((s) => s.discourse_role !== "year_header");
                 const textHe =
-                  m.mavo?.core_yesod?.statement_he?.trim() ||
+                  m.mavo?.core_yesod?.statement_he.trim() ||
                   firstSeg?.source_raw.slice(0, 260) ||
                   m.title.header_he;
                 addStudyTableItem({
