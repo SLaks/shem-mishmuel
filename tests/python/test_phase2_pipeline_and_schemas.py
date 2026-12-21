@@ -858,10 +858,27 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
                         )
                 (v_dir / f"{task}_verdict_01.json").write_text(json.dumps(v_rows, ensure_ascii=False), encoding="utf-8")
 
+            # Verify dry_run=True leaves audits_tmp untouched
+            audits_tmp = tdir / "audits"
+            audits_tmp.mkdir(parents=True, exist_ok=True)
+            (audits_tmp / "index.json").write_text(
+                json.dumps({"schema_version": "1.0.0", "total_audits": 0, "shards": {}, "files": []}, indent=2),
+                encoding="utf-8",
+            )
+            ep2.apply_phase2_blind_verdicts(
+                shard_map,
+                run_dir=run_dir,
+                sqlite_path=db_p,
+                audits_dir=audits_tmp,
+                dry_run=True,
+            )
+            self.assertEqual(list(audits_tmp.glob("*.json")), [audits_tmp / "index.json"])
+
             apply_rep = ep2.apply_phase2_blind_verdicts(
                 shard_map,
                 run_dir=run_dir,
                 sqlite_path=db_p,
+                audits_dir=audits_tmp,
             )
             applied_by_task = {t.task: t for t in apply_rep.tasks}
             self.assertGreaterEqual(applied_by_task["expounders2"].accepted_applied, 2)
@@ -870,9 +887,12 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
             self.assertGreaterEqual(applied_by_task["correspondences"].accepted_applied, 2)
 
             # Validate every mutated shard against strict maamar.schema.json and verify
-            # newly applied scite_allusions citations received quote_spans + accuracy_scores!
+            # newly applied scite_allusions citations received quote_spans, accuracy_scores,
+            # non-empty source_license, and matching schema-valid aud-cit-allusion-* audit records!
             m_schema = vd.load_json(SCHEMA_DIR / "maamar.schema.json")
+            a_schema = vd.load_json(SCHEMA_DIR / "verification-audit.schema.json")
             allusion_cits_checked = 0
+            allusion_aud_ids: set[str] = set()
             for mid, (sp, _doc) in shard_map.items():
                 disk_doc = json.loads(sp.read_text(encoding="utf-8"))
                 errs = vd.ValidationErrorList()
@@ -881,9 +901,118 @@ class TestPhase2ApparatusEnrichment(unittest.TestCase):
                 for cit in disk_doc.get("citations") or []:
                     if str(cit.get("citation_id", "")).startswith("cit-allusion-"):
                         allusion_cits_checked += 1
-                        self.assertIn("accuracy_scores", cit.get("verification") or {})
+                        ver = cit.get("verification") or {}
+                        self.assertIn("accuracy_scores", ver)
                         self.assertIsInstance(cit.get("quote_spans"), list)
+                        self.assertTrue((cit.get("source_license") or "").strip())
+                        allusion_aud_ids.add(str(ver.get("audit_id") or ""))
             self.assertGreaterEqual(allusion_cits_checked, 1)
+            from smlib.audits_store import load_audits_doc
+
+            idx_after = json.loads((audits_tmp / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(idx_after["total_audits"], len(allusion_aud_ids))
+            self.assertGreaterEqual(len(idx_after["files"]), 1)
+            loaded_auds = load_audits_doc(audits_tmp)
+            emitted_aud_ids = {str(row.get("audit_id") or "") for row in loaded_auds["audits"]}
+            self.assertTrue(allusion_aud_ids.issubset(emitted_aud_ids))
+            for sec_f in audits_tmp.glob("*.json"):
+                if sec_f.name == "index.json":
+                    continue
+                sec_doc = json.loads(sec_f.read_text(encoding="utf-8"))
+                a_errs = vd.ValidationErrorList()
+                vd.validate_against_schema(sec_doc, a_schema, a_schema, f"audit({sec_f.name})", a_errs)
+                self.assertEqual(a_errs.errors, [], msg=f"Audit schema errors on {sec_f.name}: {a_errs.errors}")
+            # Idempotent re-run must keep exact audit count and zero duplicates
+            ep2._append_allusion_audits(
+                audits_tmp,
+                {
+                    "chanukah": [
+                        {
+                            "audit_id": next(iter(allusion_aud_ids)),
+                            "connection_class": "citation",
+                            "target_object_id": "dup",
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:1",
+                                "candidate_sefaria_ref": "Psalms 19:8",
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": True,
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": 1.0,
+                            },
+                            "verdict": "accepted",
+                        }
+                    ]
+                },
+            )
+            idx_after_dup = json.loads((audits_tmp / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(idx_after_dup["total_audits"], len(allusion_aud_ids))
+            self.assertEqual(len(load_audits_doc(audits_tmp)["audits"]), len(allusion_aud_ids))
+            corrupt_path = audits_tmp / "badsec.json"
+            corrupt_path.write_text("[]", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                ep2._append_allusion_audits(audits_tmp, {"badsec": []})
+            corrupt_path.unlink()
+
+    def test_girsa_batch_serialization_and_allusion_anchor_clamping(self) -> None:
+        # Nested token arrays must serialize one-item-per-line and remain strictly < 46,080 bytes & < 800 lines
+        heavy_items = [
+            {
+                "blind_id": f"girsa_{i:04d}",
+                "task": "girsa_diff",
+                "quote_he": "שתפסו הקבה בבגדו ואמר לו חזור בך אני ואתה ובן ישי נטייל בגן עדן",
+                "canonical_excerpt_he": "אחר שתפשו הקדוש ברוך הוא לירבעם בבגדו ואמר לו חזור בך",
+                "has_verbal_diyuk": False,
+                "diff_summary": {
+                    "quote_tokens": ["מילה"] * 40,
+                    "source_tokens": ["תיבה"] * 40,
+                    "added_tokens": [],
+                    "omitted_tokens": ["חסר"] * 10,
+                    "substituted_pairs": [["א", "ב"]] * 10,
+                    "token_similarity": 0.65,
+                    "heuristic_kind": "memory_paraphrase",
+                },
+            }
+            for i in range(60)
+        ]
+        packed = ep2.pack_batches(
+            heavy_items,
+            target_bytes=39_500,
+            max_bytes=44_200,
+            hard_cap_bytes=45_500,
+            serializer=lambda b: ep2._serialize_blind_batch("x" * 24, b),
+            max_lines=780,
+            min_tail_items=2,
+        )
+        self.assertGreaterEqual(len(packed), 2)
+        for idx, b_items in enumerate(packed, 1):
+            raw = ep2._serialize_blind_batch(f"girsa_batch_{idx:02d}", b_items)
+            self.assertLess(len(raw.encode("utf-8")), 46_080)
+            self.assertLess(len(raw.splitlines()), 800)
+            parsed = json.loads(raw)
+            self.assertEqual(parsed["count"], len(b_items))
+
+        # Anchor crossing editorial.sub_segments boundary is clamped cleanly & strips trailing punctuation
+        seg = {
+            "source_raw": "אבגדהוז חטיכלמ— ומעתה נבאר",
+            "editorial": {
+                "sub_segments": [
+                    {"sub_index": 1, "raw_start": 0, "raw_end": 16},
+                    {"sub_index": 2, "raw_start": 16, "raw_end": 26},
+                ]
+            },
+        }
+        clamped_end = ep2._clamp_anchor_to_sub_segment(seg, 8, 22)
+        self.assertEqual(seg["source_raw"][8:clamped_end], "חטיכלמ")
+        # In-bounds anchor stays untouched, negative char_start does not slice from end
+        self.assertEqual(ep2._clamp_anchor_to_sub_segment(seg, 8, 14), 14)
+        self.assertEqual(ep2._clamp_anchor_to_sub_segment(seg, -2, 10), 10)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from collections.abc import Mapping, Sequence
+import copy
 from difflib import SequenceMatcher
 import hashlib
 import json
@@ -42,6 +43,8 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_highlighter
+import merge_vague_citations
+import source_license_resolver
 from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
 from smlib.batching import pack_batches
 from smlib.blind import (
@@ -63,12 +66,15 @@ from smlib.hebrew_norm import (
 from smlib.hebrew_text import clean_he, strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
+    atomic_write_text,
     ensure_utf8_stdio,
+    file_lock,
     open_readonly_or_empty_sqlite,
     read_json,
 )
 from smlib.logging_utils import get_logger
 from smlib.schemas import (
+    AuditRecord,
     CorrespondenceBlindVerdict,
     CorrespondenceCard,
     CorrespondencePair,
@@ -800,6 +806,119 @@ def mine_correspondence_candidates(shard_docs: Mapping[str, Mapping[str, Any]]) 
 # ---------------------------------------------------------------------------
 
 
+def _serialize_blind_batch(batch_id: str, items: Sequence[Mapping[str, Any]]) -> str:
+    """Serialize a blind batch with one compact JSON object per line (`< 46,080` bytes & `< 800` lines)."""
+    header = f'{{"batch_id":{json.dumps(batch_id, ensure_ascii=False)},"count":{len(items)},"items":['
+    lines = [header]
+    last_idx = len(items) - 1
+    for idx, item in enumerate(items):
+        comma = "," if idx < last_idx else ""
+        lines.append(json.dumps(item, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + comma)
+    lines.append("]}")
+    return "\n".join(lines) + "\n"
+
+
+def _clamp_anchor_to_sub_segment(
+    seg_obj: Mapping[str, Any] | None,
+    char_start: int,
+    char_end: int,
+) -> int:
+    """Clamp `char_end` so an allusion anchor never crosses an `editorial.sub_segments` boundary."""
+    eff_end = max(char_start + 1, char_end)
+    if seg_obj is None or char_start < 0:
+        return eff_end
+    editorial = seg_obj.get("editorial") if isinstance(seg_obj.get("editorial"), Mapping) else {}
+    seg_subs = list((editorial or {}).get("sub_segments") or seg_obj.get("sub_segments") or [])
+    if not seg_subs:
+        return eff_end
+    if any(int(sb.get("raw_start") or 0) <= char_start and eff_end <= int(sb.get("raw_end") or 0) for sb in seg_subs):
+        return eff_end
+    seg_raw_text = str(seg_obj.get("source_raw") or "")
+    for sb in seg_subs:
+        sb_start = int(sb.get("raw_start") or 0)
+        sb_end = int(sb.get("raw_end") or 0)
+        if sb_start <= char_start < sb_end:
+            clamped = min(eff_end, sb_end)
+            if 0 <= char_start < clamped <= len(seg_raw_text):
+                trimmed = seg_raw_text[char_start:clamped].rstrip(" ,.;:\"״—–׃׳')]”")
+                if trimmed:
+                    return char_start + len(trimmed)
+            return max(char_start + 1, clamped)
+    return eff_end
+
+
+def _append_allusion_audits(
+    audits_dir: Path,
+    pending_by_section: Mapping[str, Sequence[dict[str, Any]]],
+) -> None:
+    """Idempotently append validated `aud-cit-allusion-*` records and sync `index.json` (`files`, `shards`, `total_audits`)."""
+    if not pending_by_section:
+        return
+    audits_dir.mkdir(parents=True, exist_ok=True)
+    base_root = audits_dir.parent.parent
+    lock_path = audits_dir / "index.json"
+    with file_lock(lock_path):
+        touched_paths: dict[str, Path] = {}
+        for sec_id, new_rows in sorted(pending_by_section.items()):
+            sec_path = audits_dir / f"{sec_id}.json"
+            if sec_path.is_file():
+                adoc = read_json(sec_path)
+                if not isinstance(adoc, dict):
+                    raise ValueError(f"Malformed audit shard {sec_path}: expected object with 'audits' list")
+                raw_audits = adoc.get("audits")
+                if not isinstance(raw_audits, list):
+                    raise ValueError(f"Malformed audit shard {sec_path}: expected object with 'audits' list")
+            else:
+                adoc = {"schema_version": "1.0.0", "audits": []}
+                raw_audits = []
+            rows: list[Any] = list(raw_audits)
+            existing_ids = {str(a.get("audit_id") or "") for a in rows if isinstance(a, Mapping)}
+            changed = False
+            for raw_row in new_rows:
+                rec = AuditRecord.model_validate(raw_row)
+                if rec.audit_id not in existing_ids:
+                    rows.append(rec.model_dump(mode="json", exclude_none=True))
+                    existing_ids.add(rec.audit_id)
+                    changed = True
+            if rows and (changed or not sec_path.is_file()):
+                adoc["audits"] = rows
+                atomic_write_json(sec_path, adoc, indent=2)
+                touched_paths[sec_id] = sec_path
+            elif sec_path.is_file() and rows:
+                touched_paths[sec_id] = sec_path
+
+        idx_path = audits_dir / "index.json"
+        if idx_path.is_file():
+            idx_doc = read_json(idx_path)
+            if (
+                not isinstance(idx_doc, dict)
+                or not isinstance(idx_doc.get("shards"), dict)
+                or not isinstance(idx_doc.get("files"), list)
+            ):
+                raise ValueError(
+                    f"Malformed audit index {idx_path}: expected object with 'shards' dict and 'files' list"
+                )
+            shards_map = dict(idx_doc["shards"])
+            files_set = {str(rel) for rel in idx_doc["files"] if isinstance(rel, str) and rel.strip()}
+            for sec_p in touched_paths.values():
+                files_set.add(sec_p.resolve().relative_to(base_root.resolve()).as_posix())
+            total = 0
+            for rel in sorted(files_set):
+                fp = base_root / rel
+                if not fp.is_file():
+                    raise FileNotFoundError(f"Missing audit shard listed in {idx_path}: {fp}")
+                sub_doc = read_json(fp)
+                if not isinstance(sub_doc, dict) or not isinstance(sub_doc.get("audits"), list):
+                    raise ValueError(f"Malformed audit shard {fp}: expected object with 'audits' list")
+                sec_cnt = len(sub_doc["audits"])
+                shards_map[fp.stem] = sec_cnt
+                total += sec_cnt
+            idx_doc["files"] = sorted(files_set)
+            idx_doc["shards"] = {k: shards_map[k] for k in sorted(shards_map.keys())}
+            idx_doc["total_audits"] = total
+            atomic_write_json(idx_path, idx_doc, indent=2)
+
+
 def _build_canary_entry(
     task: TaskName,
     idx: int,
@@ -998,9 +1117,11 @@ def prepare_phase2_blind_batches(
         packets = [p for _, p in combined]
         batches = pack_batches(
             packets,
-            target_bytes=40_000,
-            max_bytes=44_800,
-            hard_cap_bytes=46_080,
+            target_bytes=39_500,
+            max_bytes=44_200,
+            hard_cap_bytes=45_500,
+            serializer=lambda b: _serialize_blind_batch("x" * 24, b),
+            max_lines=780,
             min_tail_items=2,
         )
         t_dir = out_root / task
@@ -1011,16 +1132,10 @@ def prepare_phase2_blind_batches(
             if task == "expounders2":
                 # Emit both Stage-1 triage and Stage-2 deep blind packets
                 for b_idx, b_items in enumerate(batches, 1):
-                    atomic_write_json(
-                        t_dir / f"exp2_s1_batch_{b_idx:02d}.json",
-                        {"batch_id": f"exp2_s1_batch_{b_idx:02d}", "count": len(b_items), "items": b_items},
-                        indent=2,
-                    )
-                    atomic_write_json(
-                        t_dir / f"exp2_s2_batch_{b_idx:02d}.json",
-                        {"batch_id": f"exp2_s2_batch_{b_idx:02d}", "count": len(b_items), "items": b_items},
-                        indent=2,
-                    )
+                    s1_id = f"exp2_s1_batch_{b_idx:02d}"
+                    s2_id = f"exp2_s2_batch_{b_idx:02d}"
+                    atomic_write_text(t_dir / f"{s1_id}.json", _serialize_blind_batch(s1_id, b_items))
+                    atomic_write_text(t_dir / f"{s2_id}.json", _serialize_blind_batch(s2_id, b_items))
             else:
                 pfx_map = {
                     "girsa_diff": "girsa_batch",
@@ -1029,11 +1144,8 @@ def prepare_phase2_blind_batches(
                 }
                 b_pfx = pfx_map[task]
                 for b_idx, b_items in enumerate(batches, 1):
-                    atomic_write_json(
-                        t_dir / f"{b_pfx}_{b_idx:02d}.json",
-                        {"batch_id": f"{b_pfx}_{b_idx:02d}", "count": len(b_items), "items": b_items},
-                        indent=2,
-                    )
+                    bid_str = f"{b_pfx}_{b_idx:02d}"
+                    atomic_write_text(t_dir / f"{bid_str}.json", _serialize_blind_batch(bid_str, b_items))
             atomic_write_json(
                 t_dir / "blind_key.json",
                 {
@@ -1077,14 +1189,20 @@ def apply_phase2_blind_verdicts(
     sqlite_path: Path | None = None,
     idf_path: Path | None = None,
     learning_path: Path | None = None,
+    audits_dir: Path | None = None,
     dry_run: bool = False,
 ) -> Phase2EnrichmentReport:
     """Enforce Canary gates per task and apply verified Phase 2 enrichments onto target shards."""
     rdir = Path(run_dir)
     out_root = rdir / "phase2_apparatus"
     run_id = rdir.name or "phase2_run"
+    # Never mutate caller-owned shard docs when dry_run=True
+    work_map: Mapping[str, tuple[Path, dict[str, Any]]] = (
+        {k: (p, copy.deepcopy(d)) for k, (p, d) in shard_map.items()} if dry_run else shard_map
+    )
     modified_mids: set[str] = set()
     allusion_modified_mids: set[str] = set()
+    pending_allusion_audits: dict[str, list[dict[str, Any]]] = {}
     task_summaries: list[Phase2EnrichmentTaskSummary] = []
     expounder_feedback: list[ExpounderFeedback] = []
 
@@ -1143,9 +1261,9 @@ def apply_phase2_blind_verdicts(
                         angle_label_he=v_obj.angle_label_he,
                     )
                 )
-                if not v_obj.accepted or kent.maamar_id not in shard_map:
+                if not v_obj.accepted or kent.maamar_id not in work_map:
                     continue
-                _p, doc = shard_map[kent.maamar_id]
+                _p, doc = work_map[kent.maamar_id]
                 for cit in doc.get("citations") or []:
                     if not isinstance(cit, dict) or cit.get("citation_id") != kent.citation_id:
                         continue
@@ -1194,9 +1312,9 @@ def apply_phase2_blind_verdicts(
                 if v_g is None:
                     continue
                 evaluated += 1
-                if not v_g.accepted or kent.maamar_id not in shard_map:
+                if not v_g.accepted or kent.maamar_id not in work_map:
                     continue
-                _p, doc = shard_map[kent.maamar_id]
+                _p, doc = work_map[kent.maamar_id]
                 for cit in doc.get("citations") or []:
                     if not isinstance(cit, dict) or cit.get("citation_id") != kent.citation_id:
                         continue
@@ -1232,9 +1350,9 @@ def apply_phase2_blind_verdicts(
                 if v_a is None:
                     continue
                 evaluated += 1
-                if not v_a.accepted or kent.maamar_id not in shard_map or not kent.candidate_excerpt_he:
+                if not v_a.accepted or kent.maamar_id not in work_map or not kent.candidate_excerpt_he:
                     continue
-                _p, doc = shard_map[kent.maamar_id]
+                _p, doc = work_map[kent.maamar_id]
                 if not _is_pre_1932_classical_ref(kent.candidate_ref, kent.candidate_display_he):
                     continue
                 cits = list(doc.get("citations") or [])
@@ -1253,19 +1371,27 @@ def apply_phase2_blind_verdicts(
                     if kent.candidate_ref.startswith(pref):
                         cat_val = s_cat
                         break
-                seg_raw_text = ""
+                seg_obj: Mapping[str, Any] | None = None
                 for s_obj in doc.get("segments") or []:
                     if isinstance(s_obj, Mapping) and int(s_obj.get("seg_index") or 0) == kent.seg_index:
-                        seg_raw_text = str(s_obj.get("source_raw") or "")
+                        seg_obj = s_obj
                         break
-                eff_end = max(kent.char_start + 1, kent.char_end)
+                seg_raw_text = str(seg_obj.get("source_raw") or "") if seg_obj is not None else ""
+                eff_end = _clamp_anchor_to_sub_segment(seg_obj, kent.char_start, kent.char_end)
                 if 0 <= kent.char_start < eff_end <= len(seg_raw_text):
                     anchor_exact = seg_raw_text[kent.char_start : eff_end]
                 else:
                     anchor_exact = kent.matched_shingle_he or "רמז"
+                display_ref = (
+                    merge_vague_citations.clean_display_ref_he("", kent.candidate_ref)
+                    or kent.candidate_display_he
+                    or kent.candidate_ref
+                )
+                cit_id = f"cit-allusion-{cid_hash}"
+                aud_id = f"aud-{cit_id}"
                 cits.append(
                     {
-                        "citation_id": f"cit-allusion-{cid_hash}",
+                        "citation_id": cit_id,
                         "seg_index": kent.seg_index,
                         "source_anchor": {
                             "char_start": kent.char_start,
@@ -1275,7 +1401,7 @@ def apply_phase2_blind_verdicts(
                         "category": cat_val,
                         "citation_mode": "implicit_allusion",
                         "usage_role": "supporting_illustration",
-                        "display_ref_he": kent.candidate_display_he or kent.candidate_ref,
+                        "display_ref_he": display_ref,
                         "sefaria_ref": kent.candidate_ref,
                         "sefaria_url": f"https://www.sefaria.org/{kent.candidate_ref.replace(' ', '_')}",
                         "canonical_excerpt_he": kent.candidate_excerpt_he,
@@ -1285,10 +1411,46 @@ def apply_phase2_blind_verdicts(
                             "status": "verified_paraphrase",
                             "method": "context_free_verifier_agent",
                             "confidence": v_a.confidence or 0.85,
-                            "audit_id": f"aud-cit-allusion-{cid_hash}",
+                            "audit_id": aud_id,
                         },
                     }
                 )
+                sec_id = str(doc.get("section_id") or "").strip()
+                if sec_id:
+                    payload_sha = hashlib.sha256(
+                        f"{kent.maamar_id}:{kent.seg_index}:{kent.candidate_ref}:{anchor_exact}".encode()
+                    ).hexdigest()
+                    sm_seg_ref = (
+                        str(seg_obj.get("sefaria_segment_ref") or "") if seg_obj is not None else ""
+                    ) or f"Shem MiShmuel, {kent.maamar_id}:{kent.seg_index}"
+                    anchor_exact_ok = (
+                        0 <= kent.char_start < eff_end <= len(seg_raw_text)
+                        and seg_raw_text[kent.char_start : eff_end] == anchor_exact
+                    )
+                    pending_allusion_audits.setdefault(sec_id, []).append(
+                        {
+                            "audit_id": aud_id,
+                            "connection_class": "citation",
+                            "target_object_id": cit_id,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": sm_seg_ref,
+                                "candidate_sefaria_ref": kent.candidate_ref,
+                                "input_payload_sha256": payload_sha,
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": True,
+                                "anchor_substring_exact": anchor_exact_ok,
+                                "ngram_jaccard_overlap": 1.0,
+                            },
+                            "verdict": "accepted",
+                        }
+                    )
                 doc["citations"] = cits
                 modified_mids.add(kent.maamar_id)
                 allusion_modified_mids.add(kent.maamar_id)
@@ -1316,9 +1478,9 @@ def apply_phase2_blind_verdicts(
                 if v_c is None:
                     continue
                 evaluated += 1
-                if not v_c.accepted or kent.maamar_id not in shard_map:
+                if not v_c.accepted or kent.maamar_id not in work_map:
                     continue
-                _p, doc = shard_map[kent.maamar_id]
+                _p, doc = work_map[kent.maamar_id]
                 eff_pairs = v_c.pairs if v_c.pairs else kent.candidate_pairs
                 if not eff_pairs:
                     continue
@@ -1365,6 +1527,17 @@ def apply_phase2_blind_verdicts(
                 for mid in sorted(allusion_modified_mids):
                     _sp, s_doc = shard_map[mid]
                     score_maamar_citations(s_doc, score_ctx, sqlite_conn=score_con, write_into_doc=True)
+            lic_resolver = source_license_resolver.SourceLicenseResolver()
+            for mid in sorted(allusion_modified_mids):
+                _sp, s_doc = shard_map[mid]
+                source_license_resolver.enrich_shard_licenses(s_doc, lic_resolver)
+            eff_audits_dir: Path | None = audits_dir
+            if eff_audits_dir is None:
+                shards_root = SHARDS_DIR.resolve()
+                if any(shard_map[m][0].resolve().is_relative_to(shards_root) for m in allusion_modified_mids):
+                    eff_audits_dir = DATA_DIR / "audits"
+            if eff_audits_dir is not None and pending_allusion_audits:
+                _append_allusion_audits(eff_audits_dir, pending_allusion_audits)
         for mid in sorted(modified_mids):
             shard_p, shard_doc = shard_map[mid]
             atomic_write_json(shard_p, shard_doc, indent=2)

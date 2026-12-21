@@ -1,12 +1,26 @@
 import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, flatToc, loadMaamar } from "./corpus.js";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
-const vayigashFirst = loadMaamar("vayigash-5671-01");
 const vayigashMashal = loadMaamar("vayigash-5672-01");
 const liturgyMaamar = loadMaamar("vayeshev-5671-02");
 const contrastMaamar = loadMaamar("chanukah-5671-06");
+
+function findExpounderFixture() {
+  for (const entry of flatToc) {
+    const doc = loadMaamar(entry.maamar_id);
+    const idx = (doc.citations || []).findIndex(
+      (c) => Array.isArray(c.expounding_sources) && c.expounding_sources.some((e) => Boolean(e?.stance)),
+    );
+    if (idx !== -1) {
+      return { maamarId: entry.maamar_id, footnote: idx + 1, headerHe: doc.title.header_he };
+    }
+  }
+  throw new Error("No citation with stance-tagged expounding_sources found in corpus");
+}
+
+const expounderFixture = findExpounderFixture();
 
 test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0, Girsa Badges & Correspondences", () => {
   test("1. Cross-Year River & Comparative Matrix lazy load, mode switcher, mobile year-pill switcher, and SeferReader header badge", async ({
@@ -110,9 +124,9 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
   test("3. Expounders 2.0 stance chips, supercommentary tags, and 2-column Disputation view (CitationSlip & Iyun)", async ({
     page,
   }) => {
-    // Part A: CitationSlip Expounders tab on vayigash-5671-01?footnote=2
-    await page.goto("/maamar/vayigash-5671-01?footnote=2");
-    await waitForReaderReady(page, vayigashFirst.title.header_he);
+    // Part A: CitationSlip Expounders tab on a live citation with stance-tagged expounders
+    await page.goto(`/maamar/${expounderFixture.maamarId}?footnote=${expounderFixture.footnote}`);
+    await waitForReaderReady(page, expounderFixture.headerHe);
 
     const slip = page.locator("#citation-slip").getByRole("dialog").first();
     await expect(slip).toBeVisible();
