@@ -304,6 +304,68 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(compass).toBeVisible();
     await expect(compass.getByRole("tree")).toBeVisible();
 
+    // Every node in the compass must be clickable (no inert div[role="treeitem"])
+    await expect(compass.locator('div[role="treeitem"]')).toHaveCount(0);
+    const allTreeItems = compass.locator('[role="treeitem"]');
+    const itemCount = await allTreeItems.count();
+    expect(itemCount).toBeGreaterThan(0);
+
+    // Full-grid SVG Bezier connection lines should be rendered on desktop
+    const edgePaths = compass.locator(".compass-edges-svg .compass-edge-path");
+    await expect(edgePaths.first()).toBeVisible();
+    await expect(edgePaths).toHaveCount(itemCount);
+
+    // Clicking a top citation node opens a citation-like popup with fragment and working Sefaria link (no %3A / External:)
+    const topBtn = compass.locator(".compass-quad-top button[role='treeitem']").first();
+    await expect(topBtn).toBeVisible();
+    await topBtn.click();
+    const popup = page.locator("#compass-node-popup");
+    await expect(popup).toBeVisible();
+    const sefariaLink = popup.locator('a[href^="https://www.sefaria.org/"]').first();
+    await expect(sefariaLink).toBeVisible();
+    const sefHref = await sefariaLink.getAttribute("href");
+    expect(sefHref).not.toContain("%3A");
+    expect(sefHref).not.toContain("External");
+    // Escape closes the popup while keeping the compass open
+    await page.keyboard.press("Escape");
+    await expect(popup).toHaveCount(0);
+    await expect(compass).toBeVisible();
+
+    // Clicking a left/right Maamar node opens a popup with loaded fragment; centering keeps compass in view & animates
+    const initialCenterId = await compass.getAttribute("data-center-maamar-id");
+    const maamarChip = compass
+      .locator('.compass-quad-left button[role="treeitem"], .compass-quad-right button[role="treeitem"]')
+      .filter({ hasText: /תע?ר/ })
+      .first();
+    await expect(maamarChip).toBeVisible();
+    await maamarChip.click();
+    await expect(popup).toBeVisible();
+    await expect(popup.locator(".compass-popup-excerpt")).toBeVisible();
+    const centerBtn = popup.getByRole("button", { name: /מרכז במצפן/ });
+    await expect(centerBtn).toBeVisible();
+    await centerBtn.click();
+    await expect(compass).toBeVisible();
+    await expect(compass).not.toHaveAttribute("data-center-maamar-id", initialCenterId ?? "");
+    await expect(compass).toBeInViewport();
+    const seqVal = Number(await compass.getAttribute("data-transition-seq"));
+    expect(seqVal).toBeGreaterThanOrEqual(1);
+    const backBtn = compass.getByRole("button", { name: /חזרה למאמר הקודם/ });
+    await expect(backBtn).toBeVisible();
+    await backBtn.click();
+    await expect(compass).toHaveAttribute("data-center-maamar-id", initialCenterId ?? "");
+
+    // Bottom Shared Concepts/Meshalim/Halacha Bridges link opens dedicated /topics/node page
+    const bottomLink = compass.locator('.compass-quad-bottom a[role="treeitem"]').first();
+    await expect(bottomLink).toBeVisible();
+    const bottomHref = await bottomLink.getAttribute("href");
+    expect(bottomHref).toContain("/topics/node?id=");
+    await bottomLink.click();
+    await expect(page.locator("#graph-node-page-title")).toBeVisible();
+    await expect(page.locator(".graph-node-page .graph-node-link-card").first()).toBeVisible();
+    // Navigate back to reader for the remaining assertions
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
     // Verify :dir(rtl) mirrors directional icon in Hebrew, and dir="ltr" does NOT mirror it in English
     await page
       .getByRole("navigation", { name: "ניווט במאמר" })

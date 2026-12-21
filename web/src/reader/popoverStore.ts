@@ -114,6 +114,7 @@ let glossPulseTimer: ReturnType<typeof setTimeout> | null = null;
 let slipAnchorEl: HTMLElement | null = null;
 let slipOverlapCitIds: readonly string[] = [];
 let slipPopHandler: (() => boolean) | null = null;
+let compassPopupPopHandler: (() => boolean) | null = null;
 const slipPulseDispatcher = createSlipPulseDispatcher();
 
 export function registerSlipPopHandler(fn: (() => boolean) | null): void {
@@ -122,6 +123,14 @@ export function registerSlipPopHandler(fn: (() => boolean) | null): void {
 
 export function popNestedSlipIfAny(): boolean {
   return slipPopHandler !== null ? slipPopHandler() : false;
+}
+
+export function registerCompassPopupPopHandler(fn: (() => boolean) | null): void {
+  compassPopupPopHandler = fn;
+}
+
+export function popCompassPopupIfAny(): boolean {
+  return compassPopupPopHandler !== null ? compassPopupPopHandler() : false;
 }
 
 export function registerSlipPulseHandler(

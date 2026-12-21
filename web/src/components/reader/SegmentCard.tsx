@@ -19,7 +19,7 @@ import type {
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
-import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
+import { intToGematria, safeHttpUrl, toSefariaUrl } from "../../utils/format.ts";
 import {
   BookmarkIcon,
   CloseIcon,
@@ -228,9 +228,7 @@ export const SegmentCard = memo(function SegmentCard({
 
   const segBlockActive = isActiveSeg && activeSubSegIndex === null;
   const hasSharedLayer = (sharedAnnotations?.length ?? 0) > 0;
-  const sefariaSegSlug = (segment.sefaria_segment_ref ?? "")
-    .replace(/ /g, "_")
-    .replace(/:/g, ".");
+  const sefariaSegUrl = toSefariaUrl(segment.sefaria_segment_ref);
 
   return (
     <div
@@ -307,12 +305,12 @@ export const SegmentCard = memo(function SegmentCard({
             </button>
           </div>
 
-          {sefariaSegSlug !== "" && (
+          {sefariaSegUrl !== "" && (
             <a
               className="ext-link no-print"
               dir={dir}
               style={{ fontSize: "var(--fs-micro)" }}
-              href={`https://www.sefaria.org/${sefariaSegSlug}`}
+              href={sefariaSegUrl}
               target="_blank"
               rel="noopener noreferrer"
               title={dict.sefariaSegTitle}

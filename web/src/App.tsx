@@ -78,6 +78,7 @@ import {
   hidePreviewPopover,
   hideRtPopover,
   hideSelectionToolbar,
+  popCompassPopupIfAny,
   popNestedSlipIfAny,
   showSelectionToolbar,
 } from "./reader/popoverStore.ts";
@@ -106,6 +107,8 @@ import type {
   Citation,
   CollectiveMotif,
   CollectiveMotifsDocument,
+  CompassDirection,
+  CompassHistoryEntry,
   Density,
   FontFamily,
   GraphDocument,
@@ -221,6 +224,9 @@ interface ControllerState {
   wordLookupMode: boolean;
   wordLookupTarget: WordLookupTarget | null;
   isCompassOpen: boolean;
+  compassTransitionSeq: number;
+  compassTransitionDir: CompassDirection;
+  compassHistory: CompassHistoryEntry[];
   isBlueprintOpen: boolean;
   graphTrail: GraphTrailState | null;
   pinnedPanes: PinnedStudyPane[];
@@ -303,6 +309,8 @@ interface ControllerState {
   isMobileTocOpen: boolean;
 
   topicSubtab: TopicSubtab;
+  topicNodeId: string | null;
+  topicNodeFromMaamarId: string | null;
   topicQuery: string;
   sourceCorpusFilter: string;
   sourceQuery: string;
@@ -503,6 +511,9 @@ export function App(): ReactNode {
       wordLookupMode: false,
       wordLookupTarget: null,
       isCompassOpen: false,
+      compassTransitionSeq: 0,
+      compassTransitionDir: "neutral",
+      compassHistory: [],
       isBlueprintOpen: false,
       graphTrail: null,
       pinnedPanes: [],
@@ -585,6 +596,8 @@ export function App(): ReactNode {
       isMobileTocOpen: false,
 
       topicSubtab: "concepts",
+      topicNodeId: null,
+      topicNodeFromMaamarId: null,
       topicQuery: "",
       sourceCorpusFilter: "all",
       sourceQuery: "",
@@ -722,6 +735,17 @@ export function App(): ReactNode {
       subtab: TopicSubtab = st.topicSubtab,
       q: string = st.topicQuery,
     ): string => router.buildUrl({ view: "topics", subtab, q });
+
+    const buildTopicNodeUrl = (
+      nodeId: string,
+      fromMaamarId: string | null = null,
+    ): string =>
+      router.buildUrl({
+        view: "topics",
+        subtab: "node",
+        nodeId,
+        fromMaamarId,
+      });
 
     const buildSourcesUrl = (
       corpus: string = st.sourceCorpusFilter,
@@ -1994,8 +2018,16 @@ export function App(): ReactNode {
               route.lens !== prevLens ||
               kushyaToggledOff);
 
+          const isCompassNav = info?.source === "compass" && st.isCompassOpen;
           requestAnimationFrame(() => {
-            if (info?.isInitial === true) {
+            if (isCompassNav) {
+              if (scrollSpyTimer !== undefined) clearTimeout(scrollSpyTimer);
+              suppressScrollSpyUntil = performance.now() + 900;
+              document.getElementById("compass-ego-graph")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            } else if (info?.isInitial === true) {
               if (route.seg !== null) {
                 if (scrollSpyTimer !== undefined) clearTimeout(scrollSpyTimer);
                 suppressScrollSpyUntil = performance.now() + 900;
@@ -2145,6 +2177,8 @@ export function App(): ReactNode {
         } else if (targetView === "topics") {
           applyDrawerCloseToPatch(patch);
           st.topicSubtab = route.subtab;
+          st.topicNodeId = route.nodeId;
+          st.topicNodeFromMaamarId = route.fromMaamarId;
           st.topicQuery = route.q;
           st.lastTopicsRoute = { ...route, view: "topics", modal: null };
           if (!st.topicsLoaded) {
@@ -2152,12 +2186,22 @@ export function App(): ReactNode {
               activeView: "topics",
               visitedViews: st.visitedViews,
               topicSubtab: st.topicSubtab,
+              topicNodeId: st.topicNodeId,
+              topicNodeFromMaamarId: st.topicNodeFromMaamarId,
               topicQuery: st.topicQuery,
             });
             await ensureTopicsLoaded();
             if (!mounted || navCtx.signal?.aborted === true) return;
           }
+          if (st.topicSubtab === "node") {
+            void ensureGraphLoaded();
+            if (st.topicNodeId?.startsWith("motif:") === true) {
+              void ensureCollectiveMotifsLoaded();
+            }
+          }
           patch.topicSubtab = st.topicSubtab;
+          patch.topicNodeId = st.topicNodeId;
+          patch.topicNodeFromMaamarId = st.topicNodeFromMaamarId;
           patch.topicQuery = st.topicQuery;
           if (prevView !== "topics" && info?.isInitial !== true) {
             window.scrollTo({ top: 0, behavior: "auto" });
@@ -2335,6 +2379,7 @@ export function App(): ReactNode {
           }),
         ),
       buildTopicsUrl,
+      buildTopicNodeUrl,
       buildSourcesUrl,
       buildThemesUrl,
       buildAuditUrl: (auditId) =>
@@ -2830,6 +2875,49 @@ export function App(): ReactNode {
           void ensureGraphLoaded();
         }
         patchAppBridgeSnapshot({ isCompassOpen: st.isCompassOpen });
+      },
+      navigateViaCompass: (maamarId, { direction, seg = null }) => {
+        if (maamarId === "" || maamarId === st.currentMaamarId) return;
+        const curId = st.currentMaamarId;
+        if (curId !== null && curId !== "") {
+          const curEntry = st.tocById[curId];
+          const histEntry: CompassHistoryEntry = {
+            maamarId: curId,
+            titleHe: curEntry?.header_he ?? st.currentMaamar?.title.header_he ?? curId,
+            ...(curEntry?.year_he !== undefined ? { yearHe: curEntry.year_he } : {}),
+          };
+          const filtered = st.compassHistory.filter((h) => h.maamarId !== curId);
+          st.compassHistory = [...filtered.slice(-7), histEntry];
+        }
+        st.isCompassOpen = true;
+        st.compassTransitionSeq += 1;
+        st.compassTransitionDir = direction;
+        patchAppBridgeSnapshot({
+          isCompassOpen: true,
+          compassTransitionSeq: st.compassTransitionSeq,
+          compassTransitionDir: st.compassTransitionDir,
+          compassHistory: st.compassHistory,
+        });
+        void router.navigate(buildMaamarUrl(maamarId, { seg }), {
+          info: { source: "compass", direction },
+        });
+      },
+      stepCompassBack: () => {
+        const prev = st.compassHistory[st.compassHistory.length - 1];
+        if (prev === undefined) return;
+        st.compassHistory = st.compassHistory.slice(0, -1);
+        st.isCompassOpen = true;
+        st.compassTransitionSeq += 1;
+        st.compassTransitionDir = "back";
+        patchAppBridgeSnapshot({
+          isCompassOpen: true,
+          compassTransitionSeq: st.compassTransitionSeq,
+          compassTransitionDir: "back",
+          compassHistory: st.compassHistory,
+        });
+        void router.navigate(buildMaamarUrl(prev.maamarId), {
+          info: { source: "compass", direction: "back" },
+        });
       },
       toggleBlueprint: () => {
         st.isBlueprintOpen = !st.isBlueprintOpen;
@@ -3376,6 +3464,7 @@ export function App(): ReactNode {
             closeDrawerByNav();
           }
         } else if (st.isCompassOpen) {
+          if (popCompassPopupIfAny()) return;
           st.isCompassOpen = false;
           patchAppBridgeSnapshot({ isCompassOpen: false });
         }

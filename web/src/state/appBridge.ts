@@ -13,6 +13,8 @@ import type {
   Citation,
   CollectiveMotif,
   CollectiveMotifsDocument,
+  CompassDirection,
+  CompassHistoryEntry,
   Density,
   FontFamily,
   GraphDocument,
@@ -96,6 +98,9 @@ export interface AppBridgeSnapshot {
   readonly wordLookupMode: boolean;
   readonly wordLookupTarget: WordLookupTarget | null;
   readonly isCompassOpen: boolean;
+  readonly compassTransitionSeq: number;
+  readonly compassTransitionDir: CompassDirection;
+  readonly compassHistory: readonly CompassHistoryEntry[];
   readonly isBlueprintOpen: boolean;
   readonly graphTrail: GraphTrailState | null;
   readonly pinnedPanes: readonly PinnedStudyPane[];
@@ -166,6 +171,8 @@ export interface AppBridgeSnapshot {
   readonly expandedTocGroups: ReadonlySet<string>;
 
   readonly topicSubtab: TopicSubtab;
+  readonly topicNodeId: string | null;
+  readonly topicNodeFromMaamarId: string | null;
   readonly topicQuery: string;
   readonly sourceCorpusFilter: string;
   readonly sourceQuery: string;
@@ -208,6 +215,7 @@ export interface AppBridgeActions {
   readonly buildReaderRouteUrl: (overrides: Record<string, unknown>) => string;
   readonly buildTocAxisUrl: (axis: TocAxis) => string;
   readonly buildTopicsUrl: (subtab: TopicSubtab, q: string) => string;
+  readonly buildTopicNodeUrl: (nodeId: string, fromMaamarId?: string | null) => string;
   readonly buildSourcesUrl: (corpus: string, q: string) => string;
   readonly buildThemesUrl: (themeId?: string | null) => string;
   readonly buildAuditUrl: (auditId: string) => string;
@@ -295,6 +303,11 @@ export interface AppBridgeActions {
   readonly toggleWordLookupMode: () => void;
   readonly openWordLookup: (target: WordLookupTarget | null) => void;
   readonly toggleCompass: () => void;
+  readonly navigateViaCompass: (
+    maamarId: string,
+    opts: { readonly direction: CompassDirection; readonly seg?: number | null },
+  ) => void;
+  readonly stepCompassBack: () => void;
   readonly toggleBlueprint: () => void;
   readonly startGraphTrail: (trail: GraphTrailState) => void;
   readonly stepGraphTrail: (delta: number) => void;
@@ -331,6 +344,9 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   wordLookupMode: false,
   wordLookupTarget: null,
   isCompassOpen: false,
+  compassTransitionSeq: 0,
+  compassTransitionDir: "neutral",
+  compassHistory: [],
   isBlueprintOpen: false,
   graphTrail: null,
   pinnedPanes: [],
@@ -401,6 +417,8 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   expandedTocGroups: new Set(),
 
   topicSubtab: "concepts",
+  topicNodeId: null,
+  topicNodeFromMaamarId: null,
   topicQuery: "",
   sourceCorpusFilter: "all",
   sourceQuery: "",

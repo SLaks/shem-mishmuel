@@ -92,7 +92,7 @@ import {
   cssEscapeId,
   intToGematria,
   isSourceTextUnavailable,
-  safeHttpUrl,
+  normalizeExternalUrl,
   truncateAtWordBoundary,
 } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
@@ -192,7 +192,7 @@ const MavoSection = memo(function MavoSection({
     openingAnchor !== undefined
       ? formatRefUi(openingAnchor.sefaria_ref, openingAnchor.display_ref_he)
       : "";
-  const openingUrl = safeHttpUrl(openingAnchor?.sefaria_url);
+  const openingUrl = normalizeExternalUrl(openingAnchor?.sefaria_url);
   const bridge = mavo.core_yesod?.halacha_to_chassidus_bridge ?? null;
 
   return (
@@ -805,7 +805,7 @@ const IyunimSection = memo(function IyunimSection({
           p.target_work.author_he ?? "",
         );
         const seferUi = seferTitleUi(p.target_work.sefer_he);
-        const extHref = safeHttpUrl(p.sefaria_url ?? p.source_url);
+        const extHref = normalizeExternalUrl(p.sefaria_url ?? p.source_url);
         const openLbl =
           p.source_provider !== undefined &&
           p.source_provider !== "" &&
@@ -1330,6 +1330,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             effectiveGraphDoc,
             topologyDoc,
             actions.buildMaamarUrl,
+            actions.buildTopicNodeUrl,
           )
         : {
             topRoots: [],
@@ -1339,6 +1340,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           },
     [
       actions.buildMaamarUrl,
+      actions.buildTopicNodeUrl,
       currentMaamar,
       effectiveGraphDoc,
       isCompassOpen,
@@ -2216,6 +2218,10 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           quadrants={compassQuadrants}
           uiLang={uiLang}
           onClose={() => actions.toggleCompass?.()}
+          currentMaamar={m}
+          tocById={tocById}
+          graphDoc={effectiveGraphDoc}
+          topologyDoc={topologyDoc}
         />
 
         {lastTrail !== undefined && (

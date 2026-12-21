@@ -65,7 +65,10 @@ import {
   SCITE_INTENT_LABELS,
   type CompiledGraphIndex,
   type CompassNeighborItem,
+  type GraphEdgeKind,
+  type GraphNodeKind,
 } from "../lib/graphQuery.ts";
+import { isTopicPageNodeId } from "../lib/graphNodeDetail.ts";
 import { buildQrSvgPath, encodeQrMatrix } from "../lib/qrSvg.ts";
 import {
   buildNoteToNotePointers,
@@ -93,7 +96,13 @@ import type {
   TocEntry,
   WordLookupTarget,
 } from "../types/corpus.ts";
-import { stripNikudStr } from "../utils/format.ts";
+import {
+  isSourceTextUnavailable,
+  normalizeExternalUrl,
+  stripNikudStr,
+  toSefariaUrl,
+  truncateAtWordBoundary,
+} from "../utils/format.ts";
 
 export type GraphTopologyPayload = unknown;
 export type CrossYearMatrixPayload = unknown;
@@ -101,7 +110,7 @@ export type CrossYearMatrixPayload = unknown;
 const compiledTopologyCache = new WeakMap<object, CompiledGraphIndex>();
 const compiledCrossYearCache = new WeakMap<object, CompiledCrossYearMatrix>();
 
-function getCompiledTopology(rawDoc: unknown): CompiledGraphIndex | null {
+export function getCompiledTopology(rawDoc: unknown): CompiledGraphIndex | null {
   if (typeof rawDoc !== "object" || rawDoc === null) return null;
   const cached = compiledTopologyCache.get(rawDoc);
   if (cached !== undefined) return cached;
@@ -224,10 +233,33 @@ export function buildMaamarBlueprintNodes(
   });
 }
 
+function extractSegmentSnippet(
+  maamar: Maamar,
+  segIndex: number | undefined,
+  maxLen = 220,
+): string | undefined {
+  if (segIndex === undefined || segIndex <= 0) return undefined;
+  const seg = maamar.segments.find((s) => s.seg_index === segIndex);
+  if (seg === undefined) return undefined;
+  const text = (seg.source_nikud || seg.source_raw).trim();
+  if (text === "") return undefined;
+  return truncateAtWordBoundary(text, maxLen);
+}
+
+function normMatchText(s: string | undefined): string {
+  return stripNikudStr(s ?? "")
+    .replace(/["״׳'’.,:;()\-–—]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
 function mapCompassNeighborToUi(
   nb: CompassNeighborItem,
+  maamar: Maamar,
   tocById: Readonly<Record<string, TocEntry>>,
   buildMaamarUrl?: AppBridgeActions["buildMaamarUrl"],
+  buildTopicNodeUrl?: AppBridgeActions["buildTopicNodeUrl"],
 ): CompassNodeItem {
   const cleanMid = nb.nodeId.startsWith("maamar:")
     ? nb.nodeId.slice("maamar:".length)
@@ -238,10 +270,108 @@ function mapCompassNeighborToUi(
       ? buildMaamarUrl?.(cleanMid, { seg: nb.segIndex ?? null }) ??
         `/maamar/${cleanMid}`
       : undefined;
-  const externalUrl =
-    nb.sefariaRef !== undefined && nb.sefariaRef !== "" && te === undefined
-      ? `https://www.sefaria.org/${encodeURIComponent(nb.sefariaRef.replace(/ /g, "_"))}`
+
+  // Match citation / parallel / self_ref in the current maamar for rich fragment & verified URL
+  let matchedCit = nb.sefariaRef
+    ? (maamar.citations ?? []).find((c) => c.sefaria_ref === nb.sefariaRef)
+    : undefined;
+  if (matchedCit === undefined && nb.nodeKind === "CanonicalSource") {
+    const nbNorm = normMatchText(nb.labelHe);
+    if (nbNorm !== "") {
+      matchedCit = (maamar.citations ?? []).find(
+        (c) => normMatchText(c.display_ref_he) === nbNorm,
+      );
+    }
+  }
+  if (matchedCit === undefined && nb.nodeKind === "Work") {
+    const nbNorm = normMatchText(nb.labelHe);
+    if (nbNorm.length >= 2) {
+      matchedCit = (maamar.citations ?? []).find(
+        (c) =>
+          normMatchText(c.display_ref_he).includes(nbNorm) ||
+          normMatchText(c.sefaria_ref).includes(nbNorm),
+      );
+    }
+  }
+
+  let matchedPar = nb.sefariaRef
+    ? (maamar.parallels ?? []).find((p) => p.sefaria_ref === nb.sefariaRef)
+    : undefined;
+  if (matchedPar === undefined && (nb.nodeKind === "Work" || nb.nodeKind === "CanonicalSource")) {
+    const nbNorm = normMatchText(nb.labelHe);
+    if (nbNorm.length >= 2) {
+      matchedPar = (maamar.parallels ?? []).find(
+        (p) =>
+          normMatchText(p.target_work.sefer_he).includes(nbNorm) ||
+          normMatchText(p.display_ref_he).includes(nbNorm),
+      );
+    }
+  }
+
+  const matchedSelfRef =
+    te !== undefined
+      ? (maamar.self_refs ?? []).find((sr) => sr.target_maamar_id === cleanMid)
       : undefined;
+
+  const isUnavailable =
+    matchedCit !== undefined ? isSourceTextUnavailable(matchedCit) : false;
+
+  let externalUrl: string | undefined;
+  let sourceProvider: string | undefined;
+  if (te === undefined) {
+    if (matchedCit !== undefined) {
+      const explicit = normalizeExternalUrl(matchedCit.source_url ?? matchedCit.sefaria_url);
+      if (explicit !== "") externalUrl = explicit;
+      sourceProvider = matchedCit.source_provider ?? undefined;
+    } else if (matchedPar !== undefined) {
+      const explicit = normalizeExternalUrl(matchedPar.sefaria_url ?? matchedPar.source_url);
+      if (explicit !== "") externalUrl = explicit;
+      sourceProvider = matchedPar.source_provider;
+    } else if (nb.sefariaRef !== undefined && nb.sefariaRef !== "") {
+      const computed = toSefariaUrl(nb.sefariaRef);
+      if (computed !== "") externalUrl = computed;
+    }
+  }
+
+  const fragmentHe =
+    matchedCit !== undefined
+      ? isUnavailable
+        ? (matchedCit.source_anchor?.exact_text ?? "").trim() || undefined
+        : truncateAtWordBoundary(matchedCit.canonical_excerpt_he, 280) || undefined
+      : matchedPar !== undefined
+        ? truncateAtWordBoundary(
+            matchedPar.target_excerpt_he ?? matchedPar.one_line_note_he ?? matchedPar.footnote_he,
+            280,
+          ) || undefined
+        : matchedSelfRef !== undefined
+          ? truncateAtWordBoundary(
+              matchedSelfRef.target_excerpt_he ?? matchedSelfRef.target_summary_he,
+              240,
+            ) || undefined
+          : extractSegmentSnippet(maamar, nb.segIndex, 220);
+
+  const biurNoteHe =
+    matchedCit?.biur_note_he?.trim() ||
+    matchedPar?.one_line_note_he?.trim() ||
+    matchedPar?.footnote_he?.trim() ||
+    undefined;
+
+  const isBottomTopicNode =
+    nb.quadrant === "bottom" &&
+    nb.nodeKind !== "Maamar" &&
+    isTopicPageNodeId(nb.nodeId, nb.nodeKind);
+
+  const topicPageHref = isBottomTopicNode
+    ? buildTopicNodeUrl?.(nb.nodeId, maamar.maamar_id) ??
+      `/topics/node?id=${encodeURIComponent(nb.nodeId)}&from=${encodeURIComponent(maamar.maamar_id)}`
+    : undefined;
+
+  const effectiveSeg =
+    nb.segIndex ?? matchedCit?.seg_index ?? matchedPar?.seg_index ?? matchedSelfRef?.seg_index;
+
+  const nodeKind: GraphNodeKind = nb.nodeKind;
+  const edgeKindName: GraphEdgeKind = nb.edgeKind;
+
   return {
     id: nb.nodeId,
     labelHe: te?.header_he ?? nb.labelHe,
@@ -250,11 +380,24 @@ function mapCompassNeighborToUi(
       : nb.year !== undefined
         ? { subLabelHe: String(nb.year) }
         : {}),
+    quadrant: nb.quadrant,
+    nodeKind,
+    edgeKindName,
     edgeKind: nb.strokeStyle === "solid" ? "verified" : "inferred",
     ...(internalHref !== undefined ? { internalHref } : {}),
     ...(externalUrl !== undefined ? { externalUrl } : {}),
+    ...(topicPageHref !== undefined ? { topicPageHref } : {}),
+    ...(nb.sefariaRef !== undefined ? { sefariaRef: nb.sefariaRef } : {}),
+    ...(sourceProvider !== undefined ? { provider: sourceProvider } : {}),
+    ...(isUnavailable ? { isUnavailable: true } : {}),
+    ...(fragmentHe !== undefined ? { fragmentHe } : {}),
+    ...(biurNoteHe !== undefined ? { biurNoteHe } : {}),
+    ...(matchedCit !== undefined ? { matchedCitationId: matchedCit.citation_id } : {}),
+    ...(matchedPar !== undefined ? { matchedParallelId: matchedPar.parallel_id } : {}),
+    ...(matchedSelfRef !== undefined ? { matchedSelfRefId: matchedSelfRef.self_ref_id } : {}),
+    ...(effectiveSeg !== undefined ? { targetSegIndex: effectiveSeg } : {}),
     ...(te !== undefined
-      ? { targetMaamarId: cleanMid, targetSegIndex: nb.segIndex ?? null }
+      ? { targetMaamarId: cleanMid }
       : {}),
   };
 }
@@ -265,6 +408,7 @@ export function buildCompassQuadrants(
   graphDoc: GraphDocument | null,
   topologyDoc: unknown,
   buildMaamarUrl?: AppBridgeActions["buildMaamarUrl"],
+  buildTopicNodeUrl?: AppBridgeActions["buildTopicNodeUrl"],
 ): CompassQuadrantsData {
   const compiled =
     getCompiledTopology(topologyDoc) ??
@@ -275,17 +419,23 @@ export function buildCompassQuadrants(
   });
 
   const topRoots = ego.top.map((n) =>
-    mapCompassNeighborToUi(n, tocById, buildMaamarUrl),
+    mapCompassNeighborToUi(n, maamar, tocById, buildMaamarUrl, buildTopicNodeUrl),
   );
-  const rightPredecessors = [...ego.right.map((n) =>
-    mapCompassNeighborToUi(n, tocById, buildMaamarUrl),
-  )];
-  const leftEvolutions = [...ego.left.map((n) =>
-    mapCompassNeighborToUi(n, tocById, buildMaamarUrl),
-  )];
-  const bottomConcepts = [...ego.bottom.map((n) =>
-    mapCompassNeighborToUi(n, tocById, buildMaamarUrl),
-  )];
+  const rightPredecessors = [
+    ...ego.right.map((n) =>
+      mapCompassNeighborToUi(n, maamar, tocById, buildMaamarUrl, buildTopicNodeUrl),
+    ),
+  ];
+  const leftEvolutions = [
+    ...ego.left.map((n) =>
+      mapCompassNeighborToUi(n, maamar, tocById, buildMaamarUrl, buildTopicNodeUrl),
+    ),
+  ];
+  const bottomConcepts = [
+    ...ego.bottom.map((n) =>
+      mapCompassNeighborToUi(n, maamar, tocById, buildMaamarUrl, buildTopicNodeUrl),
+    ),
+  ];
 
   // Enrich from section siblings & graph.json if topology shard wasn't loaded yet
   if (compiled.nodes.length === 0) {
@@ -294,16 +444,20 @@ export function buildCompassQuadrants(
         continue;
       }
       const href = buildMaamarUrl?.(entry.maamar_id) ?? `/maamar/${entry.maamar_id}`;
+      const isEarlier = (entry.year_numeric ?? 0) < maamar.year.numeric;
       const item: CompassNodeItem = {
         id: `sib-${entry.maamar_id}`,
         labelHe: entry.header_he,
         subLabelHe: formatHebrewYearDisplay(entry.year_he ?? ""),
+        quadrant: isEarlier ? "right" : "left",
+        nodeKind: "Maamar",
+        edgeKindName: "cross_year_evolution",
         edgeKind: "inferred",
         internalHref: href,
         targetMaamarId: entry.maamar_id,
         targetSegIndex: null,
       };
-      if ((entry.year_numeric ?? 0) < maamar.year.numeric && rightPredecessors.length < 6) {
+      if (isEarlier && rightPredecessors.length < 6) {
         rightPredecessors.push(item);
       } else if ((entry.year_numeric ?? 0) > maamar.year.numeric && leftEvolutions.length < 6) {
         leftEvolutions.push(item);
@@ -314,30 +468,50 @@ export function buildCompassQuadrants(
       if (bottomConcepts.length >= 6) break;
       if (km.occurrences.some((o) => o.maamar_id === maamar.maamar_id)) {
         const other = km.occurrences.find((o) => o.maamar_id !== maamar.maamar_id);
+        const nodeId = `kushya:${km.kushya_id}`;
         bottomConcepts.push({
-          id: `km-${km.kushya_id}`,
+          id: nodeId,
           labelHe: km.label_he,
           ...(other !== undefined ? { subLabelHe: other.title_he } : {}),
+          quadrant: "bottom",
+          nodeKind: "Kushya",
+          edgeKindName: "raises_kushya",
           edgeKind: "inferred",
-          ...(other !== undefined
-            ? {
-                internalHref:
-                  buildMaamarUrl?.(other.maamar_id, { seg: other.seg_index }) ??
-                  `/maamar/${other.maamar_id}`,
-                targetMaamarId: other.maamar_id,
-                targetSegIndex: other.seg_index,
-              }
-            : {}),
+          topicPageHref:
+            buildTopicNodeUrl?.(nodeId, maamar.maamar_id) ??
+            `/topics/node?id=${encodeURIComponent(nodeId)}&from=${encodeURIComponent(maamar.maamar_id)}`,
         });
       }
     }
   }
 
+  const dedupeQuad = (items: readonly CompassNodeItem[]): readonly CompassNodeItem[] => {
+    const byLabel = new Map<string, CompassNodeItem>();
+    const richness = (it: CompassNodeItem): number =>
+      (it.edgeKind === "verified" ? 4 : 0) +
+      (it.externalUrl !== undefined && it.externalUrl !== "" ? 3 : 0) +
+      (it.matchedCitationId !== undefined || it.matchedParallelId !== undefined ? 2 : 0) +
+      (it.subLabelHe !== undefined && it.subLabelHe !== "" ? 2 : 0) +
+      (it.fragmentHe !== undefined && it.fragmentHe !== "" ? 1 : 0);
+
+    for (const item of items) {
+      const key =
+        item.nodeKind === "Maamar" && item.targetMaamarId !== undefined
+          ? `maamar:${item.targetMaamarId}`
+          : normMatchText(item.labelHe) || item.id;
+      const prev = byLabel.get(key);
+      if (prev === undefined || richness(item) > richness(prev)) {
+        byLabel.set(key, item);
+      }
+    }
+    return [...byLabel.values()].slice(0, 6);
+  };
+
   return {
-    topRoots: topRoots.slice(0, 6),
-    rightPredecessors: rightPredecessors.slice(0, 6),
-    leftEvolutions: leftEvolutions.slice(0, 6),
-    bottomConcepts: bottomConcepts.slice(0, 6),
+    topRoots: dedupeQuad(topRoots),
+    rightPredecessors: dedupeQuad(rightPredecessors),
+    leftEvolutions: dedupeQuad(leftEvolutions),
+    bottomConcepts: dedupeQuad(bottomConcepts),
   };
 }
 

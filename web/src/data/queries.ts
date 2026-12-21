@@ -268,6 +268,15 @@ export function eraAndLineageQueryOptions<T = unknown>(
   });
 }
 
+export function collectiveMotifsQueryOptions<T = CollectiveMotifsDocument>(
+  path: string,
+): CorpusQueryOptions<T, ReturnType<typeof queryKeys.collectiveMotifs>> {
+  return queryOptions({
+    queryKey: queryKeys.collectiveMotifs(path),
+    queryFn: () => loadData<T>(path),
+  });
+}
+
 export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar> {
   return queryClient.query(maamarQueryOptions(maamarId, shardPath));
 }

@@ -56,6 +56,7 @@ import {
   cssEscapeId,
   intToGematria,
   isSourceTextUnavailable,
+  normalizeExternalUrl,
   safeHttpUrl,
   truncateAtWordBoundary,
 } from "../../utils/format.ts";
@@ -1191,7 +1192,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
     const dialogTitle = isUnavail ? dict.drawerUnavailTitle(refUi) : dict.drawerCitTitle(refUi);
     const sealStatus = getCitationSealStatus(c);
-    const primaryUrl = safeHttpUrl(c.source_url ?? c.sefaria_url);
+    const primaryUrl = normalizeExternalUrl(c.source_url ?? c.sefaria_url);
     const prov = c.source_provider ?? "sefaria";
     const extTooltip =
       prov === "sefaria"
@@ -1793,7 +1794,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                       relKey !== "" && relKey in dict.motifRelations
                         ? dict.motifRelations[relKey as keyof typeof dict.motifRelations]
                         : relKey;
-                    const wUrl = safeHttpUrl(w.source_url ?? w.sefaria_url);
+                    const wUrl = normalizeExternalUrl(w.source_url ?? w.sefaria_url);
                     const wExcerpt = w.canonical_excerpt_he;
                     return (
                       <div key={`${wRefUi}-${String(idx)}`} className={styles["row"] ?? ""}>
@@ -2382,7 +2383,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const seferUi = seferTitleUi(p.target_work.sefer_he);
     const authorUi = authorNameUi(uiLang, p.target_work.author_he ?? "");
     const streamLbl = streamLabelUi(uiLang, p.target_work);
-    const extHref = safeHttpUrl(p.sefaria_url ?? p.source_url);
+    const extHref = normalizeExternalUrl(p.sefaria_url ?? p.source_url);
     const targetMid =
       p.target_maamar_id !== undefined &&
       p.target_maamar_id !== "" &&
@@ -2617,7 +2618,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
       resolvedTarget?.mavo?.summary_he ?? srTargetToc?.one_line_summary_he ?? "";
     const targetSegStep =
       resolvedTarget?.segments.find((s) => s.seg_index === targetSegIdx)?.step_he ?? "";
-    const extUrl = safeHttpUrl(sRef.sefaria_url);
+    const extUrl = normalizeExternalUrl(sRef.sefaria_url);
     const shared = sRef.shared_source_refs ?? [];
 
     const closeBtnTitle = isTopCard && hasContext ? dict.slipCloseNestedLabel : dict.closeAria;

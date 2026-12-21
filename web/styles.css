@@ -5562,11 +5562,14 @@ a.mistake-item-loc:hover {
 
 /* 4-Quadrant Typed Compass Ego-Graph */
 .compass-ego-drawer {
+  position: relative;
+  scroll-margin-top: calc(var(--topbar-h, 48px) + 12px);
   margin-bottom: var(--s4);
   padding: var(--s4);
   background: var(--paper-1);
   border: 1px solid var(--rule-2);
   border-radius: var(--r2);
+  box-shadow: var(--e1);
 }
 
 .compass-ego-header {
@@ -5580,10 +5583,31 @@ a.mistake-item-loc:hover {
   border-bottom: 1px solid var(--rule-1);
 }
 
+.compass-ego-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
 .compass-ego-title {
   margin: 0;
   font-family: var(--font-makor);
   font-size: 1.1rem;
+}
+
+.compass-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 320px;
+  font-size: 0.78rem;
+}
+
+.compass-back-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .compass-ego-actions {
@@ -5593,13 +5617,15 @@ a.mistake-item-loc:hover {
 }
 
 .compass-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr);
   grid-template-areas:
     ". top ."
     "right center left"
     ". bottom .";
-  gap: var(--s3);
+  column-gap: var(--s6);
+  row-gap: var(--s5);
   align-items: center;
 }
 
@@ -5612,30 +5638,138 @@ a.mistake-item-loc:hover {
       "right"
       "left"
       "bottom";
+    gap: var(--s3);
   }
 }
 
+.compass-edges-svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.compass-grid.is-transitioning .compass-edges-svg {
+  animation: compassEdgesReveal 360ms var(--ease-out) both;
+}
+
+.compass-edge-path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.52;
+  transition: opacity var(--t-fast) var(--ease-out), stroke-width var(--t-fast) var(--ease-out);
+}
+
+.compass-edge-path.quad-top {
+  stroke: var(--slate);
+}
+
+.compass-edge-path.quad-right {
+  stroke: var(--seal);
+}
+
+.compass-edge-path.quad-left {
+  stroke: var(--rubric);
+}
+
+.compass-edge-path.quad-bottom {
+  stroke: var(--ink-3);
+}
+
+.compass-edge-path.is-inferred {
+  stroke-dasharray: 4 3;
+}
+
+.compass-edge-path.is-highlighted {
+  stroke-width: 2.6;
+  opacity: 0.96;
+}
+
+.compass-edge-path.is-dimmed {
+  opacity: 0.14;
+}
+
+.compass-arrow-fill.quad-top {
+  fill: var(--slate);
+}
+
+.compass-arrow-fill.quad-right {
+  fill: var(--seal);
+}
+
+.compass-arrow-fill.quad-left {
+  fill: var(--rubric);
+}
+
+.compass-arrow-fill.quad-bottom {
+  fill: var(--ink-3);
+}
+
+.compass-edge-dot {
+  opacity: 0.65;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+
+.compass-edge-dot.quad-top {
+  fill: var(--slate);
+}
+
+.compass-edge-dot.quad-right {
+  fill: var(--seal);
+}
+
+.compass-edge-dot.quad-left {
+  fill: var(--rubric);
+}
+
+.compass-edge-dot.quad-bottom {
+  fill: var(--ink-3);
+}
+
+.compass-edge-dot.is-highlighted {
+  opacity: 1;
+}
+
+.compass-edge-dot.is-dimmed {
+  opacity: 0.14;
+}
+
 .compass-quad {
+  position: relative;
+  z-index: 1;
   padding: var(--s2) var(--s3);
   background: var(--paper-0);
   border: 1px solid var(--rule-1);
   border-radius: var(--r1);
 }
 
+.compass-grid.is-transitioning .compass-quad {
+  animation: compassQuadSettle 320ms var(--ease-out) both;
+}
+
 .compass-quad-top {
   grid-area: top;
+  border-block-start: 2px solid color-mix(in srgb, var(--slate) 55%, var(--rule-1));
 }
 
 .compass-quad-right {
   grid-area: right;
+  border-inline-start: 2px solid color-mix(in srgb, var(--seal) 55%, var(--rule-1));
 }
 
 .compass-quad-left {
   grid-area: left;
+  border-inline-end: 2px solid color-mix(in srgb, var(--rubric) 55%, var(--rule-1));
 }
 
 .compass-quad-bottom {
   grid-area: bottom;
+  border-block-end: 2px solid color-mix(in srgb, var(--ink-3) 50%, var(--rule-1));
 }
 
 .compass-quad-title {
@@ -5649,40 +5783,136 @@ a.mistake-item-loc:hover {
 .compass-center-hub {
   grid-area: center;
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 118px;
-}
-
-.compass-spokes-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--rule-2);
-  pointer-events: none;
+  min-height: 112px;
 }
 
 .compass-center-card {
   position: relative;
-  z-index: 1;
-  padding: var(--s2) var(--s3);
+  z-index: 2;
+  width: 100%;
+  padding: var(--s3);
   background: var(--slate-wash);
   border: 1.5px solid var(--slate);
-  border-radius: var(--r1);
+  border-radius: var(--r2);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--slate) 14%, transparent);
+  color: var(--ink-1);
   text-align: center;
   font-family: var(--font-makor);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.compass-center-card:hover,
+.compass-center-card:focus-visible {
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--slate) 22%, transparent);
+  outline: none;
 }
 
 .compass-center-card span {
   font-family: var(--font-ui);
   font-size: 0.72rem;
   color: var(--ink-3);
+}
+
+.compass-center-card.is-transitioning.is-anim-right {
+  animation: compassCenterFromRight 380ms var(--ease-out) both;
+}
+
+.compass-center-card.is-transitioning.is-anim-left {
+  animation: compassCenterFromLeft 380ms var(--ease-out) both;
+}
+
+.compass-center-card.is-transitioning.is-anim-top {
+  animation: compassCenterFromTop 380ms var(--ease-out) both;
+}
+
+.compass-center-card.is-transitioning.is-anim-bottom,
+.compass-center-card.is-transitioning.is-anim-back,
+.compass-center-card.is-transitioning.is-anim-neutral {
+  animation: compassCenterFromBottom 380ms var(--ease-out) both;
+}
+
+@keyframes compassCenterFromRight {
+  from {
+    opacity: 0.25;
+    transform: translateX(36px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes compassCenterFromLeft {
+  from {
+    opacity: 0.25;
+    transform: translateX(-36px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes compassCenterFromTop {
+  from {
+    opacity: 0.25;
+    transform: translateY(-24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes compassCenterFromBottom {
+  from {
+    opacity: 0.25;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes compassQuadSettle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes compassEdgesReveal {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-grid.is-transitioning .compass-edges-svg,
+  .compass-grid.is-transitioning .compass-quad,
+  .compass-center-card.is-transitioning {
+    animation: none;
+  }
 }
 
 .compass-node-list {
@@ -5692,36 +5922,554 @@ a.mistake-item-loc:hover {
 }
 
 .compass-node-chip {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   border-radius: var(--r1);
   border: 1px solid var(--rule-2);
   background: var(--paper-1);
   color: var(--ink-1);
   text-decoration: none;
+  text-align: start;
+  font-family: inherit;
   font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 
 .compass-node-chip.is-inferred {
   border-style: dashed;
 }
 
-.compass-node-chip:hover {
+.compass-node-chip:hover,
+.compass-node-chip:focus-visible,
+.compass-node-chip.is-hovered {
   border-color: var(--slate);
   background: var(--slate-wash);
+  outline: none;
+}
+
+.compass-node-chip.is-selected {
+  border-color: var(--slate);
+  border-style: solid;
+  background: var(--slate-wash);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 22%, transparent);
 }
 
 .compass-node-main {
+  width: 100%;
   font-family: var(--font-makor);
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.compass-node-main svg {
+  flex-shrink: 0;
+  opacity: 0.72;
 }
 
 .compass-node-sub,
 .compass-empty-hint {
   font-family: var(--font-ui);
   font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+/* Compass Citation-Like Node Popup */
+.compass-node-popup {
+  position: absolute;
+  z-index: 40;
+  width: min(460px, calc(100% - 24px));
+  max-height: min(68vh, 520px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-1);
+  color: var(--ink-1);
+  border: 1px solid var(--slate);
+  border-radius: var(--r2);
+  box-shadow: var(--e2);
+  overflow: hidden;
+  animation: slipEnter var(--t-base, 180ms) var(--ease-out);
+}
+
+.compass-node-popup.is-unavailable {
+  border-block-start: 2.5px solid var(--rubric);
+}
+
+.compass-node-popup:focus {
+  outline: none;
+}
+
+.compass-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s3);
+  background: var(--paper-0);
+  border-bottom: 1px solid var(--rule-1);
+}
+
+.compass-popup-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.compass-popup-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.compass-popup-edge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--slate-wash);
+  color: var(--slate);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.compass-popup-degree {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.compass-popup-title {
+  margin: 0;
+  font-family: var(--font-makor);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink-1);
+}
+
+.compass-popup-sub {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.compass-popup-body {
+  padding: var(--s3);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.compass-popup-excerpt {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  background: var(--paper-0);
+  border-inline-start: 3px solid var(--slate);
+  border-radius: var(--r1);
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-1);
+}
+
+.compass-popup-note {
+  margin: 0;
+  font-family: var(--font-biur);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.compass-popup-empty,
+.compass-popup-loading {
+  margin: 0;
+  padding: var(--s2);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  background: var(--paper-0);
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--r1);
+}
+
+.compass-popup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule-1);
+}
+
+.compass-popup-section-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.compass-popup-mini-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compass-popup-mini-link {
+  display: block;
+  padding: 3px 6px;
+  border-radius: var(--r1);
+  font-family: var(--font-biur);
+  font-size: 0.84rem;
+  color: var(--slate);
+  text-decoration: none;
+  background: var(--paper-0);
+  border: 1px solid var(--rule-1);
+}
+
+.compass-popup-mini-link:hover {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.compass-popup-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.compass-popup-discourse-btn {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 4px 8px;
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-1);
+  font-family: var(--font-makor);
+  font-size: 0.83rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.compass-popup-discourse-btn:hover {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.compass-popup-year {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.compass-popup-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: var(--s2) var(--s3);
+  background: var(--paper-0);
+  border-top: 1px solid var(--rule-1);
+}
+
+.compass-popup-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--r1);
+  border: 1px solid var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.compass-popup-primary-btn:hover {
+  background: var(--btn-primary-bg-hover);
+}
+
+/* Graph-Backed Topic / Node Detail Page */
+.graph-node-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.graph-node-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.graph-node-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.graph-node-back-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 300px;
+}
+
+.graph-node-hero {
+  padding: var(--s4);
+  background: var(--paper-1);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.graph-node-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.graph-node-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--slate-wash);
+  color: var(--slate);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.graph-node-kind-badge.kind-halachabridge {
+  background: color-mix(in srgb, var(--seal) 14%, var(--paper-1));
+  color: var(--seal);
+}
+
+.graph-node-kind-badge.kind-kushya {
+  background: var(--rubric-wash);
+  color: var(--rubric);
+}
+
+.graph-node-title {
+  margin: 0;
+  font-family: var(--font-makor);
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--ink-1);
+}
+
+.graph-node-subtitle {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+.graph-node-aliases {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.graph-node-meta-label {
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.graph-node-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.graph-node-card {
+  padding: var(--s4);
+  background: var(--paper-1);
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.graph-node-summary-card {
+  border-inline-start: 3px solid var(--slate);
+}
+
+.graph-node-section-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.graph-node-summary-text {
+  margin: 0;
+  font-family: var(--font-biur);
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--ink-1);
+}
+
+.graph-node-source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.graph-node-source-label {
+  font-family: var(--font-makor);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.graph-node-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .graph-node-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-node-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.graph-node-list,
+.graph-node-chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.graph-node-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.graph-node-link-card:hover {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.graph-node-link-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.graph-node-link-head strong {
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+}
+
+.graph-node-link-meta {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.graph-node-excerpt {
+  margin: 0;
+  font-family: var(--font-makor);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.graph-node-note {
+  margin: 0;
+  font-family: var(--font-biur);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--slate);
+}
+
+.graph-node-related-chip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 6px 10px;
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r1);
+  background: var(--paper-0);
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.graph-node-related-chip:hover {
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.graph-node-related-label {
+  font-family: var(--font-makor);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.graph-node-related-meta {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.graph-node-empty {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
   color: var(--ink-3);
 }
 

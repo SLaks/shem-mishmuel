@@ -22,7 +22,8 @@ export type TopicSubtab =
   | "expounders"
   | "motifs"
   | "graph"
-  | "river";
+  | "river"
+  | "node";
 
 export interface ParsedRoute {
   view: RouteView;
@@ -42,6 +43,8 @@ export interface ParsedRoute {
   axis: TocAxis;
   q: string;
   subtab: TopicSubtab;
+  nodeId: string | null;
+  fromMaamarId: string | null;
   corpus: string;
   themeId: string | null;
   modal: "provenance" | null;
@@ -66,6 +69,8 @@ export interface RouteInput {
   readonly axis?: string | null;
   readonly q?: string | null;
   readonly subtab?: string | null;
+  readonly nodeId?: string | null;
+  readonly fromMaamarId?: string | null;
   readonly corpus?: string | null;
   readonly themeId?: string | null;
   readonly modal?: string | null;

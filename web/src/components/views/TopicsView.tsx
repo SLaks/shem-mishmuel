@@ -65,6 +65,7 @@ import {
 import { BiureiMusagimSection } from "./BiureiMusagimSection.tsx";
 import { DynasticLineageMap } from "./DynasticLineageMap.tsx";
 import { GraphExplorerPanel } from "./GraphExplorerPanel.tsx";
+import { GraphNodeView } from "./GraphNodeView.tsx";
 import {
   AVODAH_SUB_FACET_ORDER,
   CHRONOLOGY_TIER_ORDER,
@@ -184,6 +185,7 @@ const SUBTAB_TO_PILLAR: Readonly<Record<TopicSubtab, TopicPillarId>> = {
   expounders: "lineage",
   river: "explore",
   graph: "explore",
+  node: "concepts",
 };
 
 interface ChildTabSpec {
@@ -2922,6 +2924,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const tocById = useAppSelector((s) => s.tocById);
   const maamarCache = useAppSelector((s) => s.maamarCache);
   const topicSubtab = useAppSelector((s) => s.topicSubtab);
+  const topicNodeId = useAppSelector((s) => s.topicNodeId);
+  const topicNodeFromMaamarId = useAppSelector((s) => s.topicNodeFromMaamarId);
   const topicQuery = useAppSelector((s) => s.topicQuery);
 
   const deferredQuery = useDeferredValue(topicQuery);
@@ -2941,7 +2945,8 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     topicSubtab === "meshalim" ||
     topicSubtab === "lineage" ||
     topicSubtab === "expounders" ||
-    topicSubtab === "graph";
+    topicSubtab === "graph" ||
+    topicSubtab === "node";
 
   const kushyaIndexPath =
     manifest?.entrypoints.kushya_index ?? "data/indexes/kushya_index.json";
@@ -3049,6 +3054,15 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     { pillar: "lineage", id: "lineage", label: dict.pillarLineage },
     { pillar: "explore", id: "river", label: dict.pillarExplore },
   ];
+
+  if (topicSubtab === "node") {
+    return (
+      <GraphNodeView
+        nodeId={topicNodeId ?? ""}
+        fromMaamarId={topicNodeFromMaamarId}
+      />
+    );
+  }
 
   let bodyNode: ReactNode;
   if (topicSubtab === "concepts") {

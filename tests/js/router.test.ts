@@ -215,15 +215,33 @@ describe("normalizeRevealedTokens / serializeRevealedSet / parseRevealedParam", 
 
 describe("exported validation constants", () => {
   it("expose the allowed subtabs, study modes, reading lenses, and ToC axes", () => {
-    assert.equal(VALID_TOPIC_SUBTABS.size, 11);
+    assert.equal(VALID_TOPIC_SUBTABS.size, 12);
     assert.ok(VALID_TOPIC_SUBTABS.has("primers"));
     assert.ok(VALID_TOPIC_SUBTABS.has("dynasty"));
     assert.ok(VALID_TOPIC_SUBTABS.has("river"));
+    assert.ok(VALID_TOPIC_SUBTABS.has("node"));
     assert.ok(VALID_STUDY_MODES.has("kinyan"));
     assert.deepEqual([...VALID_READING_LENSES], [0, 1, 2, 3, 4]);
     assert.ok(VALID_TOC_AXES.has("occasions"));
     assert.ok(STATIC_ASSET_EXT_RE.test("/assets/app.JS"));
     assert.ok(!STATIC_ASSET_EXT_RE.test("/maamar/x.y"));
+  });
+
+  it("parses and builds /topics/node URLs preserving special characters in node IDs", () => {
+    const router = createRouter();
+    const specialId = "angle:Amos 5:13#ang-7b5270dc";
+    const built = router.buildUrl({
+      view: "topics",
+      subtab: "node",
+      nodeId: specialId,
+      fromMaamarId: "chanukah-5671-01",
+    });
+    assert.ok(built.startsWith("/topics/node?"));
+    const parsed = router.parse(`${ORIGIN}${built}`);
+    assert.equal(parsed.view, "topics");
+    assert.equal(parsed.subtab, "node");
+    assert.equal(parsed.nodeId, specialId);
+    assert.equal(parsed.fromMaamarId, "chanukah-5671-01");
   });
 });
 
@@ -268,6 +286,8 @@ for (const mode of matcherModes) {
         axis: "parsha",
         q: "",
         subtab: "concepts",
+        nodeId: null,
+        fromMaamarId: null,
         corpus: "all",
         themeId: null,
         modal: null,

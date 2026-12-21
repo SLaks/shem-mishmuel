@@ -78,6 +78,7 @@ from smlib.io import (
     read_json,
 )
 from smlib.logging_utils import get_logger
+from smlib.sefaria_client import sefaria_web_url
 from smlib.schemas import (
     AuditRecord,
     CorrespondenceBlindVerdict,
@@ -1541,7 +1542,7 @@ def apply_phase2_blind_verdicts(
                         "usage_role": "supporting_illustration",
                         "display_ref_he": display_ref,
                         "sefaria_ref": kent.candidate_ref,
-                        "sefaria_url": f"https://www.sefaria.org/{kent.candidate_ref.replace(' ', '_')}",
+                        "sefaria_url": sefaria_web_url(kent.candidate_ref),
                         "canonical_excerpt_he": kent.candidate_excerpt_he,
                         "source_text_available": True,
                         "source_provider": "sefaria",

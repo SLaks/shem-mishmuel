@@ -448,6 +448,52 @@ export interface UiStrings {
   readonly compassQuadBottom: string;
   readonly compassEmptyQuad: string;
   readonly compassStartTrail: string;
+  readonly compassBackBtn: string;
+  readonly compassJumpCenterHint: string;
+  readonly compassPopupOpenInSefaria: string;
+  readonly compassPopupOpenFullFootnote: string;
+  readonly compassPopupOpenFullSource: string;
+  readonly compassPopupCenterInCompass: string;
+  readonly compassPopupJumpToSeg: (segLabel: string) => string;
+  readonly compassPopupSearchSources: string;
+  readonly compassPopupConnectedDiscourses: string;
+  readonly compassPopupRelatedConcepts: string;
+  readonly compassPopupSharedBridges: string;
+  readonly compassPopupLoadingTarget: string;
+  readonly compassPopupUnavailableNote: string;
+  readonly compassPopupSearchExternal: string;
+  readonly compassPopupNoFragment: string;
+  readonly compassPopupCurrentCenter: string;
+  readonly compassPopupGraphDegree: (count: number) => string;
+  readonly compassPopupEdgeLabel: (edgeKind: string) => string;
+  readonly graphNodeBreadcrumbAria: string;
+  readonly graphNodeBackToMaamar: string;
+  readonly graphNodeBrowseIndex: string;
+  readonly graphNodeLoading: string;
+  readonly graphNodeConnectionsCount: (count: number) => string;
+  readonly graphNodeAliasesLabel: string;
+  readonly graphNodeSummaryHeading: string;
+  readonly graphNodePrimarySourceHeading: string;
+  readonly graphNodeDiscoursesHeading: string;
+  readonly graphNodeNoDiscourses: string;
+  readonly graphNodeRelatedHeading: string;
+  readonly graphNodeNoRelated: string;
+  readonly graphNodeSourcesHeading: string;
+  readonly graphNodeNoSources: string;
+  readonly graphNodeDirectSource: string;
+  readonly graphNodeSharedSource: string;
+  readonly graphNodeSearchInSources: string;
+  readonly graphNodeKindTopic: string;
+  readonly graphNodeKindKushya: string;
+  readonly graphNodeKindMashal: string;
+  readonly graphNodeKindHalacha: string;
+  readonly graphNodeKindMotif: string;
+  readonly graphNodeKindAngle: string;
+  readonly graphNodeKindSource: string;
+  readonly graphNodeKindWork: string;
+  readonly graphNodeKindAuthor: string;
+  readonly graphNodeKindCourt: string;
+  readonly graphNodeKindMaamar: string;
   readonly blueprintToggleBtn: string;
   readonly blueprintAria: string;
   readonly blueprintStageOpening: string;
@@ -1104,6 +1150,80 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     compassQuadBottom: "מושגים משותפים, משלים וגשרי הלכה",
     compassEmptyQuad: "אין צמתים ישירים ברביע זה במאמר הנוכחי",
     compassStartTrail: "צא למסלול לימוד מודרך",
+    compassBackBtn: "חזרה למאמר הקודם",
+    compassJumpCenterHint: "המאמר המרכזי",
+    compassPopupOpenInSefaria: "פתח מקור מלא בספריא",
+    compassPopupOpenFullFootnote: "פתח הערה מלאה",
+    compassPopupOpenFullSource: "פתח מאמר מלא",
+    compassPopupCenterInCompass: "מרכז במצפן ועבור למאמר",
+    compassPopupJumpToSeg: (segLabel) => `קפוץ ל${segLabel} במאמר`,
+    compassPopupSearchSources: "כל המופעים באינדקס המקורות",
+    compassPopupConnectedDiscourses: "מאמרים נוספים המקושרים בגרף",
+    compassPopupRelatedConcepts: "מושגים וקשרים נוספים בגרף",
+    compassPopupSharedBridges: "צמתים משותפים בין המאמרים",
+    compassPopupLoadingTarget: "טוען קטע רלוונטי מן המאמר…",
+    compassPopupUnavailableNote: "טקסט מקור מלא אינו זמין אוטומטית עבור מקור זה.",
+    compassPopupSearchExternal: "חפש בספריא",
+    compassPopupNoFragment: "אין קטע מקור ישיר שמור — ניתן לפתוח את המקור המלא או לעיין במאמרים המקושרים.",
+    compassPopupCurrentCenter: "מאמר נוכחי",
+    compassPopupGraphDegree: (count) => `${String(count)} מאמרים בגרף`,
+    compassPopupEdgeLabel: (edgeKind) => {
+      const m: Readonly<Record<string, string>> = {
+        quotes_verbatim_corroboration: "סיוע והבאת לשון",
+        extracts_verbal_diyuk: "דיוק בלשון",
+        targets_with_kushya: "מוקד קושיא",
+        resolves_contradiction_with: "יישוב סתירה",
+        echoes_without_naming: "הרמזה סמויה",
+        transmits_via_intermediary: "מסירה מתווכת",
+        qualifies_scope: "מסייג ומגדיר",
+        reinterprets_baal_drush: "דרוש חסידי מחודש",
+        reinterprets_or_supports: "דרוש וביסוס",
+        parallel_iyun: "הקבלה לעיון",
+        parallel_ayen_od: "עיין עוד",
+        self_ref: "הפניה עצמית",
+        cross_year_evolution: "התפתחות בין השנים",
+        calendar_bridge: "גשר לוח השנה",
+        work_lineage: "שושלת חיבורים",
+        author_of: "מחבר",
+        court_member: "בית חסידים",
+        halacha_bridge: "גשר הלכה–חסידות",
+        shares_topic: "מושג משותף",
+        raises_kushya: "קושיא משותפת",
+        uses_mashal: "משל משותף",
+        shares_motif: "מוטיב משותף",
+        verified: "קשר מאומת",
+        inferred: "קשר משוער",
+      };
+      return m[edgeKind] ?? "קשר בגרף";
+    },
+    graphNodeBreadcrumbAria: "ניווט דף נושא בגרף",
+    graphNodeBackToMaamar: "חזרה למאמר:",
+    graphNodeBrowseIndex: "הצג באינדקס המלא",
+    graphNodeLoading: "טוען קשרי גרף…",
+    graphNodeConnectionsCount: (count) => `${String(count)} מאמרים מקושרים`,
+    graphNodeAliasesLabel: "כינויים נוספים",
+    graphNodeSummaryHeading: "תמצית וביאור",
+    graphNodePrimarySourceHeading: "מקור יסודי בגרף",
+    graphNodeDiscoursesHeading: "מאמרים מקושרים",
+    graphNodeNoDiscourses: "לא נמצאו מאמרים מקושרים ישירות לצומת זה.",
+    graphNodeRelatedHeading: "מושגים וקשרים קרובים בגרף",
+    graphNodeNoRelated: "לא נמצאו צמתים קרובים נוספים.",
+    graphNodeSourcesHeading: "מקורות קלאסיים וחיבורים",
+    graphNodeNoSources: "לא נמצאו מקורות קלאסיים מקושרים.",
+    graphNodeDirectSource: "מקור ישיר",
+    graphNodeSharedSource: "משותף במאמרים",
+    graphNodeSearchInSources: "חפש באינדקס המקורות",
+    graphNodeKindTopic: "מושג משותף",
+    graphNodeKindKushya: "קושיא",
+    graphNodeKindMashal: "משל",
+    graphNodeKindHalacha: "גשר הלכה",
+    graphNodeKindMotif: "מוטיב משותף",
+    graphNodeKindAngle: "זווית פרשנית",
+    graphNodeKindSource: "מקור קלאסי",
+    graphNodeKindWork: "חיבור / ספר",
+    graphNodeKindAuthor: "מחבר",
+    graphNodeKindCourt: "חצר חסידית",
+    graphNodeKindMaamar: "מאמר",
     blueprintToggleBtn: "מפת המהלך",
     blueprintAria: "תרשים מהלך הסוגיה במאמר",
     blueprintStageOpening: "פתיחה",
@@ -1897,6 +2017,80 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     compassQuadBottom: "Shared Concepts, Meshalim & Halacha Bridges",
     compassEmptyQuad: "No direct neighbors in this quadrant for this discourse",
     compassStartTrail: "Start Guided Trail",
+    compassBackBtn: "Back",
+    compassJumpCenterHint: "Current Discourse",
+    compassPopupOpenInSefaria: "Open Full Source on Sefaria",
+    compassPopupOpenFullFootnote: "Open Full Footnote",
+    compassPopupOpenFullSource: "Open Full Discourse",
+    compassPopupCenterInCompass: "Center in Compass",
+    compassPopupJumpToSeg: (segLabel) => `Jump to ${segLabel}`,
+    compassPopupSearchSources: "All occurrences in Sources",
+    compassPopupConnectedDiscourses: "More discourses connected in graph",
+    compassPopupRelatedConcepts: "Related concepts in graph",
+    compassPopupSharedBridges: "Shared graph nodes between discourses",
+    compassPopupLoadingTarget: "Loading relevant fragment…",
+    compassPopupUnavailableNote: "Full source text is not automatically available for this reference.",
+    compassPopupSearchExternal: "Search Sefaria",
+    compassPopupNoFragment: "No direct excerpt stored — open the full source or explore connected discourses.",
+    compassPopupCurrentCenter: "Current Center",
+    compassPopupGraphDegree: (count) => `${String(count)} discourses in graph`,
+    compassPopupEdgeLabel: (edgeKind) => {
+      const m: Readonly<Record<string, string>> = {
+        quotes_verbatim_corroboration: "Verbatim Corroboration",
+        extracts_verbal_diyuk: "Verbal Diyuk",
+        targets_with_kushya: "Targets with Kushya",
+        resolves_contradiction_with: "Resolves Contradiction",
+        echoes_without_naming: "Implicit Allusion",
+        transmits_via_intermediary: "Via Intermediary",
+        qualifies_scope: "Qualifies Scope",
+        reinterprets_baal_drush: "Chassidic Reinterpretation",
+        reinterprets_or_supports: "Expounds & Supports",
+        parallel_iyun: "Parallel (Iyun)",
+        parallel_ayen_od: "See Also",
+        self_ref: "Self-Reference",
+        cross_year_evolution: "Cross-Year Evolution",
+        calendar_bridge: "Calendar Bridge",
+        work_lineage: "Work Lineage",
+        author_of: "Author",
+        court_member: "Chassidic Court",
+        halacha_bridge: "Halacha–Chassidus Bridge",
+        shares_topic: "Shared Concept",
+        raises_kushya: "Shared Kushya",
+        uses_mashal: "Shared Mashal",
+        shares_motif: "Shared Motif",
+        verified: "Verified Connection",
+        inferred: "Inferred Connection",
+      };
+      return m[edgeKind] ?? "Graph Connection";
+    },
+    graphNodeBreadcrumbAria: "Graph topic page navigation",
+    graphNodeBackToMaamar: "Back to discourse:",
+    graphNodeBrowseIndex: "View in Full Index",
+    graphNodeLoading: "Loading graph connections…",
+    graphNodeConnectionsCount: (count) => `${String(count)} connected discourses`,
+    graphNodeAliasesLabel: "Also known as",
+    graphNodeSummaryHeading: "Summary & Explanation",
+    graphNodePrimarySourceHeading: "Primary Graph Source",
+    graphNodeDiscoursesHeading: "Connected Discourses",
+    graphNodeNoDiscourses: "No discourses are directly linked to this node.",
+    graphNodeRelatedHeading: "Related Concepts via Graph",
+    graphNodeNoRelated: "No nearby related nodes found.",
+    graphNodeSourcesHeading: "Classical Sources & Works",
+    graphNodeNoSources: "No connected classical sources found.",
+    graphNodeDirectSource: "Direct source",
+    graphNodeSharedSource: "Shared across discourses",
+    graphNodeSearchInSources: "Search in Sources",
+    graphNodeKindTopic: "Shared Concept",
+    graphNodeKindKushya: "Kushya",
+    graphNodeKindMashal: "Mashal",
+    graphNodeKindHalacha: "Halacha Bridge",
+    graphNodeKindMotif: "Shared Motif",
+    graphNodeKindAngle: "Interpretive Angle",
+    graphNodeKindSource: "Classical Source",
+    graphNodeKindWork: "Work",
+    graphNodeKindAuthor: "Author",
+    graphNodeKindCourt: "Chassidic Court",
+    graphNodeKindMaamar: "Discourse",
     blueprintToggleBtn: "Blueprint",
     blueprintAria: "Discourse argument blueprint",
     blueprintStageOpening: "Opening",

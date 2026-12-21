@@ -23,7 +23,16 @@ export type TopicSubtab =
   | "expounders"
   | "motifs"
   | "graph"
-  | "river";
+  | "river"
+  | "node";
+
+export type CompassDirection = "top" | "right" | "left" | "bottom" | "back" | "neutral";
+
+export interface CompassHistoryEntry {
+  readonly maamarId: string;
+  readonly titleHe: string;
+  readonly yearHe?: string;
+}
 export type ModalType =
   | null
   | "provenance"

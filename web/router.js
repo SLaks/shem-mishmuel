@@ -16,6 +16,7 @@ export const VALID_TOPIC_SUBTABS = new Set([
   "motifs",
   "graph",
   "river",
+  "node",
 ]);
 export const VALID_STUDY_MODES = new Set(["elucidated", "pure", "kinyan"]);
 export const VALID_READING_LENSES = new Set([0, 1, 2, 3, 4]);
@@ -248,6 +249,8 @@ export function createRouter({ basePath = "" } = {}) {
       axis: "parsha",
       q: "",
       subtab: "concepts",
+      nodeId: null,
+      fromMaamarId: null,
       corpus: "all",
       themeId: null,
       modal,
@@ -285,10 +288,14 @@ export function createRouter({ basePath = "" } = {}) {
 
     if (matchedName === "topics" || matchedName === "topics_subtab") {
       const subtab = matchedName === "topics_subtab" ? safeDecode(matchedGroups.subtab) : "concepts";
+      const rawNodeId = params.get("id")?.trim() || "";
+      const rawFrom = params.get("from")?.trim() || "";
       return {
         ...baseRoute,
         view: "topics",
         subtab,
+        nodeId: subtab === "node" && rawNodeId ? rawNodeId : null,
+        fromMaamarId: subtab === "node" && rawFrom ? rawFrom : null,
         q,
       };
     }
@@ -380,10 +387,14 @@ export function createRouter({ basePath = "" } = {}) {
     if (view === "topics") {
       const subtab = VALID_TOPIC_SUBTABS.has(route.subtab) ? route.subtab : "concepts";
       pathname = subtab === "concepts" ? "/topics" : `/topics/${encodeURIComponent(subtab)}`;
-      if (!hasQ && !hasModal) {
+      const hasNodeId = subtab === "node" && typeof route.nodeId === "string" && route.nodeId.trim() !== "";
+      const hasFrom = subtab === "node" && typeof route.fromMaamarId === "string" && route.fromMaamarId.trim() !== "";
+      if (!hasQ && !hasModal && !hasNodeId && !hasFrom) {
         return `${normBase}${pathname}` || "/";
       }
       const params = new URLSearchParams();
+      if (hasNodeId) params.set("id", route.nodeId.trim());
+      if (hasFrom) params.set("from", route.fromMaamarId.trim());
       if (hasQ) params.set("q", route.q);
       if (hasModal) params.set("modal", "provenance");
       const search = params.toString();
