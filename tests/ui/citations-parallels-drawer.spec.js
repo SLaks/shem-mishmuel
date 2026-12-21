@@ -430,8 +430,12 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
         .replace(/[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C7]/g, "")
         .replace(/\u05BE/g, " ");
 
-    // Longer citation without diyuk: vayeshev-5680-01 footnote=2 (Bereshit Rabbah 84:18)
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=2`);
+    // Longer citation without diyuk: vayeshev-5680-01 footnote=3 (Bereshit Rabbah 84:18)
+    const brCitIdx = richMaamar.citations.findIndex(
+      (c) => c.citation_id === "cit-vayeshev-5680-01-s02-02"
+    );
+    expect(brCitIdx).toBeGreaterThanOrEqual(0);
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${brCitIdx + 1}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
     const richDrawer = page.getByRole("dialog", {
@@ -439,7 +443,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(richDrawer).toBeVisible({ timeout: 15_000 });
     await expect(
-      richDrawer.getByText(richMaamar.citations[1].canonical_excerpt_he)
+      richDrawer.getByText(richMaamar.citations[brCitIdx].canonical_excerpt_he)
     ).toBeVisible();
 
     const quoteMarks = richDrawer.locator("mark");
@@ -660,14 +664,14 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     page,
   }) => {
     const miketz = loadMaamar("miketz-5675-01");
-    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
     await waitForReaderReady(page, miketz.title.header_he);
 
-    // Inner source (fn 5) opens alone
+    // Inner source (fn 2: Psalms 40:5) opens alone
     const dialogs = page.locator('#citation-slip aside[role="dialog"]');
     await expect(dialogs).toHaveCount(1);
 
-    // Click outer source link (fn 2) inside the inner source's card header
+    // Click outer source link (fn 3: Bereshit Rabbah 89:3) inside the inner source's card header
     const outerLink = dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first();
     await expect(outerLink).toBeVisible();
     await outerLink.click();
@@ -685,7 +689,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
 
     // Reopening the outer source directly MUST open only 1 popup (never resurrecting the old inner card)
-    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=3");
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
     // Parent opened directly must still show its child citations inline
@@ -693,7 +697,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs.first().locator("a", { hasText: "תהלים מ׳:ה׳" }).first()).toBeVisible();
 
     // Same regression check via outside-click close after stacking
-    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
     await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
@@ -710,14 +714,14 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(1);
 
     // Switch directly from stacked pair to an unrelated citation -> stack resets
-    await page.goto("/maamar/miketz-5675-01/2?footnote=5");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
     await waitForReaderReady(page, miketz.title.header_he);
     await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
     await expect(dialogs).toHaveCount(2);
     await page.goto("/maamar/miketz-5675-01/2?footnote=1");
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
-    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await page.goto("/maamar/miketz-5675-01/2?footnote=3");
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
 

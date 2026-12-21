@@ -201,11 +201,10 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await expect(
       miniOutline.getByRole("button", { name: "נלמד" })
     ).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      page
-        .getByRole("complementary", { name: "תוכן העניינים" })
-        .getByTitle("נלמד")
-    ).toBeVisible();
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await toc.getByRole("button", { name: /פרשת וישב/ }).click();
+    await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
+    await expect(toc.getByTitle("נלמד")).toBeVisible();
 
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);

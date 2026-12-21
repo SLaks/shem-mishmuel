@@ -73,6 +73,8 @@ test.describe("Responsive Mobile & Tablet Layout + Touch Gestures", () => {
     ).toBeVisible();
     await tocBtn.click();
     await expect(tocDialog).toBeVisible();
+    await tocDialog.getByRole("button", { name: /פרשת וישב/ }).click();
+    await tocDialog.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
     await tocDialog
       .getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
       .click();

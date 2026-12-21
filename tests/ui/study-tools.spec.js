@@ -29,11 +29,10 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     await bmBtn.click();
     await expect(bmBtn).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("status")).toContainText("הסימניה נוספה");
-    await expect(
-      page
-        .getByRole("complementary", { name: "תוכן העניינים" })
-        .getByTitle("סימניה")
-    ).toBeVisible();
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await toc.getByRole("button", { name: /פרשת וישב/ }).click();
+    await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
+    await expect(toc.getByTitle("סימניה")).toBeVisible();
 
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
