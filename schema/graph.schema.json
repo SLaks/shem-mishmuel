@@ -94,6 +94,7 @@
         "properties": {
           "mashal_id": { "type": "string", "pattern": "^msh-[a-z0-9-]+$" },
           "motif_key": { "type": "string", "minLength": 1 },
+          "nimshal_facet_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
           "title_he": { "type": "string", "minLength": 1 },
           "keywords_he": {
             "type": "array",
@@ -234,6 +235,7 @@
           "halacha_ref": { "type": "string", "minLength": 1 },
           "halacha_display_he": { "type": "string", "minLength": 1 },
           "halacha_work_he": { "type": "string", "minLength": 1 },
+          "halacha_work_family": { "type": "string", "pattern": "^[a-z0-9_]+$" },
           "halacha_stream": { "type": "string", "minLength": 1 },
           "occurrences": {
             "type": "array",

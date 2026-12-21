@@ -7,12 +7,19 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
-import { useCollapsibleCategories } from "./topicsGroupingHelpers.ts";
+import {
+  dominantValue,
+  shouldHideSingleMatchedHeader,
+  sortItemsByMode,
+  useCollapsibleCategories,
+  type GroupByOption,
+} from "./topicsGroupingHelpers.ts";
 import {
   CollapsibleTopicSection,
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
+import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
 
 export type CrossYearEraBandId =
   | "pre_wwi_sochatchov"
@@ -176,6 +183,26 @@ function shortenQuadEnd(
   };
 }
 
+const RIVER_GROUP_IDS: readonly string[] = [
+  "basis",
+  "parsha",
+  "era_coverage",
+  "year_count",
+];
+
+function classifyEraCoverage(grp: CrossYearGroupView): string {
+  const eras = new Set(grp.rows.map((r) => r.eraBand));
+  if (eras.size >= 3) return "all_three";
+  if (eras.size === 2) return "two";
+  return "one";
+}
+
+function classifyYearCount(grp: CrossYearGroupView): string {
+  if (grp.rows.length >= 4) return "four_plus";
+  if (grp.rows.length === 3) return "three";
+  return "two";
+}
+
 const RIVER_BASIS_ORDER: readonly string[] = [
   "calendar_bridge",
   "kushya_target",
@@ -207,7 +234,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
   const markerBaseId = useId();
 
   const [showFullDetails, setShowFullDetails] = useState(false);
-  const [activeBasis, setActiveBasis] = useState<string | null>(null);
+  const params = useTopicsViewParams("basis", RIVER_GROUP_IDS);
   const [expandedBasisLists, setExpandedBasisLists] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -259,47 +286,118 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     });
   }, [groups, q]);
 
+  const groupKeyFor = useCallback(
+    (g: CrossYearGroupView): string => {
+      if (params.groupBy === "parsha") {
+        return dominantValue(g.sectionsInvolved, "other");
+      }
+      if (params.groupBy === "era_coverage") return classifyEraCoverage(g);
+      if (params.groupBy === "year_count") return classifyYearCount(g);
+      return resolveGroupBasis(g);
+    },
+    [params.groupBy],
+  );
+
+  const groupLabelFor = useCallback(
+    (gid: string): string => {
+      if (params.groupBy === "parsha") return sectionTitleUi(uiLang, gid, "");
+      if (params.groupBy === "era_coverage") return dict.topicsEraCoverageLabels[gid] ?? gid;
+      if (params.groupBy === "year_count") return dict.topicsYearCountLabels[gid] ?? gid;
+      return dict.riverBasisLabels[gid] ?? gid;
+    },
+    [dict.riverBasisLabels, dict.topicsEraCoverageLabels, dict.topicsYearCountLabels, params.groupBy, uiLang],
+  );
+
+  const groupOrder = useMemo<readonly string[]>(() => {
+    if (params.groupBy === "era_coverage") return ["all_three", "two", "one"];
+    if (params.groupBy === "year_count") return ["four_plus", "three", "two"];
+    if (params.groupBy === "parsha") {
+      const counts = new Map<string, number>();
+      for (const g of queryFilteredGroups) {
+        const k = groupKeyFor(g);
+        counts.set(k, (counts.get(k) ?? 0) + 1);
+      }
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([k]) => k);
+    }
+    return RIVER_BASIS_ORDER;
+  }, [groupKeyFor, params.groupBy, queryFilteredGroups]);
+
   const basisFilterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
     const counts = new Map<string, number>();
     for (const g of queryFilteredGroups) {
-      const b = resolveGroupBasis(g);
+      const b = groupKeyFor(g);
       counts.set(b, (counts.get(b) ?? 0) + 1);
     }
-    return RIVER_BASIS_ORDER.map((b) => ({
-      id: b,
-      label: dict.riverBasisLabels[b] ?? b,
-      count: counts.get(b) ?? 0,
-    })).filter((opt) => opt.count > 0 || activeBasis === opt.id);
-  }, [activeBasis, dict.riverBasisLabels, queryFilteredGroups]);
+    return groupOrder
+      .map((b) => ({
+        id: b,
+        label: groupLabelFor(b),
+        count: counts.get(b) ?? 0,
+      }))
+      .filter((opt) => opt.count > 0 || params.activeCat === opt.id);
+  }, [groupKeyFor, groupLabelFor, groupOrder, params.activeCat, queryFilteredGroups]);
 
   const filteredGroups = useMemo(
     () =>
-      activeBasis === null
+      params.activeCat === null
         ? queryFilteredGroups
-        : queryFilteredGroups.filter((g) => resolveGroupBasis(g) === activeBasis),
-    [activeBasis, queryFilteredGroups],
+        : queryFilteredGroups.filter((g) => groupKeyFor(g) === params.activeCat),
+    [groupKeyFor, params.activeCat, queryFilteredGroups],
   );
 
   const groupedByBasis = useMemo(() => {
     const map = new Map<string, CrossYearGroupView[]>();
     for (const g of filteredGroups) {
-      const b = resolveGroupBasis(g);
+      const b = groupKeyFor(g);
       const list = map.get(b) ?? [];
       list.push(g);
       map.set(b, list);
     }
-    return RIVER_BASIS_ORDER.map((b) => ({
-      basis: b,
-      label: dict.riverBasisLabels[b] ?? b,
-      items: map.get(b) ?? [],
-    })).filter((grp) => grp.items.length > 0);
-  }, [dict.riverBasisLabels, filteredGroups]);
+    return groupOrder
+      .map((b) => ({
+        basis: b,
+        label: groupLabelFor(b),
+        items: sortItemsByMode(map.get(b) ?? [], params.sortBy, {
+          getCount: (g) => g.rows.length,
+          getLabel: (g) => g.titleHe,
+          getYear: (g) => g.rows[0]?.yearNum ?? 9999,
+        }),
+      }))
+      .filter((grp) => grp.items.length > 0);
+  }, [filteredGroups, groupKeyFor, groupLabelFor, groupOrder, params.sortBy]);
 
   const basisSectionIds = useMemo(
-    () => groupedByBasis.map((g) => `river-${g.basis}`),
-    [groupedByBasis],
+    () => groupedByBasis.map((g) => `river-${params.groupBy}-${g.basis}`),
+    [groupedByBasis, params.groupBy],
   );
-  const collapseState = useCollapsibleCategories(basisSectionIds, "river");
+  const collapseState = useCollapsibleCategories(basisSectionIds, `river-${params.groupBy}`);
+
+  const groupOptions = useMemo<readonly GroupByOption[]>(
+    () => [
+      { id: "basis", label: dict.topicsGroupLabels["basis"] ?? "Relation Type" },
+      { id: "parsha", label: dict.topicsGroupLabels["parsha"] ?? "Parsha" },
+      { id: "era_coverage", label: dict.topicsGroupLabels["era_coverage"] ?? "Era Span" },
+      { id: "year_count", label: dict.topicsGroupLabels["year_count"] ?? "Years" },
+    ],
+    [dict.topicsGroupLabels],
+  );
+
+  const sortOptions = useMemo<readonly { readonly id: TopicsSortMode; readonly label: string }[]>(
+    () => [
+      { id: "default", label: dict.topicsSortDefault },
+      { id: "count", label: dict.topicsSortCount },
+      { id: "alpha", label: dict.topicsSortAlpha },
+      { id: "chrono", label: dict.topicsSortChrono },
+    ],
+    [dict.topicsSortAlpha, dict.topicsSortChrono, dict.topicsSortCount, dict.topicsSortDefault],
+  );
+
+  const activeFilterLabel =
+    params.activeCat !== null
+      ? basisFilterOptions.find((o) => o.id === params.activeCat)?.label ?? null
+      : null;
 
   const activeGroup = useMemo<CrossYearGroupView | null>(() => {
     if (filteredGroups.length === 0) return null;
@@ -438,12 +536,23 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         ariaLabel={dict.riverFilterGroupsAria}
         totalCount={queryFilteredGroups.length}
         options={basisFilterOptions}
-        activeId={activeBasis}
+        activeId={params.activeCat}
         onSelect={(id) => {
-          setActiveBasis(id);
-          if (id !== null) collapseState.expandSection(`river-${id}`);
+          params.setActiveCat(id);
+          if (id !== null) collapseState.expandSection(`river-${params.groupBy}-${id}`);
         }}
         collapseState={collapseState}
+        groupOptions={groupOptions}
+        activeGroupId={params.groupBy}
+        onSelectGroup={params.setGroupBy}
+        sortOptions={sortOptions}
+        activeSort={params.sortBy}
+        onSelectSort={params.setSortBy}
+        jumpSections={groupedByBasis.map((g) => ({
+          id: `river-${params.groupBy}-${g.basis}`,
+          label: g.label,
+          count: g.items.length,
+        }))}
         dataTestId="river"
         extraControls={
           <button
@@ -468,10 +577,17 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
         <>
           <div className="cross-year-basis-sections">
             {groupedByBasis.map((section, sIdx) => {
-              const secId = `river-${section.basis}`;
+              const secId = `river-${params.groupBy}-${section.basis}`;
               const isExpandedAll = expandedBasisLists.has(section.basis);
               const visibleSlice = isExpandedAll ? section.items : section.items.slice(0, 12);
               const hasMore = section.items.length > 12;
+              const hideHeader = shouldHideSingleMatchedHeader(
+                groupedByBasis.length,
+                activeFilterLabel,
+                section.label,
+              );
+              const showBridgeSuffix = params.groupBy !== "basis";
+              const showYearUnit = params.groupBy !== "year_count";
 
               return (
                 <CollapsibleTopicSection
@@ -479,6 +595,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                   id={secId}
                   heading={section.label}
                   count={section.items.length}
+                  hideHeader={hideHeader}
                   headingTag="h4"
                   dir={dir}
                   collapsed={collapseState.collapsedSections.has(secId)}
@@ -488,6 +605,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                   <div className="cross-year-group-strip" dir="rtl">
                     {visibleSlice.map((grp) => {
                       const isSelected = activeGroup?.groupId === grp.groupId;
+                      const metaParts: string[] = [];
+                      if (showYearUnit) metaParts.push(`${String(grp.rows.length)} ${dict.riverYearsUnit}`);
+                      if (showBridgeSuffix && grp.isCalendarBridge) metaParts.push(dict.riverCalendarBridgeTag);
                       return (
                         <button
                           key={grp.groupId}
@@ -505,10 +625,11 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                           <span className="cross-year-group-title" dir="rtl">
                             {grp.titleHe}
                           </span>
-                          <span className="cross-year-group-meta" dir={dir}>
-                            {grp.rows.length} {dict.riverYearsUnit}
-                            {grp.isCalendarBridge ? ` · ${dict.riverCalendarBridgeTag}` : ""}
-                          </span>
+                          {metaParts.length > 0 && (
+                            <span className="cross-year-group-meta" dir={dir}>
+                              {metaParts.join(" · ")}
+                            </span>
+                          )}
                         </button>
                       );
                     })}

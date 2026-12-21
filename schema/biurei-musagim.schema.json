@@ -56,6 +56,10 @@
             "type": "string",
             "enum": ["kabbalah", "chassidus", "lomdus", "avodah", "machshavah"]
           },
+          "difficulty": {
+            "type": "string",
+            "enum": ["intro", "intermediate", "deep"]
+          },
           "aliases_he": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }

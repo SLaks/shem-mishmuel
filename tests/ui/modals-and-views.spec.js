@@ -206,9 +206,7 @@ test.describe("Modals, Keyboard Shortcuts & Secondary Index Views", () => {
 
     // Click back to Questions pillar and click a single-discourse kushya card -> opens Reader with ?kushya=
     await page.getByRole("link", { name: "קושיות וחקירות" }).click();
-    const kushyaLink = page
-      .getByRole("link", { name: /קושיא בגוף המאמר/ })
-      .first();
+    const kushyaLink = page.locator('#topics-content a[href*="kushya="]').first();
     await expect(kushyaLink).toBeVisible();
     await kushyaLink.click();
     await expect(page).toHaveURL(/\/maamar\/.*kushya=/);

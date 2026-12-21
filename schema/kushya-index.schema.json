@@ -117,6 +117,8 @@
           "kushya_id": { "type": "string", "pattern": "^k\\d+$" },
           "parallel_id": { "type": "string", "pattern": "^par-[a-z0-9-]+$" },
           "target_sefer_he": { "type": "string", "minLength": 1 },
+          "court_id": { "type": "string", "minLength": 1 },
+          "intellectual_stream": { "type": "string", "minLength": 1 },
           "label_he": { "type": "string" },
           "question_he": { "type": "string", "minLength": 1 }
         }

@@ -261,6 +261,29 @@ def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str,
     return out
 
 
+def annotate_mashal_nimshal_facets(
+    mashal_index: list[dict[str, Any]],
+    topics_doc: Any,
+) -> list[dict[str, Any]]:
+    """Attach majority `nimshal_facet_id` onto each mashal cluster using typed `TopicIndexDocument`."""
+    from smlib.schemas import TopicIndexDocument
+
+    typed = topics_doc if isinstance(topics_doc, TopicIndexDocument) else TopicIndexDocument.model_validate(topics_doc)
+    maamar_facets: dict[str, list[str]] = {}
+    for top in typed.topics:
+        for occ in top.occurrences:
+            maamar_facets.setdefault(occ.maamar_id, []).append(top.facet_id)
+    for item in mashal_index:
+        facet_counts: Counter[str] = Counter()
+        for occ in item.get("occurrences") or ():
+            mid = str(occ.get("maamar_id") or "")
+            for fid in maamar_facets.get(mid, ()):
+                facet_counts[fid] += 1
+        if facet_counts:
+            item["nimshal_facet_id"] = sorted(facet_counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    return mashal_index
+
+
 def _par_to_triad_node(par: dict[str, Any]) -> dict[str, Any]:
     tw = par.get("target_work") or {}
     return {
@@ -507,6 +530,61 @@ def _is_halachic_citation(cit: dict[str, Any]) -> tuple[bool, str, str]:
     return False, "", ""
 
 
+_BAVLI_EN_PREFIX_RE = re.compile(
+    r"^(?:berakhot|shabbat|eruvin|pesachim|shekalim|yoma|sukkah|beitzah|rosh hashanah|taanit|megillah|"
+    r"moed katan|chagigah|yevamot|ketubot|nedarim|nazir|sotah|gittin|kiddushin|bava kamma|bava metzia|"
+    r"bava batra|sanhedrin|makkot|shevuot|avodah zarah|horayot|zevachim|menachot|chullin|bekhorot|"
+    r"arakhin|temurah|keritot|meilah|tamid|niddah|mishnah|tosefta|jerusalem talmud|pirkei avot|avot derabbi natan)\b",
+    re.IGNORECASE,
+)
+_RISHONIM_EN_PREFIX_RE = re.compile(
+    r"^(?:tosafot|penei yehoshua|maharsha|chiddushei|ramban|rashba|ritva|rosh\b|ran\b|rif\b)",
+    re.IGNORECASE,
+)
+_CODES_EN_PREFIX_RE = re.compile(
+    r"^(?:shulchan arukh|beit yosef|tur\b|arukh hashulchan|mishnah berurah|sefer mitzvot gadol|bach\b|rama\b|taz\b|magen avraham)",
+    re.IGNORECASE,
+)
+_TANACH_EN_PREFIX_RE = re.compile(
+    r"^(?:genesis|exodus|leviticus|numbers|deuteronomy|psalms|proverbs|isaiah|jeremiah|ezekiel)\b",
+    re.IGNORECASE,
+)
+
+
+def _classify_halacha_work_family(href: str, work_he: str, stream: str) -> str:
+    """Deterministically group Halacha-bridge items into scannable work families."""
+    from smlib.hebrew_ref_data import BAVLI_TRACTATES_HE
+
+    ref_s = href.strip()
+    low = ref_s.lower()
+    if stream == "sochatchov_avnei_nezer" or "אבני נזר" in work_he or "אגלי טל" in work_he:
+        return "avnei_nezer"
+    if low.startswith(("mishneh torah", "rambam")) or 'רמב"ם' in work_he or "רמב״ם" in work_he:
+        return "rambam"
+    # Check Talmud / Mishnah BEFORE Rishonim prefixes so "Rosh Hashanah" never hits "rosh".
+    if (
+        _BAVLI_EN_PREFIX_RE.match(ref_s)
+        or any(k in work_he for k in ("משנה ", "תוספתא", "ירושלמי", "פרקי אבות", "אבות דרבי נתן", "מסכת "))
+        or any(work_he == tr or work_he.startswith(f"{tr} ") for tr in BAVLI_TRACTATES_HE.values())
+    ):
+        return "talmud_mishnah"
+    if _CODES_EN_PREFIX_RE.match(ref_s) or (
+        ("איטור" not in work_he and "עיטור" not in work_he)
+        and any(
+            k in work_he
+            for k in ("שולחן ערוך", 'שו"ע', "בית יוסף", "ערוך השולחן", "משנה ברורה", 'סמ"ג', "סמ״ג", 'ב"ח', "הטור")
+        )
+    ):
+        return "halacha_codes"
+    if _RISHONIM_EN_PREFIX_RE.match(ref_s) or any(
+        k in work_he for k in ("תוספות", "פני יהושע", 'מהרש"א', 'רמב"ן', 'רשב"א', 'ריטב"א', 'רא"ש')
+    ):
+        return "rishonim_commentary"
+    if _TANACH_EN_PREFIX_RE.match(ref_s):
+        return "tanach_midrash"
+    return "other_halacha"
+
+
 def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     by_ref: dict[str, dict[str, Any]] = {}
     for mid, doc in sorted(shard_docs.items()):
@@ -593,6 +671,7 @@ def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[d
                 "halacha_ref": href,
                 "halacha_display_he": grp["display_he"],
                 "halacha_work_he": grp["work_he"],
+                "halacha_work_family": _classify_halacha_work_family(href, str(grp["work_he"]), str(grp["stream"])),
                 "halacha_stream": grp["stream"],
                 "occurrences": grp["occurrences"],
             }
@@ -877,14 +956,21 @@ def main() -> int:
         return 0
 
     shards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SHARDS_DIR.rglob("*.json"))}
-    graph_doc = build_graph(shards, out_path=GRAPH_PATH)
+    graph_doc = build_graph(shards, out_path=None)
     from smlib.corpus_commit import build_graph_section_details, build_graph_topology, build_kushya_index
     from smlib.io import fast_loads
+    from smlib.schemas import TopicIndexDocument
 
     idx_dir = GRAPH_PATH.parent
     topics_p = idx_dir / "topics.json"
     cm_p = idx_dir / "collective_motifs.json"
     topics_doc = fast_loads(topics_p.read_bytes()) if topics_p.is_file() else None
+    if isinstance(topics_doc, dict):
+        annotate_mashal_nimshal_facets(
+            graph_doc["mashal_index"],
+            TopicIndexDocument.model_validate(topics_doc),
+        )
+    atomic_write_json(GRAPH_PATH, graph_doc)
     cm_doc = fast_loads(cm_p.read_bytes()) if cm_p.is_file() else None
     now_iso = str(graph_doc["generated_at"])
     topo = build_graph_topology(

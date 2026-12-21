@@ -862,6 +862,8 @@ def build_kushya_index(
                 continue
             tw = par.get("target_work") or {}
             sefer_he = str((tw.get("sefer_he") if isinstance(tw, Mapping) else None) or "").strip()
+            court_id = str((tw.get("court_id") if isinstance(tw, Mapping) else None) or "").strip()
+            stream_id = str((tw.get("intellectual_stream") if isinstance(tw, Mapping) else None) or "").strip()
             disp_he = str(par.get("display_ref_he") or sefer_he or pid).strip()
             par_cnt += 1
             questions.append(
@@ -878,6 +880,8 @@ def build_kushya_index(
                     resolved_in_segs=(),
                     parallel_id=pid,
                     target_sefer_he=sefer_he or None,
+                    court_id=court_id or None,
+                    intellectual_stream=stream_id or None,
                     label_he=disp_he,
                     question_he=gq_he,
                 )

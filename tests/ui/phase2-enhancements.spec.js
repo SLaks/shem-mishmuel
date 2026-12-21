@@ -339,16 +339,25 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await firstTag.click();
     await expect(firstTag).toHaveAttribute("aria-pressed", "false");
 
-    // /topics concepts filter bar & collapsible facet sections
+    // /topics concepts filter bar, zero duplicate header/tag, single-category hidden header, & URL-synced Group by
     await page.goto("/topics");
     const conceptsBar = page.locator('[data-topics-filter-bar="concepts"]');
     await expect(conceptsBar).toBeVisible();
     const allSectionCount = await page.locator("#topics-content [data-topics-section^='facet-']").count();
     expect(allSectionCount).toBeGreaterThan(1);
     const secondFacetPill = conceptsBar.locator("[data-topics-filter-pill]").nth(1);
+    const secondFacetId = await secondFacetPill.getAttribute("data-topics-filter-pill");
     await secondFacetPill.click();
     await expect(secondFacetPill).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/[?&]cat=/);
     await expect(page.locator("#topics-content [data-topics-section^='facet-']")).toHaveCount(1);
+    // Single matching category hides the redundant collapsible header toggle
+    await expect(page.locator("#topics-content [data-topics-section-toggle]")).toHaveCount(0);
+    // Card tags never duplicate the enclosing facet header
+    await expect(secondFacetPill).toHaveAttribute("data-topics-filter-pill", /.+/);
+    await expect(
+      page.locator(`#topics-content [data-topic-facet-filter="${secondFacetId}"]`),
+    ).toHaveCount(0);
     await expect(page.locator('[data-topics-clear-filters="1"]')).toBeVisible();
     await page.locator('[data-topics-clear-filters="1"]').click();
     await expect(conceptsBar.locator('[data-topics-filter-pill="all"]')).toHaveAttribute(
@@ -358,6 +367,34 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(page.locator("#topics-content [data-topics-section^='facet-']")).toHaveCount(
       allSectionCount,
     );
+    // Switch Group by -> frequency persists in URL, Compact density toggles class & survives reload
+    await conceptsBar.locator('[data-topics-groupby="frequency"]').click();
+    await expect(page).toHaveURL(/[?&]group=frequency/);
+    await conceptsBar.locator('[data-topics-density="compact"]').click();
+    await expect(page).toHaveURL(/[?&]density=compact/);
+    await expect(page.locator("#topics-content .index-card.is-compact").first()).toBeVisible();
+    await page.reload();
+    await expect(
+      page.locator('[data-topics-filter-bar="concepts"] [data-topics-groupby="frequency"]'),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#topics-content .index-card.is-compact").first()).toBeVisible();
+
+    // Hebrew mode group=nimshal and group=era pills never expose raw snake_case slugs
+    await page.goto("/topics/meshalim?group=nimshal");
+    const nimshalBar = page.locator('[data-topics-filter-bar="meshalim"]');
+    await expect(nimshalBar.locator("[data-topics-filter-pill]").nth(1)).toBeVisible();
+    const nimshalLabels = await nimshalBar.locator("[data-topics-filter-pill]").allInnerTexts();
+    for (const lbl of nimshalLabels) {
+      expect(lbl).not.toMatch(/[a-z]+_[a-z]+/);
+    }
+
+    await page.goto("/topics/lineage?group=era");
+    const eraBar = page.locator('[data-topics-filter-bar="lineage"]');
+    await expect(eraBar.locator("[data-topics-filter-pill]").nth(1)).toBeVisible();
+    const eraLabels = await eraBar.locator("[data-topics-filter-pill]").allInnerTexts();
+    for (const lbl of eraLabels) {
+      expect(lbl).not.toMatch(/[a-z]+_[a-z]+/);
+    }
 
     // /topics/expounders has no raw lowercase "vayeshev" in card metadata
     await page.goto("/topics/expounders");

@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
-import type { CollapsibleSectionState } from "./topicsGroupingHelpers.ts";
+import type { CollapsibleSectionState, GroupByOption } from "./topicsGroupingHelpers.ts";
+import type { TopicsDensityMode, TopicsSortMode } from "./topicsUrlState.ts";
 
 export interface CategoryFilterOption {
   readonly id: string;
   readonly label: string;
   readonly count: number;
   readonly icon?: ReactNode;
+}
+
+export interface JumpSectionItem {
+  readonly id: string;
+  readonly label: string;
+  readonly count: number;
 }
 
 export function TopicSectionChevron({ collapsed }: { readonly collapsed: boolean }): ReactNode {
@@ -38,6 +45,7 @@ export interface CollapsibleTopicSectionProps {
   readonly dir: "ltr" | "rtl";
   readonly collapsed: boolean;
   readonly onToggle: (id: string) => void;
+  readonly hideHeader?: boolean | undefined;
   readonly marginTop?: string | undefined;
   readonly headingTag?: "h3" | "h4" | undefined;
   readonly children: ReactNode;
@@ -50,12 +58,25 @@ export function CollapsibleTopicSection({
   dir,
   collapsed,
   onToggle,
+  hideHeader = false,
   marginTop,
   headingTag = "h3",
   children,
 }: CollapsibleTopicSectionProps): ReactNode {
   const HeadingEl = headingTag;
   const displayLabel = count !== undefined ? `${heading} (${String(count)})` : heading;
+
+  if (hideHeader) {
+    return (
+      <section
+        className="topics-collapsible-section is-header-hidden"
+        data-topics-section={id}
+        style={marginTop !== undefined ? { marginTop } : undefined}
+      >
+        <div className="topics-section-body">{children}</div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -98,12 +119,24 @@ export interface TopicsCategoryFilterBarProps {
   readonly dataTestId?: string | undefined;
   readonly onClearAll?: (() => void) | undefined;
   readonly hasExtraActiveFilter?: boolean | undefined;
+  readonly groupOptions?: readonly GroupByOption[] | undefined;
+  readonly activeGroupId?: string | undefined;
+  readonly onSelectGroup?: ((id: string) => void) | undefined;
+  readonly sortOptions?: readonly { readonly id: TopicsSortMode; readonly label: string }[] | undefined;
+  readonly activeSort?: TopicsSortMode | undefined;
+  readonly onSelectSort?: ((mode: TopicsSortMode) => void) | undefined;
+  readonly density?: TopicsDensityMode | undefined;
+  readonly onSelectDensity?: ((mode: TopicsDensityMode) => void) | undefined;
+  readonly jumpSections?: readonly JumpSectionItem[] | undefined;
 }
 
 /**
- * Shared top filter bar for every `/topics` sub-view: category pills with live
- * item counts, active highlight, optional secondary filters, clear trigger, and
- * contextual Collapse All / Expand All control.
+ * Shared sticky filter bar for every `/topics` sub-view:
+ *  - Optional segmented `Group by` switcher
+ *  - Category pills with live counts
+ *  - Optional `Sort` dropdown + `Detailed / Compact` density toggle
+ *  - Clear trigger + contextual `Collapse All / Expand All`
+ *  - Optional Jump-to-Category chip rail for multi-section views
  */
 export function TopicsCategoryFilterBar({
   uiLang,
@@ -118,15 +151,31 @@ export function TopicsCategoryFilterBar({
   dataTestId,
   onClearAll,
   hasExtraActiveFilter = false,
+  groupOptions,
+  activeGroupId,
+  onSelectGroup,
+  sortOptions,
+  activeSort = "default",
+  onSelectSort,
+  density,
+  onSelectDensity,
+  jumpSections,
 }: TopicsCategoryFilterBarProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const resolvedAllLabel = allLabel ?? dict.topicsFilterAll;
   const showReset = activeId !== null || hasExtraActiveFilter;
+  const hasToolbarRow =
+    (groupOptions !== undefined && groupOptions.length > 1 && onSelectGroup !== undefined) ||
+    (sortOptions !== undefined && sortOptions.length > 1 && onSelectSort !== undefined) ||
+    (density !== undefined && onSelectDensity !== undefined);
+  const showJumpRail =
+    jumpSections !== undefined && jumpSections.length >= 3 && activeId === null;
 
   if (
     options.length === 0 &&
     extraControls === undefined &&
+    !hasToolbarRow &&
     collapseState?.showCollapseAll !== true
   ) {
     return null;
@@ -134,84 +183,195 @@ export function TopicsCategoryFilterBar({
 
   return (
     <div
-      className="topics-filter-bar"
+      className="topics-filter-bar is-sticky"
       dir={dir}
       data-topics-filter-bar={dataTestId ?? "1"}
     >
-      <div className="topics-filter-pills" role="group" aria-label={ariaLabel} dir={dir}>
-        {options.length > 0 && (
-          <button
-            type="button"
-            className={`pill-filter topics-filter-pill${activeId === null ? " active" : ""}`}
-            aria-pressed={activeId === null}
-            data-topics-filter-pill="all"
-            dir={dir}
-            onClick={() => {
-              onSelect(null);
-            }}
-          >
-            <span>{resolvedAllLabel}</span>
-            <span className="topics-pill-count" dir="ltr">
-              {String(totalCount)}
-            </span>
-          </button>
-        )}
-        {options.map((opt) => {
-          const isActive = activeId === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              className={`pill-filter topics-filter-pill${isActive ? " active" : ""}`}
-              aria-pressed={isActive}
-              data-topics-filter-pill={opt.id}
-              dir={dir}
-              onClick={() => {
-                onSelect(isActive ? null : opt.id);
-              }}
-            >
-              {opt.icon !== undefined && opt.icon}
-              <span>{opt.label}</span>
-              <span className="topics-pill-count" dir="ltr">
-                {String(opt.count)}
-              </span>
-            </button>
-          );
-        })}
-        {extraControls}
-      </div>
+      {hasToolbarRow && (
+        <div className="topics-filter-controls-row" dir={dir}>
+          {groupOptions !== undefined && groupOptions.length > 1 && onSelectGroup !== undefined && (
+            <div className="topics-groupby-wrap" role="group" aria-label={dict.topicsGroupByLabel} dir={dir}>
+              <span className="topics-control-label">{dict.topicsGroupByLabel}</span>
+              <div className="topics-segmented-group" dir={dir}>
+                {groupOptions.map((gOpt) => {
+                  const isAct = activeGroupId === gOpt.id;
+                  return (
+                    <button
+                      key={gOpt.id}
+                      type="button"
+                      className={`topics-segmented-btn${isAct ? " active" : ""}`}
+                      aria-pressed={isAct}
+                      data-topics-groupby={gOpt.id}
+                      onClick={() => {
+                        onSelectGroup(gOpt.id);
+                      }}
+                    >
+                      {gOpt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
-      {(showReset || collapseState?.showCollapseAll === true) && (
-        <div className="topics-filter-actions" dir={dir}>
-          {showReset && (
+          <div className="topics-right-controls" dir={dir}>
+            {sortOptions !== undefined && sortOptions.length > 1 && onSelectSort !== undefined && (
+              <label className="topics-sort-wrap" dir={dir}>
+                <span className="topics-control-label">{dict.topicsSortLabel}</span>
+                <select
+                  className="topics-sort-select"
+                  data-topics-sort="1"
+                  value={activeSort}
+                  dir={dir}
+                  onChange={(e) => {
+                    onSelectSort(e.target.value as TopicsSortMode);
+                  }}
+                >
+                  {sortOptions.map((sOpt) => (
+                    <option key={sOpt.id} value={sOpt.id}>
+                      {sOpt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+
+            {density !== undefined && onSelectDensity !== undefined && (
+              <div className="topics-segmented-group" role="group" aria-label={dict.topicsDensityLabel} dir={dir}>
+                <button
+                  type="button"
+                  className={`topics-segmented-btn${density === "detailed" ? " active" : ""}`}
+                  aria-pressed={density === "detailed"}
+                  data-topics-density="detailed"
+                  onClick={() => {
+                    onSelectDensity("detailed");
+                  }}
+                >
+                  {dict.topicsDensityDetailed}
+                </button>
+                <button
+                  type="button"
+                  className={`topics-segmented-btn${density === "compact" ? " active" : ""}`}
+                  aria-pressed={density === "compact"}
+                  data-topics-density="compact"
+                  onClick={() => {
+                    onSelectDensity("compact");
+                  }}
+                >
+                  {dict.topicsDensityCompact}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="topics-filter-main-row" dir={dir}>
+        <div className="topics-filter-pills" role="group" aria-label={ariaLabel} dir={dir}>
+          {options.length > 0 && (
             <button
               type="button"
-              className="subtle-btn topics-clear-filter-btn"
-              data-topics-clear-filters="1"
+              className={`pill-filter topics-filter-pill${activeId === null ? " active" : ""}`}
+              aria-pressed={activeId === null}
+              data-topics-filter-pill="all"
               dir={dir}
               onClick={() => {
                 onSelect(null);
-                onClearAll?.();
               }}
             >
-              {dict.topicsClearFiltersBtn}
+              <span>{resolvedAllLabel}</span>
+              <span className="topics-pill-count" dir="ltr">
+                {String(totalCount)}
+              </span>
             </button>
           )}
-          {collapseState?.showCollapseAll === true && (
-            <button
-              type="button"
-              className="subtle-btn topics-collapse-all-btn"
-              data-topics-collapse-all="1"
-              aria-pressed={collapseState.areAllCollapsed}
-              dir={dir}
-              onClick={collapseState.toggleCollapseAll}
-            >
-              {collapseState.areAllCollapsed
-                ? dict.topicsExpandAllBtn
-                : dict.topicsCollapseAllBtn}
-            </button>
-          )}
+          {options.map((opt) => {
+            const isActive = activeId === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                className={`pill-filter topics-filter-pill${isActive ? " active" : ""}`}
+                aria-pressed={isActive}
+                data-topics-filter-pill={opt.id}
+                dir={dir}
+                onClick={() => {
+                  onSelect(isActive ? null : opt.id);
+                }}
+              >
+                {opt.icon !== undefined && opt.icon}
+                <span>{opt.label}</span>
+                <span className="topics-pill-count" dir="ltr">
+                  {String(opt.count)}
+                </span>
+              </button>
+            );
+          })}
+          {extraControls}
         </div>
+
+        {(showReset || collapseState?.showCollapseAll === true) && (
+          <div className="topics-filter-actions" dir={dir}>
+            {showReset && (
+              <button
+                type="button"
+                className="subtle-btn topics-clear-filter-btn"
+                data-topics-clear-filters="1"
+                dir={dir}
+                onClick={() => {
+                  onSelect(null);
+                  onClearAll?.();
+                }}
+              >
+                {dict.topicsClearFiltersBtn}
+              </button>
+            )}
+            {collapseState?.showCollapseAll === true && (
+              <button
+                type="button"
+                className="subtle-btn topics-collapse-all-btn"
+                data-topics-collapse-all="1"
+                aria-pressed={collapseState.areAllCollapsed}
+                dir={dir}
+                onClick={collapseState.toggleCollapseAll}
+              >
+                {collapseState.areAllCollapsed
+                  ? dict.topicsExpandAllBtn
+                  : dict.topicsCollapseAllBtn}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {showJumpRail && (
+        <nav className="topics-jump-rail" aria-label={dict.topicsJumpToAria} dir={dir}>
+          {jumpSections.slice(0, 12).map((sec) => (
+            <button
+              key={sec.id}
+              type="button"
+              className="topics-jump-chip"
+              data-topics-jump={sec.id}
+              dir={dir}
+              onClick={() => {
+                collapseState?.expandSection(sec.id);
+                const escaped =
+                  typeof CSS !== "undefined" && typeof CSS.escape === "function"
+                    ? CSS.escape(sec.id)
+                    : sec.id.replace(/["\\]/g, "\\$&");
+                const el = document.querySelector<HTMLElement>(
+                  `[data-topics-section="${escaped}"]`,
+                );
+                el?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            >
+              <span>{sec.label}</span>
+              <span className="topics-pill-count" dir="ltr">
+                {String(sec.count)}
+              </span>
+            </button>
+          ))}
+        </nav>
       )}
     </div>
   );

@@ -38,6 +38,7 @@
         "properties": {
           "topic_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "facet_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "sub_facet_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
           "term_he": { "type": "string" },
           "aliases_he": {
             "type": "array",

@@ -518,6 +518,31 @@ export interface UiStrings {
   readonly topicsFilterAll: string;
   readonly topicsClearFiltersBtn: string;
   readonly topicsFilterByCategoryAria: string;
+  readonly topicsGroupByLabel: string;
+  readonly topicsSortLabel: string;
+  readonly topicsSortDefault: string;
+  readonly topicsSortCount: string;
+  readonly topicsSortAlpha: string;
+  readonly topicsSortChrono: string;
+  readonly topicsDensityLabel: string;
+  readonly topicsDensityDetailed: string;
+  readonly topicsDensityCompact: string;
+  readonly topicsJumpToAria: string;
+  readonly topicsCrossTabMatchesLead: string;
+  readonly avodahSubFacetLabels: Readonly<Record<string, string>>;
+  readonly primerDifficultyLabels: Readonly<Record<string, string>>;
+  readonly halachaWorkFamilyLabels: Readonly<Record<string, string>>;
+  readonly topicsGroupLabels: Readonly<Record<string, string>>;
+  readonly topicsFrequencyLabels: Readonly<Record<string, string>>;
+  readonly topicsPrimerFreqLabels: Readonly<Record<string, string>>;
+  readonly topicsIdfRarityLabels: Readonly<Record<string, string>>;
+  readonly topicsEraCoverageLabels: Readonly<Record<string, string>>;
+  readonly topicsYearCountLabels: Readonly<Record<string, string>>;
+  readonly topicsMultiAngleLabels: Readonly<Record<string, string>>;
+  readonly topicsWitnessCountLabels: Readonly<Record<string, string>>;
+  readonly topicsExpounderTierLabels: Readonly<Record<string, string>>;
+  readonly topicsHopCountLabels: Readonly<Record<string, string>>;
+  readonly topicsMultiIntentLabels: Readonly<Record<string, string>>;
   readonly topicsShowAllInGroup: (n: number) => string;
   readonly topicsShowLessInGroup: string;
   readonly questionsFilterRecurring: string;
@@ -1157,6 +1182,118 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsFilterAll: "הכל",
     topicsClearFiltersBtn: "נקה סינון",
     topicsFilterByCategoryAria: "סנן לפי קטגוריה",
+    topicsGroupByLabel: "קבץ לפי:",
+    topicsSortLabel: "מיון:",
+    topicsSortDefault: "ברירת מחדל",
+    topicsSortCount: "לפי שכיחות",
+    topicsSortAlpha: "א–ת",
+    topicsSortChrono: "כרונולוגי",
+    topicsDensityLabel: "צפיפות:",
+    topicsDensityDetailed: "מפורט",
+    topicsDensityCompact: "קומפקטי",
+    topicsJumpToAria: "קפוץ לקטגוריה",
+    topicsCrossTabMatchesLead: "נמצאו תוצאות בלשוניות אחרות:",
+    avodahSubFacetLabels: {
+      avodah_middot_nefesh: "מידות וכוחות הנפש",
+      avodah_torah_mitzvot: "תורה, תפילה ומצוות",
+      avodah_galus_geulah: "גלות, גאולה ומשיח",
+      avodah_emunah_bitachon: "אמונה, ביטחון והשגחה",
+      avodah_teshuvah_tikkun: "תשובה, תיקון ובירור",
+      avodah_general: "עבודת ה׳ כללית",
+    },
+    primerDifficultyLabels: {
+      intro: "מבוא ויסוד",
+      intermediate: "עיון ביניים",
+      deep: "עומק קבלי",
+    },
+    halachaWorkFamilyLabels: {
+      avnei_nezer: "בית אבא (אבני נזר)",
+      rambam: "רמב״ם (משנה תורה)",
+      halacha_codes: "פוסקים ושולחן ערוך",
+      talmud_mishnah: "משנה, ירושלמי ובבלי",
+      rishonim_commentary: "ראשונים ומפרשי הש״ס",
+      tanach_midrash: "תנ״ך ואגדה בהקשר הלכתי",
+      other_halacha: "שו״ת וספרי הלכה אחרים",
+    },
+    topicsGroupLabels: {
+      facet: "נושא",
+      sub_facet: "תת-נושא",
+      parsha: "פרשה / מועד",
+      frequency: "שכיחות",
+      alefbet: "א–ת",
+      domain: "תחום",
+      difficulty: "רמת עומק",
+      root_era: "שכבת שורש",
+      imagery: "משפחת דימוי",
+      nimshal: "נושא הנמשל",
+      kind: "סוג שאלה",
+      era: "תקופה",
+      anchor_tier: "שכבת מקור",
+      court: "חצר",
+      cue_family: "סוג מקור",
+      witness_stream: "זרם",
+      witness_count: "מספר עדים",
+      stream: "זרם",
+      work_family: "סוג חיבור",
+      tier: "שכבת מקור",
+      book: "ספר / מסכת",
+      multi_angle: "זוויות",
+      expounder_tier: "סוג מפרש",
+      basis: "סוג קשר",
+      era_coverage: "פריסת תקופות",
+      year_count: "מספר שנים",
+      grid: "מפת דורות",
+      route: "מסלול",
+      hops: "צעדים",
+      multi_intent: "כוונות",
+    },
+    topicsFrequencyLabels: {
+      high: "חוזר לעיתים קרובות (4+)",
+      medium: "מופיע במספר מאמרים (2–3)",
+      single: "מופע יחיד (1)",
+    },
+    topicsPrimerFreqLabels: {
+      high: "נפוץ מאוד (15+ מופעים)",
+      medium: "נפוץ (5–14 מופעים)",
+      low: "ממוקד (עד 4 מופעים)",
+    },
+    topicsIdfRarityLabels: {
+      ultra: "נדיר במיוחד (IDF 7+)",
+      high: "נדיר (IDF 6–7)",
+      moderate: "קשר בינוני (עד 6)",
+    },
+    topicsEraCoverageLabels: {
+      all_three: "בכל שלוש התקופות",
+      two: "שתי תקופות",
+      one: "תקופה אחת",
+    },
+    topicsYearCountLabels: {
+      four_plus: "4+ שנים",
+      three: "3 שנים",
+      two: "2 שנים",
+    },
+    topicsMultiAngleLabels: {
+      multi: "מספר זוויות ביאור (2+)",
+      single: "זווית ביאור אחת",
+    },
+    topicsWitnessCountLabels: {
+      three_plus: "3+ מקורות",
+      two: "2 מקורות",
+      one: "מקור יחיד",
+    },
+    topicsExpounderTierLabels: {
+      primary: "כולל מפרש ישיר",
+      parallel_only: "דרשות מקבילות בלבד",
+    },
+    topicsHopCountLabels: {
+      h2: "2 צעדים",
+      h3: "3 צעדים",
+      h4: "4+ צעדים",
+    },
+    topicsMultiIntentLabels: {
+      multi: "מספר כוונות ציטוט (2+)",
+      single: "כוונת ציטוט אחת",
+    },
     topicsShowAllInGroup: (n) => `הצג את כל ${String(n)} הפריטים`,
     topicsShowLessInGroup: "הצג פחות",
     questionsFilterRecurring: "קושיות חוזרות",
@@ -1843,6 +1980,118 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsFilterAll: "All",
     topicsClearFiltersBtn: "Clear Filters",
     topicsFilterByCategoryAria: "Filter by category",
+    topicsGroupByLabel: "Group by:",
+    topicsSortLabel: "Sort:",
+    topicsSortDefault: "Default",
+    topicsSortCount: "Most Items",
+    topicsSortAlpha: "A–Z",
+    topicsSortChrono: "Chronological",
+    topicsDensityLabel: "Density:",
+    topicsDensityDetailed: "Detailed",
+    topicsDensityCompact: "Compact",
+    topicsJumpToAria: "Jump to category",
+    topicsCrossTabMatchesLead: "Matches in other tabs:",
+    avodahSubFacetLabels: {
+      avodah_middot_nefesh: "Character & Inner Soul",
+      avodah_torah_mitzvot: "Torah, Prayer & Mitzvos",
+      avodah_galus_geulah: "Exile & Redemption",
+      avodah_emunah_bitachon: "Faith, Trust & Providence",
+      avodah_teshuvah_tikkun: "Teshuvah & Rectification",
+      avodah_general: "General Avodah",
+    },
+    primerDifficultyLabels: {
+      intro: "Introductory",
+      intermediate: "Intermediate",
+      deep: "Deep Kabbalah",
+    },
+    halachaWorkFamilyLabels: {
+      avnei_nezer: "Avnei Nezer (Sochatchov)",
+      rambam: "Rambam (Mishneh Torah)",
+      halacha_codes: "Halachic Codes & Shulchan Aruch",
+      talmud_mishnah: "Mishnah, Yerushalmi & Bavli",
+      rishonim_commentary: "Rishonim & Talmudic Commentators",
+      tanach_midrash: "Tanakh & Aggadah in Halacha",
+      other_halacha: "Other Halachic Works",
+    },
+    topicsGroupLabels: {
+      facet: "Topic",
+      sub_facet: "Sub-Facet",
+      parsha: "Parsha / Moed",
+      frequency: "Frequency",
+      alefbet: "Alef-Bet",
+      domain: "Domain",
+      difficulty: "Depth",
+      root_era: "Root Era",
+      imagery: "Imagery",
+      nimshal: "Nimshal Theme",
+      kind: "Question Kind",
+      era: "Historical Era",
+      anchor_tier: "Source Tier",
+      court: "Court",
+      cue_family: "Cue Family",
+      witness_stream: "Stream",
+      witness_count: "Witnesses",
+      stream: "Stream",
+      work_family: "Work Family",
+      tier: "Source Tier",
+      book: "Book / Tractate",
+      multi_angle: "Angles",
+      expounder_tier: "Expounder Type",
+      basis: "Relation Type",
+      era_coverage: "Era Span",
+      year_count: "Years",
+      grid: "Generation Grid",
+      route: "Route",
+      hops: "Hop Count",
+      multi_intent: "Intents",
+    },
+    topicsFrequencyLabels: {
+      high: "Core Recurring (4+)",
+      medium: "Multiple Discourses (2–3)",
+      single: "Single Occurrence (1)",
+    },
+    topicsPrimerFreqLabels: {
+      high: "Very Frequent (15+)",
+      medium: "Frequent (5–14)",
+      low: "Focused (≤ 4)",
+    },
+    topicsIdfRarityLabels: {
+      ultra: "Very Rare (IDF 7+)",
+      high: "Rare (IDF 6–7)",
+      moderate: "Moderate (< 6)",
+    },
+    topicsEraCoverageLabels: {
+      all_three: "Spans All 3 Eras",
+      two: "2 Eras",
+      one: "Single Era",
+    },
+    topicsYearCountLabels: {
+      four_plus: "4+ Years",
+      three: "3 Years",
+      two: "2 Years",
+    },
+    topicsMultiAngleLabels: {
+      multi: "Multiple Angles (2+)",
+      single: "Single Angle",
+    },
+    topicsWitnessCountLabels: {
+      three_plus: "3+ Witnesses",
+      two: "2 Witnesses",
+      one: "Single Witness",
+    },
+    topicsExpounderTierLabels: {
+      primary: "Has Primary Expounder",
+      parallel_only: "Parallel Drashot Only",
+    },
+    topicsHopCountLabels: {
+      h2: "2 Hops",
+      h3: "3 Hops",
+      h4: "4+ Hops",
+    },
+    topicsMultiIntentLabels: {
+      multi: "Multiple Intents (2+)",
+      single: "Single Intent",
+    },
     topicsShowAllInGroup: (n) => `Show all ${String(n)}`,
     topicsShowLessInGroup: "Show less",
     questionsFilterRecurring: "Recurring Matrix",
@@ -2001,6 +2250,14 @@ export const COURT_LABELS_HE: Readonly<Record<string, string>> = lexicon.taxonom
 
 export const COURT_LABELS_EN: Readonly<Record<string, string>> = lexicon.taxonomy.court_labels_en;
 
+export const ERA_LABELS_HE: Readonly<Record<string, string>> = {
+  pre_wwi_sochatchov: "לפני מלה״ע א׳ – סוכטשוב (עת״ר–תער״ד)",
+  wwi_refugee_lodz: "שנות המלחמה והגלות ללודז׳ (תער״ה–תער״ח)",
+  wwi_lodz_warsaw: "שנות המלחמה והגלות ללודז׳ (תער״ה–תער״ח)",
+  post_wwi_poland_otwock: "לאחר המלחמה – פולין ואוטבוצק (עטר״ת–תרפ״ו)",
+  post_wwi_poland: "לאחר המלחמה – פולין ואוטבוצק (עטר״ת–תרפ״ו)",
+};
+
 export const ERA_LABELS_EN: Readonly<Record<string, string>> = {
   pre_wwi_sochatchov: "Pre-WWI Sochatchov (1910–1914)",
   wwi_refugee_lodz: "WWI Exile in Łódź (1914–1918)",
@@ -2143,6 +2400,15 @@ export const OCCASION_BUCKET_LABELS_EN: Readonly<
 
 export const CORPUS_LABELS_EN: Readonly<Record<string, string>> = lexicon.taxonomy.corpus_labels_en;
 
+export const FACET_LABELS_HE: Readonly<Record<string, string>> = {
+  yosf_and_shvatim: "יוסף הצדיק, יעקב והשבטים",
+  ner_chanukah_and_yavan: "נס חנוכה, המנורה ומלכות יוון",
+  shabbos_and_zmanim: "שבת, ראשי חדשים ומועדים",
+  halacha_and_lomdus: "גדרי הלכה ולמדנות בחסידות",
+  avodas_hashem_and_nefesh: "עבודת ה׳ וכוחות הנפש",
+  metaphysics_and_briah: "סוד הבריאה והנהגת העולמות",
+};
+
 export const FACET_LABELS_EN: Readonly<Record<string, string>> = {
   yosf_and_shvatim: "Yosef, Yaakov & the Tribes",
   ner_chanukah_and_yavan: "חנוכה, Menorah & Greece",
@@ -2243,8 +2509,8 @@ export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string):
 }
 
 export function eraLabelUi(lang: UiLang, eraCode: string, fallbackHe: string): string {
-  const dispHe = formatHebrewYearDisplay(fallbackHe);
-  return lang === "en" ? ERA_LABELS_EN[eraCode] || dispHe : dispHe;
+  if (lang === "en") return ERA_LABELS_EN[eraCode] || formatHebrewYearDisplay(fallbackHe);
+  return ERA_LABELS_HE[eraCode] || formatHebrewYearDisplay(fallbackHe);
 }
 
 export function seferTitleUi(seferHe: string): string {

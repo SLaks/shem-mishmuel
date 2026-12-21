@@ -318,6 +318,15 @@ def build_biurei_musagim_index(
                 )
             )
 
+        if item.difficulty is not None:
+            difficulty = item.difficulty
+        elif item.domain == "kabbalah" and any(rm.chronology_tier in (3, 5) for rm in root_models):
+            difficulty = "deep"
+        elif item.domain == "lomdus" or len(root_models) >= 3 or not item.analogy_he.strip():
+            difficulty = "intermediate"
+        else:
+            difficulty = "intro"
+
         entry = BiurMusagEntry(
             musag_id=item.musag_id,
             term_he=item.term_he,
@@ -325,6 +334,7 @@ def build_biurei_musagim_index(
             translit_en=item.translit_en,
             title_en=item.title_en,
             domain=item.domain,
+            difficulty=difficulty,
             aliases_he=item.aliases_he,
             plain_intuition_he=item.plain_intuition_he,
             plain_intuition_en=item.plain_intuition_en,

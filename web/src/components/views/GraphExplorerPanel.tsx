@@ -18,9 +18,13 @@ import type { TocEntry, UiLang } from "../../types/corpus.ts";
 import { ArrowEndIcon, LiturgyIcon } from "../common/Icons.tsx";
 import {
   CHRONOLOGY_TIER_ORDER,
+  extractBookPrefix,
   formatSourceTierLabel,
   resolveSourceTierBucket,
+  shouldHideSingleMatchedHeader,
+  sortItemsByMode,
   useCollapsibleCategories,
+  type GroupByOption,
 } from "./topicsGroupingHelpers.ts";
 import {
   CollapsibleTopicSection,
@@ -28,6 +32,7 @@ import {
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
+import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
 
 export interface SciteIntentTally {
   readonly intentKey: string;
@@ -105,8 +110,8 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
   const [mode, setMode] = useState<"scite" | "genealogy" | "bridge">("scite");
   const [sciteIntentFilter, setSciteIntentFilter] = useState<string>("all");
   const [sciteLiturgyOnly, setSciteLiturgyOnly] = useState(false);
-  const [sciteTierFilter, setSciteTierFilter] = useState<string | null>(null);
-  const [genealogyTierFilter, setGenealogyTierFilter] = useState<string | null>(null);
+  const sciteParams = useTopicsViewParams("tier", ["tier", "book", "multi_intent"], "s_");
+  const genParams = useTopicsViewParams("tier", ["tier"], "g_");
   const [hoveredBridgeNodeId, setHoveredBridgeNodeId] = useState<string | null>(null);
   const [hoveredBridgeEdge, setHoveredBridgeEdge] = useState<{
     readonly routeId: string;
@@ -150,40 +155,108 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
     });
   }, [sciteIntentFilter, sciteItems, sciteLiturgyOnly]);
 
-  const sciteTierOptions = useMemo<readonly CategoryFilterOption[]>(() => {
-    const counts = new Map<number, number>();
-    for (const item of intentFilteredSciteItems) {
-      const tier = resolveSourceTierBucket(item.sourceRef, item.displayHe, item.category);
-      counts.set(tier, (counts.get(tier) ?? 0) + 1);
+  const sciteKeyFor = useCallback(
+    (item: SciteReverseSourceItem): string => {
+      if (sciteParams.groupBy === "book") return extractBookPrefix(item.sourceRef);
+      if (sciteParams.groupBy === "multi_intent") return item.tallies.length >= 2 ? "multi" : "single";
+      return String(resolveSourceTierBucket(item.sourceRef, item.displayHe, item.category));
+    },
+    [sciteParams.groupBy],
+  );
+
+  const sciteLabelFor = useCallback(
+    (gid: string): string => {
+      if (sciteParams.groupBy === "book") return gid;
+      if (sciteParams.groupBy === "multi_intent") return dict.topicsMultiIntentLabels[gid] ?? gid;
+      return formatSourceTierLabel(Number(gid) as 1 | 2 | 3 | 4 | 5 | 6 | 7, uiLang);
+    },
+    [dict.topicsMultiIntentLabels, sciteParams.groupBy, uiLang],
+  );
+
+  const sciteGroupOrder = useMemo<readonly string[]>(() => {
+    if (sciteParams.groupBy === "multi_intent") return ["multi", "single"];
+    if (sciteParams.groupBy === "book") {
+      const counts = new Map<string, number>();
+      for (const item of intentFilteredSciteItems) {
+        const k = sciteKeyFor(item);
+        counts.set(k, (counts.get(k) ?? 0) + 1);
+      }
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12)
+        .map(([k]) => k);
     }
-    return CHRONOLOGY_TIER_ORDER.map((tier) => ({
-      id: String(tier),
-      label: formatSourceTierLabel(tier, uiLang),
-      count: counts.get(tier) ?? 0,
-    })).filter((opt) => opt.count > 0 || sciteTierFilter === opt.id);
-  }, [intentFilteredSciteItems, sciteTierFilter, uiLang]);
+    return CHRONOLOGY_TIER_ORDER.map(String);
+  }, [intentFilteredSciteItems, sciteKeyFor, sciteParams.groupBy]);
+
+  const sciteTierOptions = useMemo<readonly CategoryFilterOption[]>(() => {
+    const counts = new Map<string, number>();
+    for (const item of intentFilteredSciteItems) {
+      const k = sciteKeyFor(item);
+      counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    return sciteGroupOrder
+      .map((gid) => ({
+        id: gid,
+        label: sciteLabelFor(gid),
+        count: counts.get(gid) ?? 0,
+      }))
+      .filter((opt) => opt.count > 0 || sciteParams.activeCat === opt.id);
+  }, [intentFilteredSciteItems, sciteGroupOrder, sciteKeyFor, sciteLabelFor, sciteParams.activeCat]);
 
   const groupedSciteItems = useMemo(() => {
-    const map = new Map<number, SciteReverseSourceItem[]>();
+    const map = new Map<string, SciteReverseSourceItem[]>();
     for (const item of intentFilteredSciteItems) {
-      const tier = resolveSourceTierBucket(item.sourceRef, item.displayHe, item.category);
-      if (sciteTierFilter !== null && String(tier) !== sciteTierFilter) continue;
-      const list = map.get(tier) ?? [];
+      const k = sciteKeyFor(item);
+      if (sciteParams.activeCat !== null && k !== sciteParams.activeCat) continue;
+      if (!sciteGroupOrder.includes(k)) continue;
+      const list = map.get(k) ?? [];
       list.push(item);
-      map.set(tier, list);
+      map.set(k, list);
     }
-    return CHRONOLOGY_TIER_ORDER.map((tier) => ({
-      tier,
-      label: formatSourceTierLabel(tier, uiLang),
-      items: map.get(tier) ?? [],
-    })).filter((g) => g.items.length > 0);
-  }, [intentFilteredSciteItems, sciteTierFilter, uiLang]);
+    return sciteGroupOrder
+      .map((gid) => ({
+        id: gid,
+        label: sciteLabelFor(gid),
+        items: sortItemsByMode(map.get(gid) ?? [], sciteParams.sortBy, {
+          getCount: (it) => it.totalCitations,
+          getLabel: (it) => it.displayHe,
+        }),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [intentFilteredSciteItems, sciteGroupOrder, sciteKeyFor, sciteLabelFor, sciteParams.activeCat, sciteParams.sortBy]);
 
   const sciteSectionIds = useMemo(
-    () => groupedSciteItems.map((g) => `scite-t${String(g.tier)}`),
-    [groupedSciteItems],
+    () => groupedSciteItems.map((g) => `scite-${sciteParams.groupBy}-${g.id}`),
+    [groupedSciteItems, sciteParams.groupBy],
   );
-  const sciteCollapse = useCollapsibleCategories(sciteSectionIds, `graph-scite-${mode}`);
+  const sciteCollapse = useCollapsibleCategories(
+    sciteSectionIds,
+    `graph-scite-${mode}-${sciteParams.groupBy}`,
+  );
+
+  const sciteGroupOptions = useMemo<readonly GroupByOption[]>(
+    () => [
+      { id: "tier", label: dict.topicsGroupLabels["tier"] ?? "Tier" },
+      { id: "book", label: dict.topicsGroupLabels["book"] ?? "Book" },
+      { id: "multi_intent", label: dict.topicsGroupLabels["multi_intent"] ?? "Intents" },
+    ],
+    [dict.topicsGroupLabels],
+  );
+
+  const sciteSortOptions = useMemo<readonly { readonly id: TopicsSortMode; readonly label: string }[]>(
+    () => [
+      { id: "default", label: dict.topicsSortDefault },
+      { id: "count", label: dict.topicsSortCount },
+      { id: "alpha", label: dict.topicsSortAlpha },
+    ],
+    [dict.topicsSortAlpha, dict.topicsSortCount, dict.topicsSortDefault],
+  );
+
+  const activeSciteFilterLabel =
+    sciteParams.activeCat !== null
+      ? sciteTierOptions.find((o) => o.id === sciteParams.activeCat)?.label ?? null
+      : null;
 
   const genealogyTierOptions = useMemo<readonly CategoryFilterOption[]>(() => {
     const counts = new Map<number, number>();
@@ -194,13 +267,13 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
       id: String(tier),
       label: formatSourceTierLabel(tier, uiLang),
       count: counts.get(tier) ?? 0,
-    })).filter((opt) => opt.count > 0 || genealogyTierFilter === opt.id);
-  }, [genealogyRoots, genealogyTierFilter, uiLang]);
+    })).filter((opt) => opt.count > 0 || genParams.activeCat === opt.id);
+  }, [genParams.activeCat, genealogyRoots, uiLang]);
 
   const groupedGenealogyRoots = useMemo(() => {
     const map = new Map<number, GenealogyTreeNodeView[]>();
     for (const root of genealogyRoots) {
-      if (genealogyTierFilter !== null && String(root.tier) !== genealogyTierFilter) continue;
+      if (genParams.activeCat !== null && String(root.tier) !== genParams.activeCat) continue;
       const list = map.get(root.tier) ?? [];
       list.push(root);
       map.set(root.tier, list);
@@ -210,7 +283,12 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
       label: formatSourceTierLabel(tier, uiLang),
       items: map.get(tier) ?? [],
     })).filter((g) => g.items.length > 0);
-  }, [genealogyRoots, genealogyTierFilter, uiLang]);
+  }, [genParams.activeCat, genealogyRoots, uiLang]);
+
+  const activeGenFilterLabel =
+    genParams.activeCat !== null
+      ? genealogyTierOptions.find((o) => o.id === genParams.activeCat)?.label ?? null
+      : null;
 
   const genealogySectionIds = useMemo(
     () => groupedGenealogyRoots.map((g) => `gen-t${String(g.tier)}`),
@@ -384,12 +462,25 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             ariaLabel={dict.sciteFilterByTierAria}
             totalCount={intentFilteredSciteItems.length}
             options={sciteTierOptions}
-            activeId={sciteTierFilter}
+            activeId={sciteParams.activeCat}
             onSelect={(id) => {
-              setSciteTierFilter(id);
-              if (id !== null) sciteCollapse.expandSection(`scite-t${id}`);
+              sciteParams.setActiveCat(id);
+              if (id !== null) sciteCollapse.expandSection(`scite-${sciteParams.groupBy}-${id}`);
             }}
             collapseState={sciteCollapse}
+            groupOptions={sciteGroupOptions}
+            activeGroupId={sciteParams.groupBy}
+            onSelectGroup={sciteParams.setGroupBy}
+            sortOptions={sciteSortOptions}
+            activeSort={sciteParams.sortBy}
+            onSelectSort={sciteParams.setSortBy}
+            density={sciteParams.density}
+            onSelectDensity={sciteParams.setDensity}
+            jumpSections={groupedSciteItems.map((g) => ({
+              id: `scite-${sciteParams.groupBy}-${g.id}`,
+              label: g.label,
+              count: g.items.length,
+            }))}
             hasExtraActiveFilter={sciteIntentFilter !== "all" || sciteLiturgyOnly}
             onClearAll={() => {
               setSciteIntentFilter("all");
@@ -403,15 +494,21 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
               {dict.noTopicsFound}
             </p>
           ) : (
-            <div className="graph-grouped-sections">
+            <div className={`graph-grouped-sections${sciteParams.density === "compact" ? " is-compact" : ""}`}>
               {groupedSciteItems.map((group, gIdx) => {
-                const secId = `scite-t${String(group.tier)}`;
+                const secId = `scite-${sciteParams.groupBy}-${group.id}`;
+                const hideHeader = shouldHideSingleMatchedHeader(
+                  groupedSciteItems.length,
+                  activeSciteFilterLabel,
+                  group.label,
+                );
                 return (
                   <CollapsibleTopicSection
                     key={secId}
                     id={secId}
                     heading={group.label}
                     count={group.items.length}
+                    hideHeader={hideHeader}
                     headingTag="h4"
                     dir={dir}
                     collapsed={sciteCollapse.collapsedSections.has(secId)}
@@ -425,7 +522,10 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                       initialCount={24}
                       stepCount={40}
                       renderItem={(item) => (
-                        <div key={item.sourceRef} className="index-card">
+                        <div
+                          key={item.sourceRef}
+                          className={`index-card${sciteParams.density === "compact" ? " is-compact" : ""}`}
+                        >
                           <div className="scite-card-head" dir={dir}>
                             <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                               <h4 dir="rtl">{item.displayHe}</h4>
@@ -509,12 +609,17 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             ariaLabel={dict.genealogyFilterByTierAria}
             totalCount={genealogyRoots.length}
             options={genealogyTierOptions}
-            activeId={genealogyTierFilter}
+            activeId={genParams.activeCat}
             onSelect={(id) => {
-              setGenealogyTierFilter(id);
+              genParams.setActiveCat(id);
               if (id !== null) genealogyCollapse.expandSection(`gen-t${id}`);
             }}
             collapseState={genealogyCollapse}
+            jumpSections={groupedGenealogyRoots.map((g) => ({
+              id: `gen-t${String(g.tier)}`,
+              label: g.label,
+              count: g.items.length,
+            }))}
             dataTestId="graph-genealogy"
           />
           <div
@@ -530,12 +635,18 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             ) : (
               groupedGenealogyRoots.map((group, gIdx) => {
                 const secId = `gen-t${String(group.tier)}`;
+                const hideHeader = shouldHideSingleMatchedHeader(
+                  groupedGenealogyRoots.length,
+                  activeGenFilterLabel,
+                  group.label,
+                );
                 return (
                   <CollapsibleTopicSection
                     key={secId}
                     id={secId}
                     heading={group.label}
                     count={group.items.length}
+                    hideHeader={hideHeader}
                     headingTag="h4"
                     dir={dir}
                     collapsed={genealogyCollapse.collapsedSections.has(secId)}

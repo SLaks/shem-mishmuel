@@ -680,6 +680,7 @@ export interface TopicOccurrence {
 export interface TopicItem {
   readonly topic_id: string;
   readonly facet_id: string;
+  readonly sub_facet_id?: string;
   readonly term_he: string;
   readonly aliases_he?: readonly string[];
   readonly glossary_definition_he: string;
@@ -842,6 +843,7 @@ export interface HalachaBridgeGraphItem {
   readonly halacha_ref?: string;
   readonly halacha_display_he?: string;
   readonly halacha_work_he?: string;
+  readonly halacha_work_family?: string;
   readonly halacha_stream?: string;
   readonly occurrences: readonly HalachaBridgeGraphOccurrence[];
 }
@@ -878,6 +880,7 @@ export interface MashalOccurrence {
 export interface MashalIndexItem {
   readonly mashal_id: string;
   readonly motif_key?: string;
+  readonly nimshal_facet_id?: string;
   readonly title_he: string;
   readonly keywords_he?: readonly string[];
   readonly occurrences: readonly MashalOccurrence[];

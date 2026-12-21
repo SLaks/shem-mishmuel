@@ -182,6 +182,13 @@ def rebuild_indexes(
             out_path=None,
             citation_graph_path=CITATION_GRAPH_DB_PATH,
         )
+        if eff_topics_doc is not None:
+            from smlib.schemas import TopicIndexDocument
+
+            bbmg.annotate_mashal_nimshal_facets(
+                new_graph["mashal_index"],
+                TopicIndexDocument.model_validate(eff_topics_doc),
+            )
         g_idx_dir = GRAPH_PATH.parent
         cm_path = g_idx_dir / "collective_motifs.json"
         cm_doc = fast_loads(cm_path.read_bytes()) if cm_path.exists() else None

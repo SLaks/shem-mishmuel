@@ -1700,6 +1700,8 @@ class KushyaQuestionEntry(_StrictSchemaModel):
     kushya_id: str | None = None
     parallel_id: str | None = None
     target_sefer_he: str | None = None
+    court_id: str | None = None
+    intellectual_stream: str | None = None
     label_he: str = ""
     question_he: str = Field(min_length=1)
 
@@ -2248,6 +2250,7 @@ class Phase2EnrichmentReport(_StrictSchemaModel):
 
 MUSAG_DOMAINS: tuple[str, ...] = ("kabbalah", "chassidus", "lomdus", "avodah", "machshavah")
 MusagDomain = Literal["kabbalah", "chassidus", "lomdus", "avodah", "machshavah"]
+MusagDifficulty = Literal["intro", "intermediate", "deep"]
 
 
 class MusagRootSource(_StrictSchemaModel):
@@ -2283,6 +2286,7 @@ class BiurMusagEntry(_StrictSchemaModel):
     translit_en: str = Field(min_length=1)
     title_en: str = Field(min_length=1)
     domain: MusagDomain
+    difficulty: MusagDifficulty = "intermediate"
     aliases_he: tuple[str, ...] = ()
     plain_intuition_he: str = Field(min_length=1)
     plain_intuition_en: str = Field(min_length=1)
@@ -2335,6 +2339,7 @@ class CuratedBiurMusagEntry(_StrictSchemaModel):
     translit_en: str = Field(min_length=1)
     title_en: str = Field(min_length=1)
     domain: MusagDomain
+    difficulty: MusagDifficulty | None = None
     aliases_he: tuple[str, ...] = ()
     plain_intuition_he: str = Field(min_length=1)
     plain_intuition_en: str = Field(min_length=1)
@@ -2344,6 +2349,39 @@ class CuratedBiurMusagEntry(_StrictSchemaModel):
     sochatchov_angle_en: str = Field(min_length=1)
     root_sources: tuple[CuratedMusagRootSource, ...] = Field(min_length=1)
     related_musag_ids: tuple[str, ...] = ()
+
+
+class TopicIndexFacet(_StrictSchemaModel):
+    facet_id: str = Field(pattern=r"^[a-z0-9_]+$")
+    label_he: str
+    description_he: str
+
+
+class TopicIndexOccurrence(_StrictSchemaModel):
+    maamar_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    seg_indices: tuple[StrictInt, ...] = Field(min_length=1)
+    centrality: Literal["primary_axis", "core_mechanism", "supporting_motif"]
+    angle_summary_he: str
+    audit_id: str
+
+
+class TopicIndexEntry(_StrictSchemaModel):
+    topic_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    facet_id: str = Field(pattern=r"^[a-z0-9_]+$")
+    sub_facet_id: str | None = None
+    term_he: str
+    aliases_he: tuple[str, ...] = ()
+    glossary_definition_he: str
+    related_topic_ids: tuple[str, ...] = ()
+    occurrences: tuple[TopicIndexOccurrence, ...] = Field(min_length=1)
+
+
+class TopicIndexDocument(_StrictSchemaModel):
+    """Typed contract for `data/indexes/topics.json`."""
+
+    schema_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+    facets: tuple[TopicIndexFacet, ...] = ()
+    topics: tuple[TopicIndexEntry, ...] = ()
 
 
 class BiureiMusagimCuratedSeed(_StrictSchemaModel):

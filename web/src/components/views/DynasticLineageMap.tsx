@@ -14,12 +14,19 @@ import { defaultSefariaLookupClient } from "../../lib/sefariaLookup.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { ExternalLinkIcon } from "../common/Icons.tsx";
-import { useCollapsibleCategories } from "./topicsGroupingHelpers.ts";
+import {
+  CHRONOLOGY_TIER_ORDER,
+  formatSourceTierLabel,
+  shouldHideSingleMatchedHeader,
+  useCollapsibleCategories,
+  type GroupByOption,
+} from "./topicsGroupingHelpers.ts";
 import {
   CollapsibleTopicSection,
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
+import { useTopicsViewParams } from "./topicsUrlState.ts";
 
 const COURT_ORDER: readonly string[] = [
   "sochatchov",
@@ -30,6 +37,17 @@ const COURT_ORDER: readonly string[] = [
   "lublin_kozhnitz",
   "besht_maggid",
 ];
+
+const GENERATION_LABELS: readonly { readonly he: string; readonly en: string }[] = [
+  { he: "שורשים (צפת ופראג)", en: "Roots (Safed & Prague)" },
+  { he: "ראשית החסידות", en: "Early Chassidus" },
+  { he: "לובלין ופשיסחא", en: "Lublin & Peshischa" },
+  { he: "פשיסחא וקוצק", en: "Peshischa & Kotzk" },
+  { he: "אבני נזר · גור · איזביצה", en: "Avnei Nezer · Ger · Izhbitz" },
+  { he: "שם משמואל · שפת אמת", en: "Shem MiShmuel · Sfas Emes" },
+];
+
+const DYNASTY_GROUP_IDS: readonly string[] = ["court", "grid", "tier"];
 
 export interface DynasticLineageMapProps {
   readonly searchQuery?: string | undefined;
@@ -46,6 +64,8 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
   const dir = getUiDir(uiLang);
   const isEn = uiLang === "en";
 
+  const params = useTopicsViewParams("court", DYNASTY_GROUP_IDS);
+
   const path = manifest?.entrypoints.era_and_lineage ?? "data/indexes/era_and_lineage.json";
   const hasFile = hasDataModule(path);
 
@@ -55,7 +75,6 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
   });
 
   const [selectedMasterId, setSelectedMasterId] = useState<string>("avnei_nezer");
-  const [activeCourt, setActiveCourt] = useState<string | null>(null);
   const [liveTopicRequestedFor, setLiveTopicRequestedFor] = useState<string>("");
 
   const q = searchQuery.trim().toLowerCase();
@@ -94,46 +113,73 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
     return [...COURT_ORDER, ...extras];
   }, [doc]);
 
+  const groupKeyFor = useMemo<(m: DynastyMasterNode) => string>(() => {
+    if (params.groupBy === "grid") return (m) => String(Math.max(0, Math.min(5, m.generation_col)));
+    if (params.groupBy === "tier") return (m) => String(m.chronology_tier);
+    return (m) => m.court_id;
+  }, [params.groupBy]);
+
+  const groupLabelFor = useMemo<(gid: string) => string>(() => {
+    if (params.groupBy === "grid") {
+      return (gid) => {
+        const meta = GENERATION_LABELS[Number(gid)];
+        return meta !== undefined ? (isEn ? meta.en : meta.he) : gid;
+      };
+    }
+    if (params.groupBy === "tier") {
+      return (gid) => formatSourceTierLabel(Number(gid) as 1 | 2 | 3 | 4 | 5 | 6 | 7, uiLang);
+    }
+    return (gid) => courtLabelUi(uiLang, gid);
+  }, [isEn, params.groupBy, uiLang]);
+
+  const groupOrder = useMemo<readonly string[]>(() => {
+    if (params.groupBy === "grid") return ["0", "1", "2", "3", "4", "5"];
+    if (params.groupBy === "tier") return CHRONOLOGY_TIER_ORDER.map(String);
+    return courtOrder;
+  }, [courtOrder, params.groupBy]);
+
   const filterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
     const counts = new Map<string, number>();
     for (const m of searchFilteredMasters) {
-      counts.set(m.court_id, (counts.get(m.court_id) ?? 0) + 1);
+      const k = groupKeyFor(m);
+      counts.set(k, (counts.get(k) ?? 0) + 1);
     }
-    return courtOrder
-      .map((cid) => ({
-        id: cid,
-        label: courtLabelUi(uiLang, cid),
-        count: counts.get(cid) ?? 0,
+    return groupOrder
+      .map((gid) => ({
+        id: gid,
+        label: groupLabelFor(gid),
+        count: counts.get(gid) ?? 0,
       }))
-      .filter((opt) => opt.count > 0 || activeCourt === opt.id);
-  }, [activeCourt, courtOrder, searchFilteredMasters, uiLang]);
+      .filter((opt) => opt.count > 0 || params.activeCat === opt.id);
+  }, [groupKeyFor, groupLabelFor, groupOrder, params.activeCat, searchFilteredMasters]);
 
-  const courtGroups = useMemo(() => {
+  const groups = useMemo(() => {
     const map = new Map<string, DynastyMasterNode[]>();
     for (const m of searchFilteredMasters) {
-      if (activeCourt !== null && m.court_id !== activeCourt) continue;
-      const list = map.get(m.court_id) ?? [];
+      const k = groupKeyFor(m);
+      if (params.activeCat !== null && k !== params.activeCat) continue;
+      const list = map.get(k) ?? [];
       list.push(m);
-      map.set(m.court_id, list);
+      map.set(k, list);
     }
-    return courtOrder
-      .map((cid) => ({
-        courtId: cid,
-        label: courtLabelUi(uiLang, cid),
-        masters: (map.get(cid) ?? []).sort((a, b) => a.generation_col - b.generation_col),
+    return groupOrder
+      .map((gid) => ({
+        id: gid,
+        label: groupLabelFor(gid),
+        masters: (map.get(gid) ?? []).sort((a, b) => a.generation_col - b.generation_col),
       }))
       .filter((g) => g.masters.length > 0);
-  }, [activeCourt, courtOrder, searchFilteredMasters, uiLang]);
+  }, [groupKeyFor, groupLabelFor, groupOrder, params.activeCat, searchFilteredMasters]);
 
   const sectionIds = useMemo(
-    () => courtGroups.map((g) => `court-${g.courtId}`),
-    [courtGroups],
+    () => groups.map((g) => `dyn-${params.groupBy}-${g.id}`),
+    [groups, params.groupBy],
   );
-  const collapseState = useCollapsibleCategories(sectionIds, "dynasty");
+  const collapseState = useCollapsibleCategories(sectionIds, `dynasty-${params.groupBy}`);
 
   const visibleMasters = useMemo<readonly DynastyMasterNode[]>(
-    () => courtGroups.flatMap((g) => g.masters),
-    [courtGroups],
+    () => groups.flatMap((g) => g.masters),
+    [groups],
   );
 
   const selectedMaster = useMemo<DynastyMasterNode | null>(() => {
@@ -158,6 +204,20 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
     enabled: shouldFetchLive,
   });
 
+  const groupOptions = useMemo<readonly GroupByOption[]>(
+    () => [
+      { id: "court", label: dict.topicsGroupLabels["court"] ?? "Court" },
+      { id: "grid", label: dict.topicsGroupLabels["grid"] ?? "Generation Grid" },
+      { id: "tier", label: dict.topicsGroupLabels["tier"] ?? "Tier" },
+    ],
+    [dict.topicsGroupLabels],
+  );
+
+  const activeFilterLabel =
+    params.activeCat !== null
+      ? filterOptions.find((o) => o.id === params.activeCat)?.label ?? null
+      : null;
+
   if (doc === undefined || doc.masters.length === 0) return null;
 
   return (
@@ -177,29 +237,38 @@ export const DynasticLineageMap = memo(function DynasticLineageMap({
         ariaLabel={dict.dynastyFilterCourtAria}
         totalCount={searchFilteredMasters.length}
         options={filterOptions}
-        activeId={activeCourt}
+        activeId={params.activeCat}
         onSelect={(id) => {
-          setActiveCourt(id);
-          if (id !== null) collapseState.expandSection(`court-${id}`);
+          params.setActiveCat(id);
+          if (id !== null) collapseState.expandSection(`dyn-${params.groupBy}-${id}`);
         }}
         collapseState={collapseState}
+        groupOptions={groupOptions}
+        activeGroupId={params.groupBy}
+        onSelectGroup={params.setGroupBy}
         dataTestId="dynasty"
       />
 
-      {courtGroups.length === 0 ? (
+      {groups.length === 0 ? (
         <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
           {dict.dynastyNoMatches}
         </p>
       ) : (
         <div className="dynasty-court-groups">
-          {courtGroups.map((group, gIdx) => {
-            const secId = `court-${group.courtId}`;
+          {groups.map((group, gIdx) => {
+            const secId = `dyn-${params.groupBy}-${group.id}`;
+            const hideHeader = shouldHideSingleMatchedHeader(
+              groups.length,
+              activeFilterLabel,
+              group.label,
+            );
             return (
               <CollapsibleTopicSection
                 key={secId}
                 id={secId}
                 heading={group.label}
                 count={group.masters.length}
+                hideHeader={hideHeader}
                 dir={dir}
                 collapsed={collapseState.collapsedSections.has(secId)}
                 onToggle={collapseState.toggleSection}

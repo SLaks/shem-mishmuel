@@ -34,6 +34,7 @@ export interface BiurMusagEntry {
   readonly translit_en: string;
   readonly title_en: string;
   readonly domain: MusagDomain;
+  readonly difficulty?: "intro" | "intermediate" | "deep";
   readonly aliases_he: readonly string[];
   readonly plain_intuition_he: string;
   readonly plain_intuition_en: string;

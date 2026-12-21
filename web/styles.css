@@ -3576,15 +3576,181 @@ a.source-license-chip:hover {
 
 .topics-filter-bar {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.55rem 0.85rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.5rem;
   padding: 0.65rem 0.85rem;
   margin: 0 0 1rem;
   background: var(--paper-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r3);
+}
+
+.topics-filter-bar.is-sticky {
+  position: sticky;
+  top: var(--topbar-h, 48px);
+  z-index: 20;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ink-1) 6%, transparent);
+}
+
+.topics-collapsible-section {
+  scroll-margin-top: 132px;
+}
+
+.topics-filter-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topics-groupby-wrap,
+.topics-sort-wrap,
+.topics-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.topics-control-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.topics-segmented-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--paper-2, var(--paper-1));
+  gap: 2px;
+}
+
+.topics-segmented-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.topics-segmented-btn:hover {
+  color: var(--ink-1);
+  background: var(--slate-wash);
+}
+
+.topics-segmented-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-weight: 600;
+}
+
+.topics-sort-select {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--paper-1);
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.topics-filter-main-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.topics-jump-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.topics-jump-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.52rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.topics-jump-chip:hover {
+  color: var(--slate);
+  border-color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.topics-cross-tab-hints {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.index-card.is-compact {
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.index-card.is-compact .glossary-def {
+  margin-bottom: 0.25rem;
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.index-card.is-compact .locus-chips {
+  display: none;
+}
+
+.musagim-cards-grid.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.45rem;
+}
+
+.musag-card.is-compact .musag-card-toggle {
+  padding: 0.5rem 0.7rem;
+}
+
+.topics-collapsible-section.is-header-hidden {
+  margin-top: 0;
 }
 
 .topics-filter-pills {

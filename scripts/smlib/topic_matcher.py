@@ -36,11 +36,153 @@ __all__ = [
     "DEFAULT_TOPIC_CONFIG",
     "TopicSignature",
     "extract_topic_signature",
+    "classify_avodah_sub_facet",
     "topic_similarity",
     "cluster_topics",
     "match_mashal_motifs",
     "expand_sefaria_topics_for_refs",
 ]
+
+_AVODAH_SUB_FACET_CONCEPTS: tuple[tuple[str, tuple[tuple[str, ...], ...]], ...] = (
+    (
+        "avodah_galus_geulah",
+        (
+            ("גלות",),
+            ("גאולה",),
+            ("משיח",),
+            ("ציון",),
+            ("ירושלים",),
+            ("אדום",),
+            ("מצרים",),
+            ("עמלק",),
+            ("חירות", "חרות"),
+        ),
+    ),
+    (
+        "avodah_torah_mitzvot",
+        (
+            ("תורה",),
+            ("מצווה", "מצוה", "מצוות", "מצות"),
+            ("מזוזה",),
+            ("ברית",),
+            ("מילה",),
+            ("תפילה", "תפלה"),
+            ("קריאת",),
+            ("ציצית",),
+            ("תפילין",),
+            ("שחיטה",),
+            ("קדושה", "קידוש"),
+            ("טומאה",),
+            ("טהרה",),
+        ),
+    ),
+    (
+        "avodah_teshuvah_tikkun",
+        (
+            ("תשובה",),
+            ("תיקון", "תקון"),
+            ("חטא", "חטאים"),
+            ("עבירה", "עברה"),
+            ("ירידה",),
+            ("כפרה",),
+            ("סליחה",),
+            ("שגגה",),
+            ("יצר",),
+            ("קליפה", "קליפות"),
+            ("בירור",),
+            ("נפילה",),
+        ),
+    ),
+    (
+        "avodah_emunah_bitachon",
+        (
+            ("אמונה",),
+            ("ביטחון", "בטחון"),
+            ("השתדלות",),
+            ("השגחה",),
+            ("טבע",),
+            ("מסירות",),
+            ("דביקות", "דבקות"),
+            ("יראה",),
+            ("אהבה",),
+            ("תמימות",),
+        ),
+    ),
+    (
+        "avodah_middot_nefesh",
+        (
+            ("מוח", "מוחין"),
+            ("מידות", "מדות", "מידה"),
+            ("כעס",),
+            ("גאווה", "גאוה"),
+            ("ענווה", "ענוה"),
+            ("שלווה", "שלוה"),
+            ("שמחה",),
+            ("עצב", "עצבות"),
+            ("חכמה",),
+            ("דעת",),
+            ("שכל",),
+            ("רצון",),
+            ("נשמה", "נפשות", "נפש"),
+            ("גוף",),
+            ("צדיק", "צדיקים"),
+        ),
+    ),
+)
+
+
+def _norm_avodah_token(tok: str) -> str:
+    return skeleton_vav_yod(fold_final_letters(strip_diacritics(tok).replace('"', "").replace("'", "")))
+
+
+@lru_cache(maxsize=1)
+def _compiled_avodah_sub_facet_concepts() -> tuple[tuple[str, tuple[frozenset[str], ...]], ...]:
+    compiled: list[tuple[str, tuple[frozenset[str], ...]]] = []
+    for sid, concept_groups in _AVODAH_SUB_FACET_CONCEPTS:
+        norm_groups = tuple(
+            frozenset(_norm_avodah_token(variant) for variant in grp if _norm_avodah_token(variant))
+            for grp in concept_groups
+        )
+        compiled.append((sid, norm_groups))
+    return tuple(compiled)
+
+
+def classify_avodah_sub_facet(term_he: str, glossary_definition_he: str) -> str:
+    """Deterministically bucket `avodas_hashem_and_nefesh` topics into balanced sub-facets.
+
+    Uses precompiled, root-preserving token forms (no over-stemming, no substring
+    matching, and proclitic stripping via `tokenize_hebrew(..., stem=False)`), counting
+    each distinct concept at most once even when ktiv male/chaser spellings appear.
+    """
+    raw_toks = tokenize_hebrew(
+        f"{term_he} {glossary_definition_he}",
+        expand_abbr=True,
+        stem=False,
+        skeleton=False,
+        aramaic=False,
+        fold_finals=True,
+        drop_stopwords=True,
+    )
+    tok_norms: set[str] = set()
+    for t in raw_toks:
+        nt = _norm_avodah_token(t)
+        if not nt:
+            continue
+        tok_norms.add(nt)
+        if len(nt) >= 4 and nt[0] in ("ו", "ה", "ב", "ל", "מ", "כ", "ש"):
+            tok_norms.add(nt[1:])
+        if len(nt) >= 5 and nt[0] == "ו" and nt[1] in ("ה", "ב", "ל", "מ", "כ", "ש"):
+            tok_norms.add(nt[2:])
+
+    best_id = "avodah_general"
+    best_score = 0
+    for sid, norm_groups in _compiled_avodah_sub_facet_concepts():
+        score = sum(1 for grp in norm_groups if grp & tok_norms)
+        if score > best_score or (score == best_score and score > 0 and sid < best_id):
+            best_score = score
+            best_id = sid
+    return best_id
+
 
 _VALID_FACETS = frozenset(
     {
@@ -504,6 +646,8 @@ def cluster_topics(
             "related_topic_ids": [],
             "occurrences": sorted_occs,
         }
+        if rep["facet_id"] == "avodas_hashem_and_nefesh":
+            obj["sub_facet_id"] = classify_avodah_sub_facet(canonical_title, best_glossary)
         if aliases_set:
             obj["aliases_he"] = sorted(aliases_set)
         clusters.append(obj)

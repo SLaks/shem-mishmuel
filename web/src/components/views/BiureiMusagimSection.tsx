@@ -16,12 +16,22 @@ import {
 } from "../../lib/biureiMusagim.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { intToGematria } from "../../utils/format.ts";
-import { useCollapsibleCategories } from "./topicsGroupingHelpers.ts";
+import {
+  CHRONOLOGY_TIER_ORDER,
+  PRIMER_DIFFICULTY_ORDER,
+  classifyPrimerFrequencyBucket,
+  formatSourceTierLabel,
+  shouldHideSingleMatchedHeader,
+  sortItemsByMode,
+  useCollapsibleCategories,
+  type GroupByOption,
+} from "./topicsGroupingHelpers.ts";
 import {
   CollapsibleTopicSection,
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
+import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
 
 const DOMAIN_ORDER: readonly MusagDomain[] = [
   "kabbalah",
@@ -30,6 +40,17 @@ const DOMAIN_ORDER: readonly MusagDomain[] = [
   "machshavah",
   "lomdus",
 ];
+
+const PRIMER_GROUP_IDS: readonly string[] = ["domain", "difficulty", "frequency", "root_era"];
+const FREQ_ORDER: readonly string[] = ["high", "medium", "low"];
+
+function primerRootTier(m: BiurMusagEntry): number {
+  let minTier = 7;
+  for (const rs of m.root_sources) {
+    if (rs.chronology_tier < minTier) minTier = rs.chronology_tier;
+  }
+  return minTier;
+}
 
 export interface BiureiMusagimSectionProps {
   readonly searchQuery: string;
@@ -46,7 +67,7 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
   const dir = getUiDir(uiLang);
   const isEn = uiLang === "en";
 
-  const [domain, setDomain] = useState<MusagDomain | null>(null);
+  const params = useTopicsViewParams("domain", PRIMER_GROUP_IDS);
   const [expandedId, setExpandedId] = useState<string>("");
 
   const path = manifest?.entrypoints.biurei_musagim ?? "data/indexes/biurei_musagim.json";
@@ -62,40 +83,111 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
     [doc, searchQuery],
   );
 
-  const filterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
-    const counts = new Map<MusagDomain, number>();
-    for (const m of searchFiltered) {
-      counts.set(m.domain, (counts.get(m.domain) ?? 0) + 1);
+  const groupKeyFor = useMemo<(m: BiurMusagEntry) => string>(() => {
+    if (params.groupBy === "difficulty") {
+      return (m) => m.difficulty ?? "intermediate";
     }
-    return DOMAIN_ORDER.map((dom) => ({
-      id: dom,
-      label: isEn ? MUSAG_DOMAIN_META[dom].labelEn : MUSAG_DOMAIN_META[dom].labelHe,
-      count: counts.get(dom) ?? 0,
-    })).filter((opt) => opt.count > 0 || domain === opt.id);
-  }, [domain, isEn, searchFiltered]);
+    if (params.groupBy === "frequency") {
+      return (m) => classifyPrimerFrequencyBucket(m.corpus_count);
+    }
+    if (params.groupBy === "root_era") {
+      return (m) => String(primerRootTier(m));
+    }
+    return (m) => m.domain;
+  }, [params.groupBy]);
+
+  const groupLabelFor = useMemo<(gid: string) => string>(() => {
+    if (params.groupBy === "difficulty") {
+      return (gid) => dict.primerDifficultyLabels[gid] ?? gid;
+    }
+    if (params.groupBy === "frequency") {
+      return (gid) => dict.topicsPrimerFreqLabels[gid] ?? gid;
+    }
+    if (params.groupBy === "root_era") {
+      return (gid) => formatSourceTierLabel(Number(gid) as 1 | 2 | 3 | 4 | 5 | 6 | 7, uiLang);
+    }
+    return (gid) => {
+      const meta = MUSAG_DOMAIN_META[gid as MusagDomain];
+      return isEn ? meta.labelEn : meta.labelHe;
+    };
+  }, [dict.primerDifficultyLabels, dict.topicsPrimerFreqLabels, isEn, params.groupBy, uiLang]);
+
+  const groupOrder = useMemo<readonly string[]>(() => {
+    if (params.groupBy === "difficulty") return PRIMER_DIFFICULTY_ORDER;
+    if (params.groupBy === "frequency") return FREQ_ORDER;
+    if (params.groupBy === "root_era") return CHRONOLOGY_TIER_ORDER.map(String);
+    return DOMAIN_ORDER;
+  }, [params.groupBy]);
+
+  const filterOptions = useMemo<readonly CategoryFilterOption[]>(() => {
+    const counts = new Map<string, number>();
+    for (const m of searchFiltered) {
+      const k = groupKeyFor(m);
+      counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    return groupOrder
+      .map((gid) => ({
+        id: gid,
+        label: groupLabelFor(gid),
+        count: counts.get(gid) ?? 0,
+      }))
+      .filter((opt) => opt.count > 0 || params.activeCat === opt.id);
+  }, [groupKeyFor, groupLabelFor, groupOrder, params.activeCat, searchFiltered]);
 
   const grouped = useMemo(() => {
-    const map = new Map<MusagDomain, BiurMusagEntry[]>();
+    const map = new Map<string, BiurMusagEntry[]>();
     for (const m of searchFiltered) {
-      if (domain !== null && m.domain !== domain) continue;
-      const list = map.get(m.domain) ?? [];
+      const k = groupKeyFor(m);
+      if (params.activeCat !== null && k !== params.activeCat) continue;
+      const list = map.get(k) ?? [];
       list.push(m);
-      map.set(m.domain, list);
+      map.set(k, list);
     }
-    return DOMAIN_ORDER.map((dom) => ({
-      domain: dom,
-      label: isEn ? MUSAG_DOMAIN_META[dom].labelEn : MUSAG_DOMAIN_META[dom].labelHe,
-      items: map.get(dom) ?? [],
-    })).filter((g) => g.items.length > 0);
-  }, [domain, isEn, searchFiltered]);
+    return groupOrder
+      .map((gid) => ({
+        id: gid,
+        label: groupLabelFor(gid),
+        items: sortItemsByMode(map.get(gid) ?? [], params.sortBy, {
+          getCount: (m) => m.corpus_count,
+          getLabel: (m) => (isEn ? m.translit_en : m.term_he),
+        }),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [groupKeyFor, groupLabelFor, groupOrder, isEn, params.activeCat, params.sortBy, searchFiltered]);
 
   const sectionIds = useMemo(
-    () => grouped.map((g) => `primer-${g.domain}`),
-    [grouped],
+    () => grouped.map((g) => `primer-${params.groupBy}-${g.id}`),
+    [grouped, params.groupBy],
   );
-  const collapseState = useCollapsibleCategories(sectionIds, "primers");
+  const collapseState = useCollapsibleCategories(sectionIds, `primers-${params.groupBy}`);
+
+  const groupOptions = useMemo<readonly GroupByOption[]>(
+    () => [
+      { id: "domain", label: dict.topicsGroupLabels["domain"] ?? "Domain" },
+      { id: "difficulty", label: dict.topicsGroupLabels["difficulty"] ?? "Depth" },
+      { id: "frequency", label: dict.topicsGroupLabels["frequency"] ?? "Frequency" },
+      { id: "root_era", label: dict.topicsGroupLabels["root_era"] ?? "Root Era" },
+    ],
+    [dict.topicsGroupLabels],
+  );
+
+  const sortOptions = useMemo<readonly { readonly id: TopicsSortMode; readonly label: string }[]>(
+    () => [
+      { id: "default", label: dict.topicsSortDefault },
+      { id: "count", label: dict.topicsSortCount },
+      { id: "alpha", label: dict.topicsSortAlpha },
+    ],
+    [dict.topicsSortAlpha, dict.topicsSortCount, dict.topicsSortDefault],
+  );
+
+  const activeFilterLabel =
+    params.activeCat !== null
+      ? filterOptions.find((o) => o.id === params.activeCat)?.label ?? null
+      : null;
 
   if (doc === undefined || doc.musagim.length === 0) return null;
+
+  const isCompact = params.density === "compact";
 
   return (
     <section
@@ -111,18 +203,28 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
 
       <TopicsCategoryFilterBar
         uiLang={uiLang}
-        ariaLabel={isEn ? "Filter primers by domain" : "סנן מושגים לפי תחום"}
+        ariaLabel={isEn ? "Filter primers by category" : "סנן מושגים לפי קטגוריה"}
         totalCount={searchFiltered.length}
         options={filterOptions}
-        activeId={domain}
+        activeId={params.activeCat}
         onSelect={(id) => {
-          const next = id !== null && DOMAIN_ORDER.includes(id as MusagDomain)
-            ? (id as MusagDomain)
-            : null;
-          setDomain(next);
-          if (next !== null) collapseState.expandSection(`primer-${next}`);
+          params.setActiveCat(id);
+          if (id !== null) collapseState.expandSection(`primer-${params.groupBy}-${id}`);
         }}
         collapseState={collapseState}
+        groupOptions={groupOptions}
+        activeGroupId={params.groupBy}
+        onSelectGroup={params.setGroupBy}
+        sortOptions={sortOptions}
+        activeSort={params.sortBy}
+        onSelectSort={params.setSortBy}
+        density={params.density}
+        onSelectDensity={params.setDensity}
+        jumpSections={grouped.map((g) => ({
+          id: `primer-${params.groupBy}-${g.id}`,
+          label: g.label,
+          count: g.items.length,
+        }))}
         dataTestId="primers"
       />
 
@@ -132,24 +234,44 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
         </p>
       ) : (
         grouped.map((group, gIdx) => {
-          const secId = `primer-${group.domain}`;
+          const secId = `primer-${params.groupBy}-${group.id}`;
+          const hideHeader = shouldHideSingleMatchedHeader(
+            grouped.length,
+            activeFilterLabel,
+            group.label,
+          );
           return (
             <CollapsibleTopicSection
               key={secId}
               id={secId}
               heading={group.label}
               count={group.items.length}
+              hideHeader={hideHeader}
               dir={dir}
               collapsed={collapseState.collapsedSections.has(secId)}
               onToggle={collapseState.toggleSection}
               marginTop={gIdx > 0 ? "1.1rem" : undefined}
             >
-              <div className="musagim-cards-grid">
+              <div className={`musagim-cards-grid${isCompact ? " is-compact" : ""}`}>
                 {group.items.map((m) => {
                   const isOpen = expandedId === m.musag_id;
                   const domMeta = MUSAG_DOMAIN_META[m.domain];
+                  const diffKey = m.difficulty ?? "intermediate";
+                  const diffLabel = dict.primerDifficultyLabels[diffKey] ?? diffKey;
+                  // Orthogonal tag rule: never repeat the enclosing section header on every card
+                  const chipLabel =
+                    params.groupBy === "domain"
+                      ? diffLabel
+                      : params.groupBy === "difficulty"
+                        ? isEn
+                          ? domMeta.labelEn
+                          : domMeta.labelHe
+                        : isEn
+                          ? domMeta.labelEn
+                          : domMeta.labelHe;
+
                   return (
-                    <article key={m.musag_id} className="musag-card" dir={dir}>
+                    <article key={m.musag_id} className={`musag-card${isCompact ? " is-compact" : ""}`} dir={dir}>
                       <button
                         type="button"
                         className="musag-card-toggle"
@@ -163,8 +285,8 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
                             {m.term_pointed_he}
                           </strong>
                           {isEn && <span className="musag-card-translit">{m.translit_en}</span>}
-                          <span className="occ-chip">{isEn ? domMeta.labelEn : domMeta.labelHe}</span>
-                          {m.corpus_count > 0 && (
+                          <span className="occ-chip">{chipLabel}</span>
+                          {m.corpus_count > 0 && params.groupBy !== "frequency" && (
                             <span className="toc-meta-mini">
                               {isEn
                                 ? `${String(m.corpus_count)} in corpus`
@@ -172,9 +294,11 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
                             </span>
                           )}
                         </span>
-                        <span className="musag-card-summary" style={{ display: "block" }}>
-                          {isEn ? m.plain_intuition_en : m.plain_intuition_he}
-                        </span>
+                        {(!isCompact || isOpen) && (
+                          <span className="musag-card-summary" style={{ display: "block" }}>
+                            {isEn ? m.plain_intuition_en : m.plain_intuition_he}
+                          </span>
+                        )}
                       </button>
 
                       {isOpen && (
