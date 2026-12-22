@@ -278,7 +278,7 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "known_good_geresh": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.90),
         "known_good_reduplications": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.95),
         "suppressed_homograph_rules": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
-        "learned_ocr_pairs": RulePolicy("accept", min_count=2, min_distinct_sources=1, min_rate=0.90),
+        "learned_ocr_pairs": RulePolicy("accept", min_count=3, min_distinct_sources=3, min_rate=0.95),
     },
     "parallel": {
         "rejected_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
@@ -314,7 +314,7 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "non_citational_phrases": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.85),
         "non_citational_templates": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
         "work_unattributed_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.70),
-        "paraphrase_to_primary_redirects": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.90),
+        "paraphrase_to_primary_redirects": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
         "homonymous_title_priors": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.85),
         "hard_negative_canaries": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
     },
@@ -776,6 +776,50 @@ class AdaptiveLearningStore:
                     )
         return alerts
 
+    def compact_store(
+        self,
+        *,
+        max_observing_examples: int = 1,
+        prune_singleton_observing: bool = True,
+    ) -> dict[str, int]:
+        """Re-evaluate promotion policies, prune low-signal observing singletons, and cap observing examples."""
+        pruned_entries = 0
+        demoted_entries = 0
+        trimmed_examples = 0
+        preserve_observing_pipelines = {"detector_recall", "citation_actions", "obligation_ledger"}
+        for pname, lists in PIPELINE_POLICIES.items():
+            pnode = self.doc.get("pipelines", {}).get(pname, {})
+            if not isinstance(pnode, dict):
+                continue
+            for lname, policy in lists.items():
+                bucket = pnode.get(lname)
+                if not isinstance(bucket, dict):
+                    continue
+                for k in list(bucket.keys()):
+                    ent = bucket[k]
+                    if not isinstance(ent, dict):
+                        del bucket[k]
+                        pruned_entries += 1
+                        continue
+                    prev_st, new_st = _recompute_status(ent, policy)
+                    if prev_st == "promoted" and new_st != "promoted":
+                        demoted_entries += 1
+                    if new_st == "observing":
+                        tot = int(ent.get("accepts", 0)) + int(ent.get("rejects", 0))
+                        if prune_singleton_observing and tot <= 1 and pname not in preserve_observing_pipelines:
+                            del bucket[k]
+                            pruned_entries += 1
+                            continue
+                        exs = ent.get("examples")
+                        if isinstance(exs, list) and len(exs) > max_observing_examples:
+                            ent["examples"] = exs[:max_observing_examples]
+                            trimmed_examples += 1
+        return {
+            "pruned_entries": pruned_entries,
+            "demoted_entries": demoted_entries,
+            "trimmed_examples": trimmed_examples,
+        }
+
     def summary_report(self) -> dict[str, Any]:
         pipelines_summary: dict[str, Any] = {}
         for pname, lists in PIPELINE_POLICIES.items():
@@ -860,7 +904,12 @@ class AdaptiveLearningStore:
         example: str = "",
     ) -> tuple[str, str]:
         """Track per-defect-class recall when ingesting user reports or regression canaries."""
-        return self.record_observation(
+        run_tok = f"{run_id}:{defect_class}:{source_id}" if run_id else ""
+        if run_tok and self.has_applied_run("detector_recall", run_tok):
+            cur_ent = self.doc["pipelines"]["detector_recall"]["class_recall"].get(str(defect_class or "").strip(), {})
+            cur_st = str(cur_ent.get("status") or "observing") if isinstance(cur_ent, dict) else "observing"
+            return cur_st, cur_st
+        res = self.record_observation(
             "detector_recall",
             "class_recall",
             defect_class,
@@ -869,6 +918,9 @@ class AdaptiveLearningStore:
             run_id=run_id,
             example=example,
         )
+        if run_tok:
+            self.mark_run_applied("detector_recall", run_tok)
+        return res
 
     def record_zone_feedback(
         self,
@@ -1196,9 +1248,9 @@ class AdaptiveLearningStore:
         source_id: str = "",
         run_id: str = "",
     ) -> str:
-        """Record a verified Rabbinic paraphrase -> classical primary source redirect."""
+        """Record a verified Rabbinic paraphrase -> classical primary source redirect (>= 3 content stems)."""
         sig = self._normalize_phrase_sig(phrase_text)
-        if not sig or not canonical_ref:
+        if not sig or not canonical_ref or len(sig.split()) < 3:
             return ""
         self.record_observation(
             "core_citation",
@@ -1772,7 +1824,9 @@ def record_typo_run_feedback(
                     pin_user_reports=False,
                 )
 
-        if " " not in orig:
+        orig_cons = strip_diacritics(orig)
+        has_quote_mark = any(ch in orig for ch in ('"', "'", "״", "׳"))
+        if " " not in orig and len(orig_cons) >= 3 and not has_quote_mark:
             if final_outcome == "rejected" and (
                 set(chans) & {"sefaria_berel", "corpus_hapax", "sm_collocation", "mlm_logodds"}
             ):
@@ -1781,7 +1835,12 @@ def record_typo_run_feedback(
                     _track("learned_ocr_pairs", orig, outcome="reject", source_id=mid, example=ctx)
             elif final_outcome == "accepted":
                 _track("known_good_words", orig, outcome="accept", source_id=mid, example=ctx)
-                if sugg_he and " " not in sugg_he:
+                if (
+                    sugg_he
+                    and " " not in sugg_he
+                    and not any(ch in sugg_he for ch in ('"', "'", "״", "׳"))
+                    and orig not in store.get_active_set("typo", "known_good_words")
+                ):
                     _track(
                         "learned_ocr_pairs",
                         orig,
@@ -2155,7 +2214,7 @@ def mine_corpus_nikud_consensus(
             if not nk:
                 continue
             toks = [canonicalize_pointed_hebrew_key(t.strip(".,;:?!()[]\"'״׳–—- ")) for t in nk.split()]
-            for idx, tok in enumerate(toks):
+            for tok in toks:
                 if not tok or '"' in tok or "'" in tok:
                     continue
                 cons = strip_diacritics(tok)
@@ -2163,8 +2222,8 @@ def mine_corpus_nikud_consensus(
                     continue
                 if tok == cons:
                     continue
-                nxt = toks[idx + 1] if idx + 1 < len(toks) else ""
-                if is_phonologically_impossible_nikud(tok, nxt):
+                # Only context-free phonological impossibilities may promote context-free repairs
+                if is_phonologically_impossible_nikud(tok):
                     impossible_seen[tok].add(mid)
                 form_mids[cons][tok].add(mid)
                 form_counts[cons][tok] += 1
@@ -2201,17 +2260,7 @@ def mine_corpus_nikud_consensus(
 
         if best_cnt >= 5 and len(mids) >= 3:
             for bad_form, bad_cnt in sorted(buckets.items()):
-                if bad_form == best_form:
-                    continue
-                bad_mids_all = sorted(form_mids[cons][bad_form])
-                is_rare_minority = (
-                    len(cons) >= 3
-                    and best_cnt >= 20
-                    and (best_cnt / total) >= 0.97
-                    and bad_cnt <= 3
-                    and len(bad_mids_all) >= 2
-                )
-                if bad_form not in impossible_seen and not is_rare_minority:
+                if bad_form == best_form or bad_form not in impossible_seen:
                     continue
                 m_key = f"{bad_form}=>{best_form}"
                 m_pay = {
@@ -2219,10 +2268,9 @@ def mine_corpus_nikud_consensus(
                     "good_pointed": best_form,
                     "core_cons": cons,
                     "allow_proclitics": False,
-                    "mined_via": "impossible_nikud" if bad_form in impossible_seen else "corpus_minority",
+                    "mined_via": "impossible_nikud",
                 }
-                bad_mids = sorted(impossible_seen[bad_form]) if bad_form in impossible_seen else bad_mids_all
-                for b_mid in bad_mids:
+                for b_mid in sorted(impossible_seen[bad_form]):
                     prev_st, new_st = store.record_observation(
                         "nikud",
                         "learned_malformed_repairs",
@@ -2233,8 +2281,6 @@ def mine_corpus_nikud_consensus(
                         example=f"{bad_form} -> {best_form} ({bad_cnt}/{total})",
                         payload=m_pay,
                     )
-                    if is_rare_minority and bad_form not in impossible_seen:
-                        minority_recorded += 1
                     if prev_st != "promoted" and new_st == "promoted":
                         malformed_promoted += 1
 

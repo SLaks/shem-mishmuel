@@ -54,6 +54,38 @@ DEFAULT_REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
 
 _WS_TOK_RE = re.compile(r"\S+")
 
+_ARAMAIC_MARKER_WORDS: frozenset[str] = frozenset(
+    {
+        "לית",
+        "אית",
+        "דאית",
+        "דלית",
+        "עביד",
+        "רחמנא",
+        "ניסא",
+        "לשיקרא",
+        "למגנא",
+        "קטורא",
+        "נהורא",
+        "נהורין",
+        "מגרמה",
+        "בינייהו",
+        "עלייהו",
+        "תרוייהו",
+        "יומין",
+        "שבתא",
+        "עלמא",
+        "אריכתא",
+        "דמיא",
+        "טעמא",
+        "קבילו",
+        "מיניה",
+        "מיני'",
+        "בבעלי'",
+    }
+)
+
+
 _SYNTACTIC_QUOTE_MARKERS: frozenset[str] = frozenset(
     {"וגו'", "וגומר", 'וז"ל', 'עכ"ל', 'עכ"ד', 'כמ"ש', 'כמש"נ', "שנאמר", "דכתיב"}
 )
@@ -393,6 +425,52 @@ def extract_segment_obligations(
                 "is_anaphoric": False,
             }
         )
+
+    # 3b. Layer E: Unattributed 3+ word Aramaic maxims (Tier 2 lookup obligations)
+    idx_a = 0
+    while idx_a < n_rt - 2:
+        run_end = idx_a
+        aram_hits = 0
+        while run_end < n_rt:
+            wt = _norm_tok(raw_toks[run_end][2])
+            wt_cons = re.sub(r"[^\u05D0-\u05EA']", "", wt)
+            is_aram = wt_cons in _ARAMAIC_MARKER_WORDS or (
+                len(wt_cons) >= 4 and wt_cons.endswith(("א", "ין", "יה", "נא", "תא")) and wt_cons not in STOPWORDS_HE
+            )
+            if is_aram:
+                aram_hits += 1
+                run_end += 1
+            elif run_end > idx_a and len(wt_cons) <= 3 and run_end + 1 < n_rt:
+                nxt_c = re.sub(r"[^\u05D0-\u05EA']", "", _norm_tok(raw_toks[run_end + 1][2]))
+                if nxt_c in _ARAMAIC_MARKER_WORDS or (len(nxt_c) >= 4 and nxt_c.endswith(("א", "ין", "תא"))):
+                    run_end += 1
+                else:
+                    break
+            else:
+                break
+        if run_end - idx_a >= 3 and aram_hits >= 2:
+            acs = raw_toks[idx_a][0]
+            ace = raw_toks[min(run_end - 1, idx_a + 5)][1]
+            if not any(max(acs, int(o["char_start"])) < min(ace, int(o["char_end"])) for o in obligations):
+                obligations.append(
+                    {
+                        "seg_index": si,
+                        "char_start": acs,
+                        "char_end": ace,
+                        "surface_he": raw[acs:ace],
+                        "expanded_he": "",
+                        "channel": "aramaic_maxim",
+                        "tier": "tier2",
+                        "authority_id": "aramaic_maxim",
+                        "category": "",
+                        "sefaria_book_prefixes": [],
+                        "locator_he": "",
+                        "is_anaphoric": False,
+                    }
+                )
+            idx_a = run_end
+        else:
+            idx_a += 1
 
     # 4. Layer D: Sefaria/berel-linker-ner + he_subref_ner spans (`Cit` / `Per`)
     eff_ner = ner_spans if ner_spans is not None else list(seg.get("_linker_ner_spans") or [])

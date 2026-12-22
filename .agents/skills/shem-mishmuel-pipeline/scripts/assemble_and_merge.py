@@ -43,6 +43,7 @@ import backfill_discovered_citations as bdc
 import citation_chain_builder as ccb
 import citation_highlighter as ch
 import citation_zone_matcher as czm
+from smlib.hebrew_norm import norm_search_text
 import detect_typos as dt
 import gloss_filter as gf
 import hebrew_ref_resolver as hrr
@@ -72,6 +73,7 @@ from smlib.corpus_quote_memory import build_corpus_quote_memory, find_memory_quo
 from smlib.editorial_sync import solve_sub_segment_boundaries
 from smlib.hebrew_ref_data import SHARED_TITLES_HE
 from smlib.hebrew_text import trim_word_boundary
+from smlib.sefaria_client import sefaria_web_url
 from smlib.io import fast_loads
 from smlib.schemas import OptionCBlindVerdict, resolve_citation_mode_and_status
 from smlib.topic_matcher import cluster_topics
@@ -130,21 +132,33 @@ def ref_matches_display_he(sref: str, disp_he: str) -> bool:
 
 
 def sync_opening_anchor(
-    oa_raw: dict[str, Any], built_citations: list[dict[str, Any]], sec_id: str, dh_he: str
+    oa_raw: dict[str, Any],
+    built_citations: list[dict[str, Any]],
+    sec_id: str,
+    dh_he: str,
+    *,
+    opening_seg_index: int = 1,
 ) -> dict[str, str]:
     """
     Guarantees `display_ref_he`, `sefaria_ref`, and `sefaria_url` in `mavo.opening_anchor`
-    ALWAYS refer to the exact same source AND agree with matching citations (`0` mismatches).
+    ALWAYS refer to the exact same source AND stay anchored to the opening segment (`seg 1`,
+    or `seg 2` when `seg 1` is a `year_header`), never pulling later-segment citations.
     """
     sref_req = (oa_raw.get("sref") or oa_raw.get("sefaria_ref") or "").strip()
     disp_req = (oa_raw.get("ref_he") or oa_raw.get("display_ref_he") or "").strip()
     quote_req = (oa_raw.get("q") or oa_raw.get("focus_quote_he") or "").strip()
 
-    confirmed = [c for c in built_citations if c["verification"]["status"] != "unconfirmed_marked_circle"]
+    confirmed_all = [
+        c
+        for c in built_citations
+        if c["verification"]["status"] != "unconfirmed_marked_circle"
+        and str(c.get("sefaria_url") or "").startswith("https://www.sefaria.org/")
+    ]
+    confirmed_opening = [c for c in confirmed_all if int(c.get("seg_index") or 1) <= opening_seg_index]
+    later_only_refs = {c["sefaria_ref"] for c in confirmed_all} - {c["sefaria_ref"] for c in confirmed_opening}
 
-    # If sref_req matches one of our confirmed citations, use that citation's exact display_ref_he!
     if sref_req:
-        for c in confirmed:
+        for c in confirmed_opening:
             if c["sefaria_ref"] == sref_req:
                 return {
                     "display_ref_he": c["display_ref_he"],
@@ -153,18 +167,22 @@ def sync_opening_anchor(
                     "focus_quote_he": quote_req or trim_word_boundary(c["source_anchor"]["exact_text"], 90),
                 }
 
-    # If sref_req and disp_req are both provided AND agree on the book name, keep them together
-    if sref_req and disp_req and not sref_req.startswith("External:") and ref_matches_display_he(sref_req, disp_req):
+    if (
+        sref_req
+        and disp_req
+        and sref_req not in later_only_refs
+        and hrr.strip_external_ref_prefix(sref_req)[0] is None
+        and ref_matches_display_he(sref_req, disp_req)
+    ):
         return {
             "display_ref_he": disp_req,
             "sefaria_ref": sref_req,
-            "sefaria_url": f"https://www.sefaria.org/{sref_req.replace(' ', '_').replace(':', '.')}",
+            "sefaria_url": sefaria_web_url(sref_req),
             "focus_quote_he": quote_req or dh_he,
         }
 
-    # Check if disp_req matches one of confirmed citations
     if disp_req:
-        for c in confirmed:
+        for c in confirmed_opening:
             if disp_req in c["display_ref_he"] or c["display_ref_he"] in disp_req:
                 return {
                     "display_ref_he": c["display_ref_he"],
@@ -173,10 +191,11 @@ def sync_opening_anchor(
                     "focus_quote_he": quote_req or trim_word_boundary(c["source_anchor"]["exact_text"], 90),
                 }
 
-    # Otherwise use earliest-segment confirmed citation's OWN display_ref_he + sefaria_ref + sefaria_url together!
-    if confirmed:
-        min_seg = min(int(c.get("seg_index") or 1) for c in confirmed)
-        first_c = next((c for c in confirmed if int(c.get("seg_index") or 1) == min_seg), confirmed[0])
+    if confirmed_opening:
+        first_c = sorted(
+            confirmed_opening,
+            key=lambda c: (int(c.get("seg_index") or 1), int((c.get("source_anchor") or {}).get("char_start") or 0)),
+        )[0]
         return {
             "display_ref_he": first_c["display_ref_he"],
             "sefaria_ref": first_c["sefaria_ref"],
@@ -188,7 +207,7 @@ def sync_opening_anchor(
     return {
         "display_ref_he": default_he,
         "sefaria_ref": default_ref,
-        "sefaria_url": f"https://www.sefaria.org/{default_ref.replace(' ', '_').replace(':', '.')}",
+        "sefaria_url": sefaria_web_url(default_ref),
         "focus_quote_he": quote_req or dh_he,
     }
 
@@ -606,6 +625,7 @@ def compile_run_shards(
     rnh_ctx_overrides = rnh.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
+    curated_gloss_trims, curated_gloss_drops = gf.load_curated_gloss_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
 
@@ -681,7 +701,17 @@ def compile_run_shards(
                         step_val = trim_word_boundary(strip_nikud(hdr_he), 120)
                     seg_obj["step_he"] = trim_word_boundary(step_val, 140)
                 gl_resolved = _resolve_glosses(
-                    s_raw, b_info.get("gl"), rt_spans=seg_obj["rashei_tevos"], seen_keys=seen_gl_keys
+                    s_raw, b_info.get("gl"), rt_spans=seg_obj["rashei_tevos"], seen_keys=set()
+                )
+                gl_resolved = gf.apply_curated_gloss_overrides_to_list(
+                    mid,
+                    s_idx,
+                    s_raw,
+                    gl_resolved,
+                    seg_obj["rashei_tevos"],
+                    trims=curated_gloss_trims,
+                    obvious_drops=curated_gloss_drops,
+                    seen_keys=seen_gl_keys,
                 )
                 if gl_resolved:
                     seg_obj["glosses_he"] = gl_resolved
@@ -768,7 +798,9 @@ def compile_run_shards(
                     "usage_role": u_role,
                     "display_ref_he": disp_he,
                     "sefaria_ref": cit_sref,
-                    "sefaria_url": "" if (is_unavail or prov != "sefaria") else cit["sefaria_url"],
+                    "sefaria_url": ""
+                    if (is_unavail or prov != "sefaria")
+                    else (cit.get("sefaria_url") or sefaria_web_url(cit_sref)),
                     "canonical_excerpt_he": "" if is_unavail else cit["canonical_excerpt_he"],
                     "source_text_available": not is_unavail,
                     "source_provider": prov,
@@ -798,11 +830,15 @@ def compile_run_shards(
             existing_shard_path = DATA_DIR / "maamarim" / sec_id / f"{mid}.json"
             preserved_self_refs: list[dict[str, Any]] = []
             preserved_correspondences: list[dict[str, Any]] = []
+            preserved_parallels: list[dict[str, Any]] = []
+            preserved_postmerge_cits: list[dict[str, Any]] = []
             prev_cits_by_key: dict[tuple[int, str], dict[str, Any]] = {}
             if existing_shard_path.exists():
                 try:
                     prev_doc = fast_loads(existing_shard_path.read_bytes())
                     segs_raw_by_idx = {b["seg_index"]: b["source_raw"] for b in built_segments}
+                    built_cit_keys = {(int(c["seg_index"]), str(c["sefaria_ref"])) for c in built_citations}
+                    built_cit_ids = {str(c["citation_id"]) for c in built_citations}
                     for psr in prev_doc.get("self_refs") or []:
                         p_si = psr.get("seg_index")
                         anc = psr.get("source_anchor") or {}
@@ -818,15 +854,36 @@ def compile_run_shards(
                                 if isinstance(p, dict)
                             ):
                                 preserved_correspondences.append(corr)
+                    preserved_parallels.extend(
+                        ppar
+                        for ppar in (prev_doc.get("parallels") or [])
+                        if isinstance(ppar, dict) and int(ppar.get("seg_index", 0)) in segs_raw_by_idx
+                    )
                     for pc in prev_doc.get("citations") or []:
-                        if isinstance(pc, dict) and pc.get("sefaria_ref"):
-                            prev_cits_by_key[(int(pc.get("seg_index", 0)), str(pc["sefaria_ref"]))] = pc
+                        if not isinstance(pc, dict) or not pc.get("sefaria_ref"):
+                            continue
+                        p_si_c = int(pc.get("seg_index", 0))
+                        p_sref_c = str(pc["sefaria_ref"])
+                        prev_cits_by_key[(p_si_c, p_sref_c)] = pc
+                        pc_id = str(pc.get("citation_id") or "")
+                        if (
+                            pc_id.startswith(("cit-cue-", "cit-vag-", "cit-mem-", "cit-unres-", "cit-ext-"))
+                            and pc_id not in built_cit_ids
+                            and (p_si_c, p_sref_c) not in built_cit_keys
+                        ):
+                            anc_c = pc.get("source_anchor") or {}
+                            cs_c, ce_c = int(anc_c.get("char_start", -1)), int(anc_c.get("char_end", -1))
+                            raw_c = segs_raw_by_idx.get(p_si_c, "")
+                            if 0 <= cs_c < ce_c <= len(raw_c) and raw_c[cs_c:ce_c] == anc_c.get("exact_text"):
+                                preserved_postmerge_cits.append(pc)
                 except (OSError, ValueError, TypeError):
                     preserved_self_refs = []
                     preserved_correspondences = []
+                    preserved_parallels = []
+                    preserved_postmerge_cits = []
                     prev_cits_by_key = {}
 
-            # Preserve Phase 2 citation fields (expounding_sources, girsa_variant_kind) across re-compiles
+            # Preserve Phase 2 & collective motif citation fields across re-compiles
             if prev_cits_by_key:
                 for cit_obj in built_citations:
                     prev_c = prev_cits_by_key.get(
@@ -834,8 +891,9 @@ def compile_run_shards(
                     )
                     if not prev_c:
                         continue
-                    if prev_c.get("expounding_sources") and not cit_obj.get("expounding_sources"):
-                        cit_obj["expounding_sources"] = prev_c["expounding_sources"]
+                    for keep_field in ("expounding_sources", "collective_witnesses", "motif_id"):
+                        if prev_c.get(keep_field) and not cit_obj.get(keep_field):
+                            cit_obj[keep_field] = prev_c[keep_field]
                     prev_dk = prev_c.get("diyuk_check")
                     if isinstance(prev_dk, dict) and prev_dk.get("girsa_variant_kind"):
                         cur_dk = dict(cit_obj.get("diyuk_check") or {})
@@ -847,6 +905,14 @@ def compile_run_shards(
                         if prev_dk.get("girsa_variant_note_he") and not cur_dk.get("girsa_variant_note_he"):
                             cur_dk["girsa_variant_note_he"] = prev_dk["girsa_variant_note_he"]
                         cit_obj["diyuk_check"] = cur_dk
+            if preserved_postmerge_cits:
+                built_citations.extend(preserved_postmerge_cits)
+                built_citations.sort(
+                    key=lambda c: (
+                        int(c.get("seg_index") or 1),
+                        int((c.get("source_anchor") or {}).get("char_start") or 0),
+                    )
+                )
 
             for b_seg in built_segments:
                 seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
@@ -907,7 +973,11 @@ def compile_run_shards(
                         "intellectual_stream": cp["intellectual_stream"],
                         "stream_label_he": cp["stream_label_he"],
                     },
-                    "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
+                    "display_ref_he": (
+                        cp["display_ref_he"]
+                        if hrr.is_curated_composite_ref_he(sref, cp.get("display_ref_he", ""))
+                        else hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", ""))
+                    ),
                     "sefaria_ref": sref,
                     "sefaria_url": "" if prov_name != "sefaria" else cp["sefaria_url"],
                     "source_provider": prov_name,
@@ -939,9 +1009,18 @@ def compile_run_shards(
                         or trim_word_boundary(final_fn.split(".")[0], 120)
                     )
                 built_parallels.append(par_entry)
+            if not built_parallels and preserved_parallels:
+                built_parallels = preserved_parallels
 
             oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
-            opening_anchor = sync_opening_anchor(oa_in, built_citations, sec_id, pkt["dibur_hamatchil_he"])
+            open_si = (
+                2
+                if (built_segments and built_segments[0]["discourse_role"] == "year_header" and len(built_segments) > 1)
+                else 1
+            )
+            opening_anchor = sync_opening_anchor(
+                oa_in, built_citations, sec_id, pkt["dibur_hamatchil_he"], opening_seg_index=open_si
+            )
 
             yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
             core_yesod: dict[str, Any] = {
@@ -1060,7 +1139,7 @@ def upgrade_and_rebuild_global_indexes(
     # Load existing audits, topics, themes, and authored files if present
     existing_audits: dict[str, dict[str, Any]] = {}
     for a in load_audits_doc(DATA_DIR / "audits", root=ROOT).get("audits", []):
-        if a["connection_class"] in ("citation", "parallel_footnote"):
+        if a["connection_class"] not in ("topic_locus", "theme_cluster"):
             existing_audits[a["audit_id"]] = a
     for a in extra_audits:
         existing_audits[a["audit_id"]] = a
@@ -1084,6 +1163,7 @@ def upgrade_and_rebuild_global_indexes(
     rnh_ctx_overrides = rnh.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
+    curated_gloss_trims, curated_gloss_drops = gf.load_curated_gloss_overrides()
     cue_pat = re.compile(
         r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י)\s+([^.,:;]{12,75})"
     )
@@ -1110,6 +1190,20 @@ def upgrade_and_rebuild_global_indexes(
                 bseg["rashei_tevos"] = rtr.extract_rashei_tevos(
                     bseg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
                 )
+                if bseg.get("glosses_he"):
+                    cleaned_gl = gf.apply_curated_gloss_overrides_to_list(
+                        mid,
+                        s_idx,
+                        bseg["source_raw"],
+                        bseg["glosses_he"],
+                        bseg["rashei_tevos"],
+                        trims=curated_gloss_trims,
+                        obvious_drops=curated_gloss_drops,
+                    )
+                    if cleaned_gl:
+                        bseg["glosses_he"] = cleaned_gl
+                    else:
+                        bseg.pop("glosses_he", None)
                 if s_idx in covered_segs:
                     continue
                 s_raw = bseg["source_raw"]
@@ -1234,7 +1328,7 @@ def upgrade_and_rebuild_global_indexes(
                                 "usage_role": "proof_text",
                                 "display_ref_he": disp_he,
                                 "sefaria_ref": r_sref,
-                                "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                                "sefaria_url": sefaria_web_url(r_sref),
                                 "canonical_excerpt_he": trim_word_boundary(r_he, 360),
                                 "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
                                 "verification": {
@@ -1325,7 +1419,7 @@ def upgrade_and_rebuild_global_indexes(
                                 "usage_role": m_role or "proof_text",
                                 "display_ref_he": m_disp_he,
                                 "sefaria_ref": m_ref,
-                                "sefaria_url": f"https://www.sefaria.org/{m_ref.replace(' ', '_').replace(':', '.')}",
+                                "sefaria_url": sefaria_web_url(m_ref),
                                 "canonical_excerpt_he": trim_word_boundary(m_he, 360),
                                 "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
                                 "verification": {
@@ -1440,9 +1534,10 @@ def upgrade_and_rebuild_global_indexes(
                         s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )
 
-            # Canonical Hebrew display_ref_he on parallels
+            # Canonical Hebrew display_ref_he on parallels (preserving curated composite refs)
             for par in doc["parallels"]:
-                par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
+                if not hrr.is_curated_composite_ref_he(par["sefaria_ref"], par.get("display_ref_he", "")):
+                    par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
 
             # Fix opening_anchor label/link sync + preserve curated composite refs!
             is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
@@ -1454,7 +1549,21 @@ def upgrade_and_rebuild_global_indexes(
                     or doc["mavo"]["opening_anchor"]
                 )
             )
-            synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
+            open_si = (
+                2
+                if (
+                    doc["segments"]
+                    and (
+                        doc["segments"][0].get("discourse_role") == "year_header"
+                        or doc["segments"][0].get("is_year_header")
+                    )
+                    and len(doc["segments"]) > 1
+                )
+                else 1
+            )
+            synced_oa = sync_opening_anchor(
+                leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"], opening_seg_index=open_si
+            )
             if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
                 synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(
                     synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")
@@ -1635,13 +1744,46 @@ def upgrade_and_rebuild_global_indexes(
     )
     existing_theme_mids = {st["maamar_id"] for th in themes_list for st in th["study_pathway"]}
 
-    # Auto-generate thematic pathways for multi-occurrence topics covering un-themed sections
-    for cl in sorted(canonical_clusters, key=lambda c: -len(c["occurrences"])):
+    # Auto-generate thematic pathways stratified across under-represented sections with strict title deduplication
+    existing_theme_titles_norm = {
+        norm_search_text(t.get("title_he", ""), expand_abbr=True) for t in themes_list if t.get("title_he")
+    }
+    sec_theme_counts: Counter[str] = Counter(
+        all_shards[st["maamar_id"]][1]["section_id"]
+        for th in themes_list
+        for st in th["study_pathway"]
+        if st["maamar_id"] in all_shards
+    )
+
+    def _cluster_section_priority(cl_item: dict[str, Any]) -> tuple[int, int]:
+        occs_valid = [o for o in cl_item["occurrences"] if o["maamar_id"] in all_shards]
+        min_sec_cov = min(
+            (sec_theme_counts[all_shards[o["maamar_id"]][1]["section_id"]] for o in occs_valid), default=999
+        )
+        return (min_sec_cov, -len(occs_valid))
+
+    for cl in sorted(canonical_clusters, key=_cluster_section_priority):
         unthemed_occs = [o for o in cl["occurrences"] if o["maamar_id"] not in existing_theme_mids]
-        if len(cl["occurrences"]) >= 3 and len(unthemed_occs) >= 2 and len(themes_list) < 24:
+        cl_title_norm = norm_search_text(cl["term_he"], expand_abbr=True)
+        if (
+            len(cl["occurrences"]) >= 3
+            and len(unthemed_occs) >= 2
+            and len(themes_list) < 24
+            and cl_title_norm
+            and cl_title_norm not in existing_theme_titles_norm
+            and not any(
+                cl_title_norm in et or et in cl_title_norm
+                for et in existing_theme_titles_norm
+                if len(et) >= 8 and len(cl_title_norm) >= 8
+            )
+        ):
             thm_slug = f"auto-theme-{cl['topic_id']}"
             if any(t["theme_id"] == thm_slug for t in themes_list):
                 continue
+            existing_theme_titles_norm.add(cl_title_norm)
+            for o_sec in cl["occurrences"]:
+                if o_sec["maamar_id"] in all_shards:
+                    sec_theme_counts[all_shards[o_sec["maamar_id"]][1]["section_id"]] += 1
             occ_sorted = sorted(cl["occurrences"], key=lambda o: all_shards[o["maamar_id"]][1]["year"]["numeric"])[:5]
             pathway = []
             for st_idx, o in enumerate(occ_sorted, 1):
@@ -1758,7 +1900,7 @@ def upgrade_and_rebuild_global_indexes(
         corpus_memory_doc = build_corpus_quote_memory(
             sqlite_cur=cur_score,
             shard_docs=all_shard_docs_pre,
-            learning_path=ROOT / "local_db" / "pipeline_learning.json",
+            learning_path=_effective_learning_path(DATA_DIR),
             write=False,
         )
         mem_refs = {
@@ -2017,8 +2159,13 @@ def upgrade_and_rebuild_global_indexes(
     themes_doc = {"schema_version": "1.0.0", "themes": themes_list}
     all_final_audits = list(existing_audits.values()) + theme_audits + topic_audits
 
-    with open_sqlite(DB_PATH, readonly=True) as conn:
-        local_db_cnt = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+    if DB_PATH.is_file():
+        with open_sqlite(DB_PATH, readonly=True) as conn:
+            local_db_cnt = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+    else:
+        prev_man_path = DATA_DIR / "manifest.json"
+        prev_man = json.loads(prev_man_path.read_text(encoding="utf-8")) if prev_man_path.is_file() else {}
+        local_db_cnt = int((prev_man.get("verification_summary") or {}).get("local_db_indexed_segments") or 0)
 
     rejected_cnt = sum(
         1
@@ -2205,7 +2352,21 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 or ["תורת סוכטשוב וקוצק"],
             }
             oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or doc["mavo"]["opening_anchor"]
-            synced_oa = sync_opening_anchor(oa_in, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
+            open_si = (
+                2
+                if (
+                    doc["segments"]
+                    and (
+                        doc["segments"][0].get("discourse_role") == "year_header"
+                        or doc["segments"][0].get("is_year_header")
+                    )
+                    and len(doc["segments"]) > 1
+                )
+                else 1
+            )
+            synced_oa = sync_opening_anchor(
+                oa_in, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"], opening_seg_index=open_si
+            )
             br_in = yesod_in.get("bridge") or yesod_in.get("halacha_to_chassidus_bridge")
             if isinstance(br_in, dict):
                 ht = br_in.get("topic") or br_in.get("halachic_topic_he")

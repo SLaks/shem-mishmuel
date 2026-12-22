@@ -226,9 +226,10 @@ class TestUserReport22SystemicFixes(unittest.TestCase):
             td_p = Path(td)
             shards_dir = td_p / "shards"
             shards_dir.mkdir()
-            # 100 dominant `כְּאִלּוּ` across 5 shards + 2 rare `כְּאֵלָו` across 2 shards (1.96% <= 3%)
+            # 100 dominant `בִּמְקוֹם` + context-free phonologically impossible `בְּמְקוֹם` across 2 shards
+            # plus rare but phonologically legal `כְּאֵלָו` (must NOT auto-promote via corpus_minority)
             for idx in range(5):
-                toks = ["כְּאִלּוּ"] * 20 + (["כְּאֵלָו"] if idx < 2 else [])
+                toks = ["בִּמְקוֹם"] * 20 + (["בְּמְקוֹם", "כְּאֵלָו"] if idx < 2 else ["כְּאִלּוּ"] * 20)
                 doc = {
                     "maamar_id": f"test-m-{idx}",
                     "segments": [{"seg_index": 1, "source_nikud": " ".join(toks)}],
@@ -236,7 +237,7 @@ class TestUserReport22SystemicFixes(unittest.TestCase):
                 (shards_dir / f"test-m-{idx}.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
             store = AdaptiveLearningStore.load(td_p / "learning.json")
             res = mine_corpus_nikud_consensus(shards_dir, store, excluded_stems=set(), run_id="test_min_run")
-            self.assertGreaterEqual(res["minority_recorded"], 2)
+            self.assertEqual(res["minority_recorded"], 0)
             self.assertGreaterEqual(res["malformed_promoted"], 1)
 
     def test_syntactic_indirect_paraphrase_detector(self) -> None:

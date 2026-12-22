@@ -255,8 +255,8 @@ def build_check_plan(
 def _collect_changed_files_from_git(base_ref: str) -> list[str]:
     files: set[str] = set()
     cmds = (
-        ["git", "-c", "core.quotepath=false", "--no-pager", "diff", "--name-only", "--diff-filter=ACMR", base_ref],
-        ["git", "-c", "core.quotepath=false", "--no-pager", "diff", "--name-only", "--diff-filter=ACMR", "--cached"],
+        ["git", "-c", "core.quotepath=false", "--no-pager", "diff", "--name-only", "--diff-filter=ACMRD", base_ref],
+        ["git", "-c", "core.quotepath=false", "--no-pager", "diff", "--name-only", "--diff-filter=ACMRD", "--cached"],
         ["git", "-c", "core.quotepath=false", "--no-pager", "ls-files", "--others", "--exclude-standard"],
     )
     for cmd in cmds:

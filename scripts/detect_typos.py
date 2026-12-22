@@ -49,6 +49,8 @@ import ocr_scan_witness as osw
 import rashei_tevos_resolver as rtr
 from smlib.adaptive_learning import (
     AdaptiveLearningStore,
+    check_channel_precision_red_flags,
+    get_cached_learning_store,
     record_typo_run_feedback,
     resolve_learning_path,
     sync_contextual_overrides_to_learning,
@@ -2657,8 +2659,18 @@ def scan_corpus_candidates(
     else:
         berel_scores_by_seg = _run_berel_on_shards(target_shards, cfg)
 
+    mlm_red_flags: list[str] = []
+    if eff_learning_path is not None and eff_learning_path.exists():
+        mlm_red_flags = [
+            a
+            for a in check_channel_precision_red_flags(get_cached_learning_store(eff_learning_path))
+            if a.startswith("channel_precision_collapse:typo/mlm_logodds")
+        ]
     if mlm_hits_override is not None:
         mlm_hits_by_seg = mlm_hits_override
+    elif mlm_red_flags:
+        log.warning("Auto-throttling collapsed mlm_logodds channel (%s)", mlm_red_flags[0])
+        mlm_hits_by_seg = {}
     else:
         mlm_hits_by_seg = _run_mlm_on_shards(target_shards, sm_counts, classical_counts, cfg)
 
@@ -3658,7 +3670,8 @@ def apply_verified_typos_and_nikud(
     with ctx_apply_sql as sqlite_conn:
         sqlite_cur = sqlite_conn.cursor() if sqlite_conn is not None else None
 
-        def _resolve_suggested_nikud(sugg_he: str, proposed_nk: str | None) -> str | None:
+        def _resolve_suggested_nikud(sugg_he: str, proposed_nk: str | None, orig_he: str = "") -> str | None:
+            allow_final_mappiq = strip_diacritics(orig_he).endswith("הה")
             if proposed_nk and na.has_vowel(proposed_nk) and strip_diacritics(proposed_nk) == strip_diacritics(sugg_he):
                 cleaned_p = na.CANTILLATION_AND_META_RE.sub("", proposed_nk)
                 if not _has_double_vowel(cleaned_p) and strip_diacritics(cleaned_p) == strip_diacritics(sugg_he):
@@ -3669,6 +3682,8 @@ def apply_verified_typos_and_nikud(
                 p_cand = pointed_lookup.get(pw)
                 if not p_cand and sqlite_cur is not None:
                     p_cand = _lookup_sqlite_pointed(pw, sqlite_cur)
+                if p_cand and p_cand.endswith("הּ") and not allow_final_mappiq and pw not in ("לה", "בה"):
+                    p_cand = p_cand[:-1]
                 if not p_cand or strip_diacritics(p_cand) != pw or _has_double_vowel(p_cand):
                     resolved_parts = []
                     break
@@ -3720,7 +3735,7 @@ def apply_verified_typos_and_nikud(
                 "note_he": note_he,
                 "detection_source": _detection_source(it.get("channels", [])),
             }
-            sugg_nk = _resolve_suggested_nikud(sugg_he, it.get("proposed_nikud"))
+            sugg_nk = _resolve_suggested_nikud(sugg_he, it.get("proposed_nikud"), orig_he=orig_he)
             if sugg_nk:
                 tp_obj["suggested_nikud"] = sugg_nk
             accepted_by_seg[(mid, s_idx)].append(tp_obj)

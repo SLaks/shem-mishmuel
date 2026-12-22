@@ -604,6 +604,7 @@ def build_cross_year_matrix(
             )
 
         yrs = [r.year_num for r in rows]
+        distinct_yrs = len({y for y in yrs if y > 0}) or 1
         built_groups.append(
             CrossYearGroup(
                 group_id=gid,
@@ -613,6 +614,7 @@ def build_cross_year_matrix(
                 anchor_display_he=anchor_disp or None,
                 section_ids=sec_ids,
                 year_span=(min(yrs), max(yrs)),
+                distinct_year_count=distinct_yrs,
                 is_calendar_bridge=is_bridge,
                 rows=tuple(rows),
             )
@@ -630,6 +632,7 @@ def build_cross_year_matrix(
         key=lambda g: (
             basis_rank.get(g.basis, 9),
             0 if g.is_calendar_bridge else 1,
+            -(g.distinct_year_count or len({r.year_num for r in g.rows})),
             -(g.year_span[1] - g.year_span[0]),
             -len(g.rows),
             g.group_id,

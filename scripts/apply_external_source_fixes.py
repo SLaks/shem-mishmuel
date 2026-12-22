@@ -35,6 +35,7 @@ from smlib.citation_scorer import CitationCorpusContext, score_citation
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.io import open_readonly_or_empty_sqlite
 from smlib.schemas import ExternalResolutionFeedback
+from smlib.sefaria_client import sefaria_web_url
 from smlib.works_registry import get_works_registry
 
 DATA_DIR = ROOT / "data"
@@ -147,7 +148,7 @@ def main() -> int:
 
                 cit["display_ref_he"] = disp_he
                 cit["sefaria_ref"] = sref
-                cit["sefaria_url"] = s_url if prov == "sefaria" else ""
+                cit["sefaria_url"] = (s_url or sefaria_web_url(sref)) if prov == "sefaria" else ""
                 if s_url:
                     cit["source_url"] = s_url
                 else:

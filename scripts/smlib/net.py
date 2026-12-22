@@ -440,7 +440,7 @@ def http_post_json_data(
     headers: dict[str, str] | None = None,
     rate_limiter: HostRateLimiter | None = None,
     opener: Callable[..., Any] | None = None,
-    retry_non_idempotent: bool = True,
+    retry_non_idempotent: bool = False,
 ) -> Any:
     """POST `payload` as JSON to a read-only/idempotent RPC endpoint, raising `RuntimeError` on failure."""
     res = http_post_json(
@@ -498,7 +498,7 @@ def http_post_status_json(
     rate_limiter: HostRateLimiter | None = None,
     opener: Callable[..., Any] | None = None,
     max_retries: int = 3,
-    retry_non_idempotent: bool = True,
+    retry_non_idempotent: bool = False,
 ) -> tuple[int, Any]:
     """POST `payload` as JSON to an idempotent RPC endpoint and return `(status, data)`."""
     res = http_post_json(

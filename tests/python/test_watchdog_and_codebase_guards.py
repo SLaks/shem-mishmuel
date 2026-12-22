@@ -1173,6 +1173,7 @@ class TestStaticCodebaseGuards(unittest.TestCase):
         top_script_mods = {p.stem for p in SCRIPTS_DIR.glob("*.py")}
         # Recorded orchestration bridges only; smlib must never import top-level scripts like hebrew_ref_data.
         allowed_bridges = {
+            "build_beit_midrash_graph",
             "citation_highlighter",
             "hebrew_ref_resolver",
             "source_license_resolver",

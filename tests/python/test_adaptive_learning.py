@@ -202,6 +202,12 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
                     "original_he": "בםנה",
                     "channels": ["ocr_confusion"],
                 },
+                {
+                    "tid": "t-ocr-3",
+                    "maamar_id": "bereshis-5671-03",
+                    "original_he": "בםנה",
+                    "channels": ["ocr_confusion"],
+                },
             ]
             triage_verdicts = {
                 "canary-decoy-1": {"tid": "canary-decoy-1", "decision": "false_positive"},
@@ -214,6 +220,7 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
                 "t-nh-3": {"tid": "t-nh-3", "decision": "false_positive"},
                 "t-ocr-1": {"tid": "t-ocr-1", "decision": "confirmed_typo", "suggested_he": "בסנה"},
                 "t-ocr-2": {"tid": "t-ocr-2", "decision": "confirmed_typo", "suggested_he": "בסנה"},
+                "t-ocr-3": {"tid": "t-ocr-3", "decision": "confirmed_typo", "suggested_he": "בסנה"},
             }
             blind_key_items = [
                 {"bid": "b-can", "tid": "canary-decoy-1", "is_canary": True},
@@ -231,11 +238,19 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
                     "proposed_he": "בסנה",
                     "is_canary": False,
                 },
+                {
+                    "bid": "b-3",
+                    "tid": "t-ocr-3",
+                    "maamar_id": "bereshis-5671-03",
+                    "proposed_he": "בסנה",
+                    "is_canary": False,
+                },
             ]
             blind_verdicts = {
                 "b-can": {"bid": "b-can", "v": "rejected"},
                 "b-1": {"bid": "b-1", "v": "accepted", "suggested_he": "בסנה"},
                 "b-2": {"bid": "b-2", "v": "accepted", "suggested_he": "בסנה"},
+                "b-3": {"bid": "b-3", "v": "accepted", "suggested_he": "בסנה"},
             }
 
             stats = record_typo_run_feedback(

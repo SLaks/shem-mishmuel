@@ -2010,6 +2010,7 @@ class CrossYearGroup(_StrictSchemaModel):
     anchor_display_he: str | None = Field(default=None, min_length=1)
     section_ids: tuple[str, ...] = Field(min_length=1)
     year_span: tuple[StrictInt, StrictInt]
+    distinct_year_count: StrictInt | None = Field(default=None, ge=1)
     is_calendar_bridge: bool = False
     rows: tuple[CrossYearRow, ...] = Field(min_length=2)
 

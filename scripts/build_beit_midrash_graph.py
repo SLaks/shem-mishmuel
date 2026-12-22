@@ -32,7 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from smlib import citation_graph as cg
-from smlib.hebrew_text import DIACRITICS_RE
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json, open_sqlite
 from smlib.topic_matcher import match_mashal_motifs
 from smlib.work_matcher import canonical_work_key, ref_aliases
@@ -45,7 +45,10 @@ DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 _NIKUD_RE = DIACRITICS_RE
 
-_MASHAL_TRIGGER_RE = re.compile(r"(?:כ?משל\s+ל|למשל|ממשילים|הדיוט\s+אומר|דרך\s+משל)")
+_MASHAL_TRIGGER_RE = re.compile(
+    r"(?:כ?משל\s+ל(?:מה\s+הדבר\s+דומה|אדם|מלך|בן\s+מלך)?|למה[\"״]ד|למשל|ממשילים|המשיל|הדיוט\s+אומר|דרך\s+משל|והנמשל\s+מובן|כמו\s+בן\s+מלך)"
+)
+_LITURGICAL_NON_MASHAL_RE = re.compile(r"(?:בריך\s+שמיה|מלך\s+מלכי\s+המלכים\s+הקב)")
 
 _HALACHA_REF_PREFIXES = (
     "Mishneh Torah,",
@@ -91,6 +94,36 @@ def _maamar_header(doc: dict[str, Any]) -> str:
     return (t.get("header_he") or t.get("dibur_hamatchil_he") or doc["maamar_id"]).strip()
 
 
+_SUGYA_SUBCLUSTER_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        "tumah",
+        "טומאה הותרה או דחויה בציבור ופך השמן החתום",
+        ("טומאה", "הותרה", "דחויה", "דחוי'", "טמאו", "שמנים", "בציבור"),
+    ),
+    ("kavah", "כבתה אין זקוק לה ופתילות ושמנים", ("כבתה", "זקוק", "פתילות", "הדלקה עושה", "להשתמש לאורה")),
+    (
+        "mosif",
+        "מחלוקת בית שמאי ובית הלל: פוחת או מוסיף והולך",
+        ("פוחת", "מוסיף והולך", "בית שמאי", "בית הלל", "מהדרין", "פרי החג"),
+    ),
+    (
+        "kislev",
+        "מאי חנוכה וקביעת הנס בכ״ה בכסלו והלל והודאה",
+        ("כסלו", "אלול", "מאי חנוכה", "קבעום", "לשנה אחרת", "הלל והודאה"),
+    ),
+)
+
+
+def _kushya_cluster_key(canon_ref: str, disp: str, q_text: str) -> tuple[str, str]:
+    """Sub-cluster multi-sugya Talmud dafim (such as Shabbat 21a-21b) so distinct kushyos never collapse."""
+    if canon_ref.startswith(("Shabbat 21a", "Shabbat 21b")):
+        plain_q = strip_diacritics(q_text or "")
+        for sub_slug, sub_lbl, kws in _SUGYA_SUBCLUSTER_RULES:
+            if any(kw in plain_q for kw in kws):
+                return f"{canon_ref}#{sub_slug}", f"{disp} — {sub_lbl}"
+    return canon_ref, f"קושיות ועיונים סביב {disp}"
+
+
 def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     by_anchor: dict[str, dict[str, Any]] = {}
     for mid, doc in sorted(shard_docs.items()):
@@ -131,7 +164,9 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
             grp = by_anchor.setdefault(
                 canon_ref,
                 {
+                    "base_ref": canon_ref,
                     "display_he": disp,
+                    "label_he": f"קושיות ועיונים סביב {disp}",
                     "summaries": [],
                     "occurrences": [],
                 },
@@ -154,14 +189,40 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
             )
 
     out: list[dict[str, Any]] = []
+    expanded_groups: list[tuple[str, dict[str, Any]]] = []
     for sref, grp in by_anchor.items():
-        if len(grp["occurrences"]) < 2:
+        occs_all = grp["occurrences"]
+        if len(occs_all) < 2:
             continue
+        if len(occs_all) >= 6 and sref.startswith(("Shabbat 21a", "Shabbat 21b")):
+            sub_map: dict[str, dict[str, Any]] = {}
+            for oc in occs_all:
+                sub_k, sub_lbl = _kushya_cluster_key(sref, grp["display_he"], oc.get("kushya_excerpt_he", ""))
+                s_grp = sub_map.setdefault(
+                    sub_k,
+                    {
+                        "base_ref": sref,
+                        "display_he": grp["display_he"],
+                        "label_he": sub_lbl,
+                        "summaries": [],
+                        "occurrences": [],
+                    },
+                )
+                s_grp["occurrences"].append(oc)
+                if oc.get("kushya_excerpt_he"):
+                    s_grp["summaries"].append(oc["kushya_excerpt_he"])
+            valid_subs = [(sk, sg) for sk, sg in sub_map.items() if len(sg["occurrences"]) >= 2]
+            if len(valid_subs) >= 2:
+                expanded_groups.extend(valid_subs)
+                continue
+        expanded_groups.append((sref, grp))
+
+    for cl_key, grp in expanded_groups:
         out.append(
             {
-                "kushya_id": _slug_id("ksh", sref),
-                "label_he": f"קושיות ועיונים סביב {grp['display_he']}",
-                "anchor_refs": [{"sefaria_ref": sref, "display_he": grp["display_he"]}],
+                "kushya_id": _slug_id("ksh", cl_key),
+                "label_he": grp["label_he"],
+                "anchor_refs": [{"sefaria_ref": grp["base_ref"], "display_he": grp["display_he"]}],
                 "question_summary_he": (
                     _short_excerpt(grp["summaries"][0], 0, 260)
                     if grp["summaries"]
@@ -228,6 +289,8 @@ def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str,
             plain = _NIKUD_RE.sub("", raw)
             for m in _MASHAL_TRIGGER_RE.finditer(plain):
                 win = plain[max(0, m.start() - 30) : min(len(plain), m.end() + 180)]
+                if _LITURGICAL_NON_MASHAL_RE.search(win):
+                    continue
                 m_key, m_title, kws = _classify_mashal_motif(win)
                 if (m_key, mid, s_idx) in seen_occ:
                     continue
@@ -300,6 +363,36 @@ def _par_to_triad_node(par: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _is_pre_avnei_nezer_ancestor_parallel(par: dict[str, Any]) -> bool:
+    """Verify chronological antecedence so contemporaries/juniors (e.g. Sefat Emet, b. 1847) never sit above Avnei Nezer (b. 1838)."""
+    sref = str(par.get("sefaria_ref") or "").strip()
+    tw = par.get("target_work") or {}
+    sefer_he = str(tw.get("sefer_he") or par.get("display_ref_he") or "").strip()
+    if sref.startswith(
+        (
+            "Sefat Emet",
+            "Peri Tzadik",
+            "Pri Tzadik",
+            "Tzidkat HaTzadik",
+            "Resisei Layla",
+            "Divrei Soferim",
+            "Mei HaShiloach, Volume II",
+        )
+    ) or any(k in sefer_he for k in ("שפת אמת", "פרי צדיק", "צדקת הצדיק", "רסיסי לילה", "שפתי צדיק")):
+        return False
+    reg = get_works_registry()
+    w_ent = (
+        reg.lookup_sefaria(sref, book_he=sefer_he)
+        if not reg.is_external_ref(sref)
+        else reg.lookup_external("", sref, work_he=sefer_he)
+    )
+    if w_ent is not None:
+        eff_yr = w_ent.effective_era_year()
+        if eff_yr is not None and eff_yr > 1875:
+            return False
+    return True
+
+
 def _build_lineage_triads(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     root_streams = {"kotzk_gur_peshischa", "izhbitz_radzin_lublin", "maharal", "classic_chassidus", "kabbalah_rishonim"}
     out: list[dict[str, Any]] = []
@@ -310,6 +403,7 @@ def _build_lineage_triads(shard_docs: dict[str, dict[str, Any]]) -> list[dict[st
             _par_to_triad_node(p)
             for p in pars
             if (p.get("target_work") or {}).get("intellectual_stream") in root_streams
+            and _is_pre_avnei_nezer_ancestor_parallel(p)
         ]
         avnei = [
             _par_to_triad_node(p)
@@ -501,6 +595,20 @@ _HALACHA_CANONICAL_KEYS: frozenset[str] = frozenset(get_works_registry().get_hal
 def _is_halachic_citation(cit: dict[str, Any]) -> tuple[bool, str, str]:
     sref = (cit.get("sefaria_ref") or "").strip()
     disp = (cit.get("display_ref_he") or sref).strip()
+    if sref.startswith("External:") and (
+        cit.get("source_text_available") is False or "אבני נזר" in sref or "אבני נזר" in disp
+    ):
+        has_halachic_locus = any(
+            loc in disp or loc in sref
+            for loc in ("אורח חיים", 'או"ח', "יורה דעה", 'יו"ד', "אבן העזר", 'אה"ע', "חושן משפט", 'חו"מ', "סימן", "סי'")
+        )
+        if (
+            not has_halachic_locus
+            or "מסורת בית אבא" in disp
+            or "אבי אדמו" in disp
+            or cit.get("source_text_available") is False
+        ):
+            return False, "", ""
     cwk = canonical_work_key(disp or sref)
     if (
         sref.startswith(_HALACHA_REF_PREFIXES)
@@ -827,6 +935,11 @@ def _build_citation_expounder_graph(
                 )
             for ex in exps:
                 ex_ref = str(ex.get("sefaria_ref") or "").strip()
+                ex_note = str(ex.get("one_line_note_he") or "").strip()
+                if "Quoting Commentary" in ex_ref or (
+                    not ex_note and ex.get("relationship_tier") != "primary_expounder"
+                ):
+                    continue
                 if ex_ref and ex_ref not in ang["external_expounders"]:
                     ang["external_expounders"][ex_ref] = {
                         "sefaria_ref": ex_ref,
@@ -864,7 +977,12 @@ def _build_citation_expounder_graph(
                         continue
                     ang = entry["angles"][aid]
                     er = str(rel_ref or "").strip()
-                    if er and er not in ang["external_expounders"] and not er.startswith("sm:"):
+                    if (
+                        er
+                        and "Quoting Commentary" not in er
+                        and er not in ang["external_expounders"]
+                        and not er.startswith("sm:")
+                    ):
                         ang["external_expounders"][er] = {
                             "sefaria_ref": er,
                             "display_he": str(disp_he or er),

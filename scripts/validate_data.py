@@ -776,6 +776,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     editorial_warnings: list[str] = []
     lattice_warnings: list[str] = []
+    lattice_baseline_path = ROOT / "local_db" / "status_lattice_baseline.json"
+    enforce_lattice_ratchet = DATA_DIR.resolve() == (ROOT / "data").resolve() and lattice_baseline_path.is_file()
+    status_lattice_baseline: dict[str, set[str]] = {}
+    if enforce_lattice_ratchet:
+        lat_doc = load_json(lattice_baseline_path)
+        if isinstance(lat_doc, dict) and isinstance(lat_doc.get("entries"), dict):
+            status_lattice_baseline = {
+                str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
+            }
     errs = ValidationErrorList()
 
     schemas = {
@@ -1714,8 +1723,11 @@ def main(argv: list[str] | None = None) -> int:
                                     f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false",
                                 )
                         lattice_issues = check_status_lattice(cit, audits_by_id)
+                        allowed_lat = status_lattice_baseline.get(f"{mid}::{cid}")
                         for l_msg in lattice_issues:
-                            if args.strict_status_lattice:
+                            if args.strict_status_lattice or (
+                                enforce_lattice_ratchet and (allowed_lat is None or l_msg not in allowed_lat)
+                            ):
                                 errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
                             else:
                                 lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")

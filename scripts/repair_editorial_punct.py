@@ -40,7 +40,7 @@ import merge_extracted_citations as mec
 import rashei_tevos_resolver as rtr
 import repair_nikud_and_homographs as rnh
 import source_license_resolver as slr
-from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
 from smlib.audits_store import load_audits_doc
 from smlib.catalog import STREAM_LABELS_HE
 from smlib.citation_actions import execute_citation_action
@@ -390,6 +390,9 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                 )
                 if needs_score and (doc.get("citations") or []):
                     score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+                    if sync_shard_editorial(doc, create_if_missing=True):
+                        ch_punct = True
+                        ch_hl = ch.annotate_shard_citations(doc) or ch_hl
 
                 cand_hash = hashlib.sha1(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8")).hexdigest()
                 if (
@@ -408,7 +411,11 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                     changed_shards += 1
                     changed_shard_writes.append((sp, doc))
 
-    AdaptiveLearningStore.locked_update(None, _run_with_store)
+    eff_lp = resolve_learning_path(run_dir if run_dir is not None else ROOT, repo_root=ROOT)
+    if eff_lp is not None:
+        AdaptiveLearningStore.locked_update(eff_lp, _run_with_store)
+    else:
+        _run_with_store(AdaptiveLearningStore.load(ROOT / "local_db" / "pipeline_learning.json"))
 
     used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
     kept_audits = [

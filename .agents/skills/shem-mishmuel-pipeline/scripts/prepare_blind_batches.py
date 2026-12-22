@@ -270,7 +270,13 @@ def main() -> int:
                 auto_ok, _auto_reason = should_auto_accept(probe_cit, score_obj)
 
                 has_girsa_note = bool((cit.get("g") or cit.get("girsa_note_he") or "").strip())
-                if ov >= 0.85 and len(extract_content_words(ex)) >= 3 and auto_ok and not has_girsa_note:
+                if (
+                    ov >= 0.85
+                    and len(extract_content_words(ex)) >= 3
+                    and auto_ok
+                    and not has_girsa_note
+                    and not has_diyuk
+                ):
                     det_audits.append(
                         {
                             "audit_id": f"aud-{cid}",
@@ -331,9 +337,24 @@ def main() -> int:
                     "ngram_overlap": ov,
                     "payload_hash": p_hash,
                 }
-                grouped_by_passage[sm_win].append(
-                    {"bid": bid, "cls": "cit", "anchor": ex, "sref": cit["sefaria_ref"], "tgt_he": tgt_clean}
-                )
+                cit_blind_item: dict[str, Any] = {
+                    "bid": bid,
+                    "cls": "cit",
+                    "anchor": ex,
+                    "sref": cit["sefaria_ref"],
+                    "tgt_he": tgt_clean,
+                }
+                if (cit.get("diyuk") or "").strip():
+                    cit_blind_item["diyuk"] = str(cit["diyuk"]).strip()
+                if isinstance(cit.get("comparative_rival"), dict):
+                    comp = cit["comparative_rival"]
+                    cit_blind_item["mode"] = comp.get("mode", "comparative_witness_ab")
+                    cit_blind_item["candidate_b_ref"] = comp.get("candidate_b_ref", "")
+                    cit_blind_item["candidate_b_text"] = trim_word_boundary(
+                        clean_for_blind_llm(comp.get("candidate_b_text", ""), keep_masora), 600
+                    )
+                    cit_blind_item["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
+                grouped_by_passage[sm_win].append(cit_blind_item)
 
             # 2. Parallels (support both compact `pars` and legacy `selected_parallels`)
             raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])

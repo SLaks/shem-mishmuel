@@ -180,6 +180,7 @@
           "maxItems": 2,
           "items": { "type": "integer", "minimum": 5665, "maximum": 5687 }
         },
+        "distinct_year_count": { "type": "integer", "minimum": 1 },
         "is_calendar_bridge": { "type": "boolean" },
         "rows": {
           "type": "array",

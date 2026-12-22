@@ -31,6 +31,7 @@ __all__ = [
     "expand_search_abbreviations",
     "norm_cons",
     "norm_search_text",
+    "norm_client_query",
     "skeleton_vav_yod",
     "skeleton_word_clean",
     "strip_proclitics",
@@ -49,8 +50,10 @@ __all__ = [
     "tokenize_hebrew",
     "parse_hebrew_gematria",
     "parse_canonical_hebrew_gematria",
+    "parse_spelled_hebrew_letter_numeral",
     "int_to_hebrew_gematria",
     "is_phonologically_impossible_nikud",
+    "repair_impossible_phonological_nikud",
     "strip_spurious_leading_dagesh",
     "center_excerpt",
     "center_chiddush_excerpt",
@@ -369,6 +372,52 @@ def norm_search_text(
     if fold_finals:
         s = fold_final_letters(s)
     return s
+
+
+def norm_client_query(text: str | None) -> list[dict[str, Any]]:
+    """Tokenize a client search query preserving acronym identity (`רש\"י`) alongside expanded forms.
+
+    Never mutates `norm_search_text()` defaults; provides explicit cross-runtime parity with
+    `web/search-matcher.js` (`tokenizeClientQuery`).
+    """
+    if not text:
+        return []
+    cleaned = norm_quotes(strip_diacritics(clean_he(text)))
+    if not cleaned.strip():
+        return []
+    cm = _compiled_maps()
+    abbr_map: dict[str, str] = cm["abbr_map"]
+    piot_map: dict[str, str] = cm["piot_map"]
+    tokens: list[dict[str, Any]] = []
+    for raw_tok in cleaned.split():
+        tok = raw_tok.strip(".,;:?!()[]–—- ")
+        if not tok:
+            continue
+        has_quote = '"' in tok or "'" in tok
+        cons = norm_search_text(tok.replace('"', "").replace("'", ""), expand_abbr=False)
+        if not cons:
+            continue
+        skel = skeleton_vav_yod(cons)
+        expanded_cons = ""
+        if has_quote:
+            exp = abbr_map.get(tok) or piot_map.get(tok)
+            if not exp and len(tok) >= 4 and tok[0] in _SINGLE_PROCLITICS:
+                rest = tok[1:]
+                sub_exp = abbr_map.get(rest) or piot_map.get(rest)
+                if sub_exp:
+                    exp = f"{tok[0]}{sub_exp}"
+            if exp:
+                expanded_cons = norm_search_text(exp, expand_abbr=False)
+        tokens.append(
+            {
+                "raw": tok,
+                "is_acronym": bool('"' in tok and len(cons) >= 2),
+                "cons": cons,
+                "skel": skel,
+                "expanded_cons": expanded_cons if expanded_cons != cons else "",
+            }
+        )
+    return tokens
 
 
 def skeleton_word_clean(word: str) -> str:
@@ -957,6 +1006,43 @@ def parse_canonical_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> 
     return total
 
 
+_SPELLED_HEBREW_LETTER_NUMERALS: dict[str, int] = {
+    "אלף": 1,
+    "בית": 2,
+    "גימל": 3,
+    "דלת": 4,
+    "הא": 5,
+    "הי": 5,
+    "ואו": 6,
+    "וו": 6,
+    "זין": 7,
+    "חית": 8,
+    "טית": 9,
+    "יוד": 10,
+    "כף": 20,
+    "למד": 30,
+    "מם": 40,
+    "נון": 50,
+    "סמך": 60,
+    "עין": 70,
+    "פא": 80,
+    "פי": 80,
+    "צדי": 90,
+    "צדיק": 90,
+    "קוף": 100,
+    "ריש": 200,
+    "שין": 300,
+    "תו": 400,
+    "תיו": 400,
+}
+
+
+def parse_spelled_hebrew_letter_numeral(tok: str | None) -> int | None:
+    """Parse spelled-out Hebrew letter names used as numerals (`תהלים ל\"ו יוד` -> `10`)."""
+    s = re.sub(r"[^\u05D0-\u05EA]", "", strip_diacritics(tok or ""))
+    return _SPELLED_HEBREW_LETTER_NUMERALS.get(s)
+
+
 _INITIAL_GUTTURAL_SHVA_RE = re.compile(r"^[אהחע]\u05b0")
 _POST_SHE_HEH_SHVA_RE = re.compile(r"ש[\u05bc\u05c1]*\u05b6[\u05bc\u05c1]*ה\u05b0יו\u05bc")
 _GARBLED_PATACH_VAV_RE = re.compile(r"[א-הז-ת](?:\u05b7\u05bc|\u05bc\u05b7)ו(?=[א-הז-ת])")
@@ -965,7 +1051,26 @@ _VOWEL_BEFORE_SHURUK_VAV_RE = re.compile(
 )
 _WORD_INITIAL_NON_BGDKFT_DAGESH_RE = re.compile(r"^([אהזחטילמנסעצקש][\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc")
 _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE = re.compile(r"^(ו\u05bc[א-ת][\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc")
+_DOUBLE_INITIAL_SHVA_RE = re.compile(
+    r"^([בכלד][\u05bc\u05c1\u05c2]*)\u05b0([\u05bc\u05c1\u05c2]*[א-ת][\u05bc\u05c1\u05c2]*)\u05b0"
+)
+_QUIESCENT_YOD_DAGESH_RE = re.compile(
+    r"([א-ת][\u05b5\u05b6\u05bc\u05c1\u05c2]*י)([קכפבתגד][\u05b0-\u05bb\u05c7]*)\u05bc"
+)
+_BGDKFT = frozenset("בגדכפת")
 _GUTTURALS = frozenset("אהחער")
+
+
+def _split_pointed_clusters(token: str) -> list[tuple[str, str]]:
+    clusters: list[tuple[str, str]] = []
+    for ch in token:
+        if "\u0591" <= ch <= "\u05c7" and ch not in ("\u05be", "\u05c0", "\u05c3", "\u05c6"):
+            if clusters:
+                b, mk = clusters[-1]
+                clusters[-1] = (b, mk + ch)
+        else:
+            clusters.append((ch, ""))
+    return clusters
 
 
 def strip_spurious_leading_dagesh(pointed: str) -> str:
@@ -979,6 +1084,50 @@ def strip_spurious_leading_dagesh(pointed: str) -> str:
     if m_vav:
         return m_vav.group(1) + pointed[m_vav.end() :]
     return pointed
+
+
+def repair_impossible_phonological_nikud(pointed: str) -> str:
+    """Deterministically repair universal consonant-preserving phonological defects on a single token.
+
+    1. `double_initial_shva` (`צרור שוואים בראש מילה`): proclitic `ב/כ/ל/ד` with shva directly before
+       another shva-carrying consonant (`דְּלְשָׁנָה` -> `דִּלְשָׁנָה`, `דְּפְּתִילוֹת` -> `דִּפְתִילוֹת`,
+       `דְּכְּתִיב` -> `דִּכְתִיב`), lowering the first shva to chirik (`\u05b4`) and dropping spurious
+       kal dagesh (`\u05bc`) on a post-vocalic begadkefat second consonant.
+    2. `dagesh_after_quiescent_yod`: impossible dagesh chazak immediately after an unpointed mater-lectionis
+       `י` following segol/tzere (`הֶיקֵּשׁ` -> `הֶיקֵשׁ`, `מֵהֶיקֵּשׁ` -> `מֵהֶיקֵשׁ`).
+    3. `strip_spurious_leading_dagesh`.
+    """
+    if not pointed:
+        return pointed
+    cls = _split_pointed_clusters(pointed)
+    heb_indices = [idx for idx, (b, _m) in enumerate(cls) if "\u05d0" <= b <= "\u05ea"]
+    cons = "".join(cls[idx][0] for idx in heb_indices)
+    changed = False
+    if len(heb_indices) >= 3 and not cons.startswith(("שתי", "שתים")):
+        i0, i1 = heb_indices[0], heb_indices[1]
+        b0, m0 = cls[i0]
+        b1, m1 = cls[i1]
+        if b0 in ("ב", "כ", "ל", "ד") and "\u05b0" in m0 and "\u05b0" in m1:
+            new_m0 = m0.replace("\u05b0", "\u05b4")
+            new_m1 = m1.replace("\u05bc", "") if b1 in _BGDKFT else m1
+            if b1 == "י":
+                new_m1 = new_m1.replace("\u05b0", "")
+            cls[i0] = (b0, new_m0)
+            cls[i1] = (b1, new_m1)
+            changed = True
+    for pos_h in range(1, len(heb_indices) - 1):
+        iprev = heb_indices[pos_h - 1]
+        iyod = heb_indices[pos_h]
+        inext = heb_indices[pos_h + 1]
+        _bp, mp = cls[iprev]
+        by, my = cls[iyod]
+        bn, mn = cls[inext]
+        if by == "י" and my == "" and ("\u05b5" in mp or "\u05b6" in mp) and "\u05bc" in mn:
+            cls[inext] = (bn, mn.replace("\u05bc", ""))
+            changed = True
+    rebuilt = "".join(b + mk for b, mk in cls) if changed else pointed
+    repaired = strip_spurious_leading_dagesh(rebuilt)
+    return repaired if strip_diacritics(repaired) == strip_diacritics(pointed) else pointed
 
 
 def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str | None:
@@ -1017,6 +1166,11 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "word_initial_non_bgdkft_dagesh"
     if _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.search(core):
         return "dagesh_after_initial_shuruk_vav"
+    cons_core = strip_diacritics(core)
+    if _DOUBLE_INITIAL_SHVA_RE.search(core) and not cons_core.startswith(("שתי", "שתים")):
+        return "double_initial_shva"
+    if _QUIESCENT_YOD_DAGESH_RE.search(core):
+        return "dagesh_after_quiescent_yod"
     return None
 
 

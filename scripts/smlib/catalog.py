@@ -892,6 +892,12 @@ _SECTION_SORT_ORDINALS: dict[str, int] = _build_section_sort_ordinals()
 _SUBPART_STRIP_LOC_RE = re.compile(r"\s+\d+[ab]?(?:[:.\-–]\d+[ab]?)*$")
 
 _CANONICAL_LOCUS_PREFIX_REPLS: tuple[tuple[str, str], ...] = (
+    ("1 Samuel ", "I Samuel "),
+    ("2 Samuel ", "II Samuel "),
+    ("1 Kings ", "I Kings "),
+    ("2 Kings ", "II Kings "),
+    ("1 Chronicles ", "I Chronicles "),
+    ("2 Chronicles ", "II Chronicles "),
     ("Bereishit Rabbah ", "Bereshit Rabbah "),
     ("Shulchan Aruch, ", "Shulchan Arukh, "),
     ("Bach, Orach Chaim ", "Bach, Orach Chayim "),

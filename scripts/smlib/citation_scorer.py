@@ -544,10 +544,11 @@ class CitationCorpusContext:
 
             cols_info = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
             has_chron = "chronology_tier" in cols_info and "era_year" in cols_info
+            cons_expr = "he_consonants" if "he_consonants" in cols_info else "''"
             sel_cols = (
-                "sefaria_ref, category, he_text, he_consonants, he_ref, chronology_tier, era_year"
+                f"sefaria_ref, category, he_text, {cons_expr}, he_ref, chronology_tier, era_year"
                 if has_chron
-                else "sefaria_ref, category, he_text, he_consonants, he_ref, NULL, NULL"
+                else f"sefaria_ref, category, he_text, {cons_expr}, he_ref, NULL, NULL"
             )
             if needed_refs:
                 reg = get_works_registry()
@@ -611,7 +612,7 @@ class CitationCorpusContext:
                     if parsha and ch2 is not None and ch2 > zohar_max.get(parsha, 0):
                         zohar_max[parsha] = ch2
 
-            if not loaded_idf:
+            if not loaded_idf and "he_consonants" in cols_info:
                 df_counter: Counter[str] = Counter()
                 for (he_cons,) in conn.execute("SELECT he_consonants FROM segments WHERE he_consonants IS NOT NULL"):
                     seen_stems: set[str] = set()

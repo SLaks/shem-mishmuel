@@ -1096,6 +1096,19 @@ def build_collective_motifs_index(
     eff_sqlite = DEFAULT_SQLITE_PATH if sqlite_path is None else sqlite_path
     eff_registry = DEFAULT_REGISTRY_PATH if registry_path is None else registry_path
     eff_out = DEFAULT_MOTIFS_INDEX_PATH if out_path is None else out_path
+    prev_witness_by_ref: dict[tuple[str, str], dict[str, Any]] = {}
+    if eff_out is not None and eff_out.exists():
+        try:
+            prev_doc = json.loads(eff_out.read_text(encoding="utf-8"))
+            for pm in prev_doc.get("motifs") or []:
+                pmid = str(pm.get("motif_id") or "")
+                for pw in pm.get("witnesses") or []:
+                    pref = str(pw.get("sefaria_ref") or "").strip()
+                    if pmid and pref and pw.get("canonical_excerpt_he"):
+                        prev_witness_by_ref[(pmid, pref)] = pw
+                        prev_witness_by_ref.setdefault(("*", pref), pw)
+        except (OSError, json.JSONDecodeError):
+            pass
     reg_doc = load_motif_registry(eff_registry)
     reg_motifs = reg_doc.get("motifs") or {}
     cue_pattern = compile_vague_cue_pattern(store)
@@ -1221,11 +1234,18 @@ def build_collective_motifs_index(
                     continue
                 seen_refs.add(w_ref)
                 raw_txt, w_work_he, w_yr, w_stream = _lookup_sqlite_excerpt(cur, w_ref)
+                prev_w = prev_witness_by_ref.get((motif_id, w_ref)) or prev_witness_by_ref.get(("*", w_ref)) or {}
                 disp_he = str(cw.get("display_ref_he") or w_ref)
                 if not w_work_he:
-                    w_work_he = disp_he.split(",")[0].strip() or w_ref
-                excerpt_he = _center_witness_excerpt(raw_txt, query_anchor, 460) if raw_txt else ""
-                prov = str(cw.get("source_provider") or extract_provider_from_ref(w_ref))
+                    w_work_he = str(prev_w.get("work_he") or disp_he.split(",")[0].strip() or w_ref)
+                excerpt_he = (
+                    _center_witness_excerpt(raw_txt, query_anchor, 460)
+                    if raw_txt
+                    else str(cw.get("canonical_excerpt_he") or prev_w.get("canonical_excerpt_he") or "")
+                )
+                prov = str(
+                    cw.get("source_provider") or prev_w.get("source_provider") or extract_provider_from_ref(w_ref)
+                )
 
                 w_entry: dict[str, Any] = {
                     "sefaria_ref": w_ref,

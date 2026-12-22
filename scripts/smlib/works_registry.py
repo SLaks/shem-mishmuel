@@ -178,6 +178,12 @@ class WorkEntry:
         # post-1926 (e.g., Derekh HaMelekh, Esh Kodesh, Ohr LaYesharim, Sichot Avodat Levi) are excluded.
         return min(years) > cutoff_year
 
+    def effective_era_year(self, cutoff_year: int = 1926) -> int | None:
+        if self.published_year is not None and self.published_year <= cutoff_year:
+            if self.author_death_year is None or self.author_death_year > cutoff_year:
+                return self.published_year
+        return self.author_death_year if self.author_death_year is not None else self.published_year
+
     def is_circular(self) -> bool:
         return self.reliability == "circular"
 
@@ -901,7 +907,7 @@ class WorksRegistry:
             if w.is_umbrella or w.chronology_tier is None:
                 continue
             if pref not in rows:
-                rows[pref] = (w.chronology_tier, w.author_death_year)
+                rows[pref] = (w.chronology_tier, w.effective_era_year())
         ordered = sorted(rows.items(), key=lambda kv: (-len(kv[0]), kv[0]))
         return [(p, t, d) for p, (t, d) in ordered]
 

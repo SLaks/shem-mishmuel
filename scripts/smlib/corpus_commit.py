@@ -367,7 +367,7 @@ def rebuild_sources_index(
                 "sefaria_url": s_url,
                 "display_ref_he": disp_he,
                 "sort_key": compute_sort_key(s_ref),
-                "canonical_snippet_he": trim_word_boundary(snippet_he, 180),
+                "canonical_snippet_he": snippet_he,
                 "appearances": [],
             }
             if source_provider and source_provider != "unavailable":
@@ -381,7 +381,9 @@ def rebuild_sources_index(
             if source_version_title:
                 loc_obj["source_version_title"] = source_version_title
             loc_dict[s_ref] = loc_obj
-        loc_dict[s_ref]["appearances"].append(appearance)
+        ref_id_val = appearance.get("ref_id")
+        if not ref_id_val or not any(a.get("ref_id") == ref_id_val for a in loc_dict[s_ref]["appearances"]):
+            loc_dict[s_ref]["appearances"].append(appearance)
 
     for mid, doc in sorted(shard_docs.items()):
         sec_id = doc["section_id"]
@@ -433,12 +435,29 @@ def rebuild_sources_index(
                 appearance_obj["angle_id"] = str(cit["angle_id"])
             if cit.get("angle_label_he"):
                 appearance_obj["angle_label_he"] = str(cit["angle_label_he"])
+            raw_exc = str(cit.get("canonical_excerpt_he") or "")
+            q_spans = cit.get("quote_spans")
+            q_anchor_pos = (
+                int(q_spans[0][0])
+                if isinstance(q_spans, list) and q_spans and isinstance(q_spans[0], list) and len(q_spans[0]) >= 1
+                else None
+            )
+            cit_snip = (
+                center_excerpt(
+                    raw_exc,
+                    str((cit.get("source_anchor") or {}).get("exact_text") or ""),
+                    max_len=180,
+                    anchor_char_pos=q_anchor_pos,
+                )
+                if len(raw_exc) > 180
+                else trim_word_boundary(raw_exc, 180)
+            )
             _add_locus(
                 bk_key,
                 s_ref,
                 cit["sefaria_url"],
                 cit_disp,
-                cit["canonical_excerpt_he"],
+                cit_snip,
                 appearance_obj,
                 source_provider=cit.get("source_provider"),
                 source_url=cit.get("source_url"),
@@ -454,8 +473,12 @@ def rebuild_sources_index(
                 bk_key,
                 s_ref,
                 par.get("sefaria_url", ""),
-                resolve_he_ref_fn(s_ref, par.get("display_ref_he", "")),
-                par["target_excerpt_he"],
+                (
+                    par["display_ref_he"]
+                    if is_curated_composite_fn(s_ref, par.get("display_ref_he", ""))
+                    else resolve_he_ref_fn(s_ref, par.get("display_ref_he", ""))
+                ),
+                trim_word_boundary(str(par.get("target_excerpt_he") or ""), 180),
                 {
                     "maamar_id": mid,
                     "seg_index": par["seg_index"],
@@ -2530,6 +2553,10 @@ def rebuild_and_commit_corpus_indexes(
         eps["audits_global"] = "data/audits/global.json"
 
     graph_doc: dict[str, Any] | None = None
+    if build_graph_fn is None and graph_path.exists():
+        import build_beit_midrash_graph as _bbmg
+
+        build_graph_fn = _bbmg.build_graph
     if build_graph_fn is not None:
         g_params = inspect.signature(build_graph_fn).parameters
         g_kwargs: dict[str, Any] = {}
