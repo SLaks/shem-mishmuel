@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Curated user-facing term-gloss trims (removing overlapping RT tokens) and obvious-gloss drops preserved across shard re-compiles.",
+  "trims": [
+    {
+      "maamar_id": "chanukah-5680-08",
+      "seg_index": 9,
+      "old_phrase_he": "כ\"ש אנן דישראל בהדן",
+      "new_phrase_he": "אנן דישראל בהדן",
+      "new_gloss_he": "אנו שישראל עמנו ובזכותם אנו שולטים"
+    },
+    {
+      "maamar_id": "vayeshev-5671-04",
+      "seg_index": 1,
+      "old_phrase_he": "ש\"מ לדידי קיימא שעתא",
+      "new_phrase_he": "לדידי קיימא שעתא",
+      "new_gloss_he": "עבורי עומדת השעה וההזדמנות למצוה"
+    },
+    {
+      "maamar_id": "vayeshev-5675-08",
+      "seg_index": 5,
+      "old_phrase_he": "נולד ביה\"ש לימהלי' ממ\"נ",
+      "new_phrase_he": "לימהלי'",
+      "new_gloss_he": "שנמול אותו (לשון ארמית)"
+    },
+    {
+      "maamar_id": "vayeshev-5677-02",
+      "seg_index": 3,
+      "old_phrase_he": "י\"ב גבולי אלכסון",
+      "new_phrase_he": "גבולי אלכסון",
+      "new_gloss_he": "מושג קבלי מספר יצירה: שנים עשר קצוות המרחב הכוללים את הבריאה"
+    }
+  ],
+  "obvious_drops": [
+    {
+      "maamar_id": "chanukah-5671-03",
+      "seg_index": 1,
+      "phrase_he": "הוא רשות"
+    },
+    {
+      "maamar_id": "chanukah-5671-05",
+      "seg_index": 1,
+      "phrase_he": "מקו הימין"
+    },
+    {
+      "maamar_id": "chanukah-5671-05",
+      "seg_index": 1,
+      "phrase_he": "שמאל דוחה"
+    },
+    {
+      "maamar_id": "chanukah-5671-06",
+      "seg_index": 1,
+      "phrase_he": "להסיר המסכים"
+    },
+    {
+      "maamar_id": "chanukah-5672-03",
+      "seg_index": 4,
+      "phrase_he": "למעלה מכל הפכים"
+    },
+    {
+      "maamar_id": "chanukah-5672-04",
+      "seg_index": 4,
+      "phrase_he": "קאי לפניו ולאחריו"
+    },
+    {
+      "maamar_id": "chanukah-5672-04",
+      "seg_index": 5,
+      "phrase_he": "דלא שכיח"
+    },
+    {
+      "maamar_id": "chanukah-5672-05",
+      "seg_index": 3,
+      "phrase_he": "תמים דעות"
+    },
+    {
+      "maamar_id": "chanukah-5672-07",
+      "seg_index": 2,
+      "phrase_he": "שבכלל דבריו דבריכם"
+    },
+    {
+      "maamar_id": "chanukah-5672-07",
+      "seg_index": 3,
+      "phrase_he": "איש שעיר"
+    },
+    {
+      "maamar_id": "chanukah-5672-07",
+      "seg_index": 5,
+      "phrase_he": "הלעיטני נא"
+    },
+    {
+      "maamar_id": "chanukah-5672-08",
+      "seg_index": 3,
+      "phrase_he": "מאין תמצא"
+    },
+    {
+      "maamar_id": "chanukah-5672-08",
+      "seg_index": 3,
+      "phrase_he": "תעלומות חכמה"
+    },
+    {
+      "maamar_id": "chanukah-5673-01",
+      "seg_index": 2,
+      "phrase_he": "ישראל עלו במחשבה"
+    },
+    {
+      "maamar_id": "chanukah-5673-01",
+      "seg_index": 2,
+      "phrase_he": "שתוק כך עלה במחשבה לפני"
+    },
+    {
+      "maamar_id": "chanukah-5673-01",
+      "seg_index": 4,
+      "phrase_he": "ונטמתם בם"
+    },
+    {
+      "maamar_id": "chanukah-5673-01",
+      "seg_index": 4,
+      "phrase_he": "תוכו רצוף אהבה"
+    },
+    {
+      "maamar_id": "chanukah-5673-02",
+      "seg_index": 2,
+      "phrase_he": "גחלת הישראל"
+    },
+    {
+      "maamar_id": "chanukah-5673-02",
+      "seg_index": 3,
+      "phrase_he": "מלך זקן וכסיל"
+    },
+    {
+      "maamar_id": "chanukah-5673-06",
+      "seg_index": 2,
+      "phrase_he": "סר צלם מעליהם"
+    },
+    {
+      "maamar_id": "chanukah-5674-03",
+      "seg_index": 2,
+      "phrase_he": "ונטמתם בם"
+    },
+    {
+      "maamar_id": "chanukah-5674-04",
+      "seg_index": 5,
+      "phrase_he": "קדשים קלים"
+    },
+    {
+      "maamar_id": "chanukah-5674-04",
+      "seg_index": 6,
+      "phrase_he": "שמא יטה"
+    },
+    {
+      "maamar_id": "chanukah-5674-04",
+      "seg_index": 7,
+      "phrase_he": "אש היסודי"
+    },
+    {
+      "maamar_id": "chanukah-5674-05",
+      "seg_index": 2,
+      "phrase_he": "סיבוב הגלגלים"
+    },
+    {
+      "maamar_id": "chanukah-5674-09",
+      "seg_index": 2,
+      "phrase_he": "את כל הפכים"
+    },
+    {
+      "maamar_id": "chanukah-5674-09",
+      "seg_index": 2,
+      "phrase_he": "משמרת למשמרת"
+    },
+    {
+      "maamar_id": "chanukah-5676-05",
+      "seg_index": 2,
+      "phrase_he": "ומר אמר חדא ומר אמר חדא ולא פליגי"
+    },
+    {
+      "maamar_id": "chanukah-5676-05",
+      "seg_index": 2,
+      "phrase_he": "צדיק יסוד עולם"
+    },
+    {
+      "maamar_id": "chanukah-5677-04",
+      "seg_index": 4,
+      "phrase_he": "למרקו ולצחצחו"
+    },
+    {
+      "maamar_id": "chanukah-5677-05",
+      "seg_index": 1,
+      "phrase_he": "פושטת צורה ולובשת צורה"
+    },
+    {
+      "maamar_id": "chanukah-5677-07",
+      "seg_index": 2,
+      "phrase_he": "הדלקה עושה מצוה"
+    },
+    {
+      "maamar_id": "chanukah-5677-07",
+      "seg_index": 3,
+      "phrase_he": "לבושי האדם"
+    },
+    {
+      "maamar_id": "chanukah-5678-01",
+      "seg_index": 2,
+      "phrase_he": "דמפרסים ניסא"
+    },
+    {
+      "maamar_id": "chanukah-5678-05",
+      "seg_index": 5,
+      "phrase_he": "מחייבי המציאות"
+    },
+    {
+      "maamar_id": "chanukah-5679-04",
+      "seg_index": 4,
+      "phrase_he": "קליפה רעה"
+    },
+    {
+      "maamar_id": "chanukah-5679-07",
+      "seg_index": 4,
+      "phrase_he": "מוח החכמה"
+    },
+    {
+      "maamar_id": "chanukah-5680-04",
+      "seg_index": 4,
+      "phrase_he": "קליפת שכחה"
+    },
+    {
+      "maamar_id": "chanukah-5680-04",
+      "seg_index": 8,
+      "phrase_he": "עוטה אור כשלמה"
+    },
+    {
+      "maamar_id": "chanukah-5680-06",
+      "seg_index": 3,
+      "phrase_he": "מלך זקן וכסיל"
+    },
+    {
+      "maamar_id": "chanukah-5680-06",
+      "seg_index": 4,
+      "phrase_he": "עון רבה"
+    },
+    {
+      "maamar_id": "chanukah-5680-07",
+      "seg_index": 6,
+      "phrase_he": "רמה קרני"
+    },
+    {
+      "maamar_id": "chanukah-5680-10",
+      "seg_index": 4,
+      "phrase_he": "פושט טלפיו"
+    },
+    {
+      "maamar_id": "chanukah-5680-10",
+      "seg_index": 4,
+      "phrase_he": "שמאל דוחה"
+    },
+    {
+      "maamar_id": "chanukah-5681-01",
+      "seg_index": 2,
+      "phrase_he": "רגלי תרתי משמע"
+    },
+    {
+      "maamar_id": "chanukah-5681-02",
+      "seg_index": 3,
+      "phrase_he": "פלא עליון"
+    },
+    {
+      "maamar_id": "chanukah-5681-02",
+      "seg_index": 4,
+      "phrase_he": "מעלין בקודש"
+    },
+    {
+      "maamar_id": "chanukah-5681-03",
+      "seg_index": 2,
+      "phrase_he": "אין מעבירין על האוכלין"
+    },
+    {
+      "maamar_id": "chanukah-5681-03",
+      "seg_index": 2,
+      "phrase_he": "שתוק כך עלה במחשבה לפני"
+    },
+    {
+      "maamar_id": "chanukah-5681-03",
+      "seg_index": 3,
+      "phrase_he": "רביעית דם"
+    },
+    {
+      "maamar_id": "chanukah-5681-07",
+      "seg_index": 2,
+      "phrase_he": "לפני ולפנים"
+    },
+    {
+      "maamar_id": "chanukah-5681-09",
+      "seg_index": 1,
+      "phrase_he": "לשון ביקור"
+    },
+    {
+      "maamar_id": "chanukah-5681-09",
+      "seg_index": 2,
+      "phrase_he": "מצות אנשים מלומדה"
+    },
+    {
+      "maamar_id": "chanukah-5681-09",
+      "seg_index": 3,
+      "phrase_he": "ונקוטתם בפניכם"
+    },
+    {
+      "maamar_id": "chanukah-5681-10",
+      "seg_index": 3,
+      "phrase_he": "חטאו בגלגל העין"
+    },
+    {
+      "maamar_id": "chanukah-5681-11",
+      "seg_index": 3,
+      "phrase_he": "תקופת תמוז"
+    },
+    {
+      "maamar_id": "chanukah-5681-11",
+      "seg_index": 4,
+      "phrase_he": "בהיר הוא בשחקים"
+    },
+    {
+      "maamar_id": "chanukah-5681-13",
+      "seg_index": 1,
+      "phrase_he": "הכלב והגדי שקפצו מראש הגג"
+    },
+    {
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 2,
+      "phrase_he": "נפשי כגמול עלי אמו"
+    },
+    {
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 3,
+      "phrase_he": "מהות החסיד"
+    },
+    {
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 5,
+      "phrase_he": "הוי עז כנמר"
+    },
+    {
+      "maamar_id": "chanukah-5683-03",
+      "seg_index": 2,
+      "phrase_he": "כמה לך בשרי"
+    },
+    {
+      "maamar_id": "chanukah-5683-05",
+      "seg_index": 2,
+      "phrase_he": "דרך ביאתך"
+    },
+    {
+      "maamar_id": "chanukah-5683-05",
+      "seg_index": 3,
+      "phrase_he": "האדם עולם קטן"
+    },
+    {
+      "maamar_id": "chanukah-5683-05",
+      "seg_index": 3,
+      "phrase_he": "העלות לשורשו"
+    },
+    {
+      "maamar_id": "chanukah-5683-06",
+      "seg_index": 2,
+      "phrase_he": "ראש לאבות נזיקין"
+    },
+    {
+      "maamar_id": "chanukah-5683-06",
+      "seg_index": 5,
+      "phrase_he": "שומר הברית"
+    },
+    {
+      "maamar_id": "chanukah-5683-07",
+      "seg_index": 2,
+      "phrase_he": "לא ללמד על עצמו יצא אלא ללמד על הכלל כולו"
+    },
+    {
+      "maamar_id": "chanukah-5684-01",
+      "seg_index": 3,
+      "phrase_he": "קבל עם"
+    },
+    {
+      "maamar_id": "chanukah-5684-02",
+      "seg_index": 2,
+      "phrase_he": "נפשי יצאה בדברו"
+    },
+    {
+      "maamar_id": "chanukah-5684-02",
+      "seg_index": 6,
+      "phrase_he": "שלך לעולם קיימת"
+    },
+    {
+      "maamar_id": "chanukah-5684-02",
+      "seg_index": 7,
+      "phrase_he": "להארה למעלה מהשכל"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 1,
+      "phrase_he": "דקאי על מלחמת החשמונאים"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 2,
+      "phrase_he": "אש בלי להבה"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 3,
+      "phrase_he": "מקדשין עצמן במותר להם"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 4,
+      "phrase_he": "כי אם זכרתני אתך"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 5,
+      "phrase_he": "חצר, היכל, בית"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 5,
+      "phrase_he": "קשת גבורים חתים"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 6,
+      "phrase_he": "נושאים פנים בתורה"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 6,
+      "phrase_he": "עד כזית עד כביצה"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 7,
+      "phrase_he": "תנו ימים כנגד ימים"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 8,
+      "phrase_he": "להעבירם מחקי רצונך"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 9,
+      "phrase_he": "בחרבי ובקשתי"
+    },
+    {
+      "maamar_id": "chanukah-5684-03",
+      "seg_index": 9,
+      "phrase_he": "צדיק יסוד עולם"
+    },
+    {
+      "maamar_id": "vayeshev-5671-03",
+      "seg_index": 1,
+      "phrase_he": "מדת יסוד"
+    },
+    {
+      "maamar_id": "vayeshev-5671-05",
+      "seg_index": 1,
+      "phrase_he": "לסמוך הכר להכר"
+    },
+    {
+      "maamar_id": "vayeshev-5671-06",
+      "seg_index": 1,
+      "phrase_he": "נמתקה האהבה בשורשה"
+    },
+    {
+      "maamar_id": "vayeshev-5672-01",
+      "seg_index": 7,
+      "phrase_he": "קבע תחומין"
+    },
+    {
+      "maamar_id": "vayeshev-5672-01",
+      "seg_index": 7,
+      "phrase_he": "שתי שלחנות"
+    },
+    {
+      "maamar_id": "vayeshev-5672-03",
+      "seg_index": 1,
+      "phrase_he": "נוגעין בדבר"
+    },
+    {
+      "maamar_id": "vayeshev-5672-05",
+      "seg_index": 1,
+      "phrase_he": "לסמוך ירידה לירידה"
+    },
+    {
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 4,
+      "phrase_he": "האלקים אנה לידו"
+    },
+    {
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 5,
+      "phrase_he": "שמץ ונדנוד חטא"
+    },
+    {
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 6,
+      "phrase_he": "נורא עלילה"
+    },
+    {
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 7,
+      "phrase_he": "מר אמר חדא ומר אמר חדא ולא פליגי"
+    },
+    {
+      "maamar_id": "vayeshev-5673-04",
+      "seg_index": 1,
+      "phrase_he": "הגעלה וליבון"
+    },
+    {
+      "maamar_id": "vayeshev-5675-03",
+      "seg_index": 1,
+      "phrase_he": "רביעית דם"
+    },
+    {
+      "maamar_id": "vayeshev-5675-08",
+      "seg_index": 4,
+      "phrase_he": "ערלות שלא בזמנה"
+    },
+    {
+      "maamar_id": "vayeshev-5675-10",
+      "seg_index": 1,
+      "phrase_he": "עומר לגלגולת"
+    },
+    {
+      "maamar_id": "vayeshev-5675-11",
+      "seg_index": 1,
+      "phrase_he": "הג-מל"
+    },
+    {
+      "maamar_id": "vayeshev-5675-11",
+      "seg_index": 1,
+      "phrase_he": "ויום השלישי דשכם"
+    },
+    {
+      "maamar_id": "vayeshev-5676-01",
+      "seg_index": 6,
+      "phrase_he": "המגולגלין"
+    },
+    {
+      "maamar_id": "vayeshev-5677-01",
+      "seg_index": 5,
+      "phrase_he": "קני וקניזי וקדמוני"
+    },
+    {
+      "maamar_id": "vayeshev-5677-01",
+      "seg_index": 9,
+      "phrase_he": "לבו חלל בקרבי"
+    },
+    {
+      "maamar_id": "vayeshev-5677-01",
+      "seg_index": 11,
+      "phrase_he": "מקנה דבר שלא בא לעולם"
+    },
+    {
+      "maamar_id": "vayeshev-5677-01",
+      "seg_index": 13,
+      "phrase_he": "לטובתינו נשברה רגל פרתינו"
+    },
+    {
+      "maamar_id": "vayeshev-5677-02",
+      "seg_index": 2,
+      "phrase_he": "יסוד עולם"
+    },
+    {
+      "maamar_id": "vayeshev-5677-02",
+      "seg_index": 5,
+      "phrase_he": "פרי מהירות חרטה"
+    },
+    {
+      "maamar_id": "vayeshev-5677-02",
+      "seg_index": 6,
+      "phrase_he": "שאור שבעיסה"
+    },
+    {
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 7,
+      "phrase_he": "קרוץ מחומר"
+    },
+    {
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 11,
+      "phrase_he": "פועל יכול לחזור בו אפי' בחצי היום"
+    },
+    {
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 12,
+      "phrase_he": "צדיק יסוד עולם"
+    },
+    {
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 13,
+      "phrase_he": "דאית דין ואית דיין"
+    },
+    {
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 18,
+      "phrase_he": "גזירת תשלומין"
+    },
+    {
+      "maamar_id": "vayeshev-5678-02",
+      "seg_index": 3,
+      "phrase_he": "קליפת אדום"
+    },
+    {
+      "maamar_id": "vayeshev-5678-03",
+      "seg_index": 2,
+      "phrase_he": "שלום דקליפה"
+    },
+    {
+      "maamar_id": "vayeshev-5678-03",
+      "seg_index": 3,
+      "phrase_he": "גרם מיתה"
+    },
+    {
+      "maamar_id": "vayeshev-5678-04",
+      "seg_index": 2,
+      "phrase_he": "עבירה לשמה"
+    },
+    {
+      "maamar_id": "vayeshev-5678-04",
+      "seg_index": 3,
+      "phrase_he": "עירוב הכוונה"
+    },
+    {
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 4,
+      "phrase_he": "כלול הוה"
+    },
+    {
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 5,
+      "phrase_he": "הממוצע בן גוף לנפש"
+    },
+    {
+      "maamar_id": "vayeshev-5679-02",
+      "seg_index": 2,
+      "phrase_he": "טביעת עין הרוחני"
+    },
+    {
+      "maamar_id": "vayeshev-5679-03",
+      "seg_index": 2,
+      "phrase_he": "אנה לידו"
+    },
+    {
+      "maamar_id": "vayeshev-5679-07",
+      "seg_index": 1,
+      "phrase_he": "מגרה בך את הדוב"
+    },
+    {
+      "maamar_id": "vayeshev-5679-07",
+      "seg_index": 2,
+      "phrase_he": "מגופה של שררה"
+    },
+    {
+      "maamar_id": "vayeshev-5679-07",
+      "seg_index": 2,
+      "phrase_he": "סיפוק בידו"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 3,
+      "phrase_he": "האלקים אנה לידו"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 4,
+      "phrase_he": "צדיק יסוד עולם"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 6,
+      "phrase_he": "אנשי צורה ושכליים"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 7,
+      "phrase_he": "מדת צדיק"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 8,
+      "phrase_he": "יישירם"
+    },
+    {
+      "maamar_id": "vayeshev-5680-01",
+      "seg_index": 10,
+      "phrase_he": "לרוח ממללא"
+    },
+    {
+      "maamar_id": "vayeshev-5681-01",
+      "seg_index": 4,
+      "phrase_he": "גדר האדם"
+    },
+    {
+      "maamar_id": "vayeshev-5681-01",
+      "seg_index": 5,
+      "phrase_he": "הגדול לפי גדלו והקטן לפי קטנו"
+    },
+    {
+      "maamar_id": "vayeshev-5681-01",
+      "seg_index": 10,
+      "phrase_he": "מעולם היחוד"
+    },
+    {
+      "maamar_id": "vayeshev-5683-01",
+      "seg_index": 6,
+      "phrase_he": "יעקב שלימא"
+    },
+    {
+      "maamar_id": "vayeshev-5683-02",
+      "seg_index": 2,
+      "phrase_he": "אין הראש בכלל הפשט שכבר הותז בשחיטה"
+    }
+  ]
+}
