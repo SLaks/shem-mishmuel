@@ -64,6 +64,7 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
    - **Full E2E Before Commit (BLOCKING on UI/label/layout changes)**: Whenever a diff modifies `web/`, `index.html`, `public/`, `vite.config.js`, or shared `tests/ui/` helpers (especially `TopBar.tsx`, `strings.ts`, `styles.css`, number/label formatting, or collapsed/expanded defaults), search `tests/ui/*.spec.js` for affected accessible names/selectors (e.g. `toLocaleString("en-US")` changes breaking regexes) and confirm the author ran the **full** `npx playwright test` suite—not only the spec they edited.
    - Flag brittle CSS/XPath Playwright locators where `getByRole`/`getByLabel` applies, and block hardcoded `page.waitForTimeout()` calls.
+   - **BLOCK** hardcoded `?footnote=N` indices, `citation_id` strings, or Hebrew `display_ref_he` / `display_he` labels in new or edited `tests/ui/*.spec.js` assertions when they can be derived dynamically from `loadMaamar(...)` (prevents breakage when corpus imports re-order or add citations).
    - `docs/engineering-fixes/` updated when adding/extending a subsystem, `uv run python scripts/verify_docs.py` passes, and code/docs commits contain zero `data/` diffs.
 
 ## Required Output Format
