@@ -1,7 +1,7 @@
 # 08 — Stateless `blind-mashgiach`, Negative Canary Decoys & Verdict Delta Reuse
 
 - **Category**: Citation Extraction, Vague Attribution & Stateless Blind Verification
-- **Key Files**: [prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py), [prepare_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/scripts/prepare_blind_batches.py), [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py), [verify_stage_outputs.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py), [citation_completeness_key.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/local_db/citation_completeness_key.json)
+- **Key Files**: [prepare_citation_blind_batches.py](../../scripts/prepare_citation_blind_batches.py), [prepare_blind_batches.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/prepare_blind_batches.py), [merge_extracted_citations.py](../../scripts/merge_extracted_citations.py), [verify_stage_outputs.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py), [citation_completeness_key.json](../../local_db/citation_completeness_key.json)
 - **Primary Commits**: `12d8157`, `3a77d9a`, `92fcd94`, `72a4388`
 
 ---
@@ -26,7 +26,7 @@ Asking the same agent that proposes a citation or Chassidic parallel to verify i
 
 ### The Clever Fix
 
-1. **Strict Context-Isolation Protocol** ([prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py), [DESIGN.md](../DESIGN.md)):
+1. **Strict Context-Isolation Protocol** ([prepare_citation_blind_batches.py](../../scripts/prepare_citation_blind_batches.py), [DESIGN.md](../DESIGN.md)):
    - `shem-author`'s rationales, internal IDs, and `g` (*girsa*) hints are stripped completely before creating `blind_XX.json`.
    - `blind-mashgiach` receives only `sm_he` (raw passage window `[-200..+220]` chars snapped to whitespace), `anchor`, `sref`, `tgt_he` (from local SQLite with *nikud*/*taamim* stripped unless `נקוד`/`שלשלת`/`טעם` is discussed), and an optional bare `diyuk` word.
    - Prompts strictly forbid reading `blind_internal_key.json`, `resolved_citations.json`, `extracted/`, or `data/`, or calling `search_web`.
@@ -42,10 +42,10 @@ Asking the same agent that proposes a citation or Chassidic parallel to verify i
 
 ### Key Scripts, Functions & Data Artifacts
 
-- [scripts/prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py) — Deterministic exact bypass + Canary injector + SHA-256 `input_payload_sha256` key builder.
-- [scripts/merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py) — `< 3%` Canary gate, verdict compiler, and immutable receipt builder.
-- [data/audits/index.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/index.json) — Section-sharded permanent audit index (`chanukah.json`, `vayeshev.json`, `global.json`, originally `3,820` receipts from the monolithic store) linking every shard connection to its SHA-256 blind input hash and independent verifier claims.
-- [local_db/citation_completeness_key.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/local_db/citation_completeness_key.json) — Tracked key for `cit_comp_verdicts_*.json` (`blind_acc=1444`, `blind_girsa=503`, `blind_rej=396`, `canary_rej=141`).
+- [scripts/prepare_citation_blind_batches.py](../../scripts/prepare_citation_blind_batches.py) — Deterministic exact bypass + Canary injector + SHA-256 `input_payload_sha256` key builder.
+- [scripts/merge_extracted_citations.py](../../scripts/merge_extracted_citations.py) — `< 3%` Canary gate, verdict compiler, and immutable receipt builder.
+- [data/audits/index.json](../../data/audits/index.json) — Section-sharded permanent audit index (`chanukah.json`, `vayeshev.json`, `global.json`, originally `3,820` receipts from the monolithic store) linking every shard connection to its SHA-256 blind input hash and independent verifier claims.
+- [local_db/citation_completeness_key.json](../../local_db/citation_completeness_key.json) — Tracked key for `cit_comp_verdicts_*.json` (`blind_acc=1444`, `blind_girsa=503`, `blind_rej=396`, `canary_rej=141`).
 
 ### Verification & Regression Gates
 

@@ -1,7 +1,7 @@
 # 06 — Cue-Partitioned Citation Zones & Bigram-Centered Excerpt Retrieval
 
 - **Category**: Citation Extraction, Vague Attribution & Stateless Blind Verification
-- **Key Files**: [citation_zone_matcher.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/citation_zone_matcher.py), [prepare_citation_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_batches.py), [verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py), [prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py)
+- **Key Files**: [citation_zone_matcher.py](../../scripts/citation_zone_matcher.py), [prepare_citation_batches.py](../../scripts/prepare_citation_batches.py), [verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py), [prepare_citation_blind_batches.py](../../scripts/prepare_citation_blind_batches.py)
 - **Primary Commits**: `5072ae1`, `92fcd94`
 
 ---
@@ -29,12 +29,12 @@ Whole-segment FTS5 matching and raw character-offset prompting failed in three w
 
 ### The Clever Fix
 
-1. **Cue-Partitioned Zones & Treatise Locking** ([citation_zone_matcher.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/citation_zone_matcher.py)):
+1. **Cue-Partitioned Zones & Treatise Locking** ([citation_zone_matcher.py](../../scripts/citation_zone_matcher.py)):
    - `partition_citation_zones()` segments each body passage at explicit commentator/work cues (`RASHI_CUES`, `RAMBAN_CUES`, `RAMBAM_CUES`, `MIDRASH_CUES`, `BAVLI_CUES`, `YERUSHALMI_CUES`, `ZOHAR_CUES`, `MAHARAL_CUES`, `POSEK_CUES`, `TANACH_CUES`) and discourse transition phrases (`DISCOURSE_BREAK_PHRASES`), merging adjacent compound cues like `ובמדרש ... א"ר אחא`.
    - `compatible_zone_for_ref()` prevents inner hijacks: inside a `"rashi"` zone, only `Rashi on ...` (or an embedded `tanach` verse with `>= 0.85` verbatim overlap) is permitted; inside `"rambam"`, `HILCHOT_ENGLISH_KEYWORDS` maps both `מלכים` and Piotrkow `מלאכים` strictly to `"Kings and Wars"`.
    - **Container Mega-Blob & Stride Guard (`scan_fts_candidates_in_segment`)**: Whole-book container rows in `local_db/sefaria.sqlite` (`818` rows with `word_count > 2500`, up to `1.73 MB` each) matched almost every 4-word FTS5 sliding window, causing `asymmetric_word_overlap()` to stall for hours during *Parshat Miketz* packet building. `scan_fts_candidates_in_segment()` now filters `s.word_count <= 2500` in SQLite (with a `len(r_he) <= 20000` defensive check), caches `fts_q` results per segment, and steps `opening`/`discourse` zones by `2` words while preserving `step = 1` inside explicit citation zones (`tests/python/test_citation_matching_and_chains.py`).
    - **Self-Citation Exclusion Guard (`scan_fts_candidates_in_segment`)**: Exclude `s.category = 'shem_mishmuel'` and `Shem MiShmuel%` refs in both SQLite FTS5 SQL and the Python candidate loop so segments indexed from *Shem MiShmuel* itself (for intra-sefer parallel discovery) never get emitted as self-citations violating `maamar.schema.json` category enums.
-2. **Word-Token Indexing (`w: [w0, w1]`) + Boundary Snapping** ([prepare_citation_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_batches.py), [verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py)):
+2. **Word-Token Indexing (`w: [w0, w1]`) + Boundary Snapping** ([prepare_citation_batches.py](../../scripts/prepare_citation_batches.py), [verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py)):
    - `prepare_citation_batches.py` pre-tokenizes every segment into numbered words (`0..W-1`) with pre-computed `zones` and SQLite FTS hints (`scan_fts_candidates_in_segment`). Subagents output `[w0, w1]` plus boundary strings `sw`/`ew`; `snap_word_span()` + `trim_char_span()` reconstructs exact `[cs, ce]` character indices in Python at `0` offset error.
    - Adjacency coalescing merges back-to-back `explicit_locus` + `quote` mentions (within gap `<= 3` words) into one unified full-phrase underline (`וברמב"ם פ"ט מהל' תשובה שכל יעודי התורה...`).
    - `run_check_extract()` checks all `STRICT_EXPLICIT_KINDS` zones `>= 4` words to ensure zero explicit commentator quotes are dropped silently.
@@ -44,12 +44,12 @@ Whole-segment FTS5 matching and raw character-offset prompting failed in three w
 
 ### Key Scripts, Functions & Data Artifacts
 
-- [scripts/citation_zone_matcher.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/citation_zone_matcher.py) — `partition_citation_zones()`, `compatible_zone_for_ref()`, `HILCHOT_ENGLISH_KEYWORDS`, `scan_fts_candidates_in_segment()`, and `trim_char_span()`.
-- [scripts/prepare_citation_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_batches.py) — Token-indexed, FTS-hinted extraction batch compiler.
-- [scripts/verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py) — `snap_word_span()`, `center_excerpt()`, `run_check_extract()`, and `run_resolve_refs()`.
-- [scripts/prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py) — Deterministic exact routing + `950`-char blind excerpt generator.
+- [scripts/citation_zone_matcher.py](../../scripts/citation_zone_matcher.py) — `partition_citation_zones()`, `compatible_zone_for_ref()`, `HILCHOT_ENGLISH_KEYWORDS`, `scan_fts_candidates_in_segment()`, and `trim_char_span()`.
+- [scripts/prepare_citation_batches.py](../../scripts/prepare_citation_batches.py) — Token-indexed, FTS-hinted extraction batch compiler.
+- [scripts/verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py) — `snap_word_span()`, `center_excerpt()`, `run_check_extract()`, and `run_resolve_refs()`.
+- [scripts/prepare_citation_blind_batches.py](../../scripts/prepare_citation_blind_batches.py) — Deterministic exact routing + `950`-char blind excerpt generator.
 
 ### Verification & Regression Gates
 
 - `verify_and_resolve_extractions.py --stage check-extract` verified `96/96` discourses and `539/539` body segments (`3,156` raw extractions, `0` uncovered strict zones).
-- Spot-checks on [vayeshev-5672-01.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/maamarim/vayeshev/vayeshev-5672-01.json) seg 2 confirmed `[44:188]` resolves `Rashi on Genesis 37:2:1` (`verified_exact`) with its full `בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה... בָּעוֹלָם הַזֶּה` excerpt intact alongside `Mishneh Torah, Kings and Wars 12:4` and `Bereshit Rabbah 84:3`.
+- Spot-checks on [vayeshev-5672-01.json](../../data/maamarim/vayeshev/vayeshev-5672-01.json) seg 2 confirmed `[44:188]` resolves `Rashi on Genesis 37:2:1` (`verified_exact`) with its full `בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה... בָּעוֹלָם הַזֶּה` excerpt intact alongside `Mishneh Torah, Kings and Wars 12:4` and `Bereshit Rabbah 84:3`.

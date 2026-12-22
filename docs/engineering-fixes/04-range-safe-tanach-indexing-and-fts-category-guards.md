@@ -1,7 +1,7 @@
 # 04 — Range-Safe SQLite Tanach Indexing & FTS5 Chassidic Hijack Guards
 
 - **Category**: Local Sefaria Retrieval, Indexing & Reference Resolution
-- **Key Files**: [fetch_tanach_and_refs.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_tanach_and_refs.py), [verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py)
+- **Key Files**: [fetch_tanach_and_refs.py](../../scripts/fetch_tanach_and_refs.py), [verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py)
 - **Primary Commit**: `92fcd94`
 
 ---
@@ -30,20 +30,20 @@ During final spot-checks of `vayeshev-5672-01` seg 2, the opening quote `[0:35]`
 
 ### The Clever Fix
 
-1. **Range-Safe Indexing & Canonical Tanach Precedence ([fetch_tanach_and_refs.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_tanach_and_refs.py))**:
+1. **Range-Safe Indexing & Canonical Tanach Precedence ([fetch_tanach_and_refs.py](../../scripts/fetch_tanach_and_refs.py))**:
    - In `flatten_jagged_text(he_data, base_ref, start_idx=1)`: enumerate with `start_idx` (resetting to `1` only for deeper dimensions) and update separator detection to `re.search(r"(?:\d+|\d+[ab])$", base_ref)` so Talmud refs emit `Shabbat 21b:5` rather than `Shabbat 21b 5`.
    - In `index_cached_cited_refs()`: when `cat_code == "tanach"`, store ONLY the joined range segment (`Genesis 37:4-11`), NEVER flattening single verses from `cited_refs/` (all `39` Tanach books are indexed canonically from `local_db/sefaria_raw/tanach/`). For non-Tanach range lists (`-` in `canon_ref`), parse `^(.+?)([: ])(\d+)-(\d+)$` and only flatten if `len(he_val) == v2 - v1 + 1`, passing `start_idx = v1`.
    - Reorder `main()` so `args.refs_file` runs **before** `args.tanach`, ensuring canonical single Tanach verses always win.
-2. **FTS5 Rescue Category Guard & Tanach Priority ([verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py))**:
+2. **FTS5 Rescue Category Guard & Tanach Priority ([verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py))**:
    - Increase FTS5 rescue `LIMIT 20` -> `LIMIT 250` so Tanach/Bavli/Midrash rows (`rowid > 46,000`) always enter the candidate pool.
    - Skip any FTS5 candidate with category `acharonim_chassidus` / `chassidus_acharonim` whenever `hrr.citation_category_for_ref(req_sref)` is non-Chassidic, and award a `same_cat_bonus` when `req_cat == "tanach"` and `cand_cat == "tanach"`.
 
 ### Key Scripts, Functions & Data Artifacts
 
-- [scripts/fetch_tanach_and_refs.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_tanach_and_refs.py) — `flatten_jagged_text()`, `index_cached_cited_refs()`, `index_cached_tanach()`, and `main()`.
-- [scripts/verify_and_resolve_extractions.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/verify_and_resolve_extractions.py) — `resolve_to_sqlite_row()` (`LIMIT 250`, Chassidic exclusion guard, and multi-verse SQLite range synthesis).
+- [scripts/fetch_tanach_and_refs.py](../../scripts/fetch_tanach_and_refs.py) — `flatten_jagged_text()`, `index_cached_cited_refs()`, `index_cached_tanach()`, and `main()`.
+- [scripts/verify_and_resolve_extractions.py](../../scripts/verify_and_resolve_extractions.py) — `resolve_to_sqlite_row()` (`LIMIT 250`, Chassidic exclusion guard, and multi-verse SQLite range synthesis).
 
 ### Verification & Regression Gates
 
 - Offline SQLite repair & FTS rebuild deleted all `19` range-shifted bogus rows, restored `Shabbat 21b 1..2` & `Yoma 29a 1..2`, and asserted true opening verses for `Genesis 1:1` (`בראשית ברא...`), `Genesis 37:1` (`וישב יעקב בארץ מגורי אביו...`), `Exodus 20:1` (`וידבר אלהים...`), and `Deuteronomy 6:1` (`וזאת המצוה...`) with `FTS dups = 0`.
-- Spot-checks on [vayeshev-5672-01.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/maamarim/vayeshev/vayeshev-5672-01.json) seg 2 confirmed `Genesis 37:1` (`0.99`, `verified_exact`), `Mishneh Torah, Kings and Wars 12:4`, and `Bereshit Rabbah 84:3`.
+- Spot-checks on [vayeshev-5672-01.json](../../data/maamarim/vayeshev/vayeshev-5672-01.json) seg 2 confirmed `Genesis 37:1` (`0.99`, `verified_exact`), `Mishneh Torah, Kings and Wars 12:4`, and `Bereshit Rabbah 84:3`.
