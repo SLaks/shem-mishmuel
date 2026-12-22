@@ -1932,15 +1932,35 @@ def main(argv: list[str] | None = None) -> int:
         if hrr.ASCII_ALPHA_RE.search(corp["title_he"]) or hrr.DOUBLE_SPACE_RE.search(corp["title_he"]):
             errs.add(f"sources.{corp['corpus_id']}", f"Invalid Hebrew corpus title_he '{corp['title_he']}'")
         prev_corpus_order = corp["order"]
+        if corp["corpus_id"] == "tanach":
+            tanach_loci_total = sum(len(b.get("loci", [])) for b in corp["books"])
+            if tanach_loci_total >= 50 and len(corp["books"]) < 10:
+                errs.add(
+                    "sources.tanach",
+                    f"Tanach books collapsed to {len(corp['books'])} book(s) across {tanach_loci_total} loci",
+                )
         prev_book_order = 0
         for bk in corp["books"]:
+            bslug = str(bk.get("book_slug") or "")
+            if bslug.lower() in ("none", "null", "") or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", bslug):
+                errs.add(f"sources.{bslug or 'empty'}", f"Invalid book_slug '{bslug}'")
             if bk["canonical_order"] <= prev_book_order:
                 errs.add(f"sources.{bk['book_slug']}", "Books not in strictly ascending canonical_order")
-            if hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"]):
+            if (
+                hrr.ASCII_ALPHA_RE.search(bk["title_he"])
+                or hrr.DOUBLE_SPACE_RE.search(bk["title_he"])
+                or "[" in bk["title_he"]
+                or "]" in bk["title_he"]
+            ):
                 errs.add(f"sources.{bk['book_slug']}", f"Invalid Hebrew book title_he '{bk['title_he']}'")
             prev_book_order = bk["canonical_order"]
             prev_sort_key = ""
+            seen_canon_loci: set[str] = set()
             for loc in bk["loci"]:
+                canon_sref = hrr.canonicalize_locus_ref(loc["sefaria_ref"])
+                if canon_sref in seen_canon_loci:
+                    errs.add(f"sources.{loc['sefaria_ref']}", f"Duplicate spelling-variant locus '{canon_sref}'")
+                seen_canon_loci.add(canon_sref)
                 if loc["sort_key"] < prev_sort_key:
                     errs.add(f"sources.{loc['sefaria_ref']}", "Loci not sorted by sort_key")
                 loc_err = hrr.validate_display_ref_completeness(loc["sefaria_ref"], loc["display_ref_he"])

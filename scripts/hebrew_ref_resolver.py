@@ -868,6 +868,83 @@ def _lookup_sqlite_he_ref_cached(sref: str, db_sig: tuple[Any, ...]) -> str | No
     return None
 
 
+from smlib.catalog import canonicalize_locus_ref as canonicalize_locus_ref
+
+_EXCESS_TAV_GEMATRIA_RE = re.compile(r'\(קטע\s+(ת{3,}[א-ת״׳"]+)\)')
+
+
+def _parse_simple_gematria(gem: str) -> int:
+    vals = {
+        "א": 1,
+        "ב": 2,
+        "ג": 3,
+        "ד": 4,
+        "ה": 5,
+        "ו": 6,
+        "ז": 7,
+        "ח": 8,
+        "ט": 9,
+        "י": 10,
+        "כ": 20,
+        "ך": 20,
+        "ל": 30,
+        "מ": 40,
+        "ם": 40,
+        "נ": 50,
+        "ן": 50,
+        "ס": 60,
+        "ע": 70,
+        "פ": 80,
+        "ף": 80,
+        "צ": 90,
+        "ץ": 90,
+        "ק": 100,
+        "ר": 200,
+        "ש": 300,
+        "ת": 400,
+    }
+    return sum(vals.get(ch, 0) for ch in gem)
+
+
+def _clean_external_display_he(ext_body: str, fallback_he: str) -> str:
+    """Format clean Hebrew titles for Otzaria/Wikisource/Dicta/JewishBooks citations without body leaks."""
+    body_clean = re.sub(r"#\d+\s*$", "", DOUBLE_SPACE_RE.sub(" ", (ext_body or "").strip())).strip()
+    body_clean = body_clean.strip("[]").strip()
+
+    def _rewrite_common(s: str) -> str:
+        s = DOUBLE_SPACE_RE.sub(" ", s.strip()).strip("[]").strip()
+        s = _EXCESS_TAV_GEMATRIA_RE.sub(lambda m: f"(קטע #{_parse_simple_gematria(m.group(1))})", s)
+        m_tb = re.match(
+            r'^תלמוד\s+בבלי\s*(?:-\s*)?([א-ת]+(?:\s+[א-ת]+)?)\s*(?:-\s*)?(רש"י|רשי|תוספות)(\s*\(קטע[^)]*\))?$',
+            s,
+        )
+        if m_tb:
+            tr_he = m_tb.group(1).strip()
+            comm_raw = m_tb.group(2).strip()
+            comm_he = 'רש"י' if comm_raw in ("רשי", 'רש"י') else comm_raw
+            tail_k = (m_tb.group(3) or "").strip()
+            return f"{comm_he} על {tr_he} {tail_k}".strip()
+        return s
+
+    body_fmt = _rewrite_common(body_clean)
+    fb_raw = re.sub(r"\s*#\d+$", "", DOUBLE_SPACE_RE.sub(" ", (fallback_he or "").strip())).strip()
+    if fb_raw and not ASCII_ALPHA_RE.search(fb_raw):
+        fb_fmt = _rewrite_common(fb_raw)
+        if "," in fb_fmt:
+            head_c, tail_c = fb_fmt.split(",", 1)
+            if len(tail_c.split()) >= 6:
+                fb_fmt = head_c.strip()
+        m_keta = re.search(r"(\(קטע[^)]*\))$", body_fmt)
+        if m_keta and "(קטע" not in fb_fmt and "#" not in fb_fmt:
+            fb_fmt = f"{fb_fmt} {m_keta.group(1)}".strip()
+        if fb_fmt:
+            return fb_fmt
+
+    if not body_fmt or ASCII_ALPHA_RE.search(body_fmt):
+        return ""
+    return body_fmt
+
+
 def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallback: bool = False) -> str:
     """
     Resolve a Sefaria reference into complete, clean Hebrew `display_ref_he`.
@@ -881,13 +958,10 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
 
     ext_prov, ext_body = strip_external_ref_prefix(sref)
     if ext_prov is not None:
-        fb_clean = re.sub(r"\s*#\d+$", "", DOUBLE_SPACE_RE.sub(" ", (fallback_he or "").strip())).strip()
-        if fb_clean and not ASCII_ALPHA_RE.search(fb_clean):
-            return fb_clean
-        body_clean = re.sub(r"\s*#\d+$", "", DOUBLE_SPACE_RE.sub(" ", ext_body)).strip()
-        if not body_clean or ASCII_ALPHA_RE.search(body_clean):
+        cleaned_ext_disp = _clean_external_display_he(ext_body, fallback_he)
+        if not cleaned_ext_disp:
             raise ValueError(f"Invalid {ext_prov} ref '{sref}'")
-        return body_clean
+        return cleaned_ext_disp
 
     if sref in EXACT_REF_OVERRIDES:
         return EXACT_REF_OVERRIDES[sref]
@@ -1030,9 +1104,9 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         ext_meta = resolve_external_book_meta(sref, fallback_category=fallback_category)
         if ext_meta is not None:
             return ext_meta
-        clean_ext = norm_work_title(ext_body, skeleton=False) or ext_body
+        clean_ext = (norm_work_title(ext_body, skeleton=False) or ext_body).strip("[]").strip()
         bk_clean = re.split(r",|\s+[א-ת]+(?:׳|״)|\s+\d", clean_ext)[0].strip() or clean_ext
-        bk_clean = re.sub(r"\s*\(קטע.*$", "", bk_clean).strip() or bk_clean
+        bk_clean = re.sub(r"\s*\(קטע.*$", "", bk_clean).strip("[]").strip() or bk_clean
         if ASCII_ALPHA_RE.search(bk_clean):
             bk_clean = "מקור תורני"
         fb = (fallback_category or "").strip()
@@ -1094,6 +1168,10 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     fb_low = (fallback_category or "").lower()
     if fb_low in ("mishnah", "mishnah_tosefta") and not is_canonical_mishnah_tosefta_ref(sref):
         fb_low = ""
+    if fb_low in ("liturgy", "siddur", "piyyut", "piyut", "machzor", "haggadah"):
+        reg_pre = get_works_registry().lookup_sefaria(sref)
+        if " on " in sref or (reg_pre is not None and reg_pre.corpus_id != "liturgy"):
+            fb_low = ""
     corp_alias = _sefaria_cat_aliases.get(fb_low, fb_low)
     norm_corp = get_works_registry().normalize_corpus_id(corp_alias)
     corp = norm_corp if norm_corp in CORPUS_META else "rishonim"
@@ -1113,7 +1191,8 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         try:
             from smlib.chronology import _UMBRELLA_WORK_IDS
 
-            reg_ent = get_works_registry().lookup_sefaria(sref, book_he=he_title)
+            lookup_he = he_title.split(" על ", 1)[0].strip() if (" on " in sref and " על " in he_title) else he_title
+            reg_ent = get_works_registry().lookup_sefaria(sref, book_he=lookup_he)
             if reg_ent is not None and reg_ent.work_id not in _UMBRELLA_WORK_IDS:
                 if reg_ent.corpus_id in (
                     "zohar_kabbalah",
@@ -1142,6 +1221,9 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         # Never allow a non-Tannaitic work to inherit `mishnah_tosefta` from stale fallback
         if corp == "mishnah_tosefta" and not is_canonical_mishnah_tosefta_ref(sref):
             corp = "chassidus_acharonim" if " on " in sref else "rishonim"
+    if he_title == "מקור תורני" and " on " in top_book_en:
+        comm_only = top_book_en.split(" on ", 1)[0].strip()
+        he_title = COMMENTATOR_PREFIXES_HE.get(comm_only) or CANONICAL_PREFIX_HE.get(comm_only) or he_title
     return corp, slugify_book(top_book_en), he_title, 500
 
 

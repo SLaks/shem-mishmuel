@@ -335,6 +335,8 @@ def rebuild_sources_index(
     is_curated_composite_fn: Callable[[str, str], bool] | None = None,
 ) -> dict[str, Any]:
     """Rebuild `data/indexes/sources.json` consistently across citations and parallels."""
+    from .catalog import canonicalize_locus_ref
+
     if match_book_fn is None or resolve_he_ref_fn is None or is_curated_composite_fn is None:
         import hebrew_ref_resolver as hrr
 
@@ -357,6 +359,7 @@ def rebuild_sources_index(
         source_license_url: str | None = None,
         source_version_title: str | None = None,
     ) -> None:
+        s_ref = canonicalize_locus_ref(s_ref)
         loc_dict = reverse_sources[bk_key]
         if s_ref not in loc_dict:
             loc_obj: dict[str, Any] = {
@@ -489,9 +492,22 @@ def rebuild_sources_index(
         slug_map = corpora_groups.get(corp_id)
         if not slug_map:
             continue
+        for _bk_h, _bk_o, loci_map in slug_map.values():
+            disp_counts = Counter(loc["display_ref_he"] for loc in loci_map.values())
+            for loc in loci_map.values():
+                if disp_counts[loc["display_ref_he"]] > 1:
+                    m_chunk = re.search(r"#(\d+)\s*$", loc["sefaria_ref"])
+                    if m_chunk and "(קטע" not in loc["display_ref_he"] and "#" not in loc["display_ref_he"]:
+                        loc["display_ref_he"] = f"{loc['display_ref_he']} (קטע #{m_chunk.group(1)})"
+
         bks_sorted = sorted(
             [
-                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
+                (
+                    bk_slug,
+                    bk_he,
+                    bk_ord,
+                    sorted(loci.values(), key=lambda loc: (loc["sort_key"], loc["sefaria_ref"])),
+                )
                 for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
             ],
             key=lambda x: (x[2], x[1]),
@@ -1410,7 +1426,10 @@ def build_graph_topology(
         included_work_ids.add(w.work_id)
         if w.author_id and w.author_id in reg.authors:
             included_author_ids.add(w.author_id)
-        w_year = w.published_year if w.published_year is not None else w.author_death_year
+        if w.published_year is not None and w.author_death_year is not None:
+            w_year = min(w.published_year, w.author_death_year)
+        else:
+            w_year = w.published_year if w.published_year is not None else w.author_death_year
         _register_node(
             f"work:{w.work_id}",
             kind="Work",

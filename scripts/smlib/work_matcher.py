@@ -506,15 +506,42 @@ def resolve_external_book_meta(raw_ref: str, fallback_category: str = "") -> tup
     if not body:
         return None
 
-    # Special rule: `מדרש רבה על <פרשה>` -> specific Midrash Rabbah volume!
+    norm_body = norm_quotes(strip_diacritics(body))
+    body_no_chunk = re.sub(r"\s*(?:\(קטע[^)]*\))?(?:#\d+)?\s*$", "", norm_body).strip()
+
+    # Special rule 1: Otzaria Bavli Rashi / Tosafot (`תלמוד בבלי ברכות רשי`, `תלמוד בבלי - קידושין - תוספות`)
+    m_tb_comm = re.match(
+        r'^תלמוד\s+בבלי\s*(?:-\s*)?[א-ת]+(?:\s+[א-ת]+)?\s*(?:-\s*)?(רש"י|רשי|תוספות)$',
+        body_no_chunk,
+    )
+    if m_tb_comm:
+        comm_tok = m_tb_comm.group(1)
+        if comm_tok == "תוספות":
+            return ("rishonim", "tosafot", "תוספות", 8)
+        return ("rishonim", "rashi", 'רש"י', 2)
+
+    # Special rule 2: Parenthetical Chassidic/Acharonim Haggadah commentaries (`הגדה של פסח (אבני נזר)/...`)
+    if "אבני נזר" in norm_body:
+        return ("chassidus_acharonim", "avnei-nezer", "אבני נזר", 1)
+
+    # Special rule 3: `מדרש רבה חומש <חומש>` or `מדרש רבה על <פרשה>` -> specific Midrash Rabbah volume!
+    _chumash_he_to_vol = {
+        "בראשית": "bereishis",
+        "שמות": "shemos",
+        "ויקרא": "vayikra",
+        "במדבר": "bamidbar",
+        "דברים": "devarim",
+    }
     m_mrp = re.match(
-        r"^(?:ספר\s+)?מדרש\s+רבה\s+(?:על\s+|פרשת\s+)?([\u05D0-\u05EA\s\"׳״]+?)(?:#\d+)?$",
-        norm_quotes(strip_diacritics(body)),
+        r"^(?:ספר\s+)?מדרש\s+רבה\s+(?:על\s+|פרשת\s+|חומש\s+)?([\u05D0-\u05EA\s\"׳״]+?)$",
+        body_no_chunk,
     )
     if m_mrp:
         par_he = m_mrp.group(1).strip()
-        _, _, _, parsha_to_vol, _, _ = _he_maps()
-        vol_id = parsha_to_vol.get(par_he)
+        vol_id = _chumash_he_to_vol.get(par_he)
+        if not vol_id:
+            _, _, _, parsha_to_vol, _, _ = _he_maps()
+            vol_id = parsha_to_vol.get(par_he)
         if vol_id and vol_id in _VOL_CHUMASH_TO_RABBAH:
             return _VOL_CHUMASH_TO_RABBAH[vol_id]
 

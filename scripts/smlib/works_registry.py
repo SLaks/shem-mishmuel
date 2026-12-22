@@ -785,18 +785,43 @@ class WorksRegistry:
     def is_active_classical_work(self, w: WorkEntry) -> bool:
         return self._is_active_classical_work(w)
 
+    @staticmethod
+    def _clean_structural_book_fields(row: Mapping[str, Any]) -> tuple[str, str, str, int]:
+        key = str(row["key"]).strip()
+        raw_slug = row.get("slug")
+        slug_str = str(raw_slug).strip() if raw_slug is not None else ""
+        if not slug_str or slug_str.lower() in ("none", "null"):
+            slug_str = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-") or "source"
+        raw_he = row["he"]
+        if isinstance(raw_he, (list, tuple)):
+            he_str = str(raw_he[0]).strip() if raw_he else key
+            ord_fallback = (
+                int(raw_he[1])
+                if len(raw_he) > 1 and isinstance(raw_he[1], int) and not isinstance(raw_he[1], bool)
+                else 0
+            )
+        else:
+            he_str = str(raw_he).strip()
+            ord_fallback = 0
+        raw_order = row.get("order")
+        order = int(raw_order) if raw_order is not None and not isinstance(raw_order, bool) else ord_fallback
+        return key, slug_str, he_str, order
+
     def get_book_order_meta(self) -> dict[str, tuple[str, str, str, int]]:
         out: dict[str, tuple[str, str, str, int]] = {}
         for row in self.structural_books.get("tanach_books", ()):
-            out[str(row["key"])] = ("tanach", str(row["slug"]), str(row["he"]), int(row["order"]))
+            key, slug_s, he_s, order_i = self._clean_structural_book_fields(row)
+            out[key] = ("tanach", slug_s, he_s, order_i)
         for row in self.structural_books.get("bavli_tractates", ()):
-            out[str(row["key"])] = ("bavli", str(row["slug"]), str(row["he"]), int(row["order"]))
+            key, slug_s, he_s, order_i = self._clean_structural_book_fields(row)
+            out[key] = ("bavli", slug_s, he_s, order_i)
         for row in self.structural_books.get("compound_commentators", ()):
-            out[str(row["key"])] = (
+            key, slug_s, he_s, order_i = self._clean_structural_book_fields(row)
+            out[key] = (
                 str(row["corpus_id"]),
-                str(row["slug"]),
-                str(row["he"]),
-                int(row["order"]),
+                slug_s,
+                he_s,
+                order_i,
             )
         for w in self.works:
             if w.corpus_id in ("tanach", "bavli") or w.is_umbrella or not self._is_active_classical_work(w):

@@ -524,6 +524,9 @@ COMMENTATOR_PREFIXES_HE: dict[str, str] = {
     "Ohel Ya'akov": "אהל יעקב",
     "Birkat Asher": "ברכת אשר",
     "Ralbag Beur HaMilot": 'רלב"ג ביאור המלות',
+    "Chiddushei HaRa'ah": 'חידושי הרא"ה',
+    "Chiddushei HaRaah": 'חידושי הרא"ה',
+    "Chiddushei HaRitva": 'חידושי הריטב"א',
 }
 
 SHEM_MISHMUEL_NODES_HE: dict[str, str] = {
@@ -876,6 +879,12 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Likkutei Etzot": "ליקוטי עצות",
     "Likkutei Maamarim": "ליקוטי מאמרים",
     "Likutei Halakhot": "ליקוטי הלכות",
+    "Likutei Halakhot, Orach Chayim": "ליקוטי הלכות, אורח חיים",
+    "Likutei Halakhot, Yoreh Deah": "ליקוטי הלכות, יורה דעה",
+    "Likutei Halakhot, Even HaEzer": "ליקוטי הלכות, אבן העזר",
+    "Likutei Halakhot, Choshen Mishpat": "ליקוטי הלכות, חושן משפט",
+    "Chiddushei HaRa'ah": 'חידושי הרא"ה',
+    "Chiddushei HaRaah": 'חידושי הרא"ה',
     "Sichot HaRan": 'שיחות הר"ן',
     "Chayei Moharan": 'חיי מוהר"ן',
     "Derekh Mitzvotekha": "דרך מצותיך",
