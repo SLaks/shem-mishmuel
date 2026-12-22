@@ -321,7 +321,31 @@
           "phrase_he": "השקליא וטריא",
           "gloss_he": "ביטוי ארמי שמשמעותו משא ומתן או דיון הלכתי ומשפטי בין צדדים"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 67,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 355,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 374,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -468,10 +492,10 @@
           505
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.17",
       "angle_id": "ang-a6a632e0",
       "angle_label_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים",
       "expounding_sources": [
@@ -541,10 +565,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_65.24",
       "angle_id": "ang-c5bbd408",
       "angle_label_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים"
     },
@@ -643,10 +667,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_45.4",
       "quote_spans": [
         [
           63,
@@ -757,10 +781,10 @@
           167
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_8.8",
       "angle_id": "ang-ab161a11",
       "angle_label_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה"
     },
@@ -810,10 +834,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_65.24",
       "extra_anchors": [
         {
           "char_start": 355,
@@ -848,9 +872,9 @@
       "citation_id": "cit-cue-vaeschanan-5676-02-s04-047",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 155,
+        "char_start": 162,
         "char_end": 191,
-        "exact_text": "קדושים שיכולין להיות נבל ברשות התורה"
+        "exact_text": "שיכולין להיות נבל ברשות התורה"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -890,10 +914,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_19.2.2",
       "quote_spans": [
         [
           459,
@@ -995,10 +1019,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_40.9",
       "angle_id": "ang-23accaec",
       "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
       "expounding_sources": [
@@ -1027,7 +1051,7 @@
         "stream_label_he": "מוסר ומחשבה",
         "reliability": "primary"
       },
-      "display_ref_he": "אהל יעקב, ואתחנן ו׳:ג׳",
+      "display_ref_he": "אהל יעקב על התורה, ואתחנן ו׳:ג׳",
       "sefaria_ref": "Ohel Ya'akov on Torah, Vaetchanan 6:3",
       "sefaria_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vaetchanan_6.3",
       "source_provider": "sefaria",
@@ -1047,8 +1071,8 @@
         "blind_target_thesis_he": "אהל יעקב מיישב את הסתירה בין טרם יקראו לבין התאוה לתפילת צדיקים בחילוק סוגי המתפללים."
       },
       "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Jerusalem, 2009",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990026960150205171/NLI",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vaetchanan_6.3",
       "guiding_question_he": "כיצד מיישב בעל אהל יעקב את הסתירה בין מענה טרם הקריאה לבין תאוות ה׳ לתפילתן של צדיקים?"
     },
     {
@@ -1064,11 +1088,11 @@
         "court_id": "izbica",
         "reliability": "primary"
       },
-      "display_ref_he": "מי השלוח, חלק א, ספר ויקרא, ויקרא ב׳",
+      "display_ref_he": "מי השילוח, חלק א׳, ויקרא, ויקרא ב׳",
       "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Vayikra 2",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Vayikra_2",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...כְּתִיב (ישעיה ס\"ה,כ\"ד) \"וְהָיָה טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע\". וּמֵאַחַר שֶׁהַשֵּׁם יִתְבָּרַךְ עוֹנֶה מַה עִנְיַן עוֹד לְדַבֵּר וּלְבַקֵּשׁ, אַךְ כִּי קְרִיאָה הַיְינוּ תְּשׁוּקָה וְצִיפּוּי, וְהוּא אָמְרוֹ \"טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה\" הַיְינוּ טֶרֶם שֶׁיָּבֹא בְּלֵב הַמְיַחֵל לַה' שׁוּם חֵשֶׁק לְדַבֵּר, אָז עוֹנֶה אוֹתוֹ הַשֵּׁם יִתְבָּרַךְ וְהוּא שֶׁמְּבַעֵר מִלִּבּוֹ כָּל חֶמְדּוֹת וְכָל מִינֵי חֲשָׁקוֹת לְשׁוּם דָּבָר שֶׁבָּעוֹלָם, וְעַל יְדֵי זֶה יֵעָשֶׂה מָקוֹם בְּלֵב הָאָדָם שֶׁיּוּכַל לְצַפּוֹת וּלְקַוּוֹת לִרְצוֹן הַשֵּׁם יִתְבָּרַךְ, וְאַחַר כָּךְ יוּכַל לְקַבֵּל בְּלִבּוֹ תְּשׁוּקָה וְקִוּוּי בִּלְתִּי לַה' לְבַדּוֹ. וְאָז \"עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע\"....",
       "relationship_type": "complementary_angle",
       "footnote_he": "במי השילוח מתבאר המענה שקודם לדיבור כזיכוך פנימי של הלב, שבו ה׳ מבער חמדות זרות כדי לפנות מקום לתשוקה וציפייה טהורה לרצונו.",
@@ -1083,9 +1107,9 @@
         },
         "blind_target_thesis_he": "מי השילוח מבאר שטרם יקראו הוא ביעור חמדות הלב כדי להכין מקום לתשוקה לה׳ לבדו."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Vayikra_2",
       "shared_anchors": [
         "Isaiah 65:24"
       ],
@@ -1108,7 +1132,7 @@
       "sefaria_ref": "Sefat Emet, Leviticus, Passover 23:13",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Passover_23.13",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "במד' מה תצעק אלי הה\"ד טרם יקראו ואני כו' הם מדברים ואני כו' ב\"פ ואני כו' כל שמכוון לבו לתפלה אני שומע לו בעוה\"ז וכן לעתיד לבוא כו' ע\"ש. הענין הוא דכ' מן המצר קראתי כו' ענני במרחב. כי כל צרה הבאה לישראל היא הכנה לישועה כמ\"ש בערב ילין בכי בעוד שלא נתברר עיקר המכוון ונק' בערב מלשון תערובות. ולבוקר שנתגלה המכוון רנה. וזה מתקיים בוודאי אפילו כשאין זכאין מ\"מ לעתיד לבוא יתגלה הישועה שהי' מכוון ע\"ז הצרה. אכן מי שזוכה גם בעוה\"ז זוכה ורואה הישועה. וכן הי' ביצ\"מ וקי\"ס שנתהפך להם הבכי' לשמחה. יקראו ואני אענה היא הקריאה בצרה. הם מדברים ואני אשמע הוא הדיבור בשמחה וישוב הדעת. וזה הי' השירה. וז\"ש במד' שבנ\"י מתגאין בירושתן הקל קול יעקב. וכ' א' חסר וא' מלא. שהם ב' הקולות בישראל. בערב בכי ולבוקר רנה:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מיישב את כפל הלשונות בפסוק כשתי מדרגות בתפילה: קריאה מתוך צרה ומצר לעומת דיבור בשמחה וביישוב הדעת.",
@@ -1123,9 +1147,9 @@
         },
         "blind_target_thesis_he": "השפת אמת מחלק בין קריאה בצרה שבה הישועה מוכנה לבין דיבור בשמחה וישוב הדעת בשירה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Passover_23.13",
       "shared_anchors": [
         "Isaiah 65:24"
       ],

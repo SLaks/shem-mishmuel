@@ -3259,15 +3259,15 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:18-23:6",
-        "candidate_sefaria_ref": "External:ליקוטי תורה",
+        "candidate_sefaria_ref": "Likkutei Torah, Tzav 7:11",
         "input_payload_sha256": "77f411613506921f7b8959e46dcdc442c59d88460d20db54f52542d3f8307eec"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5675-03-s06-176",
@@ -5005,7 +5005,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 9:1-14:3",
-        "candidate_sefaria_ref": "Otzaria:אבני נזר אורח חיים (קטע תתתתתתתתתתתע״ד)",
+        "candidate_sefaria_ref": "Otzaria:אבני נזר אורח חיים#4474",
         "input_payload_sha256": "f5897fd9aedc2a1ac0a01ae9fa0b3145a01363977439625eb8b8e2d32f8caf43"
       },
       "deterministic_checks": {

@@ -452,15 +452,95 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_38.18",
       "quote_spans": [
         [
           0,
           114
         ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s28-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 68,
+        "char_end": 257,
+        "exact_text": "א\"ר חוניא נצנצה בה רוה\"ק חותמך זו מלכות המד\"א שימני כחותם על לבך וכו' ופתילך זו סנהדרין שהם מצויינין בפתיל המד\"א פתיל תכלת, ומטך זו מלך המשיח המד\"א ויצא חוטר מגזע ישי, מטה עזך ישלח ה' מציון"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ה:ט׳",
+      "sefaria_ref": "Bereshit Rabbah 85:9",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.9",
+      "canonical_excerpt_he": "...יח), אָמַר רַבִּי חוּנְיָא נִצְנְצָה בָּהּ רוּחַ הַקֹּדֶשׁ, חוֹתָמְךָ, זוֹ מַלְכוּת, הֵיאךְ מָה דְאַתְּ אָמַר (שיר השירים ח, ו): שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, (ירמיה כב, כד): כִּי אִם יִהְיֶה כָּנְיָהוּ בֶן יְהוֹיָקִים מֶלֶךְ יְהוּדָה חוֹתָם עַל יַד יְמִינִי. וּפְתִילֶךָ, זוֹ סַנְהֶדְרִין, שֶׁהֵן מְצֻיָּנִין בִּפְתִיל, הֵיךְ מָה דְאַתְּ אָמַר (שמות לט, לא): פְּתִיל תְּכֵלֶת. וּמַטְּךָ, זֶה מֶלֶךְ הַמָּשִׁיחַ, הֵיאךְ מָה דְאַתְּ אָמַר (ישעיה יא, א): וְיָצָא חֹטֶר מִגֶּזַע יִשָּׁי, (תהלים קי, ב): מַטֵּה עֻזְךָ יִשְׁלַח ה' מִצִּיּוֹן. וַיִּתֶּן לָהּ וגו'...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור המדרש בראשי תיבות ובתיבת וכו עם השמטת פסוק ומראי מקומות"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s28-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8433,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7439,
+            "relevance": 0.8507,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.9",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5678-04-s01-01",
+          "sefaria_ref": "Song of Songs 8:6",
+          "display_he": "שיר השירים ח׳:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5678-04-s01-02",
+          "sefaria_ref": "Exodus 39:31",
+          "display_he": "שמות ל״ט:ל״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5678-04-s01-03",
+          "sefaria_ref": "Isaiah 11:1",
+          "display_he": "ישעיהו י״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5678-04-s01-04",
+          "sefaria_ref": "Psalms 110:2",
+          "display_he": "תהלים ק״י:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -508,10 +588,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_8.6",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5678-01-s28-02",
@@ -575,10 +655,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_39.31",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5678-01-s28-02",
@@ -644,95 +724,15 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.1",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5678-01-s28-02",
           "sefaria_ref": "Bereshit Rabbah 85:9",
           "display_he": "בראשית רבה פ״ה:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-vayeshev-5678-01-s28-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 68,
-        "char_end": 257,
-        "exact_text": "א\"ר חוניא נצנצה בה רוה\"ק חותמך זו מלכות המד\"א שימני כחותם על לבך וכו' ופתילך זו סנהדרין שהם מצויינין בפתיל המד\"א פתיל תכלת, ומטך זו מלך המשיח המד\"א ויצא חוטר מגזע ישי, מטה עזך ישלח ה' מציון"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "composite_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ה:ט׳",
-      "sefaria_ref": "Bereshit Rabbah 85:9",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.9",
-      "canonical_excerpt_he": "...יח), אָמַר רַבִּי חוּנְיָא נִצְנְצָה בָּהּ רוּחַ הַקֹּדֶשׁ, חוֹתָמְךָ, זוֹ מַלְכוּת, הֵיאךְ מָה דְאַתְּ אָמַר (שיר השירים ח, ו): שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, (ירמיה כב, כד): כִּי אִם יִהְיֶה כָּנְיָהוּ בֶן יְהוֹיָקִים מֶלֶךְ יְהוּדָה חוֹתָם עַל יַד יְמִינִי. וּפְתִילֶךָ, זוֹ סַנְהֶדְרִין, שֶׁהֵן מְצֻיָּנִין בִּפְתִיל, הֵיךְ מָה דְאַתְּ אָמַר (שמות לט, לא): פְּתִיל תְּכֵלֶת. וּמַטְּךָ, זֶה מֶלֶךְ הַמָּשִׁיחַ, הֵיאךְ מָה דְאַתְּ אָמַר (ישעיה יא, א): וְיָצָא חֹטֶר מִגֶּזַע יִשָּׁי, (תהלים קי, ב): מַטֵּה עֻזְךָ יִשְׁלַח ה' מִצִּיּוֹן. וַיִּתֶּן לָהּ וגו'...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור המדרש בראשי תיבות ובתיבת וכו עם השמטת פסוק ומראי מקומות"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s28-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8433,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7439,
-            "relevance": 0.8507,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5678-04-s01-01",
-          "sefaria_ref": "Song of Songs 8:6",
-          "display_he": "שיר השירים ח׳:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5678-04-s01-02",
-          "sefaria_ref": "Exodus 39:31",
-          "display_he": "שמות ל״ט:ל״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5678-04-s01-03",
-          "sefaria_ref": "Isaiah 11:1",
-          "display_he": "ישעיהו י״א:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5678-04-s01-04",
-          "sefaria_ref": "Psalms 110:2",
-          "display_he": "תהלים ק״י:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -783,10 +783,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_110.2",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5678-01-s28-02",
@@ -849,10 +849,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Horayot_10b.15",
       "quote_spans": [
         [
           17,
@@ -957,10 +957,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yevamot_39b.17",
       "quote_spans": [
         [
           12,
@@ -1016,10 +1016,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/I_Samuel_9.17",
       "quote_spans": [
         [
           98,
@@ -1078,8 +1078,8 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Menachot_44a.6",
       "quote_spans": [
         [
           110,
@@ -1132,10 +1132,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_30.3",
       "quote_spans": [
         [
           70,

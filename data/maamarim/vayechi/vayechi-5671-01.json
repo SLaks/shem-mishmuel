@@ -414,16 +414,6 @@
             "text": "."
           },
           {
-            "raw_pos": 660,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 686,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 715,
             "replace_len": 0,
             "text": "”"
@@ -466,67 +456,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayechi-5671-01-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 155,
-        "char_end": 172,
-        "exact_text": "יראו את ה' קדושיו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים ל״ד:י׳",
-      "sefaria_ref": "Psalms 34:10",
-      "sefaria_url": "https://www.sefaria.org/Psalms_34.10",
-      "canonical_excerpt_he": "יְר֣אוּ אֶת־יְהֹוָ֣ה קְדֹשָׁ֑יו כִּי־אֵ֥ין מַ֝חְס֗וֹר לִירֵאָֽיו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-vayechi-5671-01-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7597,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5671-01-s02-001",
-          "sefaria_ref": "Bereshit Rabbah 97:1",
-          "display_he": "בראשית רבה צ״ז:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-cue-vayechi-5671-01-s02-001",
       "seg_index": 2,
       "source_anchor": {
@@ -536,7 +465,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ז:א׳",
       "sefaria_ref": "Bereshit Rabbah 97:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
@@ -580,10 +509,71 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5671-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 155,
+        "char_end": 172,
+        "exact_text": "יראו את ה' קדושיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "תהלים ל״ד:י׳",
+      "sefaria_ref": "Psalms 34:10",
+      "sefaria_url": "https://www.sefaria.org/Psalms_34.10",
+      "canonical_excerpt_he": "יְר֣אוּ אֶת־יְהֹוָ֣ה קְדֹשָׁ֑יו כִּי־אֵ֥ין מַ֝חְס֗וֹר לִירֵאָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayechi-5671-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_34.10",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5671-01-s02-001",
+          "sefaria_ref": "Bereshit Rabbah 97:1",
+          "display_he": "בראשית רבה צ״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayechi-5671-01-02",
@@ -638,10 +628,10 @@
           35
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_32.15",
       "angle_id": "ang-a213d7db",
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
     },
@@ -690,10 +680,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_5.12",
       "angle_id": "ang-b9bd09e3",
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
     },
@@ -745,10 +735,10 @@
           "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_42.18",
       "quote_spans": [
         [
           77,
@@ -757,6 +747,78 @@
       ],
       "angle_id": "ang-44308c61",
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5671-01-s03-002",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 660,
+        "char_end": 690,
+        "exact_text": "בראשית ירא שבת ושבת אותיות בשת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, פינחס קכ״ג:ט׳",
+      "sefaria_ref": "Zohar, Pinchas 123:9",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Pinchas_123.9",
+      "canonical_excerpt_he": "אִיהִי פִּקּוּדָא תִּנְיָנָא מִסִּטְרָא דִּגְבוּרָה, יִרְאָה בְּחוּשְׁבָּן. וּרְמִיזָא בְּמִלַּת בְּרֵאשִׁית, יָרֵא בֹּשֶׁת. וְאוֹקְמוּהָ, מַאן דְּלֵית לֵיהּ בֹּשֶׁת פָּנִים, וַדַּאי דְּלָא עָמְדוּ אֲבָהֲתוֹי עַל טוּרָא דְּסִינַי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5671-01-s03-002",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7041,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5355,
+            "relevance": 0.8057,
+            "topic_alignment": 0.6577,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 1626,
+          "char_end": 1684,
+          "exact_text": "דבזמן שהי' בהמ\"ק קיים הי' רזי התורה נגלין לכל, משא\"כ בגלות"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-vayechi-5671-01-s03-003",
+          "sefaria_ref": "Tikkunei Zohar 145:5",
+          "display_he": "תיקוני זוהר קמ״ה:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          97,
+          115
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Pinchas_123.9"
     },
     {
       "citation_id": "cit-cue-vayechi-5671-01-s03-003",
@@ -809,87 +871,15 @@
         {
           "citation_id": "cit-cue-vayechi-5671-01-s03-002",
           "sefaria_ref": "Zohar, Pinchas 123:9",
-          "display_he": "זוהר הקדוש, פנחס קכ״ג:ט׳",
+          "display_he": "זוהר הקדוש, פינחס קכ״ג:ט׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html"
-    },
-    {
-      "citation_id": "cit-cue-vayechi-5671-01-s03-002",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 660,
-        "char_end": 690,
-        "exact_text": "בראשית ירא שבת ושבת אותיות בשת"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, פנחס קכ״ג:ט׳",
-      "sefaria_ref": "Zohar, Pinchas 123:9",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Pinchas_123.9",
-      "canonical_excerpt_he": "אִיהִי פִּקּוּדָא תִּנְיָנָא מִסִּטְרָא דִּגְבוּרָה, יִרְאָה בְּחוּשְׁבָּן. וּרְמִיזָא בְּמִלַּת בְּרֵאשִׁית, יָרֵא בֹּשֶׁת. וְאוֹקְמוּהָ, מַאן דְּלֵית לֵיהּ בֹּשֶׁת פָּנִים, וַדַּאי דְּלָא עָמְדוּ אֲבָהֲתוֹי עַל טוּרָא דְּסִינַי.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5671-01-s03-002",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7041,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5355,
-            "relevance": 0.8057,
-            "topic_alignment": 0.6577,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "extra_anchors": [
-        {
-          "char_start": 1608,
-          "char_end": 1684,
-          "exact_text": "ובזוה\"ק ריש ויקרא דבזמן שהי' בהמ\"ק קיים הי' רזי התורה נגלין לכל, משא\"כ בגלות"
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-cue-vayechi-5671-01-s03-003",
-          "sefaria_ref": "Tikkunei Zohar 145:5",
-          "display_he": "תיקוני זוהר קמ״ה:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          97,
-          115
-        ]
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_145.5"
     },
     {
       "citation_id": "cit-mem-vayechi-5671-01-s03-02",
@@ -936,10 +926,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_20.17",
       "quote_spans": [
         [
           101,
@@ -996,10 +986,10 @@
           "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.22",
       "extra_anchors": [
         {
           "char_start": 1007,
@@ -1062,10 +1052,10 @@
           344
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_22"
     },
     {
       "citation_id": "cit-iv-vayechi-5671-01-s03-01",
@@ -1112,10 +1102,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_46.1",
       "quote_spans": [
         [
           126,

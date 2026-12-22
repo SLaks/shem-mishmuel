@@ -222,21 +222,7 @@
           "expanded_he": "קודש הקדשים"
         }
       ],
-      "step_he": "הקבלת שלושת כלי הצואר לתפילה לקרבנות ולוידוי במקדש",
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 87,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 112,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      }
+      "step_he": "הקבלת שלושת כלי הצואר לתפילה לקרבנות ולוידוי במקדש"
     },
     {
       "seg_index": 3,
@@ -346,78 +332,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayigash-5673-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 37,
-        "exact_text": "ויפול על צוארי בנימין אחיו ויבך"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ה:י״ד",
-      "sefaria_ref": "Genesis 45:14",
-      "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
-      "canonical_excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5673-03-s01-397",
-          "sefaria_ref": "Bereshit Rabbah 93:12",
-          "display_he": "בראשית רבה צ״ג:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-9084576f",
-      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
-          "display_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
-          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "כינוי בית המקדש בשם צוואר",
-          "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
-          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-cue-vayigash-5673-03-s01-397",
       "seg_index": 1,
       "source_anchor": {
@@ -427,7 +341,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ג:י״ב",
       "sefaria_ref": "Bereshit Rabbah 93:12",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
@@ -472,10 +386,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
       "quote_spans": [
         [
           0,
@@ -511,6 +425,78 @@
           "angle_label_he": "כינוי בית המקדש בשם צואר",
           "one_line_note_he": "מבאר שבמדרש נקרא בית המקדש צואר על סמך הטעמים שבמדרש חזית לפסוק כמגדל דוד צוארך.",
           "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5673-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 37,
+        "exact_text": "ויפול על צוארי בנימין אחיו ויבך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ה:י״ד",
+      "sefaria_ref": "Genesis 45:14",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
+      "canonical_excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.14",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-03-s01-397",
+          "sefaria_ref": "Bereshit Rabbah 93:12",
+          "display_he": "בראשית רבה צ״ג:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-9084576f",
+      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
+          "display_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
+          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "כינוי בית המקדש בשם צוואר",
+          "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
+          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
         }
       ]
     },
@@ -667,10 +653,10 @@
         }
       },
       "source_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Shaar HaPesukim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
       "angle_id": "ang-3884bab2",
       "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים",
       "quote_spans": [
@@ -693,9 +679,9 @@
         "exact_text": "יכוין את לבו נגד בית קה\"ק"
       },
       "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "יד רמה כ״ה ע״ב:א׳",
+      "display_ref_he": "יד רמה על בבא בתרא כ״ה ע״ב:א׳",
       "sefaria_ref": "Yad Ramah on Bava Batra 25b:1",
       "sefaria_url": "https://www.sefaria.org/Yad_Ramah_on_Bava_Batra_25b.1",
       "canonical_excerpt_he": "...ארצם, ותניא נמי בפרק תפלת השחר (ברכות ל,א) היה עומד חוצה לארץ יכוין את לבו כנגד ארץ ישראל שנאמר [והתפללו אליך דרך ארצם היה עומד בארץ ישראל יכוין את לבו כנגד ירושלים שנאמר] והתפללו אל העיר הזאת, היה עומד בירושלים יכוין את לבו כנגד בית המקדש שנאמר והתפללו אל הבית הזה, היה עומד בבית המקדש יכוין את לבו כנגד בית קדשי הקדשים שנאמר והתפללו אל המקום הזה, היה עומד אחורי הפרוכת יראה עצמו כאלו הוא לפני הפרוכת, נמצא עומד בצפון הופך פניו למזרח במזרח הופך פניו למערב, נמצאו כל ישראל מכוונים את לבם למקום אחד. הילכך לדילן דיתבינן במערב העולם וצריכין לאפוכי אפין למזרח...",
@@ -703,11 +689,10 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שינוי קל באות שימוש של כנגד לנגד וקיצור בראשי תיבות"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5673-03-05",
@@ -856,7 +841,7 @@
       "sefaria_ref": "Peri Tzadik, Vayigash 16:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ביאור הקרבנות ובירור האכילה בבנימין",
@@ -872,9 +857,9 @@
         "blind_target_thesis_he": "המזבח בבית המקדש מברר את האכילה הקדושה וזהו עניין הצוואר עליו בכו יוסף ובנימין."
       },
       "guiding_question_he": "מה מוסיף הפרי צדיק בביאור אכילת הקרבנות בחלק בנימין לעומת בחינת הוושט במאמרנו?",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1"
     },
     {
       "parallel_id": "par-vayigash-5673-03-04",
@@ -927,7 +912,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 45:14:1",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "צוארי בנימין על שני מקדשים וכו'. בב\"ר (צג, יב) קאמר שם – וכי כמה צוארים היו לבנימין, אלא על שני מקדשים שעתידין להיות בחלקו ועתידין ליחרב, ובנימן בכה על צוואריו – ראה שמשכן שילה עתיד בחלקו ועתיד ליחרב, עד כאן. ויש לתמוה על מדרש זה דמאי שנא מ\"צואריו\" דגם הוא לשון רבים כמו 'ידיו ורגליו', ואם כן מה חלוק יש בין \"צוארי בנימין\" ובין \"צואריו\", ופירש הרד\"ק דלכך יבא לשון 'צואר' בלשון רבים מפני שיש בצואר שני צדדים, ומפני שיש בו שני צדדין נקרא הצואר בלשון רבים. ולי נראה דנקרא הצואר בלשון רבים כי מן הצואר ולמטה כל האיברים הם שנים שנים; שתי ידים, שתי רגלים, גם גוף האדם הם צלעות לימין האדם צלעות מיוחדת, ומצד שמאל צלעות מיוחדת, אבל הצואר מחבר שני הצדדין יחד, ומפני זה הצואר יקרא לפעמים לשון רבים – מפני שהוא חבור שני הצדדין, ולפעמים יקרא לשון יחיד לפי שהוא אחד גם כן, והוא עיקר הטעם. והרא\"ם מפרש כי בסמיכות אין דרך להיות נכתב...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד.",
@@ -942,9 +927,9 @@
         },
         "blind_target_thesis_he": "יוסף בכה על שני מקדשים ובנימין על משכן שילה, והצואר נזכר ברבים כי הוא מחבר הצדדין."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
       "guiding_question_he": "מדוע נכתב הצואר בלשון רבים אף שהוא איבר יחיד ואיך הדבר מאיר את תפקידו כממוצע?"
     },
     {
@@ -963,7 +948,7 @@
       "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:5",
       "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ד\"א ויתן את קולו בבכי השם שלא פייס כו'. נ\"ל דה\"ג ד\"א ויפול על צוארי בנימן אחיו ויבך וגו'. וס\"ל שהבכיה זו אינה צער אלא של שמחה וז\"ש כשם שיוסף פייס כו' כלו' שבכי יוסף הוא של שמחה בהמצאו עם אחיו ועי\"ז נתפייסו אחיו בהכירו כי הוא שש ושמח עמהם. כן הוא הבכי שמתוכו ישראל נגאלים. ולפ\"ז ובתחנונים אובילם לשון חנינה ורחמים כדפירש הרד\"ק. וכל מעשה האבות והשבטים סימן לבנים (יפ\"ת):",
       "relationship_type": "complementary_angle",
       "footnote_he": "בעץ יוסף מפרש שבכי יוסף היה מתוך שמחת הפיוס עם אחיו ומזה נפתח פתח לגאולה בתחנונים.",
@@ -978,9 +963,9 @@
         },
         "blind_target_thesis_he": "בית המקדש נקרא צואר כפסוק כמגדל דוד צוארך, ובכי יוסף ובנימין היה של שמחה ופיוס."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Rabbah with Etz Yosef, Warsaw, 1867",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987082&context=L&vid=NLI&search_scope=Local&tab=default_tab&lang=iw_IL",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
       "shared_anchors": [
         "Bereshit Rabbah 93:12"
       ],
