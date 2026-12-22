@@ -686,15 +686,39 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     page,
   }) => {
     const miketz = loadMaamar("miketz-5675-01");
-    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    const innerIdx = miketz.citations.findIndex(
+      (c) => Array.isArray(c.cited_via) && c.cited_via.length > 0,
+    );
+    expect(innerIdx).toBeGreaterThanOrEqual(0);
+    const innerCit = miketz.citations[innerIdx];
+    const viaEntry = innerCit.cited_via[0];
+    const outerIdx = miketz.citations.findIndex(
+      (c) => c.citation_id === viaEntry.citation_id,
+    );
+    expect(outerIdx).toBeGreaterThanOrEqual(0);
+    const outerCit = miketz.citations[outerIdx];
+    const innerFn = innerIdx + 1;
+    const outerFn = outerIdx + 1;
+    const unrelatedIdx = miketz.citations.findIndex(
+      (c) =>
+        c.citation_id !== innerCit.citation_id &&
+        c.citation_id !== outerCit.citation_id,
+    );
+    expect(unrelatedIdx).toBeGreaterThanOrEqual(0);
+    const unrelatedFn = unrelatedIdx + 1;
+
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
 
-    // Inner source (fn 2: Psalms 40:5) opens alone
+    // Inner source opens alone
     const dialogs = page.locator('#citation-slip aside[role="dialog"]');
     await expect(dialogs).toHaveCount(1);
 
-    // Click outer source link (fn 3: Bereshit Rabbah 89:3) inside the inner source's card header
-    const outerLink = dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first();
+    // Click outer source link inside the inner source's card header
+    const outerLink = dialogs
+      .first()
+      .locator("a", { hasText: viaEntry.display_he })
+      .first();
     await expect(outerLink).toBeVisible();
     await outerLink.click();
 
@@ -711,18 +735,24 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
 
     // Reopening the outer source directly MUST open only 1 popup (never resurrecting the old inner card)
-    await page.goto("/maamar/miketz-5675-01/2?footnote=3");
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${outerFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
     // Parent opened directly must still show its child citations inline
     await expect(dialogs.first()).toContainText("מביא:");
-    await expect(dialogs.first().locator("a", { hasText: "תהלים מ׳:ה׳" }).first()).toBeVisible();
+    await expect(
+      dialogs.first().locator("a", { hasText: innerCit.display_ref_he }).first(),
+    ).toBeVisible();
 
     // Same regression check via outside-click close after stacking
-    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
-    await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
+    await dialogs
+      .first()
+      .locator("a", { hasText: viaEntry.display_he })
+      .first()
+      .click();
     await expect(dialogs).toHaveCount(2);
 
     // Click outside on the maamar heading to close both at once
@@ -730,20 +760,26 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
 
     // Re-click the outer source directly in the text -> MUST open only 1 popup
-    const outerSup = page.locator('.cit-sup[data-cit-id="cit-miketz-5675-01-03"]').first();
+    const outerSup = page
+      .locator(`.cit-sup[data-cit-id="${outerCit.citation_id}"]`)
+      .first();
     await outerSup.scrollIntoViewIfNeeded();
     await outerSup.click();
     await expect(dialogs).toHaveCount(1);
 
     // Switch directly from stacked pair to an unrelated citation -> stack resets
-    await page.goto("/maamar/miketz-5675-01/2?footnote=2");
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
-    await dialogs.first().locator("a", { hasText: "בראשית רבה פ״ט:ג׳" }).first().click();
+    await dialogs
+      .first()
+      .locator("a", { hasText: viaEntry.display_he })
+      .first()
+      .click();
     await expect(dialogs).toHaveCount(2);
-    await page.goto("/maamar/miketz-5675-01/2?footnote=1");
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${unrelatedFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
-    await page.goto("/maamar/miketz-5675-01/2?footnote=3");
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${outerFn}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
 
@@ -752,7 +788,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
     await page.keyboard.press("l"); // EN mode
     const outerPhrase = page
-      .locator('.cit-phrase[data-cit-ids~="cit-miketz-5675-01-03"][data-cit-ids~="cit-vag-miketz-5675-01-02-050"]')
+      .locator(`.cit-phrase[data-cit-ids~="${outerCit.citation_id}"], .cit-phrase[data-cit-ids~="${innerCit.citation_id}"]`)
       .first();
     await outerPhrase.scrollIntoViewIfNeeded();
     await outerPhrase.click();
