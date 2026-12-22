@@ -295,3 +295,13 @@ Declarative import-pipeline stage registry (`PipelineStageSpec`, `PIPELINE_STAGE
 - `smlib.cross_year`: `DEFAULT_VERIFIED_CROSS_YEAR_EDGES_PATH`, `load_verified_cross_year_edges()`, `save_verified_cross_year_edges()` (loaded automatically by `corpus_commit` and `rebuild_matching_indexes` so blind-verified cross-year edges survive every subsequent commit).
 - `smlib.hebrew_text`: `RAW_CHUNK_MARKER_RE`, `has_raw_chunk_marker()`.
 - `smlib.adaptive_learning`: `make_parallel_pair_key()`, `make_vague_cue_target_key()`, `make_selfref_pair_key()`, `make_quote_witness_key()`, `backfill_hard_negative_canaries()`, `check_channel_precision_red_flags()`.
+
+---
+
+## `smlib/adaptive_patterns.py`
+Seed-registry + `AdaptiveLearningStore` (`pattern_registry`) overlay loader for Hebrew word lists, stop words, framing cues, and compiled regexes backed by `scripts/smlib/adaptive_patterns_seed.json`: `load_pattern_seed_registry()`, `get_effective_pattern_tokens()`, `get_effective_pattern_tuple()`, `get_seed_pattern_set()`, `get_seed_pattern_tuple()`, `load_effective_pattern_set_from_disk()`, `load_effective_pattern_tuple_from_disk()`, `compile_adaptive_regex()`, `record_pattern_feedback()`, and `audit_pattern_registry_stats()`.
+
+---
+
+## `smlib/paths.py`
+Canonical repository, `data/`, `local_db/`, SQLite, registry, and seed path constants (`ROOT`, `DATA_DIR`, `SHARDS_DIR`, `INDEXES_DIR`, `LOCAL_DB_DIR`, `DEFAULT_SQLITE_PATH`, `DEFAULT_LEARNING_PATH`, `ADAPTIVE_PATTERNS_SEED_PATH`, etc.) eliminating duplicated path derivations across pipeline scripts.

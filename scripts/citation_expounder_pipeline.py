@@ -776,11 +776,16 @@ def merge_s1(*, run_dir: Path) -> dict[str, Any]:
     verdicts_dir = run_dir / "exp_s1_verdicts"
     raw_map = load_verdicts_map(verdicts_dir, pattern="es1verdict_*.json") if verdicts_dir.exists() else {}
 
+    missing_s1 = sorted(bid for bid in items_by_bid if bid not in raw_map)
+    gate(
+        not missing_s1,
+        "expounder_s1_merge",
+        "missing_s1_verdicts",
+        f"Missing {len(missing_s1)} expounder Stage 1 verdict(s): {missing_s1[:5]}",
+    )
     passed: list[dict[str, Any]] = []
     rejected = 0
     for bid, item in items_by_bid.items():
-        if bid not in raw_map:
-            continue
         v_obj = ExpounderStage1Verdict.model_validate(raw_map[bid])
         if v_obj.pass_to_s2:
             passed.append({**item, "s1_reason": v_obj.reason_short})

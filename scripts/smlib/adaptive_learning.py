@@ -13,7 +13,7 @@ overrides, and channel precision metrics strictly updated ONLY after Canary-deco
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
@@ -37,6 +37,8 @@ if __package__ in (None, ""):
         is_valid_proclitic_prefix,
         matches_with_proclitics,
         norm_quotes,
+        parse_canonical_hebrew_gematria,
+        parse_hebrew_gematria,
         strip_proclitic_prefix,
         strip_proclitics,
     )
@@ -73,6 +75,8 @@ else:
         is_valid_proclitic_prefix,
         matches_with_proclitics,
         norm_quotes,
+        parse_canonical_hebrew_gematria,
+        parse_hebrew_gematria,
         strip_proclitic_prefix,
         strip_proclitics,
     )
@@ -351,14 +355,216 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "suppressed_geresh_tokens": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.95),
     },
     "external_sources": {
-        "learned_external_resolutions": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.95),
+        "learned_external_resolutions": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
         "rejected_external_candidates": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.90),
     },
     "expounder": {
         "rejected_expounder_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
         "noisy_expounder_refs": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
     },
+    "pattern_registry": {
+        "learned_pattern_additions": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
+        "suppressed_pattern_tokens": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.92),
+    },
 }
+
+_EXCESS_TAV_GEMATRIA_RE = re.compile(r"ת{5,}")
+_HEB_LETTERS_ONLY_RE = re.compile(r"[^א-ת]+")
+_FINAL_FOLD_TRANS = str.maketrans("ךםןףץ", "כמנפצ")
+
+
+def _has_balanced_delimiters(text: str) -> bool:
+    """Return True if parentheses and square brackets are balanced and properly nested."""
+    for op, cl in (("(", ")"), ("[", "]")):
+        depth = 0
+        for ch in text:
+            if ch == op:
+                depth += 1
+            elif ch == cl:
+                depth -= 1
+                if depth < 0:
+                    return False
+        if depth != 0:
+            return False
+    return True
+
+
+_HEB_NUMERAL_VALUES: dict[str, int] = {
+    "אחד": 1,
+    "אחת": 1,
+    "שנים": 2,
+    "שניים": 2,
+    "שתים": 2,
+    "שתיים": 2,
+    "שתי": 2,
+    "שני": 2,
+    "שלש": 3,
+    "שלוש": 3,
+    "שלשה": 3,
+    "שלושה": 3,
+    "ארבע": 4,
+    "ארבעה": 4,
+    "חמש": 5,
+    "חמשה": 5,
+    "חמישה": 5,
+    "שש": 6,
+    "ששה": 6,
+    "שישה": 6,
+    "שבע": 7,
+    "שבעה": 7,
+    "שמונה": 8,
+    "תשע": 9,
+    "תשעה": 9,
+    "עשר": 10,
+    "עשרה": 10,
+    "עשרים": 20,
+    "שלשים": 30,
+    "שלושים": 30,
+    "ארבעים": 40,
+    "חמשים": 50,
+    "חמישים": 50,
+    "ששים": 60,
+    "שישים": 60,
+    "שבעים": 70,
+    "שמונים": 80,
+    "תשעים": 90,
+    "מאה": 100,
+    "מאתים": 200,
+    "מאתיים": 200,
+    "מאות": 100,
+    "אלף": 1000,
+    "אלפים": 1000,
+    "אלפיים": 2000,
+}
+_HEB_NUMERAL_VALUES_FOLDED: dict[str, int] = {k.translate(_FINAL_FOLD_TRANS): v for k, v in _HEB_NUMERAL_VALUES.items()}
+
+
+def _parse_hebrew_numeral_words(e_words_unfolded: Sequence[str], e_words_folded: Sequence[str]) -> int | None:
+    """Parse purely numeric Hebrew word phrases (e.g. `עשרים וחמשה`, `שארבעים ושנים`) to int."""
+    if not e_words_folded:
+        return None
+    total = 0
+    prev = 0
+    for wu, wf in zip(e_words_unfolded, e_words_folded, strict=True):
+        val = _HEB_NUMERAL_VALUES_FOLDED.get(wf)
+        if val is None and len(wu) >= 3 and is_valid_proclitic_prefix(wu[0]):
+            val = _HEB_NUMERAL_VALUES_FOLDED.get(wu[1:].translate(_FINAL_FOLD_TRANS))
+        if val is None:
+            return None
+        if val in (100, 1000) and prev in range(1, 10):
+            total += prev * val - prev
+            prev = prev * val
+        else:
+            total += val
+            prev = val
+    return total if total > 0 else None
+
+
+def _is_subseq_with_skips(needle: str, haystack: str, max_skips: int = 0) -> bool:
+    """Return True if `needle` appears in order in `haystack` skipping at most `max_skips` chars."""
+    if not needle:
+        return False
+    pos = 0
+    skips = 0
+    for ch in needle:
+        idx = haystack.find(ch, pos)
+        if idx == -1:
+            skips += 1
+            if skips > max_skips:
+                return False
+            continue
+        pos = idx + 1
+    return True
+
+
+def is_plausible_rt_expansion(abbr: str, expanded_he: str) -> bool:
+    """Reject clearly poisoned Rashei Tevos expansions (wrong acronym initials or unrelated phrases).
+
+    Allows:
+      - Hebrew numeral / gematria expansions whose parsed value matches the abbreviation gematria
+        (e.g. `כ"ה` -> `עשרים וחמשה`, `ופ"ו` -> `ושמונים ושישה`, rejecting `כמ"ש` -> `אחת עשרה`)
+      - Explicit print-typo or self-cited glosses (`(abbr)` or `דפוס: abbr`)
+      - Honorific/gloss lead-in (`שם ...`, e.g. `אד'` -> `שם אדני`)
+      - Acronym letters appearing in order across `expanded_he` with plausible leading letter
+        (never collapsing 2-letter acronyms to 1 letter via proclitic stripping or dedup;
+        tolerating 1 skipped internal letter only on 4+ letter acronyms like `יצה"ט` or `זלללה"ה`).
+    """
+    a_raw = strip_diacritics(abbr or "").strip()
+    e_raw = strip_diacritics(expanded_he or "").strip()
+    a_cons = _HEB_LETTERS_ONLY_RE.sub("", a_raw).translate(_FINAL_FOLD_TRANS)
+    e_no_paren = re.sub(r"\([^)]*\)", " ", e_raw).strip()
+    e_words_unfolded = [_HEB_LETTERS_ONLY_RE.sub("", w) for w in (e_no_paren or e_raw).split()]
+    e_words_unfolded = [w for w in e_words_unfolded if w]
+    e_words = [w.translate(_FINAL_FOLD_TRANS) for w in e_words_unfolded]
+    e_ints = {int(tok) for tok in re.findall(r"\d+", e_raw)}
+    if not a_cons or (not e_words and not e_ints):
+        return False
+    # Classical idiom seed allowlist (`<abbr>=><expanded_he>`, quote-normalized)
+    pair_key = f"{norm_quotes(a_raw)}=>{norm_quotes(e_raw)}"
+    from .adaptive_patterns import get_seed_pattern_set
+
+    if pair_key in get_seed_pattern_set("classical_rt_idioms"):
+        return True
+    # Explicit print-typo annotations; bare `(abbr)` requires exact anagram of expansion word initials
+    if f"דפוס: {a_raw}" in e_raw or f"בכתיב: {a_raw}" in e_raw:
+        return True
+    if f"({a_raw})" in e_raw and len(e_words) <= len(a_cons) <= len(e_words) + 1:
+        init_pool = Counter(w[0] for w in e_words)
+        for w in e_words:
+            if len(w) >= 2 and is_valid_proclitic_prefix(w[0]):
+                init_pool[w[1]] += 1
+        if all(init_pool[ch] >= cnt for ch, cnt in Counter(a_cons).items()):
+            return True
+    # Pure digit expansion or canonical gematria-matched Hebrew numeral words
+    num_val = _parse_hebrew_numeral_words(e_words_unfolded, e_words)
+    if num_val is not None or e_ints:
+        a_gem_cands: set[int] = set()
+        g_full = parse_canonical_hebrew_gematria(a_raw) or parse_hebrew_gematria(a_raw)
+        if g_full is not None and g_full > 0:
+            a_gem_cands.add(g_full)
+        if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[0]):
+            g_strip_canon = parse_canonical_hebrew_gematria(a_cons[1:])
+            if g_strip_canon is not None and g_strip_canon > 0:
+                a_gem_cands.add(g_strip_canon)
+        if num_val is not None:
+            return num_val in a_gem_cands
+        # Whole-token integer match using canonical gematria only (rejects `וכמ"ש -> שקר 360`, `כ"ה -> דף 15`)
+        canon_cands: set[int] = set()
+        gc_full = parse_canonical_hebrew_gematria(a_raw)
+        if gc_full is not None and gc_full > 0:
+            canon_cands.add(gc_full)
+        if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[0]):
+            gc_strip = parse_canonical_hebrew_gematria(a_cons[1:])
+            if gc_strip is not None and gc_strip > 0:
+                canon_cands.add(gc_strip)
+        if e_ints & canon_cands:
+            return True
+    e_word_lists = [e_words]
+    if len(e_words) >= 2 and e_words_unfolded[0] == "שם":
+        e_word_lists.append(e_words[1:])
+    a_vars = [a_cons]
+    if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[0]):
+        a_vars.append(a_cons[1:])
+    # Collapse consecutive duplicate consonants only for 5+ letter emphatic honorifics (`זלללה"ה`)
+    if len(a_cons) >= 5:
+        a_dedup = re.sub(r"(.)\1+", r"\1", a_cons)
+        if a_dedup != a_cons:
+            a_vars.append(a_dedup)
+    for ew in e_word_lists:
+        e_joined = "".join(ew)
+        e_w0 = ew[0]
+        e_starts = {e_w0[0]}
+        if len(e_w0) >= 2 and is_valid_proclitic_prefix(e_w0[0]):
+            e_starts.add(e_w0[1])
+        if len(ew) >= 2 and len(e_w0) == 1 and is_valid_proclitic_prefix(e_w0):
+            e_starts.add(ew[1][0])
+        for av in a_vars:
+            a0 = av[0]
+            if a0 not in e_starts and not (a0 == "א" and "ה" in e_starts) and not (a0 == "ה" and "א" in e_starts):
+                continue
+            if _is_subseq_with_skips(av, e_joined, max_skips=1 if len(av) >= 4 else 0):
+                return True
+    return False
 
 
 def _utc_now() -> str:
@@ -453,7 +659,7 @@ class AdaptiveLearningStore:
                 time.sleep(_retry_delay * (attempt + 1))
         text_val = raw_text if raw_text is not None else ""
         try:
-            raw = json.loads(text_val)
+            raw = fast_loads(text_val)
             if isinstance(raw, dict):
                 return cls(target, raw, degraded=False)
             raise ValueError(f"Expected JSON object in {target}, got {type(raw).__name__}")
@@ -585,7 +791,7 @@ class AdaptiveLearningStore:
             )
         self.doc["updated_at"] = _utc_now()
         with file_lock(self.path):
-            return atomic_write_json(self.path, self.doc, indent=2)
+            return atomic_write_json(self.path, self.doc, indent=None)
 
     @classmethod
     def locked_update(cls, path: Path | str | None, updater: Any) -> Any:
@@ -599,7 +805,7 @@ class AdaptiveLearningStore:
                 )
             result = updater(store)
             store.doc["updated_at"] = _utc_now()
-            atomic_write_json(target, store.doc, indent=2)
+            atomic_write_json(target, store.doc, indent=None)
             return result
 
     def has_applied_run(self, pipeline: str, run_id: str) -> bool:
@@ -781,11 +987,13 @@ class AdaptiveLearningStore:
         *,
         max_observing_examples: int = 1,
         prune_singleton_observing: bool = True,
+        protected_keys_by_bucket: Mapping[tuple[str, str], set[str] | frozenset[str]] | None = None,
     ) -> dict[str, int]:
         """Re-evaluate promotion policies, prune low-signal observing singletons, and cap observing examples."""
         pruned_entries = 0
         demoted_entries = 0
         trimmed_examples = 0
+        prot_map = protected_keys_by_bucket or {}
         preserve_observing_pipelines = {"detector_recall", "citation_actions", "obligation_ledger"}
         for pname, lists in PIPELINE_POLICIES.items():
             pnode = self.doc.get("pipelines", {}).get(pname, {})
@@ -795,18 +1003,42 @@ class AdaptiveLearningStore:
                 bucket = pnode.get(lname)
                 if not isinstance(bucket, dict):
                     continue
+                prot_keys = prot_map.get((pname, lname), frozenset())
                 for k in list(bucket.keys()):
                     ent = bucket[k]
                     if not isinstance(ent, dict):
                         del bucket[k]
                         pruned_entries += 1
                         continue
-                    prev_st, new_st = _recompute_status(ent, policy)
+                    prev_st, new_st = _recompute_status(ent, policy, protected=(k in prot_keys))
+                    # Only prune true zero-signal observing entries (both counts zero) or strictly
+                    # one-sided buckets explicitly allowlisted; preserve counter-evidence on two-sided buckets.
+                    one_sided_zero_prune_buckets = {
+                        ("vague", "learned_collective_cues"),
+                    }
+                    if new_st == "observing" and k not in prot_keys and pname not in preserve_observing_pipelines:
+                        acc_n = int(ent.get("accepts", 0) or 0)
+                        rej_n = int(ent.get("rejects", 0) or 0)
+                        if (acc_n + rej_n) == 0:
+                            del bucket[k]
+                            pruned_entries += 1
+                            continue
+                        if (pname, lname) in one_sided_zero_prune_buckets and (
+                            (policy.mode == "accept" and acc_n == 0) or (policy.mode == "reject" and rej_n == 0)
+                        ):
+                            del bucket[k]
+                            pruned_entries += 1
+                            continue
                     if prev_st == "promoted" and new_st != "promoted":
                         demoted_entries += 1
                     if new_st == "observing":
                         tot = int(ent.get("accepts", 0)) + int(ent.get("rejects", 0))
-                        if prune_singleton_observing and tot <= 1 and pname not in preserve_observing_pipelines:
+                        if (
+                            prune_singleton_observing
+                            and tot <= 1
+                            and k not in prot_keys
+                            and pname not in preserve_observing_pipelines
+                        ):
                             del bucket[k]
                             pruned_entries += 1
                             continue
@@ -953,9 +1185,11 @@ class AdaptiveLearningStore:
             cat = str(out.category or "").strip()
             if cat:
                 pair_key = f"{zone_id}=>{cat}"
+                primary_list = "learned_zone_ref_compat" if outcome_str == "accept" else "rejected_zone_ref_pairs"
+                counter_list = "rejected_zone_ref_pairs" if outcome_str == "accept" else "learned_zone_ref_compat"
                 self.record_observation(
                     "citation_zone",
-                    "learned_zone_ref_compat",
+                    primary_list,
                     pair_key,
                     outcome=outcome_str,
                     source_id=out.maamar_id,
@@ -963,16 +1197,17 @@ class AdaptiveLearningStore:
                     payload={"zone_id": zone_id, "category": cat},
                     example=out.sefaria_ref,
                 )
-                self.record_observation(
-                    "citation_zone",
-                    "rejected_zone_ref_pairs",
-                    pair_key,
-                    outcome=outcome_str,
-                    source_id=out.maamar_id,
-                    run_id=run_id,
-                    payload={"zone_id": zone_id, "category": cat},
-                    example=out.sefaria_ref,
-                )
+                if pair_key in self.doc["pipelines"]["citation_zone"][counter_list]:
+                    self.record_observation(
+                        "citation_zone",
+                        counter_list,
+                        pair_key,
+                        outcome=outcome_str,
+                        source_id=out.maamar_id,
+                        run_id=run_id,
+                        payload={"zone_id": zone_id, "category": cat},
+                        example=out.sefaria_ref,
+                    )
             recorded += 1
         if run_id:
             self.mark_run_applied("citation_zone", run_id)
@@ -1052,24 +1287,31 @@ class AdaptiveLearningStore:
                 )
             else:
                 outcome_str = "accept" if item.accepted else "reject"
+                primary_sp = (
+                    "learned_left_edge_particles" if outcome_str == "accept" else "suppressed_left_edge_particles"
+                )
+                counter_sp = (
+                    "suppressed_left_edge_particles" if outcome_str == "accept" else "learned_left_edge_particles"
+                )
                 self.record_observation(
                     "span_alignment",
-                    "learned_left_edge_particles",
+                    primary_sp,
                     stem,
                     outcome=outcome_str,
                     source_id=item.maamar_id,
                     run_id=run_id,
                     example=example,
                 )
-                self.record_observation(
-                    "span_alignment",
-                    "suppressed_left_edge_particles",
-                    stem,
-                    outcome=outcome_str,
-                    source_id=item.maamar_id,
-                    run_id=run_id,
-                    example=example,
-                )
+                if stem in self.doc["pipelines"]["span_alignment"][counter_sp]:
+                    self.record_observation(
+                        "span_alignment",
+                        counter_sp,
+                        stem,
+                        outcome=outcome_str,
+                        source_id=item.maamar_id,
+                        run_id=run_id,
+                        example=example,
+                    )
             recorded += 1
         if run_id:
             self.mark_run_applied("span_alignment", run_id)
@@ -1339,6 +1581,9 @@ class AdaptiveLearningStore:
 
             if not exp_clean:
                 continue
+            if fb.accepted and not is_plausible_rt_expansion(abbr_norm, exp_clean):
+                log.debug("Rejected implausible RT expansion %r -> %r (%s)", abbr_norm, exp_clean, fb.maamar_id)
+                continue
 
             # Positive geresh expansion records counter-evidence against any prior auto-suppression
             sup_bucket = self.doc["pipelines"]["rashei_tevos"]["suppressed_geresh_tokens"]
@@ -1568,6 +1813,9 @@ class AdaptiveLearningStore:
             accepted = bool(fb.accepted)
             mid = fb.maamar_id.strip()
             if not disp_key or not sref:
+                continue
+            if accepted and (not _has_balanced_delimiters(disp_key) or _EXCESS_TAV_GEMATRIA_RE.search(disp_key)):
+                log.debug("Rejected malformed external display_ref_he %r -> %r", disp_key, sref)
                 continue
             self.record_channel_metric(
                 "external_sources",
@@ -2069,12 +2317,11 @@ def sync_rt_overrides_to_learning(
 
     shards_by_mid: dict[str, dict[str, Any]] = {}
     for sp in sorted(shards_dir.rglob("*.json")):
-        if sp.stem not in by_mid:
-            continue
         try:
             doc = fast_loads(sp.read_bytes())
-            if isinstance(doc, dict) and doc.get("maamar_id"):
-                shards_by_mid[str(doc["maamar_id"])] = doc
+            mid_val = str(doc.get("maamar_id") or "") if isinstance(doc, dict) else ""
+            if mid_val and mid_val in by_mid:
+                shards_by_mid[mid_val] = doc
         except (OSError, ValueError) as exc:
             log.debug("Failed reading shard %s during RT learning sync: %s", sp, exc)
 
@@ -2087,6 +2334,12 @@ def sync_rt_overrides_to_learning(
         for si, cpos, abbr, expanded in items:
             raw = segs.get(si, "")
             if not raw or not (0 <= cpos < len(raw)):
+                continue
+            if raw[cpos : cpos + len(abbr)] != abbr:
+                log.debug("Skipping offset-mismatched RT override %s:%d:%d:%s", mid, si, cpos, abbr)
+                continue
+            if not is_plausible_rt_expansion(abbr, expanded):
+                log.debug("Skipping implausible RT override %s:%d:%d:%s -> %s", mid, si, cpos, abbr, expanded)
                 continue
             left_toks = re.findall(r"\S+", raw[:cpos])
             right_toks = re.findall(r"\S+", raw[cpos + len(abbr) :])

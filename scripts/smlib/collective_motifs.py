@@ -18,7 +18,7 @@ Pure Python stdlib (beyond sibling `scripts/` reference modules). Consolidates:
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
@@ -332,22 +332,33 @@ def compile_vague_cue_pattern(store: AdaptiveLearningStore) -> re.Pattern[str]:
         strip_diacritics(norm_quotes(x)).strip() for x in store.get_active_set("vague", "learned_collective_cues")
     }
 
-    verbs_alt = "|".join(_ATTRIBUTION_VERBS_PREFIX_FREE)
-    nouns_alt = "|".join(_COLLECTIVE_NOUNS_PREFIX_FREE)
-    standalone_alt = "|".join(_STANDALONE_COLLECTIVE_PREFIX_FREE)
-    bmak_works_alt = "|".join(_EXTERNAL_BMAK_WORKS_PREFIX_FREE)
+    def _keep_unsuppressed(items: Sequence[str]) -> list[str]:
+        return [it for it in items if strip_diacritics(norm_quotes(it)).strip() not in suppressed]
+
+    verbs_list = _keep_unsuppressed(_ATTRIBUTION_VERBS_PREFIX_FREE)
+    nouns_list = _keep_unsuppressed(_COLLECTIVE_NOUNS_PREFIX_FREE)
+    standalone_list = _keep_unsuppressed(_STANDALONE_COLLECTIVE_PREFIX_FREE)
+    bmak_list = _keep_unsuppressed(_EXTERNAL_BMAK_WORKS_PREFIX_FREE)
 
     # Order longest patterns first so regex alternation captures full verb+noun phrases.
-    branches: list[str] = [
-        # 1. External work + במק"א / במקום אחר
-        rf"(?:{_PROCLITIC_PREFIX_RX}(?:כמשל|בדברי|דברי|כמ[\"״]ש|כתבו?|שכתבו?|איתא|דאיתא|כדאיתא)\s+)?{_PROCLITIC_PREFIX_RX}(?:{bmak_works_alt})\s+(?:במק[\"״׳']א|במקום\s+אחר)",
-        # 2. Collective verb + optional כל + collective noun (with automatic proclitics)
-        rf"{_PROCLITIC_PREFIX_RX}(?:{verbs_alt})\s+(?:{_PROCLITIC_PREFIX_RX}כל\s+)?{_PROCLITIC_PREFIX_RX}(?:{nouns_alt})",
-        # 3. Noun-first collective attribution (e.g. וכל המפרשים נתקשו / והמפרשים הקשו)
-        rf"{_PROCLITIC_PREFIX_RX}(?:כל\s+)?{_PROCLITIC_PREFIX_RX}(?:{nouns_alt})\s+{_PROCLITIC_PREFIX_RX}(?:{verbs_alt})",
-        # 4. Standalone collective / Lurianic nouns
-        rf"{_PROCLITIC_PREFIX_RX}(?:{standalone_alt})",
-    ]
+    branches: list[str] = []
+    if bmak_list:
+        bmak_works_alt = "|".join(bmak_list)
+        branches.append(
+            rf"(?:{_PROCLITIC_PREFIX_RX}(?:כמשל|בדברי|דברי|כמ[\"״]ש|כתבו?|שכתבו?|איתא|דאיתא|כדאיתא)\s+)?{_PROCLITIC_PREFIX_RX}(?:{bmak_works_alt})\s+(?:במק[\"״׳']א|במקום\s+אחר)"
+        )
+    if verbs_list and nouns_list:
+        verbs_alt = "|".join(verbs_list)
+        nouns_alt = "|".join(nouns_list)
+        branches.append(
+            rf"{_PROCLITIC_PREFIX_RX}(?:{verbs_alt})\s+(?:{_PROCLITIC_PREFIX_RX}כל\s+)?{_PROCLITIC_PREFIX_RX}(?:{nouns_alt})"
+        )
+        branches.append(
+            rf"{_PROCLITIC_PREFIX_RX}(?:כל\s+)?{_PROCLITIC_PREFIX_RX}(?:{nouns_alt})\s+{_PROCLITIC_PREFIX_RX}(?:{verbs_alt})"
+        )
+    if standalone_list:
+        standalone_alt = "|".join(standalone_list)
+        branches.append(rf"{_PROCLITIC_PREFIX_RX}(?:{standalone_alt})")
 
     for extra_phrase in sorted(learned, key=len, reverse=True):
         if extra_phrase and extra_phrase not in suppressed:
@@ -355,6 +366,8 @@ def compile_vague_cue_pattern(store: AdaptiveLearningStore) -> re.Pattern[str]:
             if frag:
                 branches.insert(0, frag)
 
+    if not branches:
+        return re.compile(r"(?!x)x")
     full_pat = r"(?<![\u05D0-\u05EA])(?:" + "|".join(branches) + r")(?![\u05D0-\u05EA])"
     return re.compile(full_pat)
 

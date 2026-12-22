@@ -134,7 +134,12 @@ def _parse_page_num_from_filename(path: Path, fallback: int = 1) -> int:
 
 def parse_alto_xml(xml_text: str, *, default_page_num: int = 1) -> list[OcrWordBox]:
     """Parse ALTO XML (NLI/LOC v2–v4) safely via lazy `defusedxml` into ordered `OcrWordBox` tokens."""
-    import defusedxml.ElementTree as ET
+    try:
+        import defusedxml.ElementTree as ET
+    except ImportError as exc:
+        raise ImportError(
+            "ALTO XML parsing requires optional package `defusedxml` (install via `uv add defusedxml`)."
+        ) from exc
 
     root = ET.fromstring(xml_text)
     words: list[OcrWordBox] = []
@@ -252,9 +257,17 @@ def parse_hocr_or_tesseract_choices(content: str, *, default_page_num: int = 1) 
         doc = json.loads(stripped)
         return _words_from_choice_json_obj(doc, default_page_num=default_page_num)
 
-    from bs4 import BeautifulSoup
-
-    soup = BeautifulSoup(stripped, "lxml")
+    try:
+        from bs4 import BeautifulSoup, FeatureNotFound
+    except ImportError as exc:
+        raise ImportError(
+            "hOCR parsing requires optional package `beautifulsoup4` (install via `uv add beautifulsoup4`)."
+        ) from exc
+    try:
+        soup = BeautifulSoup(stripped, "lxml")
+    except FeatureNotFound:
+        log.debug("lxml parser unavailable for hOCR; falling back to stdlib html.parser")
+        soup = BeautifulSoup(stripped, "html.parser")
     words: list[OcrWordBox] = []
     fallback_pnum = default_page_num
     mpage = re.search(r"ppageno\s+(\d+)", stripped)

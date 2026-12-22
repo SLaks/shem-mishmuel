@@ -3648,7 +3648,12 @@ def run_apply(
             )
             for p in promoted
         ]
-        run_tag = f"ext_apply:{Path(run_dir).name}" if run_dir else f"ext_apply:{len(promoted)}"
+        _prom_sig = hashlib.sha1(
+            "\n".join(sorted(f"{p['maamar_id']}|{p['display_ref_he']}|{p['sefaria_ref']}" for p in promoted)).encode(
+                "utf-8"
+            )
+        ).hexdigest()[:10]
+        run_tag = f"ext_apply:{Path(run_dir).name}" if run_dir else f"ext_apply:{_prom_sig}"
         AdaptiveLearningStore.locked_update(
             eff_lp,
             lambda lstore: lstore.record_external_resolution_feedback(run_tag, ext_outcomes),

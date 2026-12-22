@@ -85,7 +85,6 @@ PROVIDER_RANK: dict[str, int] = {
 }
 
 _NIKUD_RE = DIACRITICS_RE
-_WORK_CLEAN_RE = re.compile(r"[\"'״׳()\[\],.:;\-]+")
 
 # Header prefix patterns in Otzaria / Dicta / Wikisource Sefarim chunks
 _SIMAN_HEADER_RE = re.compile(
@@ -93,28 +92,9 @@ _SIMAN_HEADER_RE = re.compile(
     r"[\u05D0-\u05EA\"״'׳\s\-]{1,32})(?:</b>)?(?:\s*[:.\-\n]|$)"
 )
 
-_GEM_ONES = {"א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9}
-_GEM_TENS = {
-    "י": 10,
-    "כ": 20,
-    "ך": 20,
-    "ל": 30,
-    "מ": 40,
-    "ם": 40,
-    "נ": 50,
-    "ן": 50,
-    "ס": 60,
-    "ע": 70,
-    "פ": 80,
-    "ף": 80,
-    "צ": 90,
-    "ץ": 90,
-}
-_GEM_HUNDREDS = {"ק": 100, "ר": 200, "ש": 300, "ת": 400}
-
 
 def hebrew_gematria_to_int(tok: str) -> int | None:
-    return parse_hebrew_gematria(tok, max_val=400)
+    return parse_hebrew_gematria(tok, max_val=1500)
 
 
 def canonical_work_key(work_he: str) -> str:

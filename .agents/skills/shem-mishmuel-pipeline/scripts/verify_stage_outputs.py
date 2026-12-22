@@ -2911,6 +2911,7 @@ def _check_generic_blind_stage(
     verdict_pattern: str,
     model_cls: type[Any],
     ack_red_flags: bool = False,
+    require_decoys: bool = True,
 ) -> int:
     """Verify Canary gate + verdict completeness + red-flag thresholds for expounder/Phase 2/cross-year blind stages."""
     from smlib.blind import load_typed_verdicts_map
@@ -2921,9 +2922,16 @@ def _check_generic_blind_stage(
         print(f"SKIP: {stage_name} key not present at {key_path}")
         return 0
     key_raw = read_json(key_path)
-    entries = key_raw.get("entries") or key_raw.get("items") or []
-    if isinstance(entries, dict):
-        entries = list(entries.values())
+    raw_entries = key_raw.get("entries") or key_raw.get("items") or []
+    entry_pairs: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(raw_entries, dict):
+        for ek, ev in sorted(raw_entries.items()):
+            if isinstance(ev, dict):
+                entry_pairs.append((str(ev.get("blind_id") or ev.get("bid") or ek), ev))
+    elif isinstance(raw_entries, list):
+        entry_pairs.extend(
+            (str(ev.get("blind_id") or ev.get("bid") or ""), ev) for ev in raw_entries if isinstance(ev, dict)
+        )
     verdicts_dir = run_dir / verdicts_rel
     verdicts = (
         load_typed_verdicts_map(verdicts_dir, model_cls, pattern=verdict_pattern) if verdicts_dir.is_dir() else {}
@@ -2931,16 +2939,17 @@ def _check_generic_blind_stage(
 
     missing_real: list[str] = []
     missing_canary: list[str] = []
+    giveaway_ids: list[str] = []
     total_decoys = 0
     false_accepts = 0
     accepted = 0
     rejected = 0
-    for ent in entries:
-        if not isinstance(ent, dict):
-            continue
-        bid = str(ent.get("blind_id") or ent.get("bid") or "")
+    for bid, ent in entry_pairs:
         if not bid:
             continue
+        low_bid = bid.lower()
+        if "canary" in low_bid or "decoy" in low_bid:
+            giveaway_ids.append(bid)
         is_can = bool(ent.get("is_canary"))
         v_obj = verdicts.get(bid)
         if v_obj is None:
@@ -2952,7 +2961,8 @@ def _check_generic_blind_stage(
         is_acc = bool(getattr(v_obj, "accepted", getattr(v_obj, "is_accepted", getattr(v_obj, "pass_to_s2", False))))
         if is_can:
             total_decoys += 1
-            if is_acc:
+            is_false_acc = bool(getattr(v_obj, "is_canary_false_accept", is_acc))
+            if is_false_acc:
                 false_accepts += 1
         elif is_acc:
             accepted += 1
@@ -2960,6 +2970,10 @@ def _check_generic_blind_stage(
             rejected += 1
 
     errors: list[str] = []
+    if giveaway_ids:
+        errors.append(f"Blind key contains leaked giveaway ID(s): {giveaway_ids[:5]}")
+    if require_decoys and entry_pairs and total_decoys == 0 and not missing_canary:
+        errors.append(f"Non-empty blind stage {stage_name} has zero Canary decoys")
     if missing_canary:
         errors.append(f"Missing {len(missing_canary)} Canary decoy verdict(s): {missing_canary[:5]}")
     if missing_real:
@@ -2968,12 +2982,20 @@ def _check_generic_blind_stage(
     if total_decoys > 0 and canary_rate >= 0.03:
         errors.append(f"Canary decoy false-accept rate {false_accepts}/{total_decoys} ({canary_rate:.1%}) >= 3%")
 
-    base_rc = 3 if (total_decoys > 0 and canary_rate >= 0.03) else (2 if (missing_canary or missing_real) else 0)
+    base_rc = (
+        3
+        if (
+            giveaway_ids
+            or (require_decoys and entry_pairs and total_decoys == 0 and not missing_canary)
+            or (total_decoys > 0 and canary_rate >= 0.03)
+        )
+        else (2 if (missing_canary or missing_real) else 0)
+    )
     rf_rc = _finalize_stage_red_flags(
         stage_name,
         run_dir,
         errors=errors,
-        total_items=len(entries),
+        total_items=len(entry_pairs),
         accepted_count=accepted,
         rejected_count=rejected,
         canary_false_accepts=false_accepts,
@@ -2982,6 +3004,9 @@ def _check_generic_blind_stage(
         base_rc=base_rc,
     )
     if rf_rc != 0:
+        if errors and not (run_dir / "red_flag_pause.json").is_file():
+            for err in errors:
+                print(f"{stage_name.upper()} FAIL: {err}")
         return rf_rc
     print(
         f"{stage_name.upper()} PASSED! accepted={accepted}, rejected={rejected}, decoys={false_accepts}/{total_decoys}"
@@ -3121,6 +3146,7 @@ def main() -> int:
             verdict_pattern="es1verdict_*.json",
             model_cls=ExpounderStage1Verdict,
             ack_red_flags=args.ack_red_flags,
+            require_decoys=False,
         )
     if args.stage == "expounder-s2":
         from smlib.schemas import ExpounderStage2Verdict

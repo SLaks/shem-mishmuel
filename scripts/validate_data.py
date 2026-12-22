@@ -40,6 +40,7 @@ from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import STOPWORDS_HE
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.schemas import (
     BiureiMusagimDocument,
@@ -67,7 +68,7 @@ def has_leading_intro_quote(text: str) -> bool:
     return bool(toks) and mec.is_leading_intro_token(toks[0])
 
 
-CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
+CORRUPT_RT_PREFIXES: tuple[str, ...] = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
 HOMOGRAPH_TRAP_PATTERNS = [
     ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
     ("בְּשֶׁלָּוָה", "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"),

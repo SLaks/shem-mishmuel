@@ -358,7 +358,15 @@ class TestAdaptiveLearningAndPostMergeLoops(unittest.TestCase):
                             category="chassidus_acharonim",
                             accepted=True,
                             maamar_id="m1",
-                        )
+                        ),
+                        ExternalResolutionFeedback(
+                            display_ref_he="אבני נזר או״ח סי׳ לד",
+                            sefaria_ref="JewishBooks:Avnei_Nezer_OC_34",
+                            source_provider="jewishbooks",
+                            category="chassidus_acharonim",
+                            accepted=True,
+                            maamar_id="m2",
+                        ),
                     ],
                 )
                 # 3) expounder pipeline (typed Pydantic v2 models)

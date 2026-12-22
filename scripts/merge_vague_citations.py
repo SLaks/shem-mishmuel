@@ -249,10 +249,11 @@ def record_vague_run_feedback(
                 run_id=run_id,
             )
         if cue:
-            store.record_observation("vague", "learned_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id)
-            store.record_observation(
-                "vague", "suppressed_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id
-            )
+            primary_vc = "learned_collective_cues" if obs == "accept" else "suppressed_collective_cues"
+            counter_vc = "suppressed_collective_cues" if obs == "accept" else "learned_collective_cues"
+            store.record_observation("vague", primary_vc, cue, outcome=obs, source_id=mid, run_id=run_id)
+            if cue in store.doc["pipelines"]["vague"][counter_vc]:
+                store.record_observation("vague", counter_vc, cue, outcome=obs, source_id=mid, run_id=run_id)
             if sref:
                 zo = czm.make_zone_outcome(
                     cue_or_text=cue,

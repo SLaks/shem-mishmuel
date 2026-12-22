@@ -514,7 +514,7 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
             polluted_refs.append(sref)
 
     if CITED_REFS_DIR.exists():
-        for cfile in CITED_REFS_DIR.glob("*.json"):
+        for cfile in sorted(CITED_REFS_DIR.glob("*.json")):
             try:
                 obj = fast_loads(cfile.read_bytes())
                 req = str(obj.get("requested_ref") or "")

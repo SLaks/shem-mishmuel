@@ -44,6 +44,7 @@ from smlib.hebrew_norm import (
     strip_proclitics,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
 from smlib.io import atomic_write_json
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
 
@@ -76,56 +77,8 @@ _DIYUK_LEAD_PREFIX_RX = re.compile(
 _DIYUK_TAIL_SPLIT_RX = re.compile(
     r"\s+(?:מלשון|לשון|פירוש|מדוע|שמשמע|כלומר|ואילו|ולא|בלי|בלא|כי|מיותר|ע[\"״]כ|מול|קודם|-|–)(?:\s+|$)"
 )
-_DIYUK_TRAILING_META = frozenset({"המפסיקים", "מיותר"})
-_DIYUK_SINGLE_SKIP = frozenset(
-    {
-        "את",
-        "של",
-        "על",
-        "אל",
-        "מן",
-        "כי",
-        "לא",
-        "לו",
-        "לי",
-        "לה",
-        "בו",
-        "בה",
-        "או",
-        "גם",
-        "כל",
-        "עם",
-        "הוא",
-        "היא",
-        "הם",
-        "הן",
-        "אשר",
-        "אלא",
-        "אבל",
-        "כמו",
-        "כך",
-        "כן",
-        "מה",
-        "מי",
-        "יש",
-        "אין",
-        "אם",
-        "עד",
-        "רק",
-        "עוד",
-        "פני",
-        "לפני",
-        "אחר",
-        "תחת",
-        "בין",
-        "תוך",
-        "לפי",
-        "היה",
-        "היו",
-        "די",
-        "פי",
-    }
-)
+_DIYUK_TRAILING_META: frozenset[str] = load_effective_pattern_set_from_disk("diyuk_trailing_meta")
+_DIYUK_SINGLE_SKIP: frozenset[str] = load_effective_pattern_set_from_disk("diyuk_single_skip")
 
 CONTENT_ABBR: dict[str, tuple[str, ...]] = {
     "הקבה": ("הקדוש", "ברוך", "הוא"),
@@ -152,175 +105,13 @@ CONTENT_ABBR: dict[str, tuple[str, ...]] = {
     "שהש": ("שיר", "השירים"),
 }
 
-DROP_ABBR = frozenset(
-    {
-        "עש",
-        "עכל",
-        "וכו",
-        "וגו",
-        "וכולי",
-        "עיש",
-        "כמש",
-        "עפי",
-        "עי",
-        "עפ",
-        "עכ",
-        "ממ",
-        "אעפ",
-        "אעפכ",
-        "רל",
-        "שנ",
-        "שנא",
-        "דכתי",
-        "ההד",
-        "כלו",
-    }
-)
+DROP_ABBR: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_drop_abbr")
 
-STOP_WORDS = frozenset(
-    {
-        "את",
-        "של",
-        "על",
-        "אל",
-        "מן",
-        "כי",
-        "לא",
-        "לו",
-        "לי",
-        "לה",
-        "בו",
-        "בה",
-        "או",
-        "גם",
-        "כל",
-        "עם",
-        "זה",
-        "זו",
-        "זאת",
-        "הוא",
-        "היא",
-        "הם",
-        "הן",
-        "אשר",
-        "אלא",
-        "אבל",
-        "כמו",
-        "כך",
-        "כן",
-        "מה",
-        "מי",
-        "יש",
-        "אין",
-        "אם",
-        "עד",
-        "רק",
-        "עוד",
-        "פני",
-        "אחר",
-        "תחת",
-        "בין",
-        "תוך",
-        "לפי",
-        "היה",
-        "היו",
-        "יהיה",
-        "להיות",
-        "אמר",
-        "אמרו",
-        "אומר",
-        "נאמר",
-        "כתיב",
-        "כתוב",
-        "מאי",
-        "דא",
-        "הא",
-        "הכי",
-        "ליה",
-        "להו",
-        "ביה",
-        "מניה",
-        "כד",
-        "היינו",
-        "כדי",
-        "לכן",
-        "לפיכך",
-        "אינו",
-        "אינה",
-        "אינם",
-        "פי",
-        "ידי",
-        "שום",
-        "אותו",
-        "אותה",
-        "אותם",
-        "שלו",
-        "בהם",
-        "להם",
-        "לנו",
-        "אלו",
-        "הללו",
-        "כבר",
-        "הנה",
-        "הרי",
-        "די",
-        "ד",
-        "אצל",
-        "ממנו",
-        "ממנה",
-        "עליו",
-        "עליהם",
-        "אליו",
-        "אליהם",
-    }
-)
+STOP_WORDS: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_stop_words")
 
-TRAILING_DANGLING = frozenset(
-    {
-        "של",
-        "את",
-        "על",
-        "אל",
-        "מן",
-        "אלא",
-        "כי",
-        "אשר",
-        "כדי",
-        "מפני",
-        "לפי",
-        "כאשר",
-        "בין",
-        "תחת",
-        "אצל",
-        "עם",
-        "או",
-        "גם",
-        "אבל",
-        "די",
-        "פי",
-        "ידי",
-        "נאמר",
-        "כתיב",
-        "כמו",
-        "לכן",
-        "לפיכך",
-        "לא",
-        "אין",
-    }
-)
+TRAILING_DANGLING: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_trailing_dangling")
 
-LEADING_META = frozenset(
-    {
-        "נאמר",
-        "כתיב",
-        "כתוב",
-        "כן",
-        "הנה",
-        "אלא",
-        "כי",
-        "של",
-    }
-)
+LEADING_META: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_leading_meta")
 
 # Unambiguous >=3-letter stems safe for full 0-3 proclitic matching (excluding stems whose
 # prefixed forms are distinct Hebrew content words like `מאמר`, `שמן`, `מלא`, `בעל`, `שאל`, `בכי`, `שדי`).

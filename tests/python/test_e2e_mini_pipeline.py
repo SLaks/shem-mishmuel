@@ -427,6 +427,7 @@ class TestOfflineZeroTokenMiniPipeline(unittest.TestCase):
                     verdicts_rel="exp_s1_verdicts",
                     verdict_pattern="es1verdict_*.json",
                     model_cls=ExpounderStage1Verdict,
+                    require_decoys=False,
                 ),
                 0,
             )

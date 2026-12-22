@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Single-source-of-truth declarative seed registry for Rabbinic Hebrew heuristics, word lists, and compiled alternation regexes. Overlaid dynamically at runtime with AdaptiveLearningStore pipeline 'pattern_registry' (seed + promoted/pinned additions - promoted/pinned suppressions).",
+  "patterns": {
+    "corrupt_rt_prefixes": {
+      "kind": "substring_list",
+      "description": "Known corrupted Rashei Tevos expansion substrings rejected by repair_rashei_tevos and validate_data.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "האמר רבי",
+        "לבעולם",
+        "הרבי משה",
+        "ברבי שלמה",
+        "המורנו הרב",
+        "במורנו הרב"
+      ]
+    },
+    "classical_rt_idioms": {
+      "kind": "token_set",
+      "description": "Classical Rabbinic Rashei Tevos idiom pairs (<abbr>=><expanded_he>) whose surface initials undergo morphological or pious-letter substitution.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "יע\"ש=>עיין שם",
+        "י\"ק=>שם י\"ה",
+        "כו\"כ=>כמה וכמה"
+      ]
+    },
+    "citation_highlight_stop_words": {
+      "kind": "token_set",
+      "description": "High-frequency function words down-weighted during Smith-Waterman quote highlighting in citation_highlighter.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אבל", "או", "אומר", "אותה", "אותו", "אותם", "אחר", "אין", "אינה", "אינו",
+        "אינם", "אל", "אלא", "אלו", "אליהם", "אליו", "אם", "אמר", "אמרו", "אצל",
+        "אשר", "את", "בה", "בהם", "בו", "ביה", "בין", "גם", "ד", "דא", "די", "הא",
+        "הוא", "היא", "היה", "היו", "היינו", "הכי", "הללו", "הם", "הן", "הנה",
+        "הרי", "זאת", "זה", "זו", "ידי", "יהיה", "יש", "כבר", "כד", "כדי", "כי",
+        "כך", "כל", "כמו", "כן", "כתוב", "כתיב", "לא", "לה", "להו", "להיות",
+        "להם", "לו", "לי", "ליה", "לכן", "לנו", "לפי", "לפיכך", "מאי", "מה",
+        "מי", "ממנה", "ממנו", "מן", "מניה", "נאמר", "עד", "עוד", "על", "עליהם",
+        "עליו", "עם", "פי", "פני", "רק", "שום", "של", "שלו", "תוך", "תחת"
+      ]
+    },
+    "citation_highlight_drop_abbr": {
+      "kind": "token_set",
+      "description": "Non-content editorial abbreviations stripped before quote-span alignment.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אעפ", "אעפכ", "דכתי", "ההד", "וגו", "וכו", "וכולי", "כלו", "כמש", "ממ",
+        "עי", "עיש", "עכ", "עכל", "עפ", "עפי", "עש", "רל", "שנ", "שנא"
+      ]
+    },
+    "citation_highlight_trailing_dangling": {
+      "kind": "token_set",
+      "description": "Clause-final connector tokens trimmed from right edges of quote spans.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אבל", "או", "אין", "אל", "אלא", "אצל", "אשר", "את", "בין", "גם", "די",
+        "ידי", "כאשר", "כדי", "כי", "כמו", "כתיב", "לא", "לכן", "לפי", "לפיכך",
+        "מן", "מפני", "נאמר", "על", "עם", "פי", "של", "תחת"
+      ]
+    },
+    "citation_highlight_leading_meta": {
+      "kind": "token_set",
+      "description": "Leading editorial introducer tokens trimmed from quote-span starts.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אלא", "הנה", "כי", "כן", "כתוב", "כתיב", "נאמר", "של"
+      ]
+    },
+    "diyuk_single_skip": {
+      "kind": "token_set",
+      "description": "Single function words skipped as standalone verbal-diyuk targets.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אבל", "או", "אחר", "אין", "אל", "אלא", "אם", "אשר", "את", "בה", "בו",
+        "בין", "גם", "די", "הוא", "היא", "היה", "היו", "הם", "הן", "יש", "כי",
+        "כך", "כל", "כמו", "כן", "לא", "לה", "לו", "לי", "לפי", "לפני", "מה",
+        "מי", "מן", "עד", "עוד", "על", "עם", "פי", "פני", "רק", "של", "תוך", "תחת"
+      ]
+    },
+    "diyuk_trailing_meta": {
+      "kind": "token_set",
+      "description": "Trailing editorial qualifiers stripped from diyuk notes.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": ["המפסיקים", "מיותר"]
+    },
+    "authority_framing_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Authority-framing cues checked around authority-cue scanner windows.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.90,
+      "seeds": [
+        "כמ\"ש", "כתב", "דברי", "שם", "פירוש", "עפ\"י", "עפי\"מ",
+        "איתא", "מפורש", "מבואר", "הובא"
+      ]
+    },
+    "typo_citation_cue_stopwords": {
+      "kind": "token_set",
+      "description": "Citation cue words skipped during typo detection in detect_typos.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אבל", "איתא", "אל", "אלא", "אלו", "אמר", "אשר", "את", "גם", "דאיתא",
+        "דכתיב", "הוא", "היא", "היה", "הם", "הנה", "ואמר", "והנה", "זאת", "זה",
+        "כי", "כך", "כל", "כמו", "כתיב", "לא", "מן", "על", "רק", "שכתוב", "שנאמר"
+      ]
+    },
+    "beit_abba_stop_stems": {
+      "kind": "token_set",
+      "description": "Stop stems filtered out when matching Beit Abba oral echoes in temporal_selfref_resolver.",
+      "proclitic_aware": true,
+      "min_count": 3,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אאמור", "אבא", "אבי", "אבל", "אבני", "אגלי", "אדמור", "אומר", "אלא",
+        "אמר", "אפשר", "באר", "בזה", "ביאר", "בענין", "דבר", "דהנה", "הגיד",
+        "היינו", "והנה", "וכו", "זצוקל", "זצל", "יודע", "כיון", "כמו", "כתב",
+        "להבין", "לומר", "לפי", "מארי", "מזה", "מכל", "מקום", "נזר", "נראה",
+        "עכל", "עניין", "ענין", "פירש", "שהרי", "שיש", "שכתוב", "שמעתי", "שנאמר"
+      ]
+    }
+  }
+}

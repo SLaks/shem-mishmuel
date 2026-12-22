@@ -488,7 +488,7 @@ def emit_canaries_from_report(
     }
     alias_lookup, non_src = load_authority_index(registry_path)
     store = AdaptiveLearningStore.load(eff_learning_path)
-    shard_by_mid = {p.stem: p for p in eff_shards_dir.rglob("*.json")}
+    shard_by_mid = {p.stem: p for p in sorted(eff_shards_dir.rglob("*.json"))}
 
     added = 0
     skipped = 0
@@ -584,7 +584,7 @@ def ingest_report(
             signatures.add(sig)
             doc = shard_cache.get(mid)
             if doc is None:
-                cand_paths = list(eff_shards_dir.rglob(f"{mid}.json"))
+                cand_paths = sorted(eff_shards_dir.rglob(f"{mid}.json"))
                 if cand_paths:
                     doc = json.loads(cand_paths[0].read_text(encoding="utf-8"))
                     shard_cache[mid] = doc

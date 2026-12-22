@@ -24,7 +24,6 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -34,10 +33,9 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr
-from smlib.audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes, load_audits_doc
+from smlib.audits_store import LEGACY_MONOLITHIC_FILENAME, load_audits_doc
 from smlib.blind import gate
-from smlib.catalog import SECTION_META_BY_ID
-from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.hebrew_text import norm_search_consonants
 from smlib.io import bump_sqlite_corpus_epoch, is_external_content_fts, open_sqlite
 
@@ -303,29 +301,16 @@ def main() -> int:
             changed_shard_writes.append((sp, doc))
         shard_docs[mid] = doc
 
-    sources_doc = rebuild_sources_index(shard_docs)
-    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc["verification_summary"]["local_db_indexed_segments"] = total_sqlite
-    eps = manifest_doc.setdefault("entrypoints", {})
-    eps["audits"] = "data/audits/index.json"
-    eps["audits_shard_pattern"] = "data/audits/{section_id}.json"
-    eps["audits_global"] = "data/audits/global.json"
-
-    audit_writes = build_sharded_audit_writes(
-        list(audits_doc.get("audits") or []),
-        schema_version=str(audits_doc.get("schema_version") or "1.0.0"),
-        audits_dir=AUDITS_DIR,
-        root=ROOT,
-        known_sections=set(SECTION_META_BY_ID.keys()),
-    )
-
-    commit_corpus_files(
-        shard_writes=changed_shard_writes,
-        index_writes=[*audit_writes.items(), (SOURCES_PATH, sources_doc)],
-        manifest_write=(MANIFEST_PATH, manifest_doc),
+    commit_res = rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        sqlite_path=DB_PATH,
+        local_db_indexed_segments=total_sqlite,
         stage="repair_citation_labels",
     )
+    sources_doc = commit_res["sources_doc"]
     legacy_monolith = AUDITS_DIR / LEGACY_MONOLITHIC_FILENAME
     if legacy_monolith.exists():
         legacy_monolith.unlink()

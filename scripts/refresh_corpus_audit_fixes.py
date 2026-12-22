@@ -395,6 +395,8 @@ def _run_refresh(
             f"Missing audits directory: {audits_dir}",
         )
         assert_audits_doc = audits_doc if audits_doc is not None else {}
+        # Commit shard fixes before Stage 0 reads shard files, then rebuild indexes/manifest AFTER Stage 0
+        # so citation angle updates written by run_stage0 never leave indexes/manifest stale.
         rebuild_and_commit_corpus_indexes(
             data_dir=DATA_DIR,
             shard_docs=all_shard_docs,
@@ -403,7 +405,6 @@ def _run_refresh(
             changed_shard_writes=changed_writes,
             stage="refresh_corpus_audit_fixes",
         )
-
         if graph_db_path.parent.is_dir():
             with open_sqlite(sqlite_path, readonly=True) as s_con:
                 with open_citation_graph(graph_db_path) as g_con:
@@ -416,6 +417,17 @@ def _run_refresh(
                         learning_path=learning_path,
                     )
                     print(f"[citation-graph] stage0: {stage0_res}")
+            for sp in shard_paths:
+                d_post = fast_loads(sp.read_text(encoding="utf-8"))
+                all_shard_docs[str(d_post.get("maamar_id") or sp.stem)] = d_post
+            rebuild_and_commit_corpus_indexes(
+                data_dir=DATA_DIR,
+                shard_docs=all_shard_docs,
+                audits_doc=assert_audits_doc,
+                sqlite_path=sqlite_path,
+                changed_shard_writes=[],
+                stage="refresh_corpus_audit_fixes_post_stage0",
+            )
         else:
             log.warning("Graph DB directory missing (%s); skipped citation_graph stage0 re-clustering.", graph_db_path)
 

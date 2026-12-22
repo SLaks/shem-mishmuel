@@ -24,8 +24,11 @@ from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     PIPELINE_POLICIES,
     AdaptiveLearningStore,
+    check_channel_precision_red_flags,
     record_typo_run_feedback,
+    sync_rt_overrides_to_learning,
 )
+from smlib.paths import MAAMARIM_DIR, RT_OVERRIDES_PATH
 from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
 from smlib.io import ensure_utf8_stdio
 from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict
@@ -163,6 +166,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--revoke", nargs=3, metavar=("PIPELINE", "LIST", "KEY"), help="Revoke a key permanently")
     ap.add_argument("--payload-json", default=None, help="Optional JSON object payload for --pin")
     ap.add_argument("--note", default="", help="Optional provenance note for --pin / --revoke")
+    ap.add_argument(
+        "--compact",
+        action="store_true",
+        help="Re-evaluate policies, prune zero-signal singletons, and save compact JSON",
+    )
+    ap.add_argument("--check-red-flags", action="store_true", help="Check channel precision collapse red-flag alerts")
+    ap.add_argument(
+        "--sync-rt-overrides", action="store_true", help="Sync validated RT contextual overrides into learning store"
+    )
     args = ap.parse_args(argv)
 
     lp = Path(args.learning_path)
@@ -198,6 +210,31 @@ def main(argv: list[str] | None = None) -> int:
             lambda store: store.revoke(pname, lname, key, note=args.note),
         )
         out_payload["revoke"] = {"pipeline": pname, "list": lname, "key": key, "entry": entry}
+
+    if args.compact:
+        did = True
+        out_payload["compact"] = AdaptiveLearningStore.locked_update(
+            lp,
+            lambda store: store.compact_store(
+                protected_keys_by_bucket={("typo", "known_good_geresh"): frozenset(dt._GERESH_TYPO_WATCHLIST)}
+            ),
+        )
+
+    if args.sync_rt_overrides:
+        did = True
+        out_payload["sync_rt_overrides"] = AdaptiveLearningStore.locked_update(
+            lp,
+            lambda store: sync_rt_overrides_to_learning(RT_OVERRIDES_PATH, MAAMARIM_DIR, store),
+        )
+
+    if args.check_red_flags:
+        did = True
+        store_rf = AdaptiveLearningStore.load(lp)
+        alerts = check_channel_precision_red_flags(store_rf)
+        out_payload["red_flags"] = alerts
+        if alerts and not args.json and not args.report:
+            print("\n".join(alerts))
+            return 4
 
     if args.report:
         did = True

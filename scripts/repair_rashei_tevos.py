@@ -13,6 +13,7 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -33,6 +34,7 @@ from smlib.adaptive_learning import (
 from smlib.batching import pack_batches
 from smlib.blind import gate
 from smlib.hebrew_text import clean_html, trim_word_boundary
+from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import atomic_write_json, safe_slug, serialize_json_bytes
 from smlib.schemas import RTDisambiguationDecision, load_corpus_shards, load_range_plan
 
@@ -43,14 +45,7 @@ BATCHES_DIR = ROOT / "local_db" / "rt_disambig_batches"
 AUTHORED_DIR = ROOT / "local_db" / "rt_disambig_authored"
 MAX_BATCH_BYTES = 36_000
 
-CORRUPT_SUBSTRINGS = (
-    "האמר רבי",
-    "לבעולם",
-    "הרבי משה",
-    "ברבי שלמה",
-    "המורנו הרב",
-    "במורנו הרב",
-)
+CORRUPT_SUBSTRINGS: tuple[str, ...] = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
 
 
 def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
@@ -558,7 +553,10 @@ def run_apply() -> int:
         and SHARDS_DIR.resolve().is_relative_to(ROOT.resolve())
         and rtr.CONTEXTUAL_OVERRIDES_PATH.resolve().is_relative_to(ROOT.resolve())
     ):
-        sync_tag = f"rt_apply:{len(overrides)}"
+        _ov_sig = hashlib.sha1("\n".join(f"{k}={v}" for k, v in sorted(overrides.items())).encode("utf-8")).hexdigest()[
+            :10
+        ]
+        sync_tag = f"rt_apply:{_ov_sig}"
         AdaptiveLearningStore.locked_update(
             DEFAULT_LEARNING_PATH,
             lambda store: sync_rt_overrides_to_learning(

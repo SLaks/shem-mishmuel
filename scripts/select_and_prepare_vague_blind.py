@@ -425,11 +425,11 @@ def shard_ref_lookup(maamar_id: str, seg_index: int, shard_cache: dict[str, dict
         sp = _SHARD_PATH_INDEX.get(maamar_id)
         if sp is None or not sp.exists():
             _SHARD_PATH_INDEX.clear()
-            for p in MAAMAR_DIR.rglob("*.json"):
+            for p in sorted(MAAMAR_DIR.rglob("*.json")):
                 _SHARD_PATH_INDEX[p.stem] = p
             sp = _SHARD_PATH_INDEX.get(maamar_id)
         if sp is None:
-            sp = next(MAAMAR_DIR.rglob(f"{maamar_id}.json"))
+            sp = sorted(MAAMAR_DIR.rglob(f"{maamar_id}.json"))[0]
         shard_cache[maamar_id] = json.loads(sp.read_text(encoding="utf-8"))
     doc = shard_cache[maamar_id]
     for s in doc["segments"]:

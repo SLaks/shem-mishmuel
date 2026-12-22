@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -305,7 +306,12 @@ def main() -> int:
         AdaptiveLearningStore.locked_update(
             eff_lp,
             lambda lstore: lstore.record_external_resolution_feedback(
-                f"ext_fix:{ovr_path.stem}:{len(ext_learning_outcomes)}",
+                f"ext_fix:{ovr_path.stem}:"
+                + hashlib.sha1(
+                    "\n".join(
+                        sorted(f"{o.maamar_id}|{o.display_ref_he}|{o.sefaria_ref}" for o in ext_learning_outcomes)
+                    ).encode("utf-8")
+                ).hexdigest()[:10],
                 ext_learning_outcomes,
             ),
         )

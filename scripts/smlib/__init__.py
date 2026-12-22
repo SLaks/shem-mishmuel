@@ -2,6 +2,7 @@
 
 Modules:
 - `smlib.adaptive_learning` Post-Canary self-healing adaptive learning store (`pipeline_learning.json`).
+- `smlib.adaptive_patterns` Seed-registry + adaptive-learning overlay loader for regexes and token lists.
 - `smlib.audits_store`      Section-sharded verification audit reader & writer (`data/audits/`).
 - `smlib.citation_actions`  Self-tuning Tier D/R/B citation flag action executor & rollback journal.
 - `smlib.citation_graph`    Dedicated local vector+graph SQLite store (`citation_graph.sqlite`) with orthogonal `delta_vec`, online prototypes, and angle clusters.
@@ -20,6 +21,7 @@ Modules:
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
+- `smlib.paths`             Canonical repo, data, local_db, SQLite, and registry path constants.
 - `smlib.phase3_indexes`    Deterministic Phase 3 index builders (`biurei_musagim.json` and `era_and_lineage.json`).
 - `smlib.pipeline_manifest` Declarative pipeline stage DAG and validator/verifier parity registry.
 - `smlib.quote_worthiness` Adaptive quote-worthiness, 68-vol *Shem MiShmuel* contrastive prose log-odds, and concept-vs-glue classification.
@@ -43,6 +45,7 @@ from __future__ import annotations
 
 __all__ = [
     "adaptive_learning",
+    "adaptive_patterns",
     "audits_store",
     "batching",
     "blind",
@@ -65,6 +68,7 @@ __all__ = [
     "logging_utils",
     "net",
     "obligation_ledger",
+    "paths",
     "phase3_indexes",
     "pipeline_manifest",
     "quote_worthiness",

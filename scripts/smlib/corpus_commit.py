@@ -382,7 +382,19 @@ def rebuild_sources_index(
                 loc_obj["source_version_title"] = source_version_title
             loc_dict[s_ref] = loc_obj
         ref_id_val = appearance.get("ref_id")
-        if not ref_id_val or not any(a.get("ref_id") == ref_id_val for a in loc_dict[s_ref]["appearances"]):
+        if ref_id_val:
+            dup_app = any(a.get("ref_id") == ref_id_val for a in loc_dict[s_ref]["appearances"])
+        else:
+            app_key = (
+                appearance.get("maamar_id"),
+                appearance.get("seg_index"),
+                appearance.get("reference_kind"),
+            )
+            dup_app = any(
+                (a.get("maamar_id"), a.get("seg_index"), a.get("reference_kind")) == app_key
+                for a in loc_dict[s_ref]["appearances"]
+            )
+        if not dup_app:
             loc_dict[s_ref]["appearances"].append(appearance)
 
     for mid, doc in sorted(shard_docs.items()):
@@ -2564,6 +2576,8 @@ def rebuild_and_commit_corpus_indexes(
             g_kwargs["db_path"] = sqlite_p
         if "out_path" in g_params:
             g_kwargs["out_path"] = None
+        if "citation_graph_path" in g_params:
+            g_kwargs["citation_graph_path"] = workspace_local_db / "citation_graph.sqlite"
         graph_doc = build_graph_fn(shard_docs, **g_kwargs)
         if graph_doc is not None and "out_path" in g_params:
             index_writes.append((graph_path, graph_doc))
@@ -2602,6 +2616,23 @@ def rebuild_and_commit_corpus_indexes(
         loaded_t = fast_loads(topics_path.read_bytes())
         if isinstance(loaded_t, Mapping):
             eff_topics_doc = loaded_t
+
+    if (
+        isinstance(eff_graph_doc, dict)
+        and isinstance(eff_topics_doc, Mapping)
+        and isinstance(eff_graph_doc.get("mashal_index"), list)
+        and eff_graph_doc["mashal_index"]
+        and any("mashal_facets" not in m for m in eff_graph_doc["mashal_index"] if isinstance(m, Mapping))
+    ):
+        import build_beit_midrash_graph as _bbmg_facets
+        from .schemas import TopicIndexDocument
+
+        _bbmg_facets.annotate_mashal_nimshal_facets(
+            eff_graph_doc["mashal_index"],
+            TopicIndexDocument.model_validate(eff_topics_doc),
+        )
+        if not any(wp == graph_path for wp, _ in index_writes):
+            index_writes.append((graph_path, eff_graph_doc))
 
     kushya_index_path = d_dir / "indexes" / "kushya_index.json"
     concordance_path = d_dir / "indexes" / "concordance_terms.json"

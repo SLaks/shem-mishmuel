@@ -22,6 +22,7 @@ import threading
 import time
 import urllib.error
 import urllib.parse
+import logging
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -31,6 +32,8 @@ _httpx: Any = None
 _HTTPX_IMPORT_ATTEMPTED: bool = False
 
 from .io import fast_loads
+
+_log = logging.getLogger(__name__)
 
 __all__ = [
     "DEFAULT_HEADERS",
@@ -291,6 +294,13 @@ def http_request(
         hdrs["Accept"] = "*/*"
     jitter_rng = rng or random.Random()
     can_retry = retry_non_idempotent or method.upper() in _IDEMPOTENT_METHODS
+    if not can_retry and int(max_retries) > 0:
+        _log.debug(
+            "HTTP %s %s: max_retries=%d ignored (pass retry_non_idempotent=True for safe read-only POSTs)",
+            method.upper(),
+            url,
+            int(max_retries),
+        )
     attempts = (max(0, int(max_retries)) + 1) if can_retry else 1
     last = HttpResult(0, None, True, "no attempt made", url)
     client = _get_httpx_client() if (opener is None and urllib.request.urlopen is _ORIG_URLOPEN) else None

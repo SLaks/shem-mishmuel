@@ -867,7 +867,12 @@ def compile_run_shards(
                         prev_cits_by_key[(p_si_c, p_sref_c)] = pc
                         pc_id = str(pc.get("citation_id") or "")
                         if (
-                            pc_id.startswith(("cit-cue-", "cit-vag-", "cit-mem-", "cit-unres-", "cit-ext-"))
+                            (
+                                pc_id.startswith(
+                                    ("cit-cue-", "cit-vag-", "cit-mem-", "cit-unres-", "cit-ext-", "cit-allusion-")
+                                )
+                                or bool(re.search(r"-(?:ext|fts)\d+$", pc_id))
+                            )
                             and pc_id not in built_cit_ids
                             and (p_si_c, p_sref_c) not in built_cit_keys
                         ):
@@ -891,7 +896,23 @@ def compile_run_shards(
                     )
                     if not prev_c:
                         continue
-                    for keep_field in ("expounding_sources", "collective_witnesses", "motif_id"):
+                    for keep_field in (
+                        "expounding_sources",
+                        "collective_witnesses",
+                        "motif_id",
+                        "attribution_note_he",
+                        "quoted_in_witnesses",
+                        "angle_id",
+                        "angle_label_he",
+                        "cited_via",
+                        "chain_children",
+                        "extra_anchors",
+                        "source_license",
+                        "source_license_url",
+                        "source_provider",
+                        "source_url",
+                        "source_version_title",
+                    ):
                         if prev_c.get(keep_field) and not cit_obj.get(keep_field):
                             cit_obj[keep_field] = prev_c[keep_field]
                     prev_dk = prev_c.get("diyuk_check")
@@ -1009,8 +1030,15 @@ def compile_run_shards(
                         or trim_word_boundary(final_fn.split(".")[0], 120)
                     )
                 built_parallels.append(par_entry)
-            if not built_parallels and preserved_parallels:
-                built_parallels = preserved_parallels
+            if preserved_parallels:
+                existing_par_keys = {
+                    (int(p.get("seg_index") or 0), str(p.get("sefaria_ref") or "")) for p in built_parallels
+                }
+                for ppar in preserved_parallels:
+                    pk = (int(ppar.get("seg_index") or 0), str(ppar.get("sefaria_ref") or ""))
+                    if pk not in existing_par_keys:
+                        built_parallels.append(ppar)
+                        existing_par_keys.add(pk)
 
             oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
             open_si = (
@@ -1824,7 +1852,9 @@ def upgrade_and_rebuild_global_indexes(
                     "study_pathway": pathway,
                     "verification": {
                         "status": "verified",
-                        "coherence_score": 0.91,
+                        "coherence_score": round(
+                            min(0.98, 0.72 + 0.04 * len(pathway) + (0.04 if cl.get("related_topic_ids") else 0.0)), 2
+                        ),
                         "audit_id": f"aud-thm-{len(themes_list) + 1:03d}",
                     },
                 }
@@ -2480,9 +2510,9 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                     s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                 )
 
-        ch.annotate_shard_citations(doc)
         dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
         dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
+        ch.annotate_shard_citations(doc)
         compiled_by_sec[sec_id][mid] = doc
 
     # Atomic replacement per migrated section (write new shards first, then remove obsolete pre-split shards)

@@ -71,6 +71,7 @@ from smlib.hebrew_norm import (
     skeleton_vav_yod,
     strip_proclitics,
 )
+from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HEBREW_LETTER_RE,
@@ -249,41 +250,7 @@ for _fch, _mch in FINAL_TO_MEDIAL.items():
     OCR_CONFUSION_MAP.setdefault(_fch, set()).add(_mch)
     OCR_CONFUSION_MAP.setdefault(_mch, set()).add(_fch)
 
-CITATION_CUE_STOPWORDS = frozenset(
-    {
-        "הנה",
-        "והנה",
-        "אמר",
-        "ואמר",
-        "כתיב",
-        "דכתיב",
-        "שנאמר",
-        "כמו",
-        "שכתוב",
-        "איתא",
-        "דאיתא",
-        "הוא",
-        "היא",
-        "היה",
-        "הם",
-        "אשר",
-        "את",
-        "אל",
-        "על",
-        "מן",
-        "כי",
-        "לא",
-        "גם",
-        "כל",
-        "אלא",
-        "אבל",
-        "רק",
-        "זה",
-        "זאת",
-        "אלו",
-        "כך",
-    }
-)
+CITATION_CUE_STOPWORDS: frozenset[str] = load_effective_pattern_set_from_disk("typo_citation_cue_stopwords")
 
 _GERESH_TYPO_WATCHLIST: frozenset[str] = frozenset({"אבו'", "בחו'"})
 

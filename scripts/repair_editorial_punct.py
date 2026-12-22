@@ -40,7 +40,7 @@ import merge_extracted_citations as mec
 import rashei_tevos_resolver as rtr
 import repair_nikud_and_homographs as rnh
 import source_license_resolver as slr
-from smlib.adaptive_learning import AdaptiveLearningStore, resolve_learning_path
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, resolve_learning_path
 from smlib.audits_store import load_audits_doc
 from smlib.catalog import STREAM_LABELS_HE
 from smlib.citation_actions import execute_citation_action
@@ -52,7 +52,7 @@ from smlib.citation_scorer import (
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import trim_word_boundary
-from smlib.io import open_readonly_or_empty_sqlite
+from smlib.io import serialize_json_bytes, open_readonly_or_empty_sqlite
 from smlib.logging_utils import get_logger
 from smlib.work_matcher import prefer_author_he
 from smlib.works_registry import get_works_registry
@@ -311,12 +311,11 @@ def run_repair(*, run_dir: Path | None = None) -> int:
     all_paths = sorted(SHARDS_DIR.rglob("*.json"))
     all_needed_refs: set[str] = set()
     for sp in all_paths:
-        raw_txt = sp.read_text(encoding="utf-8")
-        doc = json.loads(raw_txt)
+        doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
         shard_docs[mid] = doc
         shard_paths[mid] = sp
-        prior_hashes[mid] = hashlib.sha1(raw_txt.encode("utf-8")).hexdigest()
+        prior_hashes[mid] = hashlib.sha1(serialize_json_bytes(doc)).hexdigest()
         if scoped_mids is None or mid in scoped_mids:
             for c in doc.get("citations") or []:
                 sr = str(c.get("sefaria_ref") or "").strip()
@@ -339,17 +338,22 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                     continue
                 sp = shard_paths[mid]
                 iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+                # Prune anachronisms & fix metadata BEFORE chain/diyuk processing.
+                ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx, lrn_store)
                 ch_cit = ccb.process_shard_chains_and_diyuk(
                     doc,
                     sqlite_cur=cur,
                     audits_by_id=audits_by_id,
                     lic_resolver=lic_resolver,
                 )
-                ch_meta = _repair_citations_metadata_and_anachronisms(doc, cur, works_reg, score_ctx, lrn_store)
                 iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
                 ch_kush = _repair_kushya_links(doc)
                 ch_par = _repair_parallels_metadata(doc, works_reg)
 
+                # Apply canonical nikud overlay BEFORE RT/editorial punctuation checks.
+                ch_nk = rnh.apply_post_merge_overlay_to_doc(
+                    doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
+                )
                 ch_rt = False
                 by_seg: dict[int, list[dict[str, Any]]] = {}
                 for c in doc.get("citations") or []:
@@ -371,10 +375,7 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                         punct_segs_repaired += 1
 
                 ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
-                ch_nk = rnh.apply_post_merge_overlay_to_doc(
-                    doc, cur, ctx_overrides=ctx_overrides, shingle_index=shingle_index
-                )
-                if ch_punct or ch_cit:
+                if ch_punct or ch_cit or ch_meta:
                     sync_shard_editorial(doc, create_if_missing=True)
                 # Recompute quote_spans and diyuk_span LAST after chain/editorial refinements.
                 ch_hl = ch.annotate_shard_citations(doc)
@@ -388,13 +389,14 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                         for c in (doc.get("citations") or [])
                     )
                 )
-                if needs_score and (doc.get("citations") or []):
-                    score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+                if needs_score:
+                    if doc.get("citations") or []:
+                        score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
                     if sync_shard_editorial(doc, create_if_missing=True):
                         ch_punct = True
                         ch_hl = ch.annotate_shard_citations(doc) or ch_hl
 
-                cand_hash = hashlib.sha1(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8")).hexdigest()
+                cand_hash = hashlib.sha1(serialize_json_bytes(doc)).hexdigest()
                 if (
                     ch_cit
                     or ch_meta
@@ -405,7 +407,6 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                     or ch_lic
                     or ch_nk
                     or ch_hl
-                    or needs_score
                     or cand_hash != prior_hashes[mid]
                 ):
                     changed_shards += 1
@@ -415,7 +416,10 @@ def run_repair(*, run_dir: Path | None = None) -> int:
     if eff_lp is not None:
         AdaptiveLearningStore.locked_update(eff_lp, _run_with_store)
     else:
-        _run_with_store(AdaptiveLearningStore.load(ROOT / "local_db" / "pipeline_learning.json"))
+        _fb_store = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+        if _fb_store.degraded:
+            raise RuntimeError("Refusing repair_editorial_punct on degraded AdaptiveLearningStore load.")
+        _run_with_store(_fb_store)
 
     used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
     kept_audits = [

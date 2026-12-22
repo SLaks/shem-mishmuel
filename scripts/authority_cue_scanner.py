@@ -65,6 +65,7 @@ from smlib.hebrew_norm import (
     strip_proclitics,
 )
 from smlib.hebrew_text import trim_word_boundary
+from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
@@ -152,19 +153,7 @@ def match_authority_alias(
     return None
 
 
-_FRAMING_CUES_HE = (
-    'כמ"ש',
-    "כתב",
-    "דברי",
-    "שם",
-    "פירוש",
-    'עפ"י',
-    'עפי"מ',
-    "איתא",
-    "מפורש",
-    "מבואר",
-    "הובא",
-)
+_FRAMING_CUES_HE: tuple[str, ...] = load_effective_pattern_tuple_from_disk("authority_framing_cues_he")
 _SYNTACTIC_DISCOVERY_RE = re.compile(
     r'(?:[ושדכבלמה]{0,2})(?:כמ["״]ש|כתב|דברי|שם|איתא\s+ב|מפורש\s+ב|מבואר\s+ב|הובא\s+ב)\s*'
     r'([א-ת]["״\'׳]?[א-ת"\'\u05F3\u05F4]{1,14}(?:\s+[א-ת"\'\u05F3\u05F4]{2,12})?)'

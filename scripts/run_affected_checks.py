@@ -142,6 +142,8 @@ def build_check_plan(
             "local_db/works_registry.json",
             "local_db/authority_cues_registry.json",
             "local_db/rabbinic_nikud_rules.json",
+            "local_db/collective_motif_registry.json",
+            "scripts/smlib/adaptive_patterns_seed.json",
         )
         for f in norm_files
     )
@@ -172,11 +174,6 @@ def build_check_plan(
                 CheckCommand(
                     label="Pytest suite",
                     argv=("uv", "run", "pytest", "-n", "auto"),
-                    category="python",
-                ),
-                CheckCommand(
-                    label="Unittest (standard)",
-                    argv=("uv", "run", "python", "-m", "unittest", "discover", "-s", "tests/python"),
                     category="python",
                 ),
                 CheckCommand(

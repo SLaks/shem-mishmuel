@@ -2142,6 +2142,10 @@ class ExpounderV2BlindVerdict(_StrictSchemaModel):
     def _norm_fields(cls, value: Any) -> str:
         return _coerce_claim_text(value, max_len=240)
 
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return bool(self.accepted)
+
 
 class GirsaWordDiffAnalysis(_StrictSchemaModel):
     """Deterministic Hebrew word/token diff summary comparing author quote against canonical source excerpt."""
@@ -2170,6 +2174,10 @@ class GirsaVariantBlindVerdict(_StrictSchemaModel):
     def _norm_fields(cls, value: Any) -> str:
         return _coerce_claim_text(value, max_len=240)
 
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return bool(self.accepted)
+
 
 class ImplicitAllusionBlindVerdict(_StrictSchemaModel):
     """Blind-Mashgiach verdict for high-IDF 3-5-gram implicit-allusion candidates."""
@@ -2185,6 +2193,10 @@ class ImplicitAllusionBlindVerdict(_StrictSchemaModel):
     @classmethod
     def _norm_fields(cls, value: Any) -> str:
         return _coerce_claim_text(value, max_len=240)
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return bool(self.accepted)
 
 
 class CorrespondenceBlindVerdict(_StrictSchemaModel):
@@ -2202,6 +2214,10 @@ class CorrespondenceBlindVerdict(_StrictSchemaModel):
     @classmethod
     def _norm_fields(cls, value: Any) -> str:
         return _coerce_claim_text(value, max_len=240)
+
+    @property
+    def is_canary_false_accept(self) -> bool:
+        return bool(self.accepted)
 
 
 class Phase2BlindKeyEntry(_StrictSchemaModel):
@@ -2503,3 +2519,36 @@ class EraAndLineageCuratedSeed(_StrictSchemaModel):
     year_milestones: tuple[YearMilestone, ...] = ()
     masters: tuple[DynastyMasterNode, ...] = ()
     oral_traditions: tuple[OralTraditionNote, ...] = ()
+
+
+class AdaptivePatternSeedEntry(_StrictSchemaModel):
+    """Declarative seed contract for one adaptive word list or pattern group."""
+
+    kind: Literal["token_set", "phrase_tuple", "substring_list"]
+    description: str = Field(min_length=1)
+    proclitic_aware: bool = False
+    min_count: StrictInt = Field(default=3, ge=1)
+    min_distinct_sources: StrictInt = Field(default=2, ge=1)
+    min_rate: float = Field(default=0.92, ge=0.0, le=1.0)
+    seeds: tuple[str, ...] = ()
+
+
+class AdaptivePatternSeedRegistry(_StrictSchemaModel):
+    """Top-level schema for `scripts/smlib/adaptive_patterns_seed.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    description: str = ""
+    patterns: dict[str, AdaptivePatternSeedEntry] = Field(default_factory=dict)
+
+
+class AdaptivePatternAuditRow(_StrictSchemaModel):
+    """Typed summary row returned by `smlib.adaptive_patterns.audit_pattern_registry_stats()`."""
+
+    kind: Literal["token_set", "phrase_tuple", "substring_list"]
+    seed_count: StrictInt = Field(ge=0)
+    learned_additions: StrictInt = Field(ge=0)
+    learned_suppressions: StrictInt = Field(ge=0)
+    effective_count: StrictInt = Field(ge=0)
+
+    def __getitem__(self, item: str) -> Any:
+        return getattr(self, item)

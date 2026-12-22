@@ -51,6 +51,7 @@ from smlib.catalog import (
 )
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary
+from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -235,55 +236,7 @@ BEIT_ABBA_CUE_RE = re.compile(
     r'אאמו["״]ר(?:\s+ז(?:צוק|נללה|צללה|צ)["״](?:ל|ה))?|'
     r'מפי\s+אבא\s+מארי|אבא\s+מארי(?:\s+ז["״]ל)?|אבני\s+נזר|אגלי\s+טל)'
 )
-_BEIT_ABBA_STOP_STEMS = frozenset(
-    {
-        "אדמור",
-        "אאמור",
-        "אבי",
-        "אבא",
-        "מארי",
-        "זצל",
-        "זצוקל",
-        "עכל",
-        "וכו",
-        "אבני",
-        "נזר",
-        "אגלי",
-        "שמעתי",
-        "אמר",
-        "אומר",
-        "פירש",
-        "ביאר",
-        "באר",
-        "כתב",
-        "הגיד",
-        "כמו",
-        "שכתוב",
-        "שנאמר",
-        "בזה",
-        "היינו",
-        "ענין",
-        "עניין",
-        "אלא",
-        "אבל",
-        "שהרי",
-        "כיון",
-        "מכל",
-        "מקום",
-        "אפשר",
-        "לומר",
-        "נראה",
-        "דבר",
-        "יודע",
-        "בענין",
-        "להבין",
-        "דהנה",
-        "והנה",
-        "שיש",
-        "מזה",
-        "לפי",
-    }
-)
+_BEIT_ABBA_STOP_STEMS: frozenset[str] = load_effective_pattern_set_from_disk("beit_abba_stop_stems")
 _MINHASH_MASK = (1 << 64) - 1
 _MINHASH_SEEDS: tuple[tuple[int, int], ...] = tuple(
     (

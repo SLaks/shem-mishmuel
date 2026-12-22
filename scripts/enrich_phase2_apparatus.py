@@ -1071,7 +1071,6 @@ def _build_canary_entry(
     """Build a schema-identical realistic Canary decoy for `task` (no giveaway text or decoy-only keys)."""
     mids = sorted(shard_docs.keys())
     mid = mids[rng.randrange(len(mids))] if mids else "canary-maamar"
-    cbid = f"p2_{task}_canary_{idx + 1:03d}"
     doc = shard_docs.get(mid) or {}
     segs = [s for s in (doc.get("segments") or []) if isinstance(s, Mapping)]
     seg_raw = str(segs[idx % len(segs)].get("source_raw") or "דוגמה") if segs else "דוגמה"
@@ -1080,6 +1079,7 @@ def _build_canary_entry(
     picked_cit = doc_cits[rng.randrange(len(doc_cits))] if doc_cits else None
     real_base_ref = str(picked_cit["sefaria_ref"]) if picked_cit else "Berakhot 5a:1"
     real_seg_idx = int(picked_cit.get("seg_index") or 1) if picked_cit else 1
+    cbid = f"p2_{task}_{hashlib.sha256(f'{task}:{mid}:{idx}:{cand_ref}:{real_base_ref}'.encode()).hexdigest()[:12]}"
     kent = Phase2BlindKeyEntry(
         blind_id=cbid,
         task=task,
@@ -1397,9 +1397,7 @@ def apply_phase2_blind_verdicts(
     out_root = rdir / "phase2_apparatus"
     run_id = rdir.name or "phase2_run"
     # Never mutate caller-owned shard docs when dry_run=True
-    work_map: Mapping[str, tuple[Path, dict[str, Any]]] = (
-        {k: (p, copy.deepcopy(d)) for k, (p, d) in shard_map.items()} if dry_run else shard_map
-    )
+    work_map: dict[str, tuple[Path, dict[str, Any]]] = {k: (p, copy.deepcopy(d)) for k, (p, d) in shard_map.items()}
     modified_mids: set[str] = set()
     allusion_modified_mids: set[str] = set()
     pending_allusion_audits: dict[str, list[dict[str, Any]]] = {}
@@ -1745,7 +1743,7 @@ def apply_phase2_blind_verdicts(
         if allusion_modified_mids:
             needed_refs: set[str] = set()
             for mid in sorted(allusion_modified_mids):
-                _sp, s_doc = shard_map[mid]
+                _sp, s_doc = work_map[mid]
                 for cit in s_doc.get("citations") or []:
                     if isinstance(cit, Mapping) and isinstance(cit.get("sefaria_ref"), str):
                         needed_refs.add(cit["sefaria_ref"])
@@ -1757,38 +1755,48 @@ def apply_phase2_blind_verdicts(
             with open_readonly_or_empty_sqlite(eff_sqlite) as score_con:
                 score_cur = score_con.cursor()
                 for mid in sorted(allusion_modified_mids):
-                    _sp, s_doc = shard_map[mid]
+                    _sp, s_doc = work_map[mid]
                     citation_chain_builder.enforce_laminar_citation_spans(s_doc, score_cur)
                     sync_shard_editorial(s_doc, create_if_missing=False)
                     citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
                     score_maamar_citations(s_doc, score_ctx, sqlite_conn=score_con, write_into_doc=True)
             lic_resolver = source_license_resolver.SourceLicenseResolver()
             for mid in sorted(allusion_modified_mids):
-                _sp, s_doc = shard_map[mid]
+                _sp, s_doc = work_map[mid]
                 source_license_resolver.enrich_shard_licenses(s_doc, lic_resolver)
             eff_audits_dir: Path | None = audits_dir
             if eff_audits_dir is None:
                 shards_root = SHARDS_DIR.resolve()
-                if any(shard_map[m][0].resolve().is_relative_to(shards_root) for m in allusion_modified_mids):
+                if any(work_map[m][0].resolve().is_relative_to(shards_root) for m in allusion_modified_mids):
                     eff_audits_dir = DATA_DIR / "audits"
             if eff_audits_dir is not None and pending_allusion_audits:
                 _append_allusion_audits(eff_audits_dir, pending_allusion_audits)
         shards_root_res = SHARDS_DIR.resolve()
         is_live_corpus = bool(modified_mids) and all(
-            shard_map[m][0].resolve().is_relative_to(shards_root_res) for m in modified_mids
+            work_map[m][0].resolve().is_relative_to(shards_root_res) for m in modified_mids
         )
         if is_live_corpus:
             all_corpus_loaded = load_scoped_shards(SHARDS_DIR, all_shards=True)
             all_corpus_docs = {m: d for m, (_p, d) in all_corpus_loaded.items()}
             changed_writes: list[tuple[Path, dict[str, Any]]] = []
             for mid in sorted(modified_mids):
-                shard_p, shard_doc = shard_map[mid]
+                shard_p, shard_doc = work_map[mid]
                 all_corpus_docs[mid] = shard_doc
                 changed_writes.append((shard_p, shard_doc))
             live_audits_doc = load_audits_doc(DATA_DIR / "audits" if audits_dir is None else audits_dir, root=ROOT)
 
-            def _build_p2_graph(docs: dict[str, dict[str, Any]], *, out_path: Path | None = None) -> dict[str, Any]:
-                return bbmg.build_graph(docs, db_path=eff_sqlite, out_path=out_path)
+            def _build_p2_graph(
+                docs: dict[str, dict[str, Any]],
+                *,
+                out_path: Path | None = None,
+                citation_graph_path: Path | None = None,
+            ) -> dict[str, Any]:
+                return bbmg.build_graph(
+                    docs,
+                    db_path=eff_sqlite,
+                    out_path=out_path,
+                    citation_graph_path=citation_graph_path,
+                )
 
             rebuild_and_commit_corpus_indexes(
                 data_dir=DATA_DIR,
@@ -1801,7 +1809,7 @@ def apply_phase2_blind_verdicts(
             )
         else:
             for mid in sorted(modified_mids):
-                shard_p, shard_doc = shard_map[mid]
+                shard_p, shard_doc = work_map[mid]
                 atomic_write_json(shard_p, shard_doc, indent=2)
         if expounder_feedback and eff_lrn is not None:
             AdaptiveLearningStore.locked_update(
