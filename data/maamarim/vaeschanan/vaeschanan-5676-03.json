@@ -521,6 +521,12 @@
           "expanded_he": "אדם הראשון"
         },
         {
+          "char_start": 408,
+          "char_end": 414,
+          "abbr": "והבחי'",
+          "expanded_he": "והבחינה"
+        },
+        {
           "char_start": 432,
           "char_end": 436,
           "abbr": "כנ\"ל",
@@ -859,7 +865,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "דילוג על תיבות אמצעיות בפסוק מתוך ציטוט מהזיכרון"
       },
       "verification": {
@@ -953,7 +958,7 @@
           "dimensions": {
             "lexical_fidelity": 0.406,
             "relevance": 0.6714,
-            "topic_alignment": 0.8363,
+            "topic_alignment": 0.8362,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1074,7 +1079,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר בראתי שמים וארץ בתוספת לשון המאמר יש מאין"
       },
       "verification": {
@@ -1286,7 +1290,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינויים קלים בלשון הכתיב וקיצור תיבות ללא שינוי תוכן"
       },
       "verification": {
@@ -1369,7 +1372,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון בדילוג מילות הפתיחה של הפסוק וציון המקור"
       },
       "verification": {
@@ -1497,7 +1499,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה פרט לכתיב מלא ולראשי תיבות לעתל"
       },
       "verification": {
@@ -1669,7 +1670,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בתוספת מילות הקישור של המאמר בסופו"
       },
       "verification": {
@@ -1749,7 +1749,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ניסוח מחודש בעקיפין של לשון המדרש שלא בראתי"
       },
       "verification": {
@@ -1764,7 +1763,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5303,
+            "relevance": 0.5304,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1868,7 +1867,7 @@
       },
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
       "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
       "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
@@ -1876,8 +1875,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "בריאת שמים וארץ.",
+        "diyuk_span": [
+          63,
+          78
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1985,7 +1989,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שילוב ביטוי מהמקור בתוך המשפט תוך חילוף ענין במצד"
       },
       "verification": {
@@ -2094,7 +2097,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט הפסוק בצירוף פירוש והמשך ענייני קצר במקום סיום הפסוק"
       },
       "verification": {
@@ -2144,7 +2146,7 @@
       },
       "category": "yerushalmi",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ירושלמי ברכות א׳:ה׳:ג׳",
       "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
       "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
@@ -2200,7 +2202,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "שמות כ׳:ב׳",
       "sefaria_ref": "Exodus 20:2",
       "sefaria_url": "https://www.sefaria.org/Exodus_20.2",
@@ -2252,17 +2254,16 @@
         "char_end": 180,
         "exact_text": "הטעם מצד בריאת שמים וארץ"
       },
-      "category": "rishonim",
+      "category": "yerushalmi",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ל״ב:ט׳:א׳–ה׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 32:9:1-5",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
-      "canonical_excerpt_he": "...ותחיית מתי ישראל. ובנין בית המקדש. וכן יש בהתחלת הפרשה ענין בריאת שמים וארץ. וגלות מצרים. וענין מתן תורה. וכל ענייני המדבר. וענין ביאת ארץ כנען. כנגד בריאת העולם אמר האזינו השמים וגו' הצור תמים פעלו. הוא פועל שמים וארץ. זכור ימות עולם. הם ששת ימי בראשית. בינו שנות דור ודור הם דור המבול ודור הפלגה כמו שפירשתי שם. בהנחל עליון גוים זהו חלוק הארץ לשבעים שרים. וכל אלו הדברים היו למספר בני ישראל. כנגד גלות מצרים אמר כי חלק ה' עמו יעקב חבל נחלתו. ששם סבלו חבלים ומכות בכור הברזל במצרים. ימצאהו בארץ מדבר כשיצאו ממצרים וסגר עליהם המדבר....",
+      "display_ref_he": "ירושלמי ברכות א׳:ה׳:ג׳",
+      "sefaria_ref": "Jerusalem Talmud Berakhot 1:5:3",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
+      "canonical_excerpt_he": "...בָּרוּךְ הוּא אִי יְהָבַת לִי לִיבָּךְ וְעֵינָךְ אֲנָא יְדַע דְּאַתְּ לִי. לֹא תִגְנֹב. וְאָסַפְתָּ דְגָנְךָ וְלֹא דְגָנוֹ שֶׁל חֲבֵרְךָ. לֹא תַעֲנֶה בְרֵעֲךָ עֵד שָׁקֶר. אֲנִי יי אֱלֹהֵיכֶם. וּכְתִיב וַיי אֱלֹהִים אֱמֶת. מַהוּ אֱמֶת אָמַר רִבִּי אַבוּן שֶׁהוּא אֱלֹהִים חַיִּים וּמֶלֶךְ עוֹלָם. אָמַר רִבִּי לֵוִי אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אִם הֵיעַדְתָּ לַחֲבֵירָךְ עֵדוּת שֶׁקֶר מַעֲלֵה אֲנִי עָלֶיךָ כְּאִילּוּ הֵיעַדְתָּ עָלַי שֶׁלֹּא בָרָאתִי שָׁמַיִם וָאָרֶץ. לֹא תַחְמוֹד בֵּית רְעֶךָ. וּכְתַבְתָּם עַל מְזוּזּוֹת בֵּיתֶךָ. בֵּיתֶךָ וְלֹא בֵית חֲבֵירָךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ניסוח מקוצר ומסכם של דברי המפרש בלשון המאמר"
       },
       "verification": {
@@ -2272,32 +2273,34 @@
         "audit_id": "aud-cit-vaeschanan-5676-03-fts14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8397,
+          "composite_score": 0.5411,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7275,
-            "relevance": 1.0,
-            "topic_alignment": 0.8576,
+            "lexical_fidelity": 0.3475,
+            "relevance": 0.4112,
+            "topic_alignment": 0.3921,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_32.9.1-5",
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
       "quote_spans": [
         [
-          63,
-          78
+          448,
+          473
         ]
       ]
     }

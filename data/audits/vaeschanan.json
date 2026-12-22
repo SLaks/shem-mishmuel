@@ -74,28 +74,6 @@
       "verdict": "marked_unconfirmed"
     },
     {
-      "audit_id": "aud-cit-cue-vaeschanan-5670-05-s01-009",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-vaeschanan-5670-05-s01-009",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:19:1",
-        "candidate_sefaria_ref": "Bamidbar Rabbah 7:4",
-        "input_payload_sha256": "810780cec0679fe69d36175b9d7ea7b0aa2a8bd95d16b71431c7f0a730db4bce"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-010",
       "connection_class": "citation",
       "target_object_id": "cit-cue-vaeschanan-5670-06-s01-010",
@@ -1558,28 +1536,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-cue-vaeschanan-5678-02-s03-081",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-vaeschanan-5678-02-s03-081",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 6:10-19:3",
-        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:27:24",
-        "input_payload_sha256": "fc027aaed88ffbde7bb341c6f8ce5d80b9333571e29ff88d5d8b923c6394263c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-cue-vaeschanan-5678-02-s03-083",
       "connection_class": "citation",
       "target_object_id": "cit-cue-vaeschanan-5678-02-s03-083",
@@ -2160,28 +2116,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.97
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-vaeschanan-5679-01-s03-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vaeschanan-5679-01-s03-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 7:1-3:3",
-        "candidate_sefaria_ref": "Genesis 4:7",
-        "input_payload_sha256": "1e1967605e001ac81af6aa961bdf12494865f3db25216b9a764b16084ad7d4f3"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.92
       },
       "verdict": "accepted"
     },
@@ -2945,28 +2879,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vaeschanan-5673-01-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-vaeschanan-5673-01-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 2:2",
-        "candidate_sefaria_ref": "Rashi on Deuteronomy 3:23:1",
-        "input_payload_sha256": "f20841097f76cd60f73e1542f145951e18df5cb48dc016d30d72bea2f4ea2033"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vaeschanan-5673-01-04",
       "connection_class": "citation",
       "target_object_id": "cit-vaeschanan-5673-01-04",
@@ -3014,6 +2926,28 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.85
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vaeschanan-5673-01-s02-dw01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vaeschanan-5673-01-s02-dw01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 2:2",
+        "candidate_sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 1:3",
+        "input_payload_sha256": "dd4e7846581f33db5d30d6f728b6e2244e9a38bc1a922800d24ae1685156c652"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.9
       },
       "verdict": "accepted"
     },
@@ -3305,28 +3239,6 @@
         "independent_target_claim_he": "פירוש הרדק על שמואל מביא בשם חזל את אותם דברי חנה על שני צבאות עליונים ותחתונים",
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vaeschanan-5675-01-17",
-      "connection_class": "citation",
-      "target_object_id": "cit-vaeschanan-5675-01-17",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:1-11:8",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 58:1:5",
-        "input_payload_sha256": "79dafdc76ef96879a861d617a55a9b7ae23fd7503691166cf9cce3dd86db6d61"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.85
       },
       "verdict": "accepted"
     },
@@ -10203,72 +10115,6 @@
           "total": 6
         },
         "notes": "פסוק משותף הממחיש את מידת ההתבטלות וההתמסרות להשם."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vaeschanan-5673-01-s02-dw01",
-      "connection_class": "citation",
-      "target_object_id": "cit-vaeschanan-5673-01-s02-dw01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 2:2",
-        "candidate_sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 1:3",
-        "input_payload_sha256": "dd4e7846581f33db5d30d6f728b6e2244e9a38bc1a922800d24ae1685156c652"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.9
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-allusion-c268f721",
-      "connection_class": "citation",
-      "target_object_id": "cit-allusion-c268f721",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:24",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Lech Lecha 31:3",
-        "input_payload_sha256": "b35c846d67c501dbdb8411d4ab6e2a6bfa75af3f40aa1b99ef7bd559987463c9"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-allusion-96fea857",
-      "connection_class": "citation",
-      "target_object_id": "cit-allusion-96fea857",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:20",
-        "candidate_sefaria_ref": "Tanya, Part I; Likkutei Amarim 1:5",
-        "input_payload_sha256": "ad5c770711aed08427a975a96206f4d4de041a9ec1c8d0740927f1fd823f6db5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
       },
       "verdict": "accepted"
     }

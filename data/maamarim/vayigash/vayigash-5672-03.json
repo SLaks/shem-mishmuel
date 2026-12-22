@@ -234,12 +234,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "כִּ֥י נִבְהֲל֖וּ מִפָּנָֽיו׃",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל של כתיב מלא וחסר",
         "diyuk_span": [
           107,
           134
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל של כתיב מלא וחסר"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -385,7 +384,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון בהשמטת תיבת אבינו ושימוש בקיצורים"
       },
       "verification": {
@@ -395,13 +393,13 @@
         "audit_id": "aud-cit-vayigash-5672-03-s01-bm84a",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4455,
+          "composite_score": 0.4454,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.4711,
-            "topic_alignment": 0.189,
+            "relevance": 0.471,
+            "topic_alignment": 0.1889,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -447,7 +445,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מן המדרש מהזיכרון בדילוג על המשפט האמצעי ובכתיב מלא"
       },
       "verification": {
@@ -514,7 +511,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את לשון המדרש בביאור המידה שלפי מה שהוא"
         }
-      ]
+      ],
+      "angle_id": "ang-4e63db39",
+      "angle_label_he": "הקבלת בהלת השבטים לתוכחת יום הדין הנערכת לעיני האדם"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-03-s02-01",
@@ -536,7 +535,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הסבת לשון הפסוק מן ונגלה אל שיתגלה בהתאמה להקשר המאמר"
       },
       "verification": {

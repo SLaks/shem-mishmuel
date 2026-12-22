@@ -14,12 +14,12 @@
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:8",
         "candidate_sefaria_ref": "Teshuvot haRashba part IV, Chunk 75",
-        "input_payload_sha256": "6d4f2576dd3dee554b0d4f33451c2adeafe46bfaa16957704ac49020ee72d880"
+        "input_payload_sha256": "ac7a9a5d75f2eaa1e0ecaa9ad9e83caa463b2d576d092dc77018a41621f730a5"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.659
+        "ngram_jaccard_overlap": 0.408
       },
       "verdict": "accepted"
     }

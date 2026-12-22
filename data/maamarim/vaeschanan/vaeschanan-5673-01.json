@@ -153,12 +153,6 @@
           "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
         },
         {
-          "char_start": 500,
-          "char_end": 505,
-          "abbr": "שהפי'",
-          "expanded_he": "שהפירוש"
-        },
-        {
           "char_start": 533,
           "char_end": 537,
           "abbr": "עכ\"ד",
@@ -452,7 +446,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מדויקת ללשון הפירוש תוך התחלת הציטוט מאמצע המשפט"
       },
       "verification": {
@@ -591,7 +584,7 @@
       "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_1.3",
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
-      "usage_role": "supporting_illustration",
+      "usage_role": "kushya_target",
       "canonical_excerpt_he": "...רש\"י ובמד' כי אע\"פ שיש לצדיקים לתלות במעש\"ט כו'. ושמעתי בשם הרב מקאצק ז\"ל שהקשה ומי הקדימני ואשלם. ובאמת תמוה מאחר שצריך לבקש בוודאי אין מגיע לו ע\"פ הדין. [והוא ז\"ל תי' לתלות במעש\"ט שיעשה אח\"כ ודפח\"ח] ולהנ\"ל א\"ש כי עכ\"פ לבוא למקום תפלה וודאי הם דבקין שם. וז\"ש לתלות כו' אעפ\"כ מבקשין בתורת תחנונים לומר שאינן ראוין לגשת מצד מעש\"ט רק ע\"י תחנונים כנ\"ל. וז\"ש ואתחנן כו' לאמור שהוא ההכנה לתפלה כנ\"ל. לאדם מערכי לב כו'. ובאמת מי שזוכה לבא לבחי' התפלה לשפוך שיח נוכח פני ה'. אין תפלתו בוודאי רק לש\"ש ואף הבקשה שצריך לו אינו זוכר כלל. רק הש\"י מזמין בפיו לבקש הצריך לו וז\"ש ומה' מענה לשון. וזהו ואתחנן אל ה'. פי' ואתחנן לשון...",
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -607,7 +600,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.315,
-            "relevance": 0.5567,
+            "relevance": 0.5568,
             "topic_alignment": 0.5749,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -626,7 +619,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הבאת שמועה בעל פה בניסוח חופשי השונה מן הלשון הכתובה במקור"
       }
     },
@@ -650,7 +642,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה לפסוק מלבד קיצור תיבת כי ופיסוק"
       },
       "verification": {
@@ -692,7 +683,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית ל׳:ל״ג",
       "sefaria_ref": "Genesis 30:33",
       "sefaria_url": "https://www.sefaria.org/Genesis_30.33",
@@ -767,7 +758,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "תיאור תמציתי של תוכן המדרש סביב ציטוט הפסוק המדויק"
       },
       "verification": {
@@ -899,7 +889,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.7524,
+            "relevance": 0.7523,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -934,7 +924,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר המשלב את לשון הפסוק והדרשה בדילוג על שם האמורא"
       },
       "verification": {
@@ -1086,20 +1075,7 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Siftei Chakhamim, Deuteronomy 3:23:2",
-          "display_he": "שפתי חכמים",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ביאור מקור בקשת מתנת חנם",
-          "one_line_note_he": "המפרש מבהיר שהפסוק וחנותי את אשר אחון מלמד מהיכן ידע משה לבקש אף במתנת חנם",
-          "excerpt_he": "לפי שא\"ל וחנותי את אשר אחון כו'. רצונו לומר מהיכן ידע משה לבקש מהקב\"ה בקשה אף במתנת חנם ולא בשביל מעשים טובים, ועל זה פי' וחנותי וגו':",
-          "stance": "agrees",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מאשר ומבהיר את תפקידה של הראיה המובאת בסוף דברי רש״י"
-        }
-      ]
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
     }
   ],
   "parallels": [

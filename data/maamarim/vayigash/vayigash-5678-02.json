@@ -109,16 +109,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 20,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 51,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 118,
             "replace_len": 0,
             "text": "“"
@@ -690,7 +680,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סדר התיבות שונה מעט עם כתיב מלא והמשמעות נשמרת"
       },
       "verification": {
@@ -756,12 +745,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ",
+        "girsa_variant_note_he": "התאמה מדויקת ללשון המדרש מלבד כתיב מלא במילה יחדיו וציון הפסוק",
         "diyuk_span": [
           0,
           32
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "התאמה מדויקת ללשון המדרש מלבד כתיב מלא במילה יחדיו וציון הפסוק"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -862,7 +850,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "intentional_reframe",
         "girsa_variant_note_he": "החלפת תיבת ולא בתיבת לולא וכתיב מלא של יכול"
       },
       "verification": {
@@ -931,7 +918,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הוספת תיבת לפני לפני יוסף וקיצור מראי המקום מהזיכרון"
       },
       "verification": {
@@ -991,7 +977,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את המשך המדרש בהסבר כוונת יהודה בשעה שאמר לכו ונמכרנו"
         }
-      ]
+      ],
+      "angle_id": "ang-51772844",
+      "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס"
     },
     {
       "citation_id": "cit-vayigash-5678-02-07",
@@ -1013,7 +1001,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "אזכור תמציתי של מאמר חזל והסתמכות עליו כדבר ידוע"
       },
       "verification": {
@@ -1028,7 +1015,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7854,
+            "relevance": 0.7853,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1218,7 +1205,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "intentional_reframe",
         "girsa_variant_note_he": "הסבת לשון הגמרא מהריון לתאווה לצורך המהלך העיוני במאמר"
       },
       "verification": {
@@ -1277,12 +1263,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "הרוגי מלכות",
+        "girsa_variant_note_he": "התאמה מלאה של הציטוט למקור בהבדל אות שימוש תחילית בלבד",
         "diyuk_span": [
           73,
           84
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "התאמה מלאה של הציטוט למקור בהבדל אות שימוש תחילית בלבד"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1344,12 +1329,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "וּ֝סְבִיבָ֗יו נִשְׂעֲרָ֥ה מְאֹֽד׃",
+        "girsa_variant_note_he": "ציטוט מדויק מילה במילה מן הפסוק ללא כל שינוי לשוני",
         "diyuk_span": [
           62,
           94
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק מילה במילה מן הפסוק ללא כל שינוי לשוני"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1423,12 +1407,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "״וּסְבִיבָיו נִשְׂעֲרָה מְאֹד״",
+        "girsa_variant_note_he": "המרת סביביו בצדיקים לצורך הדיוק והדרוש בהשמטת תיבת אפילו",
         "diyuk_span": [
           74,
           102
-        ],
-        "girsa_variant_kind": "intentional_reframe",
-        "girsa_variant_note_he": "המרת סביביו בצדיקים לצורך הדיוק והדרוש בהשמטת תיבת אפילו"
+        ]
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1509,7 +1492,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק של תחילת הפסוק עם קיצור שם השם"
       },
       "verification": {
@@ -1704,7 +1686,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור המדרש באמצעות וגו ודילוג אל המשך הדרשה על הפסוק"
       },
       "verification": {
@@ -1763,12 +1744,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "יוֹסֵ֜ף לְהִתְאַפֵּ֗ק לְכֹ֤ל הַנִּצָּבִים֙",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק פרט לכתיב מלא בתיבת יכול",
         "diyuk_span": [
           14,
           56
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק פרט לכתיב מלא בתיבת יכול"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1847,7 +1827,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מדרש מהזיכרון בהשמטת מילים ושינוי לשון קל"
       },
       "verification": {
@@ -1884,7 +1863,7 @@
           382
         ]
       ],
-      "angle_id": "ang-4605afa2",
+      "angle_id": "ang-9914a3b7",
       "angle_label_he": "קושיות על רצון יוסף להתאפק ועל המשך צער אביו ואחיו",
       "expounding_sources": [
         {
@@ -1920,7 +1899,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פרפרזה על דברי המדרש תוך ציון שמות יוסף ויהודה במפורש"
       },
       "verification": {
@@ -1935,7 +1913,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7074,
+            "relevance": 0.7075,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1977,17 +1955,6 @@
           "angle_label_he": "גישת יהודה למלחמה פיוס ותפילה",
           "one_line_note_he": "הפרי צדיק מבאר את שלוש בחינות ההגשה של יהודה למלחמה לפיוס ולתפילה בהשוואה להכנות יעקב מול עשו.",
           "excerpt_he": "ויש אליו יהודה במד\"ר רי\"א הגשה למלחמה רנ\"א הגשה לפיוס רבנן אמרו הגשה לתפלה כו' רא\"א פשט להון אם למלחמה אני בא אם לפיוס אני בא אם לתפלה אני בא. והנה ביעקב עם עשו אי' שהתקין עצמו לדורן ולתפלה ומלחמה אך שם דורן ותפלה נזכר בכתוב ומלחמה נרמז במש\"נ והיה המחנה הנשאר לפליטה בעל כרחו. ולא הוצרך לו ולכן לא נזכרה. משא\"כ כאן שנזכר"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ביאור חילוף משמעות עברו",
-          "one_line_note_he": "המפרש מסביר שהמדרש דורש עברו מלשון עברה משום שאין דרך מלכים נועדים לעבור אלא לעמוד יחד",
-          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מוסיף את הטעם הלשוני והענייני לדרשת המדרש על המילה עברו"
         }
       ]
     },
@@ -2011,7 +1978,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום חופשי ופרפרזה של דברי המקור על קבלת עול העבודה"
       },
       "verification": {

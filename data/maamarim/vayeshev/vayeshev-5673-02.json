@@ -80,12 +80,6 @@
           "expanded_he": "את עצמו"
         },
         {
-          "char_start": 96,
-          "char_end": 100,
-          "abbr": "הפי'",
-          "expanded_he": "הפירוש"
-        },
-        {
           "char_start": 101,
           "char_end": 105,
           "abbr": "עפ\"י",
@@ -144,12 +138,6 @@
           "char_end": 370,
           "abbr": "ע\"כ",
           "expanded_he": "על כן"
-        },
-        {
-          "char_start": 511,
-          "char_end": 515,
-          "abbr": "הפי'",
-          "expanded_he": "הפירוש"
         },
         {
           "char_start": 522,
@@ -311,12 +299,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "נָקוּד עַל אֶת, שֶׁלֹּא",
+        "girsa_variant_note_he": "ציטוט מדויק של דברי המדרש מלבד קיצור ראשי תיבות",
         "diyuk_span": [
           14,
           37
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק של דברי המדרש מלבד קיצור ראשי תיבות"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -325,21 +312,23 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s13-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7436,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.8908,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -458,7 +447,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "התאמת לשון הפסוק לתחביר המשפט ברבים ובצורת המקור"
       },
       "verification": {
@@ -519,7 +507,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט משולב מהזיכרון בין לשון המשנה ללשון הגמרא בשמירת המשמעות"
       },
       "verification": {
@@ -576,7 +563,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט האמרה הארמית מהזיכרון בשינוי לשון קל"
       },
       "verification": {
@@ -633,7 +619,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בהשמטת תיבת בניך והתאמת הכינוי למשפט"
       },
       "verification": {

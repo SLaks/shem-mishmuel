@@ -429,8 +429,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "השמטת מראה מקום ושינוי לשון קל בין עכום לנכרים ושיהיו ללהיות",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "השמטת מראה מקום ושינוי לשון קל בין עכום לנכרים ושיהיו ללהיות"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -439,24 +438,23 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6055,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.666,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7235,
-            "relevance": 0.7786,
+            "relevance": 0.7787,
             "topic_alignment": 0.825,
             "surrounding_context": 0.45,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT"
+            "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "prefer_liturgical_witness"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -485,8 +483,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט כמעט מילולי עם חילופי נוסח קלים כהאיך גבי והשמטת טומאה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט כמעט מילולי עם חילופי נוסח קלים כהאיך גבי והשמטת טומאה"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -557,7 +554,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הצגת דברי הגמרא בקיצור מהזיכרון והחלפת בתוך ארץ במילת בארץ בפסוק"
       },
       "verification": {
@@ -572,7 +568,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6713,
-            "relevance": 0.8705,
+            "relevance": 0.8704,
             "topic_alignment": 0.7636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -624,8 +620,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור לשון הפסוק והחלפת בתוך ארץ מצרים בבארץ מצרים מהזיכרון",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "קיצור לשון הפסוק והחלפת בתוך ארץ מצרים בבארץ מצרים מהזיכרון"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -692,7 +687,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ניסוח מחודש ותמציתי של הכלל ההלכתי תוך שינוי סדר המילים"
       },
       "verification": {
@@ -749,7 +743,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט תמציתי מהזיכרון תוך חילוף לשוני קל בין דמו לדמיין"
       },
       "verification": {
@@ -810,7 +803,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה פרט לכתיב חסר וקיצור תיבות וציון עיין שם"
       },
       "verification": {
@@ -871,7 +863,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק של לשון המשנה בתוספת מראה מקום"
       },
       "verification": {
@@ -930,7 +921,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור המשא ומתן התלמודי והוספת הקדמה עניינית מהזיכרון"
       },
       "verification": {

@@ -308,6 +308,100 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5671-01-s09-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 235,
+        "exact_text": "וימאן ויאמר הן אדוני א\"ל למוד הוא הקב\"ה להיות בוחר מאהובי בית אבא לעולה אברהם קח נא את בנך אשמע לך ושמא אבחר לעולה ואפסל מן הקרבן, א\"ל למוד הוא הקב\"ה להיות נגלה על אהובי בית אבא בלילה אשמע לך ושמא יגלה עלי הקב\"ה וימצא אותי טמא ע\"כ"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ז:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 87:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.5",
+      "canonical_excerpt_he": "...(דברים כה, ז): מֵאֵן יְבָמִי. בִּדְבַר עֲבֵרָה אֵין מְמָאֲנִין: וַיְמָאֵן וַיֹּאמֶר הֵן אֲדֹנִי וגו', אָמַר לָהּ לָמוּד הוּא הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת בּוֹחֵר מֵאֲהוּבֵי בֵּית אַבָּא לְעוֹלָה, לְאַבְרָהָם (בראשית כב, ב): קַח נָא אֶת בִּנְךָ, אֶשָׁמַע לִיךְ וְשֶׁמָּא אֶבָּחֵר לְעוֹלָה וְאֶפָּסֵל מִן הַקָּרְבָּן. דָּבָר אַחֵר, וַיֹּאמֶר אֶל אֵשֶׁת אֲדֹנָיו, אָמַר לָהּ לָמוּד הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת נִגְלֶה עַל אוֹהֲבֵי בֵּית אַבָּא בַּלַּיְלָה, אַבְרָהָם (בראשית טו, א): אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה....",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "וַיְמָאֵן וַיֹּאמֶר הֵן",
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשמיט פתיחת דבר אחר והראיה וכולל ראשי תיבות",
+        "diyuk_span": [
+          67,
+          90
+        ]
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5671-01-s09-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.732,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8495,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s09-02",
+          "sefaria_ref": "Genesis 39:8",
+          "display_he": "בראשית ל״ט:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5671-06-s01-01",
+          "sefaria_ref": "Genesis 22:2",
+          "display_he": "בראשית כ״ב:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          67,
+          466
+        ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:5:1",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הבחנה בין מיאון במצוה ובעבירה",
+          "one_line_note_he": "המפרש מבאר שמיוסף נלמד לסרב בעבירה גם כשיש צד היתר או חשש סכנה",
+          "excerpt_he": "בדבר מצוה כו'. דהיינו אפילו בדבר מצוה ששאינו חיוב גמור ויש צד היתר אפ\"ה אין מסרבין וממאנין מצד היושר והטוב. ויליף לה מדכתיב מאן יבמי שהיא מתרעמת עליו בפני ב\"ד. אבל בדבר עבירה ממאנין אע\"פ שיש ג\"כ צד היתר בדבר. וילפינן לה מיוסף דכתיב ביה וימאן שבא לרבות מיאון גמור אף בשכיבה בלא תשמיש אע\"פ שהיה לו קצת היתר בדבר שלא להכניס עצמו לסכנה על דבר כזה שאינו זנות גמור אפ\"ה היה ממאן כדי להתרחק מן העבירה בכל יכולתו וכאמור (נזה\"ק).",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מעמיק בדרשת וימאן במדרש ומבדיל בין דבר מצוה לדבר עבירה"
+        }
+      ],
+      "angle_id": "ang-9e8a1f83",
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+    },
+    {
       "citation_id": "cit-vayeshev-5671-01-s09-02",
       "seg_index": 1,
       "source_anchor": {
@@ -326,12 +420,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "מוטעם בשלשלת ופסיק להפרידו",
+        "girsa_variant_note_he": "קיצור הפסוק בדילוג מילות ביניים ובכתיב מלא בתיבת אדוני",
         "diyuk_span": [
           0,
           12
-        ],
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "קיצור הפסוק בדילוג מילות ביניים ובכתיב מלא בתיבת אדוני"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -413,7 +506,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשלב תחילת הפסוק עם סיכום המענה"
       },
       "verification": {
@@ -461,172 +553,6 @@
       ],
       "angle_id": "ang-c1fbfc4f",
       "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s09-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 5,
-        "char_end": 235,
-        "exact_text": "וימאן ויאמר הן אדוני א\"ל למוד הוא הקב\"ה להיות בוחר מאהובי בית אבא לעולה אברהם קח נא את בנך אשמע לך ושמא אבחר לעולה ואפסל מן הקרבן, א\"ל למוד הוא הקב\"ה להיות נגלה על אהובי בית אבא בלילה אשמע לך ושמא יגלה עלי הקב\"ה וימצא אותי טמא ע\"כ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "composite_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ז:ה׳",
-      "sefaria_ref": "Bereshit Rabbah 87:5",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.5",
-      "canonical_excerpt_he": "...(דברים כה, ז): מֵאֵן יְבָמִי. בִּדְבַר עֲבֵרָה אֵין מְמָאֲנִין: וַיְמָאֵן וַיֹּאמֶר הֵן אֲדֹנִי וגו', אָמַר לָהּ לָמוּד הוּא הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת בּוֹחֵר מֵאֲהוּבֵי בֵּית אַבָּא לְעוֹלָה, לְאַבְרָהָם (בראשית כב, ב): קַח נָא אֶת בִּנְךָ, אֶשָׁמַע לִיךְ וְשֶׁמָּא אֶבָּחֵר לְעוֹלָה וְאֶפָּסֵל מִן הַקָּרְבָּן. דָּבָר אַחֵר, וַיֹּאמֶר אֶל אֵשֶׁת אֲדֹנָיו, אָמַר לָהּ לָמוּד הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת נִגְלֶה עַל אוֹהֲבֵי בֵּית אַבָּא בַּלַּיְלָה, אַבְרָהָם (בראשית טו, א): אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה....",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "...נָא אֶת בִּנְךָ, אֶשָׁמַע",
-        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון המשמיט פתיחת דבר אחר והראיה וכולל ראשי תיבות",
-        "diyuk_span": [
-          236,
-          261
-        ],
-        "girsa_variant_kind": "memory_paraphrase"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6716,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8495,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s09-02",
-          "sefaria_ref": "Genesis 39:8",
-          "display_he": "בראשית ל״ט:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5671-06-s01-01",
-          "sefaria_ref": "Genesis 22:2",
-          "display_he": "בראשית כ״ב:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          67,
-          466
-        ]
-      ],
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:5:1",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "הבחנה בין מיאון במצוה ובעבירה",
-          "one_line_note_he": "המפרש מבאר שמיוסף נלמד לסרב בעבירה גם כשיש צד היתר או חשש סכנה",
-          "excerpt_he": "בדבר מצוה כו'. דהיינו אפילו בדבר מצוה ששאינו חיוב גמור ויש צד היתר אפ\"ה אין מסרבין וממאנין מצד היושר והטוב. ויליף לה מדכתיב מאן יבמי שהיא מתרעמת עליו בפני ב\"ד. אבל בדבר עבירה ממאנין אע\"פ שיש ג\"כ צד היתר בדבר. וילפינן לה מיוסף דכתיב ביה וימאן שבא לרבות מיאון גמור אף בשכיבה בלא תשמיש אע\"פ שהיה לו קצת היתר בדבר שלא להכניס עצמו לסכנה על דבר כזה שאינו זנות גמור אפ\"ה היה ממאן כדי להתרחק מן העבירה בכל יכולתו וכאמור (נזה\"ק).",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מעמיק בדרשת וימאן במדרש ומבדיל בין דבר מצוה לדבר עבירה"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s09-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 419,
-        "char_end": 445,
-        "exact_text": "ואתה לא כן נתן לך ה' אלקיך"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "דברים י״ח:י״ד",
-      "sefaria_ref": "Deuteronomy 18:14",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_18.14",
-      "canonical_excerpt_he": "כִּ֣י ׀ הַגּוֹיִ֣ם הָאֵ֗לֶּה אֲשֶׁ֤ר אַתָּה֙ יוֹרֵ֣שׁ אוֹתָ֔ם אֶל־מְעֹנְנִ֥ים וְאֶל־קֹסְמִ֖ים יִשְׁמָ֑עוּ וְאַתָּ֕ה לֹ֣א כֵ֔ן נָ֥תַן לְךָ֖ יְהֹוָ֥ה אֱלֹהֶֽיךָ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "לומר לא כן בלי טעם",
-        "diyuk_span": [
-          116,
-          125
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק עם קיצור השם"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8478,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.75,
-            "relevance": 1.0,
-            "topic_alignment": 0.825,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
-          "sefaria_ref": "External:תפארת שלמה",
-          "display_he": "תפארת שלמה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-vayeshev-5671-06-s01-096"
-        }
-      ],
-      "quote_spans": [
-        [
-          106,
-          158
-        ]
-      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
@@ -687,6 +613,150 @@
       ]
     },
     {
+      "citation_id": "cit-vayeshev-5671-01-s09-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 419,
+        "char_end": 445,
+        "exact_text": "ואתה לא כן נתן לך ה' אלקיך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״ח:י״ד",
+      "sefaria_ref": "Deuteronomy 18:14",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_18.14",
+      "canonical_excerpt_he": "כִּ֣י ׀ הַגּוֹיִ֣ם הָאֵ֗לֶּה אֲשֶׁ֤ר אַתָּה֙ יוֹרֵ֣שׁ אוֹתָ֔ם אֶל־מְעֹנְנִ֥ים וְאֶל־קֹסְמִ֖ים יִשְׁמָ֑עוּ וְאַתָּ֕ה לֹ֣א כֵ֔ן נָ֥תַן לְךָ֖ יְהֹוָ֥ה אֱלֹהֶֽיךָ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "לומר לא כן בלי טעם",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק עם קיצור השם",
+        "diyuk_span": [
+          116,
+          125
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5671-01-s09-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8478,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.75,
+            "relevance": 1.0,
+            "topic_alignment": 0.825,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
+          "sefaria_ref": "External:תפארת שלמה",
+          "display_he": "תפארת שלמה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayeshev-5671-06-s01-096"
+        }
+      ],
+      "quote_spans": [
+        [
+          106,
+          158
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s09-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 714,
+        "char_end": 903,
+        "exact_text": "גדולה מזאת אמרו יפנה עצמו ומחשבתו לד\"ת וירחיב דעתו בחכמה שאין מחשבות העריות מתגברת אלא בלב הפנוי מן החכמה, ובחכמה הוא אומר אילת אהבים ויעלת חן דדיה ירווך בכל עת באהבתה תשגה תמיד עכ\"ל הרמב\"ם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ם, הלכות איסורי ביאה כ״ב:כ״א",
+      "sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
+      "canonical_excerpt_he": "וְכֵן יִנְהֹג לְהִתְרַחֵק מִן הַשְּׂחוֹק וּמִן הַשִּׁכְרוּת וּמִדִּבְרֵי עֲגָבִים שֶׁאֵלּוּ גּוֹרְמִין גְּדוֹלִים וְהֵם מַעֲלוֹת שֶׁל עֲרָיוֹת. וְלֹא יֵשֵׁב בְּלֹא אִשָּׁה שֶׁמִּנְהָג זֶה גּוֹרֵם לְטָהֳרָה יְתֵרָה. גְּדוֹלָה מִכָּל זֹאת אָמְרוּ יַפְנֶה עַצְמוֹ וּמַחֲשַׁבְתּוֹ לְדִבְרֵי תּוֹרָה וְיַרְחִיב דַּעְתּוֹ בַּחָכְמָה שֶׁאֵין מַחְשֶׁבֶת עֲרָיוֹת מִתְגַּבֶּרֶת אֶלָּא בְּלֵב פָּנוּי מִן הַחָכְמָה. וּבַחָכְמָה הוּא אוֹמֵר (משלי ה יט) \"אַיֶּלֶת אֲהָבִים וְיַעֲלַת חֵן דַּדֶּיהָ יְרַוֵּךָ בְכָל עֵת בְּאַהֲבָתָהּ תִּשְׁגֶּה תָמִיד\":",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
+        "girsa_variant_note_he": "ציטוט מדויק ברובו מהזיכרון בשינויי ייחוס וריבוי קלים והשמטת מראה מקום",
+        "diyuk_span": [
+          505,
+          536
+        ]
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5671-01-s09-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5307,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.5334,
+            "relevance": 0.9563,
+            "topic_alignment": 0.8506,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH",
+            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
+          ],
+          "recommended_action": "blind_review_work_authority_match"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s09-06",
+          "sefaria_ref": "Proverbs 5:19",
+          "display_he": "משלי ה׳:י״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          215,
+          537
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayeshev-5671-01-s09-06",
       "seg_index": 1,
       "source_anchor": {
@@ -743,83 +813,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-aaf1f750",
+      "angle_id": "ang-5fa33c96",
       "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s09-05",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 714,
-        "char_end": 903,
-        "exact_text": "גדולה מזאת אמרו יפנה עצמו ומחשבתו לד\"ת וירחיב דעתו בחכמה שאין מחשבות העריות מתגברת אלא בלב הפנוי מן החכמה, ובחכמה הוא אומר אילת אהבים ויעלת חן דדיה ירווך בכל עת באהבתה תשגה תמיד עכ\"ל הרמב\"ם"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ם, הלכות איסורי ביאה כ״ב:כ״א",
-      "sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
-      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
-      "canonical_excerpt_he": "וְכֵן יִנְהֹג לְהִתְרַחֵק מִן הַשְּׂחוֹק וּמִן הַשִּׁכְרוּת וּמִדִּבְרֵי עֲגָבִים שֶׁאֵלּוּ גּוֹרְמִין גְּדוֹלִים וְהֵם מַעֲלוֹת שֶׁל עֲרָיוֹת. וְלֹא יֵשֵׁב בְּלֹא אִשָּׁה שֶׁמִּנְהָג זֶה גּוֹרֵם לְטָהֳרָה יְתֵרָה. גְּדוֹלָה מִכָּל זֹאת אָמְרוּ יַפְנֶה עַצְמוֹ וּמַחֲשַׁבְתּוֹ לְדִבְרֵי תּוֹרָה וְיַרְחִיב דַּעְתּוֹ בַּחָכְמָה שֶׁאֵין מַחְשֶׁבֶת עֲרָיוֹת מִתְגַּבֶּרֶת אֶלָּא בְּלֵב פָּנוּי מִן הַחָכְמָה. וּבַחָכְמָה הוּא אוֹמֵר (משלי ה יט) \"אַיֶּלֶת אֲהָבִים וְיַעֲלַת חֵן דַּדֶּיהָ יְרַוֵּךָ בְכָל עֵת בְּאַהֲבָתָהּ תִּשְׁגֶּה תָמִיד\":",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
-        "girsa_variant_note_he": "ציטוט מדויק ברובו מהזיכרון בשינויי ייחוס וריבוי קלים והשמטת מראה מקום",
-        "diyuk_span": [
-          505,
-          536
-        ],
-        "girsa_variant_kind": "memory_paraphrase"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5307,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.5334,
-            "relevance": 0.9563,
-            "topic_alignment": 0.8506,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT",
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 363",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s09-06",
-          "sefaria_ref": "Proverbs 5:19",
-          "display_he": "משלי ה׳:י״ט",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          215,
-          537
-        ]
-      ]
     }
   ],
   "parallels": [

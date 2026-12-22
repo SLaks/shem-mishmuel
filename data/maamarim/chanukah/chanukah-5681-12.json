@@ -322,7 +322,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון ספר יצירה באמצעות תיבת וכו"
       },
       "verification": {
@@ -332,13 +331,13 @@
         "audit_id": "aud-cit-chanukah-5681-10-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5422,
+          "composite_score": 0.5423,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3369,
-            "relevance": 0.4137,
-            "topic_alignment": 0.4588,
+            "relevance": 0.4138,
+            "topic_alignment": 0.4589,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -399,7 +398,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון הזוהר בדילוג ראיות הביניים ובשינוי קל בלשון"
       },
       "verification": {
@@ -462,7 +460,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "הבדל של ראשי תיבות בלבד בין יצר טוב ויצר הרע לתיבות יצהט ויצהר"
       },
       "verification": {
@@ -502,6 +499,72 @@
         [
           68,
           119
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5681-12-s01-082",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 380,
+        "char_end": 564,
+        "exact_text": "מציל עני מחזק ממנו ועני ואביון מגוזלו בנוהג שבעולם אדם דר עם חבירו שנים ושלשה שנים נעשה לו אוהב וזה דר עם אדם כל ימי חייו אם יכול להפילו בן עשרים מפילו בן שמונים מפילו יש גזלן גדול מזה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסיקתא דרב כהנא י״א:א׳",
+      "sefaria_ref": "Pesikta DeRav Kahana 11:1",
+      "sefaria_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_11.1",
+      "canonical_excerpt_he": "...ברצות י\"י דרכי איש, זה יצר טוב. גם אויביו ישלי' אתו, זה יצר רע. בנוהג שבעולם אדם גדל עם חבירו שתים שלש שנים בכרך והוא קושר לו אהבה, וזה גדל עם אדם מנערותו ועד זקנותו, מצא להפילו בתוך עשרים שנה מפילו, בתוך ששים שנה מפילו, בתוך שמונים שנה מפילו. אמרו עליו על יוחנן כהן גדול ששימש בכהונה גדולה שמונים שנה ובסוף נעשה צדוקי. הוא שדוד אמ' כל עצמותי תאמרנה י\"י מי כמוך מציל עני מחזק ממנו (תהלים לה:י), זה יצר טוב מיצר רע, ועני ואביון מגזלו (שם), וכי יש גזלן גדול מזה. ר' ברכיה הוה קרי עלוי, אם רעב שנאך האכילהו לחם וג' (משלי כה:כא), אם רעב שנאך האכילהו מלחמה של תורה, ואם צמא השקהו מים...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הבאת המדרש מהזיכרון בשינוי סדר וקיצור לשון חופשי"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5681-12-s01-082",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8194,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7191,
+            "relevance": 0.9,
+            "topic_alignment": 0.8091,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-chanukah-5681-12-s01-01",
+          "sefaria_ref": "Psalms 35:10",
+          "display_he": "תהלים ל״ה:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987",
+      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH002042999/NLI",
+      "quote_spans": [
+        [
+          67,
+          110
         ]
       ]
     },
@@ -575,73 +638,6 @@
       "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
     },
     {
-      "citation_id": "cit-cue-chanukah-5681-12-s01-082",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 380,
-        "char_end": 564,
-        "exact_text": "מציל עני מחזק ממנו ועני ואביון מגוזלו בנוהג שבעולם אדם דר עם חבירו שנים ושלשה שנים נעשה לו אוהב וזה דר עם אדם כל ימי חייו אם יכול להפילו בן עשרים מפילו בן שמונים מפילו יש גזלן גדול מזה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסיקתא דרב כהנא י״א:א׳",
-      "sefaria_ref": "Pesikta DeRav Kahana 11:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_11.1",
-      "canonical_excerpt_he": "...ברצות י\"י דרכי איש, זה יצר טוב. גם אויביו ישלי' אתו, זה יצר רע. בנוהג שבעולם אדם גדל עם חבירו שתים שלש שנים בכרך והוא קושר לו אהבה, וזה גדל עם אדם מנערותו ועד זקנותו, מצא להפילו בתוך עשרים שנה מפילו, בתוך ששים שנה מפילו, בתוך שמונים שנה מפילו. אמרו עליו על יוחנן כהן גדול ששימש בכהונה גדולה שמונים שנה ובסוף נעשה צדוקי. הוא שדוד אמ' כל עצמותי תאמרנה י\"י מי כמוך מציל עני מחזק ממנו (תהלים לה:י), זה יצר טוב מיצר רע, ועני ואביון מגזלו (שם), וכי יש גזלן גדול מזה. ר' ברכיה הוה קרי עלוי, אם רעב שנאך האכילהו לחם וג' (משלי כה:כא), אם רעב שנאך האכילהו מלחמה של תורה, ואם צמא השקהו מים...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "הבאת המדרש מהזיכרון בשינוי סדר וקיצור לשון חופשי"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-chanukah-5681-12-s01-082",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8194,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7191,
-            "relevance": 0.9,
-            "topic_alignment": 0.8091,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-chanukah-5681-12-s01-01",
-          "sefaria_ref": "Psalms 35:10",
-          "display_he": "תהלים ל״ה:י׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987",
-      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH002042999/NLI",
-      "quote_spans": [
-        [
-          67,
-          110
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-vag-chanukah-5681-10-05-044",
       "seg_index": 1,
       "source_anchor": {
@@ -660,7 +656,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום ופרפרזה של דברי המקובלים מהזיכרון בתוספת פירוט עין ימין"
       },
       "verification": {
@@ -676,7 +671,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5631,
             "relevance": 0.9,
-            "topic_alignment": 0.8004,
+            "topic_alignment": 0.8005,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,

@@ -208,7 +208,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 634,
+            "raw_pos": 626,
             "replace_len": 0,
             "text": "”"
           },
@@ -361,7 +361,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "השמטת תיבת לו בציטוט הכלל התלמודי השגור מהזיכרון"
       },
       "verification": {
@@ -540,7 +539,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון הזוהר מהזיכרון וראשי תיבות במלת ביה"
       },
       "verification": {
@@ -600,7 +598,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום תמציתי של דברי רבינו יונה בלשון המחבר"
       },
       "verification": {
@@ -768,7 +765,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק מן הכתוב פרט לכתיב מלא במלת כולם"
       },
       "verification": {
@@ -808,9 +804,9 @@
       "citation_id": "cit-mem-vayigash-5675-02-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 634,
+        "char_start": 626,
         "char_end": 661,
-        "exact_text": "עמי הארץ כי שם ה' נקרא עליך"
+        "exact_text": "וראו כל עמי הארץ כי שם ה' נקרא עליך"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -1008,7 +1004,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור דברי המדרש והחלפת באור פניו בתיבת במאור פנים"
       },
       "verification": {
@@ -1023,7 +1018,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.7251,
+            "relevance": 0.725,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

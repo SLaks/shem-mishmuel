@@ -279,7 +279,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום הדברים בקצרה בלשון המחבר תוך ציון מראה מקום"
       },
       "verification": {
@@ -289,21 +288,23 @@
         "audit_id": "aud-cit-vag-miketz-5671-03-01-002",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7371,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5561,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5745,
             "relevance": 0.9,
             "topic_alignment": 0.6881,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_provider": "sefaria",

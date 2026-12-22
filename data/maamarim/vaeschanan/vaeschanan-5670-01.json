@@ -746,7 +746,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט תחילת הפסוק בלבד בצירוף תיבת קישור מהמאמר בסופו"
       },
       "verification": {
@@ -835,7 +834,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הבאת לשון המדרש בקיצור עם הפניה לשם ותוספת דברי קישור"
       },
       "verification": {
@@ -845,21 +843,23 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6821,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.6074,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5464,
             "relevance": 0.5649,
             "topic_alignment": 0.6662,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -893,7 +893,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי קל בהבאת הפסוק מהזיכרון השרידים קורא במקום ובשרידים קרא"
       },
       "verification": {
@@ -973,7 +972,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור דברי המדרש והבאתם בפרפרזה של עיקר הענין"
       },
       "verification": {
@@ -1044,7 +1042,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור דברי הגמרא מהזיכרון והבאת משל הים בקצרה"
       },
       "verification": {
@@ -1115,7 +1112,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הפיכת השאלה במדרש לקביעה וכינוי משה רבינו בקיצור"
       },
       "verification": {
@@ -1173,7 +1169,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק בהבדלי כתיב מלא וקיצור תיבות והשמטת ציון הפסוק"
       },
       "verification": {
@@ -1262,7 +1257,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט חלקי בכתיב מלא בצירוף תיבת קישור"
       },
       "verification": {
@@ -1277,7 +1271,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7444,
+            "relevance": 0.7445,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1437,7 +1431,7 @@
         "char_end": 453,
         "exact_text": "דעביד נייחא לה יהא כתיש כתישין"
       },
-      "category": "rishonim",
+      "category": "liturgy",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "סידור ספרד י״ג",
@@ -1457,21 +1451,23 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.7364,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "CC-BY",

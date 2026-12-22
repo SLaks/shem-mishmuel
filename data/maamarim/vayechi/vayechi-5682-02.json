@@ -1,0 +1,1243 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5682-02",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרפ\"ב",
+    "numeric": 5682,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרפ\"ב"
+  },
+  "title": {
+    "header_he": "סילוק השכינה מיעקב בברכת בני יוסף והגבהתם למעלה מהמצרים",
+    "subtitle_he": "הגדרת הלשון קחם נא אלי כהתרוממות רוחנית מונעת אחיזה",
+    "dibur_hamatchil_he": "וירא ישראל את בני יוסף ויאמר מי אלה [ברש\"י ביקש"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 12:5-10",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.12.5-10",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 12",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 2
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב את תועלת תפילת יוסף לברכת בניו למרות שירבעם ואחאב עתידים לצאת מהם, ומבאר את הלשון קחם נא אלי כהגבהה רוחנית של השבטים מעבר למקום אחיזת החיצונים.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ח:ח׳",
+      "sefaria_ref": "Genesis 48:8",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.8",
+      "focus_quote_he": "וירא ישראל את בני יוסף ויאמר מי אלה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד הועילה תפילת יוסף להחזיר את השכינה כשעילת הסילוק עדיין עומדת בעינה?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          5
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע נאמר קחם נא אלי והרי לא לקחם על זרועותיו אלא הגישום לפניו?",
+        "raised_in_seg": 3,
+        "resolved_in_segs": [
+          6
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "כיצד נדונו אפרים ומנשה מחמת מעשי זרעם בדורות מאוחרים?",
+        "raised_in_seg": 3,
+        "resolved_in_segs": [
+          5
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "המניעה מברכה אינה עונש אלא שמירת הכלל מאחיזת כוחות חיצוניים, והגבהה רוחנית אל שורש יעקב מנתקת את השבט מן הקלקול.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת האבני נזר"
+      ]
+    },
+    "avodah_takeaway_he": "לשאוף להתרוממות רוחנית פנימית המעמידה את הכלל בשורש נקי שאין לכוחות החיצוניים שום אחיזה בו."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:5",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "וירא ישראל את בני יוסף ויאמר מי אלה [ברש\"י ביקש לברכם ונסתלקה שכינה ממנו לפי שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה] ויאמר יוסף בני הם אשר נתן לי אלקים בזה ויאמר קחם נא אלי ויברכם וברש\"י הראה לו שטר אירוסין ושטר כתובה וביקש יוסף רחמים על הדבר ונחה עליו רוה\"ק, ויאמר קחם נא אלי ואברכם זש\"ה ואנכי תרגלתי לאפרים קחם על זרועותיו תרגלתי רוחי ביעקב בשביל אפרים עד שלקחם על זרועותיו:",
+      "source_nikud": "וַיַּרְא יִשְׂרָאֵל אֶת בְּנֵי יוֹסֵף וַיֹּאמֶר מִי אֵלֶּה [ברש\"י בִּיקֵּשׁ לְבָרְכָם וְנִסְתַּלְּקָה שְׁכִינָה מִמֶּנּוּ לְפִי שֶׁעָתִיד יָרָבְעָם וְאַחְאָב לָצֵאת מֵאֶפְרַיִם וְיֵהוּא וּבָנָיו מִמְּנַשֶּׁה] וַיֹּאמֶר יוֹסֵף בָּנַי הֵם אֲשֶׁר נָתַן לִי אֱלֹקִים בָּזֶה וַיֹּאמַר קָחֶם נָא אֵלַי וַיְבָרְכֵם וברש\"י הֶרְאָה לוֹ שְׁטָר אֵירוּסִין וּשְׁטָר כְּתוּבָּה וּבִיקֵּשׁ יוֹסֵף רַחֲמִים עַל הַדָּבָר וְנָחָה עָלָיו רוה\"ק, וַיֹּאמַר קָחֶם נָא אֵלַי וַאֲבָרְכֵם זש\"ה וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעוֹתָיו תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָם עַל זְרוֹעוֹתָיו:",
+      "rashei_tevos": [
+        {
+          "char_start": 37,
+          "char_end": 42,
+          "abbr": "ברש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 189,
+          "char_end": 195,
+          "abbr": "וברש\"י",
+          "expanded_he": "ובפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 262,
+          "char_end": 267,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 293,
+          "char_end": 297,
+          "abbr": "זש\"ה",
+          "expanded_he": "זהו שאמר הכתוב"
+        }
+      ],
+      "step_he": "ציטוט פסוקי ברכת בני יוסף ודברי רש״י על סילוק השכינה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 125,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 126,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 188,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 269,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 292,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:6",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויש להבין מאחר שגוף הדבר שבשבילו נסתלקה שכינה ממנו לא נשתנה, למה הועיל בקשת יוסף רחמים, הלוא מפורש בירמי' בפסוק אם יעמוד משה ושמואל לפני אין נפשי בעם הזה, ופירש\"י משה ושמואל שניהם עמדו לבקש רחמים על ישראל אבל החזירום מקודם למוטב ואתה שאינך יכול להחזירם למוטב אינך יכול לבקש רחמים עליהם, וא\"כ יוסף שלא הי' יכול לפעול בתפלתו שלא יצאו מהם ירבעם אחאב ויהוא איך הי' יכול לבקש רחמים עליהם, הלוא טעם סילוק שכינה עדיין במקומו עומד:",
+      "source_nikud": "וְיֵשׁ לְהָבִין מֵאַחַר שֶׁגּוּף הַדָּבָר שֶׁבִּשְׁבִילוֹ נִסְתַּלְּקָה שְׁכִינָה מִמֶּנּוּ לֹא נִשְׁתַּנָּה, לָמָּה הוֹעִיל בַּקָּשַׁת יוֹסֵף רַחֲמִים, הֲלוֹא מְפוֹרָשׁ בְּיִרְמְיָ' בַּפָּסוּק אִם יַעֲמוֹד מֹשֶׁה וּשְׁמוּאֵל לְפָנַי אֵין נַפְשִׁי בָּעָם הַזֶּה, ופירש\"י מֹשֶׁה וּשְׁמוּאֵל שְׁנֵיהֶם עָמְדוּ לְבַקֵּשׁ רַחֲמִים עַל יִשְׂרָאֵל אֲבָל הֶחֱזִירוּם מִקּוֹדֶם לַמּוּטָב וְאַתָּה שֶׁאֵינְךָ יָכוֹל לְהַחֲזִירָם לַמּוּטָב אֵינְךָ יָכוֹל לְבַקֵּשׁ רַחֲמִים עֲלֵיהֶם, וא\"כ יוֹסֵף שֶׁלֹּא הָיָ' יָכוֹל לִפְעוֹל בִּתְפִלָּתוֹ שֶׁלֹּא יָצְאוּ מֵהֶם יָרָבְעָם אַחְאָב וְיֵהוּא אֵיךְ הָיָ' יָכוֹל לְבַקֵּשׁ רַחֲמִים עֲלֵיהֶם, הֲלוֹא טַעַם סִילּוּק שְׁכִינָה עֲדַיִין בִּמְקוֹמוֹ עוֹמֵד:",
+      "rashei_tevos": [
+        {
+          "char_start": 155,
+          "char_end": 162,
+          "abbr": "ופירש\"י",
+          "expanded_he": "ופירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 287,
+          "char_end": 291,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "step_he": "הקושיא כיצד הועילה תפילת יוסף כשסיבת סילוק השכינה לא נשתנתה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 153,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 163,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 179,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 185,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 216,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:7",
+      "discourse_role": "diyuk",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה ברש\"י הובא לעיל תרגלתי רוחי באפרים עד שלקחן על זרועותיו, ויש להבין הא לא מצינו כלל שלקחן על זרועותיו, אדרבה משמע מלשון ויגש אותם אליו וישק להם ויחבק להם שלפניו היו עומדים אצלו, ועוד יש לדקדק בלשון קחם נא אלי ואברכם והול\"ל הגישום אלי ואברכם כמו שעשה יוסף כמ\"ש ויגש אותם אליו, ועוד בעיקר הדבר יש להבין הלא אין הקב\"ה דן את האדם אלא לפי מעשיו של עכשיו ולא לפי מעשיו שעתיד לעשות ומכ\"ש על מעשה בניו לאחר כמה וכמה דורות, ולמה כאן נדונו אלו שאינן ראויים לברכה ונסתלקה שכינה מיעקב עבור מעשה זרעם אחריהם אחר כמה וכמה דורות:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה ברש\"י הוּבָא לְעֵיל תִּרְגַּלְתִּי רוּחִי בְּאֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו, וְיֵשׁ לְהָבִין הָא לֹא מָצִינוּ כְּלָל שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו, אַדְּרַבָּה מַשְׁמַע מִלְּשׁוֹן וַיַּגֵּשׁ אוֹתָם אֵלָיו וַיִּשַּׁק לָהֶם וַיְחַבֵּק לָהֶם שֶׁלְּפָנָיו הָיוּ עוֹמְדִים אֶצְלוֹ, וְעוֹד יֵשׁ לְדַקְדֵּק בִּלְשׁוֹן קָחֶם נָא אֵלַי וַאֲבָרְכֵם והול\"ל הַגִּישּׁוּם אֵלַי וַאֲבָרְכֵם כְּמוֹ שֶׁעָשָׂה יוֹסֵף כמ\"ש וַיַּגֵּשׁ אוֹתָם אֵלָיו, וְעוֹד בְּעִיקַּר הַדָּבָר יֵשׁ לְהָבִין הֲלֹא אֵין הקב\"ה דָּן אֶת הָאָדָם אֶלָּא לְפִי מַעֲשָׂיו שֶׁל עַכְשָׁיו וְלֹא לְפִי מַעֲשָׂיו שֶׁעָתִיד לַעֲשׂוֹת ומכ\"ש עַל מַעֲשֵׂה בָּנָיו לְאַחַר כַּמָּה וְכַמָּה דּוֹרוֹת, וְלָמָּה כָּאן נִדּוֹנוּ אֵלּוּ שֶׁאֵינָן רְאוּיִים לִבְרָכָה וְנִסְתַּלְּקָה שְׁכִינָה מִיַּעֲקֹב עֲבוּר מַעֲשֵׂה זַרְעָם אַחֲרֵיהֶם אַחַר כַּמָּה וְכַמָּה דּוֹרוֹת:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 16,
+          "abbr": "ברש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 226,
+          "char_end": 232,
+          "abbr": "והול\"ל",
+          "expanded_he": "והוה ליה למימר"
+        },
+        {
+          "char_start": 265,
+          "char_end": 269,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 319,
+          "char_end": 324,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 385,
+          "char_end": 390,
+          "abbr": "ומכ\"ש",
+          "expanded_he": "ומכל שכן"
+        }
+      ],
+      "step_he": "דיוק לשון לקחם על זרועותיו וקושיא על דין בשביל צאצאים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 27,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 66,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 208,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 225,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:8",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה הבעה\"מ במס' שבת כתב שכל מיתת ב\"ד הוא מלאכה שאצל\"ג אלא לבערם מן הכלל וכמו מוציא מת לקוברו מפניו, עכ\"ד, והטעם כי אדם החוטא נדבק בו כחות חיצונים וסטרא דמסאבא, ובאשר הוא בתוך הכלל יש לכחות החיצונים באמצעותו אחיזה בכל הכלל, וזהו שבא המצוה ובערת הרע מקרבך, היינו שהרע שהוא כחות החיצונים לא יהי' להם מקום לאחוז בקרב הכלל:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה הבעה\"מ במס' שַׁבָּת כָּתַב שֶׁכׇּל מִיתַת ב\"ד הוּא מְלָאכָה שאצל\"ג אֶלָּא לְבַעֲרָם מִן הַכְּלָל וּכְמוֹ מוֹצִיא מֵת לְקוֹבְרוֹ מִפָּנָיו, עכ\"ד, וְהַטַּעַם כִּי אָדָם הַחוֹטֵא נִדְבָּק בּוֹ כֹּחוֹת חִיצוֹנִים וְסִטְרָא דִּמְסָאֲבָא, וּבַאֲשֶׁר הוּא בְּתוֹךְ הַכְּלָל יֵשׁ לַכֹּחוֹת הַחִיצוֹנִים בְּאֶמְצָעוּתוֹ אֲחִיזָה בְּכׇל הַכְּלָל, וְזֶהוּ שֶׁבָּא הַמִּצְוָה וּבִעַרְתָּ הָרָע מִקִּרְבֶּךָ, הַיְינוּ שֶׁהֵרַע שֶׁהוּא כֹּחוֹת הַחִיצוֹנִים לֹא יִהְיֶ' לָהֶם מָקוֹם לֶאֱחוֹז בְּקֶרֶב הַכְּלָל:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 17,
+          "abbr": "הבעה\"מ",
+          "expanded_he": "בעל המאור"
+        },
+        {
+          "char_start": 18,
+          "char_end": 22,
+          "abbr": "במס'",
+          "expanded_he": "במסכת"
+        },
+        {
+          "char_start": 40,
+          "char_end": 43,
+          "abbr": "ב\"ד",
+          "expanded_he": "בית דין"
+        },
+        {
+          "char_start": 54,
+          "char_end": 60,
+          "abbr": "שאצל\"ג",
+          "expanded_he": "שאינה צריכה לגופה"
+        },
+        {
+          "char_start": 107,
+          "char_end": 111,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        }
+      ],
+      "step_he": "יסוד מיתת בית דין לביעור אחיזת כוחות חיצוניים מן הכלל",
+      "glosses_he": [
+        {
+          "char_start": 154,
+          "char_end": 165,
+          "phrase_he": "סטרא דמסאבא",
+          "gloss_he": "כינוי בזוהר לצד הטומאה והכוחות החיצוניים"
+        }
+      ]
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:9",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1",
+        "k3"
+      ],
+      "source_raw": "ויש לומר דהיינו טעמא דנסתלקה שכינה מיעקב בשביל שעתיד לצאת מהם ירבעם אחאב ויהוא, לא לעונש להם כלל אלא שהם מחמת מעשיהם בודאי ידבק בהם כחות חיצונים, ואם יברך את אפרים ומנשה, שוב יהי' לכחות החיצונים אחיזה בברכת כל השבט באמצעותם וירעו עוד יותר ויותר ויהי' להם כח לקלקל את כל השבט, וא\"כ יותר נכון לכללות השבט העדר הברכה מהברכה וקלקלתו זהו תקנתו, וזהו ענין שביקש יוסף רחמים שיהי' כל השבט מרומם ומופרד מהם עד שבאמצעות אלו לא יהי' לכחות החיצונים נגיעה לכללות השבט:",
+      "source_nikud": "וְיֵשׁ לוֹמַר דְּהַיְינוּ טַעְמָא דְּנִסְתַּלְּקָה שְׁכִינָה מִיַּעֲקֹב בִּשְׁבִיל שֶׁעָתִיד לָצֵאת מֵהֶם יָרָבְעָם אַחְאָב וְיֵהוּא, לֹא לְעוֹנֶשׁ לָהֶם כְּלָל אֶלָּא שֶׁהֵם מֵחֲמַת מַעֲשֵׂיהֶם בְּוַדַּאי יִדְבַּק בָּהֶם כֹּחוֹת חִיצוֹנִים, וְאִם יְבָרֵךְ אֶת אֶפְרַיִם וּמְנַשֶּׁה, שׁוּב יִהְיֶ' לְכֹחוֹת הַחִיצוֹנִים אֲחִיזָה בְּבִרְכַּת כׇּל הַשֵּׁבֶט בְּאֶמְצָעוּתָם וְיִרְעוּ עוֹד יוֹתֵר וְיוֹתֵר וְיִהְיֶ' לָהֶם כֹּחַ לְקַלְקֵל אֶת כׇּל הַשֵּׁבֶט, וא\"כ יוֹתֵר נָכוֹן לִכְלָלוּת הַשֵּׁבֶט הֶעְדֵּר הַבְּרָכָה מֵהַבְּרָכָה וְקַלְקָלָתוֹ זֶהוּ תַּקָּנָתוֹ, וְזֶהוּ עִנְיָן שֶׁבִּיקֵּשׁ יוֹסֵף רַחֲמִים שֶׁיִּהְיֶ' כׇּל הַשֵּׁבֶט מְרוֹמֵם וּמוּפְרָד מֵהֶם עַד שֶׁבְּאֶמְצָעוּת אֵלּוּ לֹא יִהְיֶ' לְכֹחוֹת הַחִיצוֹנִים נְגִיעָה לִכְלָלוּת הַשֵּׁבֶט:",
+      "rashei_tevos": [
+        {
+          "char_start": 276,
+          "char_end": 280,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "step_he": "יישוב שמניעת הברכה ותפילת יוסף נועדו להגן על כלל השבט"
+    },
+    {
+      "seg_index": 6,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 12:10",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ומעתה יובן הלשון קחם נא אלי שלשון קיחה הוא הגבהה וכמו שדייק כ\"ק אבי אדמו\"ר זצללה\"ה מדכתיב ולקחתם לכם בלולב ואמרו ז\"ל מדאגבה נפיק בי' עכ\"ד, וכבר דייקנו מכמה מקומות שגם הגבהה רוחנית בכלל קיחה וכמ\"ש באדה\"ר ויקח את האדם ויניחהו בג\"ע ובמדרש עילה אותו, וכן עוד הרבה לשון קיחה שהוא הגבהה והתרוממות רוחני, וזהו שאמר קחם נא אלי היינו שיגביה אותם הגבהה רוחנית עד שלא יהי' לכללותם שום חיבור וצירוף לכחות החיצוניות של ירבעם כו' וזהו קחם נא אלי היינו שיגביה אותם עד אליו שהוא נחלה בלי מצרים, ושם אין לכחות החיצוניות שום נגיעה, וזהו עד שלקחם על זרועותיו, היינו לקיחה והגבהה רוחניות, על זרועותיו, היינו למעלה מזרועותיו, שידוע שזרועותיו של יעקב הם אברהם ויצחק, ועד הזרועות עדיין יש מצרים ישמעאל מזרוע ימין ועשו מזרוע שמאל, אבל למעלה מהזרועות אין שם שום מצרים ולשם הגביהם:",
+      "source_nikud": "וּמֵעַתָּה יוּבָן הַלָּשׁוֹן קָחֶם נָא אֵלַי שֶׁלְּשׁוֹן קִיחָה הוּא הַגְבָּהָה וּכְמוֹ שֶׁדִּיֵּיק כ\"ק אָבִי אדמו\"ר זצללה\"ה מִדִּכְתִיב וּלְקַחְתֶּם לָכֶם בְּלוּלָב וְאָמְרוּ ז\"ל מִדְּאֶגְבֶּה נָפֵיק בֵּי' עכ\"ד, וּכְבָר דִּיַּיקְנוּ מִכַּמָּה מְקוֹמוֹת שֶׁגַּם הַגְבָּהָה רוּחָנִית בִּכְלַל קִיחָה וכמ\"ש באדה\"ר וַיִּקַּח אֶת הָאָדָם וַיַּנִּיחֵהוּ בג\"ע וּבַמִּדְרָשׁ עִילָּה אוֹתוֹ, וְכֵן עוֹד הַרְבֵּה לְשׁוֹן קִיחָה שֶׁהוּא הַגְבָּהָה וְהִתְרוֹמְמוּת רוּחָנִי, וְזֶהוּ שֶׁאָמַר קָחֶם נָא אֵלַי הַיְינוּ שֶׁיַּגְבִּיהַּ אוֹתָם הַגְבָּהָה רוּחָנִית עַד שֶׁלֹּא יִהְיֶ' לִכְלָלוּתָם שׁוּם חִיבּוּר וְצֵירוּף לַכֹּחוֹת הַחִיצוֹנִיּוּת שֶׁל יָרָבְעָם כו' וְזֶהוּ קָחֶם נָא אֵלַי הַיְינוּ שֶׁיַּגְבִּיהַּ אוֹתָם עַד אֵלָיו שֶׁהוּא נַחֲלָה בְּלִי מְצָרִים, וְשָׁם אֵין לַכֹּחוֹת הַחִיצוֹנִיּוּת שׁוּם נְגִיעָה, וְזֶהוּ עַד שֶׁלְּקָחָם עַל זְרוֹעוֹתָיו, הַיְינוּ לְקִיחָה וְהַגְבָּהָה רוּחָנִיּוּת, עַל זְרוֹעוֹתָיו, הַיְינוּ לְמַעְלָה מִזְּרוֹעוֹתָיו, שֶׁיָּדוּעַ שֶׁזְּרוֹעוֹתָיו שֶׁל יַעֲקֹב הֵם אַבְרָהָם וְיִצְחָק, וְעַד הַזְּרוֹעוֹת עֲדַיִין יֵשׁ מִצְרַיִם יִשְׁמָעֵאל מִזְּרוֹעַ יָמִין וְעָשׂוּ מִזְּרוֹעַ שְׂמֹאל, אֲבָל לְמַעְלָה מֵהַזְּרוֹעוֹת אֵין שָׁם שׁוּם מִצְרַיִם וּלְשָׁם הַגְבִּיהֵם:",
+      "rashei_tevos": [
+        {
+          "char_start": 60,
+          "char_end": 63,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 68,
+          "char_end": 74,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 75,
+          "char_end": 82,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 113,
+          "char_end": 116,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 133,
+          "char_end": 137,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 190,
+          "char_end": 195,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 196,
+          "char_end": 202,
+          "abbr": "באדה\"ר",
+          "expanded_he": "באדם הראשון"
+        },
+        {
+          "char_start": 224,
+          "char_end": 228,
+          "abbr": "בג\"ע",
+          "expanded_he": "בגילוי עריות"
+        },
+        {
+          "char_start": 412,
+          "char_end": 415,
+          "abbr": "כו'",
+          "expanded_he": "כולי"
+        }
+      ],
+      "step_he": "ביאור לשון קיחה כהגבהה רוחנית אל מעבר לזרועות אברהם ויצחק"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5682-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 35,
+        "exact_text": "וירא ישראל את בני יוסף ויאמר מי אלה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ח:ח׳",
+      "sefaria_ref": "Genesis 48:8",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.8",
+      "canonical_excerpt_he": "וַיַּ֥רְא יִשְׂרָאֵ֖ל אֶת־בְּנֵ֣י יוֹסֵ֑ף וַיֹּ֖אמֶר מִי־אֵֽלֶּה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5682-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7767,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.58,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-199f4ae2",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 43,
+        "char_end": 124,
+        "exact_text": "ביקש לברכם ונסתלקה שכינה ממנו לפי שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ח׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 48:8:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
+      "canonical_excerpt_he": "וירא ישראל את בני יוסף. בִּקֵּשׁ לְבָרְכָם וְנִסְתַּלְּקָה שְׁכִינָה מִמֶּנּוּ, לְפִי שֶׁעָתִיד יָרָבְעָם וְאַחְאָב לָצֵאת מֵאֶפְרַיִם וְיֵהוּא וּבָנָיו מִמְּנַשֶּׁה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5682-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          24,
+          165
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "angle_id": "ang-3dd582fb",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 126,
+        "char_end": 188,
+        "exact_text": "ויאמר יוסף בני הם אשר נתן לי אלקים בזה ויאמר קחם נא אלי ויברכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ח:ט׳",
+      "sefaria_ref": "Genesis 48:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.9",
+      "canonical_excerpt_he": "וַיֹּ֤אמֶר יוֹסֵף֙ אֶל־אָבִ֔יו בָּנַ֣י הֵ֔ם אֲשֶׁר־נָֽתַן־לִ֥י אֱלֹהִ֖ים בָּזֶ֑ה וַיֹּאמַ֕ר קָֽחֶם־נָ֥א אֵלַ֖י וַאֲבָרְכֵֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5682-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8832,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8773,
+            "relevance": 0.8372,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 269,
+          "char_end": 292,
+          "exact_text": "ויאמר קחם נא אלי ואברכם",
+          "quote_spans": [
+            [
+              81,
+              123
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-67e8459a",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5682-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 33,
+        "char_end": 50,
+        "exact_text": "נסתלקה שכינה ממנו"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ח׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 48:8:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
+      "canonical_excerpt_he": "וירא ישראל את בני יוסף. בִּקֵּשׁ לְבָרְכָם וְנִסְתַּלְּקָה שְׁכִינָה מִמֶּנּוּ, לְפִי שֶׁעָתִיד יָרָבְעָם וְאַחְאָב לָצֵאת מֵאֶפְרַיִם וְיֵהוּא וּבָנָיו מִמְּנַשֶּׁה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5682-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7409,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          43,
+          78
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 112,
+        "char_end": 153,
+        "exact_text": "אם יעמוד משה ושמואל לפני אין נפשי בעם הזה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ירמיהו ט״ו:א׳",
+      "sefaria_ref": "Jeremiah 15:1",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_15.1",
+      "canonical_excerpt_he": "וַיֹּ֤אמֶר יְהֹוָה֙ אֵלַ֔י אִם־יַעֲמֹ֨ד מֹשֶׁ֤ה וּשְׁמוּאֵל֙ לְפָנַ֔י אֵ֥ין נַפְשִׁ֖י אֶל־הָעָ֣ם הַזֶּ֑ה שַׁלַּ֥ח מֵעַל־פָּנַ֖י וְיֵצֵֽאוּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5682-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8215,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7517,
+            "relevance": 0.7672,
+            "topic_alignment": 0.8263,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          27,
+          85
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-3f785f58",
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 163,
+        "char_end": 179,
+        "exact_text": "משה ושמואל שניהם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על ירמיהו ט״ו:א׳:א׳",
+      "sefaria_ref": "Rashi on Jeremiah 15:1:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1",
+      "canonical_excerpt_he": "מֹשֶׁה וּשְׁמוּאֵל. שְׁנֵיהֶם נִזְקְקוּ לְבַקֵּשׁ רַחֲמִים עַל יִשְׂרָאֵל, וּמִתְּחִלָּה הֶחֱזִירוּם לְמוּטָב, וְאַחַר כָּךְ הִתְפַּלְלוּ עֲלֵיהֶם; וְלֹא עָלָה בְלִבָּם לְהָשִׁיב אַפִּי עַד שֶׁהֶחֱזִירוּם לְמוּטָב. מֹשֶׁה אָמַר: ״שִׂימוּ אִישׁ חַרְבּוֹ וְגוֹ׳״ (שמות לב:כז), ״וַיִּזֶר עַל פְּנֵי הַמַּיִם וְגוֹ׳״ (שמות",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5682-02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 185,
+          "char_end": 216,
+          "exact_text": "לבקש רחמים על ישראל אבל החזירום",
+          "quote_spans": [
+            [
+              40,
+              100
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          29
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1"
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 27,
+        "char_end": 66,
+        "exact_text": "תרגלתי רוחי באפרים עד שלקחן על זרועותיו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
+      "sefaria_ref": "Rashi on Genesis 48:9:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
+      "canonical_excerpt_he": "ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5682-02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7176,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "quote_spans": [
+        [
+          121,
+          207
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayechi-5682-02-s03-01",
+          "sefaria_ref": "Genesis 48:9",
+          "display_he": "בראשית מ״ח:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5682-02-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 208,
+        "char_end": 225,
+        "exact_text": "קחם נא אלי ואברכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ח:ט׳",
+      "sefaria_ref": "Genesis 48:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.9",
+      "canonical_excerpt_he": "וַיֹּ֤אמֶר יוֹסֵף֙ אֶל־אָבִ֔יו בָּנַ֣י הֵ֔ם אֲשֶׁר־נָֽתַן־לִ֥י אֱלֹהִ֖ים בָּזֶ֑ה וַיֹּאמַ֕ר קָֽחֶם־נָ֥א אֵלַ֖י וַאֲבָרְכֵֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5682-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5682-02-07",
+          "sefaria_ref": "Rashi on Genesis 48:9:2",
+          "display_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          92,
+          123
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5682-02-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 444,
+        "char_end": 462,
+        "exact_text": "שאינן ראויים לברכה"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ח׳:ב׳",
+      "sefaria_ref": "Rashi on Genesis 48:8:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
+      "canonical_excerpt_he": "ויאמר מי אלה. מֵהֵיכָן יָצְאוּ אֵלּוּ, שֶׁאֵינָן רְאוּיִין לִבְרָכָה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5682-02-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.592,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6735,
+            "topic_alignment": 0.3747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "angle_id": "ang-c1c9fc91",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+    },
+    {
+      "citation_id": "cit-vayechi-5682-02-08",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 64,
+        "char_end": 74,
+        "exact_text": "אבי אדמו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "ק אבי אדמו"
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayechi-5682-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-vayechi-5682-02-08"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5682-02-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 308,
+        "char_end": 318,
+        "exact_text": "קחם נא אלי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ח:ט׳",
+      "sefaria_ref": "Genesis 48:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.9",
+      "canonical_excerpt_he": "וַיֹּ֤אמֶר יוֹסֵף֙ אֶל־אָבִ֔יו בָּנַ֣י הֵ֔ם אֲשֶׁר־נָֽתַן־לִ֥י אֱלֹהִ֖ים בָּזֶ֑ה וַיֹּאמַ֕ר קָֽחֶם־נָ֥א אֵלַ֖י וַאֲבָרְכֵֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5682-02-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7477,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          92,
+          110
+        ]
+      ],
+      "angle_id": "ang-67e8459a",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayechi-5682-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וירא ישראל את בני יוסף ויאמר מי",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "רבי משה טייטלבוים מאוהל",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ישמח משה, ויצא י״ג:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayetzei 13:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayetzei_13.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויהי כשמוע לבן את שמע יעקב וגו' (בראשית כט יג). ענין לבן נ\"ל, כי הוא סאב לובן, על כן נזדווג לו יעקב שלא ראה טיפת קרי מימיו (יבמות ע\"ו ע\"א). והנה כאשר נולד יוסף שהוא יסוד הלך ממנו, ועדיין היה לו אחיזה קצת, ועל כן יצא ירבעם יהוא אחאב ועוררו תרפיו, והיינו דכתיב בפרשת ויחי (בראשית מח ח) ויאמר מי אלה, מדת יסוד אחיזת לבן הרשע לפוגמו, וכפירוש רש\"י (ד\"ה וירא) שראה ירבעם ואחאב וכו'. וזה מאמר לבן יש לאל ידי לעשות עמכם רע (בראשית לא כט), על דרך לא יגור במגורו רע, והבן. וגם אומרו וכל אשר אתה רואה (בראשית לא מג), כי ידוע מה נקרא כל, (ר\"ל יוסף הרומז על מדת יסוד), לי הוא ולבנותי, ר\"ל שנולד מבנותי, על כן יש לי שייכות בו. ואמר בנותי, כי היה בבטן לאה, ואחר כך בבטן רחל כנודע ממאמר רז\"ל. וכן יסד הפייטן עובר להמיר בבטן אחות מה אעשה לאלה היום, ר\"ל או לאלה היום לפגום, או לבניהם אשר יולדו כמ\"ש, והוא פלא בס\"ד.",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "הישמח משה מבאר שללבן נותרה אחיזה כלשהי בבחינת יסוד שביוסף ולכן יצאו ירבעם אחאב ויהוא לעורר את פגם תרפיו, במקביל ליסוד השם משמואל על חשש אחיזת כוחות חיצונים בברכת השבט.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5682-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מפרש שללבן היתה אחיזה קצת במידת יסוד ולכן יצאו רשעים מאפרים ומנשה ועוררו תרפיו."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayetzei_13.1",
+      "shared_anchors": [
+        "Genesis 48:8",
+        "Rashi on Genesis 48:8:1"
+      ],
+      "guiding_question_he": "כיצד מקשר הישמח משה את אחיזת לבן ביוסף ליציאת ירבעם אחאב ויהוא?"
+    },
+    {
+      "parallel_id": "par-vayechi-5682-02-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "סילוק השכינה מבני יוסף",
+      "target_work": {
+        "sefer_he": "רע\"ב (ברטנורא)",
+        "author_he": "רבי עובדיה מברטנורא",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ברטנורא על התורה מ״ח:ח׳:א׳",
+      "sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
+      "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני שאני שחרחורת וכמו נתתיך לראות בך ופי' וירא ישראל את בני יוסף לכך פי' רש\"י למה בזה אותך לפי שבקש לברכן ונסתלקה ממנו שכינה שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה וקשה על זה למה לא נסתלקה שכינה ממנו כשבקש לברך את יהודה שהיו עתידין לצאת ממנו מנשה ואמון וכן הרבה מהשבטים שיצאו מהם רשעים ומה נשתנו מנשה ואפרים מכלן י\"ל משום דמנשה ואפרים לא היו בניו של יעקב ואין זכותו מגין עליהם כל כך והואיל והיו עתידין לצאת מהם רשעים נסתלקה ממנו שכינה כשבקש לברכן אבל שאר השבטים היו בניו ממש ואעפ\"י שרשעים עתידים לצאת מהן היה זכותו מגין עליהם ולא נסתלקה ממנו שכינה בשביל כך:",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "הברטנורא מתרץ שיהודה היה בנו ממש של יעקב וזכותו הגנה עליו משא״כ אפרים ומנשה שהיו נכדיו, לעומת גישת השם משמואל שהמניעה נועדה לשמור את הכלל מאחיזת חיצונים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5682-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מסביר שהשכינה נסתלקה דווקא באפרים ומנשה כי לא היו בניו ממש ואין זכותו מגינה עליהם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Rabotenu Ba'ale ha-Tosafot, Warsaw, 1876",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001850806",
+      "shared_anchors": [
+        "Genesis 48:8",
+        "Rashi on Genesis 48:8:1"
+      ],
+      "guiding_question_he": "מדוע לא נסתלקה השכינה בברכת יהודה אף שגם ממנו עתידים לצאת רשעים?"
+    },
+    {
+      "parallel_id": "par-vayechi-5682-02-03",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "שטר אירוסין וכתובה",
+      "target_work": {
+        "sefer_he": "לבוש האורה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "reliability": "primary"
+      },
+      "display_ref_he": "לבוש האורה מ״ח:ט׳:א׳",
+      "sefaria_ref": "Levush HaOrah, Genesis 48:9:1",
+      "sefaria_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_48.9.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...וקידושין לקחה לא היו ראויין לברכה מכח פסול אחר ושמא חשב יעקב שיוסף לקח אשה מבנות המצריים או משאר אומות ע\"כ גם בכאן נ\"ל שאינה קושיא חדא כיון שאמר הראה לו שטר אירוסין הרי השיב לו בפירש שאינה משאר אומות שהרי אין קידושין תופסין לו בהם וא\"כ על כרחך רמז לו שהיא מזרעו של יעקב שתפסו לו בה קידושין ומה שלא היה ראויין לברכה חשב שהוא מצד עבירה אחרת ולכך התפלל עליהם ואם היתה מצד פגם ייחוס לא היתה התפילה מועלת שאין השכינה שורה אלא על מיוחסים ועוד נ\"ל שבמה שהזכיר עליהם שם שמים ואמר בני אשר נתן לי אלקים השיב לו בגזירת אלקים ובדעתו נתנו לו אשה מיוחסת ולא בפגומה כלומר לא לקחתי אשה בשילוח רסן התאוה או העושר וכה\"ג אלא חקרתי בדת אלקים ונשאתיה וע\"ד שאמר הכתוב ומה' אשה לאיש ואין הש\"י גוזר בעבירה ואין כאן פגם ייחוס כלל ואחר כך אמר בזה כלומר ולא תאמר אף על פי שהיא מיוחסת מצד עצמה שמא הבנים...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "לבוש האורה מבאר שאין השכינה שורה אלא על מיוחסים ואילו היה פגם ייחוס לא הייתה התפילה מועילה כלל, ולכן הראה יוסף את השטרות כדי שתחול תפילתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5682-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מבאר ששטר האירוסין והזכרת שם אלקים שללו פגם ייחוס ולכן הועילה התפילה על עבירה אחרת."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_48.9.1",
+      "shared_anchors": [
+        "Genesis 48:9",
+        "Rashi on Genesis 48:9:2"
+      ],
+      "guiding_question_he": "מדוע מועילה תפילת יוסף לפי הלבוש האורה דווקא כשנשלל פגם הייחוס?"
+    },
+    {
+      "parallel_id": "par-vayechi-5682-02-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "קחם נא אלי",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "רבי חיים מצ'רנוביץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "באר מים חיים, בראשית מ״ח:ט׳:א׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 48:9:1",
+      "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_48.9.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויאמר יוסף בני הם וגו'. ובזה הגביר אותיות ה\"ם מאלהים שיחולו על ראש בניו ולזה הביט יעקב ויאמר קחם נא אלי וגו' והגביר אותיות אל\"י מאלהים וחברם לה\"ם ונעשה אלהים וברכם באלהים לומר שגם אלהים שהוא מדת הדין יסכים בברכתם ואין לך ברכה גדולה מזו כאשר הארכנו בזה במקום אחר.",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "באר מים חיים מוסיף שיעקב צירף את אותיות אלי לתיבת הם כדי שגם מידת הדין תסכים לברכת בני יוסף.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5682-02-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "דורש שחיבור אותיות הם מאלהים עם אותיות אלי מאלהים פועל להסכמת מידת הדין לברכתם."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_48.9.1",
+      "shared_anchors": [
+        "Genesis 48:9"
+      ],
+      "one_line_note_he": "עיין בבאר מים חיים על צירוף אותיות אלי והם לשם אלהים"
+    }
+  ],
+  "theme_memberships": []
+}

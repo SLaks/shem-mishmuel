@@ -726,8 +726,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציון מקום וסיכום מקוצר של לשון המדרש מהזיכרון",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "ציון מקום וסיכום מקוצר של לשון המדרש מהזיכרון"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -779,7 +778,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את משמעות הכתוב במדרש על פי מקור מקביל בהמשך"
         }
-      ]
+      ],
+      "angle_id": "ang-407b9f01",
+      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5677-04-s02-03",
@@ -907,8 +908,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הוספת תיבת כדי ואות חיבור בשטף הציטוט מהזיכרון",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "הוספת תיבת כדי ואות חיבור בשטף הציטוט מהזיכרון"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -968,7 +968,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ניסוח מחדש בלשון נקייה ומקוצרת מדברי הרמבם"
       },
       "verification": {
@@ -1002,7 +1001,7 @@
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
-          376,
+          369,
           404
         ]
       ]
@@ -1027,7 +1026,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שילוב מראה מקום והשמטת תיבת אם מתוך לשון המדרש עם קיצורים"
       },
       "verification": {
@@ -1085,7 +1083,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר מהמדרש תוך השמטת מילות קישור שבאמצע"
       },
       "verification": {
@@ -1192,7 +1189,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור מהזיכרון של לשון הגמרא יחיד שעשה תשובה ליחיד ששב"
       },
       "verification": {
@@ -1264,8 +1260,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בהשמטת שאמרו חכמים וכפילות סיום הלשון",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בהשמטת שאמרו חכמים וכפילות סיום הלשון"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1319,7 +1314,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מן הזיכרון בהוספת תיבת יבוא בנוסח השגור בלשון חכמים"
       },
       "verification": {
@@ -1329,23 +1323,24 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6549,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5746,
+          "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5067,
             "relevance": 0.5238,
             "topic_alignment": 0.6352,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
+            "HIGH_DISPERSION_STOCK_IDIOM",
+            "LITURGY_VARIANT_CONFLICT"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -1485,12 +1480,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "רַבּוֹת רָעוֹת צַדִּיק",
+        "girsa_variant_note_he": "ציטוט זהה למקור בשינויי כתיב מלא וראשי תיבות בלבד",
         "diyuk_span": [
           245,
           267
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט זהה למקור בשינויי כתיב מלא וראשי תיבות בלבד"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -1551,7 +1545,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "התייחסות כללית בלשון המאמר לפירוש המפורשים על הפסוק האמור"
       },
       "verification": {
@@ -1567,7 +1560,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.6713,
+            "topic_alignment": 0.6711,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

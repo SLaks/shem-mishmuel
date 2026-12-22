@@ -1,7 +1,45 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-21T02:18:07+00:00",
+  "updated_at": "2026-12-22T01:46:16+00:00",
   "motifs": {
+    "motif-ansh-abrh-annv-sgly-fbf154": {
+      "motif_id": "motif-ansh-abrh-annv-sgly-fbf154",
+      "motif_signature": "אננו|ידע|סגלי|סד|ספה|עברה",
+      "base_locus_ref": "",
+      "base_locus_he": "",
+      "motif_stems": [
+        "אננו",
+        "ידע",
+        "סגלי",
+        "סד",
+        "ספה",
+        "עברה",
+        "ענש",
+        "עצמה",
+        "רעתך",
+        "תסרך"
+      ],
+      "title_he": "שידוע בספה\"ק שעונש העבירה איננו דבר סגוליי אלא העבירה עצמה היא העונש בסוד תיסרך רעתך",
+      "primary_sefaria_ref": "Eretz Chemdah, Nitzavim 27:7",
+      "primary_display_ref_he": "ארץ חמדה כ״ז:ז׳",
+      "attribution_note_he": "ערבי נחל שופטים א׳:כ״ד מביא שעונש העבירה הוא עיקר העבירה עצמה.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Chanah Ariel, Vayeshev 1:1",
+          "display_ref_he": "חנה אריאל, וישב א׳:א׳",
+          "relation_to_primary": "independent",
+          "era_year": 1830,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Chanah_Ariel,_Vayeshev_1.1",
+          "sefaria_url": "https://www.sefaria.org/Chanah_Ariel,_Vayeshev_1.1",
+          "note_he": "חנה אריאל מבאר שהרעה שהמשיך האדם על עצמו היא המייסרת אותו בסוד תיסרך רעתך."
+        }
+      ],
+      "maamar_ids": [
+        "vayechi-5675-03"
+      ]
+    },
     "motif-bava-batra-12a-chkm-yda-fa71e6": {
       "motif_id": "motif-bava-batra-12a-chkm-yda-fa71e6",
       "motif_signature": "tamid 32a|אתא_חכם_ידע_נלד_נעלם_ראה",
@@ -804,6 +842,29 @@
         "vayigash-5681-01"
       ]
     },
+    "motif-genesis-49-3-nshmh-vnh-08a7c0": {
+      "motif_id": "motif-genesis-49-3-nshmh-vnh-08a7c0",
+      "motif_signature": "genesis 49:3|גף_הא_ונה_מחברת_מקבלם_נפש",
+      "base_locus_ref": "Genesis 49:3",
+      "base_locus_he": "בראשית מ״ט:ג׳",
+      "motif_stems": [
+        "גף",
+        "הא",
+        "ונה",
+        "מחברת",
+        "מקבלם",
+        "נפש",
+        "נשמה"
+      ],
+      "title_he": "המקובלים הוא נשמה] כהונה היא בנפש שהוא המחברת את נשמה להגוף",
+      "primary_sefaria_ref": "Peri Tzadik, Chayei Sara 4:1",
+      "primary_display_ref_he": "פרי צדיק, חיי שרה ד׳:א׳",
+      "attribution_note_he": "עץ חיים מ\"ד:א׳:ב׳ מבאר את התלבשות הנר\"ן במוח לב וכבד, שבו הנשמה שייכת למוח ולשכל.",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayechi-5674-07"
+      ]
+    },
     "motif-gur-aryeh-on-berei-aklv-shchth-fdc189": {
       "motif_id": "motif-gur-aryeh-on-berei-aklv-shchth-fdc189",
       "motif_signature": "gur aryeh on bereishit 37:2|אכלו_יצאה_נפשה_קדם_שחטה_תבו",
@@ -866,6 +927,88 @@
         "vayeshev-5679-02"
       ]
     },
+    "motif-hh-ptk-by-abdh-c39a9c": {
+      "motif_id": "motif-hh-ptk-by-abdh-c39a9c",
+      "motif_signature": "genesis 25:27|אבזרהו_אבת_אלה_אתא_בי_גמרי",
+      "base_locus_ref": "Genesis 25:27",
+      "base_locus_he": "בראשית כ״ה:כ״ז",
+      "motif_stems": [
+        "אבזרהו",
+        "אבת",
+        "אלה",
+        "אתא",
+        "בי",
+        "גמרי",
+        "הה",
+        "וג",
+        "ושפ",
+        "זרה",
+        "ינו",
+        "יפה",
+        "כחם",
+        "לשה",
+        "נקם",
+        "ספה",
+        "עבדה",
+        "פתך",
+        "שמץ",
+        "תקן"
+      ],
+      "title_he": "שאיתא בספה\"ק שהי' פתוך בי' ע\"ז וג\"ע ושפ\"ד והיינו משום דהאבות הי' נקיים לגמרי משום שמץ דבר משלשה אלה ואביזרייהו",
+      "primary_sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
+      "primary_display_ref_he": "חומת אנך על תורה מ״ז:כ״ח:א׳",
+      "attribution_note_he": "בחומת אנך על פרשת ויחי מובא בשם האריזל שהאבות תיקנו את חטא עבודה זרה גילוי עריות ושפיכות דמים של אדם הראשון",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayechi-5675-01"
+      ]
+    },
+    "motif-isaiah-1-5-adrbh-ashr-4b36da": {
+      "motif_id": "motif-isaiah-1-5-adrbh-ashr-4b36da",
+      "motif_signature": "isaiah 1:5|אדרבה_אשר_גרעם_וכם_יתר_נעשו",
+      "base_locus_ref": "Isaiah 1:5",
+      "base_locus_he": "ישעיהו א׳:ה׳",
+      "motif_stems": [
+        "אדרבה",
+        "אשר",
+        "גרעם",
+        "וכם",
+        "יתר",
+        "נעשו",
+        "פרשו"
+      ],
+      "title_he": "ופירשו המפרשים שאדרבה כאשר הם מוכים נעשו גרועים עוד יותר",
+      "primary_sefaria_ref": "Be'er Mayim Chaim, Exodus 9:13:2",
+      "primary_display_ref_he": "באר מים חיים, שמות ט׳:י״ג:ב׳",
+      "attribution_note_he": "בעל באר מים חיים מפרש שעל מה תכו עוד תוסיפו סרה פירושו שכל עוד מוכים מוסיפים לסור.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Shadal on Isaiah 1:5:1",
+          "display_ref_he": "שד\"ל על ישעיהו א׳:ה׳:א׳",
+          "relation_to_primary": "independent",
+          "era_year": 1865,
+          "stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Shadal_on_Isaiah_1.5.1",
+          "sefaria_url": "https://www.sefaria.org/Shadal_on_Isaiah_1.5.1",
+          "note_he": "מביא את פירוש הראב\"ע שכל מה שתוכו תוסיפו עוד למרוד."
+        },
+        {
+          "sefaria_ref": "Ben Yehoyada on Horayot 10b:3",
+          "display_ref_he": "בן יהוידע י׳ ע״ב:ג׳",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1909,
+          "stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Ben_Yehoyada_on_Horayot_10b.3",
+          "sefaria_url": "https://www.sefaria.org/Ben_Yehoyada_on_Horayot_10b.3",
+          "note_he": "מפרש שהרשעים מבעטים וכופרים יותר מחמת היסורים."
+        }
+      ],
+      "maamar_ids": [
+        "vayechi-5678-02"
+      ]
+    },
     "motif-malbim-on-genesis-shla-yshmav-859ef5": {
       "motif_id": "motif-malbim-on-genesis-shla-yshmav-859ef5",
       "motif_signature": "malbim on genesis 45:4|בכי_ומעי_ישמעו_מכרתו_שלא",
@@ -908,6 +1051,52 @@
       "witnesses": [],
       "maamar_ids": [
         "vayeshev-5673-01"
+      ]
+    },
+    "motif-midrash-bechiddush-shpa-mth-fb2c7e": {
+      "motif_id": "motif-midrash-bechiddush-shpa-mth-fb2c7e",
+      "motif_signature": "midrash bechiddush on pesach haggadah, magid, dayenu 7:1|אך_דקת_הא_וגס_וצא_חמרי",
+      "base_locus_ref": "Midrash BeChiddush on Pesach Haggadah, Magid, Dayenu 7:1",
+      "base_locus_he": "מדרש בחדוש על הגדה של פסח ז׳:א׳",
+      "motif_stems": [
+        "אך",
+        "דקת",
+        "הא",
+        "וגס",
+        "וצא",
+        "חמרי",
+        "ידע",
+        "יהה",
+        "ינם",
+        "יצאה",
+        "כמה",
+        "לבש",
+        "מטה",
+        "מקר",
+        "עברם",
+        "פי",
+        "שפע",
+        "תרד"
+      ],
+      "title_he": "השפע למטה וכמה דינים עוברים על השפע ההוא אחר שיצאה מהמקור ואיך תרד למטה אם בלבוש חומרי מאד וגס או בדקות וכמה",
+      "primary_sefaria_ref": "Sefat Emet, Exodus, Beshalach 17:4",
+      "primary_display_ref_he": "שפת אמת, שמות, בשלח תרמ\"ז",
+      "attribution_note_he": "שפת אמת פרשת בשלח תרמ\"ז מבאר שהמזון יורד בהארה ממוצא פי ה' ומתלבש בלבוש גשמי.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Keter Shem Tov 1:159:1",
+          "display_ref_he": "כתר שם טוב א׳:קנ״ט:א׳",
+          "relation_to_primary": "same_lineage",
+          "era_year": 1760,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Keter_Shem_Tov_1.159.1",
+          "sefaria_url": "https://www.sefaria.org/Keter_Shem_Tov_1.159.1",
+          "note_he": "מביא בשם לקוטי תורה מהאר\"י ז\"ל שעיקר חיות הנשמה במאכל הוא ממוצא פי ה'."
+        }
+      ],
+      "maamar_ids": [
+        "vayechi-5674-01"
       ]
     },
     "motif-midrash-tehillim-1-ytrn-abd-44e9c6": {
@@ -1165,6 +1354,125 @@
       ],
       "maamar_ids": [
         "chanukah-5673-04"
+      ]
+    },
+    "motif-toledot-yitzchak-o-trh-mtzrm-6e266e": {
+      "motif_id": "motif-toledot-yitzchak-o-trh-mtzrm-6e266e",
+      "motif_signature": "toledot yitzchak on torah, exodus 32:1|ארבעם_אתם_הם_ועל_חמשם_כת",
+      "base_locus_ref": "Toledot Yitzchak on Torah, Exodus 32:1",
+      "base_locus_he": "תולדות יצחק ל״ב:א׳:א׳",
+      "motif_stems": [
+        "ארבעם",
+        "אתם",
+        "הם",
+        "ועל",
+        "חמשם",
+        "כת",
+        "לקו",
+        "מצרם",
+        "פרשם",
+        "תרה"
+      ],
+      "title_he": "מפורשים בתורה כי במצרים לקו ארבעים או חמשים מכות ועל הים לקו מאתים או חמשים ומאתים מכות",
+      "primary_sefaria_ref": "Wikisource:הגדה של פסח#17",
+      "primary_display_ref_he": "הגדה של פסח",
+      "attribution_note_he": "מאמר חז\"ל המובא בהגדה של פסח על מנין המכות במצרים ועל הים",
+      "witnesses": [
+        {
+          "sefaria_ref": "Otzaria:מדרש רבה חומש שמות#777",
+          "display_ref_he": "מדרש רבה חומש שמות",
+          "relation_to_primary": "originator",
+          "era_year": 500,
+          "stream": "rishonim",
+          "source_provider": "otzaria",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%A9%D7%9E%D7%95%D7%AA.txt",
+          "note_he": "מקבילה מדרשית קדומה למנין ארבעים מכות במצרים ומאתים על הים"
+        },
+        {
+          "sefaria_ref": "Otzaria:ברית שלום על הגדה של פסח#16",
+          "display_ref_he": "ברית שלום על הגדה של פסח",
+          "relation_to_primary": "same_lineage",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_provider": "otzaria",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%93%D7%A8%20%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%94/%D7%94%D7%92%D7%93%D7%94/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%91%D7%A8%D7%99%D7%AA%20%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%92%D7%93%D7%94%20%D7%A9%D7%9C%20%D7%A4%D7%A1%D7%97.txt",
+          "note_he": "מצטט את שני המניינים של ארבעים וחמשים במצרים ומאתים וחמשים על הים"
+        }
+      ],
+      "maamar_ids": [
+        "vayechi-5675-02"
+      ]
+    },
+    "motif-tshbh-ykl-bly-chta-259300": {
+      "motif_id": "motif-tshbh-ykl-bly-chta-259300",
+      "motif_signature": "אר|אתבא|בלי|בעל|הרב|וכמ",
+      "base_locus_ref": "",
+      "base_locus_he": "",
+      "motif_stems": [
+        "אר",
+        "אתבא",
+        "בלי",
+        "בעל",
+        "הרב",
+        "וכמ",
+        "ורשה",
+        "זהר",
+        "זצל",
+        "חטא",
+        "יכל",
+        "יתה",
+        "ללה",
+        "מאצלה",
+        "נשמה",
+        "ספה",
+        "קדש",
+        "קרה",
+        "שב",
+        "שח",
+        "תנא",
+        "תרה",
+        "תשבה"
+      ],
+      "title_he": "איתא בספה\"ק דתשובה יכול להיות גם בלי חטא כי ענין תשובה היא להשיב את הנשמה למקורה ושורשה שהיתה כלולה במאצילה",
+      "primary_sefaria_ref": "Torah Ohr, Vayeshev 1:4",
+      "primary_display_ref_he": "תורה אור, וישב א׳:ד׳",
+      "attribution_note_he": "תורה אור לבעל התניא, פרשת וישב, מבאר שהנשמה היתה קשורה ומיוחדת במקורה ושורשה במאצילה.",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayechi-5676-02"
+      ]
+    },
+    "motif-yalkut-shimoni-on-brah-bah-ac27df": {
+      "motif_id": "motif-yalkut-shimoni-on-brah-bah-ac27df",
+      "motif_signature": "yalkut shimoni on torah 8:1|אמרו_אפשר_ארו_באה_בראה_בראת",
+      "base_locus_ref": "Yalkut Shimoni on Torah 8:1",
+      "base_locus_he": "ילקוט שמעוני על התורה ח׳:א׳",
+      "motif_stems": [
+        "אמרו",
+        "אפשר",
+        "ארו",
+        "באה",
+        "בראה",
+        "בראת",
+        "דאל",
+        "ולא",
+        "וקא",
+        "חכמי",
+        "ידי",
+        "יתברך",
+        "מצאת",
+        "סתר",
+        "צמצם",
+        "שמו",
+        "תבטל"
+      ],
+      "title_he": "שאמרו חכמי האמת שהבריאה באה דווקא ע\"י צמצום והסתר אורו ית\"ש דאל\"ה הי' מתבטל במציאות ולא הי' אפשר להבראות",
+      "primary_sefaria_ref": "Ohev Yisrael, Vayakhel 3:2",
+      "primary_display_ref_he": "אוהב ישראל, ויקהל ג׳:ב׳",
+      "attribution_note_he": "אוהב ישראל ויקהל ג׳:ב׳ מבאר שהשפעתו יתברך מצומצמת לפי כח המקבלים בעלי הגבול שלא יתבטלו.",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayechi-5675-03"
       ]
     },
     "motif-yoma-28b-la-abrhm-e208ee": {

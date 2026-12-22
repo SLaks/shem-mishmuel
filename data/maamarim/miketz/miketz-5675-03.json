@@ -122,7 +122,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי קל מלשון יחיד ממשאת ללשון רבים ממשאות וכתיב מלא"
       },
       "verification": {
@@ -180,7 +179,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "תרגום ופרפרזה מהזיכרון של לשון הזוהר תוך סיכום הרעיון"
       },
       "verification": {
@@ -190,20 +188,22 @@
         "audit_id": "aud-cit-cue-miketz-5675-03-s01-145",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6591,
+          "composite_score": 0.6182,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 0.9,
             "topic_alignment": 0.5052,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },

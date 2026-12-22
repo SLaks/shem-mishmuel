@@ -310,6 +310,16 @@
             "text": "."
           },
           {
+            "raw_pos": 937,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 955,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1045,
             "replace_len": 0,
             "text": ":"
@@ -420,9 +430,19 @@
             "text": "."
           },
           {
+            "raw_pos": 215,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 220,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 259,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 341,
@@ -556,12 +576,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה",
+        "girsa_variant_note_he": "כתיב מלא בתיבת והאופה בלבד בהתאמה מלאה ללשון הפסוק",
         "diyuk_span": [
           9,
           38
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "כתיב מלא בתיבת והאופה בלבד בהתאמה מלאה ללשון הפסוק"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -627,12 +646,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "אֶת הַצַּדִּיק בְּפִי",
+        "girsa_variant_note_he": "קיצור קל בציטוט מהזיכרון עם השמטת תיבות ספורות וכתיב מלא",
         "diyuk_span": [
           55,
           76
-        ],
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "קיצור קל בציטוט מהזיכרון עם השמטת תיבות ספורות וכתיב מלא"
+        ]
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -681,7 +699,9 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את שני טעמי רשי ומבהיר את הצורך בכל אחד מהם"
         }
-      ]
+      ],
+      "angle_id": "ang-d934ef38",
+      "angle_label_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s08-04",
@@ -701,7 +721,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק פרט לראשי תיבות והפסקת הציטוט לפני תיבת תחילה"
       },
       "verification": {
@@ -761,7 +780,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום תמציתי של דברי האריז\"ל בלשון המחבר תוך שינוי סדר השרים"
       },
       "verification": {
@@ -860,6 +878,60 @@
       "angle_label_he": "שרי פרעה כמפרידים בין מוח ללב ודחייתם בפסח מצה וארבע כוסות"
     },
     {
+      "citation_id": "cit-mem-vayeshev-5683-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 937,
+        "char_end": 955,
+        "exact_text": "ובצאת ישראל ממצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים קי״ד:א׳",
+      "sefaria_ref": "Psalms 114:1",
+      "sefaria_url": "https://www.sefaria.org/Psalms_114.1",
+      "canonical_excerpt_he": "בְּצֵ֣את יִ֭שְׂרָאֵל מִמִּצְרָ֑יִם בֵּ֥ית יַ֝עֲקֹ֗ב מֵעַ֥ם לֹעֵֽז׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5683-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7347,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-7675c4b5",
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+    },
+    {
       "citation_id": "cit-vayeshev-5683-01-s09-03",
       "seg_index": 2,
       "source_anchor": {
@@ -877,7 +949,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי לשון קל מהזיכרון בין יחיד לרבים ובצורת הסיומת"
       },
       "verification": {
@@ -964,10 +1035,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_182.1"
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Megaleh Amukot, based on Krakow, 1637 edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002089275&context=L"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-01",
@@ -987,8 +1058,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט מהזיכרון בצירוף תיבת מקץ ושינוי לשון זכר ונקבה",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "ציטוט מהזיכרון בצירוף תיבת מקץ ושינוי לשון זכר ונקבה"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -997,25 +1067,24 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.65,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.7104,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.79,
             "relevance": 1.0,
             "topic_alignment": 0.8562,
             "surrounding_context": 0.45,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
             "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT",
             "AMBIGUOUS_TITLE_MISMATCH"
           ],
-          "recommended_action": "prefer_liturgical_witness"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -1164,7 +1233,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "השמטת פתיחת המשפט וצירוף קיצורי כתיב בארמית תוך שמירת עיקר הלשון"
       },
       "verification": {
@@ -1179,7 +1247,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5062,
-            "relevance": 0.6708,
+            "relevance": 0.6707,
             "topic_alignment": 0.6348,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1272,7 +1340,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום קצר בלשון מאמרית של דברי רשי במקור"
       },
       "verification": {
@@ -1322,7 +1389,9 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב ומעמיק בדברי רשי מדוע פירש פרעה הנזכר למעלה"
         }
-      ]
+      ],
+      "angle_id": "ang-6def9109",
+      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-07",
@@ -1342,8 +1411,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "אזכור כללי של פירוש אבן עזרא ללא ציטוט מילולי",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "אזכור כללי של פירוש אבן עזרא ללא ציטוט מילולי"
       },
       "verification": {
         "status": "verified_girsa_variant",

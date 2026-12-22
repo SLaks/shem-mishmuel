@@ -403,8 +403,8 @@
           45
         ]
       ],
-      "angle_id": "ang-b04f4f77",
-      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
+      "angle_id": "ang-a70b41c9",
+      "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Torah, Genesis 46:28",
@@ -455,7 +455,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מדויקת לכתוב מלבד קיצור תיבת ואריה והשמטת סוף הפסוק"
       },
       "verification": {
@@ -470,7 +469,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.8562,
+            "relevance": 0.8561,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -574,6 +573,72 @@
       "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
     },
     {
+      "citation_id": "cit-cue-vayigash-5674-05-s01-427",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 545,
+        "char_end": 646,
+        "exact_text": "נח כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית ט׳:ה׳:ב׳",
+      "sefaria_ref": "Ramban on Genesis 9:5:2",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2",
+      "canonical_excerpt_he": "...מִיַּד הַחַיָּה הִיא שֶׁלֹּא תִּטְרֹף הָאָדָם, כִּי כֵן שָׂם בְּטִבְעָם. וְסוֹד הָעִנְיָן כִּי בְּעֵת הַיְּצִירָה נָתַן לָאָדָם אֶת כָּל עֵשֶׂב זֹרֵעַ זֶרַע וְאֶת כָּל הָעֵץ אֲשֶׁר בּוֹ פְרִי עֵץ לְאָכְלָה, וְנָתַן לַחַיָּה אֶת כָּל יֶרֶק עֵשֶׂב לְאָכְלָה, וְאָמַר הַכָּתוּב (בראשית א':ל') \"וַיְהִי כֵן\", כִּי הוּא טִבְעָם וּמִנְהָגָם. וְעַתָּה כַּאֲשֶׁר אָמַר בָּאָדָם שֶׁיִּשְׁחֹט הַבַּעֲלֵי הַחַיִּים, וְהוּשַׂם בַּטֶּבַע אוֹ בַּמִּנְהָג שֶׁיִּהְיוּ בַּעֲלֵי הַחַיִּים זֶה לָזֶה לְאָכְלָה, הֻצְרַךְ לְצַוּוֹת שֶׁיִּהְיוּ שְׁאָר בַּעֲלֵי הַחַיִּים לִבְנֵי אָדָם טֶרֶף...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "שילוב לשון הפסוק בקיצור וכו עם המשך דברי המפרש מהזיכרון"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8565,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7862,
+            "relevance": 0.9,
+            "topic_alignment": 0.8532,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5674-05-s01-01",
+          "sefaria_ref": "Genesis 1:30",
+          "display_he": "בראשית א׳:ל׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "angle_id": "ang-21a0a1f2",
+      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
+      "quote_spans": [
+        [
+          227,
+          337
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-iv-vayigash-5674-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -641,73 +706,6 @@
       "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב"
     },
     {
-      "citation_id": "cit-cue-vayigash-5674-05-s01-427",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 545,
-        "char_end": 646,
-        "exact_text": "נח כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית ט׳:ה׳:ב׳",
-      "sefaria_ref": "Ramban on Genesis 9:5:2",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2",
-      "canonical_excerpt_he": "...מִיַּד הַחַיָּה הִיא שֶׁלֹּא תִּטְרֹף הָאָדָם, כִּי כֵן שָׂם בְּטִבְעָם. וְסוֹד הָעִנְיָן כִּי בְּעֵת הַיְּצִירָה נָתַן לָאָדָם אֶת כָּל עֵשֶׂב זֹרֵעַ זֶרַע וְאֶת כָּל הָעֵץ אֲשֶׁר בּוֹ פְרִי עֵץ לְאָכְלָה, וְנָתַן לַחַיָּה אֶת כָּל יֶרֶק עֵשֶׂב לְאָכְלָה, וְאָמַר הַכָּתוּב (בראשית א':ל') \"וַיְהִי כֵן\", כִּי הוּא טִבְעָם וּמִנְהָגָם. וְעַתָּה כַּאֲשֶׁר אָמַר בָּאָדָם שֶׁיִּשְׁחֹט הַבַּעֲלֵי הַחַיִּים, וְהוּשַׂם בַּטֶּבַע אוֹ בַּמִּנְהָג שֶׁיִּהְיוּ בַּעֲלֵי הַחַיִּים זֶה לָזֶה לְאָכְלָה, הֻצְרַךְ לְצַוּוֹת שֶׁיִּהְיוּ שְׁאָר בַּעֲלֵי הַחַיִּים לִבְנֵי אָדָם טֶרֶף...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "שילוב לשון הפסוק בקיצור וכו עם המשך דברי המפרש מהזיכרון"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8565,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7862,
-            "relevance": 0.9,
-            "topic_alignment": 0.8532,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5674-05-s01-01",
-          "sefaria_ref": "Genesis 1:30",
-          "display_he": "בראשית א׳:ל׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "angle_id": "ang-21a0a1f2",
-      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
-      "quote_spans": [
-        [
-          227,
-          337
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-vayigash-5674-05-04",
       "seg_index": 1,
       "source_anchor": {
@@ -727,7 +725,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "השמטת שתי תיבות באמצע הפסוק בציטוט מהזיכרון תוך שמירת המשמעות"
       },
       "verification": {
@@ -792,7 +789,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מקוצר מפירוש רשי תוך החלפת הפועל לתקן בפועל להתקין"
       },
       "verification": {

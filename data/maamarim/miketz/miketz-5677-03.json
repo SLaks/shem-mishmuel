@@ -341,7 +341,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק של המשנה מלבד כתיב מלא וטעות דפוס בתיבת בתנוכה"
       },
       "verification": {
@@ -397,7 +396,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור וניסוח מחודש של המדרש תוך שמירת עיקר הדברים"
       },
       "verification": {
@@ -536,7 +534,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום ופרפרזה של דברי רשי מהזיכרון תוך קיצור הסיום"
       },
       "verification": {
@@ -790,6 +787,60 @@
       }
     },
     {
+      "citation_id": "cit-allusion-a9f251c5",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1695,
+        "char_end": 1716,
+        "exact_text": "שתהא שלהבת עולה מאלי'"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על במדבר ח׳:ב׳:ב׳",
+      "sefaria_ref": "Rashi on Numbers 8:2:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Numbers_8.2.2",
+      "canonical_excerpt_he": "בהעלתך. עַל שֵׁם שֶׁהַלַּהַב עוֹלֶה, כָּתוּב בְּהַדְלָקָתָן לְשׁוֹן עֲלִיָּה, שֶׁצָּרִיךְ לְהַדְלִיק עַד שֶׁתְּהֵא שַׁלְהֶבֶת עוֹלָה מֵאֵלֶיהָ (שבת כ\"א), וְעוֹד דָּרְשׁוּ רַבּוֹתֵינוּ מִכָּאן שֶׁמַּעֲלָה הָיְתָה לִפְנֵי הַמְּנוֹרָה, שֶׁעָלֶיהָ הַכֹּהֵן עוֹמֵד וּמֵטִיב (ספרי):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-allusion-a9f251c5",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7845,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8768,
+            "relevance": 0.6274,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          105,
+          142
+        ]
+      ],
+      "angle_id": "ang-cc0b07de",
+      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר"
+    },
+    {
       "citation_id": "cit-miketz-5677-03-10",
       "seg_index": 1,
       "source_anchor": {
@@ -809,7 +860,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "הרחבת לשון פתח ביתו והתאמתה לכלל ישראל תוך שמירת הענין"
       },
       "verification": {
@@ -848,61 +898,6 @@
       ],
       "angle_id": "ang-4109070c",
       "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר"
-    },
-    {
-      "citation_id": "cit-allusion-a9f251c5",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1695,
-        "char_end": 1724,
-        "exact_text": "שתהא שלהבת עולה מאלי', והנרות"
-      },
-      "category": "acharonim_chassidus",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "supporting_illustration",
-      "display_ref_he": "שפת אמת, שמות, תצוה תרל\"ה",
-      "sefaria_ref": "Sefat Emet, Exodus, Tetzaveh 3:3",
-      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Tetzaveh_3.3",
-      "canonical_excerpt_he": "וברש\"י להעלות נר תמיד שצריך להדליק שתהא שלהבת עולה מאלי'. פי' כי קיום המצות איננו בכח אנושי. רק ע\"י קיום המצוה מעורר כח עליון. וכן בכל עבודת האדם. כי הקב\"ה נתן בנפש ישראל נקודה קדושה. וע\"י היגיעה והעבודה מצא מין את מינו וניעור ומתעורר כח הפנימי. וזה ענין שתהא שלהבת עולה מאליה. ועי\"ז הוא דבר של קיימא. כי הדבר הנעשה בכח האדם יש לו הפסק. אבל כשמתעורר כח הקב\"ה",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-allusion-a9f251c5",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6565,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.7825,
-            "relevance": 0.7185,
-            "topic_alignment": 0.8503,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.35
-          },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY",
-            "AMBIGUOUS_TITLE_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
-        }
-      },
-      "quote_spans": [
-        [
-          35,
-          56
-        ]
-      ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
     }
   ],
   "parallels": [

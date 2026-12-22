@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-cit-sham-vayechi-5672-01-s03-1165",
+      "connection_class": "citation",
+      "target_object_id": "cit-sham-vayechi-5672-01-s03-1165",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:3",
+        "candidate_sefaria_ref": "Zohar, Vayechi 28:242",
+        "input_payload_sha256": "eaf3310c67802f383e77d8f12bbc7ac39e592eef3191cfc076b5b3ed0c42dc7e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.519
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-sham-vayechi-5672-05-s06-688",
+      "connection_class": "citation",
+      "target_object_id": "cit-sham-vayechi-5672-05-s06-688",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:22-27:6",
+        "candidate_sefaria_ref": "Zohar, Bereshit 6:3",
+        "input_payload_sha256": "3f44adbc2889e6445513cb172c7a7405d0707a9368d320cf83522c8d8e7dee5f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.541
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-sham-vayechi-5676-03-s03-432",
+      "connection_class": "citation",
+      "target_object_id": "cit-sham-vayechi-5676-03-s03-432",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 6:18-22:3",
+        "candidate_sefaria_ref": "Rashi on Genesis 9:23:1",
+        "input_payload_sha256": "c9f325c13e707fb85a42705421ce314e1c231c29d96f1aa821666f540b3deb46"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.742
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

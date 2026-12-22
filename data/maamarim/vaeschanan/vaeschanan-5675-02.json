@@ -390,7 +390,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי סדר מותר לו לעומת לו מתר וקיצור שהיה"
       },
       "verification": {
@@ -455,7 +454,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מציג נוסחאות מקבילות מן התלמודים ומן הפוסקים לצד המדרש"
         }
-      ]
+      ],
+      "angle_id": "ang-f6d84353",
+      "angle_label_he": "מדרש הלכה על הבטחת קבלת התפילה בסמוך לקריאת שמע"
     },
     {
       "citation_id": "cit-vaeschanan-5675-02-04",
@@ -477,7 +478,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa",
         "girsa_variant_note_he": "שינוי גרסה בתיבת סופגה לעומת סופנה ובלשון יחיד לעומת רבים"
       },
       "verification": {
@@ -591,7 +591,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום רעיוני קצר בלשון ארמית במקום לשון המקור המלאה"
       },
       "verification": {
@@ -724,7 +723,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור הסוגיא בתיבת וכו תוך דילוג על הדעות האמצעיות ושמירת עיקר הלשון"
       },
       "verification": {
@@ -782,7 +780,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה למקור מלבד תוספת הא הידיעה בתיבת כהיום"
       },
       "verification": {
@@ -841,7 +838,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פרפרזה של דברי המדרש משיחה לתפלה בלשון המחבר"
       },
       "verification": {
@@ -851,7 +847,7 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-030",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4359,
+          "composite_score": 0.393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -859,15 +855,16 @@
             "relevance": 0.3338,
             "topic_alignment": 0.0982,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "MISSING_RARE_IDF",
+            "LITURGY_VARIANT_CONFLICT"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -885,7 +882,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "דברים רבה ב׳:י׳",
       "sefaria_ref": "Devarim Rabbah 2:10",
       "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
@@ -895,7 +892,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור קל של הלשון בהשמטת תיבת יהא וכתיב מלא"
       },
       "verification": {

@@ -517,6 +517,86 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5672-01-s11-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 228,
+        "exact_text": "פתח כי אנכי ידעתי את המחשבות שבטים הי' עוסקין במכירתו של יוסף, ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו ובתעניתו ויהודה הי' עסוק ליקח לו אשה והקב\"ה הי' עוסק בורא אורו של מלך המשיח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ה:א׳",
+      "sefaria_ref": "Bereshit Rabbah 85:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "canonical_excerpt_he": "...עֲדֻלָּמִי. וַיְהִי בָּעֵת הַהִוא, רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר וקיצורי תיבות ואות יחס קלה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s11-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9441,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9448,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 2014,
+          "char_end": 2031,
+          "exact_text": "אורו של מלך המשיח",
+          "quote_spans": [
+            [
+              424,
+              454
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5672-04-s01-01",
+          "sefaria_ref": "Jeremiah 29:11",
+          "display_he": "ירמיהו כ״ט:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          68,
+          454
+        ]
+      ],
+      "angle_id": "ang-c306a95c",
+      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+    },
+    {
       "citation_id": "cit-iv-vayeshev-5672-04-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -584,87 +664,6 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5672-01-s11-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 12,
-        "char_end": 228,
-        "exact_text": "פתח כי אנכי ידעתי את המחשבות שבטים הי' עוסקין במכירתו של יוסף, ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו ובתעניתו ויהודה הי' עסוק ליקח לו אשה והקב\"ה הי' עוסק בורא אורו של מלך המשיח"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ה:א׳",
-      "sefaria_ref": "Bereshit Rabbah 85:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "canonical_excerpt_he": "...עֲדֻלָּמִי. וַיְהִי בָּעֵת הַהִוא, רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר וקיצורי תיבות ואות יחס קלה"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5672-01-s11-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9441,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.9448,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "extra_anchors": [
-        {
-          "char_start": 2014,
-          "char_end": 2031,
-          "exact_text": "אורו של מלך המשיח",
-          "quote_spans": [
-            [
-              424,
-              454
-            ]
-          ]
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5672-04-s01-01",
-          "sefaria_ref": "Jeremiah 29:11",
-          "display_he": "ירמיהו כ״ט:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          68,
-          454
-        ]
-      ],
-      "angle_id": "ang-e5478ee1",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
-    },
-    {
       "citation_id": "cit-vayeshev-5672-01-s11-02",
       "seg_index": 1,
       "source_anchor": {
@@ -682,7 +681,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "כינוי תוכני של מצות פריה ורביה במקום ציטוט הכתוב"
       },
       "verification": {
@@ -743,7 +741,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום וקיצור דברי רבן יוחנן בן זכאי שבגמרא מהזיכרון"
       },
       "verification": {
@@ -815,7 +812,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון תוך השמטת המילה נא מתוך המשפט"
       },
       "verification": {
@@ -874,7 +870,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פרפרזה מסכמת של דברי המשיח במדרש בלשון נסתר ובקיצור"
       },
       "verification": {

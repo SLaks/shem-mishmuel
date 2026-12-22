@@ -799,74 +799,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-miketz-5673-04-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 9,
-        "char_end": 23,
-        "exact_text": "יהרוס ולא יבנה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "איוב י״ב:י״ד",
-      "sefaria_ref": "Job 12:14",
-      "sefaria_url": "https://www.sefaria.org/Job_12.14",
-      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
-        "diyuk_span": [
-          5,
-          31
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "התאמה מילולית מדויקת של חטיבת המילים המצוטטת מתוך הפסוק ללא שינוי"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-miketz-5673-04-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5673-04-s01-099",
-          "sefaria_ref": "Bereshit Rabbah 91:1",
-          "display_he": "בראשית רבה צ״א:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
-    },
-    {
       "citation_id": "cit-cue-miketz-5673-04-s01-099",
       "seg_index": 1,
       "source_anchor": {
@@ -887,12 +819,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "הֵן יַהֲרוֹס וְלֹא יִבָּנֶה,",
+        "girsa_variant_note_he": "שינוי קל בלשון המדרש משהרס תמורת הרס וקיצור הקבה",
         "diyuk_span": [
           66,
           93
-        ],
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "שינוי קל בלשון המדרש משהרס תמורת הרס וקיצור הקבה"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -941,6 +872,73 @@
       ]
     },
     {
+      "citation_id": "cit-iv-miketz-5673-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 9,
+        "char_end": 23,
+        "exact_text": "יהרוס ולא יבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "איוב י״ב:י״ד",
+      "sefaria_ref": "Job 12:14",
+      "sefaria_url": "https://www.sefaria.org/Job_12.14",
+      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
+        "girsa_variant_note_he": "התאמה מילולית מדויקת של חטיבת המילים המצוטטת מתוך הפסוק ללא שינוי",
+        "diyuk_span": [
+          5,
+          31
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5673-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5673-04-s01-099",
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-62e9cdf9",
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+    },
+    {
       "citation_id": "cit-cue-miketz-5673-04-s02-100",
       "seg_index": 2,
       "source_anchor": {
@@ -960,7 +958,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון עם הוספת תיבת זכה ופסוק הראיה וקיצורי תיבות"
       },
       "verification": {
@@ -1035,7 +1032,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק מלבד קיצור ראשי תיבות בתיבות הקדוש ברוך הוא"
       },
       "verification": {
@@ -1139,7 +1135,7 @@
         "char_end": 393,
         "exact_text": "כבוד ה' וידע כל פעול כי אתה פעלתו ויבין כל יציר כי אתה יצרתו"
       },
-      "category": "rishonim",
+      "category": "liturgy",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "סידור ספרד, חנוכה, סדר הדלקת נרות חנוכה",
@@ -1151,7 +1147,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פתיחה מקוצרת בתיבות כבוד השם והמשך ציטוט נוסח התפילה במדויק"
       },
       "verification": {
@@ -1209,7 +1204,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון הגמרא לכינוי תמציתי של יהודה"
       },
       "verification": {
@@ -1327,7 +1321,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מדויקת לפסוק מלבד כתיב מלא בתיבות אחדות"
       },
       "verification": {
@@ -1466,13 +1459,13 @@
         "audit_id": "aud-cit-miketz-5673-04-27",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5743,
+          "composite_score": 0.5744,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4144,
-            "relevance": 0.3642,
-            "topic_alignment": 0.7167,
+            "relevance": 0.3643,
+            "topic_alignment": 0.7168,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1512,7 +1505,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי קל של צורת הפועל מונגלה ליתגלה בציטוט מהזיכרון"
       },
       "verification": {
@@ -1574,7 +1566,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה פרט לכתיב מלא וקיצור התיבה אהיה"
       },
       "verification": {
@@ -1632,7 +1623,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שילוב דברי המדרש בפתיחת המחבר בשינוי משהרס במקום הרס וקיצור הקבה"
       },
       "verification": {
@@ -1742,7 +1732,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי בניין וזמן הפועל בפסוק לשילוב מהזיכרון בדברי המחבר"
       },
       "verification": {

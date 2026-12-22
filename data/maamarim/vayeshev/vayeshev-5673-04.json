@@ -860,12 +860,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "לשון עצה העמוקה",
+        "girsa_variant_note_he": "ציטוט מדויק של לשון רשי בהבדלי כתיב וקיצור תיבה",
         "diyuk_span": [
           111,
           127
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "ציטוט מדויק של לשון רשי בהבדלי כתיב וקיצור תיבה"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -911,7 +910,7 @@
           252
         ]
       ],
-      "angle_id": "ang-ea7a3699",
+      "angle_id": "ang-e65b9d3b",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "expounding_sources": [
         {
@@ -946,7 +945,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "הציטוט תואם למקור למעט קיצור התיבה יהיה לתיבת יהי"
       },
       "verification": {
@@ -993,8 +991,8 @@
           68
         ]
       ],
-      "angle_id": "ang-94983920",
-      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
+      "angle_id": "ang-72d85a7c",
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-05",
@@ -1067,7 +1065,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט נאמן כמעט לחלוטין עם פתיחת מראה מקום וקיצורים וכתיב מלא"
       },
       "verification": {
@@ -1220,7 +1217,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור וסיכום של משל המדרש באמצעות תיבת וכו"
       },
       "verification": {
@@ -1279,7 +1275,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי בנין מתכפר ללשון נתכפר והשמטת אות שימוש"
       },
       "verification": {
@@ -1340,7 +1335,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור אמצע הפסוק באמצעות תיבת וכו ושינוי אות באלקים"
       },
       "verification": {
@@ -1393,7 +1387,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט קרוב למקור בשינוי סדר מילים קל והשמטת שתי תיבות"
       },
       "verification": {
@@ -1452,7 +1445,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור וסיכום לשון המדרש מהזיכרון תוך שמירת התוכן"
       },
       "verification": {
@@ -1555,7 +1547,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט על פי הקרי בהשמטת אות הידיעה בלבד"
       },
       "verification": {
@@ -1616,7 +1607,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "המרת הביטוי שעמדו על הר סיני בתיאור קבלת התורה מהזיכרון"
       },
       "verification": {
@@ -1631,7 +1621,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.693,
+            "relevance": 0.6931,
             "topic_alignment": 0.0944,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1652,6 +1642,75 @@
         [
           88,
           107
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s18-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 16,
+        "char_end": 43,
+        "exact_text": "חטא אאע\"ה שאמר במה אדע שהי'"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נדרים ל״ב ע״א",
+      "sefaria_ref": "Nedarim 32a",
+      "sefaria_url": "https://www.sefaria.org/Nedarim_32a",
+      "canonical_excerpt_he": "...רַבִּי אֲבָהוּ אָמַר רַבִּי אֶלְעָזָר: מִפְּנֵי מָה נֶעֱנַשׁ אַבְרָהָם אָבִינוּ וְנִשְׁתַּעְבְּדוּ בָּנָיו לְמִצְרַיִם מָאתַיִם וְעֶשֶׂר שָׁנִים — מִפְּנֵי שֶׁעָשָׂה אַנְגַּרְיָיא בְּתַלְמִידֵי חֲכָמִים, שֶׁנֶּאֱמַר: ״וַיָּרֶק אֶת חֲנִיכָיו יְלִידֵי בֵיתוֹ״. וּשְׁמוּאֵל אָמַר: מִפְּנֵי שֶׁהִפְרִיז עַל מִדּוֹתָיו שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁנֶּאֱמַר: ״בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה״. וְרַבִּי יוֹחָנָן אָמַר: שֶׁהִפְרִישׁ בְּנֵי אָדָם מִלְּהִכָּנֵס תַּחַת כַּנְפֵי הַשְּׁכִינָה, שֶׁנֶּאֱמַר: ״תֶּן לִי הַנֶּפֶשׁ וְהָרְכֻשׁ קַח לָךְ״. ״וַיָּרֶק אֶת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מקוצר של ענין המאמר בגמרא בתוספת מילת קישור"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s18-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7129,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.535,
+            "relevance": 0.883,
+            "topic_alignment": 0.6573,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s18-02",
+          "sefaria_ref": "Genesis 15:8",
+          "display_he": "בראשית ט״ו:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          64,
+          82
+        ],
+        [
+          361,
+          375
         ]
       ]
     },
@@ -1718,76 +1777,6 @@
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
-      "citation_id": "cit-vayeshev-5673-01-s18-01",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 16,
-        "char_end": 43,
-        "exact_text": "חטא אאע\"ה שאמר במה אדע שהי'"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "נדרים ל״ב ע״א",
-      "sefaria_ref": "Nedarim 32a",
-      "sefaria_url": "https://www.sefaria.org/Nedarim_32a",
-      "canonical_excerpt_he": "...רַבִּי אֲבָהוּ אָמַר רַבִּי אֶלְעָזָר: מִפְּנֵי מָה נֶעֱנַשׁ אַבְרָהָם אָבִינוּ וְנִשְׁתַּעְבְּדוּ בָּנָיו לְמִצְרַיִם מָאתַיִם וְעֶשֶׂר שָׁנִים — מִפְּנֵי שֶׁעָשָׂה אַנְגַּרְיָיא בְּתַלְמִידֵי חֲכָמִים, שֶׁנֶּאֱמַר: ״וַיָּרֶק אֶת חֲנִיכָיו יְלִידֵי בֵיתוֹ״. וּשְׁמוּאֵל אָמַר: מִפְּנֵי שֶׁהִפְרִיז עַל מִדּוֹתָיו שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁנֶּאֱמַר: ״בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה״. וְרַבִּי יוֹחָנָן אָמַר: שֶׁהִפְרִישׁ בְּנֵי אָדָם מִלְּהִכָּנֵס תַּחַת כַּנְפֵי הַשְּׁכִינָה, שֶׁנֶּאֱמַר: ״תֶּן לִי הַנֶּפֶשׁ וְהָרְכֻשׁ קַח לָךְ״. ״וַיָּרֶק אֶת...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "ציטוט מקוצר של ענין המאמר בגמרא בתוספת מילת קישור"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5673-01-s18-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7129,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.535,
-            "relevance": 0.8831,
-            "topic_alignment": 0.6573,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s18-02",
-          "sefaria_ref": "Genesis 15:8",
-          "display_he": "בראשית ט״ו:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          64,
-          82
-        ],
-        [
-          361,
-          375
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-vag-vayeshev-5673-04-03-071",
       "seg_index": 3,
       "source_anchor": {
@@ -1808,7 +1797,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום חופשי של מחלוקת המפרשים המובאת במקור בענין החטא"
       },
       "verification": {
@@ -1866,7 +1854,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מדויק של לשון המדרש בתוספת אות שימוש וכתיב מלא"
       },
       "verification": {
@@ -1923,7 +1910,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון המשנה עיניהם לעיניו בהתאמה לתיבת איש והשמטת את"
       },
       "verification": {
@@ -1980,7 +1966,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט חופשי מהזיכרון בשינוי סדר ותוספת תיבת אבינו"
       },
       "verification": {
@@ -2037,7 +2022,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט לשון רשי מהזיכרון בשינוי אות שימוש וכתיב מלא"
       },
       "verification": {

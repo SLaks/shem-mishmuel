@@ -262,6 +262,80 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5679-01-s19-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 9,
+        "char_end": 133,
+        "exact_text": "וישמע ראובן ויצילהו מידם, א\"ל הקב\"ה אתה פתחת תחילה בהצלת נפשות חייך שאין מפרישין ערי מקלט תחילה אלא בתחומך הה\"ד את בצר במדבר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ד:ט״ו",
+      "sefaria_ref": "Bereshit Rabbah 84:15",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
+      "canonical_excerpt_he": "...אָמַר, אָמַר רְאוּבֵן אֲנִי בְּכוֹר וְאֵין הַסִּרְחוֹן תָּלוּי אֶלָּא בִּי, רַבָּנָן אָמְרֵי אָמַר רְאוּבֵן הוּא מוֹנֶה אוֹתִי עִם אֶחָי וְאֵינִי מַצִּילוֹ, אֲנִי הָיִיתִי סָבוּר שֶׁנִּדַּחְתִּי מִכֹּחַ אוֹתוֹ מַעֲשֶׂה, וְהוּא מוֹנֶה אוֹתִי עִם אֶחָי, שֶׁנֶּאֱמַר (בראשית לז, ט): וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי, וְאֵינִי מַצִּילוֹ. אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה פָּתַחְתָּ תְּחִלָּה בְּהַצָּלַת נְפָשׁוֹת, חַיֶּיךָ שֶׁאֵין מַפְרִישִׁין עָרֵי מִקְלָט תְּחִלָּה אֶלָּא בִּתְחוּמֶךָ, הֲדָא הוּא דִכְתִיב (דברים ד, מג): אֶת בֶּצֶר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בראשי תיבות בצירוף הפסוק וסיום הפסוק"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5679-01-s19-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7109,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8182,
+            "relevance": 0.9522,
+            "topic_alignment": 0.8782,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
+          "sefaria_ref": "Genesis 37:21",
+          "display_he": "בראשית ל״ז:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5679-05-s01-02",
+          "sefaria_ref": "Deuteronomy 4:43",
+          "display_he": "דברים ד׳:מ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          359,
+          555
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -321,81 +395,6 @@
       ],
       "angle_id": "ang-00c4aaca",
       "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים"
-    },
-    {
-      "citation_id": "cit-vayeshev-5679-01-s19-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 9,
-        "char_end": 133,
-        "exact_text": "וישמע ראובן ויצילהו מידם, א\"ל הקב\"ה אתה פתחת תחילה בהצלת נפשות חייך שאין מפרישין ערי מקלט תחילה אלא בתחומך הה\"ד את בצר במדבר"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ד:ט״ו",
-      "sefaria_ref": "Bereshit Rabbah 84:15",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
-      "canonical_excerpt_he": "...אָמַר, אָמַר רְאוּבֵן אֲנִי בְּכוֹר וְאֵין הַסִּרְחוֹן תָּלוּי אֶלָּא בִּי, רַבָּנָן אָמְרֵי אָמַר רְאוּבֵן הוּא מוֹנֶה אוֹתִי עִם אֶחָי וְאֵינִי מַצִּילוֹ, אֲנִי הָיִיתִי סָבוּר שֶׁנִּדַּחְתִּי מִכֹּחַ אוֹתוֹ מַעֲשֶׂה, וְהוּא מוֹנֶה אוֹתִי עִם אֶחָי, שֶׁנֶּאֱמַר (בראשית לז, ט): וְאַחַד עָשָׂר כּוֹכָבִים מִשְׁתַּחֲוִים לִי, וְאֵינִי מַצִּילוֹ. אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה פָּתַחְתָּ תְּחִלָּה בְּהַצָּלַת נְפָשׁוֹת, חַיֶּיךָ שֶׁאֵין מַפְרִישִׁין עָרֵי מִקְלָט תְּחִלָּה אֶלָּא בִּתְחוּמֶךָ, הֲדָא הוּא דִכְתִיב (דברים ד, מג): אֶת בֶּצֶר...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בראשי תיבות בצירוף הפסוק וסיום הפסוק"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s19-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7109,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8182,
-            "relevance": 0.9522,
-            "topic_alignment": 0.8782,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
-          "sefaria_ref": "Genesis 37:21",
-          "display_he": "בראשית ל״ז:כ״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5679-05-s01-02",
-          "sefaria_ref": "Deuteronomy 4:43",
-          "display_he": "דברים ד׳:מ״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          359,
-          555
-        ]
-      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-02",
@@ -543,7 +542,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום הלשון של הרמבם מהזיכרון למשפט אחד תמציתי"
       },
       "verification": {
@@ -604,8 +602,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף גירסא בדפוס בין תיבת שראו לתיבת שראוי בהשגת הראבד",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילוף גירסא בדפוס בין תיבת שראו לתיבת שראוי בהשגת הראבד"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -614,23 +611,21 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s19-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6968,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
+          "composite_score": 0.9002,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8585,
             "relevance": 0.9479,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

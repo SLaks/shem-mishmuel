@@ -385,7 +385,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "התאמה מלאה לרשי מלבד קיצור שהיה ושינוי פיסוק קל"
       },
       "verification": {
@@ -546,7 +545,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון בקיצור תיבות קלות וחילוף סדר נכתב ונקרא"
       },
       "verification": {
@@ -556,21 +554,23 @@
         "audit_id": "aud-cit-cue-vayigash-5673-05-s01-403",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7728,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6509,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6813,
             "relevance": 0.7432,
             "topic_alignment": 0.7714,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "CC-BY-NC",
@@ -600,7 +600,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פרפרזה של דברי רשי מהזיכרון תוך סיכום הלשון והשמטת הסיום"
       },
       "verification": {
@@ -610,21 +609,23 @@
         "audit_id": "aud-cit-cue-vayigash-5673-05-s01-404",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7331,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6402,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5985,
             "relevance": 0.7496,
             "topic_alignment": 0.7068,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "Public Domain",
@@ -676,7 +677,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור הציטוט מן הזיכרון בהשמטת שם המוסר וכמה תיבות באמצע"
       },
       "verification": {
@@ -747,7 +747,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מהזיכרון תוך שילוב תיבת את מסוף הפסוק"
       },
       "verification": {
@@ -797,8 +796,8 @@
           84
         ]
       ],
-      "angle_id": "ang-5b68aeb4",
-      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד",
+      "angle_id": "ang-d1e23dfd",
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 30:20:3",
@@ -831,7 +830,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שילוב לשון המדרש בתוך רצף המאמר תוך קיצור ושינוי סגנוני"
       },
       "verification": {

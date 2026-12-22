@@ -1,0 +1,750 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5679-02",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ט",
+    "numeric": 5679,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ט"
+  },
+  "title": {
+    "header_he": "מעלת ברכת שבת הבנויה על יסוד התורה",
+    "subtitle_he": "הבדל נחלת יעקב בלי מידה מברכת אברהם ויצחק",
+    "dibur_hamatchil_he": "ברכות אביך גברו על ברכות הורי עד תאות גבעות עולם"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 9:15-17",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.15-17",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 9",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 2
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את ברכת יעקב ליוסף שגברו ברכות אביך על ברכות הורי בכך שברכת יעקב היא השבת החלה למעלה מהשגת השכל, אך היא נבנית על יסוד ברכת התורה של אברהם ויצחק.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ט:כ״ו",
+      "sefaria_ref": "Genesis 49:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.26",
+      "focus_quote_he": "גבעות עולם תהיין לראש יוסף וגו'"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד זוכה אפילו עם הארץ לאימת שבת אף שאין נחלת שבת בלא תורה?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קניית השבת למעלה מן השכל היא כפי מסת התורה שבאדם, ושבת מגבירה את יסוד התורה בלי מצרים.",
+      "intellectual_roots": [
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "להכין בימי החול עמל תורה ומעשים טובים כדי שנחלת השבת תבנה עליהם ותרומם את האדם למעלה משכלו."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 9:15",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "ברכות אביך גברו על ברכות הורי עד תאות גבעות עולם תהיין לראש יוסף וגו' נראה לפרש דהנה במדרש יעקב שכתוב בו שמירת שבת ירש את העולם שלא במדה, אברהם שלא כתוב בו שמירת שבת ירש את העולם במדה, ולפי\"ז נראה דברכת יעקב ביחוד הוא שבת ונקרא נחלת יעקב והיא נחלה בלי מצרים, ע\"כ כתיב ברכות אביך וגו' עד תאות גבעות עולם, אבל ברכת הורי הוא אברהם ויצחק נראה דהוא תורה וכמ\"ש באברהם וישמור משמרתי מצותי חקותי ותורתי, וכן יצחק זקן ויושב בישיבה הי':",
+      "source_nikud": "בִּרְכוֹת אָבִיךָ גָּבְרוּ עַל בִּרְכוֹת הוֹרַי עַד תַּאֲוַת גִּבְעוֹת עוֹלָם תִּהְיֶיןָ לְרֹאשׁ יוֹסֵף וגו' נִרְאֶה לְפָרֵשׁ דְּהִנֵּה בַּמִּדְרָשׁ יַעֲקֹב שֶׁכָּתוּב בּוֹ שְׁמִירַת שַׁבָּת יָרַשׁ אֶת הָעוֹלָם שֶׁלֹּא בְּמִדָּה, אַבְרָהָם שֶׁלֹּא כָּתוּב בּוֹ שְׁמִירַת שַׁבָּת יָרַשׁ אֶת הָעוֹלָם בְּמִדָּה, ולפי\"ז נִרְאֶה דְּבִרְכַּת יַעֲקֹב בְּיִחוּד הוּא שַׁבָּת וְנִקְרָא נַחֲלַת יַעֲקֹב וְהִיא נַחֲלָה בְּלִי מְצָרִים, ע\"כ כְּתִיב בִּרְכוֹת אָבִיךָ וגו' עַד תַּאֲוַת גִּבְעוֹת עוֹלָם, אֲבָל בִּרְכֹת הוֹרַי הוּא אַבְרָהָם וְיִצְחָק נִרְאֶה דְּהוּא תּוֹרָה וכמ\"ש בְּאַבְרָהָם וַיִּשְׁמוֹר מִשְׁמַרְתִּי מִצְוֺתַי חֻקּוֹתַי וְתוֹרֹתָי, וְכֵן יִצְחָק זָקֵן וְיוֹשֵׁב בִּישִׁיבָה הָיָ':",
+      "rashei_tevos": [
+        {
+          "char_start": 65,
+          "char_end": 69,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 185,
+          "char_end": 191,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 259,
+          "char_end": 262,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 279,
+          "char_end": 283,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 349,
+          "char_end": 354,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        }
+      ],
+      "step_he": "ברכת יעקב כשבת בלי מידה מול תורת האבות",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 91,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 183,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 284,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 302,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 9:16",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה דיש בברכת יעקב דהוא שבת מעלה, משא\"כ בתורה דשבת קבוע וקיימא וחל על האדם ממילא וקונה שביתה אף בלי כוונה, וע\"כ אפי' ע\"ה אימת שבת עליו דהוא למעלה מהשגת ושכל האדם, משא\"כ בתורה שהוא שכל ובלי כוונה אין זה נקרא לימוד התורה כלל, ומ\"מ אי אפשר לומר שיהי' מציאות לנחול את השבת בלי תורה, כי תורה הוא הכל והוא יסוד הכל, ובלי תורה הוא כגוף בלי נשמה, אלא נחלת שבת נמי כפי מסת תורה שיש באדם, אבל אין לך אדם מישראל שיהי' ניער וריק מן תורה לגמרי, ואפי' מי שלא קרא אלא ק\"ש שחרית וערבית נמי קיים ולא ימוש וגו', וע\"כ זה שאמרו אפי' ע\"ה אימת שבת עליו הוא נבנה על יסוד התורה שבו, ומי שגם ק\"ש לא קרא לא דיברה תורה במתים, ומי שיש בו תורה ביותר הוא נוחל את השבת ביותר ומי שטרח בע\"ש יאכל בשבת, ע\"כ אינו דומה נחלת שבת של זה לשל זה, וזהו שבזמירות שכרו הרבה מאד עפ\"י פעלו איש על מחנהו ואיש על דגלו:",
+      "source_nikud": "וְנִרְאֶה דְּיֵשׁ בְּבִרְכַּת יַעֲקֹב דְּהוּא שַׁבָּת מַעֲלֶה, משא\"כ בַּתּוֹרָה דְּשַׁבָּת קָבוּעַ וְקַיְימָא וְחָל עַל הָאָדָם מִמֵּילָא וְקוֹנֶה שְׁבִיתָה אַף בְּלִי כַּוָּונָה, וע\"כ אֲפִי' ע\"ה אֵימַת שַׁבָּת עָלָיו דְּהוּא לְמַעְלָה מֵהַשָּׂגַת וְשֵׂכֶל הָאָדָם, משא\"כ בַּתּוֹרָה שֶׁהוּא שֵׂכֶל וּבְלִי כַּוָּונָה אֵין זֶה נִקְרָא לִימּוּד הַתּוֹרָה כְּלָל, ומ\"מ אִי אֶפְשָׁר לוֹמַר שֶׁיִּהְיֶ' מְצִיאוּת לִנְחוֹל אֶת הַשַּׁבָּת בְּלִי תּוֹרָה, כִּי תּוֹרָה הוּא הַכֹּל וְהוּא יְסוֹד הַכֹּל, וּבְלִי תּוֹרָה הוּא כְּגוּף בְּלִי נְשָׁמָה, אֶלָּא נַחֲלַת שַׁבָּת נָמֵי כְּפִי מִסַּת תּוֹרָה שֶׁיֵּשׁ בָּאָדָם, אֲבָל אֵין לְךָ אָדָם מִיִּשְׂרָאֵל שֶׁיִּהְיֶ' נִיעֵר וָרִיק מִן תּוֹרָה לְגַמְרֵי, וַאֲפִי' מִי שֶׁלֹּא קֹרֵא אֶלָּא ק\"ש שַׁחֲרִית וְעַרְבִית נָמֵי קִיֵּים וְלֹא יָמוּשׁ וגו', וע\"כ זֶה שֶׁאָמְרוּ אֲפִי' ע\"ה אֵימַת שַׁבָּת עָלָיו הוּא נִבְנָה עַל יְסוֹד הַתּוֹרָה שֶׁבּוֹ, וּמִי שֶׁגַּם ק\"ש לֹא קֹרֵא לֹא דִּיבְּרָה תּוֹרָה בַּמֵּתִים, וּמִי שֶׁיֵּשׁ בּוֹ תּוֹרָה בְּיוֹתֵר הוּא נוֹחֵל אֶת הַשַּׁבָּת בְּיוֹתֵר וּמִי שֶׁטָּרַח בע\"ש יֹאכַל בְּשַׁבָּת, ע\"כ אֵינוֹ דּוֹמֶה נַחֲלַת שַׁבָּת שֶׁל זֶה לְשֶׁל זֶה, וְזֶהוּ שֶׁבִּזְמִירוֹת שְׂכָרוֹ הַרְבֵּה מְאֹד עפ\"י פָעֳלוֹ אִישׁ עַל מַחֲנֵהוּ וְאִישׁ עַל דִגְלוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 36,
+          "char_end": 41,
+          "abbr": "משא\"כ",
+          "expanded_he": "מה שאין כן"
+        },
+        {
+          "char_start": 109,
+          "char_end": 113,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 114,
+          "char_end": 118,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 119,
+          "char_end": 122,
+          "abbr": "ע\"ה",
+          "expanded_he": "עם הארץ"
+        },
+        {
+          "char_start": 165,
+          "char_end": 170,
+          "abbr": "משא\"כ",
+          "expanded_he": "מה שאין כן"
+        },
+        {
+          "char_start": 226,
+          "char_end": 230,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 434,
+          "char_end": 439,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        },
+        {
+          "char_start": 455,
+          "char_end": 458,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 490,
+          "char_end": 494,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 496,
+          "char_end": 500,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 510,
+          "char_end": 514,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 515,
+          "char_end": 518,
+          "abbr": "ע\"ה",
+          "expanded_he": "עם הארץ"
+        },
+        {
+          "char_start": 569,
+          "char_end": 572,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 655,
+          "char_end": 659,
+          "abbr": "בע\"ש",
+          "expanded_he": "בערב שבת"
+        },
+        {
+          "char_start": 671,
+          "char_end": 674,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 736,
+          "char_end": 740,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        }
+      ],
+      "step_he": "בניין קדושת השבת על יסוד התורה שבאדם",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 722,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 771,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 9:17",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "ובזה יש לפרש ברכות אביך גברו על ברכות הורי היינו ברכת שבת נבנה על יסוד ברכת הורי היינו תורה, ולאיש שזכה לתורה יגבר מעלתו בשבת לעילא לעילא, וכמו שע\"ה עכ\"פ אימת שבת עליו והוא למעלה מהשגת שכלו, לעומתו נמי באנשי המעלה יש להם עלי' בשבת כ\"כ עד ששכלו שבימי החול אינו תופס מקום נגד העלי' שבשבת ודו\"ק:",
+      "source_nikud": "וּבָזֶה יֵשׁ לְפָרֵשׁ בִּרְכוֹת אָבִיךָ גָּבְרוּ עַל בִּרְכוֹת הוֹרַי הַיְינוּ בִּרְכַּת שַׁבָּת נִבְנָה עַל יְסוֹד בִּרְכֹת הוֹרַי הַיְינוּ תּוֹרָה, וּלְאִישׁ שֶׁזָּכָה לַתּוֹרָה יִגְבַּר מַעֲלָתוֹ בְּשַׁבָּת לְעֵילָּא לְעֵילָּא, וּכְמוֹ שע\"ה עכ\"פ אֵימַת שַׁבָּת עָלָיו וְהוּא לְמַעְלָה מֵהַשָּׂגַת שִׂכְלוֹ, לְעוּמָּתוֹ נָמֵי בְּאַנְשֵׁי הַמַּעֲלָה יֵשׁ לָהֶם עֲלִיָּ' בְּשַׁבָּת כ\"כ עַד שֶׁשִּׂכְלוֹ שֶׁבִּימֵי הַחוֹל אֵינוֹ תּוֹפֵס מָקוֹם נֶגֶד הָעֲלִיָּ' שֶׁבְּשַׁבָּת ודו\"ק:",
+      "rashei_tevos": [
+        {
+          "char_start": 144,
+          "char_end": 148,
+          "abbr": "שע\"ה",
+          "expanded_he": "שעם הארץ"
+        },
+        {
+          "char_start": 149,
+          "char_end": 153,
+          "abbr": "עכ\"פ",
+          "expanded_he": "על כל פנים"
+        },
+        {
+          "char_start": 231,
+          "char_end": 234,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 286,
+          "char_end": 291,
+          "abbr": "ודו\"ק",
+          "expanded_he": "ודוק היטב"
+        }
+      ],
+      "step_he": "ביאור הפסוק בהתגברות מעלת שבת על התורה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 13,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 42,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5679-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 19,
+        "char_end": 64,
+        "exact_text": "ברכות הורי עד תאות גבעות עולם תהיין לראש יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ט:כ״ו",
+      "sefaria_ref": "Genesis 49:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.26",
+      "canonical_excerpt_he": "בִּרְכֹ֣ת אָבִ֗יךָ גָּֽבְרוּ֙ עַל־בִּרְכֹ֣ת הוֹרַ֔י עַֽד־תַּאֲוַ֖ת גִּבְעֹ֣ת עוֹלָ֑ם תִּֽהְיֶ֙יןָ֙ לְרֹ֣אשׁ יוֹסֵ֔ף וּלְקׇדְקֹ֖ד נְזִ֥יר אֶחָֽיו׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5679-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.952,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          34,
+          115
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 284,
+          "char_end": 302,
+          "exact_text": "עד תאות גבעות עולם",
+          "quote_spans": [
+            [
+              52,
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5679-02-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 91,
+        "char_end": 183,
+        "exact_text": "יעקב שכתוב בו שמירת שבת ירש את העולם שלא במדה, אברהם שלא כתוב בו שמירת שבת ירש את העולם במדה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על התורה ע״א:ב׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 71:2",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_71.2",
+      "canonical_excerpt_he": "אַבְרָהָם שֶׁאֵין כְּתִיב בּוֹ שְׁמִירַת שַׁבָּת יָרַשׁ אֶת הָעוֹלָם בְּמִדָּה, שֶׁנֶּאֱמַר, קוּם הִתְהַלֵּךְ וְגוֹ'. יַעֲקֹב שֶׁכָּתוּב בּוֹ שְׁמִירַת שַׁבָּת, \"וַיִּחַן אֶת פְּנֵי הָעִיר\", נִכְנַס עִם דִּמְדּוּמֵי חַמָּה וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם יָרַשׁ אֶת הָעוֹלָם שֶׁלֹּא בְּמִדָּה, שֶׁנֶּאֱמַר, (בראשית כח",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5679-02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8838,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8137,
+            "relevance": 1.0,
+            "topic_alignment": 0.8747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          26,
+          159
+        ],
+        [
+          257,
+          294
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html"
+    },
+    {
+      "citation_id": "cit-vayechi-5679-02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 440,
+        "char_end": 471,
+        "exact_text": "מי שלא קרא אלא ק\"ש שחרית וערבית"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ברכות ס״ג ע״ב",
+      "sefaria_ref": "Berakhot 63b:11",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_63b.11",
+      "canonical_excerpt_he": "אָמַר רַבִּי תַּנְחוּם בְּרֵיהּ דְּרַבִּי חִיָּיא אִישׁ כְּפַר עַכּוֹ: תֵּדַע — שֶׁהֲרֵי אָדָם קוֹרֵא קְרִיאַת שְׁמַע שַׁחֲרִית וְעַרְבִית, וְעֶרֶב אֶחָד אֵינוֹ קוֹרֵא — דּוֹמֶה כְּמִי שֶׁלֹּא קָרָא קְרִיאַת שְׁמַע מֵעוֹלָם.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5679-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          95,
+          138
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-9ed2f79d",
+      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
+    },
+    {
+      "citation_id": "cit-vayechi-5679-02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 646,
+        "char_end": 669,
+        "exact_text": "ומי שטרח בע\"ש יאכל בשבת"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "מאירי על תהלים מ״ט:ט׳:א׳",
+      "sefaria_ref": "Meiri on Psalms 49:9:1",
+      "sefaria_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
+      "canonical_excerpt_he": "ואח״כ דיבר על מיתת הנפש ואמ׳ ויקר פדיון נפשם כלומ׳ שלא ימצא כמו ודבר ה׳ היה יקר (ש״א ג א) וכדי שלא לטעות בזה פירש אח״כ וחדל לעולם כי אחר שלא טרח בעולם הזה אין מעשה וחשבון לעולם הבא ומי שטרח בע״ש יאכל בשבת.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5679-02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          181,
+          204
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1"
+    },
+    {
+      "citation_id": "cit-vayechi-5679-02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 722,
+        "char_end": 771,
+        "exact_text": "שכרו הרבה מאד עפ\"י פעלו איש על מחנהו ואיש על דגלו"
+      },
+      "category": "liturgy",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז, שבת, ליל שבת, זמירות לליל שבת, כל מקדש",
+      "sefaria_ref": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Zemirot for Shabbat Evening, Kol Mekadesh",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
+      "canonical_excerpt_he": "כָּל מְקַדֵּשׁ שְׁבִיעִי כָּרָאוּי לוֹ כָּל שׁוֹמֵר שַׁבָּת כַּדָּת מֵחַלְלוֹ שְׂכָרוֹ הַרְבֵּה מְאֹד עַל פִּי פָעֳלוֹ אִישׁ עַל מַחֲנֵֽהוּ וְאִישׁ עַל דִגְלוֹ׃ אוֹהֲבֵי יְהֹוָה הַמְחַכִּים לְבִנְיַן אֲרִיאֵל בְּיוֹם הַשַּׁבָּת שִֽׂישׂוּ וְשִׂמְחוּ כִּמְקַבְּלֵי מַתַּן נַחֲלִיאֵל גַּם שְׂאוּ יְדֵיכֶם קֹֽדֶשׁ וְאִמְרוּ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5679-02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          78,
+          159
+        ]
+      ],
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
+    },
+    {
+      "citation_id": "cit-vayechi-5679-02-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 13,
+        "char_end": 42,
+        "exact_text": "ברכות אביך גברו על ברכות הורי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:כ״ו",
+      "sefaria_ref": "Genesis 49:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.26",
+      "canonical_excerpt_he": "בִּרְכֹ֣ת אָבִ֗יךָ גָּֽבְרוּ֙ עַל־בִּרְכֹ֣ת הוֹרַ֔י עַֽד־תַּאֲוַ֖ת גִּבְעֹ֣ת עוֹלָ֑ם תִּֽהְיֶ֙יןָ֙ לְרֹ֣אשׁ יוֹסֵ֔ף וּלְקׇדְקֹ֖ד נְזִ֥יר אֶחָֽיו׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5679-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          51
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayechi-5679-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ברכת שבת בלי מצרים",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויחי תרל\"ב",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayechi 2:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_2.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "אא\"ז מו\"ר ז\"ל פי' ברכת יוסף הצדיק ברכות אביך גברו כו' זה בחי' שבת שכ' ז\"ל המענג את השבת נותנין לו נחלה בלי מצרים כו'. והפי' ע\"י שיודע כי חיות הכל מהש\"י שיש נקודה פנימיות בכל דבר ממנו ית'. וכפי ידיעת זאת הנקודה כך נתברך ונדבק הכל בשורש החיים. וממילא לא שייך מיצר וסוף לזה כי הנקודה חיות מהש\"י אין לה סוף כי מא\"ס היא. אך פי' המענג את השבת הוא שכל תענוגיו הם רק לזאת הנקודה הפנימיות שנק' שבת באמת שהוא מנוחת הכל. ולאשר יודע שהוא העיקר נתברך בזה. ונק' תאות גבעות עולם שכל הנבראים מתאוין לידבק בזאת הנקודה כי היא מחי' כולם. ואא\"ז מו\"ר ז\"ל פי' ויחי יעקב בא\"מ שע\"י בחי' אמת כמ\"ש תתן אמת ליעקב יכולין להתקיים גם בא\"מ. והוא ידיעה הנ\"ל שהכל חיות הנקודה הפנימיות וזה אמת. כי שקר אין לו רגלים. ואמת מקיים העולם כנ\"ל. וכשדביקין באמת כנ\"ל לא יש מיצר כי כולם מושכין חיות מזה:",
+      "relationship_type": "lineage_root",
+      "footnote_he": "בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין סוף אינה מוגבלת בגבול ומיצר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5679-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "שפת אמת מקשר ברכת יעקב לנחלת שבת בלי מצרים מצד הדבקות בנקודה הפנימית המחיה הכל."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Genesis 49:26"
+      ],
+      "guiding_question_he": "כיצד קושר שפת אמת ויחי תרל\"ב את ברכת יוסף לנחלת שבת בלי מצרים?"
+    },
+    {
+      "parallel_id": "par-vayechi-5679-02-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "עד תאות גבעות עולם",
+      "target_work": {
+        "sefer_he": "גבורות ה'",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה' כ׳:ד׳",
+      "sefaria_ref": "Gevurot Hashem 20:4",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...וזאת הברכה, שהיא ברכת תהום, היא עליית הבאר. ובאמת כאשר נתברך יעקב בברכה \"עד תאות גבעות עולם\", מזאת הברכה התהום עולה ומתגבר למעלה, כמו שאמר \"ברכת שמים מעל ברכת תהום רובצת תחת\", וברכה זאת מורה על הנצחי, שאין אבדון לזרע יעקב, והפסק אין להם, שהם דבקים במקור הברכה שאינה פוסקת לעולם. וזה היה יודע יתרו, ולפיכך היה חפץ בזרע שאין לו הפסק לעולמי עולמים.",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5679-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מהר\"ל מבאר כברכת תהום ועליית הבאר שברכת יעקב עד גבעות עולם מורה על נצחיות שאין לה הפסק."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI",
+      "shared_anchors": [
+        "Genesis 49:26"
+      ],
+      "one_line_note_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב"
+    }
+  ],
+  "theme_memberships": []
+}

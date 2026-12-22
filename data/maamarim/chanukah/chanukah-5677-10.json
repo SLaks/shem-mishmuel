@@ -419,12 +419,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "זאת ולא זה",
+        "girsa_variant_note_he": "התאמה מלאה ללשון הפסוק מלבד כתיב מלא וחסר",
         "diyuk_span": [
           0,
           5
-        ],
-        "girsa_variant_kind": "exact_match",
-        "girsa_variant_note_he": "התאמה מלאה ללשון הפסוק מלבד כתיב מלא וחסר"
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -618,7 +617,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פראפרזה קצרה של לשון הגמרא תוך שמירת הרעיון המרכזי"
       },
       "verification": {
@@ -634,7 +632,7 @@
           "dimensions": {
             "lexical_fidelity": 0.57,
             "relevance": 0.9,
-            "topic_alignment": 0.8485,
+            "topic_alignment": 0.8486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -772,7 +770,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט הפסוק מהזיכרון בהחלפת כלם נכחים ללשון והדברים נכונים"
       },
       "verification": {
@@ -782,12 +779,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7476,
+          "composite_score": 0.7475,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.6573,
+            "relevance": 0.6572,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

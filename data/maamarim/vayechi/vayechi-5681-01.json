@@ -1,0 +1,866 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5681-01",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 1,
+  "year": {
+    "hebrew": "תרפ\"א",
+    "numeric": 5681,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרפ\"א"
+  },
+  "title": {
+    "header_he": "משמעות ויקרבו ימי ישראל למות וההבדל בין יעקב לישראל",
+    "subtitle_he": "אור החוזר בשעת הפטירה וימי העולם העליון",
+    "dibur_hamatchil_he": "ויקרבו ימי ישראל למות, בזוה\"ק תאנא ר' חייא כתיב ויחי"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 11:1-5",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.11.1-5",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 11",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב את שאלת הזוהר והמדרש מדוע נאמר ויקרבו ימי ישראל בלשון רבים ואף יעקב לא מת אמר ושכבתי עם אבותי.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ז:כ״ט",
+      "sefaria_ref": "Genesis 47:29",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.29",
+      "focus_quote_he": "ויקרבו ימי ישראל למות"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נאמר ויקרבו ימי ישראל בלשון רבים ובכינוי ישראל ולא יעקב?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          5
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מהי הרבותא בלשון המדרש אף יעקב והרי יעקב אבינו לא מת?",
+        "raised_in_seg": 3,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "בשעת פרידתו הרגיש יעקב אור חוזר מעולם העליון ונשמתו נדבקה באבותיו כפושט מלבושיו אף שלא מת.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת הזוהר",
+        "תורת רמב\"ן"
+      ]
+    },
+    "avodah_takeaway_he": "להתבונן בכך שהימים בעולם הזה מופקדים ועולים בחשבון לפני המלך העליון בלא בושה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:1",
+      "discourse_role": "year_header",
+      "resolves_kushya_ids": [],
+      "source_raw": "שנת תרפ\"א",
+      "source_nikud": "שְׁנַת תרפ\"א",
+      "rashei_tevos": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:2",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויקרבו ימי ישראל למות, בזוה\"ק תאנא ר' חייא כתיב ויחי יעקב בארץ מצרים וגו' התם בקיומו יעקב והכא במיתתי' ישראל א\"ר יוסי הכי הוא ודאי דהא לא כתיב ויקרב יום ישראל למות אלא ימי וכי בכמה יומין מית ב\"נ והא בשעתא חדא ברגעא חדא מית ונפק מעלמא, ותירץ דקאי על כל אינון יומין דקאי ב\"נ בהאי עלמא אתפקדן קמי ועאלין בחושבנא וכו' דקריבו יומוי קמי מלכא בלא כסופא:",
+      "source_nikud": "וַיִּקְרְבוּ יְמֵי יִשְׂרָאֵל לָמוּת, בזוה\"ק תְּאָנָא ר' חַיָּיא כְּתִיב וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם וגו' הָתָם בְּקִיּוּמוֹ יַעֲקֹב וְהָכָא בְּמִיתָתֵי' יִשְׂרָאֵל א\"ר יוֹסֵי הָכִי הוּא וַדַּאי דְּהָא לָא כְּתִיב וַיִּקְרַב יוֹם יִשְׂרָאֵל לָמוּת אֶלָּא יְמֵי וְכִי בְּכַמָּה יוֹמִין מִית ב\"נ וְהָא בְּשַׁעְתָּא חֲדָא בְּרִגְעָא חֲדָא מִית וּנְפַק מֵעָלְמָא, וְתֵירֵץ דְּקָאֵי עַל כׇּל אִינּוּן יוֹמִין דְּקָאֵי ב\"נ בְּהַאי עָלְמָא אֲתַפְקְדֵן קַמֵּי וְעָאֲלִין בְּחוּשְׁבָּנָא וכו' דְּקָרִיבוּ יוֹמוֹי קַמֵּי מַלְכָּא בְּלֹא כִּסּוּפָא:",
+      "rashei_tevos": [
+        {
+          "char_start": 23,
+          "char_end": 29,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 35,
+          "char_end": 37,
+          "abbr": "ר'",
+          "expanded_he": "רבי"
+        },
+        {
+          "char_start": 69,
+          "char_end": 73,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 109,
+          "char_end": 112,
+          "abbr": "א\"ר",
+          "expanded_he": "אמר רבי"
+        },
+        {
+          "char_start": 191,
+          "char_end": 194,
+          "abbr": "ב\"נ",
+          "expanded_he": "בר נש"
+        },
+        {
+          "char_start": 269,
+          "char_end": 272,
+          "abbr": "ב\"נ",
+          "expanded_he": "בר נש"
+        },
+        {
+          "char_start": 309,
+          "char_end": 313,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        }
+      ],
+      "step_he": "דברי הזוהר על ריבוי ימי ישראל הקרבים בחשבון למלך",
+      "glosses_he": [
+        {
+          "char_start": 314,
+          "char_end": 345,
+          "phrase_he": "דקריבו יומוי קמי מלכא בלא כסופא",
+          "gloss_he": "שקרבו ימיו לפני המלך ללא בושה על מעשיו"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 68,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:3",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "וי\"ל עוד דהנה במדרש ואין מקוה ואין מי שיקוה שלא ימות הכל יודעין ואומרים בפיהם שהם מתים אברהם אמר ואנכי הולך ערירי יצחק ואברככה לפני ה' לפני מותי, אף יעקב ושכבתי עם אבותי, אימתי בזמן שנטה למות, ויש להבין מהו הלשון אף יעקב דמשמע דביעקב הוא רבותא יותר, ולמה:",
+      "source_nikud": "וי\"ל עוֹד דְּהִנֵּה בַּמִּדְרָשׁ וְאֵין מִקְוֶה וְאֵין מִי שֶׁיְקַוֶּה שֶׁלֹא יָמוּת הַכֹּל יוֹדְעִין וְאוֹמְרִים בְּפִיהֶם שֶׁהֵם מֵתִים אַבְרָהָם אָמַר וְאָנֹכִי הוֹלֵךְ עֲרִירִי יִצְחָק וַאֲבָרֶכְכָה לִפְנֵי ה' לִפְנֵי מוֹתִי, אַף יַעֲקֹב וְשָׁכַבְתִּי עִם אֲבוֹתַי, אֵימָתַי בִּזְמַן שֶׁנָּטָה לָמוּת, וְיֵשׁ לְהָבִין מַהוּ הַלָּשׁוֹן אַף יַעֲקֹב דְּמַשְׁמַע דִּבְיַעֲקֹב הוּא רְבוּתָא יוֹתֵר, וְלָמָּה:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 4,
+          "abbr": "וי\"ל",
+          "expanded_he": "ויש לומר"
+        }
+      ],
+      "step_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 97,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 113,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 118,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 144,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 149,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 154,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 191,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:4",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ונראה דהנה אמרו ז\"ל יעק\"א לא מת, מ\"מ כאשר קרב להפטר מן עוה\"ז הרגיש אור החוזר מעולם העליון, וזהו שאמר ושכבתי עם אבותי שהוא התדבקות נפשו עם אבותיו, דאף שלא מת מ\"מ הי' כמו הפושט את מלבושיו ונותן בארגז, וכמו גופו של יעקב שנשאר ללבשו כל אימת שירצה, אלא שגופו של אלי' נטמן בגלגל האש כמ\"ש הרמב\"ן כי גופו הי' צריך זיכוך, וגופו של יעקב לא הי' צריך לכך ונטמן במערת המכפלה ונפשו עלתה ונדבקה עם נפשות אבותיו, ע\"כ מביא זה הכתוב, ולא הכתוב דלקמן הנה אנכי מת, דבמדרש אר\"ל חייך אתה שוכב ואין אתה מת, וברמב\"ן שיעקב לא ידע מזה, ומ\"מ האי קרא ושכבתי עם אבותי הוא כפשוטו וזה אמת, ואימתי הרגיש אור החוזר זה בשעה שנטה למות, ומעתה מובן הרבותא, אף יעקב שלא מת ומ\"מ אמר ושכבתי עם אבותי משום שהכל יודעין ואומרים בפיהם שהם מתים:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה אָמְרוּ ז\"ל יעק\"א לֹא מֵת, מ\"מ כַּאֲשֶׁר קָרַב לְהִפָּטֵר מִן עוה\"ז הִרְגִּישׁ אוֹר הַחוֹזֵר מֵעוֹלָם הָעֶלְיוֹן, וְזֶהוּ שֶׁאָמַר וְשָׁכַבְתִּי עִם אֲבוֹתַי שֶׁהוּא הִתְדַּבְּקוּת נַפְשׁוֹ עִם אֲבוֹתָיו, דְּאַף שֶׁלֹא מֵת מ\"מ הָיָ' כְּמוֹ הַפּוֹשֵׁט אֶת מַלְבּוּשָׁיו וְנוֹתֵן בְּאַרְגָּז, וּכְמוֹ גּוּפוֹ שֶׁל יַעֲקֹב שֶׁנִּשְׁאַר לְלׇבְשׁוֹ כׇּל אֵימַת שֶׁיִּרְצֶה, אֶלָּא שֶׁגּוּפוֹ שֶׁל אֵלִיָּ' נִטְמַן בְּגַלְגַּל הָאֵשׁ כמ\"ש הרמב\"ן כִּי גּוּפוֹ הָיָ' צָרִיךְ זִיכּוּךְ, וְגוּפוֹ שֶׁל יַעֲקֹב לֹא הָיָ' צָרִיךְ לְכָךְ וְנִטְמָן בִּמְעָרַת הַמַּכְפֵּלָה וְנַפְשׁוֹ עָלְתָה וְנִדְבְּקָה עִם נַפְשׁוֹת אֲבוֹתָיו, ע\"כ מֵבִיא זֶה הַכָּתוּב, וְלֹא הַכָּתוּב דִּלְקַמָּן הִנֵּה אָנֹכִי מֵת, דְּבַמִּדְרָשׁ אר\"ל חַיֶּיךָ אַתָּה שׁוֹכֵב וְאֵין אַתָּה מֵת, וברמב\"ן שֶׁיַּעֲקֹב לֹא יָדַע מִזֶּה, ומ\"מ הַאי קְרָא וְשָׁכַבְתִּי עִם אֲבוֹתַי הוּא כִּפְשׁוּטוֹ וְזֶה אֱמֶת, וְאֵימָתַי הִרְגִּישׁ אוֹר הַחוֹזֵר זֶה בְּשָׁעָה שֶׁנָּטָה לָמוּת, וּמֵעַתָּה מוּבָן הָרְבוּתָא, אַף יַעֲקֹב שֶׁלֹא מֵת ומ\"מ אָמַר וְשָׁכַבְתִּי עִם אֲבוֹתַי מִשּׁוּם שֶׁהַכֹּל יוֹדְעִין וְאוֹמְרִים בְּפִיהֶם שֶׁהֵם מֵתִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 16,
+          "char_end": 19,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 20,
+          "char_end": 25,
+          "abbr": "יעק\"א",
+          "expanded_he": "יעקב אבינו"
+        },
+        {
+          "char_start": 33,
+          "char_end": 36,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 55,
+          "char_end": 60,
+          "abbr": "עוה\"ז",
+          "expanded_he": "עולם הזה"
+        },
+        {
+          "char_start": 157,
+          "char_end": 160,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 277,
+          "char_end": 281,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 282,
+          "char_end": 288,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 397,
+          "char_end": 400,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 452,
+          "char_end": 456,
+          "abbr": "אר\"ל",
+          "expanded_he": "אמר ריש לקיש"
+        },
+        {
+          "char_start": 484,
+          "char_end": 491,
+          "abbr": "וברמב\"ן",
+          "expanded_he": "ובדברי הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 510,
+          "char_end": 514,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 635,
+          "char_end": 639,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        }
+      ],
+      "step_he": "חישת אור החוזר ופרידת הנשמה מגופו של יעקב כמלבוש",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 457,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 482,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:5",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ומעתה מיושב קו' הזוה\"ק שע\"כ כתיב ישראל מעלה העליונה וימי לשון רבים משום דעל ימי שבעולם העליון קאי שהם רבים ומחמת המעלה העליונה:",
+      "source_nikud": "וּמֵעַתָּה מְיוּשָּׁב קו' הזוה\"ק שע\"כ כְּתִיב יִשְׂרָאֵל מַעֲלָה הָעֶלְיוֹנָה וִימֵי לְשׁוֹן רַבִּים מִשּׁוּם דְּעַל יְמֵי שֶׁבָּעוֹלָם הָעֶלְיוֹן קָאֵי שֶׁהֵם רַבִּים וּמֵחֲמַת הַמַּעֲלָה הָעֶלְיוֹנָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 12,
+          "char_end": 15,
+          "abbr": "קו'",
+          "expanded_he": "קושית"
+        },
+        {
+          "char_start": 16,
+          "char_end": 22,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 23,
+          "char_end": 27,
+          "abbr": "שע\"כ",
+          "expanded_he": "שעל כן"
+        }
+      ],
+      "step_he": "יישוב ריבוי ימי ישראל כרומזים למעלת ימי עולם העליון"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5681-01-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 21,
+        "exact_text": "ויקרבו ימי ישראל למות"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ז:כ״ט",
+      "sefaria_ref": "Genesis 47:29",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.29",
+      "canonical_excerpt_he": "וַיִּקְרְב֣וּ יְמֵֽי־יִשְׂרָאֵל֮ לָמוּת֒ וַיִּקְרָ֣א ׀ לִבְנ֣וֹ לְיוֹסֵ֗ף וַיֹּ֤אמֶר לוֹ֙ אִם־נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵינֶ֔יךָ שִֽׂים־נָ֥א יָדְךָ֖ תַּ֣חַת יְרֵכִ֑י וְעָשִׂ֤יתָ עִמָּדִי֙ חֶ֣סֶד וֶאֱמֶ֔ת אַל־נָ֥א תִקְבְּרֵ֖נִי בְּמִצְרָֽיִם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5681-01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6063,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          40
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayechi-5681-01-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 68,
+        "exact_text": "ויחי יעקב בארץ מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ז:כ״ח",
+      "sefaria_ref": "Genesis 47:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.28",
+      "canonical_excerpt_he": "וַיְחִ֤י יַעֲקֹב֙ בְּאֶ֣רֶץ מִצְרַ֔יִם שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5681-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          38
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayechi-5681-01-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 20,
+        "char_end": 118,
+        "exact_text": "ואין מקוה ואין מי שיקוה שלא ימות הכל יודעין ואומרים בפיהם שהם מתים אברהם אמר ואנכי הולך ערירי יצחק"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה צ״ו:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 96:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.2",
+      "canonical_excerpt_he": "...גֵרִים אֲנַחְנוּ לְפָנֶיךָ וגו' כַּצֵּל יָמֵינוּ עַל הָאָרֶץ וְאֵין מִקְוֶה, וְהַלְוַאי כְּצִלּוֹ שֶׁל כֹּתֶל אוֹ כְּצִלּוֹ שֶׁל אִילָן אֶלָּא כְּצִלּוֹ שֶׁל עוֹף בְּשָׁעָה שֶׁהוּא עָף, דִּכְתִיב (תהלים קמד, ד): כְּצֵל עוֹבֵר. וְאֵין מִקְוֶה, וְאֵין מִי שֶׁיְקַוֶּה שֶׁלֹא יָמוּת, הַכֹּל יוֹדְעִים וְאוֹמְרִין בְּפִיהֶם שֶׁהֵן מֵתִים, אַבְרָהָם אָמַר (בראשית טו, ב): וְאָנֹכִי הוֹלֵךְ עֲרִירִי. יִצְחָק אָמַר (בראשית כז, ז): וַאֲבָרֶכְךָ לִפְנֵי ה' לִפְנֵי מוֹתִי. אַף יַעֲקֹב אָמַר (בראשית מז, ל): וְשָׁכַבְתִּי עִם אֲבֹתַי, אֵימָתַי בְּשָׁעָה שֶׁנָּטָה לָמוּת.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5681-01-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.905,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.85,
+            "relevance": 0.9656,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 149,
+          "char_end": 191,
+          "exact_text": "יעקב ושכבתי עם אבותי, אימתי בזמן שנטה למות",
+          "quote_spans": [
+            [
+              472,
+              564
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          230,
+          405
+        ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5681-01-s03-03",
+          "sefaria_ref": "Genesis 15:2",
+          "display_he": "בראשית ט״ו:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5681-01-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 97,
+        "char_end": 113,
+        "exact_text": "ואנכי הולך ערירי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט״ו:ב׳",
+      "sefaria_ref": "Genesis 15:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15.2",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר אַבְרָ֗ם אֲדֹנָ֤י יֱהֹוִה֙ מַה־תִּתֶּן־לִ֔י וְאָנֹכִ֖י הוֹלֵ֣ךְ עֲרִירִ֑י וּבֶן־מֶ֣שֶׁק בֵּיתִ֔י ה֖וּא דַּמֶּ֥שֶׂק אֱלִיעֶֽזֶר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5681-01-s03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5681-01-06",
+          "sefaria_ref": "Bereshit Rabbah 96:2",
+          "display_he": "בראשית רבה צ״ו:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          55,
+          84
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5681-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 119,
+        "char_end": 144,
+        "exact_text": "ואברככה לפני ה' לפני מותי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית כ״ז:ז׳",
+      "sefaria_ref": "Genesis 27:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_27.7",
+      "canonical_excerpt_he": "הָבִ֨יאָה לִּ֥י צַ֛יִד וַעֲשֵׂה־לִ֥י מַטְעַמִּ֖ים וְאֹכֵ֑לָה וַאֲבָרֶכְכָ֛ה לִפְנֵ֥י יְהֹוָ֖ה לִפְנֵ֥י מוֹתִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayechi-5681-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          61,
+          110
+        ]
+      ],
+      "angle_id": "ang-a1ee8f0e",
+      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5681-01-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 154,
+        "char_end": 169,
+        "exact_text": "ושכבתי עם אבותי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ז:ל׳",
+      "sefaria_ref": "Genesis 47:30",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.30",
+      "canonical_excerpt_he": "וְשָֽׁכַבְתִּי֙ עִם־אֲבֹתַ֔י וּנְשָׂאתַ֙נִי֙ מִמִּצְרַ֔יִם וּקְבַרְתַּ֖נִי בִּקְבֻרָתָ֑ם וַיֹּאמַ֕ר אָנֹכִ֖י אֶֽעֱשֶׂ֥ה כִדְבָרֶֽךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5681-01-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-a86414d5",
+      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו"
+    },
+    {
+      "citation_id": "cit-vayechi-5681-01-13",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 457,
+        "char_end": 482,
+        "exact_text": "חייך אתה שוכב ואין אתה מת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ו:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 96:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.4",
+      "canonical_excerpt_he": "אָמַר רֵישׁ לָקִישׁ חַיֶּיךָ אַתָּה שׁוֹכֵב וְאֵין אַתָּה מֵת, שֶׁנֶּאֱמַר (בראשית מז, כט): וַיִּקְרְבוּ יְמֵי יִשְׂרָאֵל לָמוּת, מַהוּ וַיִּקְרְבוּ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא הַיּוֹם קוֹבֵל עָלֶיךָ לוֹמַר כִּי הוּא יָקוּם, כְּאָדָם שֶׁאוֹמֵר פְּלוֹנִי קָרֵב עַל חֲבֵרוֹ, הֱוֵי וַיִּקְרְבוּ. וְכָל מִי שֶׁנֶּאֱמַר בּוֹ קְרִיבָה לָמוּת לֹא הִגִּיעַ לִימֵי אֲבוֹתָיו. דָּוִד כְּתִיב בּוֹ קְרִיבָה (מלכים א ב, א): וַיִּקְרְבוּ יְמֵי דָוִד לָמוּת, לֹא הִגִּיעַ לִימֵי אֲבוֹתָיו....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5681-01-13",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayechi-5681-01-12",
+          "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 181:1",
+          "display_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קפ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          20,
+          61
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5681-01-12",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 462,
+        "char_end": 482,
+        "exact_text": "אתה שוכב ואין אתה מת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קפ״א:א׳",
+      "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 181:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_181.1",
+      "canonical_excerpt_he": "(לבר' מ\"ז, כ\"ט). ויקרבו ימי ישראל, מהו ויקרבו, א\"ל הב\"ה: היום קובל עליך, כאדם שאומר: פלוני קרב על חברו. ויקרבו ימי ישראל למות. א\"ר שמעון בן לקיש א\"ל: אתה שוכב ואין אתה מת, כי לא נאמרה ביעקב מיתה אלא ויגוע ויאסף אל עמיו (שם, מ\"ט, ל\"ג). ויקרבו ימי ישראל, כל מי שנאמרה בו קריבה לא הגיע לימי אבותיו, וכן אתה מוצא בדוד ובמשה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5681-01-12",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5681-01-13",
+          "sefaria_ref": "Bereshit Rabbah 96:4",
+          "display_he": "בראשית רבה צ״ו:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          150,
+          170
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_181.1",
+      "angle_id": "ang-86b85054",
+      "angle_label_he": "ביאור מאמר יעקב אבינו לא מת והקושיא מן החניטה וההספד"
+    }
+  ],
+  "parallels": [],
+  "theme_memberships": []
+}

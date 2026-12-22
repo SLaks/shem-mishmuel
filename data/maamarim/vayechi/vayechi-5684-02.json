@@ -1,0 +1,1189 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5684-02",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרפ\"ד",
+    "numeric": 5684,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרפ\"ד"
+  },
+  "title": {
+    "header_he": "סירוב יעקב להיקבר במצרים וקדושת גופו כמעון השכינה",
+    "subtitle_he": "העמדת יוסף במקומו והשמירה על טהרת הגוף הקדוש מטומאת מצרים",
+    "dibur_hamatchil_he": "במדרש אל נא תקברנו במצרים, בשבילך אמרתי אמותה הפעם, יש"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 14:9-12",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.14.9-12",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 14",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 2
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש את בקשת יעקב שלא להיקבר במצרים לאחר שהעמיד את יוסף במקומו, ומבאר את החשש מהכינים ומעשייתו עבודה זרה מצד קדושת גופו שהיה מעון לשכינה.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית רבה צ״ו:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 96:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
+      "focus_quote_he": "תקברנו במצרים, בשבילך אמרתי אמותה הפעם, יש"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע חשש יעקב שהכינים ירחשו בגופו לאחר פטירתו והרי אין בשר המת מרגיש באיזמל?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "גופו של יעקב נותר מעון לשכינה אף לאחר פטירתו, ולכן כניסת כינים או אחיזת עבודה זרה בו היו כטומאה במקדש.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת חז״ל"
+      ]
+    },
+    "avodah_takeaway_he": "להבין שגופו של צדיק וקדושת ישראל אינם כבשר סתם אלא כמקדש שיש להרחיקו מכל שייכות לטומאה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 14:9",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש אל נא תקברנו במצרים, בשבילך אמרתי אמותה הפעם, יש לפרש דהנה האדם בעוה\"ז כשכיר ימיו עד אשר ישלים את עבודתו, השלמת נפשו, והנה ביעקב כתיב ויבא יעקב שלם א\"כ מה לו עוד בעוה\"ז, והי' בדין שיסתלק אז מעוה\"ז לילך ולאור באור החיים, אך עדיין הי' נדרש ממנו להעמיד את ישראל על איתן מושבם, ושלא ימעדו קרסולם בגלות מצרים, וע\"כ כאשר ראה את יוסף חי היינו מרכבה לצדיק חי עלמין העמיד את יוסף בחרקאי, שהוא יהי' המוציא והמביא את ישראל כאמרם ז\"ל מי מורידן למצרים יוסף מי זנן ומכלכלם יוסף אף הים לא נקרע אלא בזכותו של יוסף, וא\"כ אין ביעקב עוד צורך בעוה\"ז ומוטב לו שילך לאור באור החיים, וזהו אמותה הפעם אחרי ראותי את פניך כי עודך חי ומאחר שהעמדתיך בחרקאי עליך מוטל כל צרכי, אל תקברנו במצרים:",
+      "source_nikud": "בַּמִּדְרָשׁ אַל נָא תִּקְבְּרֶנּוּ בְּמִצְרָיִם, בִּשְׁבִילְךָ אָמַרְתִּי אָמוּתָה הַפָּעַם, יֵשׁ לְפָרֵשׁ דְּהִנֵּה הָאָדָם בעוה\"ז כִּשְׂכִיר יָמָיו עַד אֲשֶׁר יַשְׁלִים אֶת עֲבוֹדָתוֹ, הַשְׁלָמַת נַפְשׁוֹ, וְהִנֵּה בְּיַעֲקֹב כְּתִיב וַיָּבֹא יַעֲקֹב שָׁלֵם א\"כ מַה לוֹ עוֹד בעוה\"ז, וְהָיָ' בַּדִּין שֶׁיִּסְתַּלֵּק אָז מעוה\"ז לֵילֵךְ וּלְאוֹר בְּאוֹר הַחַיִּים, אַךְ עֲדַיִין הָיָ' נִדְרָשׁ מִמֶּנּוּ לְהַעֲמִיד אֶת יִשְׂרָאֵל עַל אֵיתָן מוֹשָׁבָם, וְשֶׁלֹּא יִמְעֲדוּ קַרְסוּלָּם בְּגָלוּת מִצְרַיִם, וע\"כ כְּאֲשֶׁר רָאָה אֶת יוֹסֵף חַי הַיְינוּ מֶרְכָּבָה לְצַדִּיק חַי עָלְמִין הֶעֱמִיד אֶת יוֹסֵף בְּחִרְקַאי, שֶׁהוּא יִהְיֶ' הַמּוֹצִיא וְהַמֵּבִיא אֶת יִשְׂרָאֵל כְּאׇמְרָם ז\"ל מִי מוֹרִידָן לְמִצְרַיִם יוֹסֵף מִי זִנֵּן וּמְכַלְכְּלָם יוֹסֵף אַף הַיָּם לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, וא\"כ אֵין בְּיַעֲקֹב עוֹד צוֹרֶךְ בעוה\"ז וּמוּטָב לוֹ שֶׁיֵּלֵךְ לֵאוֹר בְּאוֹר הַחַיִּים, וְזֶהוּ אָמוּתָה הַפָּעַם אַחֲרֵי רְאוֹתִי אֶת פָּנֶיךָ כִּי עוֹדְךָ חָי וּמֵאַחַר שֶׁהַעֲמָדָתֵיךְ בְּחִרְקַאי עָלֶיךָ מוּטָל כׇּל צׇרְכֵי, אֶל תִּקְבְּרֶנּוּ בְּמִצְרָיִם:",
+      "rashei_tevos": [
+        {
+          "char_start": 70,
+          "char_end": 76,
+          "abbr": "בעוה\"ז",
+          "expanded_he": "בעולם הזה"
+        },
+        {
+          "char_start": 154,
+          "char_end": 157,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 168,
+          "char_end": 174,
+          "abbr": "בעוה\"ז",
+          "expanded_he": "בעולם הזה"
+        },
+        {
+          "char_start": 196,
+          "char_end": 202,
+          "abbr": "מעוה\"ז",
+          "expanded_he": "מעולם הזה"
+        },
+        {
+          "char_start": 311,
+          "char_end": 315,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 424,
+          "char_end": 427,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 505,
+          "char_end": 509,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 529,
+          "char_end": 535,
+          "abbr": "בעוה\"ז",
+          "expanded_he": "בעולם הזה"
+        }
+      ],
+      "step_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
+      "glosses_he": [
+        {
+          "char_start": 377,
+          "char_end": 383,
+          "phrase_he": "בחרקאי",
+          "gloss_he": "במקומי, לשמש כממלא מקום עבורי"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 54,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 140,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 153,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 428,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 484,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 12,
+          "char_end": 18,
+          "original_he": "תקברנו",
+          "suggested_he": "תקברני",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת תקברני",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "תִּקְבְּרֵנִי"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 14:10",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "עוד שם במדרש אל תקברנו במצרים למה שסופה של ארץ מצרים ללקות בכינים ויהי' מרחשות בתוך גופי, ד\"א מפני מה בקש יעק\"א שלא יקבר במצרים שלא יעשו אותו ע\"ז שכשם שנפרעין מן העובד כך נפרעין מן הנעבד, ויש להבין טעם הראשון הלוא אין בשר המת מרגיש באיזמל, ונראה דהנה כל מכה שהי' במצרים היתה של ארבע או חמש מכות כמ\"ש ושלח בם חרון אפו עברה וזעם וצרה משלחת מלאכי רעים, וע\"כ במדרש שהי' הדבר משולח עם כל מכה ומכה, והנה גופו של יעקב הי' בו קדושה עליונה מאד, ובמדרש שצוה לבניו על נשיאת המטה אמר להם תנו דעתכם שלא יגע ערל במטתי שלא לסלק את השכינה מעלי וכו', הרי שגם גופו לאחר פטירתו הי' מעון לשכינה, א\"כ אם הי' הכנים מרחשות בתוך גופו הי' כמו טומאה במקדש:",
+      "source_nikud": "עוֹד שָׁם בַּמִּדְרָשׁ אַל תִּקְבְּרֶנּוּ בְּמִצְרָיִם לָמָּה שֶׁסּוֹפָהּ שֶׁל אֶרֶץ מִצְרַיִם לִלְקוֹת בְּכִינִּים וְיִהְיֶ' מְרַחֲשׁוֹת בְּתוֹךְ גּוּפִי, ד\"א מִפְּנֵי מַה בִּקֵּשׁ יעק\"א שֶׁלֹא יִקָּבֵר בְּמִצְרָיִם שֶׁלֹא יַעֲשׂוּ אוֹתוֹ ע\"ז שֶׁכְּשֵׁם שֶׁנִּפְרָעִין מִן הָעוֹבֵד כָּךְ נִפְרָעִין מִן הַנֶּעֱבָד, וְיֵשׁ לְהָבִין טַעַם הָרִאשׁוֹן הֲלוֹא אֵין בְּשַׂר הַמֵּת מַרְגִּישׁ בָּאִיזְמֵל, וְנִרְאֶה דְּהִנֵּה כׇּל מַכָּה שֶׁהָיָ' בְּמִצְרָיִם הָיְתָה שֶׁל אַרְבַּע אוֹ חָמֵשׁ מַכּוֹת כמ\"ש וְשִׁלַּח בָּם חֲרוֹן אַפּוֹ עֶבְרָה וָזַעַם וְצָרָה מִשְׁלַחַת מַלְאֲכֵי רָעִים, וע\"כ בַּמִּדְרָשׁ שֶׁהָיָ' הַדָּבָר מְשׁוּלָּח עִם כׇּל מַכֶּה וּמַכֶּה, וְהִנֵּה גּוּפוֹ שֶׁל יַעֲקֹב הָיָ' בּוֹ קְדוּשָּׁה עֶלְיוֹנָה מְאֹד, וּבַמִּדְרָשׁ שֶׁצִּוָּה לְבָנָיו עַל נְשִׂיאַת הַמִּטָּה אָמַר לָהֶם תְּנוּ דַעְתְּכֶם שֶׁלֹא יִגַּע עָרֵל בְּמִטָּתִי שֶׁלֹא לְסַלֵּק אֶת הַשְּׁכִינָה מֵעָלַי וכו', הֲרֵי שֶׁגַּם גּוּפוֹ לְאַחַר פְּטִירָתוֹ הָיָ' מֵעָוֹן לַשְּׁכִינָה, א\"כ אִם הָיָ' הַכִּנִּים מְרַחֲשׁוֹת בְּתוֹךְ גּוּפוֹ הָיָ' כְּמוֹ טוּמְאָה בַּמִּקְדָּשׁ:",
+      "rashei_tevos": [
+        {
+          "char_start": 90,
+          "char_end": 93,
+          "abbr": "ד\"א",
+          "expanded_he": "דבר אחר"
+        },
+        {
+          "char_start": 106,
+          "char_end": 111,
+          "abbr": "יעק\"א",
+          "expanded_he": "יעקב אבינו"
+        },
+        {
+          "char_start": 142,
+          "char_end": 145,
+          "abbr": "ע\"ז",
+          "expanded_he": "עבודה זרה"
+        },
+        {
+          "char_start": 295,
+          "char_end": 299,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 350,
+          "char_end": 354,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 528,
+          "char_end": 532,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 576,
+          "char_end": 579,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        }
+      ],
+      "step_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה",
+      "glosses_he": [
+        {
+          "char_start": 232,
+          "char_end": 238,
+          "phrase_he": "באיזמל",
+          "gloss_he": "בסכין חדה, לביטוי חוסר תחושה בבשר מת"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 392,
+            "step_he": "קושיא על טעם הכינים לאור שאין בשר המת מרגיש באיזמל"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 393,
+            "raw_end": 630,
+            "step_he": "יישוב שקדושת גוף יעקב כמעון לשכינה מונעת טומאת כינים"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 16,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 88,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 146,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 186,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 300,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 348,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 391,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 443,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 541,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 16,
+          "char_end": 22,
+          "original_he": "תקברנו",
+          "suggested_he": "תקברני",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו לעומת לשון המדרש",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "תִּקְבְּרֵנִי"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 14:11",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויש לומר שזה עצמו ענין טעם השני שזה שנפרעין מן הנעבד אף שאינו בעל בחירה כמו עצים ואבנים, נמי משום הכי הוא, משום שנאחז בו טומאת ע\"ז וע\"כ אסור בהנאה כלשון הכתוב שקץ תשקצנו ותעב תתעבנו כי חרם הוא, וע\"כ זה שנפרעין מן הנעבד הוא לכלות כחות הטומאה, וזהו שחשש לגופו הקדוש שלא יהי' טומאה במקדש:",
+      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּה עַצְמוֹ עִנְיָן טַעַם הַשֵּׁנִי שֶׁזֶּה שֶׁנִּפְרָעִין מִן הַנֶּעֱבָד אַף שֶׁאֵינוֹ בַּעַל בְּחִירָה כְּמוֹ עֵצִים וַאֲבָנִים, נָמֵי מִשּׁוּם הָכִי הוּא, מִשּׁוּם שֶׁנֶּאֱחַז בּוֹ טוּמְאַת ע\"ז וע\"כ אָסוּר בַּהֲנָאָה כִּלְשׁוֹן הַכָּתוּב שַׁקֵּץ תְּשַׁקְּצֶנּוּ וְתַעֵב תְּתַעֲבֶנּוּ כִּי חֵרֶם הוּא, וע\"כ זֶה שֶׁנִּפְרָעִין מִן הַנֶּעֱבָד הוּא לְכַלּוֹת כֹּחוֹת הַטּוּמְאָה, וְזֶהוּ שֶׁחָשַׁשׁ לְגוּפוֹ הַקָּדוֹשׁ שֶׁלֹא יִהְיֶ' טוּמְאָה בַּמִּקְדָּשׁ:",
+      "rashei_tevos": [
+        {
+          "char_start": 127,
+          "char_end": 130,
+          "abbr": "ע\"ז",
+          "expanded_he": "עבודה זרה"
+        },
+        {
+          "char_start": 131,
+          "char_end": 135,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 194,
+          "char_end": 198,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
+      "step_he": "קישור טעם עבודה זרה לפירעון מן הנעבד משום אחיזת הטומאה",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 14:12",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "מסודר בדפוסו של ר׳ חנוך העניך פאָלמאַן, בּפּיעטרקוֹב.",
+      "source_nikud": "מְסוּדָּר בִּדְפוּסוֹ שֶׁל ר׳ חֲנוֹךְ הֶענִיךְ פאָלמאַן, בְּפִּיעטְרְקוֹב.",
+      "rashei_tevos": [
+        {
+          "char_start": 16,
+          "char_end": 18,
+          "abbr": "ר׳",
+          "expanded_he": "רבי"
+        }
+      ],
+      "step_he": "שורת סיום וציון מקום הדפוס של הספר בפיעטרקוב"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5684-02-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 54,
+        "exact_text": "אל נא תקברנו במצרים, בשבילך אמרתי אמותה הפעם, יש"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ו:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 96:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
+      "canonical_excerpt_he": "...אַל נָא תִקְבְּרֵנִי בְּמִצְרָיִם, בִּשְׁבִילְךָ יָרַדְתִּי לְמִצְרַיִם, בִּשְׁבִילְךָ אָמַרְתִּי (בראשית מו, ל): אָמוּתָה הַפָּעַם. (בראשית מז, כט): וְעָשִׂיתָ עִמָּדִי חֶסֶד וֶאֱמֶת, וְכִי יֵשׁ חֶסֶד שֶׁל שֶׁקֶר שֶׁהוּא אוֹמֵר חֶסֶד וֶאֱמֶת, לָמָּה כֵן, מָשָׁל הֶדְיוֹט אוֹמֵר מִית בְּרֵיהּ דְּרַחֲמָךְ טְעוֹן, מִית רַחֲמָךְ פְּרוֹק. אָמַר לוֹ אִם תַּעֲשֶׂה לִי חֶסֶד לְאַחַר מִיתָתִי הוּא חֶסֶד שֶׁל אֱמֶת....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.87,
+        "audit_id": "aud-cit-vayechi-5684-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8468,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7905,
+            "relevance": 0.796,
+            "topic_alignment": 0.8566,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayechi-5684-02-s01-04",
+          "sefaria_ref": "Genesis 46:30",
+          "display_he": "בראשית מ״ו:ל׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          3,
+          134
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "angle_id": "ang-0a7d6375",
+      "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5684-02-s01-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 50,
+        "exact_text": "אמותה הפעם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ו:ל׳",
+      "sefaria_ref": "Genesis 46:30",
+      "sefaria_url": "https://www.sefaria.org/Genesis_46.30",
+      "canonical_excerpt_he": "וַיֹּ֧אמֶר יִשְׂרָאֵ֛ל אֶל־יוֹסֵ֖ף אָמ֣וּתָה הַפָּ֑עַם אַחֲרֵי֙ רְאוֹתִ֣י אֶת־פָּנֶ֔יךָ כִּ֥י עוֹדְךָ֖ חָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7659,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 578,
+          "char_end": 609,
+          "exact_text": "הפעם אחרי ראותי את פניך כי עודך",
+          "quote_spans": [
+            [
+              45,
+              102
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5684-02-02",
+          "sefaria_ref": "Bereshit Rabbah 96:5",
+          "display_he": "בראשית רבה צ״ו:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          35,
+          54
+        ]
+      ],
+      "angle_id": "ang-d85f2b9a",
+      "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5684-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 140,
+        "char_end": 153,
+        "exact_text": "ויבא יעקב שלם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ג:י״ח",
+      "sefaria_ref": "Genesis 33:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_33.18",
+      "canonical_excerpt_he": "וַיָּבֹא֩ יַעֲקֹ֨ב שָׁלֵ֜ם עִ֣יר שְׁכֶ֗ם אֲשֶׁר֙ בְּאֶ֣רֶץ כְּנַ֔עַן בְּבֹא֖וֹ מִפַּדַּ֣ן אֲרָ֑ם וַיִּ֖חַן אֶת־פְּנֵ֥י הָעִֽיר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          26
+        ]
+      ],
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5684-02-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 342,
+        "char_end": 368,
+        "exact_text": "מרכבה לצדיק חי עלמין העמיד"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "תיקוני זוהר ד׳:ז׳",
+      "sefaria_ref": "Tikkunei Zohar 4:7",
+      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
+      "canonical_excerpt_he": "...כְּנָפַיִם יַגֵּיד דָּבָר (קהלת י כ), דָּא צְלוֹתָא, דְמָטֵי לָהּ עַד צַדִּיק חַי עָלְמִין, כְּלִיל חַ\"י בִּרְכָאָן, דְּאִתְּמַר בְּהוֹן (משלי י ו) וּבְרָכוֹת לְרֹאשׁ צַדִּיק, חַי הָעוֹלָמִים, וּצְלוֹתָא אִיהוּ דִבּוּר דִּרְכִיבַת עֲלֵיהּ, וְאִיהוּ מֶרְכָּבָה לְגַבָּהּ בְּיוֹמִין דְּחוֹל, וְדָא שְׁכִינְתָּא וְדָא אדנ\"י, קוֹל רָכִיב בְּפוּמוֹי דָא יהו\"ה, וְרָזָא דְּדִבּוּר (תהלים נא יז) אדנ\"י שְׂפָתַי תִּפְתָּח וְגוֹמֵר, וְאִיהוּ מֶרְכָּבָה לְתַרְוַיְיהוּ כְּגַוְונָא דָא יאהדונה\"י, וְהָכִי סְלִיק מַלְאָ\"ךְ כְּחוּשְׁבַּן תְּרֵין שְׁמָהָן כַּחֲדָא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6783,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.64,
+            "relevance": 1.0,
+            "topic_alignment": 0.7392,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tikkunei Zohar - Vocalized",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "quote_spans": [
+        [
+          73,
+          93
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5684-02-s01-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 428,
+        "char_end": 484,
+        "exact_text": "מי מורידן למצרים יוסף מי זנן ומכלכלם יוסף אף הים לא נקרע"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 84:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "canonical_excerpt_he": "...ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל לָבָן שַׁלְחֵנִי וְאֵלְכָה. מִי מוֹרִידָן לְמִצְרַיִם, יוֹסֵף. מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, הֲדָא הוּא דִכְתִיב (תהלים עז, יז): רָאוּךָ מַיִם אֱלֹהִים רָאוּךָ מַיִם יָחִילוּ, (חבקוק ג, י): נָתַן תְּהוֹם קוֹלוֹ, (תהלים שם, טז): גָּאַלְתָּ בִּזְרוֹעַ עַמֶּךָ בְּנֵי יַעֲקֹב וְיוֹסֵף, אָמַר רַבִּי יוּדָן בְּרַבִּי שִׁמְעוֹן אַף הַיַּרְדֵּן לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7305,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5736,
+            "relevance": 0.8476,
+            "topic_alignment": 0.6874,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          61,
+          140
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 16,
+        "char_end": 88,
+        "exact_text": "תקברנו במצרים למה שסופה של ארץ מצרים ללקות בכינים ויהי' מרחשות בתוך גופי"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ילקוט שמעוני על התורה קנ״ו:א׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 156:1",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_156.1",
+      "canonical_excerpt_he": "...חֶסֶד אַחֲרֵי מוֹתִי הוּא חֶסֶד שֶׁל אֱמֶת. אַל נָא תִקְבְּרֵנִי בְּמִצְרָיִם. לָמָּה, שֶׁסּוֹפָהּ שֶׁל אֶרֶץ מִצְרַיִם לִלְקוֹת בְּכִנִּים וְיִהְיוּ מְרַחֲשׁוֹת תַּחַת גּוּפִי. דָּבָר אַחֵר, שֶׁלֹּא יַעֲשׂוּנִי עֲבוֹדָה זָרָה, שֶׁכְּשֵׁם שֶׁנִּפְרָעִין מֵעוֹבְדֵי אֱלִילִים כָּךְ נִפְרָעִין מִמֶּנָּהּ שֶׁנֶּאֱמַר (שמות יב, יב) \"וּבְכָל אֱלֹהֵי מִצְרַיִם אֶעֱשֶׂה שְׁפָטִים\"....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8553,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7768,
+            "relevance": 0.8153,
+            "topic_alignment": 0.9997,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5684-02-s02-01",
+          "sefaria_ref": "Exodus 12:12",
+          "display_he": "שמות י״ב:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          55,
+          179
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "angle_id": "ang-de653b7b",
+      "angle_label_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5684-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 43,
+        "char_end": 52,
+        "exact_text": "ארץ מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות י״ב:י״ב",
+      "sefaria_ref": "Exodus 12:12",
+      "sefaria_url": "https://www.sefaria.org/Exodus_12.12",
+      "canonical_excerpt_he": "וְעָבַרְתִּ֣י בְאֶֽרֶץ־מִצְרַ֘יִם֮ בַּלַּ֣יְלָה הַזֶּה֒ וְהִכֵּיתִ֤י כׇל־בְּכוֹר֙ בְּאֶ֣רֶץ מִצְרַ֔יִם מֵאָדָ֖ם וְעַד־בְּהֵמָ֑ה וּבְכׇל־אֱלֹהֵ֥י מִצְרַ֛יִם אֶֽעֱשֶׂ֥ה שְׁפָטִ֖ים אֲנִ֥י יְהֹוָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayechi-5684-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7914,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5684-02-04",
+          "sefaria_ref": "Yalkut Shimoni on Torah 156:1",
+          "display_he": "ילקוט שמעוני על התורה קנ״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          14,
+          34
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 146,
+        "char_end": 186,
+        "exact_text": "שכשם שנפרעין מן העובד כך נפרעין מן הנעבד"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה צ״ו:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 96:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
+      "canonical_excerpt_he": "...יִקָּבֵר בְּמִצְרַיִם, שֶׁלֹא יַעֲשׂוּ אוֹתוֹ עֲבוֹדַת כּוֹכָבִים, שֶׁכְּשֵׁם שֶׁנִּפְרָעִין מִן הָעוֹבֵד כָּךְ נִפְרָעִין מִן הַנֶּעֱבָד, דִּכְתִיב (שמות יב, יב): וּבְכָל אֱלֹהֵי מִצְרַיִם אֶעֱשֶׂה שְׁפָטִים, וְכֵן אַתָּה מוֹצֵא בְּדָנִיֵּאל, כֵּיוָן שֶׁפָּתַר אֶת חֲלוֹמוֹ שֶׁל נְבוּכַדְנֶצַּר מַה כְּתִיב (דניאל ב, מו): בֵּאדַיִן מַלְכָּא נְבוּכַדְנֶצַּר נְפַל עַל אַפּוֹהִי וּלְדָנִיֵּאל סְגִד וּמִנְחָה וְנִיחֹחִין אֲמַר לְנַסָּכָא לֵהּ, אֲבָל דָּנִיֵּאל לֹא קִבֵּל, לָמָּה, שֶׁכְּשֵׁם שֶׁנִּפְרָעִים מֵעוֹבְדֵי עֲבוֹדַת כּוֹכָבִים כָּךְ נִפְרָעִים...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9382,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.8894,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          70,
+          140
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 240,
+        "char_end": 294,
+        "exact_text": "ונראה דהנה כל מכה שהי' במצרים היתה של ארבע או חמש מכות"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עקידת יצחק מ״ז:א׳:ד׳",
+      "sefaria_ref": "Akeidat Yitzchak 47:1:4",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_47.1.4",
+      "canonical_excerpt_he": "...כשאמרו (מכלתא בשלח פ\"ו) שכל מכה ומכה שהביא הקב\"ה על המצריים במצרים היתה של ארבע או חמש מכות. כי הם חשבו הכחות הנמצאות מהמכה כמספר הפשוטים הנמצאים במורכב אלא שרבי עקיבא חשב הצורה ההווה מחבורם יחד לענין חמישי כמו שביארנו בפ' השירה שער מ': גם נמצא להם זה מבואר בעניני ההשגחה האלהית בדבר מהדברים או בדברים רבים הכל כפי הכח הפרטי או רוב הכחות הנמצאות במושגחים אמרו במס' (תענית דף ט'.) אמר רבי יוחנן מטר בשביל יחיד פרנסה בשביל רבים מטר בשביל יחיד דכתיב (דברים כ״ח:י״ב) יפתח י\"י לך את אוצרו הטוב את השמים לתת מטר ארצך פרנסה בשביל רבים דכתיב (שמות ט״ז:ד׳) הנני ממטיר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8382,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8412,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          63,
+          94
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858"
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 300,
+        "char_end": 348,
+        "exact_text": "ושלח בם חרון אפו עברה וזעם וצרה משלחת מלאכי רעים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים ע״ח:מ״ט",
+      "sefaria_ref": "Psalms 78:49",
+      "sefaria_url": "https://www.sefaria.org/Psalms_78.49",
+      "canonical_excerpt_he": "יְשַׁלַּח־בָּ֨ם ׀ חֲר֬וֹן אַפּ֗וֹ עֶבְרָ֣ה וָזַ֣עַם וְצָרָ֑ה מִ֝שְׁלַ֗חַת מַלְאֲכֵ֥י רָעִֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9027,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8961,
+            "relevance": 0.9121,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-5edc8eef",
+      "angle_label_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה"
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 443,
+        "char_end": 541,
+        "exact_text": "שצוה לבניו על נשיאת המטה אמר להם תנו דעתכם שלא יגע ערל במטתי שלא לסלק את השכינה מעלי וכו', הרי שגם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה ק׳",
+      "sefaria_ref": "Bereshit Rabbah 100",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "canonical_excerpt_he": "...כד, טז): וְנֹקֵב שֵׁם ה' מוֹת יוּמָת וגו', הַשְּׁלִישִׁי עַל נְשִׂיאַת הַמִּטָּה, אָמַר לָהֶם תְּנוּ דַעְתְּכֶם שֶׁלֹא יִגַּע עָרֵל [אחד] בְּמִטָּתִי, שֶׁלֹא לְסַלֵּק אֶת הַשְּׁכִינָה מֵעָלַי, אֶלָּא כַּסֵּדֶר הַזֶּה עֲשׂוּ לִי, שְׂאוּ אוֹתִי שְׁלשָׁה מִן הַצָּפוֹן וּשְׁלשָׁה מִן הַדָּרוֹם שְׁלשָׁה מִן הַמִּזְרָח שְׁלשָׁה מִן הַמַּעֲרָב, כְּשֵׁם שֶׁאַתֶּם עוֹשִׂין לִי כָּךְ אַתֶּם עֲתִידִין לְהֵעָשׂוֹת אַרְבָּעָה דְּגָלִים בַּמִּדְבָּר וְהַשְּׁכִינָה בָּאֶמְצַע....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8161,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7122,
+            "relevance": 0.8866,
+            "topic_alignment": 0.8272,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          60,
+          194
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayechi-5684-02-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 159,
+        "char_end": 192,
+        "exact_text": "שקץ תשקצנו ותעב תתעבנו כי חרם הוא"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ז׳:כ״ו",
+      "sefaria_ref": "Deuteronomy 7:26",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_7.26",
+      "canonical_excerpt_he": "וְלֹא־תָבִ֤יא תֽוֹעֵבָה֙ אֶל־בֵּיתֶ֔ךָ וְהָיִ֥יתָ חֵ֖רֶם כָּמֹ֑הוּ שַׁקֵּ֧ץ ׀ תְּשַׁקְּצֶ֛נּוּ וְתַעֵ֥ב ׀ תְּֽתַעֲבֶ֖נּוּ כִּי־חֵ֥רֶם הֽוּא׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5684-02-11",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          67,
+          139
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayechi-5684-02-01",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "שם נעבד על האדם",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "רבי משה טייטלבוים מאוהל",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ישמח משה, ויחי כ״ו:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayechi 26:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayechi_26.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...ואנא אמינא ראיה ממקום אחר דחל שם נעבד על האדם, דהא השביע יעקב ליוסף שישאהו לארץ כנען (בראשית מז כט-לא), ומבואר בילקוט (ילקו\"ש רמז) על הפסוק (בראשית מז ל) ונשאתני ממצרים, וז\"ל: אמר יעקב שלא יעשוני עבודה זרה, שכשם שנפרעין מן עובדים כך נפרעין מן הנעבדים, עד כאן. הרי מבואר דעת הילקוט דבלא זה לא הוי חש אם יעשהו עבודת אלילים, דהא הוא אינו מכשילם, רק הם מכשילים את עצמם. וגם הלא בלא זה הם עובדי עבודה זרה לבקר וצאן, רק דחש על נפשו שלא יהיה נעבד, וזה ברור בדעת הילקוט. ואם כן שמע מינה דחל שם נעבד על אדם, אך הא איתא טעם אחר, משום דאין מתי חוץ לארץ חיים אלא בצער גלגול מחילות, כמו שדרשו רז\"ל (כתובות דף קי\"ח ע\"ב), וכמ\"ש רש\"י בפרשת ויחי (בראשית מז כט, ד\"ה אל), אך אם נדחה טעם זה, מוכרח כטעם הראשון....",
+      "relationship_type": "halachic_bridge",
+      "footnote_he": "בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5684-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "ישמח משה מביא ראיה מדברי יעקב ליוסף כי חל שם נעבד על האדם באיסור עבודה זרה."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayechi_26.1",
+      "shared_anchors": [
+        "Yalkut Shimoni on Torah 156:1"
+      ],
+      "one_line_note_he": "בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו"
+    },
+    {
+      "parallel_id": "par-vayechi-5684-02-02",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "תקברנו במצרים למה שסופה של ארץ מצרים",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, ויחי תרע\"ה",
+      "sefaria_ref": "Shem MiShmuel, Vayechi 5:7",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "והנה אמרו ז\"ל יעקב אבינו לא מת והקשו וכי בכדי חנטו חנטייא וספדו ספדייא א\"ל מקרא אני דורש וכו', ומ\"מ צריך להבין שהקושיא במקומה עומדת, ועוד למה לא הקשו יותר שהרי מפורש שנקבר במערת המכפלה, ואם לא מת ונשאר בחיים לא שייך קבורה, ונראה דהנה במדרש ושכבתי עם אבותי אמר הקב\"ה אתה שוכב ואין אתה מת, ובילקוט הגירסא אתה נטמן ואין אתה מת, ונראה הפי' עפ\"י מ\"ש האריז\"ל ענין מיתה וקבורה כדי שחלקי הרע שנשתאבו בגוף האדם מחטא אדה\"ר יתעכלו בעפר ויעמוד לתחי' נקי בלי שום פסולת, עכ\"ד, וכברש\"י תהלים ע\"ח בפסוק ויזכור כי בשר המה רוח הולך ולא ישוב, כי בשר המה ויצה\"ר טמון בלבם והוא רוח הולך כשימותו ולא ישוב אותו רוח בהם לעוה\"ב כשיחיו אין יצה\"ר שולט בהם עכ\"ד, וע\"כ יעק\"א ע\"ה שהי' נקי בלי שום פסולת ולא הי' נמצא בו שום חלק רע כלל, אין בו ענין למיתה וקבורה כלל, והקבורה הי' רק הטמנה להגוף אחר שהנפש עלה...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בשם משמואל ויחי תרע״ה מבואר שגופו של יעקב היה נקי מפסולת ולכן קבורתו הייתה הטמנה בלבד ולא עיכול רע.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5684-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שם משמואל מבאר כי הקבורה מעכלת פסולת מחטא אדם הראשון ויעקב היה נקי מכל פסולת."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "shared_anchors": [
+        "Yalkut Shimoni on Torah 156:1"
+      ],
+      "guiding_question_he": "כיצד מסביר שם משמואל ויחי תרע״ה את מהות הקבורה של יעקב למרות טהרת גופו?",
+      "target_maamar_id": "vayechi-5675-01"
+    }
+  ],
+  "theme_memberships": []
+}

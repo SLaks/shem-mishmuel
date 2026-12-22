@@ -1,0 +1,802 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5683-01",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 1,
+  "year": {
+    "hebrew": "תרפ\"ג",
+    "numeric": 5683,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרפ\"ג"
+  },
+  "title": {
+    "header_he": "הגלות כפיזור הדעות ותחבולת העבדות לאיחוד השבטים תחת יוסף",
+    "subtitle_he": "קבלת עול צדיק ועול תורה כהצלה מכוח הפירוד של הגלות",
+    "dibur_hamatchil_he": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים, ובמדרש"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 13",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.13",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 13",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 1
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר שמהות הגלות היא פיזור הלבבות והדעות, ולכן ביקש יוסף לשעבד את בנימין והאחים הציעו להיות לו לעבדים כדי ליצור ביטול ואחדות שהגלות לא תשלוט בהם.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית נ׳:י״ח",
+      "sefaria_ref": "Genesis 50:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_50.18",
+      "focus_quote_he": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד יכלו האחים עדיין לחשוד שיוסף באמת רצה שבנימין יהיה לו לעבד?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "הנכנע והטפל לזולתו כעבד לאדונו אינו בעל מהות נפרדת ולכן אין כוח הפיזור של הגלות יכול להפרידו מן השורש.",
+      "intellectual_roots": [
+        "תורת מהר\"ל",
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "לקבל על עצמו עול תורה ועבדות השם בהתמדה כדי לפנות את הלב מהשפעת הגלות ומחשבות לא טהורות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:1",
+      "discourse_role": "year_header",
+      "resolves_kushya_ids": [],
+      "source_raw": "שנת תרפ\"ג.",
+      "source_nikud": "שְׁנַת תרפ\"ג.",
+      "rashei_tevos": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:2",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים, ובמדרש אמרו לי' חד בעית לך לעבדא הא כולנו לך לעבדין, וזה תימה גדולה לומר שעדיין היו סבורין שבאמת רצה שבנימין יהי' לו לעבד, ונראה דהנה במדרש פרשה מ\"ד ידוע תדע כי גר יהי' זרעך ידוע שאני מפזרן תדע שאני מכנסן, והיינו שזה יסוד הגלות כמ\"ש מהר\"ל כי בלעדי זה שישראל מפוזרים ברוחם ובדעותיהם לא הי' נחשב גלות כלל, ויש לומר שזה עצמו הענין שחשבו שמה שלא הי' מקרבן הוא פרי הגלות ושוב יש לחוש שלא יתעורר השנאה לשוב להם את כל הרעה שגמלו אותו, והנה במדרש א\"ר תנחומא הוא לא נתכוין אלא לשם שמים אמר לשעבר אבא מושיב אותי למעלה מיהודה שהוא מלך ולמעלה מראובן שהוא בכור ועכשיו אינו בדין שאשב למעלה מהם והם לא אמרו כן אלא לו ישטמנו יוסף, ויש לומר שסברת יוסף הוא ג\"כ פרי הגלות, דבאם הי' כאיש אחד בלב אחד אין חילוק בסדר הישיבה כמו שאין חילוק באדם עצמו לומר שמכבד אבר זה מזה, אך באשר כל איש הוא נפרד לעצמו שייך לומר חילוק כבוד זה מזה בסדר הישיבה, אך יש לומר שכל זה באנשים שכל אחד יש בו מהותו בפני עצמו אלא שהאהבה שביניהם עשאן כולם כאיש אחד י\"ל שפרי הגלות לעשותן מפוזרים כל איש לפי מהותו, אבל מי שבאמת הוא נכנע וטפל לזולתו כמו עבד לאדונו וכל מה שקנה עבד קנה רבו ואין לו מהות בפני עצמו אין שייך לומר שפרי הגלות לעשותו מפוזר ומופרד מאדונו:",
+      "source_nikud": "וַיֵּלְכוּ גַּם אֶחָיו וַיִּפְּלוּ לְפָנָיו וַיֹּאמְרוּ הִנֶּנּוּ לְךָ לַעֲבָדִים, וּבַמִּדְרָשׁ אָמְרוּ לֵי' חַד בְּעֵית לָךְ לְעַבְדָא הָא כּוּלָּנוּ לָךְ לַעֲבָדִין, וְזֶה תֵּימַהּ גְּדוֹלָה לוֹמַר שֶׁעֲדַיִין הָיוּ סְבוּרִין שֶׁבֶּאֱמֶת רָצָה שֶׁבִּנְיָמִין יִהְיֶ' לוֹ לְעֶבֶד, וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ פָּרָשָׁה מ\"ד יָדוֹעַ תֵּדַע כִּי גֵר יִהְיֶ' זַרְעֲךָ יָדוֹעַ שֶׁאֲנִי מְפַזְּרָן תֵּדַע שֶׁאֲנִי מְכַנְּסָן, וְהַיְינוּ שֶׁזֶּה יְסוֹד הַגָּלוּת כמ\"ש מהר\"ל כִּי בִּלְעֲדֵי זֶה שֶׁיִּשְׂרָאֵל מְפוּזָּרִים בְּרוּחָם וּבְדֵעוֹתֵיהֶם לֹא הָיָ' נֶחְשָׁב גָּלוּת כְּלָל, וְיֵשׁ לוֹמַר שֶׁזֶּה עַצְמוֹ הָעִנְיָן שֶׁחָשְׁבוּ שְׁמָהּ שֶׁלֹּא הָיָ' מְקָרְבָן הוּא פְּרִי הַגָּלוּת וְשׁוּב יֵשׁ לָחוֹשׁ שֶׁלֹּא יִתְעוֹרֵר הַשִּׂנְאָה לָשׁוּב לָהֶם אֵת כׇּל הָרָעָה שֶׁגָּמְלוּ אוֹתוֹ, וְהִנֵּה בַּמִּדְרָשׁ א\"ר תַּנְחוּמָא הוּא לֹא נִתְכַּוֵּין אֶלָּא לְשֵׁם שָׁמַיִם אָמַר לְשֶׁעָבַר אַבָּא מוֹשִׁיב אוֹתִי לְמַעְלָה מִיהוּדָה שֶׁהוּא מֶלֶךְ וּלְמַעְלָה מֵרְאוּבֵן שֶׁהוּא בְּכוֹר וְעַכְשָׁיו אֵינוֹ בְּדִין שֶׁאֵשֵׁב לְמַעְלָה מֵהֶם וְהֵם לֹא אָמְרוּ כֵּן אֶלָּא לוּ יִשְׂטְמֵנוּ יוֹסֵף, וְיֵשׁ לוֹמַר שֶׁסְּבָרַת יוֹסֵף הוּא ג\"כ פְּרִי הַגָּלוּת, דִּבְאִם הָיָ' כְּאִישׁ אֶחָד בְּלֵב אֶחָד אֵין חִילּוּק בְּסֵדֶר הַיְּשִׁיבָה כְּמוֹ שֶׁאֵין חִילּוּק בְּאָדָם עַצְמוֹ לוֹמַר שֶׁמְּכַבֵּד אֵבֶר זֶה מִזֶּה, אַךְ בְּאֲשֶׁר כׇּל אִישׁ הוּא נִפְרָד לְעַצְמוֹ שַׁיָּיךְ לוֹמַר חִילּוּק כָּבוֹד זֶה מִזֶּה בְּסֵדֶר הַיְּשִׁיבָה, אַךְ יֵשׁ לוֹמַר שֶׁכׇּל זֶה בַּאֲנָשִׁים שֶׁכׇּל אֶחָד יֵשׁ בּוֹ מַהוּתוֹ בִּפְנֵי עַצְמוֹ אֶלָּא שֶׁהָאַהֲבָה שֶׁבֵּינֵיהֶם עֲשָׂאָן כּוּלָּם כְּאִישׁ אֶחָד י\"ל שֶׁפְּרִי הַגָּלוּת לַעֲשׂוֹתָן מְפוּזָּרִים כׇּל אִישׁ לְפִי מַהוּתוֹ, אֲבָל מִי שֶׁבֶּאֱמֶת הוּא נִכְנָע וְטָפֵל לְזוּלָתוֹ כְּמוֹ עֶבֶד לַאֲדוֹנוֹ וְכׇל מַה שֶׁקָּנָה עֶבֶד קָנָה רַבּוֹ וְאֵין לוֹ מַהוּת בִּפְנֵי עַצְמוֹ אֵין שַׁיָּיךְ לוֹמַר שֶׁפְּרִי הַגָּלוּת לַעֲשׂוֹתוֹ מְפוּזָּר וּמוּפְרָד מֵאֲדוֹנוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 277,
+          "char_end": 281,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 282,
+          "char_end": 287,
+          "abbr": "מהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 488,
+          "char_end": 491,
+          "abbr": "א\"ר",
+          "expanded_he": "אמר רבי"
+        },
+        {
+          "char_start": 688,
+          "char_end": 691,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 963,
+          "char_end": 966,
+          "abbr": "י\"ל",
+          "expanded_he": "יש לומר"
+        }
+      ],
+      "step_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+      "glosses_he": [
+        {
+          "char_start": 65,
+          "char_end": 81,
+          "phrase_he": "חד בעית לך לעבדא",
+          "gloss_he": "אחד ביקשת לך לעבד, כוונתם לבנימין"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 476,
+            "step_he": "התמיהה על דברי האחים והגדרת מהות הגלות כפיזור ברוח ובדעה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 477,
+            "raw_end": 1159,
+            "step_he": "ביאור סברת יוסף בסדר הישיבה לעומת ביטול גמור של עבד"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 475,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 530,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 624,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:3",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי האמור יש לומר בענין יוסף בתחבולת הגביע, דהנה התוודעת יוסף לאחיו הי' פועל דמיוני על העתיד קיבוץ גליות והתאחדות ישראל שלכן מפטירין ביחזקאל בלקיחת שני העצים וכבמדרשות, אך באשר כבר התחיל הגלות בירידת יוסף למצרים ושלט פרי הגלות לעשותן מפוזרים גם בדעתם בלתי התאחדות, ע\"כ לא הי' אפשר ליוסף להתוודע להם, כי הי' זה פועל דמיוני על העתיד ג\"כ בלתי היותם כאיש אחד בלב אחד, ע\"כ הי' עצת יוסף לקחת את בנימין לעבד לו, וצדיק הדור הוא ככל הדור ועוד שגם הם קבלו על עצמם להיות כולם עבדים ונכנעים וטפלים אליו, אשר כח הגלות לא יפרדם ממנו כנ\"ל, ומתוך כך יהי' התוודעו להם, וזה יהי' פועל דמיוני על העתיד שיהיו כולם כאיש אחד בלב אחד:",
+      "source_nikud": "וּלְפִי הָאָמוּר יֵשׁ לוֹמַר בְּעִנְיַן יוֹסֵף בְּתַחְבּוּלַת הַגָּבִיעַ, דְּהִנֵּה הִתְוַודַּעַתְּ יוֹסֵף לְאֶחָיו הָיָ' פּוֹעַל דִּמְיוֹנִי עַל הֶעָתִיד קִיבּוּץ גָּלֻיּוֹת וְהִתְאַחֲדוּת יִשְׂרָאֵל שֶׁלָּכֵן מַפְטִירִין בִּיחֶזְקֵאל בִּלְקִיחַת שְׁנֵי הָעֵצִים וּכְבַמִּדְרָשׁוֹת, אַךְ בְּאֲשֶׁר כְּבָר הִתְחִיל הַגָּלוּת בִּירִידַת יוֹסֵף לְמִצְרַיִם וְשָׁלַט פְּרִי הַגָּלוּת לַעֲשׂוֹתָן מְפוּזָּרִים גַּם בְּדַעְתָּם בִּלְתִּי הִתְאַחֲדוּת, ע\"כ לֹא הָיָ' אֶפְשָׁר לְיוֹסֵף לְהִתְוַודֵּעַ לָהֶם, כִּי הָיָ' זֶה פּוֹעַל דִּמְיוֹנִי עַל הֶעָתִיד ג\"כ בִּלְתִּי הֱיוֹתָם כְּאִישׁ אֶחָד בְּלֵב אֶחָד, ע\"כ הָיָ' עֲצַת יוֹסֵף לָקַחַת אֶת בִּנְיָמִין לְעֶבֶד לוֹ, וְצַדִּיק הַדּוֹר הוּא כְּכׇל הַדּוֹר וְעוֹד שֶׁגַּם הֵם קִבְּלוּ עַל עַצְמָם לִהְיוֹת כּוּלָּם עֲבָדִים וְנִכְנָעִים וּטְפָלִים אֵלָיו, אֲשֶׁר כֹּחַ הַגָּלוּת לֹא יְפָרְדֵם מִמֶּנּוּ כנ\"ל, וּמִתּוֹךְ כָּךְ יִהְיֶ' הִתְוַודְּעוּ לָהֶם, וְזֶה יִהְיֶ' פּוֹעַל דִּמְיוֹנִי עַל הֶעָתִיד שֶׁיִּהְיוּ כּוּלָּם כְּאִישׁ אֶחָד בְּלֵב אֶחָד:",
+      "rashei_tevos": [
+        {
+          "char_start": 266,
+          "char_end": 269,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 332,
+          "char_end": 335,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 365,
+          "char_end": 368,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 520,
+          "char_end": 524,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "ביאור התוודעות יוסף ותחבולת הגביע כפעולה לאיחוד השבטים לפני הגלות",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 169,
+            "step_he": "התוודעות יוסף לאחיו כפועל דמיוני לעתיד קיבוץ גלויות"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 170,
+            "raw_end": 611,
+            "step_he": "הצורך בלקיחת בנימין לעבד כדי לחבר את כולם יחד"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 168,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 50,
+          "char_end": 57,
+          "original_he": "התוודעת",
+          "suggested_he": "התוודעות",
+          "kind": "missing_or_extra_letter",
+          "note_he": "חסרה אות ויו בסיומת השם התוודעות",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "הִתְוַודְּעוּת"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:4",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ומעתה יש לפרש מאמר השבטים אחר שהרגישו שפרי הגלות עושה אותם בלתי מתאחדים השכילו שטוב להם להיותם עבדים ליוסף כדי שלא ישלוט עליהם כח הגלות כ\"כ כעצת יוסף בראשונה, וכענין שבמדרש באליעזר עבד אברהם שהכתוב קראו עבד משכיל ומהו השכלתו שאמר כבר קללתו של אותו האיש בידו מוטב לו להשתעבד בבית זה ולא בבית אחר, דוגמא זו הי' השכלתן של שבטים שאמרו מוטב שיהיו נחשבים עבדים ליוסף ולא להיות עבדים למצרים שיהי' נסתם עיניהם ולבם של ישראל מצרת השיעבוד שהרגישו בפטירת יעקב אע\"ה ושבשביל זה יוסף לא קרבן:",
+      "source_nikud": "וּמֵעַתָּה יֵשׁ לְפָרֵשׁ מַאֲמַר הַשְּׁבָטִים אַחַר שֶׁהִרְגִּישׁוּ שֶׁפְּרִי הַגָּלוּת עוֹשֶׂה אוֹתָם בִּלְתִּי מִתְאַחֲדִים הִשְׂכִּילוּ שֶׁטּוֹב לָהֶם לִהְיוֹתָם עֲבָדִים לְיוֹסֵף כְּדֵי שֶׁלֹּא יִשְׁלוֹט עֲלֵיהֶם כֹּחַ הַגָּלוּת כ\"כ כַּעֲצַת יוֹסֵף בָּרִאשׁוֹנָה, וּכְעִנְיָן שֶׁבַּמִּדְרָשׁ בֶּאֱלִיעֶזֶר עֶבֶד אַבְרָהָם שֶׁהַכָּתוּב קְרָאוֹ עֶבֶד מַשְׂכִּיל וּמַהוּ הַשְׂכָּלָתוֹ שֶׁאָמַר כְּבָר קִלְלָתוֹ שֶׁל אוֹתוֹ הָאִישׁ בְּיָדוֹ מוּטָב לוֹ לְהִשְׁתַּעְבֵּד בְּבַיִת זֶה וְלֹא בְּבַיִת אַחֵר, דּוּגְמָא זוֹ הָיָ' הַשְׂכָּלָתָן שֶׁל שְׁבָטִים שֶׁאָמְרוּ מוּטָב שֶׁיִּהְיוּ נֶחְשָׁבִים עֲבָדִים לְיוֹסֵף וְלֹא לִהְיוֹת עֲבָדִים לְמִצְרַיִם שֶׁיִּהְיֶ' נִסְתַּם עֵינֵיהֶם וְלִבָּם שֶׁל יִשְׂרָאֵל מִצָּרַת הַשִּׁיעְבּוּד שֶׁהִרְגִּישׁוּ בִּפְטִירַת יַעֲקֹב אע\"ה וְשֶׁבִּשְׁבִיל זֶה יוֹסֵף לֹא קֵרְבָן:",
+      "rashei_tevos": [
+        {
+          "char_start": 136,
+          "char_end": 139,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 449,
+          "char_end": 453,
+          "abbr": "אע\"ה",
+          "expanded_he": "אבינו עליו השלום"
+        }
+      ],
+      "step_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 203,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 294,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:5",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ומעתה דברי המדרש בהירים שאמרו לי' חד בעית לך לעבדא שבשביל זה יהי' כולם נכנעים וטפלים אליו למען לעשותם כולם כאיש אחד והגלות לא יהי' מפזרן, הא כולנו לך לעבדין למען לא ישלוט עלינו כ\"כ כח הגלות:",
+      "source_nikud": "וּמֵעַתָּה דִּבְרֵי הַמִּדְרָשׁ בְּהִירִים שֶׁאָמְרוּ לֵי' חַד בְּעֵית לָךְ לְעַבְדָא שֶׁבִּשְׁבִיל זֶה יִהְיֶ' כּוּלָּם נִכְנָעִים וּטְפָלִים אֵלָיו לְמַעַן לַעֲשׂוֹתָם כּוּלָּם כְּאִישׁ אֶחָד וְהַגָּלוּת לֹא יִהְיֶ' מְפַזְּרָן, הָא כּוּלָּנוּ לָךְ לַעֲבָדִין לְמַעַן לֹא יִשְׁלוֹט עָלֵינוּ כ\"כ כֹּחַ הַגָּלוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 177,
+          "char_end": 180,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        }
+      ],
+      "step_he": "הסברת דברי המדרש שהצעת העבדות נועדה לבטל את כוח הפיזור"
+    },
+    {
+      "seg_index": 6,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:6",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויש לומר שזהו עצמו כוונת יוסף במה שהשיבם אנכי אכלכל אתכם ואת טפכם, כי למען יהיו נכנעים וטפלים אליו איננו נצרך לעבדות גמור, אלא די במה שהוא המכלכל והמזין אותם, ומקבלין ממנו כל חיותם:",
+      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּהוּ עַצְמוֹ כַּוָּונַת יוֹסֵף בְּמַה שֶׁהֱשִׁיבָם אָנֹכִי אֲכַלְכֵּל אֶתְכֶם וְאֶת טַפְּכֶם, כִּי לְמַעַן יִהְיוּ נִכְנָעִים וּטְפָלִים אֵלָיו אֵינֶנּוּ נִצְרָךְ לְעַבְדוּת גָּמוּר, אֶלָּא דַּי בְּמַה שֶׁהוּא הַמְכַלְכֵּל וְהַמַּזִּין אוֹתָם, וּמְקַבְּלִין מִמֶּנּוּ כׇּל חִיּוּתָם:",
+      "rashei_tevos": [],
+      "step_he": "כוונת תשובת יוסף שכלכלתם ממנו מספיקה להכנעה וביטול אליו",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 41,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 7,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 13:7",
+      "discourse_role": "avodah_application",
+      "resolves_kushya_ids": [],
+      "source_raw": "והנה זה לימוד לדורות עצה נכונה להנצל מפרי הגלות וממה שכח הגלות רודף ומכניס מחשבות לא טהורות, הוא לקבל עליו עול תורה ועבדות ה' ואז אי אפשר שיהי' כח הגלות תוקפו כ\"כ, ויש לומר שזהו ענין דברי הרמב\"ם והטור שאין מחשבת עריות מתגבר אלא במי שלבו פנוי מן התורה ומן החכמה, מה\"ט הוא, ויש לומר שזה נמי מועיל שיהי' שבת רזא דאחד קולטתו אפי' בגלות:",
+      "source_nikud": "וְהִנֵּה זֶה לִימּוּד לְדוֹרוֹת עֵצָה נְכוֹנָה לְהִנָּצֵל מִפְּרִי הַגָּלוּת וּמִמַּה שֶׁכֹּחַ הַגָּלוּת רוֹדֵף וּמַכְנִיס מַחֲשָׁבוֹת לֹא טְהוֹרוֹת, הוּא לְקַבֵּל עָלָיו עוֹל תּוֹרָה וְעַבְדוּת ה' וְאָז אִי אֶפְשָׁר שֶׁיִּהְיֶ' כֹּחַ הַגָּלוּת תּוֹקְפוֹ כ\"כ, וְיֵשׁ לוֹמַר שֶׁזֶּהוּ עִנְיָן דִּבְרֵי הרמב\"ם וְהַטּוּר שֶׁאֵין מַחֲשֶׁבֶת עֲרָיוֹת מִתְגַּבֵּר אֶלָּא בְּמִי שֶׁלִּבּוֹ פָּנוּי מִן הַתּוֹרָה וּמִן הַחׇכְמָה, מה\"ט הוּא, וְיֵשׁ לוֹמַר שֶׁזֶּה נָמֵי מוֹעִיל שֶׁיִּהְיֶ' שַׁבָּת רָזָא דְּאֶחָד קוֹלַטְתּוֹ אֲפִי' בַּגָּלוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 159,
+          "char_end": 162,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 188,
+          "char_end": 194,
+          "abbr": "הרמב\"ם",
+          "expanded_he": "הרמב\"ם (רבי משה בן מימון)"
+        },
+        {
+          "char_start": 262,
+          "char_end": 266,
+          "abbr": "מה\"ט",
+          "expanded_he": "מהאי טעמא"
+        },
+        {
+          "char_start": 321,
+          "char_end": 325,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        }
+      ],
+      "step_he": "קבלת עול תורה ועבדות השם כמגן ממחשבות זרות והגלות",
+      "glosses_he": [
+        {
+          "char_start": 305,
+          "char_end": 313,
+          "phrase_he": "רזא דאחד",
+          "gloss_he": "סוד האחדות העליונה המתגלה ביום השבת"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5683-01-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 47,
+        "exact_text": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית נ׳:י״ח",
+      "sefaria_ref": "Genesis 50:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_50.18",
+      "canonical_excerpt_he": "וַיֵּלְכוּ֙ גַּם־אֶחָ֔יו וַֽיִּפְּל֖וּ לְפָנָ֑יו וַיֹּ֣אמְר֔וּ הִנֶּ֥נּֽוּ לְךָ֖ לַעֲבָדִֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5683-01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9348,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-a3891636",
+      "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו"
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 65,
+        "char_end": 100,
+        "exact_text": "חד בעית לך לעבדא הא כולנו לך לעבדין"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה ק׳",
+      "sefaria_ref": "Bereshit Rabbah 100",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "canonical_excerpt_he": "...אוֹתִי. (בראשית נ, יח): וַיֵּלְכוּ גַּם אֶחָיו, אָמְרוּ לֵיהּ חַד בְּעֵית לָךְ לְעַבְדָא הָא כֻּלָּנָא לָךְ לַעֲבָדִין. וַיֹּאמֶר אֲלֵהֶם יוֹסֵף וגו' וְאַתֶּם חֲשַׁבְתֶּם עָלַי רָעָה וגו' וְעַתָּה אַל תִּירָאוּ וגו' וַיְדַבֵּר עַל לִבָּם (בראשית נ, יט כא), וְכִי יֵשׁ לְךָ אָדָם שֶׁמְדַבֵּר עַל הַלֵּב, אֶלָּא דְבָרִים שֶׁהֵן מְנַחֲמִין אֶת הַלֵּב, אָמַר לָהֶם נִמְשַׁלְתֶּם כַּעֲפַר הָאָרֶץ, מָה עֲפַר הָאָרֶץ מִי יָכוֹל לְסַיֵּף אֶת עֲפַר הָאָרֶץ. נִמְשַׁלְתֶּם כְּחַיַּת הַשָּׂדֶה, וּמִי יָכוֹל לְסַיֵּף אֶת חַיַּת הַשָּׂדֶה....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5683-01-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9084,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8775,
+            "relevance": 0.9,
+            "topic_alignment": 0.9283,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          65,
+          121
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 198,
+        "char_end": 253,
+        "exact_text": "ידוע תדע כי גר יהי' זרעך ידוע שאני מפזרן תדע שאני מכנסן"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית ט״ו:י״ג",
+      "sefaria_ref": "Genesis 15:13",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15.13",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayechi-5683-01-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6511,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5027,
+            "relevance": 0.5107,
+            "topic_alignment": 0.6321,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Genesis_15.13",
+      "quote_spans": [
+        [
+          22,
+          68
+        ]
+      ],
+      "angle_id": "ang-72d85a7c",
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 530,
+        "char_end": 624,
+        "exact_text": "לשעבר אבא מושיב אותי למעלה מיהודה שהוא מלך ולמעלה מראובן שהוא בכור ועכשיו אינו בדין שאשב למעלה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה ק׳:ח׳",
+      "sefaria_ref": "Bereshit Rabbah 100:8",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
+      "canonical_excerpt_he": "וַיָּשָׁב יוֹסֵף מִצְרַיְמָה וגו' (בראשית נ, יד), רַבִּי לֵוִי וְרַבִּי יִצְחָק, [רבי לוי] אָמַר שֶׁלֹא זִמְנָן לִסְעוּדָה, אָמַר רַבִּי תַּנְחוּמָא הוּא לֹא נִתְכַּוֵּן אֶלָּא לְשֵׁם שָׁמַיִם, אָמַר, לְשֶׁעָבַר אַבָּא מוֹשִׁיב לִי לְמַעְלָה מִיהוּדָה שֶׁהוּא מֶלֶךְ וּלְמַעְלָה מֵרְאוּבֵן שֶׁהוּא בְּכוֹר, וְעַכְשָׁיו אֵינוֹ בְּדִין שֶׁאֵשֵׁב לְמַעְלָה מֵהֶן",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5683-01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9216,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9129,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          201,
+          353
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-11",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 203,
+        "char_end": 294,
+        "exact_text": "עבד משכיל ומהו השכלתו שאמר כבר קללתו של אותו האיש בידו מוטב לו להשתעבד בבית זה ולא בבית אחר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תתקנ״ו:ז׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 956:7",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_956.7",
+      "canonical_excerpt_he": "עבד משכיל ימשול בבן מביש. עבד משכיל זה אליעזר, ומה היה השכלתו אמר כבר קללתו של אותו האיש בידו שמא יבא כושי אחד או ברברי אחד וישתעבד בי, מוטב לי שאשתעבד בבית זה ולא אשתעבד בבית אחר. ימשול בבן מביש, זה יצחק שבייש את כל העולם בשעה שנעקד על גבי המזבח. ובתוך אחים יחלק נחלה, מה אלו מזכירים זכות אבות אף הוא מזכיר זכות אבות ה'",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5683-01-11",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7642,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6236,
+            "relevance": 0.8945,
+            "topic_alignment": 0.7264,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          26,
+          93
+        ],
+        [
+          136,
+          179
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Yalkut Shimoni on Nach",
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5683-01-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 402,
+        "char_end": 428,
+        "exact_text": "ולבם של ישראל מצרת השיעבוד"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
+      "sefaria_ref": "Rashi on Genesis 47:28:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "canonical_excerpt_he": "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שֶׁכֵּיוָן שֶׁנִּפְטַר יַעֲקֹב אָבִינוּ נִסְתְּמוּ עֵינֵיהֶם וְלִבָּם שֶׁל יִשְׂרָאֵל מִצָּרַת הַשִּׁעְבּוּד, שֶׁהִתְחִילוּ לְשַׁעְבְּדָם; דָּבָר אַחֵר: שֶׁבִּקֵּשׁ לְגַלּוֹת אֶת הַקֵּץ לְבָנָיו, וְנִסְתַּם מִמֶּנּוּ. בִּבְ\"רַ:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5683-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          109,
+          156
+        ]
+      ],
+      "angle_id": "ang-2bd77a2c",
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-04",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 41,
+        "char_end": 65,
+        "exact_text": "אנכי אכלכל אתכם ואת טפכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית נ׳:כ״א",
+      "sefaria_ref": "Genesis 50:21",
+      "sefaria_url": "https://www.sefaria.org/Genesis_50.21",
+      "canonical_excerpt_he": "וְעַתָּה֙ אַל־תִּירָ֔אוּ אָנֹכִ֛י אֲכַלְכֵּ֥ל אֶתְכֶ֖ם וְאֶֽת־טַפְּכֶ֑ם וַיְנַחֵ֣ם אוֹתָ֔ם וַיְדַבֵּ֖ר עַל־לִבָּֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5683-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          25,
+          71
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayechi-5683-01-01",
+      "tier": "ayen_od",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "ומעתה יש לפרש מאמר השבטים אחר שהרגישו",
+      "target_work": {
+        "sefer_he": "ליקוטי מוהר\"ן",
+        "author_he": "רבי נחמן מברסלב",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "breslov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ליקוטי מוהר\"ן, חלק ב׳ א׳:י׳:ג׳",
+      "sefaria_ref": "Likutei Moharan, Part II 1:10:3",
+      "sefaria_url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II_1.10.3",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "בִּזּוּי אֲנָשִׁים הוּא בְּחִינַת עֲבוֹדָה, כְּמוֹ שֶׁמָּצִינוּ בְּאַחֵי יוֹסֵף, עַל שֶׁבִּזּוּ אוֹתוֹ וְלֹא הֶאֱמִינוּ שֶׁהוּא יִהְיֶה מֶלֶךְ, עַל־יְדֵי־זֶה נָפְלוּ לִבְחִינַת עַבְדוּת, וְאָמְרוּ לוֹ: הִנֶּנּוּ לְךָ לַעֲבָדִים (בראשית נ׳:י״ח). עֲבוֹדָה זָרָה – כְּמוֹ שֶׁכָּתוּב (שמות כ׳:ב׳): אָנֹכִי ה' אֱלֹקֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים, כִּי אֶרֶץ מִצְרַיִם מְלֵאָה גִּלּוּלִים וַעֲבוֹדָה זָרָה, וְעַל כֵּן נִקְרָאִים בֵּית עֲבָדִים, בְּחִינַת עַבְדוּת הַנַּ\"ל.",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "בעוד השם משמואל תופס את הצעת העבדות כעצת חכמה לאיחוד השבטים נגד הפיזור, בליקוטי מוהר״ן היא מבוארת כנפילה רוחנית לבחינת עבדות בעקבות ביזוי מלכות יוסף.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5683-01-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "אחי יוסף נפלו לעבדות ואמרו הננו לך לעבדים כעונש על שביזו אותו ולא האמינו במלכותו."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II_1.10.3",
+      "shared_anchors": [
+        "Genesis 50:18"
+      ],
+      "one_line_note_he": "בעוד השם משמואל תופס את הצעת העבדות כעצת חכמה לאיחוד השבטים נגד הפיזור, בליקוטי מוהר״ן היא מבוארת כנפילה רוחנית לבחינת עבדות בעקבות ביזוי מלכות יוסף."
+    }
+  ],
+  "theme_memberships": []
+}

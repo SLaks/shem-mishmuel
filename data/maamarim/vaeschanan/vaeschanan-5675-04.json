@@ -531,7 +531,7 @@
       },
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
-      "usage_role": "diyuk_wording",
+      "usage_role": "kushya_target",
       "display_ref_he": "רש\"י על דברים ג׳:כ״ג:ב׳",
       "sefaria_ref": "Rashi on Deuteronomy 3:23:2",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.2",
@@ -549,23 +549,24 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7659,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.69,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 0.55,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
+            "HIGH_DISPERSION_STOCK_IDIOM",
+            "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "Public Domain",
@@ -584,7 +585,9 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב ומנתח את הנחתו של משה המשתמעת מדברי רשי"
         }
-      ]
+      ],
+      "angle_id": "ang-630d843b",
+      "angle_label_he": "שאלת סמיכות הבדלת ערי המקלט באמצע הקדמת משה"
     },
     {
       "citation_id": "cit-vaeschanan-5675-04-05",
@@ -676,7 +679,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט מדויק של ראש הפסוק בכתיב מלא ובצירוף תיבת שפרשי בסופו"
       },
       "verification": {
@@ -747,7 +749,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "exact_match",
         "girsa_variant_note_he": "ציטוט מילולי של סוף הפסוק עם קיצור ותיבת המשך"
       },
       "verification": {
@@ -784,7 +785,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-1ba068f5",
+      "angle_id": "ang-ff3047c0",
       "angle_label_he": "הקדמת ערי המקלט להציל מייאוש וללמד שאיבת חיות מהלויים",
       "expounding_sources": [
         {

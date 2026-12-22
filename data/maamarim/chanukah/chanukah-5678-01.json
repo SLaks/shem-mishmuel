@@ -829,8 +829,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט הסוגיא בראשי תיבות בתוספת פתיחה קצרה מנושא הדף",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "ציטוט הסוגיא בראשי תיבות בתוספת פתיחה קצרה מנושא הדף"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -844,7 +843,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6345,
-            "relevance": 0.7046,
+            "relevance": 0.7045,
             "topic_alignment": 0.8688,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -884,8 +883,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט מדויק כמעט לחלוטין מלבד שינוי סדר התיבות גלוי הוא",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "ציטוט מדויק כמעט לחלוטין מלבד שינוי סדר התיבות גלוי הוא"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -935,7 +933,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור והשמטת פרטים משניים מנוסח המדרש תוך שמירת עיקר התוכן"
       },
       "verification": {
@@ -945,21 +942,23 @@
         "audit_id": "aud-cit-chanukah-5678-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8992,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6976,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8534,
             "relevance": 0.9582,
             "topic_alignment": 0.883,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
         }
       },
       "source_provider": "sefaria",
@@ -1029,8 +1028,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט מדויק בשינוי כתיב מלא קיצור תיבות והשמטת אות שימוש",
-        "girsa_variant_kind": "exact_match"
+        "girsa_variant_note_he": "ציטוט מדויק בשינוי כתיב מלא קיצור תיבות והשמטת אות שימוש"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1249,7 +1247,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "שינוי לשון מהזיכרון מתיבת שקרבתני לתיבת לחסות בשמירת הביטוי כנפי השכינה"
       },
       "verification": {
@@ -1300,7 +1297,7 @@
         "char_end": 115,
         "exact_text": "להשכיחם תורתך"
       },
-      "category": "rishonim",
+      "category": "liturgy",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
       "display_ref_he": "תפילת על הנסים לחנוכה (נוסח אשכנז)",
@@ -1420,8 +1417,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הסבה מדיבור ישיר לדיבור עקיף שיכתבו להם במקום כתבו לכם",
-        "girsa_variant_kind": "memory_paraphrase"
+        "girsa_variant_note_he": "הסבה מדיבור ישיר לדיבור עקיף שיכתבו להם במקום כתבו לכם"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1470,7 +1466,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את יסוד המדרש על דברי ריש לקיש במשמעות היסטורית ותכליתית"
         }
-      ]
+      ],
+      "angle_id": "ang-56e5814e",
+      "angle_label_he": "חנוכה בחודש השלישי אחר תשרי כעצרת למען חלות קיום התורה"
     },
     {
       "citation_id": "cit-chanukah-5678-01-s05-01",
@@ -1597,7 +1595,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "סיכום לשון המדרש ורשי מהזיכרון וקיצור ביניים בתיבת וכו"
       },
       "verification": {
@@ -1671,7 +1668,9 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את הפתיחה שבמדרש ומקשרה לנחמת אהרן ולוים במצות הנרות"
         }
-      ]
+      ],
+      "angle_id": "ang-fd2b9f86",
+      "angle_label_he": "ביאור מדרש נחמת אהרן בנרות חנוכה הנצחיים לעומת חנוכת"
     },
     {
       "citation_id": "cit-iv-chanukah-5678-01-s06-01",
@@ -1761,7 +1760,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור ושינוי סדר מילים קל מן על חנוכה של נרות"
       },
       "verification": {
@@ -1818,7 +1816,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון המדרש והיפוך סדר התיבות בציטוט חופשי מהזיכרון"
       },
       "verification": {
@@ -1932,7 +1929,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "אזכור כללי של היחודים מדברי הארי במקום ציטוט לשונם"
       },
       "verification": {

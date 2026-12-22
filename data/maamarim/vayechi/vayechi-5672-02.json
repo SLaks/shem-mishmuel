@@ -1,0 +1,1076 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayechi-5672-02",
+  "volume_id": "bereishis",
+  "section_id": "vayechi",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayechi",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "שורש ברית השבטים הפרטית וזכות אפרים ומנשה",
+    "subtitle_he": "מעלת הצורה השלמה שבנולדים בעבודת היחיד",
+    "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayechi 2:12-16",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.12-16",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayechi 2",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את כריתת הברית הפרטית עם כל שבט מכוח עבודת יעקב בהתבודדות בבית לבן, ומחיל יסוד זה על זכות אפרים ומנשה במצרים ועל משמעות הפסוק ומולדתך אשר הולדת.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ח:ה׳",
+      "sefaria_ref": "Genesis 48:5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.5",
+      "focus_quote_he": "אליך מצרימה לי הם אפרים ומנשה כראובן ושמעון יהיו לי"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע האריך הכתוב לומר הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1,
+          3
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע לא העמידו אברהם ויצחק שנים עשר שבטים בעלי ברית פרטית לכל אחד?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "מה נפקא מינה בקריאת אפרים ומנשה כשני שבטים לפי רש״י שנחלקה הארץ לגלגלותם?",
+        "raised_in_seg": 4,
+        "resolved_in_segs": [
+          4
+        ]
+      },
+      {
+        "kushya_id": "k4",
+        "label_he": "קושיא ד׳",
+        "question_he": "מדוע נכתב ומולדתך אשר הולדת בלשון עבר והרי לא מצינו ליוסף עוד בנים?",
+        "raised_in_seg": 5,
+        "resolved_in_segs": [
+          5
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "טבע המולידים בעת ההולדה נחקק בנולדים, ולפיכך מי שמוליד מתוך התבודדות ופרישות בלי סיוע מחברת בני אדם מעמיד צורה שלמה בפני עצמה הזוכה לברית מיוחדת שלא תיעדר לעולם.",
+      "intellectual_roots": [
+        "מדרש רבה",
+        "זוהר הקדוש",
+        "פירוש רמב״ן",
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "להתחזק בצדק ובדביקות מתוך בדידות והתמודדות עם הסביבה, בלי להישען על סיוע חיצוני, כדי לכונן קדושה עצמית קיימת ובת קיימא."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 2:12",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם אפרים ומנשה כראובן ושמעון יהיו לי, ויש להתבונן באריכת הלשון, ומה השמיענו יותר מאם הי' אומר ועתה שני בניך אפרים ומנשה שראובן ושמעון יהיו לי, ונראה דהנה אמרו ז\"ל שהקב\"ה כרת ברית עם השבטים לבל יעדר ח\"ו אחד מהשבטים, וכן במד\"ר פרשה צ\"ד על ברית השבטים הקריב ופירש\"י כלומר הקריב קרבן להקב\"ה על אותה הבטחה שהבטיח הקב\"ה לשבטים דכתיב שבועות מטות אומר סלה כלומר ברית כרותה עמהם שלא יכרת זרעו לעולם וכו', וי\"ל עפי\"מ שידוע שעפ\"י רוב טבע המולידים בעת שהולידו הוא בהנולדים, ובאשר בעת שהוליד יעקב את השבטים הי' מתגורר בבית לבן והי' איש יחידי ודבר אין לו עם שום אדם כי כל אנשי המקום מכשפים ורמאים מטמאים בדיבורם כמ\"ש השמר לך מדבר עם יעקב, ועי' בזוה\"ק, וע\"כ לא מצינו שהשתדל שם להכניס גרים תחת כנפי השכינה זולת עבדיו שהרי כתיב אצלו ויברח הוא וכל אשר לו לבד ולא נאמר ואת הנפש אשר עשו בחרן כמ\"ש באברהם, ונראה מפני שבחר להתבודד בשדה בלי יצטרך לדבר עמם מפני שהם מטמאים בדיבורם, והי' מתבודד ומתחסד עם קונו בלי שום סיוע מחברת אנשים, ע\"כ טבע הנולדים אז הי' ג\"כ כל איש צורה שלימה בפני עצמו בלי שיצטרך לזולתו, ע\"כ הי' הכריתת ברית עם כל אחד בפני עצמו וכל שבט בפני עצמו נקרא קהל, ובנימין אף שנולד בא\"י מ\"מ עת הולידו התחיל בעודו בבית לבן וע\"כ ברח מבית לבן כמ\"ש בזוה\"ק, ועוד שם דאתעברת מבנימין בחו\"ל, הגם שבלתי אפשר לכוון החשבון שהרי שהה שתי שנים בדרך, מ\"מ אף שלא הי' העיבור בפועל הי' בכח, וע\"כ השבעים נפש אף שהי' צדיקים כמו הי\"ב שבטים כמ\"ש במד\"ר ריש שמות ובפי' אמרי יושר שם, מ\"מ לא נכרת ברית מיוחדת עם כל אחד ואחד, ומצינו בפ' פנחס שכמה משפחות נעדרו רח\"ל, והטעם כנ\"ל כי אלו נולדו מהשבטים שהי' יחד קהלה גדולה נקראת בית יעקב כמ\"ש הרמב\"ן, ע\"כ לא הי' להם מעלת צורה הפרטית רק מה שהם הי' בתוך הכלל:",
+      "source_nikud": "וְעַתָּה שְׁנֵי בָנֶיךָ הַנּוֹלָדִים לְךָ בְּאֶרֶץ מִצְרַיִם עַד בּוֹאִי אֵלֶיךָ מִצְרַיְמָה לִי הֵם אֶפְרַיִם וּמְנַשֶּׁה כִּרְאוּבֵן וְשִׁמְעוֹן יִהְיוּ לִי, וְיֵשׁ לְהִתְבּוֹנֵן בַּאֲרִיכַת הַלָּשׁוֹן, וּמָה הִשְׁמִיעָנוּ יוֹתֵר מֵאִם הָיָ' אוֹמֶר וְעַתָּה שְׁנֵי בָנֶיךָ אֶפְרַיִם וּמְנַשֶּׁה שֶׁרְאוּבֵן וְשִׁמְעוֹן יִהְיוּ לִי, וְנִרְאֶה דְּהִנֵּה אָמְרוּ ז\"ל שהקב\"ה כָּרַת בְּרִית עִם הַשְּׁבָטִים לְבַל יְעַדֵּר ח\"ו אֶחָד מֵהַשְּׁבָטִים, וְכֵן במד\"ר פָּרָשָׁה צ\"ד עַל בְּרִית הַשְּׁבָטִים הִקְרִיב ופירש\"י כְּלוֹמַר הִקְרִיב קׇרְבָּן להקב\"ה עַל אוֹתָהּ הַבְטָחָה שֶׁהִבְטִיחַ הקב\"ה לַשְּׁבָטִים דִּכְתִיב שְׁבוּעוֹת מַטּוֹת אוֹמֶר סֶלָה כְּלוֹמַר בְּרִית כְּרוּתָה עִמָּהֶם שֶׁלֹּא יִכָּרֵת זַרְעוֹ לְעוֹלָם וכו', וי\"ל עפי\"מ שֶׁיָּדוּעַ שעפ\"י רוֹב טֶבַע הַמּוֹלִידִים בְּעֵת שֶׁהוֹלִידוּ הוּא בְּהַנּוֹלָדִים, וּבַאֲשֶׁר בְּעֵת שֶׁהוֹלִיד יַעֲקֹב אֶת הַשְּׁבָטִים הָיָ' מִתְגּוֹרֵר בְּבֵית לָבָן וְהָיָ' אִישׁ יְחִידִי וְדָבָר אֵין לוֹ עִם שׁוּם אָדָם כִּי כׇּל אַנְשֵׁי הַמָּקוֹם מְכַשְּׁפִים וְרַמָּאִים מְטַמְּאִים בְּדִיבּוּרָם כמ\"ש הִשָּׁמֶר לְךָ מִדַּבֵּר עִם יַעֲקֹב, ועי' בזוה\"ק, וע\"כ לֹא מָצִינוּ שֶׁהִשְׁתַּדֵּל שָׁם לְהַכְנִיס גֵּרִים תַּחַת כַּנְפֵי הַשְּׁכִינָה זוּלַת עֲבָדָיו שֶׁהֲרֵי כְּתִיב אֶצְלוֹ וַיִּבְרַח הוּא וְכׇל אֲשֶׁר לוֹ לְבַד וְלֹא נֶאֱמַר וְאֶת הַנֶּפֶשׁ אֲשֶׁר עָשׂוּ בְחָרָן כמ\"ש בְּאַבְרָהָם, וְנִרְאֶה מִפְּנֵי שֶׁבָּחַר לְהִתְבּוֹדֵד בַּשָּׂדֶה בְּלִי יִצְטָרֵךְ לְדַבֵּר עִמָּם מִפְּנֵי שֶׁהֵם מְטַמְּאִים בְּדִיבּוּרָם, וְהָיָ' מִתְבּוֹדֵד וּמִתְחַסֵּד עִם קוֹנוֹ בְּלִי שׁוּם סִיּוּעַ מֵחֶבְרַת אֲנָשִׁים, ע\"כ טֶבַע הַנּוֹלָדִים אָז הָיָ' ג\"כ כׇּל אִישׁ צוּרָה שְׁלֵימָה בִּפְנֵי עַצְמוֹ בְּלִי שֶׁיִּצְטָרֵךְ לְזוּלָתוֹ, ע\"כ הָיָ' הַכְּרִיתֻת בְּרִית עִם כׇּל אֶחָד בִּפְנֵי עַצְמוֹ וְכׇל שֵׁבֶט בִּפְנֵי עַצְמוֹ נִקְרָא קָהָל, וּבִנְיָמִין אַף שֶׁנּוֹלַד בא\"י מ\"מ עֵת הוֹלִידוֹ הִתְחִיל בְּעוֹדוֹ בְּבֵית לָבָן וע\"כ בָּרַח מִבֵּית לָבָן כמ\"ש בזוה\"ק, וְעוֹד שָׁם דְּאִתְעַבַּרַת מִבִּנְיָמִין בחו\"ל, הֲגַם שֶׁבִּלְתִּי אֶפְשָׁר לְכַוֵּון הַחֶשְׁבּוֹן שֶׁהֲרֵי שָׁהָה שְׁתֵּי שָׁנִים בַּדֶּרֶךְ, מ\"מ אַף שֶׁלֹּא הָיָ' הָעִיבּוּר בְּפוֹעַל הָיָ' בְּכֹחַ, וע\"כ הַשִּׁבְעִים נֶפֶשׁ אַף שֶׁהָיָ' צַדִּיקִים כְּמוֹ הי\"ב שְׁבָטִים כמ\"ש במד\"ר רֵישׁ שְׁמוֹת ובפי' אִמְרֵי יוֹשֶׁר שָׁם, מ\"מ לֹא נִכְרֹת בְּרִית מְיוּחֶדֶת עִם כׇּל אֶחָד וְאֶחָד, וּמָצִינוּ בפ' פִּנְחָס שֶׁכַּמָּה מִשְׁפָּחוֹת נֶעֶדְרוּ רח\"ל, וְהַטַּעַם כנ\"ל כִּי אֵלּוּ נוֹלְדוּ מֵהַשְּׁבָטִים שֶׁהָיָ' יַחַד קְהִלָּה גְּדוֹלָה נִקְרֵאת בֵּית יַעֲקֹב כמ\"ש הרמב\"ן, ע\"כ לֹא הָיָ' לָהֶם מַעֲלַת צוּרָה הַפְּרָטִית רַק מַה שֶׁהֵם הָיָ' בְּתוֹךְ הַכְּלָל:",
+      "rashei_tevos": [
+        {
+          "char_start": 218,
+          "char_end": 221,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 222,
+          "char_end": 228,
+          "abbr": "שהקב\"ה",
+          "expanded_he": "שהקדוש ברוך הוא"
+        },
+        {
+          "char_start": 257,
+          "char_end": 260,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 278,
+          "char_end": 283,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 314,
+          "char_end": 321,
+          "abbr": "ופירש\"י",
+          "expanded_he": "ופירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 339,
+          "char_end": 345,
+          "abbr": "להקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        },
+        {
+          "char_start": 367,
+          "char_end": 372,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 449,
+          "char_end": 453,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 455,
+          "char_end": 459,
+          "abbr": "וי\"ל",
+          "expanded_he": "ויש לומר"
+        },
+        {
+          "char_start": 460,
+          "char_end": 465,
+          "abbr": "עפי\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 472,
+          "char_end": 477,
+          "abbr": "שעפ\"י",
+          "expanded_he": "שעל פי"
+        },
+        {
+          "char_start": 657,
+          "char_end": 661,
+          "abbr": "כמ\"ש",
+          "expanded_he": "מה שכתוב"
+        },
+        {
+          "char_start": 684,
+          "char_end": 688,
+          "abbr": "ועי'",
+          "expanded_he": "ועיין"
+        },
+        {
+          "char_start": 689,
+          "char_end": 695,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 697,
+          "char_end": 701,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 831,
+          "char_end": 835,
+          "abbr": "כמ\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 970,
+          "char_end": 973,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 993,
+          "char_end": 996,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 1044,
+          "char_end": 1047,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1129,
+          "char_end": 1133,
+          "abbr": "בא\"י",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 1134,
+          "char_end": 1137,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1169,
+          "char_end": 1173,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1187,
+          "char_end": 1191,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 1192,
+          "char_end": 1198,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 1224,
+          "char_end": 1229,
+          "abbr": "בחו\"ל",
+          "expanded_he": "בחוץ לארץ"
+        },
+        {
+          "char_start": 1283,
+          "char_end": 1286,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1320,
+          "char_end": 1324,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1355,
+          "char_end": 1359,
+          "abbr": "הי\"ב",
+          "expanded_he": "השנים עשר"
+        },
+        {
+          "char_start": 1366,
+          "char_end": 1370,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 1371,
+          "char_end": 1376,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 1386,
+          "char_end": 1391,
+          "abbr": "ובפי'",
+          "expanded_he": "ובפירוש"
+        },
+        {
+          "char_start": 1406,
+          "char_end": 1409,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1453,
+          "char_end": 1456,
+          "abbr": "בפ'",
+          "expanded_he": "במדרש תנחומא"
+        },
+        {
+          "char_start": 1480,
+          "char_end": 1484,
+          "abbr": "רח\"ל",
+          "expanded_he": "רחמנא ליצלן"
+        },
+        {
+          "char_start": 1492,
+          "char_end": 1496,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 1553,
+          "char_end": 1557,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 1558,
+          "char_end": 1564,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 1566,
+          "char_end": 1569,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 95,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 2:13",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ולפי האמור יש ליתן טעם שי\"ב שבטים אברהם לא העמידם יצחק לא העמידם, כי באשר אז הי' נצרך שהם יפרסמו האלקות בעולם, וזה א\"א כי אם ע\"י התחברות עם זולתם ויגיירו גיורים, מ\"מ היו הם מעמידן לא הי' כריתת ברית עם כל אחד ואחד ביחוד:",
+      "source_nikud": "וּלְפִי הָאָמוּר יֵשׁ לִיתֵּן טַעַם שי\"ב שְׁבָטִים אַבְרָהָם לֹא הֶעֱמִידָם יִצְחָק לֹא הֶעֱמִידָם, כִּי בַּאֲשֶׁר אָז הָיָ' נִצְרָךְ שֶׁהֵם יְפַרְסְמוּ הָאֱלֹקוּת בָּעוֹלָם, וְזֶה א\"א כִּי אִם ע\"י הִתְחַבְּרוּת עִם זוּלָתָם וִיגַיְּירוּ גִּיּוּרִים, מ\"מ הָיוּ הֵם מַעֲמִידָן לֹא הָיָ' כְּרִיתַת בְּרִית עִם כׇּל אֶחָד וְאֶחָד בְּיִחוּד:",
+      "rashei_tevos": [
+        {
+          "char_start": 23,
+          "char_end": 27,
+          "abbr": "שי\"ב",
+          "expanded_he": "ששנים עשר"
+        },
+        {
+          "char_start": 115,
+          "char_end": 118,
+          "abbr": "א\"א",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 125,
+          "char_end": 128,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 162,
+          "char_end": 165,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        }
+      ],
+      "step_he": "טעם שלא העמידו אברהם ויצחק שבטים בעלי ברית פרטית"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 2:14",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ולפי\"ז יובן מה שאפרים ומנשה זכו להיות כל אחד שבט בפ\"ע וממילא כל אחד ואחד הוא בעל ברית בפ\"ע, ולא יתכן שח\"ו יעדר אחד מהם כמו שלא יתכן שיעדר ח\"ו שבט ראובן או שמעון, מטעם הנ\"ל שהרי יוסף בהולידו אותם לבדו במצרים והתחזק בצדקו בלי סיוע משום איש, וע\"כ נקרא יוסף קדקד נזיר אחיו כמו נזיר הפרוש מעניני עולם, כן יוסף עם שהי' מלך והי' צריך להיות מעורב בין הבריות, מ\"מ הי' איש מובדל ומופרש לעצמו, ע\"כ תולדותיו שהוליד אז הי' להם מעלת צורה כל אחד בפ\"ע כנ\"ל, וזה שמדייק הכתוב ופירש טעמו של דבר הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם:",
+      "source_nikud": "ולפי\"ז יוּבָן מַה שֶׁאֶפְרַיִם וּמְנַשֶּׁה זָכוּ לִהְיוֹת כׇּל אֶחָד שֵׁבֶט בפ\"ע וּמִמֵּילָא כׇּל אֶחָד וְאֶחָד הוּא בַּעַל בְּרִית בפ\"ע, וְלֹא יִתָּכֵן שח\"ו יְעַדֵּר אֶחָד מֵהֶם כְּמוֹ שֶׁלֹּא יִתָּכֵן שֶׁיֵּעָדֵר ח\"ו שֵׁבֶט רְאוּבֵן אוֹ שִׁמְעוֹן, מִטַּעַם הנ\"ל שֶׁהֲרֵי יוֹסֵף בְּהוֹלִידוֹ אוֹתָם לְבַדּוֹ בְּמִצְרַיִם וְהִתְחַזֵּק בְּצִדְקוֹ בְּלִי סִיּוּעַ מִשּׁוּם אִישׁ, וע\"כ נִקְרָא יוֹסֵף קׇדְקֹד נְזִיר אֶחָיו כְּמוֹ נְזִיר הַפָּרוּשׁ מֵעִנְיְנֵי עוֹלָם, כֵּן יוֹסֵף עַם שֶׁהָיָ' מֶלֶךְ וְהָיָ' צָרִיךְ לִהְיוֹת מְעוֹרָב בֵּין הַבְּרִיּוֹת, מ\"מ הָיָ' אִישׁ מוּבְדָּל וּמוּפְרָשׁ לְעַצְמוֹ, ע\"כ תּוֹלְדוֹתָיו שֶׁהוֹלִיד אָז הָיָ' לָהֶם מַעֲלַת צוּרָה כׇּל אֶחָד בפ\"ע כנ\"ל, וְזֶה שֶׁמְּדַיֵּיק הַכָּתוּב וּפֵירֵשׁ טַעְמוֹ שֶׁל דָּבָר הַנּוֹלָדִים לְךָ בְּאֶרֶץ מִצְרַיִם עַד בּוֹאִי אֵלֶיךָ מִצְרַיְמָה לִי הֵם:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 6,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 49,
+          "char_end": 53,
+          "abbr": "בפ\"ע",
+          "expanded_he": "בפני עצמו"
+        },
+        {
+          "char_start": 86,
+          "char_end": 90,
+          "abbr": "בפ\"ע",
+          "expanded_he": "בפני עצמו"
+        },
+        {
+          "char_start": 101,
+          "char_end": 105,
+          "abbr": "שח\"ו",
+          "expanded_he": "שחס ושלום"
+        },
+        {
+          "char_start": 138,
+          "char_end": 141,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 167,
+          "char_end": 171,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        },
+        {
+          "char_start": 239,
+          "char_end": 243,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 351,
+          "char_end": 354,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 383,
+          "char_end": 386,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 431,
+          "char_end": 435,
+          "abbr": "בפ\"ע",
+          "expanded_he": "בפני עצמו"
+        },
+        {
+          "char_start": 436,
+          "char_end": 440,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "השוואת פרישות יוסף במצרים ליעקב וזכות אפרים ומנשה בברית",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 249,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 277,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 2:15",
+      "discourse_role": "diyuk",
+      "resolves_kushya_ids": [
+        "k3"
+      ],
+      "source_raw": "ובמה שכתבנו יובן גדלות המתנה שלפי שיטת רש\"י שנחלקה הארץ לגלגלותם לא הי' להם חלק גדול כשנקראו שני שבטים יותר מאשר נקראו שבט אחד, וכל היתרון הי' רק בקריאת שם לבד, ולכאורה בלתי מובן מה נ\"מ בזה כ\"כ, ולהנ\"ל שעי\"ז הי' כריתת ברית עם כל אחד לבד והם בטוחים מהעדר ח\"ו, יובן עד כמה הדברים מגיעים:",
+      "source_nikud": "וּבְמַה שֶׁכָּתַבְנוּ יוּבָן גַּדְלוּת הַמַּתָּנָה שֶׁלְּפִי שִׁיטַת רש\"י שֶׁנֶּחְלְקָה הָאָרֶץ לְגֻלְגְּלוֹתָם לֹא הָיָ' לָהֶם חֵלֶק גָּדוֹל כְּשֶׁנִּקְרְאוּ שְׁנֵי שְׁבָטִים יוֹתֵר מֵאֲשֶׁר נִקְרְאוּ שֵׁבֶט אֶחָד, וְכׇל הַיִּתְרוֹן הָיָ' רַק בִּקְרִיאַת שֵׁם לְבַד, וְלִכְאוֹרָה בִּלְתִּי מוּבָן מַה נ\"מ בָּזֶה כ\"כ, ולהנ\"ל שעי\"ז הָיָ' כְּרִיתַת בְּרִית עִם כׇּל אֶחָד לְבַד וְהֵם בְּטוּחִים מֵהֶעְדֵּר ח\"ו, יוּבָן עַד כַּמָּה הַדְּבָרִים מַגִּיעִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 39,
+          "char_end": 43,
+          "abbr": "רש\"י",
+          "expanded_he": "רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 182,
+          "char_end": 185,
+          "abbr": "נ\"מ",
+          "expanded_he": "נפקא מינה"
+        },
+        {
+          "char_start": 190,
+          "char_end": 193,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 195,
+          "char_end": 201,
+          "abbr": "ולהנ\"ל",
+          "expanded_he": "ולהנזכר לעיל"
+        },
+        {
+          "char_start": 202,
+          "char_end": 207,
+          "abbr": "שעי\"ז",
+          "expanded_he": "שעל ידי זה"
+        },
+        {
+          "char_start": 254,
+          "char_end": 257,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        }
+      ],
+      "step_he": "ביאור גודל המתנה בחלוקת שני שבטים להבטחתם מהיעדר"
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 2:16",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k4"
+      ],
+      "source_raw": "ובזה יש לפרש גם מקרא שלאחריו ומולדתך אשר הולדת אחריהם לך יהיו, והכל תמהו שלא מצינו ליוסף עוד זרע והי' ח\"ו דיבור הנביא לריק, [עי' רמב\"ן] ובמד\"ר מקץ מעולם לא יצא מפי יעקאע\"ה דיבור של בטלה, ויש שפרשו על בני אפרים ומנשה, וצריך להבין מהיכא תיתי לרבות שצריך הכתוב להאריך כ\"כ למעט, ואומר אני באימה דהנה עשרה טפין שיצאו מיוסף בודאי לא נאבדו ח\"ו וכמדומה לי שראיתי באיזה ספר שנתגלגלו בבני אפרים ומנשה, וא\"כ גם בני אפרים ומנשה הם בני יוסף, אך כל מעלת אפרים ומנשה שנחשבו כל אחד לצורה ושבט בפ\"ע משום שנולדו מיוסף בעת הי' מתחזק בצדקו מאליו בלי עזרת שום איש, והנה בעת יציאת הטפין אדרבה שלא הי' יכול להתאפק, ואקינון של אביו ראה, וא\"כ לא הי' להם מעלה זאת, ובמה שכתבנו שהכוונה על הטפין הנ\"ל יוצדק הלשון אשר הולדת לשון עבר, ואין צורך למה שנדחקו המפרשים שנכתב עבר במקום עתיד:",
+      "source_nikud": "וּבָזֶה יֵשׁ לְפָרֵשׁ גַּם מִקְרָא שֶׁלְּאַחֲרָיו וּמוֹלַדְתְּךָ אֲשֶׁר הוֹלַדְתָּ אַחֲרֵיהֶם לְךָ יִהְיוּ, וְהַכֹּל תָּמְהוּ שֶׁלֹּא מָצִינוּ לְיוֹסֵף עוֹד זֶרַע וְהָיָ' ח\"ו דִּיבּוּר הַנָּבִיא לָרִיק, [עי' רמב\"ן] ובמד\"ר מִקֵּץ מֵעוֹלָם לֹא יָצָא מִפִּי יעקאע\"ה דִּיבּוּר שֶׁל בַּטָּלָה, וְיֵשׁ שֶׁפֵּרְשׁוּ עַל בְּנֵי אֶפְרַיִם וּמְנַשֶּׁה, וְצָרִיךְ לְהָבִין מֵהֵיכָא תֵּיתֵי לְרַבּוֹת שֶׁצָּרִיךְ הַכָּתוּב לְהַאֲרִיךְ כ\"כ לְמַעֵט, וְאוֹמֵר אֲנִי בְּאֵימָה דְּהִנֵּה עֲשָׂרָה טִפִּין שֶׁיָּצְאוּ מִיּוֹסֵף בְּוַדַּאי לֹא נֶאֶבְדוּ ח\"ו וְכִמְדוּמֶּה לִי שֶׁרָאִיתִי בְּאֵיזֶה סֵפֶר שֶׁנִּתְגַּלְגְּלוּ בִּבְּנֵי אֶפְרַיִם וּמְנַשֶּׁה, וא\"כ גַּם בְּנֵי אֶפְרַיִם וּמְנַשֶּׁה הֵם בְּנֵי יוֹסֵף, אַךְ כׇּל מַעֲלַת אֶפְרַיִם וּמְנַשֶּׁה שֶׁנֶּחְשְׁבוּ כׇּל אֶחָד לְצוּרָה וְשֵׁבֶט בפ\"ע מִשּׁוּם שֶׁנּוֹלְדוּ מִיּוֹסֵף בְּעֵת הָיָ' מִתְחַזֵּק בְּצִדְקוֹ מֵאֵלָיו בְּלִי עֶזְרַת שׁוּם אִישׁ, וְהִנֵּה בְּעֵת יְצִיאַת הַטִּפִּין אַדְּרַבָּה שֶׁלֹּא הָיָ' יָכוֹל לְהִתְאַפֵּק, וְאַקִּינּוּן שֶׁל אָבִיו רָאָה, וא\"כ לֹא הָיָ' לָהֶם מַעֲלָה זֹאת, וּבְמַה שֶׁכָּתַבְנוּ שֶׁהַכַּוָּונָה עַל הַטִּפִּין הנ\"ל יוּצְדַּק הַלָּשׁוֹן אֲשֶׁר הוֹלַדְתָּ לְשׁוֹן עָבַר, וְאֵין צוֹרֶךְ לְמַה שֶׁנִּדְחֲקוּ הַמְפָרְשִׁים שֶׁנִּכְתַּב עָבַר בִּמְקוֹם עָתִיד:",
+      "rashei_tevos": [
+        {
+          "char_start": 102,
+          "char_end": 105,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 125,
+          "char_end": 128,
+          "abbr": "עי'",
+          "expanded_he": "עיין"
+        },
+        {
+          "char_start": 129,
+          "char_end": 134,
+          "abbr": "רמב\"ן",
+          "expanded_he": "רבי משה בן נחמן (הרמב\"ן)"
+        },
+        {
+          "char_start": 136,
+          "char_end": 142,
+          "abbr": "ובמד\"ר",
+          "expanded_he": "ובמדרש רבה"
+        },
+        {
+          "char_start": 164,
+          "char_end": 171,
+          "abbr": "יעקאע\"ה",
+          "expanded_he": "יעקב אבינו עליו השלום"
+        },
+        {
+          "char_start": 265,
+          "char_end": 268,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 333,
+          "char_end": 336,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 392,
+          "char_end": 396,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 477,
+          "char_end": 481,
+          "abbr": "בפ\"ע",
+          "expanded_he": "בפני עצמו"
+        },
+        {
+          "char_start": 613,
+          "char_end": 617,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 668,
+          "char_end": 672,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        }
+      ],
+      "step_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף",
+      "glosses_he": [
+        {
+          "char_start": 229,
+          "char_end": 239,
+          "phrase_he": "מהיכא תיתי",
+          "gloss_he": "מניין יבוא הדבר ומאיזו סברה למדים זאת"
+        },
+        {
+          "char_start": 592,
+          "char_end": 599,
+          "phrase_he": "ואקינון",
+          "gloss_he": "דמות וצורת פני אביו שנראתה לו בשעת מעשה"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 543,
+            "step_he": "תמיהת המפרשים על מולדתך והקשר לעשר טיפות יוסף"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 544,
+            "raw_end": 755,
+            "step_he": "טעם שרק אפרים ומנשה זכו לצורה פרטית ולא הטיפות"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 61,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 542,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayechi-5672-02-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 95,
+        "exact_text": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם אפרים ומנשה כראובן ושמעון יהיו לי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ח:ה׳",
+      "sefaria_ref": "Genesis 48:5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.5",
+      "canonical_excerpt_he": "וְעַתָּ֡ה שְׁנֵֽי־בָנֶ֩יךָ֩ הַנּוֹלָדִ֨ים לְךָ֜ בְּאֶ֣רֶץ מִצְרַ֗יִם עַד־בֹּאִ֥י אֵלֶ֛יךָ מִצְרַ֖יְמָה לִי־הֵ֑ם אֶפְרַ֙יִם֙ וּמְנַשֶּׁ֔ה כִּרְאוּבֵ֥ן וְשִׁמְע֖וֹן יִֽהְיוּ־לִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayechi-5672-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9388,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 167,
+          "char_end": 192,
+          "exact_text": "אפרים ומנשה שראובן ושמעון",
+          "quote_spans": [
+            [
+              112,
+              162
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-17bb8f8f",
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+    },
+    {
+      "citation_id": "cit-vayechi-5672-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1381,
+        "char_end": 1435,
+        "exact_text": "שמות ובפי' אמרי יושר שם, מ\"מ לא נכרת ברית מיוחדת עם כל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה א׳:ב׳",
+      "sefaria_ref": "Shemot Rabbah 1:2",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.2",
+      "canonical_excerpt_he": "דָּבָר אַחֵר, וְאֵלֶּה שְׁמוֹת, אָמַר רַבִּי אַבָּהוּ, כָּל מָקוֹם שֶׁנֶּאֱמַר אֵלֶּה פָּסַל אֶת הָרִאשׁוֹנִים, וְאֵלֶּה מוֹסִיף שֶׁבַח עַל הָרִאשׁוֹנִים. (בראשית ב, ד): אֵלֶּה תוֹלְדוֹת הַשָּׁמַיִם וְהָאָרֶץ, פָּסַל לְתֹהוּ וָבֹהוּ. וְאֵלֶּה שְׁמוֹת, הוֹסִיף שֶׁבַח עַל שִׁבְעִים נֶפֶשׁ שֶׁנֶּאֶמְרוּ לְמַעְלָה, שֶׁכֻּלָּם הָיוּ צַדִּיקִים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5672-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4131,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.31,
+            "relevance": 0.1437,
+            "topic_alignment": 0.1726,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "angle_id": "ang-ba388e19",
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5672-02-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 249,
+        "char_end": 277,
+        "exact_text": "יוסף קדקד נזיר אחיו כמו נזיר"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:כ״ו",
+      "sefaria_ref": "Genesis 49:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.26",
+      "canonical_excerpt_he": "בִּרְכֹ֣ת אָבִ֗יךָ גָּֽבְרוּ֙ עַל־בִּרְכֹ֣ת הוֹרַ֔י עַֽד־תַּאֲוַ֖ת גִּבְעֹ֣ת עוֹלָ֑ם תִּֽהְיֶ֙יןָ֙ לְרֹ֣אשׁ יוֹסֵ֔ף וּלְקׇדְקֹ֖ד נְזִ֥יר אֶחָֽיו׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5672-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8408,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7375,
+            "relevance": 1.0,
+            "topic_alignment": 0.8153,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          108,
+          144
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayechi-5672-02-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 459,
+        "char_end": 524,
+        "exact_text": "ופירש טעמו של דבר הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית מ״ח:ה׳",
+      "sefaria_ref": "Genesis 48:5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.5",
+      "canonical_excerpt_he": "וְעַתָּ֡ה שְׁנֵֽי־בָנֶ֩יךָ֩ הַנּוֹלָדִ֨ים לְךָ֜ בְּאֶ֣רֶץ מִצְרַ֗יִם עַד־בֹּאִ֥י אֵלֶ֛יךָ מִצְרַ֖יְמָה לִי־הֵ֑ם אֶפְרַ֙יִם֙ וּמְנַשֶּׁ֔ה כִּרְאוּבֵ֥ן וְשִׁמְע֖וֹן יִֽהְיוּ־לִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "הַנּוֹלָדִ֨ים לְךָ֜ בְּאֶ֣רֶץ מִצְרַ֗יִם",
+        "diyuk_span": [
+          28,
+          68
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5672-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8433,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7922,
+            "relevance": 0.7837,
+            "topic_alignment": 0.8579,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          28,
+          111
+        ]
+      ],
+      "angle_id": "ang-17bb8f8f",
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+    },
+    {
+      "citation_id": "cit-vayechi-5672-02-03",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 61,
+        "exact_text": "ומולדתך אשר הולדת אחריהם לך יהיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ח:ו׳",
+      "sefaria_ref": "Genesis 48:6",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.6",
+      "canonical_excerpt_he": "וּמוֹלַדְתְּךָ֛ אֲשֶׁר־הוֹלַ֥דְתָּ אַחֲרֵיהֶ֖ם לְךָ֣ יִהְי֑וּ עַ֣ל שֵׁ֧ם אֲחֵיהֶ֛ם יִקָּרְא֖וּ בְּנַחֲלָתָֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5672-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7649,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.695,
+            "relevance": 0.6737,
+            "topic_alignment": 0.7821,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-350d43b4",
+      "angle_label_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayechi-5672-02-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "אפרים ומנשה כראובן ושמעון",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצה",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "izbica",
+        "reliability": "primary"
+      },
+      "display_ref_he": "מי השלוח, ליקוטי מי השלוח, ספר בראשית, ויחי ג׳",
+      "sefaria_ref": "Mei HaShiloach, Mei HaShiloach Anthology, Genesis, Vayechi 3",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Mei_HaShiloach_Anthology%2C_Genesis%2C_Vayechi_3",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "אֶפְרַיִם וּמְנַשֶּׁה כִּרְאוּבֵן וְשִׁמְעוֹן יִהְיוּ לִי. בְּעֵת שֶׁהַשי\"ת מוֹשִׁיעַ וּמַחְזִיר אֶת הָאוֹר מַחְזִיר כִּפְלַיִם לְתוּשִׁיָּה כְּמוֹ שֶׁבֵּאֵר אזמו\"ר הַגָּאוֹן הַקָּדוֹשׁ זצלה\"ה שֶׁעַל יְדֵי זֶה שֶׁנֶּעֱלַם יוֹסֵף הַצַּדִּיק, הֶחְזִיר לוֹ הַשי\"ת לְיַעֲקֹב אָבִינוּ כִּפְלַיִם לְתוּשִׁיָּה יוֹסֵף הַצַּדִּיק עִם שְׁנֵי הַשְּׁבָטִים אֶפְרַיִם וּמְנַשֶּׁה. (סוד ישרים פורים כ\"ב)",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5672-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מי השילוח מבאר שכשם שנעלם יוסף כך החזיר לו השם כפליים תושייה עם אפרים ומנשה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Genesis 48:5"
+      ],
+      "one_line_note_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון"
+    },
+    {
+      "parallel_id": "par-vayechi-5672-02-03",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ועתה שני בניך לי הם",
+      "target_work": {
+        "sefer_he": "בן יהוידע / בן איש חי",
+        "author_he": "חז\"ל / מפרשים",
+        "intellectual_stream": "lomdus_halacha",
+        "stream_label_he": "למדנות והלכה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "בן איש חי, דרשות, ויחי ה׳",
+      "sefaria_ref": "Ben Ish Hai, Drashot, Vayechi 5",
+      "sefaria_url": "https://www.sefaria.org/Ben_Ish_Hai,_Drashot,_Vayechi_5",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ועתה שני בניך הנולדים לך בארץ מצרים לי הם י\"ל תיבת ועתה גם אומרו לי הם נראה לשון יתר ונ\"ל בס\"ד בהקדים מ\"ש בספר הלקוטים לרבינו ז\"ל בפרשת וישב בשעה שבלבל ראובן יצועי אביו ומנע משכבה של בלהה ראויה היתה להוליד תאומים וכבר נזדמנו לבלהה מלמעלה נשמותיהם של שני תאומים ונתלבשו באוצר ידוע ששמו גוף שהוא קרוב לאויר עוה\"ז והנה להחזירם א\"א מה עשו ב\"ד של מעלה הורידו שני נשמות אלו למצרים לאשת יוסף והם מנשה ואפרים וכו' ע\"ש נמצא אפרים ומנשה של יעקב אבינו עליו השלום היו מכבר ורק ע\"י ראובן הלכו אצל יוסף וז\"ש ועתה דייקא שני בניך הם הנולדים לך שבעת הלידה היו לך הנה מתחלתם לי הם שנשלחו מן השמים לי ועל כן בדין הוא דאפרים ומנשה כראובן ושמעון יהיו לי להכניסם בכלל בני:",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "בבן איש חי מובא בשם האר\"י שנשמותיהם שייכות ליעקב מעיקרא וירדו לאשת יוסף, בזווית שונה מההדגשה על הולדת יוסף ביחידות במצרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5672-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "בן איש חי מביא מהארי שנשמות אפרים ומנשה היו ראויות להיוולד ליעקב מבלהה ולכן לי הם."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ben_Ish_Hai,_Drashot,_Vayechi_5",
+      "shared_anchors": [
+        "Genesis 48:5"
+      ],
+      "guiding_question_he": "כיצד עומדת דעת הבן איש חי שנשמות אפרים ומנשה יועדו לבלהה מול ייחוס זכותם לפרישות יוסף?"
+    },
+    {
+      "parallel_id": "par-vayechi-5672-02-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ועתה יהיו לי",
+      "target_work": {
+        "sefer_he": "משך חכמה",
+        "author_he": "רבי מאיר שמחה הכהן מדווינסק",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "reliability": "primary"
+      },
+      "display_ref_he": "משך חכמה ה׳",
+      "sefaria_ref": "Meshekh Chokhmah, Vayekhi 5",
+      "sefaria_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Vayekhi_5",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ועתה שני בניך הנולדים לך כו' אפרים ומנשה כראובן ושמעון יהיו לי. פירוש. שהשם הבטיח לו שיתן הארץ הזאת לזרעו אחוזת עולם. אולם אפרים ומנשה כעת היינו בזמן הזה יהיו כראובן ושמעון. אבל בבוא הגואל האחרון יהיו לאחדים כמו שפרשו רש\"י ותוספות פרק יש נוחלין (בבא בתרא דף קכ\"ב) מקרא דכתיב שער יוסף אחד, וזה שאמר ועתה יטלו שני בניך שני חלקים.",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "המשך חכמה מדייק במלת ועתה כי בזמן הזה נחשבים אפרים ומנשה לשני שבטים, אך בגאולה העתידה יתאחדו לשער יוסף אחד.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayechi-5672-02-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "משך חכמה מסביר שרק בזמן הזה נוטלים אפרים ומנשה כשניים אך לעתיד לבוא יתאחדו לשבט אחד."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Vayekhi_5",
+      "shared_anchors": [
+        "Genesis 48:5"
+      ],
+      "one_line_note_he": "ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא"
+    }
+  ],
+  "theme_memberships": []
+}

@@ -463,7 +463,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "פרפרזה מקוצרת מהזיכרון של לשון הפסוק והשמטת ה הידיעה ברעב"
       },
       "verification": {
@@ -498,6 +497,70 @@
         [
           16,
           40
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-miketz-5678-02-s01-219",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 158,
+        "char_end": 226,
+        "exact_text": "עמד בזה, ונדחק לומר בעבור שהשבע בארץ מצרים איננו חידוש גדול וכו' וזה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רמב\"ן על בראשית מ״א:כ״ז:א׳",
+      "sefaria_ref": "Ramban on Genesis 41:27:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_41.27.1",
+      "canonical_excerpt_he": "יִהְיוּ שֶׁבַע שְׁנֵי רָעָב בַּעֲבוּר שֶׁהַשָּׂבָע בְּאֶרֶץ מִצְרַיִם אֵינֶנּוּ חִדּוּשׁ גָּדוֹל כִּי הוּא כְּגַן ה' (בראשית י\"ג:י'), הִזְכִּיר תְּחִלָּה פִּתְרוֹן הָרָעוֹת, כִּי הוּא הַחִדּוּשׁ וְתוֹעֶלֶת הַחֲלוֹם, כִּי הָאֱלֹהִים בְּרַחֲמִים הֶרְאָה לְפַרְעֹה הָרָעָב לְהַחֲיוֹת לִפְלֵיטָה גְּדוֹלָה. וְזֶה טַעַם \"וַתְּחִילֶּנָה שֶׁבַע שְׁנֵי הָרָעָב לָבוֹא כַּאֲשֶׁר אָמַר יוֹסֵף\" (בראשית מ\"א:נ\"ד), כִּי לֹא נוֹדַע דְּבָרוֹ רַק בִּשְׁנוֹת הָרָעָב:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "פתיחה בתיאור דברי הפרשן וקיצור המשך הציטוט באמצעות תיבת וכו"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5678-02-s01-219",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8083,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.6931,
+            "relevance": 0.9,
+            "topic_alignment": 0.8277,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5678-02-s01-01",
+          "sefaria_ref": "Genesis 13:10",
+          "display_he": "בראשית י״ג:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "quote_spans": [
+        [
+          28,
+          96
         ]
       ]
     },
@@ -569,71 +632,6 @@
       ]
     },
     {
-      "citation_id": "cit-cue-miketz-5678-02-s01-219",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 158,
-        "char_end": 226,
-        "exact_text": "עמד בזה, ונדחק לומר בעבור שהשבע בארץ מצרים איננו חידוש גדול וכו' וזה"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על בראשית מ״א:כ״ז:א׳",
-      "sefaria_ref": "Ramban on Genesis 41:27:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_41.27.1",
-      "canonical_excerpt_he": "יִהְיוּ שֶׁבַע שְׁנֵי רָעָב בַּעֲבוּר שֶׁהַשָּׂבָע בְּאֶרֶץ מִצְרַיִם אֵינֶנּוּ חִדּוּשׁ גָּדוֹל כִּי הוּא כְּגַן ה' (בראשית י\"ג:י'), הִזְכִּיר תְּחִלָּה פִּתְרוֹן הָרָעוֹת, כִּי הוּא הַחִדּוּשׁ וְתוֹעֶלֶת הַחֲלוֹם, כִּי הָאֱלֹהִים בְּרַחֲמִים הֶרְאָה לְפַרְעֹה הָרָעָב לְהַחֲיוֹת לִפְלֵיטָה גְּדוֹלָה. וְזֶה טַעַם \"וַתְּחִילֶּנָה שֶׁבַע שְׁנֵי הָרָעָב לָבוֹא כַּאֲשֶׁר אָמַר יוֹסֵף\" (בראשית מ\"א:נ\"ד), כִּי לֹא נוֹדַע דְּבָרוֹ רַק בִּשְׁנוֹת הָרָעָב:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "פתיחה בתיאור דברי הפרשן וקיצור המשך הציטוט באמצעות תיבת וכו"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-miketz-5678-02-s01-219",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8083,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.6931,
-            "relevance": 0.9,
-            "topic_alignment": 0.8278,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-miketz-5678-02-s01-01",
-          "sefaria_ref": "Genesis 13:10",
-          "display_he": "בראשית י״ג:י׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "quote_spans": [
-        [
-          28,
-          96
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-miketz-5678-02-13",
       "seg_index": 2,
       "source_anchor": {
@@ -692,75 +690,6 @@
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     },
     {
-      "citation_id": "cit-iv-miketz-5678-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 410,
-        "char_end": 431,
-        "exact_text": "ונגש חורש בקוצר, חורש"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "עמוס ט׳:י״ג",
-      "sefaria_ref": "Amos 9:13",
-      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
-      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
-        "girsa_variant_note_he": "ציטוט הפסוק בכתיב מלא בקוצר בתוספת כפילות תיבת חורש בסוף"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-miketz-5678-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9174,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5678-02-14",
-          "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
-          "display_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          40,
-          70
-        ]
-      ],
-      "angle_id": "ang-c5ccf652",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
-    },
-    {
       "citation_id": "cit-miketz-5678-02-14",
       "seg_index": 2,
       "source_anchor": {
@@ -780,7 +709,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "קיצור לשון המדרש והשמטת פסוקי הראיה שבאמצע"
       },
       "verification": {
@@ -828,6 +756,74 @@
       ],
       "angle_id": "ang-cf93bb03",
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+    },
+    {
+      "citation_id": "cit-iv-miketz-5678-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 410,
+        "char_end": 431,
+        "exact_text": "ונגש חורש בקוצר, חורש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עמוס ט׳:י״ג",
+      "sefaria_ref": "Amos 9:13",
+      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
+      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט הפסוק בכתיב מלא בקוצר בתוספת כפילות תיבת חורש בסוף"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-miketz-5678-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9174,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5678-02-14",
+          "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
+          "display_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          40,
+          70
+        ]
+      ],
+      "angle_id": "ang-c5ccf652",
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-01",
@@ -942,7 +938,7 @@
           154
         ]
       ],
-      "angle_id": "ang-f65b0c37",
+      "angle_id": "ang-3fe18811",
       "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
     },
     {
@@ -1124,7 +1120,6 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "memory_paraphrase",
         "girsa_variant_note_he": "ציטוט הפסוק בקיצור דברי המדרש שבאמצע ובצירוף משום דכתיב"
       },
       "verification": {
@@ -1241,8 +1236,8 @@
           144
         ]
       ],
-      "angle_id": "ang-cc9779a1",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+      "angle_id": "ang-f46973c8",
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
     }
   ],
   "parallels": [
