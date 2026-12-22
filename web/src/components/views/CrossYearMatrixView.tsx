@@ -406,7 +406,9 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
       if (hit !== undefined) return hit;
     }
     if (initialGroupId !== null) {
-      const initHit = filteredGroups.find((g) => g.groupId === initialGroupId);
+      const initHit = filteredGroups.find(
+        (g) => g.groupId.toLowerCase() === initialGroupId.toLowerCase(),
+      );
       if (initHit !== undefined) return initHit;
     }
     return filteredGroups[0] ?? null;
@@ -966,7 +968,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5670" : "עת״ר"}
+                        "עת״ר"
                       </text>
                       <text
                         x={RIVER_SVG_W - 14}
@@ -974,7 +976,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5675" : "תער״ה"}
+                        "תער״ה"
                       </text>
                       <text
                         x={RIVER_SVG_W - 14}
@@ -982,7 +984,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5679" : "עטר״ת"}
+                        "עטר״ת"
                       </text>
                       <text
                         x={RIVER_SVG_W - 14}
@@ -990,7 +992,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
                         textAnchor="end"
                         className="river-axis-tick"
                       >
-                        {uiLang === "en" ? "5686" : "תרפ״ו"}
+                        "תרפ״ו"
                       </text>
                     </svg>
                   </div>

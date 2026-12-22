@@ -33,7 +33,9 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
 
   const [viewMode, setViewMode] = useState<"graph" | "list">("graph");
   const [activeKindFilter, setActiveKindFilter] = useState<GraphNodeKind | "all">("all");
-  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [pointerNodeId, setPointerNodeId] = useState<string | null>(null);
+  const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
+  const hoveredNodeId = pointerNodeId ?? focusedNodeId;
 
   const kindCounts = useMemo(() => {
     const map = new Map<GraphNodeKind, number>();
@@ -121,16 +123,16 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
               href={buildHref(rn.nodeId)}
               dir="rtl"
               onMouseEnter={() => {
-                setHoveredNodeId(rn.nodeId);
+                setPointerNodeId(rn.nodeId);
               }}
               onMouseLeave={() => {
-                setHoveredNodeId((prev) => (prev === rn.nodeId ? null : prev));
+                setPointerNodeId((prev) => (prev === rn.nodeId ? null : prev));
               }}
               onFocus={() => {
-                setHoveredNodeId(rn.nodeId);
+                setFocusedNodeId(rn.nodeId);
               }}
               onBlur={() => {
-                setHoveredNodeId((prev) => (prev === rn.nodeId ? null : prev));
+                setFocusedNodeId((prev) => (prev === rn.nodeId ? null : prev));
               }}
             >
               <span className="graph-node-related-label">{rn.labelHe}</span>
@@ -170,7 +172,8 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                   aria-pressed={activeKindFilter === "all"}
                   onClick={() => {
                     setActiveKindFilter("all");
-                    setHoveredNodeId(null);
+                    setPointerNodeId(null);
+                    setFocusedNodeId(null);
                   }}
                 >
                   {dict.graphNodeAllKinds} ({String(relatedNodes.length)})
@@ -183,7 +186,8 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                     aria-pressed={activeKindFilter === k}
                     onClick={() => {
                       setActiveKindFilter((prev) => (prev === k ? "all" : k));
-                      setHoveredNodeId(null);
+                      setPointerNodeId(null);
+                      setFocusedNodeId(null);
                     }}
                   >
                     {getKindLabel(k)} ({String(count)})
@@ -358,16 +362,16 @@ export const RelatedConceptsGraph = memo(function RelatedConceptsGraph({
                   }}
                   dir="rtl"
                   onMouseEnter={() => {
-                    setHoveredNodeId(np.node.nodeId);
+                    setPointerNodeId(np.node.nodeId);
                   }}
                   onMouseLeave={() => {
-                    setHoveredNodeId((prev) => (prev === np.node.nodeId ? null : prev));
+                    setPointerNodeId((prev) => (prev === np.node.nodeId ? null : prev));
                   }}
                   onFocus={() => {
-                    setHoveredNodeId(np.node.nodeId);
+                    setFocusedNodeId(np.node.nodeId);
                   }}
                   onBlur={() => {
-                    setHoveredNodeId((prev) => (prev === np.node.nodeId ? null : prev));
+                    setFocusedNodeId((prev) => (prev === np.node.nodeId ? null : prev));
                   }}
                 >
                   <span className="constellation-node-label">{np.node.labelHe}</span>

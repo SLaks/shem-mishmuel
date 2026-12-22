@@ -1102,11 +1102,6 @@ function isAbortError(err: unknown, signal?: AbortSignal): boolean {
   return false;
 }
 
-function isBrowserExplicitlyOffline(): boolean {
-  const nav = (globalThis as { readonly navigator?: { readonly onLine?: boolean } }).navigator;
-  return nav?.onLine === false;
-}
-
 function getDefaultFetch(): SefariaFetchFn | null {
   const fn = (globalThis as { readonly fetch?: unknown }).fetch;
   return typeof fn === "function" ? (fn.bind(globalThis) as SefariaFetchFn) : null;
@@ -1133,9 +1128,6 @@ export function createSefariaLookupClient(config?: {
   ): Promise<{ readonly kind: "ok"; readonly data: unknown } | { readonly kind: "not_found" } | { readonly kind: "aborted" } | { readonly kind: "offline"; readonly message: string }> {
     if (callerSignal?.aborted === true) {
       return { kind: "aborted" };
-    }
-    if (isBrowserExplicitlyOffline()) {
-      return { kind: "offline", message: "Browser is offline" };
     }
     const fetchFn = config?.fetchImpl ?? getDefaultFetch();
     if (fetchFn === null) {

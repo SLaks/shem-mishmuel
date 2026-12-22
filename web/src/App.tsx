@@ -76,6 +76,7 @@ import {
 import {
   getActivePopoverMeta,
   getActivePopoverScrollY,
+  getSelectionToolbarScrollY,
   hidePreviewPopover,
   hideRtPopover,
   hideSelectionToolbar,
@@ -225,6 +226,7 @@ interface ControllerState {
   isDrawerDocked: boolean;
   wordLookupMode: boolean;
   wordLookupTarget: WordLookupTarget | null;
+  wordLookupScrollY: number | null;
   isCompassOpen: boolean;
   compassTransitionSeq: number;
   compassTransitionDir: CompassDirection;
@@ -512,6 +514,7 @@ export function App(): ReactNode {
       isDrawerDocked: readSavedBool("sm_drawer_docked", false),
       wordLookupMode: false,
       wordLookupTarget: null,
+      wordLookupScrollY: null,
       isCompassOpen: false,
       compassTransitionSeq: 0,
       compassTransitionDir: "neutral",
@@ -2870,6 +2873,12 @@ export function App(): ReactNode {
         });
       },
       openWordLookup: (target) => {
+        if (target !== null) {
+          hideSelectionToolbar();
+          st.wordLookupScrollY = window.scrollY;
+        } else {
+          st.wordLookupScrollY = null;
+        }
         st.wordLookupTarget = target;
         patchAppBridgeSnapshot({ wordLookupTarget: target });
       },
@@ -3230,6 +3239,11 @@ export function App(): ReactNode {
         }
         const rect = range.getBoundingClientRect();
         const estWidth = 260;
+        if (st.wordLookupTarget !== null) {
+          st.wordLookupTarget = null;
+          st.wordLookupScrollY = null;
+          patchAppBridgeSnapshot({ wordLookupTarget: null });
+        }
         showSelectionToolbar({
           visible: true,
           left: Math.round(
@@ -3482,6 +3496,19 @@ export function App(): ReactNode {
       const popScrollY = getActivePopoverScrollY();
       if (popScrollY === null || Math.abs(window.scrollY - popScrollY) > 4) {
         hideRtPopover();
+      }
+      const selScrollY = getSelectionToolbarScrollY();
+      if (selScrollY !== null && Math.abs(window.scrollY - selScrollY) > 60) {
+        hideSelectionToolbar();
+      }
+      if (
+        st.wordLookupTarget !== null &&
+        st.wordLookupScrollY !== null &&
+        Math.abs(window.scrollY - st.wordLookupScrollY) > 60
+      ) {
+        st.wordLookupTarget = null;
+        st.wordLookupScrollY = null;
+        patchAppBridgeSnapshot({ wordLookupTarget: null });
       }
       hidePreviewPopover();
 

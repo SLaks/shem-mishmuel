@@ -1,6 +1,7 @@
 import { memo, type ReactNode } from "react";
 import {
   PATHWAY_ROLE_LABELS_EN,
+  formatHebrewYearDisplay,
   getUiDir,
   getUiStrings,
   sectionTitleUi,
@@ -35,7 +36,7 @@ export const ThemesView = memo(function ThemesView(): ReactNode {
           themes.themes.map((thm) => {
           const isFocused = focusedThemeId === thm.theme_id;
           const coherenceScore = thm.verification?.coherence_score;
-          const chronoNote = thm.chronological_evolution_note_he ?? "";
+          const chronoNote = formatHebrewYearDisplay(thm.chronological_evolution_note_he ?? "");
 
           return (
             <section
@@ -132,6 +133,14 @@ export const ThemesView = memo(function ThemesView(): ReactNode {
                           key={`${thm.theme_id}-step-${String(st.step)}-${st.maamar_id}`}
                           className="pathway-step"
                           href={href}
+                          data-pathway-theme={thm.theme_id}
+                          onClick={() => {
+                            try {
+                              sessionStorage.setItem("sm_active_theme_pathway", thm.theme_id);
+                            } catch {
+                              // ignore private-mode storage errors
+                            }
+                          }}
                         >
                           <div
                             style={{

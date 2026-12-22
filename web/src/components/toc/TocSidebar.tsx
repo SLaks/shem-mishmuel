@@ -42,6 +42,7 @@ function matchesTocQuery(entry: TocEntry, q: string): boolean {
       formatHebrewYearDisplay(entry.year_he ?? ""),
       entry.year_numeric !== undefined ? String(entry.year_numeric) : "",
       entry.occasion_label_he,
+      entry.section_id ?? "",
       entry.section_title_he ?? "",
       entry.section_id !== undefined ? SECTION_LABELS_EN[entry.section_id] ?? "" : "",
     ],
@@ -168,7 +169,7 @@ const TocMaamarLink = memo(function TocMaamarLink({
         </span>
         <span className="toc-meta-mini" dir={dir}>
           {dict.tocItemMeta(
-            entry.stats.estimated_minutes,
+            Math.max(1, Math.round(entry.stats.estimated_minutes)),
             entry.stats.citation_count,
           )}
         </span>
@@ -392,7 +393,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
       const matching = bucket.maamar_ids
         .map((id) => tocById[id])
         .filter((m): m is TocEntry => m !== undefined && matchesTocQuery(m, q));
-      if (matching.length === 0 && isSearchActive) continue;
+      if (matching.length === 0) continue;
       out.push({
         secKey: `occ:${bucket.bucket_id}`,
         bucketId: bucket.bucket_id,
@@ -402,7 +403,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
       });
     }
     return out;
-  }, [toc, tocAxis, tocById, q, isSearchActive]);
+  }, [toc, tocAxis, tocById, q]);
 
   const matchingHeaders = useMemo(() => {
     if (toc === null || tocAxis !== "headers") return [];

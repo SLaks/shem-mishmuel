@@ -25,6 +25,33 @@ import {
 import type { MistakeModalTab } from "../../types/corpus.ts";
 import { CopyIcon, DownloadIcon, TrashIcon, UploadIcon } from "../common/Icons.tsx";
 
+const MISTAKE_TARGET_LABELS_HE: Readonly<Record<string, string>> = {
+  citation: "מראה מקום",
+  parallel: "הקבלה ועיון",
+  self_ref: "הפניה עצמית",
+  selfref: "הפניה עצמית",
+  rashei_tevos: "ראשי תיבות",
+  gloss: "ביאור מונח",
+  typo: "תיקון דפוס",
+  segment: "פסקה בגוף המאמר",
+  makor: "לשון המקור",
+  mavo: "מבוא למאמר",
+  biur: "ביאור צד",
+  heara: "הערה",
+  iyun: "עיון",
+  slip: "חלונית מקור",
+  drawer: "חלונית עיון",
+  reader: "קורא הספר",
+  topics: "מפתח נושאים",
+  sources: "מפתח מקורות",
+  themes: "חבורות",
+};
+
+function localizeMistakeToken(token: string, isEn: boolean): string {
+  if (isEn) return token;
+  return MISTAKE_TARGET_LABELS_HE[token] ?? token;
+}
+
 function buildMetaParts(loc: Partial<MistakeLocation>): string[] {
   const parts: string[] = [];
   if (loc.targetRef) parts.push(loc.targetRef);
@@ -432,8 +459,10 @@ export function MistakeModal(): ReactNode {
     ? actions.formatMistakeLocationSummary(loc)
     : loc.maamarHeaderHe || loc.maamarId || (isEn ? "Current Page" : "עמוד נוכחי");
   const targetBits: string[] = [];
-  if (loc.targetType) targetBits.push(loc.targetType);
-  if (loc.containerType) targetBits.push(loc.containerType);
+  if (loc.targetType) targetBits.push(localizeMistakeToken(loc.targetType, isEn));
+  if (loc.containerType && loc.containerType !== loc.targetType) {
+    targetBits.push(localizeMistakeToken(loc.containerType, isEn));
+  }
   targetBits.push(...buildMetaParts(loc));
   const aroundLine =
     loc.prefix || loc.suffix

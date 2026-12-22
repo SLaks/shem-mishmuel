@@ -35,6 +35,7 @@ import {
   formatRefUi,
   getUiDir,
   getUiStrings,
+  openExternalSourceLabelUi,
   sectionTitleUi,
   seferTitleUi,
   streamLabelUi,
@@ -3177,7 +3178,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
                                     rel="noopener noreferrer"
                                     dir={dir}
                                   >
-                                    {dict.openInSefaria}
+                                    {openExternalSourceLabelUi(uiLang, w.source_provider, safeUrl, true)}
                                   </a>
                                 )}
                               </span>
@@ -3277,7 +3278,10 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
-  const q = deferredQuery.trim().toLowerCase();
+  const rawTrimmedQuery = topicQuery.trim();
+  const isCrossYearSlugQuery = /^cy-[a-z0-9_-]+$/i.test(rawTrimmedQuery);
+  const effectiveSearchInput = isCrossYearSlugQuery ? "" : topicQuery;
+  const q = isCrossYearSlugQuery ? "" : deferredQuery.trim().toLowerCase();
 
   const activePillar = SUBTAB_TO_PILLAR[topicSubtab];
   const childTabs = PILLAR_CHILD_TABS[activePillar];
@@ -3328,8 +3332,19 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     const hit = crossYearGroups.find(
       (g) => g.groupId.toLowerCase() === trimmed.toLowerCase(),
     );
-    return hit?.groupId ?? null;
+    if (hit !== undefined) return hit.groupId;
+    return /^cy-[a-z0-9_-]+$/i.test(trimmed) ? trimmed : null;
   }, [crossYearGroups, deferredQuery]);
+
+  const focusedCrossYearGroup = useMemo(
+    () =>
+      exactFocusedGroupId !== null
+        ? crossYearGroups.find(
+            (g) => g.groupId.toLowerCase() === exactFocusedGroupId.toLowerCase(),
+          ) ?? null
+        : null,
+    [crossYearGroups, exactFocusedGroupId],
+  );
 
   const isKushyaOpenForFallback =
     topicSubtab === "questions" && !hasDataModule(kushyaIndexPath);
@@ -3499,7 +3514,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
                 className={`subtab-btn${active ? " active" : ""}`}
                 data-subtab={tab.id}
                 data-pillar={tab.pillar}
-                href={actions.buildTopicsUrl?.(tab.id, topicQuery) ?? `/topics/${tab.id}`}
+                href={actions.buildTopicsUrl?.(tab.id, effectiveSearchInput) ?? `/topics/${tab.id}`}
                 aria-current={active ? "page" : undefined}
                 dir={dir}
               >
@@ -3521,7 +3536,7 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
                   key={child.id}
                   className={`topics-child-tab${active ? " active" : ""}`}
                   data-child-subtab={child.id}
-                  href={actions.buildTopicsUrl?.(child.id, topicQuery) ?? `/topics/${child.id}`}
+                  href={actions.buildTopicsUrl?.(child.id, effectiveSearchInput) ?? `/topics/${child.id}`}
                   aria-current={active ? "page" : undefined}
                   dir={dir}
                 >
@@ -3538,11 +3553,33 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
             className="wide-search"
             placeholder={dict.topicSearchPlaceholder}
             dir={dir}
-            value={topicQuery}
+            value={effectiveSearchInput}
             onChange={(e) => actions.setTopicQuery?.(e.target.value, false)}
             onBlur={(e) => actions.setTopicQuery?.(e.target.value, true)}
           />
         </div>
+        {isRiverOpen && exactFocusedGroupId !== null && (
+          <div
+            className="topics-cross-tab-hints"
+            dir={dir}
+            data-focused-cross-year-banner={exactFocusedGroupId}
+          >
+            <span>
+              {uiLang === "en" ? "Focused cross-year cycle:" : "קבוצה בין-שנתית ממוקדת:"}{" "}
+              <strong dir="rtl">{focusedCrossYearGroup?.titleHe ?? exactFocusedGroupId}</strong>
+            </span>
+            <button
+              type="button"
+              className="subtle-btn"
+              data-clear-focused-cross-year="1"
+              onClick={() => {
+                actions.setTopicQuery?.("", true);
+              }}
+            >
+              {uiLang === "en" ? "Show all cycles" : "הצג את כל הקבוצות"}
+            </button>
+          </div>
+        )}
         {crossTabHints.length > 0 && (
           <div className="topics-cross-tab-hints" dir={dir} data-topics-crosstab-hints="1">
             <span>{dict.topicsCrossTabMatchesLead}</span>

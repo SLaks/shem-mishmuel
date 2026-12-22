@@ -106,6 +106,7 @@ let state: PopoverStoreState = {
 let activeTriggerEl: HTMLElement | null = null;
 let activePopoverKey: string | null = null;
 let activeScrollY: number | null = null;
+let selectionToolbarScrollY: number | null = null;
 let activeRtId: string | null = null;
 let activeGlossId: string | null = null;
 let activeTypoId: string | null = null;
@@ -328,6 +329,10 @@ export function getActivePopoverScrollY(): number | null {
   return activeScrollY;
 }
 
+export function getSelectionToolbarScrollY(): number | null {
+  return selectionToolbarScrollY;
+}
+
 export function getActivePopoverMeta(): InlinePopoverMeta | null {
   return state.rt.meta;
 }
@@ -521,11 +526,13 @@ export function hidePreviewPopover(): void {
 }
 
 export function showSelectionToolbar(next: SelectionToolbarSnapshot): void {
+  selectionToolbarScrollY = typeof window !== "undefined" ? window.scrollY : null;
   state = { ...state, selectionToolbar: next };
   emit();
 }
 
 export function hideSelectionToolbar(): void {
+  selectionToolbarScrollY = null;
   if (state.selectionToolbar.visible) {
     state = { ...state, selectionToolbar: DEFAULT_SEL_TOOLBAR };
     emit();

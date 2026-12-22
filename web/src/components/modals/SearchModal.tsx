@@ -1,7 +1,7 @@
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { findFullTextMatch, stripDiacriticsOnly } from "../../../search-matcher.js";
+import { findFullTextMatch, matchesQuery, stripDiacriticsOnly } from "../../../search-matcher.js";
 import { prefetchAllMaamarim } from "../../data/queries.ts";
-import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Maamar } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
@@ -56,8 +56,9 @@ export const SearchModal = memo(function SearchModal(): ReactNode {
     }
 
     const loadAll = async (): Promise<void> => {
-      const total = missing.length;
-      setProgress({ done: 0, total });
+      const totalAll = flatTocList.length;
+      const alreadyCached = Math.max(0, totalAll - missing.length);
+      setProgress({ done: alreadyCached, total: totalAll });
       let pendingBatch: [string, Maamar][] = [];
       const flushBatch = (): void => {
         if (pendingBatch.length === 0) return;
@@ -82,7 +83,7 @@ export const SearchModal = memo(function SearchModal(): ReactNode {
         },
         onProgress: (done, count) => {
           if (done % 12 === 0 || done === count) {
-            setProgress({ done, total: count });
+            setProgress({ done: alreadyCached + done, total: totalAll });
           }
         },
       });
@@ -106,29 +107,71 @@ export const SearchModal = memo(function SearchModal(): ReactNode {
     const rawQ = deferredQuery.trim();
     if (rawQ.length < 2) return [];
 
+    const HEBREW_YEAR_QUERY_RE =
+      /^(?:שנת\s+)?(?:ת[רעפ][א-ת]?["״'][א-ת]|ע[תזט]ר?["״'][תר]|56[78]\d)$/;
+    const isExplicitYearQuery = HEBREW_YEAR_QUERY_RE.test(rawQ);
+
     const matches: SearchMatchItem[] = [];
     for (const entry of flatTocList) {
       const m = maamarCache[entry.maamar_id];
       if (!m) continue;
-      for (const seg of m.segments) {
-        const rawText = seg.source_raw || "";
-        const hitInfo = findFullTextMatch(rawText, rawQ);
-        if (hitInfo) {
-          const start = Math.max(0, hitInfo.matchStart - 45);
-          const end = Math.min(rawText.length, hitInfo.matchEnd + 75);
-          matches.push({
-            key: `${m.maamar_id}-${String(seg.seg_index)}-${String(hitInfo.matchStart)}`,
-            score: hitInfo.score,
-            maamarId: m.maamar_id,
-            titleHe: m.title.header_he,
-            segIndex: seg.seg_index,
-            hasLeadingEllipsis: start > 0,
-            before: stripDiacriticsOnly(rawText.slice(start, hitInfo.matchStart)),
-            hit: stripDiacriticsOnly(rawText.slice(hitInfo.matchStart, hitInfo.matchEnd)),
-            after: stripDiacriticsOnly(rawText.slice(hitInfo.matchEnd, end)),
-            hasTrailingEllipsis: end < rawText.length,
-          });
+
+      const yearHeDisp = formatHebrewYearDisplay(m.year.hebrew);
+      const yearNumStr = String(m.year.numeric);
+      const metaFields = [
+        m.title.header_he,
+        entry.dibur_hamatchil_he,
+        m.mavo?.summary_he ?? entry.one_line_summary_he ?? "",
+        m.occasion.label_he,
+        m.year.hebrew,
+        yearHeDisp,
+        yearNumStr,
+      ];
+      const metaMatched = matchesQuery(metaFields, rawQ, { domain: "sefer" });
+
+      let hasBodyMatchForMaamar = false;
+      if (!isExplicitYearQuery) {
+        for (const seg of m.segments) {
+          const rawText = seg.source_raw || "";
+          const hitInfo = findFullTextMatch(rawText, rawQ);
+          if (hitInfo) {
+            hasBodyMatchForMaamar = true;
+            const start = Math.max(0, hitInfo.matchStart - 45);
+            const end = Math.min(rawText.length, hitInfo.matchEnd + 75);
+            matches.push({
+              key: `${m.maamar_id}-${String(seg.seg_index)}-${String(hitInfo.matchStart)}`,
+              score: hitInfo.score + (metaMatched ? 25 : 0),
+              maamarId: m.maamar_id,
+              titleHe: m.title.header_he,
+              segIndex: seg.seg_index,
+              hasLeadingEllipsis: start > 0,
+              before: stripDiacriticsOnly(rawText.slice(start, hitInfo.matchStart)),
+              hit: stripDiacriticsOnly(rawText.slice(hitInfo.matchStart, hitInfo.matchEnd)),
+              after: stripDiacriticsOnly(rawText.slice(hitInfo.matchEnd, end)),
+              hasTrailingEllipsis: end < rawText.length,
+            });
+          }
         }
+      }
+
+      if (metaMatched && !hasBodyMatchForMaamar) {
+        const firstBodySeg =
+          m.segments.find((s) => s.discourse_role !== "year_header") ?? m.segments[0];
+        const summaryText = stripDiacriticsOnly(
+          m.mavo?.summary_he || firstBodySeg?.source_raw.slice(0, 140) || m.title.header_he,
+        );
+        matches.push({
+          key: `${m.maamar_id}-meta`,
+          score: 120,
+          maamarId: m.maamar_id,
+          titleHe: `${m.title.header_he} (${yearHeDisp})`,
+          segIndex: firstBodySeg?.seg_index ?? 1,
+          hasLeadingEllipsis: false,
+          before: "",
+          hit: isExplicitYearQuery ? yearHeDisp : m.title.header_he,
+          after: summaryText !== "" ? ` — ${summaryText.slice(0, 130)}` : "",
+          hasTrailingEllipsis: summaryText.length > 130,
+        });
       }
     }
     matches.sort((a, b) => b.score - a.score);

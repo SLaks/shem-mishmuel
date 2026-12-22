@@ -5,6 +5,7 @@
 import {
   EXTERNAL_REF_PREFIXES,
   formatHebrewYearDisplay,
+  formatNumericHebrewYear,
   intToGematria,
   isSourceTextUnavailable,
   safeHttpUrl,
@@ -15,6 +16,7 @@ import {
 export {
   EXTERNAL_REF_PREFIXES,
   formatHebrewYearDisplay,
+  formatNumericHebrewYear,
   intToGematria,
   isSourceTextUnavailable,
   safeHttpUrl,
@@ -148,9 +150,6 @@ export function truncateAtWordBoundary(
   }
   const slice = trimmed.slice(0, end);
   const lastSpace = slice.lastIndexOf(" ");
-  const snapped =
-    lastSpace >= Math.floor(maxLen * 0.5)
-      ? slice.slice(0, lastSpace).trimEnd()
-      : slice.replace(/[\u0591-\u05BD\u05BF-\u05C7]+$/, "").trimEnd();
-  return snapped !== "" ? `${snapped}…` : trimmed.slice(0, maxLen);
+  const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:.־-]+$/u, "")}…`;
 }

@@ -6,6 +6,7 @@
 import lexicon from "../../matching-lexicon.json" with { type: "json" };
 import {
   formatHebrewYearDisplay,
+  formatNumericHebrewYear,
   formatOccasionLabel,
   formatRefUi,
   intToGematria,
@@ -689,7 +690,7 @@ export interface UiStrings {
 
 export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
   he: {
-    pageTitle: "שם משמואל — מהדורת עיון אינטראקטיבית | וישב וחנוכה",
+    pageTitle: "שם משמואל — מהדורת עיון אינטראקטיבית",
     brandEmblem: "ש״מ",
     brandMain: "שם משמואל",
     brandSub: "רבי שמואל בורנשטיין מסוכטשוב · מהדורת עיון מנוקדת ומקושרת",
@@ -899,7 +900,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     topicsHeroTitle: "מפתח נושאים, מושגי החסידות ומפתח הקושיות",
     topicsHeroSub:
-      "מיפוי שיטתי של יסודות המחשבה, לקסיקון מושגי סוכטשוב–קוצק–מהר״ל, ואינדקס השאלות והעיונים בפרשת וישב ובחנוכה",
+      "מיפוי שיטתי של יסודות המחשבה, לקסיקון מושגי סוכטשוב–קוצק–מהר״ל, ואינדקס השאלות, הגשרים והעיונים בספר",
     subtabConcepts: "מושגים ונושאים",
     subtabQuestions: "מפתח הקושיות והעיונים",
     subtabBridges: "גשר הלכה–חסידות (בית אבא)",
@@ -958,7 +959,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     themesHeroTitle: "חבורות ונושאים משותפים בספר",
     themesHeroSub:
-      "קבוצות מאמרים מפרשת וישב ומחנוכה הסובבים על ציר רעיוני אחד, מסודרים כמסלול לימוד מדורג מהנחת היסוד ועד ההתפתחות לאורך השנים",
+      "קבוצות מאמרים מפרשיות התורה והמועדים הסובבים על ציר רעיוני אחד, מסודרים כמסלול לימוד מדורג מהנחת היסוד ועד ההתפתחות לאורך השנים",
     themeBadgeCount: (n) => `חבורה נושאית · ${String(n)} מאמרים`,
     themeCoherenceBadge: (pct) => `לכידות מאומתת (${String(pct)}%)`,
     themeCoreQuestion: "שאלת היסוד המשותפת:",
@@ -1399,18 +1400,18 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
       multi_intent: "כוונות",
     },
     topicsFrequencyLabels: {
-      high: "חוזר לעיתים קרובות (4+)",
-      medium: "מופיע במספר מאמרים (2–3)",
-      single: "מופע יחיד (1)",
+      high: "חוזר לעיתים קרובות ⁦(4+)⁩",
+      medium: "מופיע במספר מאמרים ⁦(2–3)⁩",
+      single: "מופע יחיד ⁦(1)⁩",
     },
     topicsPrimerFreqLabels: {
-      high: "נפוץ מאוד (15+ מופעים)",
-      medium: "נפוץ (5–14 מופעים)",
+      high: "נפוץ מאוד (⁦15+⁩ מופעים)",
+      medium: "נפוץ (⁦5–14⁩ מופעים)",
       low: "ממוקד (עד 4 מופעים)",
     },
     topicsIdfRarityLabels: {
-      ultra: "נדיר במיוחד (IDF 7+)",
-      high: "נדיר (IDF 6–7)",
+      ultra: "נדיר במיוחד ⁦(IDF 7+)⁩",
+      high: "נדיר ⁦(IDF 6–7)⁩",
       moderate: "קשר בינוני (עד 6)",
     },
     topicsEraCoverageLabels: {
@@ -1419,16 +1420,16 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
       one: "תקופה אחת",
     },
     topicsYearCountLabels: {
-      four_plus: "4+ שנים",
+      four_plus: "⁦4+⁩ שנים",
       three: "3 שנים",
       two: "2 שנים",
     },
     topicsMultiAngleLabels: {
-      multi: "מספר זוויות ביאור (2+)",
+      multi: "מספר זוויות ביאור ⁦(2+)⁩",
       single: "זווית ביאור אחת",
     },
     topicsWitnessCountLabels: {
-      three_plus: "3+ מקורות",
+      three_plus: "⁦3+⁩ מקורות",
       two: "2 מקורות",
       one: "מקור יחיד",
     },
@@ -1439,10 +1440,10 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsHopCountLabels: {
       h2: "2 צעדים",
       h3: "3 צעדים",
-      h4: "4+ צעדים",
+      h4: "⁦4+⁩ צעדים",
     },
     topicsMultiIntentLabels: {
-      multi: "מספר כוונות ציטוט (2+)",
+      multi: "מספר כוונות ציטוט ⁦(2+)⁩",
       single: "כוונת ציטוט אחת",
     },
     topicsShowAllInGroup: (n) => `הצג את כל ${String(n)} הפריטים`,
@@ -1546,7 +1547,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
   en: {
     pageTitle:
-      "Shem MiShmuel — Interactive Study Edition | וישב & חנוכה",
+      "Interactive Study Edition — Shem MiShmuel",
     brandEmblem: "SM",
     brandMain: "Shem MiShmuel",
     brandSub:
@@ -1624,8 +1625,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     loadError: (msg) => `Error loading dataset: ${msg}`,
 
     folioCenterTitle: "Shem MiShmuel",
-    folioSecYear: (secHe, _yrHe, secEn, yrNum) =>
-      `${secEn ?? secHe}${yrNum !== undefined && yrNum !== null && yrNum !== 0 ? ` · ${String(yrNum)}` : ""}`,
+    folioSecYear: (secHe, yrHe, secEn, yrNum) => {
+      const yrDisp =
+        formatHebrewYearDisplay(yrHe) ||
+        (yrNum !== undefined && yrNum !== null && yrNum !== 0
+          ? formatNumericHebrewYear(yrNum)
+          : "");
+      return `${secEn ?? secHe}${yrDisp !== "" ? ` · ${yrDisp}` : ""}`;
+    },
     chapterSiblingBadge: (idx, total) =>
       `Discourse ${String(idx)} of ${String(total)} in Chapter`,
     mavoTitle: "Discourse Introduction & Route Map (Mavo)",
@@ -1767,7 +1774,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     topicsHeroTitle: "Topics, Chassidic Concepts & Index of Questions",
     topicsHeroSub:
-      "Systematic index of Sochatchov–Kotzk–Maharal concepts, discourse questions, and Halacha-to-Chassidus bridges across וישב & חנוכה",
+      "Systematic index of Sochatchov–Kotzk–Maharal concepts, discourse questions, and Halacha-to-Chassidus bridges across the Sefer",
     subtabConcepts: "Concepts & Topics",
     subtabQuestions: "Questions & Inquiries",
     subtabBridges: "Halacha–Chassidus Bridges",
@@ -1832,7 +1839,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
 
     themesHeroTitle: "Thematic Pathways Across the Sefer",
     themesHeroSub:
-      "Curated multi-discourse constellations across וישב & חנוכה revolving around a shared conceptual axis, arranged as progressive study pathways",
+      "Curated multi-discourse constellations across the Sefer revolving around a shared conceptual axis, arranged as progressive study pathways",
     themeBadgeCount: (n) => `Thematic Pathway · ${String(n)} Discourses`,
     themeCoherenceBadge: (pct) => `Verified Coherence (${String(pct)}%)`,
     themeCoreQuestion: "Shared Core Question:",
@@ -2212,7 +2219,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     printQrCaption: "Scan to open live discourse",
 
     subtabRiver: "Cross-Year River",
-    riverHeading: "Cross-Year River & Comparative Matrix (5670–5686)",
+    riverHeading: "Cross-Year River & Comparative Matrix (עת״ר–תרפ״ו)",
     riverSubtitle:
       "Track how Shem MiShmuel revisits the same opening source and question across pre-WWI Sochatchov, wartime Łódź, and post-war Otwock, including Parsha–Moed bridges",
     riverShowFullDetailsBtn: "Show Full Details",
@@ -2382,9 +2389,9 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     topicsChildTabsNavAria: "Section views",
     riverCalendarBridgeTag: "Parsha ↔ Moed Bridge",
     riverYearsUnit: "years",
-    riverEraSochatchov: "Sochatchov (5670–5674)",
-    riverEraLodz: "Wartime Łódź (5675–5678)",
-    riverEraOtwock: "Otwock (5679–5686)",
+    riverEraSochatchov: "Sochatchov (עת״ר–תער״ד)",
+    riverEraLodz: "Wartime Łódź (תער״ה–תער״ח)",
+    riverEraOtwock: "Otwock (עטר״ת–תרפ״ו)",
     riverLegendSelfRef: "Explicit Self-Reference",
     riverLegendEvolution: "Cross-Year Evolution / Calendar Bridge",
     riverSvgAria: (title) => `Chronological river for ${title}`,
@@ -2502,31 +2509,31 @@ export const ERA_LABELS_HE: Readonly<Record<string, string>> = {
 };
 
 export const ERA_LABELS_EN: Readonly<Record<string, string>> = {
-  pre_wwi_sochatchov: "Pre-WWI Sochatchov (1910–1914)",
-  wwi_refugee_lodz: "WWI Exile in Łódź (1914–1918)",
-  wwi_lodz_warsaw: "WWI Exile in Łódź (1914–1918)",
-  post_wwi_poland_otwock: "Post-WWI Poland & Otwock (1919–1926)",
-  post_wwi_poland: "Post-WWI Poland & Otwock (1919–1926)",
+  pre_wwi_sochatchov: "Pre-WWI Sochatchov (עת״ר–תער״ד)",
+  wwi_refugee_lodz: "WWI Exile in Łódź (תער״ה–תער״ח)",
+  wwi_lodz_warsaw: "WWI Exile in Łódź (תער״ה–תער״ח)",
+  post_wwi_poland_otwock: "Post-WWI Poland & Otwock (עטר״ת–תרפ״ו)",
+  post_wwi_poland: "Post-WWI Poland & Otwock (עטר״ת–תרפ״ו)",
 };
 
 export const HISTORICAL_NOTES_EN: Readonly<Record<number, string>> = {
-  5670: "5670 (1910): Passing of his father the Avnei Nezer and start of his leadership in Sochatchov.",
-  5671: "5671 (1910–1911): First full year leading the court and yeshiva in Sochatchov.",
-  5672: "5672 (1911–1912): Flourishing pre-war Sochatchov yeshiva years.",
-  5673: "5673 (1912–1913): Deepening Kotzk and Sochatchov foundations across Torah and Moadim.",
-  5674: "5674 (1913–1914): Final tranquil year in Sochatchov prior to World War I.",
-  5675: "5675 (1914–1915): Outbreak of WWI; front lines cross Sochatchov and exile to Łódź.",
-  5676: "5676 (1915–1916): Height of WWI in Łódź — strengthening inner faith amid concealment.",
-  5677: "5677 (1916–1917): Wartime hardship in Poland — refining sparks of holiness through adversity.",
-  5678: "5678 (1917–1918): Final year of WWI and awakening of redemptive hope.",
-  5679: "5679 (1918–1919): Post-war reconstruction of Torah life in Poland.",
-  5680: "5680 (1919–1920): Re-establishment of the court and expansion of halachic-Chassidic discourses.",
-  5681: "5681 (1920–1921): Comprehensive cycles built upon Avnei Nezer halachic principles.",
-  5682: "5682 (1921–1922): Luminous elder years — crisp synthesis of exile and redemption.",
-  5683: "5683 (1922–1923): Distilled return to foundational Midrashim of וישב and שבת חנוכה.",
-  5684: "5684 (1923–1924): Expansive discourses on the inner dimension of Hallel and Hoda'ah.",
-  5685: "5685 (1924–1925): Among the final years prior to the author's passing in Tevet 5686.",
-  5686: "5686 (1925–1926): Final year of the author's life.",
+  5670: "עת״ר (1910): Passing of his father the Avnei Nezer and start of his leadership in Sochatchov.",
+  5671: "תער״א (1910–1911): First full year leading the court and yeshiva in Sochatchov.",
+  5672: "תער״ב (1911–1912): Flourishing pre-war Sochatchov yeshiva years.",
+  5673: "תער״ג (1912–1913): Deepening Kotzk and Sochatchov foundations across Torah and Moadim.",
+  5674: "תער״ד (1913–1914): Final tranquil year in Sochatchov prior to World War I.",
+  5675: "תער״ה (1914–1915): Outbreak of WWI; front lines cross Sochatchov and exile to Łódź.",
+  5676: "תער״ו (1915–1916): Height of WWI in Łódź — strengthening inner faith amid concealment.",
+  5677: "עזר״ת (1916–1917): Wartime hardship in Poland — refining sparks of holiness through adversity.",
+  5678: "תער״ח (1917–1918): Final year of WWI and awakening of redemptive hope.",
+  5679: "עטר״ת (1918–1919): Post-war reconstruction of Torah life in Poland.",
+  5680: "תר״פ (1919–1920): Re-establishment of the court and expansion of halachic-Chassidic discourses.",
+  5681: "תרפ״א (1920–1921): Comprehensive cycles built upon Avnei Nezer halachic principles.",
+  5682: "תרפ״ב (1921–1922): Luminous elder years — crisp synthesis of exile and redemption.",
+  5683: "תרפ״ג (1922–1923): Distilled return to foundational Midrashim of וישב and שבת חנוכה.",
+  5684: "תרפ״ד (1923–1924): Expansive discourses on the inner dimension of Hallel and Hoda'ah.",
+  5685: "תרפ״ה (1924–1925): Among the final years prior to the author's passing in טבת תרפ״ו.",
+  5686: "תרפ״ו (1925–1926): Final year of the author's life.",
 };
 
 export const SECTION_LABELS_HE: Readonly<Record<string, string>> = {
@@ -2763,25 +2770,75 @@ function humanizeSlug(slug: string): string {
   return cleaned.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
 }
 
+const SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
+  bereishit: "bereishis",
+  "chayei-sarah": "chayei-sara",
+  toldot: "toldos",
+  shemot: "shemos",
+  yitro: "yisro",
+  "ki-tisa": "ki-sisa",
+  "acharei-mot": "acharei-mos",
+  bechukotai: "bechukosai",
+  naso: "nasso",
+  behaalotcha: "behaalotecha",
+  chukat: "chukas",
+  matot: "matos",
+  maseei: "masei",
+  vaetchanan: "vaeschanan",
+  "ki-tetzei": "ki-seitzei",
+  "ki-tavo": "ki-savo",
+  "vezot-haberachah": "vezos-haberachah",
+  "shabbos-shuvah": "shabbat-shuvah",
+  sukkos: "sukkot",
+  "shabbos-chol-hamoed-sukkos": "shabbat-chol-hamoed-sukkot",
+  "shemini-atzeres": "shemini-atzeret",
+  shavuos: "shavuot",
+};
+
+const EXTRA_SECTION_LABELS_HE: Readonly<Record<string, string>> = {
+  shekalim: "פרשת שקלים",
+  zachor: "פרשת זכור",
+  parah: "פרשת פרה",
+  hachodesh: "פרשת החודש",
+  "shabbat-hagadol": "שבת הגדול",
+  "shabbos-hagadol": "שבת הגדול",
+  "pesach-sheini": "פסח שני",
+  "pesach-sheni": "פסח שני",
+  "rosh-chodesh-tevet": "ראש חודש טבת",
+  "rosh-chodesh-teves": "ראש חודש טבת",
+  "simchat-torah": "שמחת תורה",
+  "simchas-torah": "שמחת תורה",
+};
+
+function normalizeSectionSlug(secId: string): string {
+  const stripped = secId
+    .trim()
+    .toLowerCase()
+    .replace(/[-_]5\d{3}[-_]\d+$/, "")
+    .replace(/_/g, "-");
+  return SECTION_SLUG_ALIASES[stripped] ?? stripped;
+}
+
 export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string): string {
+  const normId = normalizeSectionSlug(secId);
   // Always display Parsha and יום טוב names in Hebrew, even in English UI mode.
-  if (secId !== "introduction" && secId !== "likutim") {
+  if (normId !== "introduction" && normId !== "likutim") {
     if (fallbackHe !== "") return fallbackHe;
-    const heMapped = SECTION_LABELS_HE[secId];
+    const heMapped = SECTION_LABELS_HE[normId] ?? EXTRA_SECTION_LABELS_HE[normId];
     if (heMapped !== undefined && heMapped !== "") return heMapped;
   }
   if (lang === "en") {
-    const mapped = SECTION_LABELS_EN[secId];
+    const mapped = SECTION_LABELS_EN[normId];
     if (mapped !== undefined && mapped !== "") return mapped;
     if (fallbackHe !== "") return fallbackHe;
-    return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;
+    return /^[a-z0-9_-]+$/.test(normId) ? humanizeSlug(normId) : secId;
   }
   if (fallbackHe !== "") return fallbackHe;
-  const heMapped = SECTION_LABELS_HE[secId];
+  const heMapped = SECTION_LABELS_HE[normId] ?? EXTRA_SECTION_LABELS_HE[normId];
   if (heMapped !== undefined && heMapped !== "") return heMapped;
-  const enMapped = SECTION_LABELS_EN[secId];
+  const enMapped = SECTION_LABELS_EN[normId];
   if (enMapped !== undefined && enMapped !== "") return enMapped;
-  return /^[a-z0-9_-]+$/.test(secId) ? humanizeSlug(secId) : secId;
+  return /^[a-z0-9_-]+$/.test(normId) ? humanizeSlug(normId) : secId;
 }
 
 export function eraLabelUi(lang: UiLang, eraCode: string, fallbackHe: string): string {
@@ -2804,6 +2861,45 @@ export function providerLabelUi(lang: UiLang, provider: string | null | undefine
   return lang === "en" ? row.en : row.he;
 }
 
+export function inferSourceProviderFromUrl(
+  provider?: string | null,
+  url?: string | null,
+): string {
+  const explicit = (provider ?? "").trim().toLowerCase();
+  if (explicit !== "" && explicit !== "sefaria" && explicit !== "unavailable") {
+    return explicit;
+  }
+  const u = (url ?? "").trim().toLowerCase();
+  if (u !== "") {
+    if (u.includes("sefaria.org")) return "sefaria";
+    if (u.includes("wikisource.org")) return "wikisource_he";
+    if (u.includes("dicta.org.il")) return "dicta_library";
+    if (u.includes("jewishbooks.org.il")) return "jewishbooks";
+    if (u.includes("otzaria") || u.includes("sivan22/otzaria")) return "otzaria";
+    if (u.includes("chabadlibrary.org")) return "chabadlibrary";
+    if (u.includes("daat.ac.il")) return "daat";
+    if (u.includes("benyehuda.org")) return "benyehuda";
+    if (u.includes("opensiddur.org")) return "opensiddur";
+  }
+  return explicit || "sefaria";
+}
+
+export function openExternalSourceLabelUi(
+  lang: UiLang,
+  provider?: string | null,
+  url?: string | null,
+  withArrow = true,
+): string {
+  const dict = UI_STRINGS[lang];
+  const resolved = inferSourceProviderFromUrl(provider, url);
+  if (resolved === "sefaria") {
+    return withArrow ? dict.openInSefaria : dict.openInSefaria.replace(/\s*↗$/, "");
+  }
+  const provLbl = providerLabelUi(lang, resolved);
+  const full = provLbl !== "" ? dict.openInProvider(provLbl) : dict.openExternalSource;
+  return withArrow ? full : full.replace(/\s*↗$/, "");
+}
+
 export function enumLabelUi(
   lang: UiLang,
   map: Readonly<Record<string, LocalizedPair>>,
@@ -2824,9 +2920,13 @@ export function formatOccasionUi(
   return formatOccasionLabel(labelHe, yearNum, yearHe, lang);
 }
 
-export function yearDisplayUi(lang: UiLang, yrHe: string, yrNum?: number | null): string {
+export function yearDisplayUi(_lang: UiLang, yrHe: string, yrNum?: number | null): string {
   const dispHe = formatHebrewYearDisplay(yrHe);
-  return lang === "en" ? (yrNum !== undefined && yrNum !== null && yrNum !== 0 ? String(yrNum) : dispHe) : dispHe;
+  if (dispHe !== "") return dispHe;
+  if (yrNum !== undefined && yrNum !== null && yrNum !== 0) {
+    return formatNumericHebrewYear(yrNum);
+  }
+  return "";
 }
 
 export function streamLabelUi(
@@ -2844,4 +2944,4 @@ export function courtLabelUi(lang: UiLang, courtId?: string | null): string {
   return COURT_LABELS_HE[courtId] || courtId;
 }
 
-export { formatHebrewYearDisplay, formatRefUi };
+export { formatHebrewYearDisplay, formatNumericHebrewYear, formatRefUi };

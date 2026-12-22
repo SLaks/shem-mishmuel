@@ -17,10 +17,12 @@ import {
 import {
   APPEARANCE_ROLE_EN,
   CORPUS_LABELS_EN,
+  formatHebrewYearDisplay,
+  formatRefUi,
   getUiDir,
   getUiStrings,
+  openExternalSourceLabelUi,
   sectionTitleUi,
-  formatHebrewYearDisplay,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import {
@@ -84,7 +86,6 @@ const SourceLocusCard = memo(function SourceLocusCard({
   tocById,
   actions,
 }: SourceLocusCardProps): ReactNode {
-  const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const { corpusId, corpTitleHe, bookTitleHe, locus } = item;
 
@@ -105,7 +106,7 @@ const SourceLocusCard = memo(function SourceLocusCard({
           marginBottom: "0.35rem",
         }}
       >
-        <h3 dir="rtl">{locus.display_ref_he ?? locus.sefaria_ref}</h3>
+        <h3 dir="rtl">{formatRefUi(locus.sefaria_ref, locus.display_ref_he)}</h3>
         <div
           style={{
             display: "inline-flex",
@@ -119,7 +120,7 @@ const SourceLocusCard = memo(function SourceLocusCard({
             dir={dir}
           >
             {corpusId === "liturgy" && <LiturgyIcon size={13} />}
-            {corpLabel} · {bookTitleHe}
+            {bookTitleHe === corpLabel || bookTitleHe === corpTitleHe ? corpLabel : `${corpLabel} · ${bookTitleHe}`}
           </span>
           {externalUrl !== "" && (
             <a
@@ -129,7 +130,7 @@ const SourceLocusCard = memo(function SourceLocusCard({
               rel="noopener noreferrer"
               dir={dir}
             >
-              {dict.openInSefaria}
+              {openExternalSourceLabelUi(uiLang, locus.source_provider, externalUrl, true)}
             </a>
           )}
         </div>

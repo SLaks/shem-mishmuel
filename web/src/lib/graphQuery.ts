@@ -1076,13 +1076,45 @@ export function buildCompassEgoGraph(
     left: new Map(),
     bottom: new Map(),
   };
+  const globalByCanonicalKey = new Map<
+    string,
+    { readonly quadrant: CompassQuadrant; readonly key: string; readonly score: number }
+  >();
+
+  const canonicalCompassKey = (item: CompassNeighborItem): string => {
+    if (item.nodeKind === "Maamar") {
+      const cleanMid = item.nodeId.startsWith("maamar:")
+        ? item.nodeId.slice("maamar:".length)
+        : item.nodeId;
+      return `maamar:${cleanMid.toLowerCase()}`;
+    }
+    const rawRef = (
+      item.sefariaRef ??
+      (item.nodeId.startsWith("source:")
+        ? item.nodeId.slice("source:".length)
+        : item.nodeId.startsWith("src:")
+          ? item.nodeId.slice("src:".length)
+          : "")
+    ).trim();
+    if (rawRef !== "") {
+      return `source:${rawRef.toLowerCase().replace(/\s+/g, " ")}`;
+    }
+    return `${item.nodeKind.toLowerCase()}:${item.labelHe.trim() || item.nodeId.toLowerCase()}`;
+  };
 
   const addCandidate = (item: CompassNeighborItem): void => {
-    const map = buckets[item.quadrant];
-    const prev = map.get(item.nodeId);
-    if (prev === undefined || item.specificityScore > prev.specificityScore) {
-      map.set(item.nodeId, item);
+    const canonKey = canonicalCompassKey(item);
+    const existing = globalByCanonicalKey.get(canonKey);
+    if (existing !== undefined) {
+      if (item.specificityScore <= existing.score) return;
+      buckets[existing.quadrant].delete(existing.key);
     }
+    buckets[item.quadrant].set(canonKey, item);
+    globalByCanonicalKey.set(canonKey, {
+      quadrant: item.quadrant,
+      key: canonKey,
+      score: item.specificityScore,
+    });
   };
 
   if (centerNode !== undefined) {
@@ -1271,12 +1303,16 @@ function classifyNeighborQuadrant(
       ? "right"
       : "left";
   }
-  if (
-    node.kind === "Work" ||
-    node.kind === "Author" ||
-    node.kind === "ChassidicCourt" ||
-    node.tier === 6
-  ) {
+  if (node.kind === "ChassidicCourt" || node.tier === 6) {
+    return "right";
+  }
+  if (node.kind === "Work" || node.kind === "Author") {
+    if (
+      (node.tier !== undefined && node.tier <= 5) ||
+      (node.year !== undefined && node.year > 0 && node.year < 1700)
+    ) {
+      return "top";
+    }
     return "right";
   }
   return "top";

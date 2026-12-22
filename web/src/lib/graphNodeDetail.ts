@@ -14,7 +14,7 @@ import type {
   TopicsDocument,
   TopicSubtab,
 } from "../types/corpus.ts";
-import { toSefariaUrl } from "../utils/format.ts";
+import { formatHebrewYearDisplay, formatNumericHebrewYear, toSefariaUrl } from "../utils/format.ts";
 import type {
   CompiledGraphIndex,
   GraphEdgeKind,
@@ -258,7 +258,7 @@ export function buildGraphNodeDetail({
       maamarId: mid,
       headerHe: te?.header_he ?? entry.headerHe,
       ...(te?.year_he !== undefined
-        ? { yearHe: te.year_he }
+        ? { yearHe: formatHebrewYearDisplay(te.year_he) }
         : entry.yearHe !== undefined
           ? { yearHe: entry.yearHe }
           : prev?.yearHe !== undefined
@@ -304,7 +304,7 @@ export function buildGraphNodeDetail({
         upsertDiscourse({
           maamarId: cleanMaamarId(nb.id),
           headerHe: nb.labelHe,
-          ...(nb.year !== undefined ? { yearHe: String(nb.year) } : {}),
+          ...(nb.year !== undefined ? { yearHe: formatNumericHebrewYear(nb.year) } : {}),
           ...(inc.segIndex !== undefined ? { segIndex: inc.segIndex } : {}),
           edgeKind: inc.kind,
         });
@@ -799,9 +799,9 @@ export function getPopupGraphContext(
         maamarId: mid,
         headerHe: te?.header_he ?? nb.labelHe,
         ...(te?.year_he !== undefined
-          ? { yearHe: te.year_he }
+          ? { yearHe: formatHebrewYearDisplay(te.year_he) }
           : nb.year !== undefined
-            ? { yearHe: String(nb.year) }
+            ? { yearHe: formatNumericHebrewYear(nb.year) }
             : {}),
         ...(inc.segIndex !== undefined ? { segIndex: inc.segIndex } : {}),
         edgeKind: inc.kind,

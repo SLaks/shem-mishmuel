@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type ReactNode } from "react";
 import {
   clearStudyTable,
   exportStudyData,
+  getAllHighlights,
   getAllNotes,
   getBookmarks,
   getChazarahCards,
@@ -9,6 +10,7 @@ import {
   getStudyTableItems,
   importStudyData,
   moveStudyTableItemPosition,
+  removeSegmentHighlight,
   removeStudyTableItem,
   reorderStudyTableItem,
   updateChazarahCard,
@@ -55,6 +57,33 @@ export function StudyHubModal(): ReactNode {
 
   const bookmarks = getBookmarks();
   const allNotes = getAllNotes();
+  const allHighlightsMap = getAllHighlights();
+  const highlightsList: {
+    readonly maamarId: string;
+    readonly segIndex: number;
+    readonly text: string;
+    readonly createdAt: string;
+    readonly titleHe: string;
+  }[] = [];
+  for (const [k, items] of Object.entries(allHighlightsMap)) {
+    const sepIdx = k.lastIndexOf(":");
+    if (sepIdx <= 0) continue;
+    const mid = k.slice(0, sepIdx);
+    const sIdx = Number(k.slice(sepIdx + 1));
+    if (!Number.isFinite(sIdx)) continue;
+    const tHe = tocById[mid]?.header_he ?? mid;
+    for (const hl of items) {
+      highlightsList.push({
+        maamarId: mid,
+        segIndex: sIdx,
+        text: hl.text,
+        createdAt: hl.createdAt,
+        titleHe: tHe,
+      });
+    }
+  }
+  highlightsList.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  const notesAndHighlightsTotal = Object.keys(allNotes).length + highlightsList.length;
   const learned = getLearnedSet();
   const chazarahCards = getChazarahCards();
   const dueChazarah = getDueChazarahCards(chazarahCards);
@@ -63,7 +92,7 @@ export function StudyHubModal(): ReactNode {
 
   const tabs: readonly (readonly [StudyHubTab, string])[] = [
     ["bookmarks", `${dict.studyTabBookmarks} (${String(bookmarks.length)})`],
-    ["notes", `${dict.studyTabNotes} (${String(Object.keys(allNotes).length)})`],
+    ["notes", `${dict.studyTabNotes} (${String(notesAndHighlightsTotal)})`],
     ["learned", `${dict.studyTabLearned} (${String(learned.size)}/${String(flatTocList.length)})`],
     [
       "chazarah",
@@ -227,26 +256,65 @@ export function StudyHubModal(): ReactNode {
           ))}
 
         {studyHubTab === "notes" &&
-          (notesList.length > 0 ? (
-            notesList.map((n) => (
-              <a
-                key={`${n.maamarId}-${String(n.segIndex)}`}
-                className="search-result-card"
-                href={makeUrl(n.maamarId, n.segIndex)}
-                data-study-jump="1"
-              >
-                <div className="search-result-meta" dir="rtl">
-                  {n.titleHe || n.maamarId} ·{" "}
-                  {isEn ? `Seg. ${String(n.segIndex)}` : intToGematria(n.segIndex)}
+          (notesList.length > 0 || highlightsList.length > 0 ? (
+            <>
+              {notesList.map((n) => (
+                <a
+                  key={`note-${n.maamarId}-${String(n.segIndex)}`}
+                  className="search-result-card"
+                  href={makeUrl(n.maamarId, n.segIndex)}
+                  data-study-jump="1"
+                >
+                  <div className="search-result-meta" dir="rtl">
+                    {n.titleHe || n.maamarId} ·{" "}
+                    {isEn ? `Seg. ${String(n.segIndex)}` : intToGematria(n.segIndex)}
+                  </div>
+                  <div className="search-result-snippet" dir="rtl">
+                    {n.text}
+                  </div>
+                </a>
+              ))}
+              {highlightsList.map((hl) => (
+                <div
+                  key={`hl-${hl.maamarId}-${String(hl.segIndex)}-${hl.createdAt}-${hl.text.slice(0, 16)}`}
+                  className="search-result-card"
+                  data-study-highlight-card="1"
+                  style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}
+                >
+                  <a
+                    href={makeUrl(hl.maamarId, hl.segIndex)}
+                    data-study-jump="1"
+                    style={{ flex: 1, textDecoration: "none", color: "inherit" }}
+                  >
+                    <div className="search-result-meta" dir="rtl">
+                      <span className="occ-chip" style={{ marginInlineEnd: "0.35rem" }}>
+                        {dict.highlightBtn}
+                      </span>
+                      {hl.titleHe} ·{" "}
+                      {isEn ? `Seg. ${String(hl.segIndex)}` : intToGematria(hl.segIndex)}
+                    </div>
+                    <div className="search-result-snippet" dir="rtl">
+                      <mark>{hl.text}</mark>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    className="seg-tool-btn"
+                    data-remove-study-highlight="1"
+                    aria-label={dict.deleteBtn}
+                    onClick={() => {
+                      removeSegmentHighlight(hl.maamarId, hl.segIndex, hl.text);
+                      bumpStudyRevision();
+                    }}
+                  >
+                    <CloseIcon size={13} />
+                  </button>
                 </div>
-                <div className="search-result-snippet" dir="rtl">
-                  {n.text}
-                </div>
-              </a>
-            ))
+              ))}
+            </>
           ) : (
             <p dir={dir} style={{ color: "var(--ink-muted)" }}>
-              {isEn ? "No personal notes yet." : "אין הערות אישיות עדיין."}
+              {isEn ? "No personal notes or highlights yet." : "אין הערות אישיות או הדגשות עדיין."}
             </p>
           ))}
 
@@ -445,7 +513,7 @@ export function StudyHubModal(): ReactNode {
                   onClick={handleExportSefariaJson}
                 >
                   <DownloadIcon size={13} />
-                  {isEn ? "Sefaria Sheet (.json)" : "דף ספאריא (.json)"}
+                  {isEn ? <>Sefaria Sheet (<bdi dir="ltr">.json</bdi>)</> : <>דף ספאריא (<bdi dir="ltr">.json</bdi>)</>}
                 </button>
                 <button
                   type="button"
