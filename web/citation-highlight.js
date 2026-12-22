@@ -39,7 +39,11 @@ export function normalizeExcerptSpans(rawSpans, maxLen) {
   let prevEnd = 0;
   for (const sp of parsed) {
     if (sp.start >= prevEnd) {
-      nonOverlapping.push(sp);
+      nonOverlapping.push({ start: sp.start, end: sp.end });
+      prevEnd = sp.end;
+    } else if (sp.end > prevEnd && nonOverlapping.length > 0) {
+      const last = nonOverlapping[nonOverlapping.length - 1];
+      last.end = sp.end;
       prevEnd = sp.end;
     }
   }

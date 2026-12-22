@@ -210,3 +210,78 @@ test("buildAnnotatedMakorNodes classifies opening vs closing quote glyphs by gly
   // Opening ” at 13 must appear AFTER [1], while closing “ at 28 must appear BEFORE [2]
   assert.equal(visibleOrder, "אמר רב פלוני [1]”שהצדיקים יושבים“[2]");
 });
+
+test("buildAnnotatedMakorNodes enforces half-open sub-segment ownership [rStart, rEnd) without duplicating quotes", () => {
+  const segment: Segment = {
+    seg_index: 1,
+    source_raw: "פסוק ראשון. פסוק שני.",
+    source_nikud: "פָּסוּק רִאשׁוֹן. פָּסוּק שֵׁנִי.",
+    editorial: {
+      punct_edits: [
+        { raw_pos: 0, replace_len: 0, text: "”" },
+        { raw_pos: 10, replace_len: 0, text: "“" },
+        { raw_pos: 12, replace_len: 0, text: "”" },
+        { raw_pos: 20, replace_len: 0, text: "“" },
+      ],
+      sub_segments: [
+        { sub_index: 1, raw_start: 0, raw_end: 12 },
+        { sub_index: 2, raw_start: 12, raw_end: 21 },
+      ],
+    },
+  };
+  const sub1 = buildAnnotatedMakorNodes({
+    segment,
+    citations: [],
+    showNikud: false,
+    showPunct: true,
+    rangeStart: 0,
+    rangeEnd: 12,
+  });
+  const sub2 = buildAnnotatedMakorNodes({
+    segment,
+    citations: [],
+    showNikud: false,
+    showPunct: true,
+    rangeStart: 12,
+    rangeEnd: 21,
+  });
+  const txt1 = flattenVisibleText(sub1);
+  const txt2 = flattenVisibleText(sub2);
+  // Opening quote at boundary 12 belongs strictly to sub-segment 2, never trailing at the end of sub-segment 1
+  assert.equal(txt1, "”פסוק ראשון“. ");
+  assert.equal(txt2, "”פסוק שני“.");
+
+  // And if a closing quote sits right at the split boundary 12, it belongs strictly to sub-segment 1
+  const boundaryCloseSeg: Segment = {
+    seg_index: 1,
+    source_raw: "ציטוט ראשון המשך שני",
+    editorial: {
+      punct_edits: [
+        { raw_pos: 0, replace_len: 0, text: "”" },
+        { raw_pos: 11, replace_len: 0, text: "“" },
+      ],
+    },
+  };
+  const b1 = flattenVisibleText(
+    buildAnnotatedMakorNodes({
+      segment: boundaryCloseSeg,
+      citations: [],
+      showNikud: false,
+      showPunct: true,
+      rangeStart: 0,
+      rangeEnd: 11,
+    }),
+  );
+  const b2 = flattenVisibleText(
+    buildAnnotatedMakorNodes({
+      segment: boundaryCloseSeg,
+      citations: [],
+      showNikud: false,
+      showPunct: true,
+      rangeStart: 11,
+      rangeEnd: 20,
+    }),
+  );
+  assert.equal(b1, "”ציטוט ראשון“");
+  assert.equal(b2, " המשך שני");
+});

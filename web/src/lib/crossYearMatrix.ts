@@ -360,6 +360,7 @@ export interface CrossYearGroup {
   readonly yearMin: number;
   readonly yearMax: number;
   readonly yearSpan: number;
+  readonly distinctYearCount: number;
   readonly erasSpanned: readonly HistoricalEraId[];
   readonly rows: readonly CrossYearRow[];
   readonly sharedAnchors: readonly CrossYearAnchorRef[];
@@ -703,6 +704,8 @@ function finalizeCompiledMatrix(
   groups: readonly CrossYearGroup[],
 ): CompiledCrossYearMatrix {
   const sortedGroups = [...groups].sort((a, b) => {
+    const yd = b.distinctYearCount - a.distinctYearCount;
+    if (yd !== 0) return yd;
     const rd = b.rows.length - a.rows.length;
     if (rd !== 0) return rd;
     const sd = b.yearSpan - a.yearSpan;
@@ -763,6 +766,7 @@ function buildFinalizedGroup(params: {
   readonly anchorRef?: string;
   readonly anchorDisplayHe?: string;
   readonly explicitCalendarBridge?: boolean;
+  readonly explicitDistinctYearCount?: number;
   readonly rawRows: readonly Omit<CrossYearRow, "sharedAnchorRefs" | "uniqueAnchorRefs">[];
   readonly rawEdges: readonly CrossYearEvolutionEdge[];
   readonly groupSharedAnchors?: readonly CrossYearAnchorRef[];
@@ -794,6 +798,11 @@ function buildFinalizedGroup(params: {
 
   const yearMin = rows[0]?.yearNum ?? TIMELINE_MIN_YEAR;
   const yearMax = rows[rows.length - 1]?.yearNum ?? yearMin;
+  const computedDistinctYears = new Set(rows.map((r) => r.yearNum)).size;
+  const distinctYearCount =
+    params.explicitDistinctYearCount !== undefined && params.explicitDistinctYearCount >= 1
+      ? params.explicitDistinctYearCount
+      : Math.max(1, computedDistinctYears);
   const erasSpanned: HistoricalEraId[] = [];
   for (const band of HISTORICAL_ERA_BANDS) {
     if (rows.some((r) => r.historicalEra === band.id)) {
@@ -852,6 +861,7 @@ function buildFinalizedGroup(params: {
     yearMin,
     yearMax,
     yearSpan: Math.max(0, yearMax - yearMin),
+    distinctYearCount,
     erasSpanned,
     rows,
     sharedAnchors,
@@ -932,6 +942,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
           : undefined;
 
     const basis = typeof rg["basis"] === "string" ? rg["basis"].trim() : "";
+    const explicitDistinctYearCount = readNum(rg, ["distinct_year_count", "distinctYearCount"]);
     const finalized = buildFinalizedGroup({
       groupId,
       titleHe,
@@ -939,6 +950,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
       ...(anchorRef !== "" ? { anchorRef } : {}),
       ...(anchorDisplayHe !== "" ? { anchorDisplayHe } : {}),
       ...(explicitBridge !== undefined ? { explicitCalendarBridge: explicitBridge } : {}),
+      ...(explicitDistinctYearCount !== undefined ? { explicitDistinctYearCount } : {}),
       rawRows: parsedRows,
       rawEdges: groupEdges,
       groupSharedAnchors: groupShared,

@@ -10,9 +10,11 @@
  * like `kushyaTethers.length === 2` or `primaryQuoted >= 1700`.
  */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
+import { tokenizeClientQuery } from "../../web/search-matcher.js";
 
 import {
   buildExcerptHighlightRuns,
@@ -142,5 +144,35 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       showPunct: false,
     });
     assert.ok(nodes.length > 0);
+  });
+
+  it("maintains 1-for-1 cross-runtime parity between Python norm_client_query and JS tokenizeClientQuery", () => {
+    const sampleQueries = [
+      'רש"י על התורה',
+      'זוה"ק בראשית',
+      'ובש"ס שבת כ״א ע״ב',
+      "ה' אלקים אמת",
+      'מהר"ל מפראג — נר מצוה',
+      "אור החיים הקדוש",
+    ];
+    const repoRoot = path.resolve(import.meta.dirname, "../..");
+    const pyScript = [
+      "import json, sys",
+      "from smlib.hebrew_norm import norm_client_query",
+      "qs = json.loads(sys.argv[1])",
+      "print(json.dumps([norm_client_query(q) for q in qs], ensure_ascii=False))",
+    ].join("; ");
+    const pyOut = execFileSync(
+      "uv",
+      ["run", "python", "-c", pyScript, JSON.stringify(sampleQueries)],
+      {
+        cwd: repoRoot,
+        env: { ...process.env, PYTHONPATH: path.join(repoRoot, "scripts") },
+        encoding: "utf8",
+      },
+    );
+    const pyParsed = JSON.parse(pyOut.trim()) as unknown[];
+    const jsParsed = sampleQueries.map((q) => tokenizeClientQuery(q));
+    assert.deepEqual(jsParsed, pyParsed);
   });
 });

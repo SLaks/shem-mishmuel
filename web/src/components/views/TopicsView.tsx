@@ -147,6 +147,7 @@ function mapCrossYearGroupToView(
     isCalendarBridge: group.isCalendarBridge,
     sectionsInvolved: group.sectionIds,
     yearSpanLabelHe,
+    distinctYearCount: group.distinctYearCount,
     rows,
     edges: group.evolutionEdges.map((e, idx) => ({
       id: `${group.groupId}-e-${String(idx)}`,

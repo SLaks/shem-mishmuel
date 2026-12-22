@@ -124,6 +124,7 @@ describe("Cross-Year Comparative Matrix & Chronological River Engine", () => {
     assert.equal(grp.yearMin, 5671);
     assert.equal(grp.yearMax, 5681);
     assert.equal(grp.yearSpan, 10);
+    assert.equal(grp.distinctYearCount, 3);
     assert.deepEqual(grp.erasSpanned, [
       "pre_wwi_sochatchov",
       "wwi_refugee_lodz",

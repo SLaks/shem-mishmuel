@@ -6,8 +6,10 @@ import {
   findFullTextMatch,
   matchesQuery,
   normSearchHebrew,
+  scoreQueryMatch,
   skeletonVavYod,
   stripDiacriticsOnly,
+  tokenizeClientQuery,
 } from "../../web/search-matcher.js";
 
 describe("web/search-matcher unified Sefer, Topic, and Citation matching", () => {
@@ -142,5 +144,38 @@ describe("web/search-matcher corner cases", () => {
     const sefer = expandQueryTerms("משנה תורה", { domain: "sefer" });
     const topic = expandQueryTerms("משנה תורה", { domain: "topic" });
     assert.ok(sefer.altPhrases.length > topic.altPhrases.length);
+  });
+
+  it("tokenizeClientQuery preserves acronym identity alongside expanded forms and scoreQueryMatch boosts primary titles", () => {
+    const toks = tokenizeClientQuery('רש"י בש"ס');
+    assert.equal(toks.length, 2);
+    const [t0, t1] = toks;
+    assert.ok(t0 && t1);
+    assert.equal(t0.is_acronym, true);
+    assert.equal(t0.cons, "רשי");
+    assert.equal(t0.expanded_cons, "");
+    assert.equal(t1.is_acronym, true);
+    assert.equal(t1.cons, "בשס");
+    assert.ok(t1.expanded_cons.length > 3);
+
+    const exactRashiBook = scoreQueryMatch(
+      ['רש"י על בראשית', 'רש"י על בראשית ל״ז:א׳', "Rashi on Genesis 37:1:1", "פירוש רש״י"],
+      'רש"י',
+      { domain: "sefer" },
+    );
+    const incidentalBodyMention = scoreQueryMatch(
+      ["תלמוד בבלי — שבת", "שבת כ״א ע״ב", "Shabbat 21b:2", "כמו שפירש רבי שלמה יצחקי בסוגיא"],
+      'רש"י',
+      { domain: "sefer" },
+    );
+    assert.ok(exactRashiBook > incidentalBodyMention);
+  });
+
+  it("findFullTextMatch enforces word/proclitic boundaries on short <=3-char queries", () => {
+    // "נר" must NOT false-match inside "נראה", while still matching standalone "נר" or proclitic "ובנר"
+    assert.equal(findFullTextMatch("נראה לעין כל אדם", "נר"), null);
+    const procliticHit = findFullTextMatch("נראה כי ובנר מצוה ותורה אור", "נר");
+    assert.ok(procliticHit !== null);
+    assert.equal( "נראה כי ובנר מצוה ותורה אור".slice(procliticHit.matchStart, procliticHit.matchEnd), "ובנר");
   });
 });

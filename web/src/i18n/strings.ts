@@ -264,6 +264,7 @@ export interface UiStrings {
   readonly themeCoreQuestion: string;
   readonly themeChronoEvolution: string;
   readonly themePathwayHeading: string;
+  readonly themeStartPathwayBtn: string;
   readonly themeStepLabel: (stepNum: number, stepG: string, roleLbl: string) => string;
 
   readonly modalHeading: string;
@@ -965,6 +966,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     themeCoreQuestion: "שאלת היסוד המשותפת:",
     themeChronoEvolution: "התפתחות לאורך השנים:",
     themePathwayHeading: "מסלול לימוד מומלץ בחבורה:",
+    themeStartPathwayBtn: "צא למסלול לימוד מודרך ←",
     themeStepLabel: (_stepNum, stepG, roleLbl) => `שלב ${stepG} · ${roleLbl}`,
 
     modalHeading: "על המהדורה ומנגנון האימות העיוור",
@@ -1845,6 +1847,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     themeCoreQuestion: "Shared Core Question:",
     themeChronoEvolution: "Chronological Evolution:",
     themePathwayHeading: "Recommended Study Pathway:",
+    themeStartPathwayBtn: "Start Guided Study Pathway →",
     themeStepLabel: (stepNum, _stepG, roleLbl) =>
       `Step ${String(stepNum)} · ${roleLbl}`,
 

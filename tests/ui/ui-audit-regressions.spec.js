@@ -60,12 +60,12 @@ test.describe("UI Audit Regressions: Hebrew Parsha/Year Invariance, Study Table 
     page,
   }) => {
     await page.goto("/themes");
-    const firstStepLink = page.locator(".pathway-step").first();
-    await expect(firstStepLink).toBeVisible();
-    const stepHref = await firstStepLink.getAttribute("href");
-    expect(stepHref).toMatch(/^\/maamar\/[a-z0-9-]+$/);
+    const launchBtn = page.locator("[data-launch-pathway]").first();
+    await expect(launchBtn).toBeVisible();
+    const launchHref = await launchBtn.getAttribute("href");
+    expect(launchHref).toMatch(/^\/maamar\/[a-z0-9-]+$/);
 
-    await firstStepLink.click();
+    await launchBtn.click();
     const pathwayBanner = page.locator("[data-theme-pathway-banner]");
     await expect(pathwayBanner).toBeVisible();
 
