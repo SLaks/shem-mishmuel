@@ -19,12 +19,13 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    entries: ["index.html"],
+    entries: ["index.html", "web/demos/index.html"],
   },
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
+        demos: path.resolve(import.meta.dirname, "web/demos/index.html"),
       },
     },
   },
