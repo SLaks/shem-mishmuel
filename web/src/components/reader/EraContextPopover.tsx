@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, type ReactNode } from "react";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
-import { getUiDir } from "../../i18n/strings.ts";
+import { formatHebrewYearDisplay, getUiDir } from "../../i18n/strings.ts";
 import type { EraAndLineageDocument, HistoricalEraId } from "../../lib/biureiMusagim.ts";
 import { useAppSelector } from "../../state/appBridge.ts";
 import { CloseIcon } from "../common/Icons.tsx";
@@ -80,8 +80,8 @@ export const EraContextPopover = memo(function EraContextPopover({
           <div className="era-context-kicker">
             {eraCard !== undefined
               ? isEn
-                ? `${eraCard.location_en} · ${eraCard.year_range_ce}`
-                : `${eraCard.location_he} · ${eraCard.year_range_he}`
+                ? `${eraCard.location_en} · ${formatHebrewYearDisplay(eraCard.year_range_he)} (${eraCard.year_range_ce})`
+                : `${eraCard.location_he} · ${formatHebrewYearDisplay(eraCard.year_range_he)}`
               : isEn
                 ? "Historical Era"
                 : "רקע התקופה"}
@@ -116,8 +116,8 @@ export const EraContextPopover = memo(function EraContextPopover({
         <div className="era-milestone-banner" dir={dir}>
           <div className="era-milestone-year">
             {isEn
-              ? `${milestone.year_he} (${String(milestone.year_ce)}) · ${milestone.location_en}`
-              : `שנת ${milestone.year_he} (${String(milestone.year_ce)}) · ${milestone.location_he}`}
+              ? `${formatHebrewYearDisplay(milestone.year_he)} (${String(milestone.year_ce)}) · ${milestone.location_en}`
+              : `שנת ${formatHebrewYearDisplay(milestone.year_he)} (${String(milestone.year_ce)}) · ${milestone.location_he}`}
           </div>
           <strong className="era-milestone-head">
             {isEn ? milestone.headline_en : milestone.headline_he}

@@ -783,18 +783,221 @@ def era_for_year(yr_num: int) -> tuple[str, str]:
     return ("post_wwi_poland_otwock", 'לאחר המלחמה – פולין ואוטבוצק (תרע"ט–תרפ"ו)')
 
 
+_VOL_BASE_ORD: dict[str, int] = {
+    "bereishis": 10,
+    "shemos": 30,
+    "vayikra": 50,
+    "bamidbar": 70,
+    "devarim": 90,
+    "moadim": 120,
+}
+
+
+def _build_section_sort_ordinals() -> dict[str, int]:
+    table: dict[str, int] = {
+        "introduction": 1,
+        "first introduction": 1,
+        "petichta": 1,
+        "proem": 1,
+        "baraita derabbi yishmael": 1,
+        "second introduction": 2,
+        "third introduction": 3,
+        # Five Books of Torah (Chumashim) — English & Hebrew aligned
+        "genesis": 11,
+        "bereshit": 11,
+        "bereishit": 11,
+        "bereishis": 11,
+        "exodus": 31,
+        "shemot": 31,
+        "shemos": 31,
+        "leviticus": 51,
+        "vayikra": 51,
+        "numbers": 71,
+        "bamidbar": 71,
+        "deuteronomy": 91,
+        "devarim": 91,
+        # Arba'ah Turim / Shulchan Arukh
+        "orach chayim": 201,
+        "orach chaim": 201,
+        "yoreh de'ah": 202,
+        "yoreh deah": 202,
+        "even haezer": 203,
+        "even ha'ezer": 203,
+        "choshen mishpat": 204,
+        # Numbered Volumes, Treatises & Gates
+        "volume i": 221,
+        "volume ii": 222,
+        "volume iii": 223,
+        "anthology": 229,
+        "mei hashiloach anthology": 229,
+        "positive commandments": 241,
+        "negative commandments": 242,
+        "first gate": 251,
+        "second gate": 252,
+        "third gate": 253,
+        "fourth gate": 254,
+        "fifth gate": 255,
+        "sixth gate": 256,
+        "seventh gate": 257,
+        "eighth gate": 258,
+        "ninth gate": 259,
+        "tenth gate": 260,
+        "first treatise": 271,
+        "second treatise": 272,
+        "third treatise": 273,
+        "fourth treatise": 274,
+        "fifth treatise": 275,
+        "sixth treatise": 276,
+        "seventh treatise": 277,
+        "eighth treatise": 278,
+        "ninth treatise": 279,
+        "tenth treatise": 280,
+    }
+    for sef_key, (sec_id, vol_id, _stype, ord_in_vol, _title_he, aliases) in NODE_CATALOG.items():
+        if sec_id == "introduction":
+            continue
+        ord_val = _VOL_BASE_ORD.get(vol_id, 150) + ord_in_vol
+        for raw_alias in (sef_key, sec_id, *aliases):
+            norm_a = re.sub(r"\s+", " ", raw_alias.strip().lower().replace("’", "'").replace("-", " "))
+            if norm_a and not any("א" <= ch <= "ת" for ch in norm_a):
+                table.setdefault(norm_a, ord_val)
+                table.setdefault(f"parashat {norm_a}", ord_val)
+                table.setdefault(f"for {norm_a}", ord_val)
+    variants = {
+        "vayetze": table["vayetzei"],
+        "shmini": table["shemini"],
+        "acharei mot": table["achrei mot"],
+        "behaalotcha": table["beha'alotcha"],
+        "shlach": table["sh'lach"],
+        "shelach": table["sh'lach"],
+        "vaetchanan": table["vaetchanan"],
+        "reeh": table["re'eh"],
+        "ki tetzei": table["ki teitzei"],
+        "vayelech": table["vayeilech"],
+        "haazinu": table["ha'azinu"],
+        "vezot haberakhah": table["v'zot haberachah"],
+        "vayekhi": table["vayechi"],
+        "chanuka": table["chanukah"],
+        "for chanuka": table["chanukah"],
+        "for chanukah": table["chanukah"],
+        "hanukkah": table["chanukah"],
+    }
+    for vk, vv in variants.items():
+        table[vk] = vv
+        table[f"parashat {vk}"] = vv
+    return table
+
+
+_SECTION_SORT_ORDINALS: dict[str, int] = _build_section_sort_ordinals()
+_SUBPART_STRIP_LOC_RE = re.compile(r"\s+\d+[ab]?(?:[:.\-–]\d+[ab]?)*$")
+
+_CANONICAL_LOCUS_PREFIX_REPLS: tuple[tuple[str, str], ...] = (
+    ("1 Samuel ", "I Samuel "),
+    ("2 Samuel ", "II Samuel "),
+    ("1 Kings ", "I Kings "),
+    ("2 Kings ", "II Kings "),
+    ("1 Chronicles ", "I Chronicles "),
+    ("2 Chronicles ", "II Chronicles "),
+    ("Bereishit Rabbah ", "Bereshit Rabbah "),
+    ("Shulchan Aruch, ", "Shulchan Arukh, "),
+    ("Bach, Orach Chaim ", "Bach, Orach Chayim "),
+    ("Tur, Orach Chaim ", "Tur, Orach Chayim "),
+    ("Shulchan Arukh, Orach Chaim ", "Shulchan Arukh, Orach Chayim "),
+)
+_CANONICAL_LOCUS_SUBSTR_REPLS: tuple[tuple[str, str], ...] = ((", Al HaNisim", ", Al HaNissim"),)
+_MULTI_WS_RE = re.compile(r"\s+")
+
+
+def canonicalize_locus_ref(sefaria_ref: str) -> str:
+    """Canonicalize benign Sefaria spelling variants so `/sources` never emits duplicate locus cards."""
+    s = _MULTI_WS_RE.sub(" ", (sefaria_ref or "").strip())
+    if not s:
+        return s
+    for bad_p, good_p in _CANONICAL_LOCUS_PREFIX_REPLS:
+        if s.startswith(bad_p):
+            s = good_p + s[len(bad_p) :]
+    for bad_sub, good_sub in _CANONICAL_LOCUS_SUBSTR_REPLS:
+        if bad_sub in s:
+            s = s.replace(bad_sub, good_sub)
+    return s
+
+
+def _subpart_sort_token(part: str) -> str | None:
+    cleaned = _SUBPART_STRIP_LOC_RE.sub("", part.strip()).strip()
+    if not cleaned:
+        return None
+    low = re.sub(r"\s+", " ", cleaned.lower().replace("’", "'").replace("-", " ")).strip()
+    if low in _SECTION_SORT_ORDINALS:
+        ord_v = _SECTION_SORT_ORDINALS[low]
+        return f"0000.{ord_v:04d}" if ord_v <= 3 else f"s{ord_v:04d}"
+    for intro_k, intro_v in (
+        ("third introduction", 3),
+        ("second introduction", 2),
+        ("first introduction", 1),
+        ("introduction", 1),
+        ("petichta", 1),
+        ("proem", 1),
+    ):
+        if low.startswith(intro_k):
+            return f"0000.{intro_v:04d}"
+    for tr_idx, tr_word in enumerate(
+        ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"), 1
+    ):
+        if low.startswith(f"{tr_word} treatise"):
+            return f"s{270 + tr_idx:04d}"
+        if low.startswith(f"{tr_word} gate"):
+            return f"s{250 + tr_idx:04d}"
+    slug = re.sub(r"[^a-z0-9]+", "_", low).strip("_")
+    return f"s0900_{slug[:28]}" if slug else None
+
+
+def _is_bavli_daf_ref(sref: str) -> bool:
+    if sref.startswith(BAVLI_BOOK_PREFIXES):
+        return True
+    if " on " in sref and "," not in sref:
+        target_part = sref.split(" on ", 1)[1].lstrip()
+        return target_part.startswith(BAVLI_BOOK_PREFIXES)
+    return False
+
+
 def compute_sort_key(ref: str) -> str:
-    """Compute zero-padded canonical sort key for Bavli daf/amud or chapter/verse references."""
-    m_daf = _DAF_RE.search(ref)
-    if m_daf and ref.startswith(BAVLI_BOOK_PREFIXES):
+    """Compute zero-padded canonical sort key for Bavli daf, multi-section works, or chapter/verse references."""
+    sref = (ref or "").strip()
+    m_daf = _DAF_RE.search(sref)
+    if m_daf and _is_bavli_daf_ref(sref):
         daf = int(m_daf.group(1))
         amud = 1 if m_daf.group(2) == "a" else 2
         seg = int(m_daf.group(3) or 1)
         return f"{daf:03d}.{amud}.{seg:03d}"
-    nums = [int(x) for x in _NUM_RE.findall(ref)]
-    if nums:
-        return ".".join(f"{n:04d}" for n in nums[:3])
-    return ref
+
+    prefix_tokens: list[str] = []
+    if "," in sref and not _REG.is_external_ref(sref):
+        parts = [p.strip() for p in sref.split(",")[1:] if p.strip()]
+        for p in parts:
+            tok = _subpart_sort_token(p)
+            if tok:
+                prefix_tokens.append(tok)
+
+    tail_key = ""
+    if m_daf:
+        nums_before = [int(x) for x in _NUM_RE.findall(sref[: m_daf.start()])]
+        daf = int(m_daf.group(1))
+        amud = 1 if m_daf.group(2) == "a" else 2
+        seg = int(m_daf.group(3) or 1)
+        vol_prefix = f"{nums_before[0]:04d}." if nums_before else ""
+        tail_key = f"{vol_prefix}{daf:04d}.{amud}.{seg:04d}"
+    else:
+        nums = [int(x) for x in _NUM_RE.findall(sref)]
+        if nums:
+            tail_key = ".".join(f"{n:04d}" for n in nums[:3])
+
+    if prefix_tokens and tail_key:
+        return ".".join([*prefix_tokens, tail_key])
+    if prefix_tokens:
+        return ".".join(prefix_tokens)
+    if tail_key:
+        return tail_key
+    return sref
 
 
 def _author_for_category(cat_l: str) -> str:

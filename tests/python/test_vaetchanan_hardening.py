@@ -203,7 +203,10 @@ class TestVaetchananHardening(unittest.TestCase):
             self.assertNotIn("auto_perush_maharzu", ids)
 
     def test_mlm_batched_scoring_handles_multiple_targets(self) -> None:
-        import torch
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("torch not installed")
 
         class _FakeTok:
             mask_token = "[MASK]"

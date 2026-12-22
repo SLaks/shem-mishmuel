@@ -171,8 +171,16 @@ export function TopicsCategoryFilterBar({
     (groupOptions !== undefined && groupOptions.length > 1 && onSelectGroup !== undefined) ||
     (sortOptions !== undefined && sortOptions.length > 1 && onSelectSort !== undefined) ||
     (density !== undefined && onSelectDensity !== undefined);
+  const jumpDuplicatesFilterPills =
+    jumpSections !== undefined &&
+    options.length > 0 &&
+    jumpSections.length === options.length &&
+    jumpSections.every((sec, idx) => options[idx]?.label === sec.label);
   const showJumpRail =
-    jumpSections !== undefined && jumpSections.length >= 3 && activeId === null;
+    jumpSections !== undefined &&
+    jumpSections.length >= 3 &&
+    activeId === null &&
+    !jumpDuplicatesFilterPills;
 
   if (
     options.length === 0 &&

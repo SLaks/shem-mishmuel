@@ -20,6 +20,8 @@ import {
   getAllHighlights,
   getAllNotes,
   getBookmarks,
+  getStudyTableItems,
+  removeStudyTableItem,
   type Highlight,
   type SegmentNote,
 } from "../../../study-store.js";
@@ -35,6 +37,7 @@ import {
   authorNameUi,
   courtLabelUi,
   eraLabelUi,
+  formatHebrewYearDisplay,
   formatOccasionUi,
   formatRefUi,
   getUiDir,
@@ -1498,12 +1501,16 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
 
   const currentMaamarId = currentMaamar?.maamar_id ?? null;
 
+  const [dismissedPathwayKey, setDismissedPathwayKey] = useState<string>("");
+
   // Compute per-maamar study & mistake lookups once per revision instead of scanning localStorage per segment
-  const { bookmarkedSegs, notesBySeg, highlightsBySeg } = useMemo(() => {
+  const { bookmarkedSegs, notesBySeg, highlightsBySeg, isMaamarInStudyTable } = useMemo(() => {
     const bmSet = new Set<number>();
     const notesMap: Record<number, SegmentNote> = {};
     const hlMap: Record<number, readonly Highlight[]> = {};
+    let inTable = false;
     if (currentMaamarId !== null && studyRevision >= 0) {
+      inTable = getStudyTableItems().some((it) => it.id === `maamar:${currentMaamarId}`);
       for (const b of getBookmarks()) {
         if (b.maamarId === currentMaamarId && (b.subIndex ?? null) === null) {
           bmSet.add(b.segIndex);
@@ -1527,6 +1534,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       bookmarkedSegs: bmSet,
       notesBySeg: notesMap,
       highlightsBySeg: hlMap,
+      isMaamarInStudyTable: inTable,
     };
   }, [currentMaamarId, studyRevision]);
 
@@ -1908,7 +1916,11 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
       const targetEl = e.target as Element | null;
       if (targetEl === null) return;
 
+      const activeSel = typeof window !== "undefined" ? window.getSelection() : null;
+      const hasRangeSelection =
+        activeSel !== null && !activeSel.isCollapsed && activeSel.toString().trim().length >= 2;
       if (
+        !hasRangeSelection &&
         (e.altKey || wordLookupMode) &&
         e.button === 0 &&
         !e.ctrlKey &&
@@ -2253,6 +2265,93 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
 
     return (
       <>
+        {(() => {
+          let activeThemeId = "";
+          if (typeof window !== "undefined") {
+            const urlTheme = new URLSearchParams(window.location.search).get("theme") ?? "";
+            let storedTheme: string;
+            try {
+              storedTheme = sessionStorage.getItem("sm_active_theme_pathway") ?? "";
+            } catch {
+              storedTheme = "";
+            }
+            activeThemeId = urlTheme || storedTheme;
+          }
+          const activeTheme = activeThemeId !== "" ? themesById[activeThemeId] : undefined;
+          const stepIdx =
+            activeTheme?.study_pathway.findIndex((st) => st.maamar_id === m.maamar_id) ?? -1;
+          const pathwayDismissKey = `${activeThemeId}:${m.maamar_id}`;
+          if (
+            activeTheme === undefined ||
+            stepIdx < 0 ||
+            dismissedPathwayKey === pathwayDismissKey
+          ) {
+            return null;
+          }
+          const prevStep = stepIdx > 0 ? activeTheme.study_pathway[stepIdx - 1] : undefined;
+          const nextStep =
+            stepIdx + 1 < activeTheme.study_pathway.length
+              ? activeTheme.study_pathway[stepIdx + 1]
+              : undefined;
+          return (
+            <div
+              className="return-trail-bar no-print"
+              data-theme-pathway-banner={activeTheme.theme_id}
+              dir={dir}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+                <strong>
+                  {uiLang === "en"
+                    ? `Pathway (${String(stepIdx + 1)}/${String(activeTheme.study_pathway.length)}):`
+                    : `חבורה (${intToGematria(stepIdx + 1)}/${intToGematria(activeTheme.study_pathway.length)}):`}
+                </strong>
+                <a
+                  href={actions.buildThemesUrl?.(activeTheme.theme_id) ?? `/themes/${activeTheme.theme_id}`}
+                  className="return-trail-btn"
+                  dir="rtl"
+                >
+                  {formatHebrewYearDisplay(activeTheme.title_he)}
+                </a>
+                {prevStep !== undefined && (
+                  <a
+                    href={actions.buildMaamarUrl?.(prevStep.maamar_id) ?? `/maamar/${prevStep.maamar_id}`}
+                    className="subtle-btn"
+                    data-pathway-prev={prevStep.maamar_id}
+                    style={{ fontSize: "0.75rem", padding: "0.14rem 0.45rem" }}
+                  >
+                    {uiLang === "en" ? "← Prev Step" : "→ שלב קודם"}
+                  </a>
+                )}
+                {nextStep !== undefined && (
+                  <a
+                    href={actions.buildMaamarUrl?.(nextStep.maamar_id) ?? `/maamar/${nextStep.maamar_id}`}
+                    className="subtle-btn"
+                    data-pathway-next={nextStep.maamar_id}
+                    style={{ fontSize: "0.75rem", padding: "0.14rem 0.45rem" }}
+                  >
+                    {uiLang === "en" ? "Next Step →" : "שלב הבא ←"}
+                  </a>
+                )}
+              </span>
+              <button
+                type="button"
+                className="seg-tool-btn"
+                data-dismiss-pathway="1"
+                aria-label={dict.closeAria}
+                onClick={() => {
+                  try {
+                    sessionStorage.removeItem("sm_active_theme_pathway");
+                  } catch {
+                    // ignore
+                  }
+                  setDismissedPathwayKey(pathwayDismissKey);
+                }}
+              >
+                <CloseIcon size={14} />
+              </button>
+            </div>
+          );
+        })()}
         {activeSharedLayer !== null && (
           <div className="shared-layer-banner no-print" dir={dir}>
             <span>
@@ -2354,16 +2453,27 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             </button>
             <button
               type="button"
-              className="occ-chip era-chip-btn no-print"
+              className={`occ-chip era-chip-btn no-print${isMaamarInStudyTable ? " active" : ""}`}
+              data-study-table-pin="1"
+              aria-pressed={isMaamarInStudyTable}
               dir={dir}
               onClick={() => {
+                const cardId = `maamar:${m.maamar_id}`;
+                if (isMaamarInStudyTable) {
+                  removeStudyTableItem(cardId);
+                  bumpStudyRevision();
+                  actions.showToast?.(
+                    uiLang === "en" ? "Removed from Study Table" : "הוסר משולחן הלימוד",
+                  );
+                  return;
+                }
                 const firstSeg = m.segments.find((s) => s.discourse_role !== "year_header");
                 const textHe =
                   m.mavo?.core_yesod?.statement_he.trim() ||
                   firstSeg?.source_raw.slice(0, 260) ||
                   m.title.header_he;
                 addStudyTableItem({
-                  id: `maamar:${m.maamar_id}`,
+                  id: cardId,
                   kind: "segment",
                   maamarId: m.maamar_id,
                   segIndex: firstSeg?.seg_index ?? 1,
@@ -2377,7 +2487,13 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 actions.showToast?.(uiLang === "en" ? "Pinned to Study Table" : "נוסף לשולחן הלימוד");
               }}
             >
-              {uiLang === "en" ? "+ Study Table" : "+ לשולחן"}
+              {isMaamarInStudyTable
+                ? uiLang === "en"
+                  ? "✓ On Study Table"
+                  : "✓ בשולחן"
+                : uiLang === "en"
+                  ? "+ Study Table"
+                  : "+ לשולחן"}
             </button>
             {chCount > 1 && chIdx > 0 && (
               <span className="occ-chip sibling" dir={dir}>

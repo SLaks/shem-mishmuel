@@ -56,6 +56,9 @@ export function getAllDataModulePaths(): readonly string[] {
   return Object.keys(DATA_MODULES);
 }
 
+/** Bounded GC window (15 minutes) for heavy per-discourse / per-section / per-category shards at 68-section scale. */
+export const SHARD_GC_TIME_MS = 15 * 60 * 1000;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -167,6 +170,7 @@ export function fetchAuditShard(path: string): Promise<AuditShardIndexDoc> {
   return queryClient.query({
     queryKey: queryKeys.auditShard(path),
     queryFn: () => loadData<AuditShardIndexDoc>(path),
+    gcTime: SHARD_GC_TIME_MS,
   });
 }
 
@@ -182,6 +186,7 @@ export function maamarQueryOptions(
   return queryOptions({
     queryKey: queryKeys.maamar(maamarId, shardPath),
     queryFn: () => loadData<Maamar>(shardPath),
+    gcTime: SHARD_GC_TIME_MS,
   });
 }
 
@@ -201,6 +206,7 @@ export function graphDetailsQueryOptions(
   return queryOptions({
     queryKey: queryKeys.graphDetails(sectionId, path),
     queryFn: () => loadData<GraphDocument>(path),
+    gcTime: SHARD_GC_TIME_MS,
   });
 }
 
@@ -229,6 +235,7 @@ export function sourcesShardQueryOptions<T = unknown>(
   return queryOptions({
     queryKey: queryKeys.sourcesShard(category, path),
     queryFn: () => loadData<T>(path),
+    gcTime: SHARD_GC_TIME_MS,
   });
 }
 

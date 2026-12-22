@@ -19,6 +19,7 @@ import {
   formatRefUi,
   getUiDir,
   getUiStrings,
+  openExternalSourceLabelUi,
   providerLabelUi,
   sectionTitleUi,
   seferTitleUi,
@@ -1833,7 +1834,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              {dict.openInSefaria.replace(/\s*↗$/, "")}{" "}
+                              {openExternalSourceLabelUi(uiLang, w.source_provider, wUrl, false)}{" "}
                               <ExternalLinkIcon size={12} />
                             </a>
                           </div>
@@ -2033,7 +2034,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                {dict.openInSefaria.replace(/\s*↗$/, "")}{" "}
+                                {openExternalSourceLabelUi(uiLang, undefined, eUrl, false)}{" "}
                                 <ExternalLinkIcon size={12} />
                               </a>
                             </div>

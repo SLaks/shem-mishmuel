@@ -18,7 +18,7 @@
  */
 
 import type { Maamar } from "../types/corpus.ts";
-import { stripNikudStr } from "../utils/format.ts";
+import { formatHebrewYearDisplay, formatNumericHebrewYear, stripNikudStr } from "../utils/format.ts";
 
 /* --------------------------------------------------------------------------
    1. Historical Era Bands & Timeline Constants (5670 -> 5686)
@@ -50,7 +50,7 @@ const ERA_PRE_WWI_SOCHATCHOV: HistoricalEraBandMeta = {
   yearEnd: 5674,
   shortLabelHe: "סוכטשוב",
   labelHe: "סוכטשוב (עת״ר–תער״ד)",
-  labelEn: "Pre-WWI Sochatchov (5670–5674)",
+  labelEn: "Pre-WWI Sochatchov (עת״ר–תער״ד)",
   yearsRangeHe: "עת״ר–תער״ד",
 };
 
@@ -61,7 +61,7 @@ const ERA_WWI_REFUGEE_LODZ: HistoricalEraBandMeta = {
   yearEnd: 5678,
   shortLabelHe: "לודז׳ במלחמה",
   labelHe: "לודז׳ במלחמה (תער״ה–תער״ח)",
-  labelEn: "Wartime Lodz (5675–5678)",
+  labelEn: "Wartime Lodz (תער״ה–תער״ח)",
   yearsRangeHe: "תער״ה–תער״ח",
 };
 
@@ -72,7 +72,7 @@ const ERA_POST_WWI_OTWOCK: HistoricalEraBandMeta = {
   yearEnd: 5686,
   shortLabelHe: "אוטבוצק",
   labelHe: "אוטבוצק (עטר״ת–תרפ״ו)",
-  labelEn: "Post-WWI Otwock (5679–5686)",
+  labelEn: "Post-WWI Otwock (עטר״ת–תרפ״ו)",
   yearsRangeHe: "עטר״ת–תרפ״ו",
 };
 
@@ -139,31 +139,31 @@ export const CALENDAR_BRIDGE_FAMILIES: readonly CalendarBridgeFamily[] = [
   {
     familyId: "kislev_tevet_chanukah",
     labelHe: "גשר חנוכה (וישב ↔ חנוכה ↔ מקץ ↔ ויגש)",
-    labelEn: "Chanukah Cycle (Vayeshev ↔ Chanukah ↔ Miketz ↔ Vayigash)",
+    labelEn: "גשר חנוכה (וישב ↔ חנוכה ↔ מקץ ↔ ויגש)",
     sectionIds: ["vayeshev", "chanukah", "miketz", "vayigash", "rosh_chodesh_teves"],
   },
   {
     familyId: "adar_purim_arba_parshiyos",
     labelHe: "גשר אדר ופורים (תצוה ↔ זכור ↔ פורים ↔ פרה)",
-    labelEn: "Adar & Purim Cycle (Tetzaveh ↔ Zachor ↔ Purim ↔ Parah)",
+    labelEn: "גשר אדר ופורים (תצוה ↔ זכור ↔ פורים ↔ פרה)",
     sectionIds: ["tetzaveh", "ki_tisa", "vayakhel", "pekudei", "zachor", "purim", "parah", "shekalim"],
   },
   {
     familyId: "nisan_pesach",
     labelHe: "גשר ניסן ופסח (צו ↔ החודש ↔ שבת הגדול ↔ פסח)",
-    labelEn: "Nisan & Pesach Cycle (Tzav ↔ HaChodesh ↔ Pesach)",
+    labelEn: "גשר ניסן ופסח (צו ↔ החודש ↔ שבת הגדול ↔ פסח)",
     sectionIds: ["tzav", "shemini", "hachodesh", "shabbos_hagadol", "pesach", "pesach_sheini"],
   },
   {
     familyId: "sivan_shavuos",
     labelHe: "גשר סיון ושבועות (במדבר ↔ שבועות ↔ נשא)",
-    labelEn: "Sivan & Shavuos Cycle (Bamidbar ↔ Shavuos ↔ Naso)",
+    labelEn: "גשר סיון ושבועות (במדבר ↔ שבועות ↔ נשא)",
     sectionIds: ["bamidbar", "shavuos", "shavuot", "naso"],
   },
   {
     familyId: "tishrei_yamim_noraim_sukkos",
     labelHe: "גשר תשרי (נצבים ↔ ר״ה ↔ יוה״כ ↔ סוכות)",
-    labelEn: "Tishrei Cycle (Nitzavim ↔ Rosh Hashanah ↔ Yom Kippur ↔ Sukkos)",
+    labelEn: "גשר תשרי (נצבים ↔ ר״ה ↔ יוה״כ ↔ סוכות)",
     sectionIds: [
       "nitzavim",
       "vayeilech",
@@ -360,6 +360,7 @@ export interface CrossYearGroup {
   readonly yearMin: number;
   readonly yearMax: number;
   readonly yearSpan: number;
+  readonly distinctYearCount: number;
   readonly erasSpanned: readonly HistoricalEraId[];
   readonly rows: readonly CrossYearRow[];
   readonly sharedAnchors: readonly CrossYearAnchorRef[];
@@ -562,7 +563,7 @@ function parseRawRow(raw: unknown): Omit<CrossYearRow, "sharedAnchorRefs" | "uni
   if (maamarId === "") return null;
 
   const yearNum = readNum(raw, ["year_num", "year_numeric", "yearNum", "year"]) ?? TIMELINE_MIN_YEAR;
-  const yearHe = readStr(raw, ["year_he", "yearHe"]) || String(yearNum);
+  const yearHe = formatHebrewYearDisplay(readStr(raw, ["year_he", "yearHe"])) || formatNumericHebrewYear(yearNum);
   const historicalEra = inferHistoricalEra(
     yearNum,
     readStr(raw, ["historical_era", "historicalEra", "era"]),
@@ -703,6 +704,8 @@ function finalizeCompiledMatrix(
   groups: readonly CrossYearGroup[],
 ): CompiledCrossYearMatrix {
   const sortedGroups = [...groups].sort((a, b) => {
+    const yd = b.distinctYearCount - a.distinctYearCount;
+    if (yd !== 0) return yd;
     const rd = b.rows.length - a.rows.length;
     if (rd !== 0) return rd;
     const sd = b.yearSpan - a.yearSpan;
@@ -763,6 +766,7 @@ function buildFinalizedGroup(params: {
   readonly anchorRef?: string;
   readonly anchorDisplayHe?: string;
   readonly explicitCalendarBridge?: boolean;
+  readonly explicitDistinctYearCount?: number;
   readonly rawRows: readonly Omit<CrossYearRow, "sharedAnchorRefs" | "uniqueAnchorRefs">[];
   readonly rawEdges: readonly CrossYearEvolutionEdge[];
   readonly groupSharedAnchors?: readonly CrossYearAnchorRef[];
@@ -794,6 +798,11 @@ function buildFinalizedGroup(params: {
 
   const yearMin = rows[0]?.yearNum ?? TIMELINE_MIN_YEAR;
   const yearMax = rows[rows.length - 1]?.yearNum ?? yearMin;
+  const computedDistinctYears = new Set(rows.map((r) => r.yearNum)).size;
+  const distinctYearCount =
+    params.explicitDistinctYearCount !== undefined && params.explicitDistinctYearCount >= 1
+      ? params.explicitDistinctYearCount
+      : Math.max(1, computedDistinctYears);
   const erasSpanned: HistoricalEraId[] = [];
   for (const band of HISTORICAL_ERA_BANDS) {
     if (rows.some((r) => r.historicalEra === band.id)) {
@@ -852,6 +861,7 @@ function buildFinalizedGroup(params: {
     yearMin,
     yearMax,
     yearSpan: Math.max(0, yearMax - yearMin),
+    distinctYearCount,
     erasSpanned,
     rows,
     sharedAnchors,
@@ -932,6 +942,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
           : undefined;
 
     const basis = typeof rg["basis"] === "string" ? rg["basis"].trim() : "";
+    const explicitDistinctYearCount = readNum(rg, ["distinct_year_count", "distinctYearCount"]);
     const finalized = buildFinalizedGroup({
       groupId,
       titleHe,
@@ -939,6 +950,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
       ...(anchorRef !== "" ? { anchorRef } : {}),
       ...(anchorDisplayHe !== "" ? { anchorDisplayHe } : {}),
       ...(explicitBridge !== undefined ? { explicitCalendarBridge: explicitBridge } : {}),
+      ...(explicitDistinctYearCount !== undefined ? { explicitDistinctYearCount } : {}),
       rawRows: parsedRows,
       rawEdges: groupEdges,
       groupSharedAnchors: groupShared,
@@ -998,7 +1010,7 @@ function maamarToRawRow(
     sectionId: maamar.section_id,
     sectionTitleHe: maamar.section_id,
     yearNum: maamar.year.numeric,
-    yearHe: maamar.year.hebrew,
+    yearHe: formatHebrewYearDisplay(maamar.year.hebrew) || formatNumericHebrewYear(maamar.year.numeric),
     historicalEra: era,
     eraLabelHe: maamar.year.era_label_he ?? eraMeta.labelHe,
     sequenceInYear: maamar.sequence_in_year,

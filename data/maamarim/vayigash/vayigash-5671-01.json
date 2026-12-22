@@ -397,98 +397,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayigash-5671-01-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 28,
-        "char_end": 46,
-        "exact_text": "עמוקים עצה בלב איש"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "משלי כ׳:ה׳",
-      "sefaria_ref": "Proverbs 20:5",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_20.5",
-      "canonical_excerpt_he": "מַ֣יִם עֲ֭מֻקִּים עֵצָ֣ה בְלֶב־אִ֑ישׁ וְאִ֖ישׁ תְּבוּנָ֣ה יִדְלֶֽנָּה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-vayigash-5671-01-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7941,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.9563,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayigash-5671-01-02",
-          "sefaria_ref": "Zohar, Miketz 11:21",
-          "display_he": "זוהר הקדוש, מקץ י״א:כ״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-c149e00c",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:2",
-          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "דליית העצה העמוקה מלב החכם",
-          "one_line_note_he": "עמנואל הרומי מבאר שעצה נכונה טמונה בלב החכם כמים עמוקים וצריכה תבונה לדלותה.",
-          "excerpt_he": "או יאמר לפי פשוטו כי החכמה שתהיה בקצת אנשים אשר בה יתנו עצות נאותות לעצמם ולזולתם היא בלבם לדמיון המים העומדים בבור עמוק לא יוכל האדם עליהם רק בתחבולה לדלות אותם עם הדלי ובענין אחר לא יוכל עליהם. וכן העצה היא חרותה בלבות החכמים ומי שירצה להשתמש בה לצורך עצמו או לצורך זולתו יעמיק מחשבתו ובשכלו שהוא דליו ידלה אותה ויועיל"
-        },
-        {
-          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:3",
-          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ג׳",
-          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.3",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "זיהוי בעל העצה ודולה העצה",
-          "one_line_note_he": "עמנואל הרומי מבאר את היחס בין החכם שהעצה בלבו לבין איש התבונה הדולה אותה ממנו.",
-          "excerpt_he": "או יאמר כי העצה היא בלב החכם כמים העמוקים והוא מוכן בחכמתו ליתן עצה למי שישאלנה ממנו ואם יצטרך לעצה אדם חכם שהוא ראוי להקרא איש תבונה הוא ילך וידלה העצה מלב החכם והענין שהוא ישאל עצה מן החכם ויקבל עצתו ולא יעשה כמעשה הכסיל שלא ישאל עצה על מעשיו וכבר אמרו החכמים הדעתן שבאנשים צריך לעצה. ואפשר שקרא איש תבונה בעל חכמת"
-        },
-        {
-          "sefaria_ref": "Rav Peninim on Proverbs 20:5:1",
-          "display_he": "רב פנינים על משלי כ׳:ה׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Rav_Peninim_on_Proverbs_20.5.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "דליית עצה נעלמת מלב איש",
-          "one_line_note_he": "מפרש כי איש תבונה מדובב את בעל העצה ומקשר דבר לדבר עד שדולה את פנימיות לבו.",
-          "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-vayigash-5671-01-02",
       "seg_index": 2,
       "source_anchor": {
@@ -536,8 +444,8 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_11.21",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayigash-5671-01-s02-01",
@@ -555,6 +463,168 @@
           116
         ]
       ]
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5671-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 28,
+        "char_end": 46,
+        "exact_text": "עמוקים עצה בלב איש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי כ׳:ה׳",
+      "sefaria_ref": "Proverbs 20:5",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_20.5",
+      "canonical_excerpt_he": "מַ֣יִם עֲ֭מֻקִּים עֵצָ֣ה בְלֶב־אִ֑ישׁ וְאִ֖ישׁ תְּבוּנָ֣ה יִדְלֶֽנָּה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5671-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7941,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_20.5",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5671-01-02",
+          "sefaria_ref": "Zohar, Miketz 11:21",
+          "display_he": "זוהר הקדוש, מקץ י״א:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-c149e00c",
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:2",
+          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דליית העצה העמוקה מלב החכם",
+          "one_line_note_he": "עמנואל הרומי מבאר שעצה נכונה טמונה בלב החכם כמים עמוקים וצריכה תבונה לדלותה.",
+          "excerpt_he": "או יאמר לפי פשוטו כי החכמה שתהיה בקצת אנשים אשר בה יתנו עצות נאותות לעצמם ולזולתם היא בלבם לדמיון המים העומדים בבור עמוק לא יוכל האדם עליהם רק בתחבולה לדלות אותם עם הדלי ובענין אחר לא יוכל עליהם. וכן העצה היא חרותה בלבות החכמים ומי שירצה להשתמש בה לצורך עצמו או לצורך זולתו יעמיק מחשבתו ובשכלו שהוא דליו ידלה אותה ויועיל"
+        },
+        {
+          "sefaria_ref": "Immanuel of Rome on Proverbs 20:5:3",
+          "display_he": "עמנואל הרומי על משלי כ׳:ה׳:ג׳",
+          "sefaria_url": "https://www.sefaria.org/Immanuel_of_Rome_on_Proverbs_20.5.3",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "זיהוי בעל העצה ודולה העצה",
+          "one_line_note_he": "עמנואל הרומי מבאר את היחס בין החכם שהעצה בלבו לבין איש התבונה הדולה אותה ממנו.",
+          "excerpt_he": "או יאמר כי העצה היא בלב החכם כמים העמוקים והוא מוכן בחכמתו ליתן עצה למי שישאלנה ממנו ואם יצטרך לעצה אדם חכם שהוא ראוי להקרא איש תבונה הוא ילך וידלה העצה מלב החכם והענין שהוא ישאל עצה מן החכם ויקבל עצתו ולא יעשה כמעשה הכסיל שלא ישאל עצה על מעשיו וכבר אמרו החכמים הדעתן שבאנשים צריך לעצה. ואפשר שקרא איש תבונה בעל חכמת"
+        },
+        {
+          "sefaria_ref": "Rav Peninim on Proverbs 20:5:1",
+          "display_he": "רב פנינים על משלי כ׳:ה׳:א׳",
+          "sefaria_url": "https://www.sefaria.org/Rav_Peninim_on_Proverbs_20.5.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דליית עצה נעלמת מלב איש",
+          "one_line_note_he": "מפרש כי איש תבונה מדובב את בעל העצה ומקשר דבר לדבר עד שדולה את פנימיות לבו.",
+          "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5671-01-s02-334",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 255,
+        "char_end": 284,
+        "exact_text": "דהנה יוסף צדיק יסוד עולם והוא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר חדש, וישב ט״ז",
+      "sefaria_ref": "Zohar Chadash, Vayeshev 16",
+      "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Vayeshev_16",
+      "canonical_excerpt_he": "הֲדָא הוּא דִכְתִיב, (בראשית מט) בֶּן פּוֹרָת יוֹסֵף, דְּהָא לֵית בְּכָל שַׁיְיפֵי גוּפָא דְּיַעֲבֵיד פֵּירִין, אֶלָּא הַאי צַדִּיק יְסוֹד עוֹלָם. וּבֶן פּוֹרָת עֲלֵי עָיִן, מַאי קָא מַיְירֵי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "סיכום תמציתי של לשון הזוהר תוך שילוב במסגרת המאמר"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5671-01-s02-334",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6786,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.696,
+            "relevance": 0.9,
+            "topic_alignment": 0.7829,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayigash-5671-01-s02-01",
+          "sefaria_ref": "Proverbs 10:25",
+          "display_he": "משלי י׳:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Vayeshev_16",
+      "quote_spans": [
+        [
+          124,
+          145
+        ]
+      ],
+      "angle_id": "ang-f3c8fbff",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s02-01",
@@ -601,15 +671,15 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5671-01-s02-334",
           "sefaria_ref": "Zohar Chadash, Vayeshev 16",
-          "display_he": "זוהר חדש, פרשת וישב ט״ז",
+          "display_he": "זוהר חדש, וישב ט״ז",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -627,76 +697,6 @@
           "excerpt_he": "(כה) ולא תבונה בו לדעת כי טוב וקיים צדיק אחד מרשעים אין מספר כי הלא רשעים רבים אין צריך התמדת רעה לכלותם כי כעבור סופה מיד ואין רשע אך צדיק הוא יסוד עולם:"
         }
       ]
-    },
-    {
-      "citation_id": "cit-cue-vayigash-5671-01-s02-334",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 255,
-        "char_end": 284,
-        "exact_text": "דהנה יוסף צדיק יסוד עולם והוא"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר חדש, פרשת וישב ט״ז",
-      "sefaria_ref": "Zohar Chadash, Vayeshev 16",
-      "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Vayeshev_16",
-      "canonical_excerpt_he": "הֲדָא הוּא דִכְתִיב, (בראשית מט) בֶּן פּוֹרָת יוֹסֵף, דְּהָא לֵית בְּכָל שַׁיְיפֵי גוּפָא דְּיַעֲבֵיד פֵּירִין, אֶלָּא הַאי צַדִּיק יְסוֹד עוֹלָם. וּבֶן פּוֹרָת עֲלֵי עָיִן, מַאי קָא מַיְירֵי.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "סיכום תמציתי של לשון הזוהר תוך שילוב במסגרת המאמר"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5671-01-s02-334",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6786,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.696,
-            "relevance": 0.9,
-            "topic_alignment": 0.7829,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-vayigash-5671-01-s02-01",
-          "sefaria_ref": "Proverbs 10:25",
-          "display_he": "משלי י׳:כ״ה",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Zohar Chadash",
-      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html",
-      "quote_spans": [
-        [
-          124,
-          145
-        ]
-      ],
-      "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
     },
     {
       "citation_id": "cit-vayigash-5671-01-04",
@@ -744,10 +744,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayishlach_8.2",
       "quote_spans": [
         [
           533,
@@ -801,14 +801,16 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
       "quote_spans": [
         [
           472,
           484
         ]
-      ]
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s02-02",
@@ -857,10 +859,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_22.7",
       "angle_id": "ang-638aec36",
       "angle_label_he": "זכיית אהרן יוסף ודוד במעלות החיבור הפך הכעס"
     },
@@ -909,10 +911,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.34",
       "quote_spans": [
         [
           5,
@@ -1046,10 +1048,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_35b.5",
       "quote_spans": [
         [
           103,
@@ -1105,10 +1107,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_12a.12",
       "quote_spans": [
         [
           17,
@@ -1181,10 +1183,10 @@
           "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_12",
       "angle_id": "ang-f365c345",
       "angle_label_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון"
     },
@@ -1236,10 +1238,10 @@
           "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_7.7",
       "quote_spans": [
         [
           82,
@@ -1277,7 +1279,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 10:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_10.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "במדרש מים עמוקים עצה בלב איש כו'. הרמז על תורה שנק' מים. ותורה שבע\"פ נק' מים עמוקים. שנמצא שורש התורה בכל איש ישראל כמ\"ש חיי עולם נטע בתוכנו. רק שצריכין לייגע למצוא הנקודה טמונה בלב כמ\"ש אם תבקשנה כו' וכמטמונים תחפשנה. וזה עצמו היה בחי' יהודה והשבטים. כי יוסף יש לו חלק באבות בחי' תורה שבכתב. ויהודה בחי' תורה שבע\"פ. וכשמתברר כראוי נעשה שניהם אחד. וזהו ויגש אליו יהודה. אחד באחד יגשו. כי כל התורה שבע\"פ כלולה בשבכתב כענין האסמכתות וכל הדרשות ורמזים שדרשו חכמים. רק שצריכין כח יגיעת האדם לברר הדברים בחכמתם להוציאם לאור. והוא העבודה ע\"י מצות ומעש\"ט שהם העצות לזה. וז\"ש חבל בחבל נימא בנימא כו' וכ\"כ במ\"א:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "המדרש על מים עמוקים מתבאר בחיבור התורה שבכתב שביוסף לתורה שבעל פה שביהודה ביגיעת האדם.",
@@ -1293,9 +1295,9 @@
         "blind_target_thesis_he": "המדרש על מים עמוקים מתבאר בחיבור התורה שבכתב שביוסף לתורה שבעל פה שביהודה ביגיעת האדם."
       },
       "guiding_question_he": "כיצד משלים פירוש השפת אמת על הנקודה הטמונה בלב ישראל את דברי השם משמואל על דליית הכנעתו של יהודה?",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_10.3"
     },
     {
       "parallel_id": "par-vayigash-5671-01-02",
@@ -1312,7 +1314,7 @@
       "sefaria_ref": "Torah Ohr, Vayigash 1:10",
       "sefaria_url": "https://www.sefaria.org/Torah_Ohr%2C_Vayigash_1.10",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "והנה בסדר ההשתלשלות עתה יוסף הוא למעלה מיהודה שהרי המל' מקבלת שפעה וחיותה מן הז\"א ולכן יוסף היה המלך במצרים שהוא בחי' צומח בחי' גידול והתנשאות והוא היה המשביר והמשפיע לכולם. ויהודה הוא המקבל. וז\"ש ויגש אליו יהודה ויאמר בי אדני. פי' שבו יומשך השפע מיוסף הצדיק וכמבואר בזוהר דויגש היינו תקרובתא עלמא בעלמא. דהיינו עלמא תתאה בחי' מל' מתייחדת ונגשת לגבי עלמא עלאה בחי' ז\"א לקבל השפע כו'. וזהו ע\"ד שהיה במשכן הצומח למעלה מהדומם כנ\"ל. אבל לע\"ל יתעלה יהודה להיות למעלה מבחי' יוסף כמ\"ש א\"ח עט\"ב מצד שרשו שעלה במחשבה תחלה כנ\"ל. כי הנה מחשבה הוא חשב מ\"ה דהיינו תכלית הבטול שהוא בחי' חכ' דאצי' כח מ\"ה.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בסדר ההשתלשלות יוסף הוא בחינת המשפיע לכולם וממלכותו של יהודה מקבלת ממנו שפע וחיות.",
@@ -1328,9 +1330,9 @@
         "blind_target_thesis_he": "בסדר ההשתלשלות יוסף הוא בחינת המשפיע לכולם וממלכותו של יהודה מקבלת ממנו שפע וחיות."
       },
       "guiding_question_he": "כיצד מבאר תורה אור את יחסי המשפיע והמקבל בין יוסף ליהודה בדומה להמשל של השמש והלבנה במאמרנו?",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Kehot Publication Society",
-      "source_version_url": "http://kehot.com"
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Torah_Ohr%2C_Vayigash_1.10"
     },
     {
       "parallel_id": "par-vayigash-5671-01-03",
@@ -1347,7 +1349,7 @@
       "sefaria_ref": "Kli Yakar on Genesis 46:4:1",
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_46.4.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...חוֹב ״כִּי גֵר יִהְיֶה זַרְעֲךָ״ (בראשית טו יג), וְזוֹ הִיא הָעֵצָה הָעֲמוּקָה שֶׁל אוֹתוֹ צַדִּיק הַקָּבוּר בְּחֶבְרוֹן, אֲשֶׁר יָעַץ וַאֲשֶׁר בֵּרֵר לוֹ הַגָּלֻיּוֹת לָרֶדֶת לְאַרְצוֹת הָעַמִּים הָעֲמוּקִים מִן אֶרֶץ כְּנַעַן בִּמְקוֹם עֹמֶק שְׁאוֹל הַגֵּהִנֹּם. וּבַיַּלְקוּט מֵבִיא מִדְרָשׁ הַדּוֹרֵשׁ עַל יוֹסֵף פָּסוּק (משלי כ ה) ״מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ וְאִישׁ תְּבוּנוֹת יִדְלֶנָּה״, וְלִי נִרְאֶה לְפָרֵשׁ שֶׁגַּם יוֹסֵף נִתְכַּוֵּן לָזֶה לְסַבֵּב יְרִידָתָם לְמִצְרַיִם לִמְקוֹם מַיִם עֲמֻקִּים מַיִם הַזֵּדוֹנִים, וְזוֹ הִיא הָעֵצָה הַיְּעוּצָה אֲשֶׁר בְּלֵב יוֹסֵף וְאֵין אָדָם יָכוֹל לַעֲמֹד עַל דַּעְתּוֹ, כִּי אִם יְהוּדָה אִישׁ תְּבוּנוֹת יָרַד לְסוֹף דַּעְתּוֹ וַיִּדְלֶנָּה לְהוֹצִיא לָאוֹר מַחֲשַׁבְתּוֹ אֲשֶׁר חָשַׁב עַל הַיְּהוּדִים לְהוֹרִידָם לְאַרְצוֹת הָעַמִּים. וְעַל כֵּן נִרְאָה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הפירוש מביא את המדרש על מים עמוקים שיוסף תכנן בעצה עמוקה את ירידתם למצרים ויהודה דלה אותה.",
@@ -1363,9 +1365,9 @@
         "blind_target_thesis_he": "הפירוש מביא את המדרש על מים עמוקים שיוסף תכנן בעצה עמוקה את ירידתם למצרים ויהודה דלה אותה."
       },
       "one_line_note_he": "פירוש נוסף על עצתו העמוקה של הצדיק בבירור הגלויות.",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_46.4.1"
     }
   ],
   "theme_memberships": []

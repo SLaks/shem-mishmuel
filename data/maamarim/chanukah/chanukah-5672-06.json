@@ -547,10 +547,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.20",
       "angle_id": "ang-1b3552a7",
       "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
@@ -601,88 +601,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cf43bca7",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s02-05",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 296,
-        "char_end": 540,
-        "exact_text": "דהנה בזוה\"ק ח\"א פ\"ח. דבשעה שהשיבה אשת עובדי' לאלישע אין לשפחתך כל בבית כי אם אסוך שמן, אמר לה נחמתני וכו' אבל השתא דאית לך שמן דא הוא אתר לאשתכחא בי' ברכאן מנלן דכתיב כשמן הטוב וכו' עד שמן לסטר ימינא ומסטרא דימינא נפקי ברכאן לעלמא עי\"ש כל המאמר"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "composite_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, לך לך כ״ד:ר״ס–כ״ה:רס״ו",
-      "sefaria_ref": "Zohar, Lech Lecha 24:260-25:266",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_24.260-25.266",
-      "canonical_excerpt_he": "...כְּתִיב וַתֹּאמֶר אֵין לְשִׁפְחָתְךָ כֹּל בַּבָּיִת כִּי אִם אָסוּךְ שָׁמֶן. מַאי אָסוּךְ. אֶלָּא אֲמְרָה לֵיהּ שִׁיעוּרָא דְהַאי מִשְׁחָא לָאו אִיהִי אֶלָּא כְּדֵי מְשִׁיחַת אֶצְבְּעָא זְעִירָא. אָמַר לָהּ נִחַמְתַּנִי. דְּהָא לָא יְדַעְנָא הֵיאַךְ יִשְׁרוּן בִּרְכָאן דִּלְעֵילָא בְּדוּכְתָּא רֵיקַנְיָא, אֲבָל הַשְׁתָּא דְּאִית לָךְ שֶׁמֶן, דָּא הוּא אֲתַר לְאִשְׁתַּכָּחָא בֵּיהּ בִּרְכָאן. מִנָּלָן דִּכְתִיב, (תהילים קל״ג:ב׳) כַּשֶּׁמֶן הַטּוֹב וְגו' וְסֵיפֵיהּ מַה כְּתִיב, (תהילים קל״ג:ג׳) כִּי שָׁם צִוָּה יְיָ אֶת הַבְּרָכָה חַיִּים עַד הָעוֹלָם....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור קטע ארוך מהזוהר באמצעות וכו ודילוג אמצעי"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5672-06-s02-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7586,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6351,
-            "relevance": 0.7913,
-            "topic_alignment": 0.7354,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5672-06-s02-06",
-          "sefaria_ref": "II Kings 4:2",
-          "display_he": "מלכים ב ד׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5672-06-s02-07",
-          "sefaria_ref": "Psalms 133:2",
-          "display_he": "תהלים קל״ג:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          21,
-          78
-        ],
-        [
-          310,
-          453
-        ]
-      ]
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.24",
+      "angle_id": "ang-cf43bca7",
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-06",
@@ -730,10 +654,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/II_Kings_4.2",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -796,10 +720,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_133.2",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -817,6 +741,82 @@
       ],
       "angle_id": "ang-9f83dc69",
       "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+    },
+    {
+      "citation_id": "cit-chanukah-5672-06-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 296,
+        "char_end": 540,
+        "exact_text": "דהנה בזוה\"ק ח\"א פ\"ח. דבשעה שהשיבה אשת עובדי' לאלישע אין לשפחתך כל בבית כי אם אסוך שמן, אמר לה נחמתני וכו' אבל השתא דאית לך שמן דא הוא אתר לאשתכחא בי' ברכאן מנלן דכתיב כשמן הטוב וכו' עד שמן לסטר ימינא ומסטרא דימינא נפקי ברכאן לעלמא עי\"ש כל המאמר"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, לך לך כ״ד:ר״ס–כ״ה:רס״ו",
+      "sefaria_ref": "Zohar, Lech Lecha 24:260-25:266",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_24.260-25.266",
+      "canonical_excerpt_he": "...כְּתִיב וַתֹּאמֶר אֵין לְשִׁפְחָתְךָ כֹּל בַּבָּיִת כִּי אִם אָסוּךְ שָׁמֶן. מַאי אָסוּךְ. אֶלָּא אֲמְרָה לֵיהּ שִׁיעוּרָא דְהַאי מִשְׁחָא לָאו אִיהִי אֶלָּא כְּדֵי מְשִׁיחַת אֶצְבְּעָא זְעִירָא. אָמַר לָהּ נִחַמְתַּנִי. דְּהָא לָא יְדַעְנָא הֵיאַךְ יִשְׁרוּן בִּרְכָאן דִּלְעֵילָא בְּדוּכְתָּא רֵיקַנְיָא, אֲבָל הַשְׁתָּא דְּאִית לָךְ שֶׁמֶן, דָּא הוּא אֲתַר לְאִשְׁתַּכָּחָא בֵּיהּ בִּרְכָאן. מִנָּלָן דִּכְתִיב, (תהילים קל״ג:ב׳) כַּשֶּׁמֶן הַטּוֹב וְגו' וְסֵיפֵיהּ מַה כְּתִיב, (תהילים קל״ג:ג׳) כִּי שָׁם צִוָּה יְיָ אֶת הַבְּרָכָה חַיִּים עַד הָעוֹלָם....",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור קטע ארוך מהזוהר באמצעות וכו ודילוג אמצעי"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-06-s02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7586,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6351,
+            "relevance": 0.7913,
+            "topic_alignment": 0.7354,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_24.260-25.266",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5672-06-s02-06",
+          "sefaria_ref": "II Kings 4:2",
+          "display_he": "מלכים ב ד׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5672-06-s02-07",
+          "sefaria_ref": "Psalms 133:2",
+          "display_he": "תהלים קל״ג:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          21,
+          78
+        ],
+        [
+          310,
+          453
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-08",
@@ -863,10 +863,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_5.5",
       "quote_spans": [
         [
           0,
@@ -923,10 +923,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bava_Metzia_42a.5",
       "quote_spans": [
         [
           17,
@@ -982,10 +982,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_111.4"
     }
   ],
   "parallels": [
@@ -1005,7 +1005,7 @@
       "sefaria_ref": "Kli Yakar on Genesis 49:20:1",
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_49.20.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "מֵאָשֵׁר שְׁמֵנָה לַחְמוֹ. לְפִי שֶׁאָשֵׁר הָיָה מַסְפִּיק שֶׁמֶן לְבֵית הַמִּקְדָּשׁ לִמְנָחוֹת וְלִשְׁאָר צָרְכֵי הַמִּקְדָּשׁ, וְיָדוּעַ שֶׁכָּל הַשֶּׁפַע וְהַשּׂוֹבַע בָּא לָעוֹלָם מִן הַמִּקְדָּשׁ, עַל כֵּן אָמַר שֶׁמֵּאָשֵׁר שְׁמֵנָה לַחְמוֹ שֶׁל יִשְׂרָאֵל, ״שְׁמֵנָה״ תַּחַת ״שֶׁמֶן״, ״וְהוּא יִתֵּן מַעֲדַנֵּי מֶלֶךְ״, כִּי הוּא יִתֵּן לַמִּקְדָּשׁ וְהַמִּקְדָּשׁ יִתֵּן אֶל כָּל הָעוֹלָם, כְּמֶלֶךְ כְּעָם. אוֹ נִבָּא שֶׁאָשֵׁר יִהְיֶה בַּעַל צְדָקָה, וּלְפִיכָךְ הַכֹּל יְשַׁבְּחוּהוּ בָּנִים וּבָנוֹת, כְּמוֹ שֶׁכָּתוּב (בראשית...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הכלי יקר מפרש את ברכת מאשר שמנה לחמו בכך שאשר היה מספיק שמן לבית המקדש, וכיון שכל השפע והשובע יורד לעולם מן המקדש, מתברך הכל משמנו של אשר. יסוד זה מקביל ממש להמשכת השם משמואל על יחוס ראש חודש טבת לשבט אשר ונס פך השמן: המקדש והשמן הם שורש מקור הברכה שממנו מתפשטים ונמשכים כל הנסים והברכות לכל פרט ופרט בעולם.",
@@ -1020,9 +1020,9 @@
         },
         "blind_target_thesis_he": "ביאור ברכת מאשר שמנה לחמו בכך שאשר סיפק שמן לבית המקדש ומן המקדש נמשך כל השפע והברכה לכל העולם"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_49.20.1",
       "guiding_question_he": "כיצד מאיר הכלי יקר על ברכת יעקב לאשר את רעיון השם משמואל ששבט אשר ושמן חנוכה מהווים מקור הברכה לכל הפרטים?"
     },
     {
@@ -1063,11 +1063,5 @@
       "one_line_note_he": "ראו בבן פורת יוסף בשם הט״ז שהברכה בנס השמן שורה על גרעין קיים"
     }
   ],
-  "theme_memberships": [
-    {
-      "theme_id": "auto-theme-top-0027",
-      "centrality": "flagship",
-      "distinctive_contribution_he": "הקבלת ראשי חדשים לשבטים על פי אבני האפוד ויחודיות ראש חודש טבת בחנוכה"
-    }
-  ]
+  "theme_memberships": []
 }

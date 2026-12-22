@@ -18,7 +18,7 @@ Before proposing upgrades, five hard numbers from the run expose where the curre
 
 1. **The *Avnei Nezer* Collapse (`84` candidates → `6` proposed → `1` accepted)**  
    *Shem MiShmuel* explicitly mentions his father (`כ"ק אבי אדמו"ר זצללה"ה`) **`46` times across `39` maamarim**, yet `sochatchov_avnei_nezer` produced only **`1` of `434` final parallels**—while simultaneously being the **#1 unresolved citation source (`50/226` entries)**.
-   - **Why:** `intfloat/multilingual-e5-small` was fed raw, acronym-heavy Rabbinic Hebrew truncated to `540` chars (`max_seq_length = 160` in [semantic_embeddings.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/semantic_embeddings.py#L83-L145)). Because *Shem MiShmuel* writes in his father's exact 19th-century Sochatchov dialect (`ע"כ`, `מ"מ`, `כיון ד`, `א"כ`, `עיי"ש`), E5 matched **stylistic register instead of topic**, pulling completely unrelated *Avnei Nezer* Yoreh Deah / Choshen Mishpat / Even HaEzer responsa and *Eglei Tal* melachot.
+   - **Why:** `intfloat/multilingual-e5-small` was fed raw, acronym-heavy Rabbinic Hebrew truncated to `540` chars (`max_seq_length = 160` in [semantic_embeddings.py](../../scripts/semantic_embeddings.py#L83-L145)). Because *Shem MiShmuel* writes in his father's exact 19th-century Sochatchov dialect (`ע"כ`, `מ"מ`, `כיון ד`, `א"כ`, `עיי"ש`), E5 matched **stylistic register instead of topic**, pulling completely unrelated *Avnei Nezer* Yoreh Deah / Choshen Mishpat / Even HaEzer responsa and *Eglei Tal* melachot.
 2. **Solo Dense E5 Has `36.8%` Precision vs. `66%–100%` for Multi-Channel Agreement**  
    Exact blind-verifier acceptance rates across the `622` proposed parallels in `rich_parallels_v2`:
    - `cocite_iaf + kushya_parshanut`: **`100.0%`** (`5/5`) — yet `kushya_parshanut` fired only `18` times across `159` maamarim.
@@ -32,7 +32,7 @@ Before proposing upgrades, five hard numbers from the run expose where the curre
 3. **Excerpt Truncation & Single-Segment Blindness Killed Dozens of Strong Parallels**  
    **`60` blind verdicts** explicitly noted that the target passage was cut off mid-thought (`נקטע` / `קטוע` / `חסר ההמשך`), and **`33` of those `60` were rejected**. Moreover, **`74` real proposals landed at `score = 5/10`** (the single largest rejected bucket), repeatedly showing the same failure mode: the shared verse/Gemara appears in segment `N` of *Maharal* / *Kedushat Levi* / *Sefat Emet*, so `cocite_iaf` grabs segment `N`, which gets truncated right after posing the *kushya*—before the *tirutz* arrives in segment `N+1`.
 4. **Dead / Unfired High-Value Signals**
-   - `intra_sm_selfref` ([parallel_retriever.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/parallel_retriever.py#L556-L563)) produced **`0` candidates** despite **`78` explicit internal back-references** (`כבר אמרנו`, `תמול הגדנו`, `בשנה שעברה`, `כבר פירשנו`, `כמ"ש לעיל`) across **`46` maamarim**.
+   - `intra_sm_selfref` ([parallel_retriever.py](../../scripts/parallel_retriever.py#L556-L563)) produced **`0` candidates** despite **`78` explicit internal back-references** (`כבר אמרנו`, `תמול הגדנו`, `בשנה שעברה`, `כבר פירשנו`, `כמ"ש לעיל`) across **`46` maamarim**.
    - **`63/159` maamarim lack an `opening_catalyst` citation** (`96` remain—left over from the pre-split `96` chapters!).
    - **`17.4%` (`257/1,476`) of unique citation `sefaria_ref`s** missed exact lookup in `cocitations.anchor_ref` (range refs like `Deuteronomy 17:8-11`, page-level Talmud refs like `Berachot 12b`, `External:*` refs).
    - **`5` maamarim ended with `0` parallels**—including `chanukah-5671-01` (`18` citations!) and `vayeshev-5674-05` (`30` citations!)—because all `3` proposed candidates were rejected with no fallback pass.
@@ -66,12 +66,12 @@ Pull Sefaria's *Siddur Ashkenaz*, *Pesach Haggadah*, *Piyutim* (*Ma'oz Tzur*, *A
 
 #### D. Automatic Post-Split Citation Role Re-Sync & Semantic `diyuk_check`
 
-- **Post-split `opening_catalyst` re-election:** Update [maamar_splitter.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/maamar_splitter.py) / [assemble_and_merge.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py) so every split child maamar re-elects its own `opening_catalyst` (eliminating the `63/159` gap) and deduplicates repeated `(seg_index, sefaria_ref)` entries (merging multiple anchor spans into one footnote with back-links rather than cloning the footnote).
+- **Post-split `opening_catalyst` re-election:** Update [maamar_splitter.py](../../scripts/maamar_splitter.py) / [assemble_and_merge.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py) so every split child maamar re-elects its own `opening_catalyst` (eliminating the `63/159` gap) and deduplicates repeated `(seg_index, sefaria_ref)` entries (merging multiple anchor spans into one footnote with back-links rather than cloning the footnote).
 - **Turn `519` `verified_girsa_variant` into active scholarly gold:** Currently `diyuk_check.girsa_note_he` is populated on `0` citations and `diyuk_check` on only `156/2,796`. Run a deterministic **diff-of-key-words detector** whenever `Shem MiShmuel` explicitly says `יש לדקדק בלשון` / `ודיק` / `ששינה הלשון` (`usage_role == "diyuk_wording"`): check whether the exact word he is making a *diyuk* on actually matches the canonical Sefaria text—and flag real *girsa* divergences (e.g., *Ein Yaakov* vs. *Vilna Shas* vs. *Rashi* wording) right on the citation card.
 
 #### E. Anchor-Ref Normalization for Co-Citation Recall (`82.6%` → `~96%`)
 
-Normalize citation refs before querying `cocitations` in [parallel_retriever.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/parallel_retriever.py):
+Normalize citation refs before querying `cocitations` in [parallel_retriever.py](../../scripts/parallel_retriever.py):
 
 - Expand verse ranges (`Deuteronomy 17:8-11` → query `17:8`, `17:9`, `17:10`, `17:11`).
 - Strip Talmudic segment suffixes / fall back from `Shabbat 21b:11` ↔ `Shabbat 21b` (and check neighboring `±1` Talmud segments, since Sefaria splits a single *sugya* across 3–5 segments).
@@ -86,7 +86,7 @@ Normalize citation refs before querying `cocitations` in [parallel_retriever.py]
 Why did `2,400` *Avnei Nezer* embeddings collapse to `1` parallel? Because we embedded raw dialect instead of **structural halachic anchors**, and lacked non-Sefaria co-citations.
 
 1. **Extract a Synthetic Co-Citation Graph for `external_segments` (Otzaria & Dicta)!**  
-   Run [hebrew_ref_resolver.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/hebrew_ref_resolver.py) over all `115,555` `external_segments` (especially *Avnei Nezer*, *Eglei Tal*, *Chiddushei HaRim*, *Pri Tzaddik*, *Bnei Yissaschar*) to extract every Talmud daf, Shulchan Aruch siman, Rambam halacha, and Tanach verse cited *inside* those external works, and insert them into `cocitations`! Suddenly, *Avnei Nezer Orach Chaim* on Chanukah/Shabbos and *Chiddushei HaRim* get **true co-citation edges**—raising `Otzaria`/`Dicta` precision from `25%` toward Sefaria's `62%+`—and deduplicating the `28,000+` duplicate rows currently stored in BOTH Otzaria and Dicta!
+   Run [hebrew_ref_resolver.py](../../scripts/hebrew_ref_resolver.py) over all `115,555` `external_segments` (especially *Avnei Nezer*, *Eglei Tal*, *Chiddushei HaRim*, *Pri Tzaddik*, *Bnei Yissaschar*) to extract every Talmud daf, Shulchan Aruch siman, Rambam halacha, and Tanach verse cited *inside* those external works, and insert them into `cocitations`! Suddenly, *Avnei Nezer Orach Chaim* on Chanukah/Shabbos and *Chiddushei HaRim* get **true co-citation edges**—raising `Otzaria`/`Dicta` precision from `25%` toward Sefaria's `62%+`—and deduplicating the `28,000+` duplicate rows currently stored in BOTH Otzaria and Dicta!
 2. **Prepend Siman / Topic Headers & Strip Dialect Stopwords Before E5 Encoding:**  
    When encoding *Avnei Nezer* / *Eglei Tal*, prepend the *siman* / *melacha* heading (e.g. `"אבני נזר אורח חיים סימן תקא הלכות חנוכה: "`) and strip high-frequency Rabbinic boilerplate (`ע"כ`, `מ"מ`, `וא"כ`, `והנה`, `עיי"ש`, `לכאורה`, `ויש לומר`). That stops E5 from matching Sochatchover syntax across unrelated Yoreh Deah responsa!
 3. **Add *Beit Abba* / *Neot HaDeshe* / Oral Sochatchov *Torah* Indexing + Explicit `"אבי אדמו"ר"` Anchor Extraction:**  
@@ -94,7 +94,7 @@ Why did `2,400` *Avnei Nezer* embeddings collapse to `1` parallel? Because we em
 
 #### B. Embed **Structured Conceptual Abstracts**, Not Truncated Raw Opening Quotes
 
-Right now [semantic_embeddings.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/semantic_embeddings.py) embeds the first `540–650` characters of raw unexpanded Hebrew. In *Shem MiShmuel*, the first `540` chars are frequently **just the quoted Gemara/Midrash setup**, cutting off *before* the actual *yesod*!
+Right now [semantic_embeddings.py](../../scripts/semantic_embeddings.py) embeds the first `540–650` characters of raw unexpanded Hebrew. In *Shem MiShmuel*, the first `540` chars are frequently **just the quoted Gemara/Midrash setup**, cutting off *before* the actual *yesod*!
 
 - **Creative fix (Dual-Vector Representation):**
   - **Query side (already authored at zero extra LLM cost!):** Embed `header_he + mavo.core_yesod.statement_he + mavo.kushyos[].question_he + step_he` (already clean, unpointed, acronym-free conceptual Hebrew!) as **Vector A (Conceptual Thesis)**, and the expanded-acronym `source_raw` as **Vector B (Textual/Motif)**.
@@ -106,7 +106,7 @@ Right now [semantic_embeddings.py](file:///c:/Users/SSL/Development/Vibe/shem-mi
 To eliminate the `60` truncation complaints and rescue the `74` `score = 5` borderline gems:
 
 - When a retrieval channel hits segment `N` of a multi-segment discourse (*Maharal*, *Sefat Emet*, *Pri Tzaddik*, *Kedushat Levi*, *Shem MiShmuel*), **automatically stitch a coherent discourse window (`N` + `N+1`, up to ~1,100 chars at sentence boundaries)** rather than hard-chopping at `540` chars mid-sentence!
-- In `shem_mishmuel_corpus`, split multi-discourse chapters in the *other 66 Sefaria volumes* using the heuristic boundary detector from [maamar_splitter.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/maamar_splitter.py) so `intra_shem_mishmuel` targets individual cohesive discourses instead of arbitrary 5-segment chunks.
+- In `shem_mishmuel_corpus`, split multi-discourse chapters in the *other 66 Sefaria volumes* using the heuristic boundary detector from [maamar_splitter.py](../../scripts/maamar_splitter.py) so `intra_shem_mishmuel` targets individual cohesive discourses instead of arbitrary 5-segment chunks.
 
 #### D. Turn `intra_sm_selfref` Into a Real Cross-Temporal Resolver (`0` → `~50+` Direct Author Links)
 
@@ -151,7 +151,7 @@ If you want connections that feel like learning with a true *talmid chacham* rat
 
 | Priority | Improvement | Expected Impact | Effort |
 | :--- | :--- | :--- | :--- |
-| **P0** | **Stitch `N..N+1` target windows** (stop truncating before the *tirutz*) + **0-parallel backfill** | Recovers ~30–50% of truncated/`score=5` rejections; eliminates 0-parallel maamarim | Low (`~50` LoC in [parallel_retriever.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/parallel_retriever.py)) |
+| **P0** | **Stitch `N..N+1` target windows** (stop truncating before the *tirutz*) + **0-parallel backfill** | Recovers ~30–50% of truncated/`score=5` rejections; eliminates 0-parallel maamarim | Low (`~50` LoC in [parallel_retriever.py](../../scripts/parallel_retriever.py)) |
 | **P0** | **Temporal + lexical `intra_sm_selfref` resolver** (`תמול`, `בשנה שעברה`, `כבר אמרנו`) + **post-split `opening_catalyst` re-election & same-seg citation dedup** | Activates `78` author self-refs; fixes `63` missing opening catalysts & `315` dup spans | Low |
 | **P0** | **Fix parenthetical parser bug (`הגדה של פסח`) + ingest Liturgy/Haggadah/Piyut micro-corpus + anchor-ref range/daf expansion** | Resolves `~30+` unresolved citations; raises `cocitations` anchor coverage `82.6%` → `~96%` | Low |
 | **P1** | **Extract synthetic `cocitations` for `external_segments` (Otzaria/Dicta) + deduplicate editions + prepend siman headers & stream-mean E5 debiasing** | Fixes the *Avnei Nezer* collapse (`1` → dozens of true halachic/conceptual links); cuts solo-E5 noise | Medium |

@@ -309,7 +309,7 @@ def main() -> int:
 
     # Inject >= 6% shuffled negative Canary Decoys (mixing historical hard-negative traps + random Sefaria decoys)
     rng = random.Random(derive_run_seed(run_dir.name, "citation_blind"))
-    n_canaries = max(4, math.ceil(0.06 * seq)) if seq > 0 and decoy_pool and all_passages else 0
+    n_canaries = max(4, math.ceil(0.12 * seq)) if seq > 0 and decoy_pool and all_passages else 0
     hard_traps: list[tuple[str, str, str, str, str]] = []
     eff_lp = resolve_learning_path(run_dir, repo_root=ROOT)
     if n_canaries > 0 and eff_lp is not None and all_passages:
@@ -328,15 +328,16 @@ def main() -> int:
                     if is_valid_unpointed_he(strip_diacritics(t.example_context_he), min_len=4, max_len=None)
                     else sm_win
                 )
-                hard_traps.append(
-                    (
-                        sm_seg_ref,
-                        trap_ctx,
-                        t.anchor_text,
-                        t.bad_sefaria_ref,
-                        trim_word_boundary(clean_for_blind_llm(t_row[3]), 480),
+                if czm.asymmetric_word_overlap(trap_ctx, t_row[3]) < 0.25:
+                    hard_traps.append(
+                        (
+                            sm_seg_ref,
+                            trap_ctx,
+                            t.anchor_text,
+                            t.bad_sefaria_ref,
+                            trim_word_boundary(clean_for_blind_llm(t_row[3]), 480),
+                        )
                     )
-                )
 
     def _base_decoy_sampler(r_gen: random.Random, count: int) -> list[tuple[str, str, str, str, str]]:
         out_c: list[tuple[str, str, str, str, str]] = []

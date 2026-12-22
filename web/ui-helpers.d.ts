@@ -34,6 +34,8 @@ export function inferAuditSectionFromId(auditId: string | null | undefined): str
 
 export function formatHebrewYearDisplay(text: string | null | undefined): string;
 
+export function formatNumericHebrewYear(yearNum: number | string | null | undefined): string;
+
 export function formatOccasionLabel(
   labelHe: string,
   yearNum?: number | null,

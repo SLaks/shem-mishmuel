@@ -255,7 +255,8 @@ def bootstrap_registry() -> dict[str, Any]:
         for item in (reg.get("authorities") or [])
         if isinstance(item, dict)
         and (
-            item.get("status") in ("curated", "non_source")
+            item.get("authority_id") in seed_ids
+            or item.get("status") in ("curated", "non_source")
             or (
                 item.get("status") == "active"
                 and str(item.get("authority_id") or "").startswith("auto_")
@@ -446,7 +447,7 @@ def bootstrap_registry() -> dict[str, Any]:
     for ent in auth_by_id.values():
         ent["aliases_he"] = deduplicate_proclitic_aliases(ent["aliases_he"], known_roots=known_root_pool)
 
-    out_reg = {
+    out_reg: dict[str, Any] = {
         "schema_version": "2.0.0",
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "authorities": list(auth_by_id.values()),
@@ -456,6 +457,9 @@ def bootstrap_registry() -> dict[str, Any]:
             if v >= 2
         ],
     }
+    for extra_k, extra_v in reg.items():
+        if extra_k not in out_reg:
+            out_reg[extra_k] = copy.deepcopy(extra_v)
     atomic_write_json(REGISTRY_PATH, out_reg)
     print(
         f"Bootstrapped authority registry: {len(out_reg['authorities'])} authorities, {len(out_reg['candidate_cues'])} unseen candidate cues -> {REGISTRY_PATH}"

@@ -10,13 +10,13 @@
 Measuring the actual files across `data/maamarim/`, `local_db/authored/`, and `local_db/runs/citation_completeness_96/` uncovers two non-obvious facts that dramatically amplify the savings from dropping `biur_he`:
 
 1. **The Hidden "Triple Tax" of `biur_he`**:
-   - In our `96`-discourse subset (`635` segments, `82,314` source words), `biur_he` is **`84,573` Hebrew words (`827,545` UTF-8 bytes)**—actually **1.03x longer than the *Shem MiShmuel* text itself**. And in the current skill wire format ([compact-wire-spec.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md#L65-L69)), `shem-author` is asked to emit **both** `b` (`biur_he`) **and** `w` (clause-anchored weave, adding another `837,586` UTF-8 bytes).
-   - **Downstream input tax**: Because [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py#L308-L320) had to split `source_raw` and `biur_he` in 1:1 lockstep (`editorial.sub_segments`), `extract_batches` injected **`540,977` UTF-8 bytes of `b_sents` (`28.7%` of the entire extraction input!)**, inflating `96`-discourse extraction from `38` batches to `54` batches (`+16` extra subagent calls).
+   - In our `96`-discourse subset (`635` segments, `82,314` source words), `biur_he` is **`84,573` Hebrew words (`827,545` UTF-8 bytes)**—actually **1.03x longer than the *Shem MiShmuel* text itself**. And in the current skill wire format ([compact-wire-spec.md](../../.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md#L65-L69)), `shem-author` is asked to emit **both** `b` (`biur_he`) **and** `w` (clause-anchored weave, adding another `837,586` UTF-8 bytes).
+   - **Downstream input tax**: Because [merge_extracted_citations.py](../../scripts/merge_extracted_citations.py#L308-L320) had to split `source_raw` and `biur_he` in 1:1 lockstep (`editorial.sub_segments`), `extract_batches` injected **`540,977` UTF-8 bytes of `b_sents` (`28.7%` of the entire extraction input!)**, inflating `96`-discourse extraction from `38` batches to `54` batches (`+16` extra subagent calls).
    - **Two-pass tax**: The only reason Authoring (`shem-author`) and Citation/Punctuation Extraction had to run as two separate passes over `source_raw` was that `biur_he` consumed `~180 KB` of output per batch. Dropping `biur_he` shrinks per-discourse output enough to **fuse both passes into a single corpus read** (Option B below).
 
 2. **The *Parsha*-vs-*Chanukah* Scaling Asymmetry (`63.6%` vs. `43.1%`)**:
    - Our `96`-discourse subset is `84%` short nightly *Chanukah* pieces (`81` *Chanukah* discourses averaging **`579` words**, where `biur_he` is **`43.1%`** of `shem-author` output) and only `15` weekly *Parsha* discourses (*Vayeshev*, averaging **`2,360` words**, where `biur_he` is **`63.6%`** of `shem-author` output, or **`77.2%`** with `w` weave).
-   - Across the **entire 9-volume *Sefer Shem MiShmuel*** (`68` Sefaria nodes in [sefaria-range-catalog.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/references/sefaria-range-catalog.md): `54` Torah *Parshiyot* + `12` *Mo'adim* + *Introduction*/*Addenda* = **`~1,350` discourses, `~14,000` segments, `~2,100,000` source words**), `~82%` of the corpus lives in full-length *Parsha* and *Yom Tov* discourses.
+   - Across the **entire 9-volume *Sefer Shem MiShmuel*** (`68` Sefaria nodes in [sefaria-range-catalog.md](../../.agents/skills/shem-mishmuel-pipeline/references/sefaria-range-catalog.md): `54` Torah *Parshiyot* + `12` *Mo'adim* + *Introduction*/*Addenda* = **`~1,350` discourses, `~14,000` segments, `~2,100,000` source words**), `~82%` of the corpus lives in full-length *Parsha* and *Yom Tov* discourses.
    - Because `biur_he` scales with **source words (`25.5x`)** while `mavo`, `kushyos`, `topics`, and rich *sefarim* `parallels` scale with **discourses (`14.1x`)**, **dropping `biur_he` saves a significantly higher percentage on the full *Sefer* than on this subset.**
 
 ---
@@ -26,7 +26,7 @@ Measuring the actual files across `data/maamarim/`, `local_db/authored/`, and `l
 > **Calibration & Baselines**: Token counts use empirically calibrated SentencePiece/BPE ratios on our unpointed Hebrew JSON (`4.95` UTF-8 bytes/token for unpointed Rabbinic prose; `4.35` UTF-8 bytes/token for compact mixed JSON), including subagent `write_file` verification context replay and **keeping 100% of all existing fixes + expanded rich *sefarim* parallels (`~2.5` verified parallels/discourse) + stateless `blind-mashgiach` + Canary Decoys**.
 >
 > - **Baseline 1 (`biur_he` Paragraph Only)**: Matches the existing `96` shards (`b` without `w`) + rich *sefarim* parallels.
-> - **Baseline 2 (`biur_he` + `w` Clause Weave)**: Matches the active pipeline spec in [compact-wire-spec.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md#L65-L69) + rich *sefarim* parallels.
+> - **Baseline 2 (`biur_he` + `w` Clause Weave)**: Matches the active pipeline spec in [compact-wire-spec.md](../../.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md#L65-L69) + rich *sefarim* parallels.
 > - **Effective Compute/Quota Tokens (`4x` Output Weight)**: Because frontier LLMs price and bottleneck autoregressive **output** tokens at roughly `4x` **input** tokens, and `biur_he` is overwhelmingly output generation, both **Raw Tokens** (`In + Out`) and **`4x`-Weighted Effective Tokens** (`In + 4 * Out`) are shown.
 
 ### A. `shem-author` Output Tokens Alone (Where `biur_he` Is Generated)
@@ -72,7 +72,7 @@ Below are three ways to drop `biur_he` with zero loss on any fix:
 
 #### 3. Static JSON Shard & Web Bundle Savings (`data/maamarim/`)
 
-Because multi-paragraph segments currently store `biur_he` **twice** in [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json#L218-L277) (once in `segments[].biur_he` and once sliced across `segments[].editorial.sub_segments[].biur_he`):
+Because multi-paragraph segments currently store `biur_he` **twice** in [maamar.schema.json](../../schema/maamar.schema.json#L218-L277) (once in `segments[].biur_he` and once sliced across `segments[].editorial.sub_segments[].biur_he`):
 
 - **Subset (`96` shards)**: Drops from `8.55 MB` -> `7.21 MB`, saving **`1.34 MB` (`-15.7%`)**.
 - **Entire *Sefer* (`~1,350` shards)**: Drops from `183.83 MB` -> `149.70 MB`, saving **`34.13 MB` (`-18.6%`)**.
@@ -85,7 +85,7 @@ Naively deleting `biur_he` would silently break four things `biur_he` was quietl
 
 1. **Replacing `biur_he` as the "Semantic Rosetta Stone" for Rich *Sefarim* Retrieval (0 LLM Tokens)**:
    - *Hidden job*: In our parallel-retrieval design, `biur_he` helped dense embeddings bridge *Shem MiShmuel*'s abbreviated Lurianic/Sochatchov idiom (`פב"פ`, `אדה"ר`, `בחי' מוחין דקטנות`) to classical *Mefarshim*, *Kuzari*, *Ramchal*, and *Maharal*.
-   - *Creative replacement*: Deterministically splice our `100%`-verified `rashei_tevos` expansions ([rashei_tevos_resolver.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/rashei_tevos_resolver.py)) directly inline into a temporary search string (`כמ"ש` -> `כמו שכתוב`, `אאמו"ר` -> `אדוני אבי מורי ורבי`), and concatenate it with `mavo.summary_he`, `mavo.core_yesod.statement_he`, `mavo.kushyos[].question_he`, and `topics[].angle_summary_he`. That produces a **cleaner, higher-signal conceptual query vector** than verbose first-person `biur_he`—at **`0` extra tokens**.
+   - *Creative replacement*: Deterministically splice our `100%`-verified `rashei_tevos` expansions ([rashei_tevos_resolver.py](../../scripts/rashei_tevos_resolver.py)) directly inline into a temporary search string (`כמ"ש` -> `כמו שכתוב`, `אאמו"ר` -> `אדוני אבי מורי ורבי`), and concatenate it with `mavo.summary_he`, `mavo.core_yesod.statement_he`, `mavo.kushyos[].question_he`, and `topics[].angle_summary_he`. That produces a **cleaner, higher-signal conceptual query vector** than verbose first-person `biur_he`—at **`0` extra tokens**.
 
 2. **Replacing Lockstep `b_sents` Paragraph Splitting with Rhetoric-Cue Source Paragraphing (`-541 KB` / `-13.8M` B on Full *Sefer*)**:
    - *Hidden job*: `editorial.sub_segments` previously needed `b_sents` inside `extract_batches` only to align `[[source_word_idx, biur_sent_idx], ...]`.

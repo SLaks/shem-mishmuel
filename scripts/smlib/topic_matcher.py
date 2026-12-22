@@ -23,6 +23,7 @@ from .hebrew_norm import (
     norm_quotes,
     norm_search_text,
     skeleton_vav_yod,
+    strip_proclitics,
     tokenize_hebrew,
 )
 from .hebrew_text import strip_diacritics, trim_word_boundary
@@ -767,6 +768,51 @@ def cluster_topics(
     return clusters
 
 
+def _norm_mashal_lemma_token(tok: str, *, word_idx: int = 0) -> str:
+    """Normalize a motif dictionary token WITHOUT stripping leading root letters (e.g. ה in היכל, ל in לבנה, מ in מבול)."""
+    folded = fold_final_letters(
+        strip_diacritics(tok).replace('"', "").replace("'", "").replace("״", "").replace("׳", "")
+    )
+    if len(folded) >= 3 and folded.startswith("ה") and (word_idx > 0 or folded == "המלכ"):
+        folded = folded[1:]
+    for suf in ("ים", "ות"):
+        if len(folded) >= 5 and folded.endswith(suf):
+            folded = folded[: -len(suf)]
+            break
+    skel = skeleton_vav_yod(folded)
+    return skel if len(skel) >= 2 else folded
+
+
+def _expand_mashal_text_tokens(text: str) -> frozenset[str]:
+    """Generate root-preserving proclitic-stripped token variants from an input mashal passage via `hebrew_norm`."""
+    raw_toks = tokenize_hebrew(
+        text,
+        expand_abbr=True,
+        stem=False,
+        skeleton=False,
+        aramaic=False,
+        fold_finals=True,
+        drop_stopwords=True,
+    )
+    out: set[str] = set()
+    for t in raw_toks:
+        clean = fold_final_letters(
+            strip_diacritics(t).replace('"', "").replace("'", "").replace("״", "").replace("׳", "")
+        )
+        if not clean:
+            continue
+        p1 = fold_final_letters(strip_proclitics(clean, max_strip=1, min_stem_len=3))
+        p2 = fold_final_letters(strip_proclitics(clean, max_strip=2, min_stem_len=3))
+        for cand in {clean, p1, p2}:
+            if not cand:
+                continue
+            out.add(skeleton_vav_yod(cand))
+            for suf in ("ים", "ות", "יהם", "יהן"):
+                if len(cand) >= 3 + len(suf) and cand.endswith(suf):
+                    out.add(skeleton_vav_yod(cand[: -len(suf)]))
+    return frozenset(x for x in out if x)
+
+
 @lru_cache(maxsize=1)
 def _compiled_mashal_motifs() -> tuple[
     tuple[str, str, tuple[str, ...], frozenset[str], dict[str, frozenset[str]]], ...
@@ -782,8 +828,11 @@ def _compiled_mashal_motifs() -> tuple[
         )
         stem_kws: dict[str, frozenset[str]] = {}
         for k in raw_kws:
+            raw_parts = tokenize_hebrew(
+                k, expand_abbr=True, stem=False, skeleton=False, fold_finals=True, drop_stopwords=True
+            )
             toks = frozenset(
-                tokenize_hebrew(k, expand_abbr=True, stem=True, skeleton=True, fold_finals=True, drop_stopwords=True)
+                norm_tok for idx, p in enumerate(raw_parts) if (norm_tok := _norm_mashal_lemma_token(p, word_idx=idx))
             )
             if toks:
                 stem_kws[k] = toks
@@ -793,14 +842,12 @@ def _compiled_mashal_motifs() -> tuple[
 
 
 def match_mashal_motifs(text: str) -> list[dict[str, Any]]:
-    """Match a mashal text window against curated motifs using stem, skeleton & exact phrase forms."""
+    """Match a mashal text window against curated motifs using root-preserving lemma & phrase forms."""
     plain = norm_search_text(text, expand_abbr=True)
     if not plain:
         return []
     plain_padded = f" {plain} "
-    text_stems = frozenset(
-        tokenize_hebrew(text, expand_abbr=True, stem=True, skeleton=True, fold_finals=True, drop_stopwords=True)
-    )
+    text_stems = _expand_mashal_text_tokens(text)
     matches: list[dict[str, Any]] = []
     for mid, title, raw_kws, norm_kws, stem_kws in _compiled_mashal_motifs():
         matched = False

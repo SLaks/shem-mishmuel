@@ -200,6 +200,115 @@ export function skeletonVavYod(text) {
     .join(" ");
 }
 
+function skeletonVavYodUnfolded(consText) {
+  return String(consText || "")
+    .split(" ")
+    .map((w) => (w.length >= 3 && /[\u05D0-\u05EA]/.test(w) ? w.replace(INTERNAL_VAV_YOD_RE, "") : w))
+    .filter(Boolean)
+    .join(" ");
+}
+
+const CLIENT_TOK_STRIP_RE = /^[.,;:?!()\[\]\u2013\u2014\-\s]+|[.,;:?!()\[\]\u2013\u2014\-\s]+$/g;
+const CLIENT_DIVINE_STANDALONE_RE = /(?<![\u05D0-\u05EA"'])((?:ו[בכלמש]?|[בכלמש])?)ה'(?![\u05D0-\u05EA"'])/g;
+
+function normHebrewConsUnfolded(str) {
+  let s = normBasicChars(str).replace(/''/g, '"');
+  if (!s) return "";
+  s = s.replace(CLIENT_DIVINE_STANDALONE_RE, "$1יהוה");
+  if (DIVINE_RE) {
+    s = s.replace(DIVINE_RE, (m) => DIVINE_LOOKUP.get(m) || m);
+  }
+  s = s.replace(/[^\u05D0-\u05EA\s]/g, " ").replace(WS_RE, " ").trim();
+  return s;
+}
+
+/**
+ * Tokenize a client search query preserving acronym identity (`רש"י`) alongside expanded forms.
+ * Mirrors Python `smlib.hebrew_norm.norm_client_query` 1-for-1 without mutating `normSearchHebrew` defaults.
+ */
+export function tokenizeClientQuery(rawText) {
+  if (!rawText) return [];
+  const cleaned = normBasicChars(rawText).replace(/''/g, '"');
+  if (!cleaned.trim()) return [];
+  const tokens = [];
+  for (const rawTok of cleaned.trim().split(WS_RE)) {
+    const tok = rawTok.replace(CLIENT_TOK_STRIP_RE, "");
+    if (!tok) continue;
+    const hasQuote = tok.includes('"') || tok.includes("'");
+    const cons = normHebrewConsUnfolded(tok.replace(/["']/g, ""));
+    if (!cons) continue;
+    const skel = skeletonVavYodUnfolded(cons);
+    let expandedCons = "";
+    if (hasQuote) {
+      let exp = ABBR_LOOKUP.get(tok);
+      if (!exp && tok.length >= 4 && SINGLE_PROCLITICS.has(tok[0])) {
+        const subExp = ABBR_LOOKUP.get(tok.slice(1));
+        if (subExp) exp = `${tok[0]}${subExp}`;
+      }
+      if (exp) {
+        expandedCons = normHebrewConsUnfolded(exp);
+      }
+    }
+    tokens.push({
+      raw: tok,
+      is_acronym: Boolean(tok.includes('"') && cons.length >= 2),
+      cons,
+      skel,
+      expanded_cons: expandedCons && expandedCons !== cons ? expandedCons : "",
+    });
+  }
+  return tokens;
+}
+
+/**
+ * Compute a deterministic relevance score (`> 0` on match, `0` on non-match) across ordered
+ * priority fields (e.g. `[bookTitleHe, displayRefHe, sefariaRef, snippetHe]`), boosting exact
+ * acronym/title/word-boundary matches (such as `רש"י`, `שבת`, `זוהר`) above incidental body hits.
+ */
+export function scoreQueryMatch(fields, query, { domain = "all" } = {}) {
+  const qStr = String(query || "").trim();
+  if (!qStr) return 1;
+  const fieldList = (Array.isArray(fields) ? fields : [fields]).map((f) => String(f || ""));
+  if (!matchesQuery(fieldList, qStr, { domain })) return 0;
+
+  const qExp = expandQueryTerms(qStr, { domain });
+  const qNoAbbr = normSearchHebrew(qStr, { expandAbbr: false, foldFinalsOpt: true });
+  let best = 10;
+
+  for (let i = 0; i < fieldList.length; i++) {
+    const rawField = fieldList[i];
+    if (!rawField) continue;
+    const fieldWeight = Math.max(1, 4 - i); // Primary title/ref fields carry 4x..2x weight
+    const fQuotes = normQuotes(normBasicChars(rawField)).toLowerCase().trim();
+    const fNoAbbr = normSearchHebrew(rawField, { expandAbbr: false, foldFinalsOpt: true });
+    const fNorm = normSearchHebrew(rawField, { expandAbbr: true, foldFinalsOpt: true });
+
+    let fieldScore = 0;
+    if (qExp.rawQuotesNorm && fQuotes === qExp.rawQuotesNorm) {
+      fieldScore = 100;
+    } else if (qNoAbbr && fNoAbbr === qNoAbbr) {
+      fieldScore = 95;
+    } else if (qExp.rawQuotesNorm && tokenBoundaryHit(qExp.rawQuotesNorm, fQuotes)) {
+      fieldScore = fQuotes.startsWith(qExp.rawQuotesNorm) ? 88 : 80;
+    } else if (qNoAbbr && tokenBoundaryHit(qNoAbbr, fNoAbbr)) {
+      fieldScore = fNoAbbr.startsWith(qNoAbbr) ? 84 : 74;
+    } else if (qExp.normPhrase && tokenBoundaryHit(qExp.normPhrase, fNorm)) {
+      fieldScore = fNorm.startsWith(qExp.normPhrase) ? 72 : 64;
+    } else if (qExp.altPhrases.some((ap) => tokenBoundaryHit(ap, fNorm) || tokenBoundaryHit(ap, fQuotes))) {
+      fieldScore = 54;
+    } else if (
+      (qNoAbbr && fNoAbbr.includes(qNoAbbr)) ||
+      (qExp.normPhrase && fNorm.includes(qExp.normPhrase))
+    ) {
+      fieldScore = 30;
+    }
+    if (fieldScore > 0) {
+      best = Math.max(best, 10 + fieldScore * fieldWeight);
+    }
+  }
+  return best;
+}
+
 const TOKEN_EQUIV_CACHE_MAX = 4096;
 const TOKEN_EQUIV_CACHE = new Map();
 
@@ -477,14 +586,57 @@ export function findFullTextMatch(sourceRaw, rawQuery) {
   const directCandidates = [cleanPhrase, qExp.normPhrase, ...qExp.altPhrases.map((a) => normSearchHebrew(a, { expandAbbr: false, foldFinalsOpt: true }))].filter(
     (p) => p && p.length >= 2
   );
+  const findBestNormPhraseIdx = (hay, needle) => {
+    const isShort = !needle.includes(" ") && needle.length <= 3;
+    let fallbackSubIdx = -1;
+    let procliticIdx = -1;
+    let searchFrom = 0;
+    while (searchFrom <= hay.length - needle.length) {
+      const idx = hay.indexOf(needle, searchFrom);
+      if (idx < 0) break;
+      const endIdx = idx + needle.length;
+      const leftBoundary = idx === 0 || hay[idx - 1] === " ";
+      const rightBoundary = endIdx === hay.length || hay[endIdx] === " ";
+      if (leftBoundary && rightBoundary) {
+        return { idx, exactWord: true };
+      }
+      // Valid 1- or 2-letter Hebrew proclitic prefix before a word-ending hit (e.g. `הנר`, `ובנר` for `נר`)
+      if (!leftBoundary && rightBoundary) {
+        const wordStart = hay.lastIndexOf(" ", idx - 1) + 1;
+        const prefix = hay.slice(wordStart, idx);
+        if (
+          (prefix.length === 1 && SINGLE_PROCLITICS.has(prefix)) ||
+          (prefix.length === 2 && DOUBLE_PROCLITICS.has(prefix))
+        ) {
+          if (procliticIdx < 0) procliticIdx = wordStart;
+        }
+      }
+      if (!isShort && fallbackSubIdx < 0) {
+        fallbackSubIdx = idx;
+      }
+      searchFrom = idx + 1;
+    }
+    if (procliticIdx >= 0) return { idx: procliticIdx, exactWord: false, procliticSpan: true };
+    if (fallbackSubIdx >= 0) return { idx: fallbackSubIdx, exactWord: false, procliticSpan: false };
+    return null;
+  };
+
   for (let i = 0; i < directCandidates.length; i++) {
     const needle = directCandidates[i];
-    const idx = norm.indexOf(needle);
-    if (idx >= 0) {
+    const found = findBestNormPhraseIdx(norm, needle);
+    if (found !== null) {
+      const idx = found.idx;
+      const spanEndNorm = found.procliticSpan
+        ? (() => {
+            const nextSpace = norm.indexOf(" ", idx);
+            return nextSpace < 0 ? norm.length - 1 : nextSpace - 1;
+          })()
+        : Math.min(toRawIdx.length - 1, idx + needle.length - 1);
       const startRaw = toRawIdx[idx];
-      const lastNormIdx = Math.min(toRawIdx.length - 1, idx + needle.length - 1);
-      const endRaw = extendEndOverMarks(raw, toRawIdx[lastNormIdx]);
-      return { score: i === 0 ? 1.0 : 0.94, matchStart: startRaw, matchEnd: endRaw };
+      const endRaw = extendEndOverMarks(raw, toRawIdx[spanEndNorm]);
+      const baseScore = i === 0 ? 1.0 : 0.94;
+      const score = found.exactWord ? baseScore : Number((baseScore - 0.03).toFixed(2));
+      return { score, matchStart: startRaw, matchEnd: endRaw };
     }
   }
 

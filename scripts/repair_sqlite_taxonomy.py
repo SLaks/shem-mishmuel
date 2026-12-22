@@ -82,6 +82,7 @@ def repair_sqlite_taxonomy(
     db_path: Path | None = None,
     *,
     batch_size: int = 10_000,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Re-derive `category`, `chronology_tier`, and `era_year` across all rows in `sefaria.sqlite`."""
     eff_db = DEFAULT_DB_PATH if db_path is None else Path(db_path)
@@ -134,24 +135,26 @@ def repair_sqlite_taxonomy(
             if idx % 50_000 == 0 or idx == len(rows):
                 wd.end_item(f"row_{idx}")
 
-        conn.execute("BEGIN IMMEDIATE")
-        try:
-            for start in range(0, len(updates), batch_size):
-                conn.executemany(
-                    "UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE rowid=?",
-                    updates[start : start + batch_size],
-                )
-            blob_splits = _split_known_mega_blobs(conn)
-            if updates or blob_splits:
-                bump_sqlite_corpus_epoch(conn)
-            conn.commit()
-        except sqlite3.Error:
-            conn.rollback()
-            raise
+        blob_splits = 0
+        if not dry_run:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                for start in range(0, len(updates), batch_size):
+                    conn.executemany(
+                        "UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE rowid=?",
+                        updates[start : start + batch_size],
+                    )
+                blob_splits = _split_known_mega_blobs(conn)
+                if updates or blob_splits:
+                    bump_sqlite_corpus_epoch(conn)
+                conn.commit()
+            except sqlite3.Error:
+                conn.rollback()
+                raise
 
-        ensure_sefaria_indexes(conn)
-        conn.execute("CREATE INDEX IF NOT EXISTS idx_segments_cat_tier ON segments(category, chronology_tier)")
-        conn.commit()
+            ensure_sefaria_indexes(conn)
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_segments_cat_tier ON segments(category, chronology_tier)")
+            conn.commit()
 
         bad_mishnah = int(
             conn.execute(
@@ -229,7 +232,7 @@ def _split_known_mega_blobs(conn: sqlite3.Connection) -> int:
             cons = norm_search_consonants(ch_text)
             sh = _shingles_4gram(cons)
             wc = len(ch_text.split())
-            sub_he_ref = f"{he_ref or book_he} (קטע {idx})"
+            sub_he_ref = str(he_ref or book_he)
             conn.execute(
                 """
                 INSERT OR REPLACE INTO segments
@@ -272,10 +275,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Repair SQLite segment taxonomy and split container mega-blobs")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Path to sefaria.sqlite")
     ap.add_argument("--repair", action="store_true", help="Re-derive category/chronology_tier/era_year offline")
+    ap.add_argument("--dry-run", action="store_true", help="Report taxonomy updates without mutating SQLite")
     args = ap.parse_args(argv)
-    if not args.repair:
-        args.repair = True
-    r_res = repair_sqlite_taxonomy(args.db)
+    r_res = repair_sqlite_taxonomy(args.db, dry_run=bool(args.dry_run))
     log.info("SQLite taxonomy repair: %s", r_res)
     return 0
 

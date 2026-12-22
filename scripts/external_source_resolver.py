@@ -421,6 +421,7 @@ http_post_json = functools.partial(
     headers=dict(HEADERS),
     rate_limiter=RATE_LIMITER,
     max_retries=HTTP_MAX_RETRIES,
+    retry_non_idempotent=True,
 )
 
 

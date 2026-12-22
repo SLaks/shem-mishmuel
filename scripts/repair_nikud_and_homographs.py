@@ -30,10 +30,11 @@ from smlib.hebrew_norm import (
     fold_final_letters,
     is_phonologically_impossible_nikud,
     is_valid_proclitic_prefix,
-    matches_with_proclitics,
     norm_quotes,
     norm_search_text,
+    matches_with_proclitics,
     point_proclitic_prefix,
+    repair_impossible_phonological_nikud,
     skeleton_vav_yod,
     strip_proclitic_prefix,
     strip_proclitics,
@@ -2843,6 +2844,39 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
     return out
 
 
+_ARAMAIC_LEIH_PREV_STEMS: frozenset[str] = frozenset(
+    {"שלח", "קרי", "אמר", "קאמר", "יהיב", "אית", "לית", "הוי", "קשיא", "ניחא"}
+)
+
+
+def _apply_universal_phonological_and_aramaic_cleanup(nikud_text: str) -> str:
+    if not nikud_text:
+        return nikud_text
+    parts = re.split(r"(\s+)", nikud_text)
+    prev_cons = ""
+    out_parts: list[str] = []
+    for part in parts:
+        if not part or part.isspace():
+            out_parts.append(part)
+            continue
+        fixed = repair_impossible_phonological_nikud(part)
+        cons_clean = strip_diacritics(fixed).strip(na.PUNCT_TRIM).replace("׳", "'")
+        if (
+            cons_clean == "לי'"
+            and prev_cons
+            and matches_with_proclitics(prev_cons, _ARAMAIC_LEIH_PREV_STEMS)
+            and "לִי" in fixed
+        ):
+            cand_leih = fixed.replace("לִי", "לֵי", 1)
+            if strip_diacritics(cand_leih) == strip_diacritics(fixed):
+                fixed = cand_leih
+        out_parts.append(fixed)
+        if cons_clean:
+            prev_cons = cons_clean.rstrip("'")
+    res = "".join(out_parts)
+    return res if strip_diacritics(res) == strip_diacritics(nikud_text) else nikud_text
+
+
 def apply_post_merge_overlay_to_doc(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
@@ -2933,7 +2967,7 @@ def apply_post_merge_overlay_to_doc(
                     if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
                         choices[idx] = proj
                         tags[idx] = "ctx_override"
-        new_nk = reconstruct_segment_nikud(raw, tok_spans, choices)
+        new_nk = _apply_universal_phonological_and_aramaic_cleanup(reconstruct_segment_nikud(raw, tok_spans, choices))
         if new_nk != old_nk:
             seg["source_nikud"] = new_nk
             changed = True

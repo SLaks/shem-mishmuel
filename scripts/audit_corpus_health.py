@@ -40,7 +40,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, check_channel_precision_red_flags, get_cached_learning_store
 from smlib.chronology import is_chronologically_eligible_upgrade
 from smlib.citation_scorer import CitationCorpusContext, build_remediation_queue
 from smlib.corpus_quote_memory import _tokenize_with_spans
@@ -525,9 +525,12 @@ def run_corpus_health_audit(
             routed_typos_cnt = 0
 
     channel_drift_alerts: list[dict[str, Any]] = []
+    precision_red_flags: list[str] = []
     if eff_learning_path.exists():
         try:
-            channel_drift_alerts = get_cached_learning_store(eff_learning_path).detect_channel_drift()
+            lrn_st = get_cached_learning_store(eff_learning_path)
+            channel_drift_alerts = lrn_st.detect_channel_drift()
+            precision_red_flags = check_channel_precision_red_flags(lrn_st)
         except (OSError, ValueError) as exc:
             log.warning("Could not compute learning channel drift from %s: %s", eff_learning_path, exc)
 
@@ -554,6 +557,8 @@ def run_corpus_health_audit(
         "learning_channel_drift": {
             "alert_count": len(channel_drift_alerts),
             "alerts": channel_drift_alerts,
+            "precision_red_flag_count": len(precision_red_flags),
+            "precision_red_flags": precision_red_flags,
         },
     }
     if write and eff_report_path is not None:

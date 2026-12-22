@@ -75,6 +75,15 @@ def main() -> int:
         for nf in note_files
         if not NUMBERED_NOTE_RE.match(nf.name)
     )
+    prefix_buckets: dict[str, list[str]] = {}
+    for nf in note_files:
+        if NUMBERED_NOTE_RE.match(nf.name):
+            num_pref = nf.name.split("-", 1)[0]
+            prefix_buckets.setdefault(num_pref, []).append(nf.name)
+    grandfathered_dup_prefixes = {"70", "74"}
+    for num_pref, names in sorted(prefix_buckets.items()):
+        if len(names) > 1 and num_pref not in grandfathered_dup_prefixes:
+            errors.append(f"[docs/engineering-fixes] Duplicate numeric prefix {num_pref!r} on notes: {names}")
 
     index_text = INDEX_PATH.read_text(encoding="utf-8")
     index_links_seen: set[Path] = set()
@@ -128,6 +137,12 @@ def main() -> int:
         if not md_path.exists():
             continue
         prose = strip_code_blocks_and_spans(md_path.read_text(encoding="utf-8"))
+        for fm in MD_LINK_RE.finditer(prose):
+            raw_t = fm.group(1).strip().strip("<>")
+            if raw_t.lower().startswith("file:///"):
+                errors.append(
+                    f"[{md_path.relative_to(ROOT)}] Non-portable file:/// link forbidden (use relative path): {raw_t}"
+                )
         # Ignore escaped \$ literals
         prose_unescaped = prose.replace(r"\$", "")
         if "$$" in prose_unescaped:

@@ -1,32 +1,32 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T12:23:16.478793+00:00",
+  "generated_at": "2026-12-22T19:59:50.027068+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 451,
-    "unique_sources": 221,
+    "total_unresolved_citations": 449,
+    "unique_sources": 219,
     "by_category": {
-      "acharonim_chassidus": 128,
+      "acharonim_chassidus": 127,
       "bavli": 24,
       "liturgy": 2,
       "maharal": 30,
-      "midrash_aggadah": 77,
-      "midrash_halacha": 9,
+      "midrash_aggadah": 75,
+      "midrash_halacha": 10,
       "rishonim": 104,
       "yerushalmi": 2,
       "zohar_kabbalah": 75
     },
     "by_reason": {
       "general_unspecified_reference": 92,
-      "locus_not_matched_in_available_text": 228,
-      "not_in_sefaria_or_open_corpora": 33,
+      "locus_not_matched_in_available_text": 227,
+      "not_in_sefaria_or_open_corpora": 32,
       "oral_or_family_tradition": 98
     },
     "by_resolution_status": {
       "confirmed_oral_tradition": 43,
       "needs_blind_verification": 220,
-      "needs_manual_text": 84,
-      "open": 104
+      "needs_manual_text": 83,
+      "open": 103
     }
   },
   "entries": [
@@ -3050,7 +3050,7 @@
       "author_or_tradition_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל ה\"אבני נזר\", אביו של המחבר)",
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "step_summary_he": "דברי אביו שהבלעת תחילת טבת בחנוכה היא מחיצת ראש של עשו",
       "unavailability_reason": "oral_or_family_tradition",
       "unavailability_detail_he": "מסורת תורה שבעל-פה ושמועות מבית אבא או רבותינו הקדושים שטרם אותרו בנוסח כתוב מלא במאגרים המקוונים.",
@@ -20177,79 +20177,6 @@
       "resolution_status": "needs_blind_verification"
     },
     {
-      "unresolved_id": "unres-cit-cue-vaeschanan-5679-03-s02-091",
-      "citation_id": "cit-cue-vaeschanan-5679-03-s02-091",
-      "maamar_id": "vaeschanan-5679-03",
-      "section_id": "vaeschanan",
-      "section_title_he": "פרשת ואתחנן",
-      "year_he": "תרע\"ט",
-      "maamar_header_he": "אחדות ישראל כהשלמת תרי״ג מצוות ושורש הגאולה",
-      "shard_path": "data/maamarim/vaeschanan/vaeschanan-5679-03.json",
-      "seg_index": 2,
-      "sefaria_segment_ref": "Shem MiShmuel, Vaetchanan 7:6",
-      "source_anchor": {
-        "char_start": 373,
-        "char_end": 488,
-        "exact_text": "רשב\"א משל לאדם שהביא שתי ספינות וקשרם בהוגנים ובעשתות ובנה עליהם פלטורין כל זמן שהספינות קשורות פלטורין קיימים וכו'"
-      },
-      "surrounding_context_he": "...ישראל, ובשביל זה נחרב, ואפשר שזה נרמז בכתוב ויהי בישורון מלך \"בהתאסף ראשי עם\" זהו היפוך מה שהי' בימי בית ראשון, \"יחד שבטי ישראל\" זהו היפוך מה שהי' בימי בית שני, ובספרי רשב\"א משל לאדם שהביא שתי ספינות וקשרם בהוגנים ובעשתות ובנה עליהם פלטורין כל זמן שהספינות קשורות פלטורין קיימים וכו', ונראה שהשני בתי מקדשות המשיל בפלטורין, ובעוה\"ר הוא מכה המהלכת בכל עת הגלות:",
-      "display_ref_he": "מדרש חזל",
-      "display_ref_en": "Midrash Aggadah",
-      "source_key": "מדרש חזל",
-      "requested_refs": [
-        "מדרש חזל",
-        "External:מדרש חזל"
-      ],
-      "work_title_he": "מדרש אגדה",
-      "locator_he": "חזל",
-      "author_or_tradition_he": "מדרש אגדה",
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "step_summary_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות",
-      "unavailability_reason": "not_in_sefaria_or_open_corpora",
-      "unavailability_detail_he": "טקסט המקור המלא אינו מצוי כעת בספריא או במאגרים העבריים הפתוחים שנבדקו (אוצריא, ויקיטקסט, דיקטה, אוצר הספרים היהודי, פרויקט בן-יהודה, סידור פתוח ודעת).",
-      "unavailability_detail_en": "The full primary source text is not currently available in Sefaria or the connected open Hebrew text libraries (Otzaria, Hebrew Wikisource, Dicta Library, JewishBooks, Project Ben-Yehuda, Open Siddur, Daat).",
-      "checked_providers": [
-        {
-          "provider": "sefaria",
-          "query": "מדרש חזל",
-          "status": "not_found",
-          "detail": "Not present in local Sefaria SQLite database."
-        }
-      ],
-      "candidate_leads": [],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%9E%D7%93%D7%A8%D7%A9+%D7%90%D7%92%D7%93%D7%94+%D7%A8%D7%A9%D7%91%D7%90+%D7%9E%D7%A9%D7%9C+%D7%9C%D7%90%D7%93%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%9E%D7%93%D7%A8%D7%A9+%D7%90%D7%92%D7%93%D7%94&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%9E%D7%93%D7%A8%D7%A9+%D7%90%D7%92%D7%93%D7%94"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%9E%D7%93%D7%A8%D7%A9+%D7%90%D7%92%D7%93%D7%94+%D7%A8%D7%A9%D7%91%D7%90+%D7%9E%D7%A9%D7%9C+%D7%9C%D7%90%D7%93%D7%9D"
-        }
-      ],
-      "pipeline_origin": "legacy_migration",
-      "audit_id": "aud-cit-cue-vaeschanan-5679-03-s02-091",
-      "resolution_status": "needs_manual_text"
-    },
-    {
       "unresolved_id": "unres-cit-cue-vaeschanan-5680-01-s04-092",
       "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
       "maamar_id": "vaeschanan-5680-01",
@@ -22323,10 +22250,10 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayechi 3:4",
       "source_anchor": {
         "char_start": 286,
-        "char_end": 303,
-        "exact_text": "כבש\"ס פסחים (קי\"ח"
+        "char_end": 305,
+        "exact_text": "כבש\"ס פסחים (קי\"ח.)"
       },
-      "surrounding_context_he": "...בפיך וגו' ע\"כ יש לומר דזה נוהג רק אחר מתן תורה שנמסר הכל ביד ישראל וכל העולמות מתנהגין עפ\"י מעשה התחתונים, הן לשבט והן לחסד, אבל קודם מתן תורה שעדיין זן הקב\"ה את העולם בחסדו כבש\"ס פסחים (קי\"ח.) יכול להיות שלא נמסר ענין זה לתחתונים אף שהי' יודעין ולומדין תורה לא אתעביד מחידושין ורזין דלהון שמים וארץ חדשים והרי אמרו ז\"ל גדול המצווה ועושה ממי שאינו מצווה ועושה, מה...",
+      "surrounding_context_he": "...בפיך וגו' ע\"כ יש לומר דזה נוהג רק אחר מתן תורה שנמסר הכל ביד ישראל וכל העולמות מתנהגין עפ\"י מעשה התחתונים, הן לשבט והן לחסד, אבל קודם מתן תורה שעדיין זן הקב\"ה את העולם בחסדו כבש\"ס פסחים (קי\"ח.) יכול להיות שלא נמסר ענין זה לתחתונים אף שהי' יודעין ולומדין תורה לא אתעביד מחידושין ורזין דלהון שמים וארץ חדשים והרי אמרו ז\"ל גדול המצווה ועושה ממי שאינו מצווה ועושה, מה גם...",
       "display_ref_he": "פסחים קי\"ח",
       "source_key": "פסחים קי\"ח",
       "requested_refs": [
@@ -24090,10 +24017,10 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayechi 4:11",
       "source_anchor": {
         "char_start": 1321,
-        "char_end": 1338,
-        "exact_text": "כברש\"י חולין (ק\"כ"
+        "char_end": 1340,
+        "exact_text": "כברש\"י חולין (ק\"כ.)"
       },
-      "surrounding_context_he": "...טמאין שכינה שורה ביניהם, כי נשמה שבישראל טהורה היא, ור' פנחס מיירי בהנפשות שלפני הנפשות מוכן ומזומן האלקית אם ירצו להמשך אחר השי\"ת, השומע ישמע והחדל יחדל, כי נפש הוא לשון רצון כברש\"י חולין (ק\"כ.) נפש משמע כל דבר המיישב דעתו של אדם, וכו' כמו אם יש את נפשכם שהוא לשון תאוה וקורת רוח שהנפש נהנה ממנו, א\"כ הכל תלוי בנפש עצמה ממה שהיא נהנית ויש לה קורת רוח אם באלקית היא...",
+      "surrounding_context_he": "...שכינה שורה ביניהם, כי נשמה שבישראל טהורה היא, ור' פנחס מיירי בהנפשות שלפני הנפשות מוכן ומזומן האלקית אם ירצו להמשך אחר השי\"ת, השומע ישמע והחדל יחדל, כי נפש הוא לשון רצון כברש\"י חולין (ק\"כ.) נפש משמע כל דבר המיישב דעתו של אדם, וכו' כמו אם יש את נפשכם שהוא לשון תאוה וקורת רוח שהנפש נהנה ממנו, א\"כ הכל תלוי בנפש עצמה ממה שהיא נהנית ויש לה קורת רוח אם באלקית היא מושכת...",
       "display_ref_he": "רש\"י על חולין קכ ע\"א",
       "display_ref_en": "Rashi",
       "source_key": "רש\"י על חולין קכ ע\"א",
@@ -25948,93 +25875,6 @@
       "resolution_status": "needs_blind_verification"
     },
     {
-      "unresolved_id": "unres-cit-cue-vayechi-5675-03-s06-175",
-      "citation_id": "cit-cue-vayechi-5675-03-s06-175",
-      "maamar_id": "vayechi-5675-03",
-      "section_id": "vayechi",
-      "section_title_he": "פרשת ויחי",
-      "year_he": "תרע\"ה",
-      "maamar_header_he": "השוואת הפרנסה לגאולה ולקריעת ים סוף ושורש צערה",
-      "shard_path": "data/maamarim/vayechi/vayechi-5675-03.json",
-      "seg_index": 6,
-      "sefaria_segment_ref": "Shem MiShmuel, Vayechi 5:23",
-      "source_anchor": {
-        "char_start": 1070,
-        "char_end": 1196,
-        "exact_text": "שהרוחניות במזון היא כח עליון גבוה יותר מנשמת האדם וע\"כ יכול ליתן חיות באדם וא\"כ ק\"ו שהוא גבוה יותר ממלאך ואין יד המלאך מגעת שם"
-      },
-      "surrounding_context_he": "...מלאך ופרנסה ע\"י הקב\"ה, כי איתא ברח\"ו בשער הקדושה שמחצב הנשמות הוא גבוה ממחצב המלאכים, ולעיל אמרנו בשם הרב בליקוטי התורה שהרוחניות במזון היא כח עליון גבוה יותר מנשמת האדם וע\"כ יכול ליתן חיות באדם וא\"כ ק\"ו שהוא גבוה יותר ממלאך ואין יד המלאך מגעת שם ע\"כ אי אפשר אלא ע\"י הקב\"ה בכבודו ובעצמו, וזה עצמו מה שאמר ריב\"ל קשין מזונותיו של אדם כקריעת ים סוף, כי איתא בזוה\"ק דבעתיקא...",
-      "display_ref_he": "ליקוטי תורה",
-      "display_ref_en": "Likkutei Torah",
-      "source_key": "ליקוטי תורה",
-      "requested_refs": [
-        "ליקוטי תורה",
-        "External:ליקוטי תורה"
-      ],
-      "work_title_he": "ליקוטי תורה",
-      "author_or_tradition_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "step_summary_he": "יישוב הדין מצד הצמצום וביאור עליונות הפרנסה במדרגת עתיקא",
-      "unavailability_reason": "locus_not_matched_in_available_text",
-      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
-      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
-      "checked_providers": [
-        {
-          "provider": "sefaria",
-          "query": "ליקוטי תורה",
-          "status": "not_found",
-          "detail": "Not present in local Sefaria SQLite database."
-        }
-      ],
-      "candidate_leads": [
-        {
-          "provider": "sefaria",
-          "ref": "Toledot Yitzchak on Torah, Genesis 1:26:3",
-          "url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Genesis_1.26.3",
-          "overlap": 0.364,
-          "excerpt_preview_he": "...מלאכי השרת ובקשו לומר לפניו קדוש מה עשה הקב\"ה הפיל עליו תרדמה וידעו הכל שהוא אדם הדא הוא דכתיב חדלו לכם מן האדם אשר נשמה באפו כי במה נחשב הוא. ויש להקשות למה בקשו לעבדו ולומר לפניו קדוש שהמלאכים"
-        },
-        {
-          "provider": "sefaria",
-          "ref": "Likutei Halakhot, Orach Chaim, Laws of Washing One's Hands for a Meal 6:12:1",
-          "url": "https://www.sefaria.org/Likutei_Halakhot%2C_Orach_Chaim%2C_Laws_of_Washing_One%27s_Hands_for_a_Meal_6.12.1",
-          "overlap": 0.364,
-          "excerpt_preview_he": "...מִמֹּץ וָתֶבֶן כִּי הַכֹּל אֶחָד, כִּי עַל-יְדֵי הָאֲכִילָה נִמְשָׁךְ חִיּוּת לְהָאָדָם. וְעִקַּר הַחִיּוּת הוּא הַדַּעַת וְהַחָכְמָה, כְּמוֹ שֶׁכָּתוּב, הַחָכְמָה תְחַיֶּה. וְעַל-כֵּן הַמַּאֲכָל"
-        }
-      ],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99+%D7%AA%D7%95%D7%A8%D7%94+%D7%A9%D7%94%D7%A8%D7%95%D7%97%D7%A0%D7%99%D7%95%D7%AA+%D7%91%D7%9E%D7%96%D7%95%D7%9F+%D7%9B%D7%97&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99+%D7%AA%D7%95%D7%A8%D7%94&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99+%D7%AA%D7%95%D7%A8%D7%94"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99+%D7%AA%D7%95%D7%A8%D7%94+%D7%A9%D7%94%D7%A8%D7%95%D7%97%D7%A0%D7%99%D7%95%D7%AA+%D7%91%D7%9E%D7%96%D7%95%D7%9F+%D7%9B%D7%97"
-        }
-      ],
-      "pipeline_origin": "legacy_migration",
-      "audit_id": "aud-cit-cue-vayechi-5675-03-s06-175",
-      "resolution_status": "open"
-    },
-    {
       "unresolved_id": "unres-cit-vayechi-5675-03-21",
       "citation_id": "cit-vayechi-5675-03-21",
       "maamar_id": "vayechi-5675-03",
@@ -27055,7 +26895,7 @@
       ],
       "work_title_he": "מכילתא דרבי ישמעאל",
       "author_or_tradition_he": "חז\"ל",
-      "category": "midrash_aggadah",
+      "category": "midrash_halacha",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "step_summary_he": "עצמת ההתגלות על הים עד שחשו בה גם החומר והבהמה",
@@ -28121,8 +27961,8 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayechi 8:19",
       "source_anchor": {
         "char_start": 49,
-        "char_end": 62,
-        "exact_text": "הזוה\"ק ח\"ג (ו"
+        "char_end": 64,
+        "exact_text": "הזוה\"ק ח\"ג (ו.)"
       },
       "surrounding_context_he": "ונראה לפרש באופן שכל דברי חכמים קיימים עפ\"י דברי הזוה\"ק ח\"ג (ו.) בפסוק נפלה ולא תוסיף קום בתולת ישראל, לא תוסיף להקימה לא כתיב אלא לא תוסיף קום היינו מעצמה אלא קב\"ה בידהא ויוקים לה ויתפייס בהדה ויתיב לה להיכלי' עיי\"ש באריכות, ובודאי דכמו למעלה כן למטה שיביא התעוררת בלב ישראל כענין שכתוב בגאולת מצרים אני ישנה ולבי ער קול דודי דופק, כן תהי' לעתיד שקול דודי דופק...",
       "display_ref_he": "זוהר הקדוש ח\"ג ו.",
@@ -29355,8 +29195,8 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayechi 11:13",
       "source_anchor": {
         "char_start": 252,
-        "char_end": 267,
-        "exact_text": "הזוה\"ק ח\"ב (כ\"ו"
+        "char_end": 269,
+        "exact_text": "הזוה\"ק ח\"ב (כ\"ו.)"
       },
       "surrounding_context_he": "...יראת שמים שבאם ישראל היו כולם יראי ה' באמת לא הי' מקום כלל לכחות החיצונים לאחוז בהם ולמשוך הגלות, וכידוע מ\"ש האריז\"ל בפסוק כי גר יהי' זרעך שכל הגלות נסתעף מפגם הזרע, וידועין דברי הזוה\"ק ח\"ב (כ\"ו.) ששמירת הברית היא יסוד יראת שמים דאי בהאי לא ישדי דחילו על רישא דב\"נ לא דחיל לי' לקב\"ה לעלמין בשאר פקודוי ועמ\"ש כל המאמר ומשם מובן שגם כל הגלות תלוי בזה וכמ\"ש האריז\"ל:",
       "display_ref_he": "זוהר ח״ב כ״ו ע״א",

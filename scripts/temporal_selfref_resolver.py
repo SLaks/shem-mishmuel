@@ -194,8 +194,8 @@ _PREV_SHABBAT_RE = re.compile(
     r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)"
 )
 _PRIOR_MAAMAR_RE = re.compile(
-    r"(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|בליל\s+[א-ח]['׳]|ביום\s+הראשון|ביום\s+א['׳]|"
-    r"אתמול|אמש|במאמר\s+הראשון)"
+    r"(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
+    r"ביום\s+הראשון|ביום\s+א['׳]|אתמול|אמש|במאמר\s+הראשון)"
 )
 _PREV_YEAR_RE = re.compile(
     r"(?:אשתקד|בשנה\s+שעברה|בשנה\s+העברה|לשנה\s+שעברה|בשנים\s+(?:קדומות|הקודמות|קדמוניות|עברו)|בכל\s+שנה)"
@@ -304,6 +304,42 @@ class TemporalCue:
     char_start: int = 0
     char_end: int = 0
     exact_text: str = ""
+
+
+def resolve_retroactive_cross_section_selfrefs(shard_docs: dict[str, dict[str, Any]]) -> int:
+    """Bind `target_maamar_id` & `target_seg_index` on existing unit-level `self_refs` when target sections land."""
+    unit_to_maamar: dict[str, tuple[str, int]] = {}
+    for mid, doc in sorted(shard_docs.items()):
+        prov_ref = str((doc.get("provenance") or {}).get("sefaria_ref") or "").strip()
+        if not prov_ref:
+            continue
+        unit_to_maamar.setdefault(prov_ref, (mid, 1))
+        m_base = re.match(r"^(.+?\s+\d+)(?::(\d+))?", prov_ref)
+        if m_base:
+            unit_to_maamar.setdefault(m_base.group(1), (mid, 1))
+        for seg in doc.get("segments") or []:
+            sref = str(seg.get("sefaria_segment_ref") or "").strip()
+            if sref:
+                unit_to_maamar[sref] = (mid, int(seg.get("seg_index") or 1))
+
+    resolved_cnt = 0
+    for mid, doc in shard_docs.items():
+        for sr in doc.get("self_refs") or []:
+            if sr.get("target_maamar_id") and sr["target_maamar_id"] in shard_docs:
+                continue
+            uref = str(sr.get("target_unit_ref") or "").strip()
+            if not uref:
+                continue
+            hit = unit_to_maamar.get(uref)
+            if hit is None and "-" in uref:
+                hit = unit_to_maamar.get(uref.split("-", 1)[0].strip())
+            if hit is None and ":" in uref:
+                hit = unit_to_maamar.get(uref.rsplit(":", 1)[0].strip())
+            if hit is not None and hit[0] != mid:
+                sr["target_maamar_id"] = hit[0]
+                sr.setdefault("target_seg_index", hit[1])
+                resolved_cnt += 1
+    return resolved_cnt
 
 
 def _norm_words(text: str) -> list[str]:

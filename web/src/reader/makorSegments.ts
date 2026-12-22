@@ -351,6 +351,13 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       // rather than prevChar whitespace heuristics so opening quotes after letters
       // or punctuation are never misrouted into closeInsertsMap.
       const isClosingQuote = /^[“‘׳]+$/.test(txt);
+      // Half-open sub-segment boundary ownership `[rStart, rEnd)`:
+      //   - A closing quote (`“`) at `pos === rStart` (when `rStart > 0`) belongs to the
+      //     preceding sub-segment ending at `rStart`, never duplicated at the start of `[rStart, rEnd)`.
+      //   - A trailing non-closing/opening insert (`”`) at `pos === rEnd` (when `rEnd < raw.length`)
+      //     belongs to the following sub-segment starting at `rEnd`, never duplicated at the end of `[rStart, rEnd)`.
+      if (isClosingQuote && rStart > 0 && pos === rStart) continue;
+      if (!isClosingQuote && rEnd < raw.length && pos === rEnd) continue;
       const targetMap = isClosingQuote ? closeInsertsMap : afterSupInsertsMap;
       let list = targetMap.get(pos);
       if (!list) {

@@ -246,6 +246,77 @@ def resolve_and_filter_glosses(
     return kept, dropped
 
 
+def load_curated_gloss_overrides(
+    path: Path | None = None,
+) -> tuple[dict[tuple[str, int, str], tuple[str, str]], set[tuple[str, int, str]]]:
+    """Load `(trims_map, obvious_drops_set)` from `local_db/curated_gloss_overrides.json`."""
+    import json
+
+    eff_path = (
+        (Path(__file__).resolve().parent.parent / "local_db" / "curated_gloss_overrides.json")
+        if path is None
+        else Path(path)
+    )
+    if not eff_path.exists():
+        return {}, set()
+    doc = json.loads(eff_path.read_text(encoding="utf-8"))
+    trims: dict[tuple[str, int, str], tuple[str, str]] = {}
+    for row in doc.get("trims") or []:
+        if isinstance(row, dict):
+            trims[(str(row["maamar_id"]), int(row["seg_index"]), str(row["old_phrase_he"]))] = (
+                str(row["new_phrase_he"]),
+                str(row["new_gloss_he"]),
+            )
+    drops: set[tuple[str, int, str]] = set()
+    for row in doc.get("obvious_drops") or []:
+        if isinstance(row, dict):
+            drops.add((str(row["maamar_id"]), int(row["seg_index"]), str(row["phrase_he"])))
+    return trims, drops
+
+
+def apply_curated_gloss_overrides_to_list(
+    maamar_id: str,
+    seg_index: int,
+    raw: str,
+    glosses: list[dict[str, Any]],
+    rt_spans: list[dict[str, Any]],
+    *,
+    trims: dict[tuple[str, int, str], tuple[str, str]],
+    obvious_drops: set[tuple[str, int, str]],
+    seen_keys: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Apply curated trims and obvious-gloss drops idempotently to resolved segment gloss entries."""
+    out: list[dict[str, Any]] = []
+    active_seen = seen_keys if seen_keys is not None else set()
+    for gl in glosses:
+        gs = int(gl["char_start"])
+        ge = int(gl["char_end"])
+        ph = str(gl["phrase_he"])
+        gtxt = str(gl["gloss_he"])
+        key = (maamar_id, seg_index, ph)
+        if key in obvious_drops:
+            continue
+        if key in trims:
+            new_ph, new_gl = trims[key]
+            sub_idx = raw.find(new_ph, gs, ge)
+            if sub_idx < 0:
+                sub_idx = raw.find(new_ph)
+            if sub_idx >= 0:
+                gs = sub_idx
+                ge = sub_idx + len(new_ph)
+                ph = raw[gs:ge]
+                gtxt = new_gl
+        if check_gloss_quality(raw, gs, ge, ph, gtxt, rt_spans):
+            continue
+        pkey = normalize_gloss_phrase_key(ph)
+        if pkey and pkey in active_seen:
+            continue
+        if pkey:
+            active_seen.add(pkey)
+        out.append({"char_start": gs, "char_end": ge, "phrase_he": ph, "gloss_he": gtxt})
+    return out
+
+
 def _run_self_test() -> None:
     import sys
     from pathlib import Path

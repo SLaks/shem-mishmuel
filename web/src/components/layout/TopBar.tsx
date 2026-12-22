@@ -1,4 +1,4 @@
-import { memo, type ReactNode } from "react";
+import { memo, useEffect, useState, type ReactNode } from "react";
 import { getMistakeCount } from "../../../mistake-store.js";
 import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
@@ -16,6 +16,29 @@ import {
 } from "../common/Icons.tsx";
 
 const GITHUB_REPO_URL = safeHttpUrl("https://github.com/SLaks/shem-mishmuel");
+const TRUST_COUNTS_CACHE_KEY = "sm_trust_counts_v1";
+
+function readCachedTrustCounts(): readonly [number, number] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(TRUST_COUNTS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (
+      Array.isArray(parsed) &&
+      parsed.length === 2 &&
+      typeof parsed[0] === "number" &&
+      typeof parsed[1] === "number" &&
+      parsed[0] > 0 &&
+      parsed[1] > 0
+    ) {
+      return [parsed[0], parsed[1]];
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
 
 interface MainTabSpec {
   readonly view: ActiveView;
@@ -54,16 +77,40 @@ export const TopBar = memo(function TopBar(): ReactNode {
   // `mistakeRevision` dependency ensures live badge count updates immediately on store mutations
   const mistakeCount = mistakeRevision >= 0 ? getMistakeCount() : 0;
 
+  const [cachedTrustCounts] = useState<readonly [number, number] | null>(() =>
+    readCachedTrustCounts(),
+  );
+  const liveTotalMaamarim = manifest?.verification_summary.total_maamarim ?? 0;
+  const liveVerifiedLinks =
+    manifest?.verification_summary !== undefined
+      ? manifest.verification_summary.citations_verified_deterministic +
+        manifest.verification_summary.citations_verified_blind_agent +
+        manifest.verification_summary.parallels_verified_blind_agent
+      : 0;
+
+  useEffect(() => {
+    if (liveTotalMaamarim > 0 && liveVerifiedLinks > 0) {
+      try {
+        sessionStorage.setItem(
+          TRUST_COUNTS_CACHE_KEY,
+          JSON.stringify([liveTotalMaamarim, liveVerifiedLinks]),
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [liveTotalMaamarim, liveVerifiedLinks]);
+
+  const effectiveCounts: readonly [number, number] | null =
+    liveTotalMaamarim > 0 && liveVerifiedLinks > 0
+      ? [liveTotalMaamarim, liveVerifiedLinks]
+      : cachedTrustCounts;
+
   let trustText = dict.trustDefault;
   let trustCompactText = "";
-  if (manifest?.verification_summary !== undefined) {
-    const vs = manifest.verification_summary;
-    const totalVerifiedLinks =
-      vs.citations_verified_deterministic +
-      vs.citations_verified_blind_agent +
-      vs.parallels_verified_blind_agent;
-    trustText = dict.trustSummary(vs.total_maamarim, totalVerifiedLinks);
-    trustCompactText = dict.trustCompact(vs.total_maamarim, totalVerifiedLinks);
+  if (effectiveCounts !== null) {
+    trustText = dict.trustSummary(effectiveCounts[0], effectiveCounts[1]);
+    trustCompactText = dict.trustCompact(effectiveCounts[0], effectiveCounts[1]);
   }
 
   const tabs: readonly MainTabSpec[] = [

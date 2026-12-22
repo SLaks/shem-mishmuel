@@ -10,7 +10,8 @@ import type {
   ShortestPathBridgeRoute,
 } from "../components/views/GraphExplorerPanel.tsx";
 import { matchesQuery } from "../../search-matcher.js";
-import { formatHebrewYearDisplay, formatRefUi } from "../i18n/strings.ts";
+import { formatHebrewYearDisplay,
+  formatNumericHebrewYear, formatRefUi } from "../i18n/strings.ts";
 import {
   buildDisputationPairs,
   CANONICAL_SOURCE_CATEGORIES,
@@ -378,7 +379,7 @@ function mapCompassNeighborToUi(
     ...(te?.year_he !== undefined
       ? { subLabelHe: formatHebrewYearDisplay(te.year_he) }
       : nb.year !== undefined
-        ? { subLabelHe: String(nb.year) }
+        ? { subLabelHe: formatNumericHebrewYear(nb.year) }
         : {}),
     quadrant: nb.quadrant,
     nodeKind,

@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from "react";
-import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import { getUiDir, getUiStrings, openExternalSourceLabelUi } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { DisputationIcon, ExternalLinkIcon } from "../common/Icons.tsx";
@@ -116,7 +116,7 @@ export const DisputationCompareView = memo(function DisputationCompareView({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {dict.openInSefaria.replace(/\s*↗$/, "")} <ExternalLinkIcon size={12} />
+                {openExternalSourceLabelUi(uiLang, undefined, contrastUrl, false)} <ExternalLinkIcon size={12} />
               </a>
             </div>
           )}

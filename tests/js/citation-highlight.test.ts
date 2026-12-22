@@ -20,7 +20,7 @@ function assertNonEmptyRuns(runs: readonly ExcerptHighlightRun[], label: string)
   }
 }
 
-test("normalizeExcerptSpans and normalizeDiyukSpan clamp, sort, and drop invalid or overlapping spans", () => {
+test("normalizeExcerptSpans and normalizeDiyukSpan clamp, sort, drop invalid spans, and coalesce partially overlapping intervals", () => {
   assert.deepEqual(
     normalizeExcerptSpans(
       [
@@ -34,8 +34,22 @@ test("normalizeExcerptSpans and normalizeDiyukSpan clamp, sort, and drop invalid
       18,
     ),
     [
-      { start: 0, end: 4 },
-      { start: 6, end: 12 },
+      { start: 0, end: 15 },
+    ],
+  );
+  // Disjoint intervals stay separate while overlapping intervals merge into their exact union
+  assert.deepEqual(
+    normalizeExcerptSpans(
+      [
+        [1, 5],
+        [3, 8],
+        [11, 14],
+      ],
+      18,
+    ),
+    [
+      { start: 1, end: 8 },
+      { start: 11, end: 14 },
     ],
   );
   assert.deepEqual(normalizeExcerptSpans([{ start: 4, end: 9 }], 100), [{ start: 4, end: 9 }]);

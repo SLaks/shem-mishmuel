@@ -33,6 +33,71 @@ from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_raw_chunk_suffix
 
 
+_SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
+    {
+        "EXPLICIT_WORK_MISMATCH",
+        "CHAZAL_CUE_NON_CHAZAL_WITNESS",
+        "SUPERCOMMENTARY_OVER_BASE",
+    }
+)
+
+
+def enforce_severe_escalate_downgrades(doc: dict[str, Any]) -> bool:
+    """Downgrade deterministic `verified_exact` citations that hit severe `escalate` mismatch flags."""
+    changed = False
+    for cit in doc.get("citations") or []:
+        ver = cit.get("verification") or {}
+        if ver.get("status") != "verified_exact" or ver.get("method") == "blind_llm_two_stage":
+            continue
+        acc = ver.get("accuracy_scores") or {}
+        if acc.get("triage_tier") != "escalate":
+            continue
+        flags = set(acc.get("action_flags") or ())
+        if flags & _SEVERE_DOWNGRADE_FLAGS or (
+            "LITURGY_VARIANT_CONFLICT" in flags and float(acc.get("rare_idf_recall") or 0.0) < 0.50
+        ):
+            ver["status"] = "verified_paraphrase"
+            cit["citation_mode"] = "paraphrase"
+            dk = cit.get("diyuk_check")
+            if isinstance(dk, dict):
+                dk.pop("girsa_variant_note_he", None)
+                dk.pop("girsa_variant_kind", None)
+            changed = True
+    return changed
+
+
+def reconcile_girsa_notes_with_typos(doc: dict[str, Any]) -> bool:
+    """Prevent `girsa_variant_note_he` from rationalizing recorded print `seg.typos[]` as memory variants."""
+    segs_by_idx = {int(s["seg_index"]): s for s in (doc.get("segments") or []) if "seg_index" in s}
+    changed = False
+    for cit in doc.get("citations") or []:
+        dk = cit.get("diyuk_check")
+        if not isinstance(dk, dict):
+            continue
+        note = str(dk.get("girsa_variant_note_he") or "").strip()
+        if not note or "טעות דפוס" in note:
+            continue
+        seg = segs_by_idx.get(int(cit.get("seg_index") or 0))
+        if not seg or not seg.get("typos"):
+            continue
+        anc = cit.get("source_anchor") or {}
+        acs, ace = int(anc.get("char_start") or 0), int(anc.get("char_end") or 0)
+        for tp in seg.get("typos") or []:
+            tcs, tce = int(tp.get("char_start") or 0), int(tp.get("char_end") or 0)
+            orig_w = str(tp.get("original_he") or "").strip()
+            sugg_w = str(tp.get("suggested_he") or "").strip()
+            if (
+                max(acs, tcs) < min(ace, tce)
+                and orig_w
+                and orig_w in note
+                and ("מהזיכרון" in note or "שינוי גרסה" in note or "והחלפת" in note)
+            ):
+                dk["girsa_variant_note_he"] = f"טעות דפוס בתיבת {orig_w} במקום {sugg_w} כמסומן בגוף הטקסט"
+                changed = True
+                break
+    return changed
+
+
 def scrub_collective_witness_chunks(doc: dict[str, Any]) -> bool:
     changed = False
     for cit in doc.get("citations") or []:
@@ -82,19 +147,25 @@ def finalize_shard(
     ch.annotate_shard_citations(doc)
     has_cits = bool(doc.get("citations"))
     did_score = False
-    if has_cits and (re_score or ch_chain or ch_ed or _shard_needs_rescore(doc)):
+    ch_typg = reconcile_girsa_notes_with_typos(doc)
+    ch_down = False
+    if has_cits and (
+        (bool(ctx.segments_by_ref) and (re_score or ch_chain or ch_ed or ch_typg)) or _shard_needs_rescore(doc)
+    ):
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
         did_score = True
-        # Re-sync editorial curly quotes after scoring so newly scored triage_tier / action_flags stay in 100% parity
+    if has_cits and enforce_severe_escalate_downgrades(doc):
+        ch_down = True
+    if did_score or ch_down:
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
-            ch.annotate_shard_citations(doc)
+        ch.annotate_shard_citations(doc)
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {
-        "chains_changed": bool(ch_chain or ch_cw),
+        "chains_changed": bool(ch_chain or ch_cw or ch_down),
         "expounders_changed": bool(ch_exp),
-        "editorial_changed": bool(ch_ed),
+        "editorial_changed": bool(ch_ed or ch_typg),
         "rescored": did_score,
         "licenses_changed": bool(ch_lic),
-        "changed": bool(ch_chain or ch_cw or ch_exp or ch_ed or did_score or ch_lic),
+        "changed": bool(ch_chain or ch_cw or ch_typg or ch_down or ch_exp or ch_ed or did_score or ch_lic),
     }

@@ -966,29 +966,98 @@ def _append_allusion_audits(
 
 
 _CANARY_DECOY_SOURCES: tuple[tuple[str, str, str, str], ...] = (
-    (
-        "Psalms 150:6",
-        "תהלים קנ:ו",
-        "כל הנשמה תהלל יה הללויה",
-        "הללו אל בקדשו הללוהו ברקיע עזו",
-    ),
+    ("Psalms 150:6", "תהלים ק״נ:ו׳", "כל הנשמה תהלל יה הללויה", "הללו אל בקדשו הללוהו ברקיע עזו"),
     (
         "Mishnah Berakhot 9:5",
-        "משנה ברכות ט:ה",
+        "משנה ברכות ט׳:ה׳",
         "חייב אדם לברך על הרעה כשם שהוא מברך על הטובה",
         "בכל לבבך בשני יצריך ביצר טוב וביצר רע",
     ),
+    ("Proverbs 3:17", "משלי ג׳:י״ז", "דרכיה דרכי נעם וכל נתיבותיה שלום", "עץ חיים היא למחזיקים בה ותמכיה מאשר"),
+    ("Pirkei Avot 4:1", "משנה אבות ד׳:א׳", "בן זומא אומר איזהו חכם הלומד מכל אדם", "איזהו גבור הכובש את יצרו"),
     (
-        "Proverbs 3:17",
-        "משלי ג:יז",
-        "דרכיה דרכי נעם וכל נתיבותיה שלום",
-        "עץ חיים היא למחזיקים בה ותמכיה מאשר",
+        "Bava Metzia 59b:5",
+        "בבא מציעא נ״ט ע״ב",
+        "לא בשמים היא מאי לא בשמים היא אמר רבי ירמיה שכבר נתנה תורה מהר סיני",
+        "אחרי רבים להטות",
     ),
     (
-        "Pirkei Avot 4:1",
-        "משנה אבות ד:א",
-        "בן זומא אומר איזהו חכם הלומד מכל אדם",
-        "איזהו גבור הכובש את יצרו",
+        "Berakhot 17a:12",
+        "ברכות י״ז ע״א",
+        "מרגלא בפומיה דרב העולם הבא אין בו לא אכילה ולא שתיה אלא צדיקים יושבין ועטרותיהם בראשיהם",
+        "ונהנים מזיו השכינה",
+    ),
+    (
+        "Ta'anit 7a:10",
+        "תענית ז׳ ע״א",
+        "למה נמשלו דברי תורה למים מה מים מניחין מקום גבוה והולכין למקום נמוך אף דברי תורה",
+        "אין מתקיימין אלא במי שדעתו שפלה",
+    ),
+    (
+        "Sanhedrin 37a:13",
+        "סנהדרין ל״ז ע״א",
+        "לפיכך נברא אדם יחידי ללמדך שכל המאבד נפש אחת מישראל מעלה עליו הכתוב כאילו איבד עולם מלא",
+        "וכל המקיים נפש אחת",
+    ),
+    (
+        "Kiddushin 40b:8",
+        "קידושין מ׳ ע״ב",
+        "תלמוד גדול שהתלמוד מביא לידי מעשה נענו כולם ואמרו תלמוד גדול",
+        "שהתלמוד מביא לידי מעשה",
+    ),
+    (
+        "Eruvin 13b:10",
+        "עירובין י״ג ע״ב",
+        "אלו ואלו דברי אלהים חיים הן ומה זכו בית הלל לקבוע הלכה כמותן מפני שנוחין ועלובין היו",
+        "ומקדימין דברי בית שמאי לדבריהן",
+    ),
+    (
+        "Sukkah 52a:6",
+        "סוכה נ״ב ע״א",
+        "יצרו של אדם מתגבר עליו בכל יום ומבקש המיתו ואלמלא הקדוש ברוך הוא עוזרו אין יכול לו",
+        "צופה רשע לצדיק",
+    ),
+    (
+        "Yoma 86b:5",
+        "יומא פ״ו ע״ב",
+        "גדולה תשובה שמגעת עד כסא הכבוד שנאמר שובה ישראל עד ה׳ אלהיך",
+        "גדולה תשובה שמארכת שנותיו של אדם",
+    ),
+    (
+        "Chagigah 12a:8",
+        "חגיגה י״ב ע״א",
+        "אור שברא הקדוש ברוך הוא ביום ראשון אדם צופה בו מסוף העולם ועד סופו",
+        "עמד וגנזו לצדיקים לעתיד לבוא",
+    ),
+    (
+        "Rosh Hashanah 16a:11",
+        "ראש השנה ט״ז ע״א",
+        "אמרו לפני בראש השנה מלכיות זכרונות ושופרות מלכיות כדי שתמליכוני עליכם",
+        "ובמה בשופר",
+    ),
+    (
+        "Pesachim 50b:5",
+        "פסחים נ׳ ע״ב",
+        "לעולם יעסוק אדם בתורה ובמצות אף על פי שלא לשמה שמתוך שלא לשמה בא לשמה",
+        "כי גדול עד שמים חסדך",
+    ),
+    (
+        "Megillah 6b:3",
+        "מגילה ו׳ ע״ב",
+        "יגעתי ולא מצאתי אל תאמין לא יגעתי ומצאתי אל תאמין יגעתי ומצאתי תאמין",
+        "הני מילי בדברי תורה",
+    ),
+    (
+        "Menachot 29b:3",
+        "מנחות כ״ט ע״ב",
+        "בשעה שעלה משה למרום מצאו להקדוש ברוך הוא שיושב וקושר כתרים לאותיות",
+        "עתיד אדם אחד להיות בסוף כמה דורות",
+    ),
+    (
+        "Makkot 23b:14",
+        "מכות כ״ג ע״ב",
+        "רבי חנניא בן עקשיא אומר רצה הקדוש ברוך הוא לזכות את ישראל לפיכך הרבה להם תורה ומצות",
+        "ה׳ חפץ למען צדקו יגדיל תורה ויאדיר",
     ),
 )
 
@@ -1006,14 +1075,18 @@ def _build_canary_entry(
     doc = shard_docs.get(mid) or {}
     segs = [s for s in (doc.get("segments") or []) if isinstance(s, Mapping)]
     seg_raw = str(segs[idx % len(segs)].get("source_raw") or "דוגמה") if segs else "דוגמה"
-    cand_ref, cand_disp, cand_exc, base_exc = _CANARY_DECOY_SOURCES[idx % len(_CANARY_DECOY_SOURCES)]
+    cand_ref, cand_disp, cand_exc, base_exc = _CANARY_DECOY_SOURCES[rng.randrange(len(_CANARY_DECOY_SOURCES))]
+    doc_cits = [c for c in (doc.get("citations") or []) if isinstance(c, Mapping) and c.get("sefaria_ref")]
+    picked_cit = doc_cits[rng.randrange(len(doc_cits))] if doc_cits else None
+    real_base_ref = str(picked_cit["sefaria_ref"]) if picked_cit else "Berakhot 5a:1"
+    real_seg_idx = int(picked_cit.get("seg_index") or 1) if picked_cit else 1
     kent = Phase2BlindKeyEntry(
         blind_id=cbid,
         task=task,
         is_canary=True,
         maamar_id=mid,
-        seg_index=1,
-        base_ref="Genesis 1:1",
+        seg_index=real_seg_idx,
+        base_ref=real_base_ref,
         candidate_ref=cand_ref,
         candidate_display_he=cand_disp,
         candidate_excerpt_he=cand_exc,
@@ -1032,13 +1105,25 @@ def _build_canary_entry(
             "allowed_stances": ["agrees", "expands", "disagrees", "parallel_reading"],
         }
     elif task == "girsa_diff":
+        q_clean = clean_for_blind_llm(trim_word_boundary(seg_raw, 160))
+        c_clean = clean_for_blind_llm(cand_exc)
+        q_toks = [w for w in q_clean.split() if len(w) >= 2]
+        c_toks = [w for w in c_clean.split() if len(w) >= 2]
+        q_set, c_set = set(q_toks), set(c_toks)
+        missing_q = [w for w in c_toks if w not in q_set][:5]
+        extra_q = [w for w in q_toks if w not in c_set][:5]
+        ov_rat = round(len(q_set & c_set) / max(1, min(len(q_set), len(c_set))), 3)
         pkt = {
             "blind_id": cbid,
             "task": "girsa_diff",
-            "quote_he": clean_for_blind_llm(trim_word_boundary(seg_raw, 160)),
-            "canonical_excerpt_he": clean_for_blind_llm(cand_exc),
+            "quote_he": q_clean,
+            "canonical_excerpt_he": c_clean,
             "has_verbal_diyuk": False,
-            "diff_summary": {"missing_in_quote": [], "extra_in_quote": [], "overlap_ratio": 0.0},
+            "diff_summary": {
+                "missing_in_quote": missing_q,
+                "extra_in_quote": extra_q,
+                "overlap_ratio": ov_rat,
+            },
             "allowed_kinds": ["memory_paraphrase", "alternative_girsa", "intentional_reframe", "exact_match"],
         }
     elif task == "scite_allusions":

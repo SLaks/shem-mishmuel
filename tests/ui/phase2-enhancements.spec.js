@@ -148,19 +148,21 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(filterBtns.nth(1)).toHaveAttribute("aria-pressed", "true");
     await filterBtns.first().click();
 
-    // Genealogy Tree verifies accurate chronology tier tags (Sfas Emes = T6, never hardcoded T3)
+    // Genealogy Tree verifies accurate chronology tier tags on Chassidic ancestor roots (T6, never hardcoded T3)
+    // and confirms post-Avnei-Nezer peers (Sfas Emes) are never misclassified as pre-Avnei-Nezer triad roots.
     await page.getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).click();
     const treeRegion = page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
     await expect(treeRegion).toBeVisible();
     await expect(treeRegion.getByRole("tree").first()).toBeVisible();
 
-    const sfasEmesNode = treeRegion
+    const chassidicRootNode = treeRegion
       .locator(".genealogy-node-box")
-      .filter({ hasText: "שפת אמת" })
+      .filter({ hasText: /חידושי הרי["״]ם|קדושת לוי|תפארת שלמה/ })
       .first();
-    await expect(sfasEmesNode).toBeVisible();
-    await expect(sfasEmesNode.locator(".genealogy-tier-tag")).toContainText("T6");
-    await expect(sfasEmesNode.locator(".genealogy-tier-tag")).not.toContainText("T3");
+    await expect(chassidicRootNode).toBeVisible();
+    await expect(chassidicRootNode.locator(".genealogy-tier-tag")).toContainText("T6");
+    await expect(chassidicRootNode.locator(".genealogy-tier-tag")).not.toContainText("T3");
+    await expect(treeRegion.locator(".genealogy-node-box").filter({ hasText: "שפת אמת" })).toHaveCount(0);
   });
 
   test("3. Expounders 2.0 stance chips, supercommentary tags, and 2-column Disputation view (CitationSlip & Iyun)", async ({

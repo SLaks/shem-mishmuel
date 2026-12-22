@@ -176,6 +176,24 @@ def fetch_gap_works(*, dry_run: bool = False, max_workers: int = 6) -> dict[str,
     }
 
 
+_OTZ_HEADING_TAG_RE = re.compile(r"<h[1-6][^>]*>(.*?)</h[1-6]>", re.IGNORECASE | re.DOTALL)
+_OTZ_SIMAN_LINE_RE = re.compile(r'(?:^|[:.\n])\s*(סימן\s+[א-ת"״׳\']{1,6})(?=\s|$)')
+
+
+def _extract_otzaria_chunk_heading(raw_chunk: str, prev_heading: str) -> str:
+    """Track structural Siman / HTML section headings across sequential Otzaria chunks."""
+    headings = [re.sub(r"<[^>]+>", " ", m.group(1)).strip() for m in _OTZ_HEADING_TAG_RE.finditer(raw_chunk)]
+    headings = [re.sub(r"\s+", " ", h) for h in headings if h]
+    if headings:
+        cand = headings[-1]
+        if len(cand) <= 48:
+            return cand
+    m_sim = list(_OTZ_SIMAN_LINE_RE.finditer(re.sub(r"<[^>]+>", " ", raw_chunk)))
+    if m_sim:
+        return re.sub(r"\s+", " ", m_sim[0].group(1)).strip()
+    return prev_heading
+
+
 def index_gap_works() -> dict[str, int]:
     """Index downloaded Otzaria/Wikisource/ChabadLibrary gap works into `external_segments` + rebuild meta."""
     if not DB_PATH.exists():
@@ -238,7 +256,9 @@ def index_gap_works() -> dict[str, int]:
                 url = str(doc.get("url") or "https://github.com/Otzaria/otzaria-library")
 
                 chunks = esr._chunk_external_text(txt)
+                cur_heading = ""
                 for idx, ch in enumerate(chunks, 1):
+                    cur_heading = _extract_otzaria_chunk_heading(ch, cur_heading)
                     ext_ref = f"Otzaria:{clean_title}#{idx}"
                     if ext_ref in existing_refs:
                         continue
@@ -251,7 +271,7 @@ def index_gap_works() -> dict[str, int]:
                         continue
                     existing_refs.add(ext_ref)
                     existing_hashes.add(c_hash)
-                    he_ref = clean_title
+                    he_ref = f"{work_he}, {cur_heading}" if cur_heading and cur_heading not in work_he else work_he
                     seg_rows.append(
                         (ext_ref, "otzaria", url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref)
                     )

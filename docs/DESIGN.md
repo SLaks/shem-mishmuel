@@ -10,9 +10,9 @@ The [Gallop Systems study](https://gallopsystems.com/articles/can-ai-reverse-eng
 
 | Traditional / Elucidated Anatomy | Failure Mode in One-Shot LLM Generations | Solution in This Architecture |
 | :--- | :--- | :--- |
-| **Individual Maamar Headers** | Classic printings of *Shem MiShmuel* label pieces only by Parsha and Hebrew year (`שנת תרע"א`), making navigation opaque. LLMs also erroneously place *nikud* on display headers. | Every discourse receives a distinct, **unpointed** Rabbinic Hebrew header (`header_he`), optional `subtitle_he`, and `one_line_summary_he` alongside its classic *dibur hamatchil* in [toc.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/toc.json). |
-| **1. Route-Map Introduction (*Mavo*)** | Flat prose summaries obscure Sochatchov's multi-question dialectical structure and Halacha-to-Chassidus bridges. | Structured `mavo` object in [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json) explicitly graphs `opening_anchor` → `kushyos[]` (`raised_in_seg` / `resolved_in_segs[]`) → `core_yesod` (with optional `halacha_to_chassidus_bridge`) → `avodah_takeaway_he`. |
-| **2 & 3. Vocalized *Makor* + First-Person *Biur*** | **Page Drift:** Source text and elucidation drifted out of sync across **262 of 676 pages** in one tested PDF. **Consonant Drift:** LLM vocalizers silently drop *matres lectionis* (`ו`/`י`). | Atomic `segments[]` pair `source_raw` (Piotrków 1927–1934 first printing) with Dicta-vocalized `source_nikud` and paragraph-locked `biur_he`. [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py) enforces strict consonant invariance (`strip_nikud(source_nikud) == strip_nikud(source_raw)`). |
+| **Individual Maamar Headers** | Classic printings of *Shem MiShmuel* label pieces only by Parsha and Hebrew year (`שנת תרע"א`), making navigation opaque. LLMs also erroneously place *nikud* on display headers. | Every discourse receives a distinct, **unpointed** Rabbinic Hebrew header (`header_he`), optional `subtitle_he`, and `one_line_summary_he` alongside its classic *dibur hamatchil* in [toc.json](../data/toc.json). |
+| **1. Route-Map Introduction (*Mavo*)** | Flat prose summaries obscure Sochatchov's multi-question dialectical structure and Halacha-to-Chassidus bridges. | Structured `mavo` object in [maamar.schema.json](../schema/maamar.schema.json) explicitly graphs `opening_anchor` → `kushyos[]` (`raised_in_seg` / `resolved_in_segs[]`) → `core_yesod` (with optional `halacha_to_chassidus_bridge`) → `avodah_takeaway_he`. |
+| **2 & 3. Vocalized *Makor* + First-Person *Biur*** | **Page Drift:** Source text and elucidation drifted out of sync across **262 of 676 pages** in one tested PDF. **Consonant Drift:** LLM vocalizers silently drop *matres lectionis* (`ו`/`י`). | Atomic `segments[]` pair `source_raw` (Piotrków 1927–1934 first printing) with Dicta-vocalized `source_nikud` and paragraph-locked `biur_he`. [validate_data.py](../scripts/validate_data.py) enforces strict consonant invariance (`strip_nikud(source_nikud) == strip_nikud(source_raw)`). |
 | **4. Precise *Marei Mekomos* (*He'arot*)** | Unverified LLM recall invents *dapim*/verses, misses Midrashic *girsa* nuances, or relies on noisy auto-links. | Exact character-offset anchors (`char_start..char_end`) matched deterministically against local Sefaria texts first, then audited by a blind verifier checking `diyuk_phrase_in_sefaria` and recording `girsa_variant_note_he` or `unconfirmed_marked_circle` (`○`). |
 | **5. Chassidic & Maharal Footnotes (*Iyunim*)** | Scholarly reviewers scored generic LLM-recalled parallels poorly (4/10) due to superficial keyword associations. | Candidate retrieval runs locally over classical Hebrew Chassidus & Maharal texts in SQLite via **Co-Citation Graph + FTS5 BM25 + TF-IDF Concept Vectors**, then passes through a strict **Context-Free Verifier** (`conceptual_depth >= 3`, `total >= 7/10`). |
 | ***Yediah* vs. *Kinyan*** | Pre-digested elucidation risks eliminating personal struggle (*ameilus*) in Torah study. | Interactive **Kinyan Mode** in the Web UI veils the *Mavo* and *Biur* behind reflection prompts (`kinyan_prompt_he`) while keeping the vocalized *Makor* and primary Sefaria sources accessible. |
@@ -38,22 +38,22 @@ flowchart LR
 
 ### Schema Suite (`schema/`) & Production Data (`data/`)
 
-1. **Dataset Manifest** — [manifest.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/manifest.schema.json) | [manifest.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/manifest.json)
+1. **Dataset Manifest** — [manifest.schema.json](../schema/manifest.schema.json) | [manifest.json](../data/manifest.json)
    - Records dataset lifecycle stage, Piotrków 1927–1934 Public Domain provenance, Dicta Nakdan consonant-preservation pipeline, AI editorial disclosure, and aggregate verification statistics.
-2. **Multi-Axis Table of Contents** — [toc.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/toc.schema.json) | [toc.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/toc.json)
+2. **Multi-Axis Table of Contents** — [toc.schema.json](../schema/toc.schema.json) | [toc.json](../data/toc.json)
    - **Axis 1 (`volumes[].sections[].years[].maamarim[]`)**: Hierarchical *Parsha / Moed → Year (`תרע"א`–`תרפ"ה`) → Individual Maamar Header*.
    - **Axis 2 (`chronological_years[]`)**: Cross-corpus chronological index grouped by Hebrew year (`5671–5685`) with historical era tags (`pre_wwi_sochatchov`, `wwi_lodz_warsaw`, `post_wwi_poland`) and historical notes.
    - **Axis 3 (`special_occasions_index[]`)**: Dedicated calendar & liturgical groupings covering *Arba Parshiyos* (`ארבע פרשיות: שקלים · זכור · פרה · החודש`), *Shabbos Chanukah*, *Rosh Chodesh Tevet*, *Zot Chanukah*, *Erev & Motzaei Shabbos*, *Brit Milah*, and *Chanukah Nights 1–8*.
    - **Axis 4**: Flat searchable list of synthesized *maamar* headers and opening *dibur hamatchil* lines.
-3. **Elucidated *Maamar* Shard** — [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json) | `data/maamarim/vayeshev/*.json` (15 shards, e.g. [vayeshev-5671-01.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/maamarim/vayeshev/vayeshev-5671-01.json)) & `data/maamarim/chanukah/*.json` (81 shards, e.g. [chanukah-5671-01.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/maamarim/chanukah/chanukah-5671-01.json))
+3. **Elucidated *Maamar* Shard** — [maamar.schema.json](../schema/maamar.schema.json) | `data/maamarim/vayeshev/*.json` (15 shards, e.g. [vayeshev-5671-01.json](../data/maamarim/vayeshev/vayeshev-5671-01.json)) & `data/maamarim/chanukah/*.json` (81 shards, e.g. [chanukah-5671-01.json](../data/maamarim/chanukah/chanukah-5671-01.json))
    - Contains provenance, unpointed `title`, structured `mavo`, lockstep `segments[]` (with character-indexed `rashei_tevos[]`, `source_raw`, `source_nikud`, `biur_he`, and optional `kinyan_prompt_he`), verified `citations[]`, blind-verified `parallels[]`, and `theme_memberships[]`.
-4. **Faceted Topic Index** — [topic-index.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/topic-index.schema.json) | [topics.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/indexes/topics.json)
+4. **Faceted Topic Index** — [topic-index.schema.json](../schema/topic-index.schema.json) | [topics.json](../data/indexes/topics.json)
    - Maps **270** Hebrew concepts across six facets (`yosf_and_shvatim`, `ner_chanukah_and_yavan`, `shabbos_and_zmanim`, `halacha_and_lomdus`, `avodas_hashem_and_nefesh`, `metaphysics_and_briah`) to exact `maamar_id` + `seg_indices`.
-5. **Canonical Reverse Source Index** — [source-index.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/source-index.schema.json) | [sources.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/indexes/sources.json)
+5. **Canonical Reverse Source Index** — [source-index.schema.json](../schema/source-index.schema.json) | [sources.json](../data/indexes/sources.json)
    - Organizes **286** verified source appearances in strict canonical order (*Tanach → Bavli → Mishnah → Midrash Aggadah → Zohar → Rishonim/Poskim → Maharal → Chassidus*) using zero-padded `sort_key`s (`daf.amud.seg` / `chapter.verse`).
-6. **Intra-Sefer Thematic Constellations** — [themes.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/themes.schema.json) | [themes.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/themes.json)
+6. **Intra-Sefer Thematic Constellations** — [themes.schema.json](../schema/themes.schema.json) | [themes.json](../data/themes.json)
    - Curates **8** multi-year thematic pathways uniting discourses across *Vayeshev* and *Chanukah* (e.g., Yosef's inner point vs. Greece, *Bikesh Yaakov Leshev BeShalvah*, Beis Shammai vs. Beis Hillel, *Hallel veHoda'ah*, *Ner Shabbos / Ner Chanukah / Mezuzah*, *Tumah Dechuyah & Pach HaShemen*, *Rosh Chodesh Tevet* in the *Avnei Nezer* tradition, and *Zot Chanukah*).
-7. **Context-Free Verification Audit Log** — [verification-audit.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/verification-audit.schema.json) | [index.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/index.json)
+7. **Context-Free Verification Audit Log** — [verification-audit.schema.json](../schema/verification-audit.schema.json) | [index.json](../data/audits/index.json)
    - Stores **713** immutable audit receipts with SHA-256 input hashes, context-isolation flags, deterministic overlap metrics, and blind-agent scorecards.
 
 ---
@@ -77,11 +77,11 @@ flowchart TD
 
 ### Key Efficiency & Parsing Techniques
 
-1. **Stateful Year & Occasion Propagation ([build_local_db.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/build_local_db.py))**:
+1. **Stateful Year & Occasion Propagation ([build_local_db.py](../scripts/legacy/build_local_db.py))**:
    - In Sefaria's *Shem MiShmuel* export, `שנת תרע"...` often appears only on the first piece of a year while subsequent chapters (`ליל ב'`, `ר"ח טבת`, `זאת חנוכה`, or consecutive *Parsha* discourses) omit the year. Our stateful parser propagates active Hebrew years forward across all 96 chapters and tags liturgical occasions deterministically at zero LLM cost.
-2. **Zero-LLM-Token Rabbinic Vocalization with Consonant Lock ([fetch_sefaria.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_sefaria.py), [assemble_corpus.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/assemble_corpus.py))**:
+2. **Zero-LLM-Token Rabbinic Vocalization with Consonant Lock ([fetch_sefaria.py](../scripts/fetch_sefaria.py), [assemble_corpus.py](../scripts/legacy/assemble_corpus.py))**:
    - All 635 segments (82,314 words) were vocalized through Dicta's public Rabbinic Nakdan API and projected onto `source_raw` via token-level sequence alignment (`enforce_exact_consonants`), guaranteeing zero dropped *ktiv malei* letters (`strip_nikud(source_nikud) == strip_nikud(source_raw)` across 635/635 segments).
-3. **Hybrid Co-Citation + FTS5 + TF-IDF Parallel Retrieval ([enrich_and_repack.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/enrich_and_repack.py))**:
+3. **Hybrid Co-Citation + FTS5 + TF-IDF Parallel Retrieval ([enrich_and_repack.py](../scripts/legacy/enrich_and_repack.py))**:
    - Co-citation graph joins identify every classical Hebrew Chassidic and Maharal passage in Sefaria that expounds the exact same *pasuk*, *aggadah*, or *sugya* cited by *Shem MiShmuel*, ranked alongside sublinear TF-IDF cosine similarity over **2,592** whitelisted classical segments (*Sefat Emet*, *Kedushat Levi*, *Noam Elimelech*, *Chiddushei HaRim*, *Mei HaShiloach*, *Pri Tzaddik*, *Bnei Yissaschar*, *Ohev Yisrael*, *Maharal*). Modern English works in Sefaria's link graph are deterministically excluded.
 4. **Single-Pass Word-Balanced Authoring Batches**:
    - Instead of invoking an LLM five separate times per *maamar*, pre-grounded packets (`batch_01.json`..`batch_10.json`) bundle segments, pre-matched citations, and top-4 local parallel excerpts so `shem-author` produces headers, *Mavo*, *Kushya* links, *Biur*, topics, and parallel selections in a single pass.
@@ -92,7 +92,7 @@ flowchart TD
 
 To eliminate confirmation bias and LLM sycophancy, verification is strictly isolated from generation:
 
-1. **Deterministic Gate 0 ([prepare_blind_packets.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_blind_packets.py))**:
+1. **Deterministic Gate 0 ([prepare_blind_packets.py](../scripts/legacy/prepare_blind_packets.py))**:
    - Verifies that every `sefaria_ref` exists in `local_db/sefaria.sqlite` and fetches its verbatim Hebrew text directly from SQLite.
    - Auto-verifies **158** high-overlap exact citations (`ngram_overlap >= 0.85`) at zero LLM tokens.
    - Strips **all** generator titles, *Mavo* summaries, proposed footnotes, and rationale fields before writing `local_db/blind_packets/blind_chunk_*.json`.
@@ -109,7 +109,7 @@ To eliminate confirmation bias and LLM sycophancy, verification is strictly isol
 
 ## 5. Interactive Web Application (`index.html`, `public/` & `web/`)
 
-The frontend is engineered as a fast, RTL-native ES-module web application ([index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js)) built and served with Vite ([vite.config.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/vite.config.js)):
+The frontend is engineered as a fast, RTL-native ES-module web application ([index.html](../index.html), [styles.css](../web/styles.css), [app.js](../web/app.js)) built and served with Vite ([vite.config.js](../vite.config.js)):
 
 - **Traditional Sefer Visual Aesthetics**: Warm rag-paper sheet (`--paper-sheet`), classic serif Hebrew book typography (`Frank Ruhl Libre` for *Makor*, `Heebo` for *Biur*, `David Libre` for commentary accents), running folio headers, ornamental dividers, and full dark/night study theme (`T` shortcut).
 - **Hebrew / English UI Label Setting (`עב | EN`, Shortcut `L`)**: Persists the user's preferred UI language in `localStorage` (`sm_ui_lang`), switching 135+ static and dynamic UI labels, tooltips, ToC bucket headers, discourse/relationship role badges, stream pills, corpus filters, drawers, and provenance modals between Hebrew and English without disturbing the RTL *sefer* layout.
@@ -150,4 +150,4 @@ shem-mishmuel/
 └── package.json                     # Vite & TinyGesture frontend dependencies
 ```
 
-To expand the dataset to additional Torah sections, *Arba Parshiyos*, or *Moadim*, add the Sefaria section keys to `TARGET_SECTIONS` in [fetch_sefaria.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_sefaria.py), re-run the local SQLite + packet builders, run `shem-author` and `blind-mashgiach` on the new batches, and execute [assemble_corpus.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/assemble_corpus.py) followed by [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py).
+To expand the dataset to additional Torah sections, *Arba Parshiyos*, or *Moadim*, add the Sefaria section keys to `TARGET_SECTIONS` in [fetch_sefaria.py](../scripts/fetch_sefaria.py), re-run the local SQLite + packet builders, run `shem-author` and `blind-mashgiach` on the new batches, and execute [assemble_corpus.py](../scripts/legacy/assemble_corpus.py) followed by [validate_data.py](../scripts/validate_data.py).

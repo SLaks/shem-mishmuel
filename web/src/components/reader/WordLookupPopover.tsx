@@ -122,6 +122,20 @@ export const WordLookupPopover = memo(function WordLookupPopover({
     return [...uniq];
   }, [generateWordCandidates, target]);
 
+  const displayStems = useMemo<readonly string[]>(() => {
+    const out: string[] = [];
+    const seenConsonants = new Set<string>();
+    const headConsonants = target !== null ? normalizeLookupStem(target.pointedWord).replace(/["'״׳]/g, "") : "";
+    if (headConsonants !== "") seenConsonants.add(headConsonants);
+    for (const c of candidates) {
+      const cons = c.replace(/["'״׳]/g, "");
+      if (cons === "" || seenConsonants.has(cons)) continue;
+      seenConsonants.add(cons);
+      out.push(c);
+    }
+    return out;
+  }, [candidates, target]);
+
   const matchedMusag = useMemo(
     () => findMusagForCandidates(musagimDoc, candidates),
     [candidates, musagimDoc],
@@ -257,9 +271,9 @@ export const WordLookupPopover = memo(function WordLookupPopover({
           <strong className="word-lookup-headword" dir="rtl">
             {target.pointedWord}
           </strong>
-          {candidates.length > 1 && (
+          {displayStems.length > 0 && (
             <span className="word-lookup-stems" dir="rtl">
-              ({candidates.slice(0, 3).join(" · ")})
+              ({displayStems.slice(0, 3).join(" · ")})
             </span>
           )}
         </div>

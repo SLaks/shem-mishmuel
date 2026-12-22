@@ -308,10 +308,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_23b.9",
       "quote_spans": [
         [
           0,
@@ -368,10 +368,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b",
       "chain_children": [
         {
           "citation_id": "cit-cue-chanukah-5683-03-s02-084",
@@ -432,100 +432,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_20.27",
       "angle_id": "ang-d0f827bb",
       "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
-    },
-    {
-      "citation_id": "cit-chanukah-5683-03-s02-06",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 228,
-        "char_end": 252,
-        "exact_text": "צמאה לך נפשי כמה לך בשרי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים ס״ג:ב׳",
-      "sefaria_ref": "Psalms 63:2",
-      "sefaria_url": "https://www.sefaria.org/Psalms_63.2",
-      "canonical_excerpt_he": "אֱלֹהִ֤ים ׀ אֵלִ֥י אַתָּ֗ה אֲֽשַׁ֫חֲרֶ֥ךָּ צָמְאָ֬ה לְךָ֨ ׀ נַפְשִׁ֗י כָּמַ֣הּ לְךָ֣ בְשָׂרִ֑י בְּאֶרֶץ־צִיָּ֖ה וְעָיֵ֣ף בְּלִי־מָֽיִם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-03-s02-06",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 265,
-          "char_end": 278,
-          "exact_text": "שנפשי צמאה לך",
-          "quote_spans": [
-            [
-              43,
-              57
-            ]
-          ]
-        },
-        {
-          "char_start": 353,
-          "char_end": 364,
-          "exact_text": "כמה לך בשרי",
-          "quote_spans": [
-            [
-              70,
-              94
-            ]
-          ]
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-chanukah-5683-03-s02-083",
-          "sefaria_ref": "Bereshit Rabbah 69:1",
-          "display_he": "בראשית רבה ס״ט:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          43,
-          94
-        ]
-      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5683-03-s02-083",
@@ -573,10 +485,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_69.1",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5683-03-s02-06",
@@ -590,6 +502,94 @@
         [
           185,
           389
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-chanukah-5683-03-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 228,
+        "char_end": 252,
+        "exact_text": "צמאה לך נפשי כמה לך בשרי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ס״ג:ב׳",
+      "sefaria_ref": "Psalms 63:2",
+      "sefaria_url": "https://www.sefaria.org/Psalms_63.2",
+      "canonical_excerpt_he": "אֱלֹהִ֤ים ׀ אֵלִ֥י אַתָּ֗ה אֲֽשַׁ֫חֲרֶ֥ךָּ צָמְאָ֬ה לְךָ֨ ׀ נַפְשִׁ֗י כָּמַ֣הּ לְךָ֣ בְשָׂרִ֑י בְּאֶרֶץ־צִיָּ֖ה וְעָיֵ֣ף בְּלִי־מָֽיִם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-03-s02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_63.2",
+      "extra_anchors": [
+        {
+          "char_start": 265,
+          "char_end": 278,
+          "exact_text": "שנפשי צמאה לך",
+          "quote_spans": [
+            [
+              43,
+              57
+            ]
+          ]
+        },
+        {
+          "char_start": 353,
+          "char_end": 364,
+          "exact_text": "כמה לך בשרי",
+          "quote_spans": [
+            [
+              70,
+              94
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-chanukah-5683-03-s02-083",
+          "sefaria_ref": "Bereshit Rabbah 69:1",
+          "display_he": "בראשית רבה ס״ט:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          43,
+          94
         ]
       ]
     },
@@ -637,10 +637,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_119.59",
       "angle_id": "ang-6f121ed3",
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
     },
@@ -689,10 +689,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_35.1",
       "quote_spans": [
         [
           276,
@@ -743,10 +743,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_6a.14",
       "quote_spans": [
         [
           44,
@@ -813,10 +813,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_23b.4",
       "angle_id": "ang-c5eb41f5",
       "angle_label_he": "יישוב דיוק המהרש\"א בהבדל בין הרגיל בנר להזהיר במזוזה",
       "quote_spans": [
@@ -859,10 +859,10 @@
         "blind_target_thesis_he": "ביאור החידושי הרי״ם והשפת אמת על הרגיל בנר שלא לעשות מצוה מתוך הרגל מיושן, אלא להמשיך הארה גם לתוך הרגילות והטבע של הגוף אל ה׳"
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.5",
       "tier": "iyun"
     },
     {
@@ -882,7 +882,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 20",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_20",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ליל ג' בש\"ס שבת (כ\"ג:) הרגיל בנר הויין לי' בנים ת\"ח, ונראה לפרש ועם זה יתיישב דברי מהרש\"א למה בנר אמרו הרגיל ובאינך שם אמרו הזהיר במזוזה הזהיר בקידוש היום, אך יש לומר שלכאורה צריך להבין דלשון הרגיל משמע שעשה מתוך ההרגל והרי העושה מתוך ההרגל הרי זה מגונה וכמאמר הכתוב ותהי יראתם אותי מצות אנשים מלומדה, אך הפירוש דהנה נראה מענין היוונים שכל כוונתם הי' לטומאה, טמאו כל השמנים שבהיכל וטמאו את בנות ישראל, כי צורת איש ישראל להיות משתוקק לאביהן שבשמים כי נפשו חלק אלקי ממעל וכמו שלהבת המתנענע ונמשך למעלה, אך עבירה מטמטמת לבו של אדם, וזה עצמו ענין טומאה שהיא מלשון טמטום כבש\"ס אל תקרא ונטמאתם בם אלא ונטמתם בם, וזהו ענין קליפת יון שהי' רוצים לטמטם את הלבבות שלא יהי' נמשכים ומתלהבים אחר השי\"ת כמו שמטמטמין מקור נובע מים, כי הי' מתנגדים לזה שישראל יש בהם חלק אלקי ממעל וזהו שגזרו כתבו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המקומות מעיר המחבר על דיוק המהרש\"א בשינוי הלשון בש\"ס בין הרגיל בנר לזהיר במזוזה וקידוש. במאמר חנוכה תרע\"ד מבאר השם משמואל כי הרגיל בנר פירושו שיהיה רגיל בהתחדשות מתמדת ללא הרפתקאות מקריות ולכן שכרו בנים תלמידי חכמים שדברי תורה מתחדשים בלבם; ואילו כאן הוא מבחין בין התורה והמצוות הדורשות התחדשות לבין משיכת הגוף והחומר אחר הנשמה כצורת הנר אחר הפתילה, שבה דווקא ההרגל ההופך לטבע שני הפועל מאליו הוא השלמות.",
@@ -898,9 +898,9 @@
         "blind_target_thesis_he": "ביישוב אותו דקדוק של המהרשא מתפרש הרגיל בנר על מי שרגיל תמיד בהתחדשות ולא לפרקים ולכן זוכה לבנים המחדשים בתורה."
       },
       "target_maamar_id": "chanukah-5674-03",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_20",
       "guiding_question_he": "כיצד משתנים שני הפתרונות של השם משמואל לדקדוק המהרש\"א בין ההתמדה בהתחדשות שבמאמר חנוכה תרע\"ד לבין הפיכת כיסופי הגוף לטבע שני כאן?"
     },
     {
@@ -952,11 +952,11 @@
         "court_id": "izbica",
         "reliability": "primary"
       },
-      "display_ref_he": "מי השלוח, חלק א, ספר ויקרא, בחוקותי ג׳",
+      "display_ref_he": "מי השילוח, חלק א׳, ויקרא, בחוקותי ג׳",
       "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Bechukotai 3",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Bechukotai_3",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...בַּמִּדְרָשׁ (ויקרא רבה פרשה ל\"ה,א') הֲדָא הוּא דִּכְתִיב \"חִשַּׁבְתִּי דְרָכָי וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ\", בְּכָל יוֹם הָיִיתִי מְחַשֵּׁב לְמָקוֹם פְּלוֹנִי אֲנִי הוֹלֵךְ וְהָיוּ רַגְלַי מוֹלִיכוֹת אוֹתִי לְבהמ\"ד וּלְבָתֵּי כְנֵסִיּוֹת. אַף כִּי כַּוָּנַת דָּוִד הַמֶּלֶךְ עָלָיו הַשָּׁלוֹם לֹא הָיְתָה חַס וְשָׁלוֹם לֵילֵךְ לִדְבַר הָרְשׁוּת, וּמַה גַּם כִּי הָיוּ רַגְלָיו מוֹלִיכוֹת אוֹתוֹ לְבֵית הַמִּדְרָשׁ וְאִם לֹא הָיְתָה כַּוָּנָתוֹ לְשֵׁם שָׁמַיִם הָיָה כְּלֹא יָגַעְתִּי וּמָצָאתִי וְהָאָדָם צָרִיךְ לְיַגֵּעַ אֶת...",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "בעוד השם משמואל רואה בהפיכת המשיכה לקדושה לטבע שני הפועל גם בלא מחשבה את תכלית בחינת הרגיל בנר, מעמיד המי השילוח בפרשת בחוקותי הסתייגות משלימה על דוד המלך שרגליו הוליכוהו מאליהן: בלא יגיעת האדם וכוונה לשם שמים היה זה בגדר לא יגעתי ומצאתי, ולכן הכוונה והעמל הראשונים הם תנאי להכשרת ההרגל הטבעי.",
@@ -971,9 +971,9 @@
         },
         "blind_target_thesis_he": "מביא אותו מדרש על חשבתי דרכי ואשיבה רגלי שרגליו של דוד הוליכוהו מעצמן לבית המדרש ומדגיש שאף על פי כן נדרשת כוונה לשם שמים ויגיעה ולא כלא יגעתי ומצאתי"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Bechukotai_3",
       "one_line_note_he": "ראו במי השילוח המדגיש כי הנהגת הרגליים מאליהן לבית המדרש מחייבת תחילה יגיעה וכוונה לשם שמים."
     },
     {
@@ -993,7 +993,7 @@
       "sefaria_ref": "Agra DeKala, Vayera 59",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayera_59",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...והנראה דהנה הש\"י אמר לאברהם (בראשית יז א) התהלך לפני והיה תמים וכו', (בראשית יז ה) ולא יקרא עוד שמך אבר\"ם והיה שמך אברהם. ופירש רש\"י בוהיה תמים, כי עד עכשיו היה שמך אבר\"ם בגימטריא רמ\"ג, והיו רמ\"ג אברים ברשותך וחמשה אינם ברשותך, ועכשיו תהיה תמים והיה שמך אברה\"ם מנין רמ\"ח, שכל האיברים יהיו נתונין ברשותך (עיין נדרים ל\"ב ע\"ב), וענין נתונים ברשותו הוא ששום אבר לא היה יכול לעשות שום פעולה ולהתנועע שום תנועה זולתי במצותיו, וכענין שאמר דוד (תהלים קיט נט) חשבתי דרכי ואשיבה רגלי וכו', שהיו רגלי מוליכות אותי לבתי כנסיות ולבתי מדרשות (ויק\"ר פל\"ה א'), וכן הענין בכל האברים להצדיקים המקדשים איבריהם, אינו רוצה האבר מרצונו להתנענע לשום דבר המותר, ומכל שכן לדבר עבירה....",
       "relationship_type": "complementary_angle",
       "footnote_he": "בספר אגרא דכלה מתפרשת שלימות רמ\"ח האיברים של אברהם אבינו בכך ששום איבר גשמי אינו מתנענע מרצונו זולת במצוות, כרגלי דוד שהוליכוהו לבתי כנסיות. הנהגה זו מדגימה בחיי המעשה את ציור הנר של השם משמואל שבו הגוף עצמו קונה טבע של השתוקקות ונמשכות אחר אור הנשמה.",
@@ -1008,9 +1008,9 @@
         },
         "blind_target_thesis_he": "בשלמות רמ\"ח איבריו של אברהם לא התנועע אבר שלא במצוותו כמאמר דוד על רגליו המוליכות אותו לבית הכנסת ובית המדרש"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayera_59",
       "one_line_note_he": "ראו באגרא דכלה על התקדשות רמ\"ח איברים עד שאין האבר מתנועע מרצונו אלא לדבר מצווה."
     },
     {
@@ -1029,7 +1029,7 @@
       "sefaria_ref": "Derekh Chayyim 6:1:31",
       "sefaria_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...שומרת עליו מן החטא, וזה שאמר \"ומרחקתו מן החטא\". ולפיכך לא יקשה לך פשיטא שהתורה מרחקתו מן החטא, כיון שכבר אמר שהוא צדיק וכו'. אלא שאין חטא בא על ידו. וכן מה שאמר \"ומקרבתו לידי זכות\", אף אם לא היה דעתו על זה, מקרבתו לידי זכות. ובמדרש (ויק\"ר לה, א) \"חשבתי דרכי ואשיבה רגלי אל עדותיך\" (תהלים קיט, נט), אמר דוד; רבונו של עולם, כל יום ויום הייתי מחשב ואומר למקום פלוני ולבית דירה פלונית אני הולך, והיו רגלי מביאות אותי לבתי כנסיות ולבתי מדרשות. הדה הוא דכתיב \"חשבתי דרכי ואשיבה רגלי אל עדותיך\", עד כאן. והנה תראה כי רגלי חסידיו השם יתברך מביא...",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר\"ל בספר דרך חיים מפרש את דברי התנא שהתורה מקרבת לידי זכות אף אם לא היה דעתו על זה, ומביא את המדרש על דוד שרגליו הביאוהו לבתי מדרשות שלא מדעתו, מקבילה ישירה ליסוד מאמרנו שהרגל הגוף בקדושה פועל מעצמו גם בלא מחשבה.",
@@ -1044,9 +1044,9 @@
         },
         "blind_target_thesis_he": "התורה מקרבת הצדיק לידי זכות אף כשלא היתה דעתו על כך, כמדרש ויקרא רבה על דוד המלך שרגליו הביאוהו מאליהן לבתי כנסיות ובתי מדרשות בהשגחת השם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Derech Chaim, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2005-2010",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271216/NLI",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
       "one_line_note_he": "ראו במהר\"ל בספר דרך חיים המבאר כיצד רגלי חסידים מביאות אותם לדבר מצווה אף כשלא כיוונו לכך."
     }
   ],

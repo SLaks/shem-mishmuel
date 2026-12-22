@@ -27,9 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from bs4 import BeautifulSoup
-import defusedxml.ElementTree as ET
-from rapidfuzz.distance import Levenshtein
+import difflib
 
 from smlib.hebrew_norm import norm_quotes
 from smlib.hebrew_text import HEBREW_LETTER_RE, clean_he, strip_diacritics
@@ -135,7 +133,9 @@ def _parse_page_num_from_filename(path: Path, fallback: int = 1) -> int:
 
 
 def parse_alto_xml(xml_text: str, *, default_page_num: int = 1) -> list[OcrWordBox]:
-    """Parse ALTO XML (NLI/LOC v2–v4) safely via `defusedxml` into ordered `OcrWordBox` tokens."""
+    """Parse ALTO XML (NLI/LOC v2–v4) safely via lazy `defusedxml` into ordered `OcrWordBox` tokens."""
+    import defusedxml.ElementTree as ET
+
     root = ET.fromstring(xml_text)
     words: list[OcrWordBox] = []
 
@@ -251,6 +251,8 @@ def parse_hocr_or_tesseract_choices(content: str, *, default_page_num: int = 1) 
     if stripped.startswith(("{", "[")):
         doc = json.loads(stripped)
         return _words_from_choice_json_obj(doc, default_page_num=default_page_num)
+
+    from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(stripped, "lxml")
     words: list[OcrWordBox] = []
@@ -518,10 +520,15 @@ def load_witness_directory(witness_dir: Path) -> list[WitnessIndex]:
 
 
 def _word_opcodes(seq_a: list[str], seq_b: list[str]) -> list[tuple[str, int, int, int, int]]:
-    return [
-        (str(op.tag), int(op.src_start), int(op.src_end), int(op.dest_start), int(op.dest_end))
-        for op in Levenshtein.opcodes(seq_a, seq_b)
-    ]
+    try:
+        from rapidfuzz.distance import Levenshtein
+
+        return [
+            (str(op.tag), int(op.src_start), int(op.src_end), int(op.dest_start), int(op.dest_end))
+            for op in Levenshtein.opcodes(seq_a, seq_b)
+        ]
+    except ImportError:
+        return list(difflib.SequenceMatcher(a=seq_a, b=seq_b, autojunk=False).get_opcodes())
 
 
 def _aligned_window_similarity(opcodes: list[tuple[str, int, int, int, int]], raw_len: int) -> float:

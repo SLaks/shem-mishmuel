@@ -3,6 +3,7 @@ import {
   formatRefUi,
   getUiDir,
   getUiStrings,
+  openExternalSourceLabelUi,
   providerLabelUi,
   sectionTitleUi,
   yearDisplayUi,
@@ -274,9 +275,7 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
                   {wUrl && (
                     <div style={{ marginTop: "0.35rem" }} dir={dir}>
                       <a className="ext-link" href={wUrl} target="_blank" rel="noopener noreferrer">
-                        {wProv === "sefaria"
-                          ? dict.openInSefaria
-                          : dict.openSourceOnProvider(providerLabelUi(uiLang, wProv))}
+                        {openExternalSourceLabelUi(uiLang, wProv, wUrl, true)}
                       </a>
                     </div>
                   )}
@@ -412,7 +411,7 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
                   {eUrl ? (
                     <div style={{ marginTop: "0.35rem" }} dir={dir}>
                       <a className="ext-link" href={eUrl} target="_blank" rel="noopener noreferrer">
-                        {dict.openInSefaria}
+                        {openExternalSourceLabelUi(uiLang, undefined, eUrl, true)}
                       </a>
                     </div>
                   ) : null}

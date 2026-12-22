@@ -776,6 +776,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     editorial_warnings: list[str] = []
     lattice_warnings: list[str] = []
+    lattice_baseline_path = ROOT / "local_db" / "status_lattice_baseline.json"
+    enforce_lattice_ratchet = DATA_DIR.resolve() == (ROOT / "data").resolve() and lattice_baseline_path.is_file()
+    status_lattice_baseline: dict[str, set[str]] = {}
+    if enforce_lattice_ratchet:
+        lat_doc = load_json(lattice_baseline_path)
+        if isinstance(lat_doc, dict) and isinstance(lat_doc.get("entries"), dict):
+            status_lattice_baseline = {
+                str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
+            }
     errs = ValidationErrorList()
 
     schemas = {
@@ -1714,8 +1723,11 @@ def main(argv: list[str] | None = None) -> int:
                                     f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false",
                                 )
                         lattice_issues = check_status_lattice(cit, audits_by_id)
+                        allowed_lat = status_lattice_baseline.get(f"{mid}::{cid}")
                         for l_msg in lattice_issues:
-                            if args.strict_status_lattice:
+                            if args.strict_status_lattice or (
+                                enforce_lattice_ratchet and (allowed_lat is None or l_msg not in allowed_lat)
+                            ):
                                 errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
                             else:
                                 lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")
@@ -1932,15 +1944,35 @@ def main(argv: list[str] | None = None) -> int:
         if hrr.ASCII_ALPHA_RE.search(corp["title_he"]) or hrr.DOUBLE_SPACE_RE.search(corp["title_he"]):
             errs.add(f"sources.{corp['corpus_id']}", f"Invalid Hebrew corpus title_he '{corp['title_he']}'")
         prev_corpus_order = corp["order"]
+        if corp["corpus_id"] == "tanach":
+            tanach_loci_total = sum(len(b.get("loci", [])) for b in corp["books"])
+            if tanach_loci_total >= 50 and len(corp["books"]) < 10:
+                errs.add(
+                    "sources.tanach",
+                    f"Tanach books collapsed to {len(corp['books'])} book(s) across {tanach_loci_total} loci",
+                )
         prev_book_order = 0
         for bk in corp["books"]:
+            bslug = str(bk.get("book_slug") or "")
+            if bslug.lower() in ("none", "null", "") or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", bslug):
+                errs.add(f"sources.{bslug or 'empty'}", f"Invalid book_slug '{bslug}'")
             if bk["canonical_order"] <= prev_book_order:
                 errs.add(f"sources.{bk['book_slug']}", "Books not in strictly ascending canonical_order")
-            if hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"]):
+            if (
+                hrr.ASCII_ALPHA_RE.search(bk["title_he"])
+                or hrr.DOUBLE_SPACE_RE.search(bk["title_he"])
+                or "[" in bk["title_he"]
+                or "]" in bk["title_he"]
+            ):
                 errs.add(f"sources.{bk['book_slug']}", f"Invalid Hebrew book title_he '{bk['title_he']}'")
             prev_book_order = bk["canonical_order"]
             prev_sort_key = ""
+            seen_canon_loci: set[str] = set()
             for loc in bk["loci"]:
+                canon_sref = hrr.canonicalize_locus_ref(loc["sefaria_ref"])
+                if canon_sref in seen_canon_loci:
+                    errs.add(f"sources.{loc['sefaria_ref']}", f"Duplicate spelling-variant locus '{canon_sref}'")
+                seen_canon_loci.add(canon_sref)
                 if loc["sort_key"] < prev_sort_key:
                     errs.add(f"sources.{loc['sefaria_ref']}", "Loci not sorted by sort_key")
                 loc_err = hrr.validate_display_ref_completeness(loc["sefaria_ref"], loc["display_ref_he"])

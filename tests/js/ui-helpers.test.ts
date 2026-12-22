@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   EXTERNAL_REF_PREFIXES,
   formatHebrewYearDisplay,
+  formatNumericHebrewYear,
   formatOccasionLabel,
   formatRefUi,
   getNumberedCitations,
@@ -95,6 +96,7 @@ describe("stripExtPrefix / formatRefUi", () => {
 
   it("prefers the Hebrew display ref, then the stripped external key, then the raw ref", () => {
     assert.equal(formatRefUi("Genesis 1:1", "בראשית א׳:א׳"), "בראשית א׳:א׳");
+    assert.equal(formatRefUi("Shem MiShmuel, Vayeshev 2", 'שם משמואל, וישב תרע"ב'), 'שם משמואל, וישב תער"ב');
     assert.equal(formatRefUi("Dicta:נועם אלימלך", null), "נועם אלימלך");
     assert.equal(formatRefUi("Genesis 1:1", ""), "Genesis 1:1");
     assert.equal(formatRefUi(null, null), "");
@@ -256,13 +258,13 @@ describe("formatOccasionLabel", () => {
   });
 
   it("falls back to a year label (or empty) for blank labels", () => {
-    assert.equal(formatOccasionLabel("", 5672, "", "en"), "Year 5672");
+    assert.equal(formatOccasionLabel("", 5672, "", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("  ", null, "תרע״ב", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("", null, "", "en"), "");
   });
 
   it("handles brit-milah special cases with and without a year", () => {
-    assert.equal(formatOccasionLabel('לב"מ של בני', 5671, "", "en"), "5671 · Brit Milah of the Author's Son");
+    assert.equal(formatOccasionLabel('לב"מ של בני', 5671, "", "en"), "תער״א · Brit Milah of the Author's Son");
     assert.equal(formatOccasionLabel("שלישי למילה", null, "", "en"), "3rd Day After Brit Milah");
   });
 
@@ -287,7 +289,7 @@ describe("formatOccasionLabel", () => {
   });
 
   it("labels plain Chanukah and year-only labels generically", () => {
-    assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "5672 · חנוכה");
+    assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "תער״ב · חנוכה");
     assert.equal(formatOccasionLabel('שנת תרע"ב', 5672, "תרע״ב", "en"), "Year תער״ב");
     assert.equal(formatOccasionLabel("משהו אחר", null, "", "en"), "משהו אחר");
   });
@@ -295,5 +297,19 @@ describe("formatOccasionLabel", () => {
   it("does not mistake an occasion for a year-only label when the year is unknown", () => {
     // Regression: `שנת ... שבת חנוכה` with no known year used to leak the raw Hebrew.
     assert.equal(formatOccasionLabel('שנת תרע"ב שבת חנוכה', null, "", "en"), "שבת חנוכה");
+  });
+});
+
+describe("formatNumericHebrewYear", () => {
+  it("formats 5000s Hebrew calendar years into canonical euphemistic gematria and preserves CE years", () => {
+    assert.equal(formatNumericHebrewYear(5670), "עת״ר");
+    assert.equal(formatNumericHebrewYear(5671), "תער״א");
+    assert.equal(formatNumericHebrewYear(5677), "עזר״ת");
+    assert.equal(formatNumericHebrewYear(5679), "עטר״ת");
+    assert.equal(formatNumericHebrewYear(5680), "תר״פ");
+    assert.equal(formatNumericHebrewYear(5686), "תרפ״ו");
+    assert.equal(formatNumericHebrewYear(1910), "1910");
+    assert.equal(formatNumericHebrewYear(0), "");
+    assert.equal(formatNumericHebrewYear(null), "");
   });
 });

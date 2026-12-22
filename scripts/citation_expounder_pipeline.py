@@ -805,9 +805,21 @@ def prepare_s2(
 
     # Inject shuffled negative Canary decoys via smlib.blind.inject_canary_decoys with opaque sequential IDs
     min_d = 5 if len(real_items) >= 5 else (1 if real_items else 0)
+    import hebrew_ref_resolver as hrr
+
     decoy_rows = sqlite_cur.execute(
-        "SELECT sefaria_ref, category, he_text FROM segments WHERE category IN ('bavli', 'rishonim') LIMIT 40"
+        "SELECT sefaria_ref, he_ref, he_text FROM segments "
+        "WHERE category IN ('bavli', 'rishonim', 'midrash_aggadah', 'zohar_kabbalah') "
+        "AND he_text IS NOT NULL AND he_text != '' ORDER BY RANDOM() LIMIT 200"
     ).fetchall()
+    if not decoy_rows:
+        try:
+            decoy_rows = sqlite_cur.execute(
+                "SELECT ext_ref, display_ref_he, he_text FROM external_segments "
+                "WHERE he_text IS NOT NULL AND he_text != '' ORDER BY RANDOM() LIMIT 200"
+            ).fetchall()
+        except sqlite3.OperationalError:
+            decoy_rows = []
 
     def _sample_decoys(rng: Any, target_count: int) -> list[dict[str, Any]]:
         out_d: list[dict[str, Any]] = []
@@ -826,14 +838,16 @@ def prepare_s2(
                 ),
                 shuffled_rows[d_idx % len(shuffled_rows)],
             )
+            dec_ref_s = str(dec_row[0])
+            dec_disp_he = hrr.resolve_hebrew_ref(dec_ref_s, str(dec_row[1] or ""))
             out_d.append(
                 {
                     "_is_canary": True,
                     "base_ref": anchor_it["base_ref"],
                     "base_display_he": anchor_it["base_display_he"],
                     "sm_context_he": anchor_it["sm_context_he"],
-                    "cand_ref": str(dec_row[0]),
-                    "cand_display_he": str(dec_row[0]),
+                    "cand_ref": dec_ref_s,
+                    "cand_display_he": dec_disp_he,
                     "cand_excerpt_he": trim_word_boundary(str(dec_row[2]), 260),
                     "maamar_id": anchor_it["maamar_id"],
                     "seg_index": anchor_it["seg_index"],
@@ -952,6 +966,15 @@ def merge_s2(
             accepted_by_cit[(str(meta["maamar_id"]), str(meta["citation_id"]))].append((tier_rank, tier_c, exp_obj))
 
     # Enforce BOTH Canary gates strictly BEFORE mutating shards or committing online prototype vectors
+    missing_canary_bids = sorted(
+        bid for bid, meta in internal_items.items() if meta.get("is_canary") and bid not in raw_map
+    )
+    gate(
+        not missing_canary_bids,
+        "expounder_s2",
+        "missing_canary_verdicts",
+        f"Missing canary verdict(s) in exp_s2_verdicts: {missing_canary_bids[:5]}",
+    )
     gate(
         total_decoys > 0 or not internal_items,
         "expounder_s2",

@@ -60,9 +60,9 @@ export function stripExtPrefix(sref) {
   return null;
 }
 
-/** Prefer the Hebrew display ref; otherwise show the Sefaria ref minus any external prefix. */
+/** Prefer the Hebrew display ref (with canonical Hebrew year display); otherwise show the Sefaria ref minus any external prefix. */
 export function formatRefUi(sefariaRef, displayRefHe) {
-  if (displayRefHe) return displayRefHe;
+  if (displayRefHe) return formatHebrewYearDisplay(displayRefHe);
   if (!sefariaRef) return "";
   const rawKey = stripExtPrefix(sefariaRef);
   return rawKey !== null ? rawKey : sefariaRef;
@@ -139,15 +139,34 @@ export function formatHebrewYearDisplay(text) {
 }
 
 /**
+ * Convert a numeric Hebrew calendar year (`5001..5999`, e.g., `5670..5686`) into its
+ * traditional Hebrew display form (`עת״ר..תרפ״ו`). Non-5000s positive integers
+ * (such as CE years like `1910`) are returned as `String(num)`.
+ */
+export function formatNumericHebrewYear(yearNum) {
+  const num = Number(yearNum);
+  if (!Number.isFinite(num)) return "";
+  const trunc = Math.trunc(num);
+  if (trunc <= 0) return "";
+  if (trunc >= 5001 && trunc <= 5999) {
+    return formatHebrewYearDisplay(intToGematria(trunc - 5000));
+  }
+  return String(trunc);
+}
+
+/**
  * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
  * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels
- * while keeping Hebrew year names when `yearHe` is provided. Hebrew UI (`lang !== "en"`)
- * returns `labelHe` with traditional Hebrew year display formatting.
+ * while keeping Hebrew Parsha/Moed and Hebrew year names across both `he` and `en`.
  */
 export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") {
   if (lang !== "en") return formatHebrewYearDisplay(labelHe);
   const raw = String(labelHe || "").trim();
-  const yrDisp = yearHe ? formatHebrewYearDisplay(yearHe) : (yearNum ? String(yearNum) : "");
+  const yrDisp = yearHe
+    ? formatHebrewYearDisplay(yearHe)
+    : yearNum
+      ? formatNumericHebrewYear(yearNum)
+      : "";
   if (!raw) return yrDisp ? `Year ${yrDisp}` : "";
 
   if (raw.includes('לב"מ של בני')) {

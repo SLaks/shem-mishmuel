@@ -465,7 +465,7 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "פני יהושע כ״א ע״ב:ו׳",
+      "display_ref_he": "פני יהושע על שבת כ״א ע״ב:ו׳",
       "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
       "sefaria_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
       "canonical_excerpt_he": "ולכאורה יש לתמוה כל טורח הנס זה למה דהא קי\"ל טומאה הותרה בציבור והיו יכולין להדליק בשמן טמא ובשלמא למ\"ד דחוייה בציבור ניחא הכא שפיר קצת משא\"כ למ\"ד הותרה בציבור דאפי' הדורי לא מהדרינן כדאיתא ביומא א\"כ קשה טובא.",
@@ -626,76 +626,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "angle_id": "ang-350015b1",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
-    },
-    {
-      "citation_id": "cit-iv-chanukah-5680-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 274,
-        "char_end": 289,
-        "exact_text": "ולא יונו איש את"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ויקרא כ״ה:י״ז",
-      "sefaria_ref": "Leviticus 25:17",
-      "sefaria_url": "https://www.sefaria.org/Leviticus_25.17",
-      "canonical_excerpt_he": "וְלֹ֤א תוֹנוּ֙ אִ֣ישׁ אֶת־עֲמִית֔וֹ וְיָרֵ֖אתָ מֵֽאֱלֹהֶ֑יךָ כִּ֛י אֲנִ֥י יְהֹוָ֖ה אֱלֹהֵיכֶֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-chanukah-5680-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4562,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.2181,
-            "topic_alignment": 0.2017,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5680-02-s04-03",
-          "sefaria_ref": "Ramban on Leviticus 25:14:1",
-          "display_he": "רמב\"ן על ויקרא כ״ה:י״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-16270e3b",
-      "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s04-03",
@@ -749,10 +685,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_25.14.1",
       "chain_children": [
         {
           "citation_id": "cit-iv-chanukah-5680-03-s01-01",
@@ -768,6 +704,70 @@
           449
         ]
       ]
+    },
+    {
+      "citation_id": "cit-iv-chanukah-5680-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 274,
+        "char_end": 289,
+        "exact_text": "ולא יונו איש את"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "ויקרא כ״ה:י״ז",
+      "sefaria_ref": "Leviticus 25:17",
+      "sefaria_url": "https://www.sefaria.org/Leviticus_25.17",
+      "canonical_excerpt_he": "וְלֹ֤א תוֹנוּ֙ אִ֣ישׁ אֶת־עֲמִית֔וֹ וְיָרֵ֖אתָ מֵֽאֱלֹהֶ֑יךָ כִּ֛י אֲנִ֥י יְהֹוָ֖ה אֱלֹהֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-chanukah-5680-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.4562,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.2181,
+            "topic_alignment": 0.2017,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_25.17",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-02-s04-03",
+          "sefaria_ref": "Ramban on Leviticus 25:14:1",
+          "display_he": "רמב\"ן על ויקרא כ״ה:י״ד:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-16270e3b",
+      "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s04-04",
@@ -814,10 +814,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_35.2",
       "quote_spans": [
         [
           113,
@@ -872,10 +872,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "quote_spans": [
         [
           46,
@@ -929,10 +929,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_26.28",
       "angle_id": "ang-999f8bbf",
       "angle_label_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
     },
@@ -1041,10 +1041,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.1",
       "quote_spans": [
         [
           70,
@@ -1159,10 +1159,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
       "angle_id": "ang-270bf9ef",
       "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     },
@@ -1211,10 +1211,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_84b.4",
       "quote_spans": [
         [
           57,
@@ -1241,7 +1241,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 19",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_19",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "והנה ענין טומאה דחוי' בציבור שמחמת חביבת הציבור סובל הקדושה גם את הטומאה שנדבק בהם, וע\"כ בש\"ס פסחים (פ\"ד.) פסח הבא בטומאה למ\"ד שפסח פסול לית בי' משום שבירת עצם משום דכתיב בו בכשר ולא בפסול האי נמי פסול הוא, הרי דאף דנתקבל מ\"מ עדיין מקרי פסול, וע\"כ אם הי' אז מדליקין שמן טמא מפני שטומאה דחוי' בציבור הי' נחשב שטומאה איננה בורחת מפני הקדושה אלא שנתקבל מחמת חביבת הציבור, הי' זה היפוך הניצוח שנצחו את היוונים, ע\"כ נעשה הנס שלא הוצרכו לדין טומאה דחוי' בציבור, וזה נשאר לדורות בימים ההם בזמן הזה בכל איש פרטי הבא לטהר הטומאה שעליו נדחה מפני הקדושה, כי תיכף כשבא לטהר שורה עליו קדושה עליונה והטומאה בורחת, וזה ענין שמדליקין הנרות על פתח ביתו מבחוץ להבריח את כחות החיצונים שמשכנם ברה\"ר עלמא דפרודא, והיינו טעמא דפתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה, ודורשי רשימות אמרו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המקומות מיישב השם משמואל מדוע הוצרכו לנס פך השמן הטהור אף שטומאה דחויה בציבור. במאמר תרע\"ד הוא מנמק על פי דין פסח הבא בטומאה שטומאה דחויה מותירה שם פסול ואינה מגרשת את הטומאה בפועל, ואילו כאן הוא מטעים מכוח דברי האבני נזר שיוון היא כנגד יעקב, אשר סגולתו המיוחדת היא לברר ולטהר את הגשמיות עצמה מן היסוד.",
@@ -1257,9 +1257,9 @@
         "blind_target_thesis_he": "ביאור דין טומאה דחויה בציבור שמוגדר כפסול הנסבל מחמת חביבות הציבור ועל כן שמן טמא היה סותר את ניצחון דחיית הטומאה והחושך"
       },
       "target_maamar_id": "chanukah-5674-02",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_19",
       "guiding_question_he": "איזה יסוד חדשני מוסיף ביאור מידת יעקב כאן על התירוץ ההלכתי שבמאמר תרע\"ד בדבר טומאה דחויה בציבור?"
     }
   ],

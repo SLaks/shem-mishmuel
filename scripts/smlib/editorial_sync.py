@@ -86,6 +86,8 @@ OPEN_INTRODUCER_STEMS: frozenset[str] = frozenset(
         'ת"ר',
         "אמר",
         "אמרו",
+        "אומר",
+        "אומרת",
         "מדרש",
         'מד"ר',
         'ז"ל',
@@ -151,6 +153,8 @@ CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
         "כתב",
         "אמר",
         "אמרו",
+        "אומר",
+        "אומרת",
         "מדרש",
         "גמרא",
         "זוהר",
@@ -527,7 +531,34 @@ def _is_intro_or_wrapper(raw_tok: str) -> bool:
     hit = strip_proclitic_prefix(clean, _CONTEXT_INTRO_STEMS)
     if hit is not None and hit[0] and len(hit[1]) >= 3:
         return True
-    if '"' in clean and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", clean):
+    _IN_QUOTE_CONTENT_ACRONYMS = {
+        'א"ע',
+        'הקב"ה',
+        'קוב"ה',
+        'קב"ה',
+        'הש"י',
+        'השי"ת',
+        'ע"ז',
+        'ג"ע',
+        'שפ"ד',
+        'י"ט',
+        'יו"ט',
+        'ר"ח',
+        'ב"נ',
+        'ב"ד',
+        'ת"ח',
+        'ע"ה',
+        'מ"ע',
+        'ל"ת',
+        'רמ"ח',
+        'שס"ה',
+    }
+    if (
+        '"' in clean
+        and clean not in _IN_QUOTE_CONTENT_ACRONYMS
+        and strip_proclitics(clean, max_strip=1, min_stem_len=3) not in _IN_QUOTE_CONTENT_ACRONYMS
+        and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", clean)
+    ):
         return True
     if (
         "'" in clean
