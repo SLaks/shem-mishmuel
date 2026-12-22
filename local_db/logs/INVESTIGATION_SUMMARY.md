@@ -1,6 +1,6 @@
 # Pipeline Failure & Investigation Log Summary
 
-Total unique logged items: `3042` (`red_flag_pause`: `6`, `retry_required`: `199`, `investigate`: `2213`, `info`: `624`)
+Total unique logged items: `3043` (`red_flag_pause`: `7`, `retry_required`: `199`, `investigate`: `2213`, `info`: `624`)
 
 ## Counts by Issue Category
 
@@ -15,8 +15,8 @@ Total unique logged items: `3042` (`red_flag_pause`: `6`, `retry_required`: `199
 | `unmatched_citation_cue` | `132` | Segment contains explicit source cue (כתיב/במדרש/בש"ס/etc.) with no resolved Sefaria citation. |
 | `blank_or_invalid_authored_field` | `45` | Authoring output had a blank, too-short, fallback-copy, or misaligned field. |
 | `canary_false_accept_rate_exceeded` | `36` | Logged pipeline anomaly. |
+| `red_flag_pause` | `7` | Stop-the-line pause triggered by systemic error cluster, high failure/rejection rate, or Canary decoy failure. |
 | `rejected_llm_quote` | `7` | Logged pipeline anomaly. |
-| `red_flag_pause` | `6` | Stop-the-line pause triggered by systemic error cluster, high failure/rejection rate, or Canary decoy failure. |
 | `fetch_failed` | `3` | Logged pipeline anomaly. |
 | `consonant_invariant_failed` | `1` | Logged pipeline anomaly. |
 | `detector_gap` | `1` | Logged pipeline anomaly. |
@@ -27,7 +27,6 @@ Total unique logged items: `3042` (`red_flag_pause`: `6`, `retry_required`: `199
 
 ## Sample Recent Items for Investigation
 
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5677-01:seg12 (מכילתא דרבי ישמעאל)`: Unavailable primary source (unres-cit-cue-vayechi-5677-01-s12-211): 'במדרש שהי' המצרי אומר לסוסו אתמול משכתיך לים להשקותך מים ולא היית נמשך והיום אתה משכני לים, מה השיב לו רמה בים כבודו של עולם אני רואה בים' (מכילתא דרבי ישמעאל).
 - **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5677-01:seg13 (רמב"ן על שמות)`: Unavailable primary source (unres-cit-cue-vayechi-5677-01-s13-212): 'הרמב"ן והא"ע שבאותו רגע שהי' המצרים טובעים בים, עדיין הי' ישראל עוברים בים ביבשה, ואותו הים הי' מים לזה ויבשה לזה, וזה הי' עיקר הקישוי שבקריעת י"ס' (רמב"ן על שמות).
 - **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5677-01:seg13 (מדרש (שמות רבה))`: Unavailable primary source (unres-cit-cue-vayechi-5677-01-s13-213): 'וכבמדרש שע"ז הי' עיקר הקטרוג מה נשתנו אלו מאלו, או שכולם ינצלו או שכולם יטבעו, ודוגמא' (מדרש (שמות רבה)).
 - **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5677-01:seg16 (תרגום)`: Unavailable primary source (unres-cit-cue-vayechi-5677-01-s16-216): 'ובתרגום דאוליד יעקב וזן יוסף לעלמין, ששניהם' (תרגום).
@@ -52,3 +51,4 @@ Total unique logged items: `3042` (`red_flag_pause`: `6`, `retry_required`: `199
 - **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5684-01:seg8 (תנא דבי אליהו)`: Unavailable primary source (unres-cit-cue-vayechi-5684-01-s08-298): 'ובתנד"א שהי' בכל י"ז שנים אלו במצרים כמו בעוה"ב' (תנא דבי אליהו).
 - **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayechi-5684-02:seg2 (מדרש רבה)`: Unavailable primary source (unres-cit-cue-vayechi-5684-02-s02-301): 'במדרש שהי' הדבר משולח עם כל מכה ומכה' (מדרש רבה).
 - **[RED_FLAG_PAUSE] `red_flag_pause`** on `post-merge`: 32 similar 'undischarged_tier1_obligation' error(s) matching 'Undischarged Tier <N> obligation: {'<str>': '<str>', '<str>': <N>, '<str>': <N>, '<str>': <N>, '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '', '<str>': [], '<str>': '', '<str>': False, '<str>': '<str>'}'
+- **[RED_FLAG_PAUSE] `red_flag_pause`** on `post-merge`: 5 similar 'undischarged_tier1_obligation' error(s) matching 'Undischarged Tier <N> obligation: {'<str>': '<str>', '<str>': <N>, '<str>': <N>, '<str>': <N>, '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': '<str>', '<str>': ['<str>', '<str>', '<str>'], '<str>': '', '<str>': False, '<str>': '<str>'}'
