@@ -408,6 +408,78 @@
       "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו"
     },
     {
+      "citation_id": "cit-cue-vayechi-5681-03-s02-285",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 28,
+        "char_end": 260,
+        "exact_text": "עבד משכיל ימשול בבן מביש וגו' עבד משכיל זה אליעזר ומהו השכלתו אמר כבר קללתו של אותו האיש בידו [שהי' מזרע כנען המקולל לעבדות שנא' ארור כנען עבד עבדים וגו'] שמא יבא כושי אחד או ברבר אחד וישתעבד בי מוטב לי להשתעבד בבית הזה ולא בבית אחר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ס׳:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 60:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
+      "canonical_excerpt_he": "כְּתִיב (משלי יז, ב): עֶבֶד מַשְׂכִּיל יִמְשֹׁל בְּבֵן מֵבִישׁ וּבְתוֹךְ אַחִים יַחֲלֹק נַחֲלָה, עֶבֶד מַשְׂכִּיל, זֶה אֱלִיעֶזֶר, וּמָה הַשְׂכָּלָתוֹ, אָמַר כְּבָר קִלְלָתוֹ שֶׁל אוֹתוֹ הָאִישׁ בְּיָדוֹ, שֶׁמָּא יָבוֹא כּוּשִׁי אֶחָד אוֹ בַּרְבַּר אֶחָד וְיִשְׁתַּעְבֵּד בִּי, מוּטָב לִי לְהִשְׁתַּעְבֵּד בַּבַּיִת הַזֶּה וְלֹא בְּבַיִת אַחֵר. יִמְשֹׁל בְּבֵן מֵבִישׁ, זֶה יִצְחָק, שֶׁבִּיֵּשׁ אֶת כָּל עוֹבְדֵי כּוֹכָבִים בְּשָׁעָה שֶׁנֶּעֱקַד עַל גַּבֵּי הַמִּזְבֵּחַ....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5681-03-s02-285",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8762,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8212,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayechi-5681-03-02",
+          "sefaria_ref": "Proverbs 17:2",
+          "display_he": "משלי י״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayechi-5681-03-06",
+          "sefaria_ref": "Genesis 9:25",
+          "display_he": "בראשית ט׳:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          22,
+          343
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
       "citation_id": "cit-vayechi-5681-03-02",
       "seg_index": 2,
       "source_anchor": {
@@ -457,7 +529,16 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-8c61d2f9",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5681-03-s02-285",
+          "sefaria_ref": "Bereshit Rabbah 60:2",
+          "display_he": "בראשית רבה ס׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayechi-5681-03-06",
@@ -509,7 +590,16 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ea679f83",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5681-03-s02-285",
+          "sefaria_ref": "Bereshit Rabbah 60:2",
+          "display_he": "בראשית רבה ס׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayechi-5681-03-07",
@@ -570,6 +660,55 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-72d85a7c",
       "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5681-03-s02-286",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 360,
+        "char_end": 426,
+        "exact_text": "ונתיישבו שזה שיוסף מרחקם הוא מחמת סיבת הגלות שמאחר שיוסף הוא המושל"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן",
+      "sefaria_ref": "External:רמב\"ן",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5681-03-s02-286",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayechi-5681-03-s02-286",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-mem-vayechi-5681-03-s02-01",

@@ -125,7 +125,31 @@
           "phrase_he": "אנא מספקא לכולי'",
           "gloss_he": "אני מספק ומעניק מן הברכה לכולם בשווה"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 18,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 155,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 172,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 189,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -136,7 +160,7 @@
         "k2"
       ],
       "source_raw": "נראה לפרש הנה ידוע שרצון הש\"י להשפיע כל הטובות והברכות, אך המניעה הוא מצד המקבלים שאינם מוכנים לקבל יותר מכפי הראוי להם, שלא ישיגו מזה גיאות או כדרך וישמן ישרון ויבעט וכמ\"ש עושר שמור לבעליו לרעתו, אך הגבול והגדר שיהי' כלי לקבל להברכה והשפעה הוא יראת אלקית כמובן שהירא את ה' באמת בלתי אפשר לו להתגאות ואין הירא בועט כבספרי פרשת ואתחנן, וע\"כ בראשונה ברך יעקב את יוסף כי הוא הי' ירא ה' כמו שאמר את האלקים אני ירא וזה שאמר יעקא\"ה יראו וגו' היינו עליכם להשתדל שתהי' יראי ה' באמת, ואז יהי' ברכה לכולכם, והנה ידוע שיוסף הוא שבת, וכמו שיוסף הי' המקור הברכה מחמת יראת ה' שבו כמו כן שבת הוא מקור הברכה שמיני' שיתא יומין מתברכין, משום יראה שבו כמ\"ש בזוה\"ק ובתיקוני זוהר, בראשית ירא שבת ושבת אותיות בשת, וזהו יראת ה' כאמרם ז\"ל ובעבור תהי' יראתו על פניכם זו הבושה ואפי' ע\"ה אימת שבת עליו, וממוצא הדבר נשמע שא\"א לקבל מברכות שבת רק לפי יראת שמים שיש בו באדם, ואם יש בו יראה יותר מקבל יותר, כי לרגלי היראה שבו נפתח לו שערי הברכה ועל שבת נאמר ברכת ה' היא תעשיר ולא יוסיף עצב עמה, דהוא מהאי טעמא דמחמת שהוא עם יראת ה' ע\"כ לא יוסיף עצב עמה, וכעין זה יש לפרש למה פרשה זו סתומה, דהנה פירוש הפשוט י\"ל כמו שאז\"ל למה ניתן ריוח בין פרשה לפרשה כדי להתבונן כו' יע\"ש ולכן מצד הגלות נסתם וא\"א להתבונן, אבל י\"ל על דרך הנ\"ל דהנה בגלות נאמר ידו פרש צר על כל מחמדי' ולכן צריכה להיות התוה\"ק מסותרה שלא יהי' להסט\"א יניקה ח\"ו ממנה דע\"י הגלות ושעבוד מלכיות יש מיעוט ביראת שמים כי המלכיות הם מתנגדים למלכות שמים כמבואר במהר\"ל בנר מצוה, וברב ז\"ל בסידור בתיקון חצות דאחר חורבן בהמ\"ק אינו נופל פחד על האדם מצד עצמו מפחד ה' ומהדר גאונו, ואחר שבגלות חסר יראת שמים לכך רזי החורה א\"א להיות בהתגלות, ולכך סתומה לפי שלא ניתנה רשות להתבונן ברזי התורה כ\"כ, ובזוה\"ק ריש ויקרא דבזמן שהי' בהמ\"ק קיים הי' רזי התורה נגלין לכל, משא\"כ בגלות, אך בשבת שהוא יראה לכך בו הוא הזמן להתבונן ברזי התורה וכמ\"ש וביום השבת יפתח, וכמו שאומרין בזמירות ונחזי ביקרי' ויחזי לן סתרי' וכו':",
-      "source_nikud": "נִרְאֶה לְפָרֵשׁ הִנֵּה יָדוּעַ שֶׁרְצוֹן הש\"י לְהַשְׁפִּיעַ כׇּל הַטּוֹבוֹת וְהַבְּרָכוֹת, אַךְ הַמְּנִיעָה הוּא מִצַּד הַמְקַבְּלִים שֶׁאֵינָם מוּכָנִים לְקַבֵּל יוֹתֵר מִכְּפִי הָרָאוּי לָהֶם, שֶׁלֹּא יַשִּׂיגוּ מִזֶּה גֵּיאוּת אוֹ כְּדֶרֶךְ וַיִּשְׁמַן יְשֻׁרוּן וַיִּבְעָט וכמ\"ש עוֹשֶׁר שָׁמוּר לִבְעָלָיו לְרָעָתוֹ, אַךְ הַגְּבוּל וְהַגָּדֵר שֶׁיִּהְיֶ' כְּלִי לְקַבֵּל לְהַבְּרָכָה וְהַשְׁפָּעָה הוּא יִרְאַת אֱלֹקִית כַּמּוּבָן שֶׁהַיָּרֵא אֶת ה' בֶּאֱמֶת בִּלְתִּי אֶפְשָׁר לוֹ לְהִתְגָּאוֹת וְאֵין הַיָּרֵא בּוֹעֵט כְּבַסִּפְרֵי פָּרָשַׁת וָאֶתְחַנַּן, וע\"כ בָּרִאשׁוֹנָה בֵּרַךְ יַעֲקֹב אֶת יוֹסֵף כִּי הוּא הָיָ' יָרֵא ה' כְּמוֹ שֶׁאָמַר אֶת הָאֱלֹקִים אֲנִי יָרֵא וְזֶה שֶׁאָמַר יעקא\"ה יִרְאוּ וגו' הַיְינוּ עֲלֵיכֶם לְהִשְׁתַּדֵּל שֶׁתִּהְיֶ' יִרְאֵי ה' בֶּאֱמֶת, וְאָז יִהְיֶ' בְּרָכָה לְכוּלְּכֶם, וְהִנֵּה יָדוּעַ שֶׁיּוֹסֵף הוּא שַׁבָּת, וּכְמוֹ שֶׁיּוֹסֵף הָיָ' הַמָּקוֹר הַבְּרָכָה מֵחֲמַת יִרְאַת ה' שֶׁבּוֹ כְּמוֹ כֵן שַׁבָּת הוּא מְקוֹר הַבְּרָכָה שֶׁמִּינֵי' שִׁיתָּא יוֹמִין מִתְבָּרְכִין, מִשּׁוּם יִרְאָה שֶׁבּוֹ כמ\"ש בזוה\"ק וּבְתִיקּוּנֵי זוֹהַר, בְּרֵאשִׁית יָרֵא שַׁבָּת וְשַׁבָּת אוֹתִיּוֹת בֹּשֶׁת, וְזֶהוּ יִרְאַת ה' כְּאׇמְרָם ז\"ל וּבַעֲבוּר תִּהְיֶ' יִרְאָתוֹ עַל פְּנֵיכֶם זוֹ הַבּוּשָׁה וַאֲפִי' ע\"ה אֵימַת שַׁבָּת עָלָיו, וּמִמּוֹצָא הַדָּבָר נִשְׁמַע שא\"א לְקַבֵּל מִבִּרְכוֹת שַׁבָּת רַק לְפִי יִרְאַת שָׁמַיִם שֶׁיֵּשׁ בּוֹ בָּאָדָם, וְאִם יֵשׁ בּוֹ יִרְאָה יוֹתֵר מְקַבֵּל יוֹתֵר, כִּי לְרַגְלֵי הַיִּרְאָה שֶׁבּוֹ נִפְתַּח לוֹ שַׁעֲרֵי הַבְּרָכָה וְעַל שַׁבָּת נֶאֱמַר בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ, דְּהוּא מֵהַאי טַעְמָא דְּמֵחֲמַת שֶׁהוּא עַם יִרְאַת ה' ע\"כ לֹא יוֹסִיף עֶצֶב עִמָּהּ, וּכְעֵין זֶה יֵשׁ לְפָרֵשׁ לָמָּה פָּרָשָׁה זוֹ סְתוּמָה, דְּהִנֵּה פֵּירוּשׁ הַפָּשׁוּט י\"ל כְּמוֹ שאז\"ל לָמָּה נִיתַּן רִיוַּח בֵּין פָּרָשָׁה לְפָרָשָׁה כְּדֵי לְהִתְבּוֹנֵן כו' יע\"ש וְלָכֵן מִצַּד הַגָּלוּת נִסְתַּם וא\"א לְהִתְבּוֹנֵן, אֲבָל י\"ל עַל דֶּרֶךְ הנ\"ל דְּהִנֵּה בַּגָּלוּת נֶאֱמַר יָדוֹ פָּרַשׂ צָר עַל כׇּל מַחֲמַדֶּי' וְלָכֵן צְרִיכָה לִהְיוֹת התוה\"ק מְסוּתָּרָהּ שֶׁלֹּא יִהְיֶ' להסט\"א יְנִיקָה ח\"ו מִמֶּנָּה דע\"י הַגָּלוּת וְשִׁעְבּוּד מַלְכֻיוֹת יֵשׁ מִיעוּט בְּיִרְאַת שָׁמַיִם כִּי הַמַּלְכֻיוֹת הֵם מִתְנַגְּדִים לְמַלְכוּת שָׁמַיִם כַּמְבוֹאָר במהר\"ל בְּנֵר מִצְוָה, וּבְרַב ז\"ל בְּסִידּוּר בְּתִיקּוּן חֲצוֹת דְּאַחַר חוּרְבַּן בהמ\"ק אֵינוֹ נוֹפֵל פַּחַד עַל הָאָדָם מִצַּד עַצְמוֹ מִפַּחַד ה' וּמֵהֲדַר גְּאוֹנוֹ, וְאַחַר שֶׁבַּגָּלוּת חָסֵר יִרְאַת שָׁמַיִם לְכָךְ רָזֵי הַחְוָרָה א\"א לִהְיוֹת בְּהִתְגַּלּוּת, וּלְכָךְ סְתוּמָה לְפִי שֶׁלֹּא נִיתְּנָה רְשׁוּת לְהִתְבּוֹנֵן בְּרָזֵי הַתּוֹרָה כ\"כ, ובזוה\"ק רֵישׁ וַיִּקְרָא דְּבִזְמַן שֶׁהָיָ' בהמ\"ק קַיָּים הָיָ' רָזֵי הַתּוֹרָה נִגְלִין לַכֹּל, משא\"כ בַּגָּלוּת, אַךְ בְּשַׁבָּת שֶׁהוּא יִרְאֶה לְכָךְ בּוֹ הוּא הַזְּמַן לְהִתְבּוֹנֵן בְּרָזֵי הַתּוֹרָה וכמ\"ש וּבְיוֹם הַשַּׁבָּת יִפָּתֵחַ, וּכְמוֹ שֶׁאוֹמְרִין בִּזְמִירוֹת וְנֶחֱזֵי בִּיקָרֵי' וִיחַזֵּי לָן סְתָרֶי' וכו':",
+      "source_nikud": "נִרְאֶה לְפָרֵשׁ הִנֵּה יָדוּעַ שֶׁרְצוֹן הש\"י לְהַשְׁפִּיעַ כׇּל הַטּוֹבוֹת וְהַבְּרָכוֹת, אַךְ הַמְּנִיעָה הוּא מִצַּד הַמְקַבְּלִים שֶׁאֵינָם מוּכָנִים לְקַבֵּל יוֹתֵר מִכְּפִי הָרָאוּי לָהֶם, שֶׁלֹּא יַשִּׂיגוּ מִזֶּה גֵּיאוּת אוֹ כְּדֶרֶךְ וַיִּשְׁמַן יְשֻׁרוּן וַיִּבְעָט וכמ\"ש עוֹשֶׁר שָׁמוּר לִבְעָלָיו לְרָעָתוֹ, אַךְ הַגְּבוּל וְהַגָּדֵר שֶׁיִּהְיֶ' כְּלִי לְקַבֵּל לְהַבְּרָכָה וְהַשְׁפָּעָה הוּא יִרְאַת אֱלֹקִית כַּמּוּבָן שֶׁהַיָּרֵא אֶת ה' בֶּאֱמֶת בִּלְתִּי אֶפְשָׁר לוֹ לְהִתְגָּאוֹת וְאֵין הַיָּרֵא בּוֹעֵט כְּבַסִּפְרֵי פָּרָשַׁת וָאֶתְחַנַּן, וע\"כ בָּרִאשׁוֹנָה בֵּרַךְ יַעֲקֹב אֶת יוֹסֵף כִּי הוּא הָיָ' יָרֵא ה' כְּמוֹ שֶׁאָמַר אֶת הָאֱלֹקִים אֲנִי יָרֵא וְזֶה שֶׁאָמַר יעקא\"ה יְראוּ וגו' הַיְינוּ עֲלֵיכֶם לְהִשְׁתַּדֵּל שֶׁתִּהְיֶ' יִרְאֵי ה' בֶּאֱמֶת, וְאָז יִהְיֶ' בְּרָכָה לְכוּלְּכֶם, וְהִנֵּה יָדוּעַ שֶׁיּוֹסֵף הוּא שַׁבָּת, וּכְמוֹ שֶׁיּוֹסֵף הָיָ' הַמָּקוֹר הַבְּרָכָה מֵחֲמַת יִרְאַת ה' שֶׁבּוֹ כְּמוֹ כֵן שַׁבָּת הוּא מְקוֹר הַבְּרָכָה שֶׁמִּינֵי' שִׁיתָּא יוֹמִין מִתְבָּרְכִין, מִשּׁוּם יִרְאָה שֶׁבּוֹ כמ\"ש בזוה\"ק וּבְתִיקּוּנֵי זוֹהַר, בְּרֵאשִׁית יָרֵא שַׁבָּת וְשַׁבָּת אוֹתִיּוֹת בֹּשֶׁת, וְזֶהוּ יִרְאַת ה' כְּאׇמְרָם ז\"ל וּבַעֲבוּר תִּהְיֶ' יִרְאָתוֹ עַל פְּנֵיכֶם זוֹ הַבּוּשָׁה וַאֲפִי' ע\"ה אֵימַת שַׁבָּת עָלָיו, וּמִמּוֹצָא הַדָּבָר נִשְׁמַע שא\"א לְקַבֵּל מִבִּרְכוֹת שַׁבָּת רַק לְפִי יִרְאַת שָׁמַיִם שֶׁיֵּשׁ בּוֹ בָּאָדָם, וְאִם יֵשׁ בּוֹ יִרְאָה יוֹתֵר מְקַבֵּל יוֹתֵר, כִּי לְרַגְלֵי הַיִּרְאָה שֶׁבּוֹ נִפְתַּח לוֹ שַׁעֲרֵי הַבְּרָכָה וְעַל שַׁבָּת נֶאֱמַר בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ, דְּהוּא מֵהַאי טַעְמָא דְּמֵחֲמַת שֶׁהוּא עַם יִרְאַת ה' ע\"כ לֹא יוֹסִיף עֶצֶב עִמָּהּ, וּכְעֵין זֶה יֵשׁ לְפָרֵשׁ לָמָּה פָּרָשָׁה זוֹ סְתוּמָה, דְּהִנֵּה פֵּירוּשׁ הַפָּשׁוּט י\"ל כְּמוֹ שאז\"ל לָמָּה נִיתַּן רִיוַּח בֵּין פָּרָשָׁה לְפָרָשָׁה כְּדֵי לְהִתְבּוֹנֵן כו' יע\"ש וְלָכֵן מִצַּד הַגָּלוּת נִסְתַּם וא\"א לְהִתְבּוֹנֵן, אֲבָל י\"ל עַל דֶּרֶךְ הנ\"ל דְּהִנֵּה בַּגָּלוּת נֶאֱמַר יָדוֹ פָּרַשׂ צָר עַל כׇּל מַחֲמַדֶּי' וְלָכֵן צְרִיכָה לִהְיוֹת התוה\"ק מְסוּתָּרָהּ שֶׁלֹּא יִהְיֶ' להסט\"א יְנִיקָה ח\"ו מִמֶּנָּה דע\"י הַגָּלוּת וְשִׁעְבּוּד מַלְכֻיוֹת יֵשׁ מִיעוּט בְּיִרְאַת שָׁמַיִם כִּי הַמַּלְכֻיוֹת הֵם מִתְנַגְּדִים לְמַלְכוּת שָׁמַיִם כַּמְבוֹאָר במהר\"ל בְּנֵר מִצְוָה, וּבְרַב ז\"ל בְּסִידּוּר בְּתִיקּוּן חֲצוֹת דְּאַחַר חוּרְבַּן בהמ\"ק אֵינוֹ נוֹפֵל פַּחַד עַל הָאָדָם מִצַּד עַצְמוֹ מִפַּחַד ה' וּמֵהֲדַר גְּאוֹנוֹ, וְאַחַר שֶׁבַּגָּלוּת חָסֵר יִרְאַת שָׁמַיִם לְכָךְ רָזֵי הַחְוָרָה א\"א לִהְיוֹת בְּהִתְגַּלּוּת, וּלְכָךְ סְתוּמָה לְפִי שֶׁלֹּא נִיתְּנָה רְשׁוּת לְהִתְבּוֹנֵן בְּרָזֵי הַתּוֹרָה כ\"כ, ובזוה\"ק רֵישׁ וַיִּקְרָא דְּבִזְמַן שֶׁהָיָ' בהמ\"ק קַיָּים הָיָ' רָזֵי הַתּוֹרָה נִגְלִין לַכֹּל, משא\"כ בַּגָּלוּת, אַךְ בְּשַׁבָּת שֶׁהוּא יִרְאֶה לְכָךְ בּוֹ הוּא הַזְּמַן לְהִתְבּוֹנֵן בְּרָזֵי הַתּוֹרָה וכמ\"ש וּבְיוֹם הַשַּׁבָּת יִפָּתֵחַ, וּכְמוֹ שֶׁאוֹמְרִין בִּזְמִירוֹת וְנֶחֱזֵי בִּיקָרֵי' וִיחַזֵּי לָן סְתָרֶי' וכו':",
       "rashei_tevos": [
         {
           "char_start": 25,
@@ -390,6 +414,16 @@
             "text": "."
           },
           {
+            "raw_pos": 660,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 686,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 715,
             "replace_len": 0,
             "text": "”"
@@ -403,6 +437,16 @@
             "raw_pos": 1020,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 1745,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1760,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -422,12 +466,73 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5671-01-01",
+      "citation_id": "cit-iv-vayechi-5671-01-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 44,
-        "char_end": 140,
-        "exact_text": "את יוסף יצא ופניו מצהילות והשבטים אומרים דין כל עמא עם קיימא בשביל שהוא מלך עם מן דקיימין קיימין"
+        "char_start": 155,
+        "char_end": 172,
+        "exact_text": "יראו את ה' קדושיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים ל״ד:י׳",
+      "sefaria_ref": "Psalms 34:10",
+      "sefaria_url": "https://www.sefaria.org/Psalms_34.10",
+      "canonical_excerpt_he": "יְר֣אוּ אֶת־יְהֹוָ֣ה קְדֹשָׁ֑יו כִּי־אֵ֥ין מַ֝חְס֗וֹר לִירֵאָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayechi-5671-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7597,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5671-01-s02-001",
+          "sefaria_ref": "Bereshit Rabbah 97:1",
+          "display_he": "בראשית רבה צ״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5671-01-s02-001",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 14,
+        "char_end": 189,
+        "exact_text": "אמר ר' עזרי' בשעה שבירך יעק\"א את יוסף יצא ופניו מצהילות והשבטים אומרים דין כל עמא עם קיימא בשביל שהוא מלך עם מן דקיימין קיימין אמר להם יעק\"א יראו את ה' קדושיו אנא מספקא לכולי'"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -445,39 +550,40 @@
       "verification": {
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5671-01-01",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5671-01-s02-001",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8277,
+          "composite_score": 0.9013,
           "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9462,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.8962,
+            "relevance": 0.8998,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5671-01-s02-01",
+          "sefaria_ref": "Psalms 34:10",
+          "display_he": "תהלים ל״ד:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "quote_spans": [
-        [
-          99,
-          251
-        ]
-      ]
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vayechi-5671-01-02",
@@ -653,6 +759,139 @@
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
+      "citation_id": "cit-cue-vayechi-5671-01-s03-003",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 660,
+        "char_end": 686,
+        "exact_text": "בראשית ירא שבת ושבת אותיות"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תיקוני זוהר קמ״ה:ה׳",
+      "sefaria_ref": "Tikkunei Zohar 145:5",
+      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_145.5",
+      "canonical_excerpt_he": "וְכֹלָּא אִתְרְמִיז בְּהַאי תֵּיבָה יִרְאָ\"ה בְּרִי\"ת שַׁבָּ\"ת, כְּגַוְונָא דָא יִרְאַ\"ת בְּרֵאשִׁי\"ת, בְּרִי\"ת בְּרֵאשִׁי\"ת, שַׁבָּ\"ת בְּרֵאשִׁי\"ת, וְהַאי נְקוּדָה אִיהִי רֵאשִׁית, יהו\"ה קָנָנִי רֵאשִׁית דַּרְכּוֹ (משלי א כב), כְּגַוְונָא דָא בְּרֵאשִׁית, כֹּלָּא אִיהִי נְקוּדָה חֲדָא, אִיהִי רֵאשִׁית, וְאִיהִי אוֹת בְּרִית, וְאִיהִי אוֹת שַׁבָּת, וְאִיהִי יִרְאַת יהו\"ה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5671-01-s03-003",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5667,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.442,
+            "relevance": 0.8072,
+            "topic_alignment": 0.2931,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5671-01-s03-002",
+          "sefaria_ref": "Zohar, Pinchas 123:9",
+          "display_he": "זוהר הקדוש, פנחס קכ״ג:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tikkunei Zohar - Vocalized",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5671-01-s03-002",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 660,
+        "char_end": 690,
+        "exact_text": "בראשית ירא שבת ושבת אותיות בשת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, פנחס קכ״ג:ט׳",
+      "sefaria_ref": "Zohar, Pinchas 123:9",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Pinchas_123.9",
+      "canonical_excerpt_he": "אִיהִי פִּקּוּדָא תִּנְיָנָא מִסִּטְרָא דִּגְבוּרָה, יִרְאָה בְּחוּשְׁבָּן. וּרְמִיזָא בְּמִלַּת בְּרֵאשִׁית, יָרֵא בֹּשֶׁת. וְאוֹקְמוּהָ, מַאן דְּלֵית לֵיהּ בֹּשֶׁת פָּנִים, וַדַּאי דְּלָא עָמְדוּ אֲבָהֲתוֹי עַל טוּרָא דְּסִינַי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5671-01-s03-002",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7041,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5355,
+            "relevance": 0.8057,
+            "topic_alignment": 0.6577,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 1608,
+          "char_end": 1684,
+          "exact_text": "ובזוה\"ק ריש ויקרא דבזמן שהי' בהמ\"ק קיים הי' רזי התורה נגלין לכל, משא\"כ בגלות"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-vayechi-5671-01-s03-003",
+          "sefaria_ref": "Tikkunei Zohar 145:5",
+          "display_he": "תיקוני זוהר קמ״ה:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          97,
+          115
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
       "citation_id": "cit-mem-vayechi-5671-01-s03-02",
       "seg_index": 3,
       "source_anchor": {
@@ -770,6 +1009,119 @@
       ],
       "angle_id": "ang-39106b57",
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5671-01-s03-004",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1381,
+        "char_end": 1396,
+        "exact_text": "במהר\"ל בנר מצוה"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה, חלק ב׳ כ״ב",
+      "sefaria_ref": "Ner Mitzvah, Volume II 22",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_22",
+      "canonical_excerpt_he": "והשתא גם כן לא קשיא דברי רב אלפס אהדדי; דהא רב אלפס גרס בגמרא 'מהו דתימא נגזור פסול פתילות אטו פסול שמנים, קא משמע לן'. אם כן הוא מפרש כדברי רש\"י ז\"ל, כמו שכתב הרא\"ש ז\"ל. ואילו בתשובותיו (סימן טז) כתב לאסור נר של שעוה, כמו שכתב הר\"ן ז\"ל בשמו, וכן הרמב\"ן ז\"ל בתשובה שלו כתב לאסור. אלא כמו שאמרנו, שהגמרא קאי על המשנה, והמשנה לא איירי בנר של מצוה, רק במה שמותר להדליק בו. אבל דברי רב אלפס בתשובות שלו קאי על נר של שבת שעושה למצוה. ובמקום אחר הארכנו בזה, בענין הדלקת נר של שבת, שלא יהיה באבוקה של שעוה, ולא בשל חלב.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_22",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vayechi-5671-01-s03-004",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.931,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          324,
+          344
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5671-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1745,
+        "char_end": 1760,
+        "exact_text": "וביום השבת יפתח"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל מ״ו:א׳",
+      "sefaria_ref": "Ezekiel 46:1",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_46.1",
+      "canonical_excerpt_he": "כֹּה־אָמַר֮ אֲדֹנָ֣י יֱהֹוִה֒ שַׁ֜עַר הֶחָצֵ֤ר הַפְּנִימִית֙ הַפֹּנֶ֣ה קָדִ֔ים יִהְיֶ֣ה סָג֔וּר שֵׁ֖שֶׁת יְמֵ֣י הַֽמַּעֲשֶׂ֑ה וּבְי֤וֹם הַשַּׁבָּת֙ יִפָּתֵ֔חַ וּבְי֥וֹם הַחֹ֖דֶשׁ יִפָּתֵֽחַ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5671-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          126,
+          158
+        ]
+      ]
     }
   ],
   "parallels": [],

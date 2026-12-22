@@ -109,6 +109,16 @@
             "raw_pos": 71,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 80,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 97,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       }
@@ -755,20 +765,20 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
-      "citation_id": "cit-vayechi-5678-02-04",
-      "seg_index": 2,
+      "citation_id": "cit-cue-vayechi-5678-02-s01-250",
+      "seg_index": 1,
       "source_anchor": {
-        "char_start": 341,
-        "char_end": 368,
-        "exact_text": "מלך כהמן וישראל עושין תשובה"
+        "char_start": 80,
+        "char_end": 97,
+        "exact_text": "ביקש לגלות את הקץ"
       },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "סנהדרין צ״ז ע״ב",
-      "sefaria_ref": "Sanhedrin 97b:14",
-      "sefaria_url": "https://www.sefaria.org/Sanhedrin_97b.14",
-      "canonical_excerpt_he": "אָמַר רַב: כָּלוּ כׇּל הַקִּיצִּין, וְאֵין הַדָּבָר תָּלוּי אֶלָּא בִּתְשׁוּבָה וּמַעֲשִׂים טוֹבִים. וּשְׁמוּאֵל אָמַר: דַּיּוֹ לָאָבֵל שֶׁיַּעֲמוֹד בְּאֶבְלוֹ. כְּתַנָּאֵי: רַבִּי אֱלִיעֶזֶר אוֹמֵר: אִם יִשְׂרָאֵל עוֹשִׂין תְּשׁוּבָה – נִגְאָלִין, וְאִם לָאו – אֵין נִגְאָלִין. אָמַר לוֹ רַבִּי יְהוֹשֻׁעַ: אִם אֵין עוֹשִׂין תְּשׁוּבָה אֵין נִגְאָלִין? אֶלָּא",
+      "display_ref_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
+      "sefaria_ref": "Rashi on Genesis 47:28:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "canonical_excerpt_he": "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שֶׁכֵּיוָן שֶׁנִּפְטַר יַעֲקֹב אָבִינוּ נִסְתְּמוּ עֵינֵיהֶם וְלִבָּם שֶׁל יִשְׂרָאֵל מִצָּרַת הַשִּׁעְבּוּד, שֶׁהִתְחִילוּ לְשַׁעְבְּדָם; דָּבָר אַחֵר: שֶׁבִּקֵּשׁ לְגַלּוֹת אֶת הַקֵּץ לְבָנָיו, וְנִסְתַּם מִמֶּנּוּ. בִּבְ\"רַ:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -777,16 +787,16 @@
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5678-02-04",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5678-02-s01-250",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9216,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.8898,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
+            "lexical_fidelity": 0.825,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -801,16 +811,76 @@
       },
       "quote_spans": [
         [
-          204,
-          234
+          201,
+          233
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5678-02-s02-251",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 270,
+        "char_end": 368,
+        "exact_text": "איפלגו תנאי אם הגאולה יהי' ע\"י תשובה או לא, ור\"א אמר הקב\"ה מעמיד עליהם מלך כהמן וישראל עושין תשובה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סנהדרין צ״ז ע״ב",
+      "sefaria_ref": "Sanhedrin 97b:14",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_97b.14",
+      "canonical_excerpt_he": "אָמַר רַב: כָּלוּ כׇּל הַקִּיצִּין, וְאֵין הַדָּבָר תָּלוּי אֶלָּא בִּתְשׁוּבָה וּמַעֲשִׂים טוֹבִים. וּשְׁמוּאֵל אָמַר: דַּיּוֹ לָאָבֵל שֶׁיַּעֲמוֹד בְּאֶבְלוֹ. כְּתַנָּאֵי: רַבִּי אֱלִיעֶזֶר אוֹמֵר: אִם יִשְׂרָאֵל עוֹשִׂין תְּשׁוּבָה – נִגְאָלִין, וְאִם לָאו – אֵין נִגְאָלִין. אָמַר לוֹ רַבִּי יְהוֹשֻׁעַ: אִם אֵין עוֹשִׂין תְּשׁוּבָה אֵין נִגְאָלִין? אֶלָּא הַקָּדוֹשׁ בָּרוּךְ הוּא מַעֲמִיד לָהֶן מֶלֶךְ שֶׁגְּזֵרוֹתָיו קָשׁוֹת כְּהָמָן, וְיִשְׂרָאֵל עוֹשִׂין תְּשׁוּבָה וּמַחְזִירָן לְמוּטָב.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5678-02-s02-251",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6574,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.597,
+            "relevance": 0.9,
+            "topic_alignment": 0.7057,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "quote_spans": [
+        [
+          174,
+          198
+        ],
+        [
+          361,
+          474
         ]
       ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-a6518c1d",
-      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-vayechi-5678-02-03",
@@ -1060,6 +1130,55 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c3615977",
       "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5678-02-s03-252",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 49,
+        "char_end": 62,
+        "exact_text": "הזוה\"ק ח\"ג (ו"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש ח\"ג ו.",
+      "sefaria_ref": "External:זוהר הקדוש ח\"ג ו.",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5678-02-s03-252",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayechi-5678-02-s03-252",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-vayechi-5678-02-16",
@@ -1455,6 +1574,55 @@
       "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים"
     },
     {
+      "citation_id": "cit-cue-vayechi-5678-02-s04-253",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1456,
+        "char_end": 1477,
+        "exact_text": "רש\"י שמואל א' כ\"ח ט\"ו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י שמואל א כח:טו",
+      "sefaria_ref": "External:רש\"י שמואל א כח:טו",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5678-02-s04-253",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayechi-5678-02-s04-253",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-vayechi-5678-02-10",
       "seg_index": 5,
       "source_anchor": {
@@ -1576,74 +1744,12 @@
       "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה"
     },
     {
-      "citation_id": "cit-vayechi-5678-02-18",
+      "citation_id": "cit-cue-vayechi-5678-02-s05-254",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 420,
+        "char_start": 414,
         "char_end": 446,
-        "exact_text": "למשיח אימת אתי מר א\"ל היום"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על סנהדרין צ״ח ע״א:י״ז:א׳",
-      "sefaria_ref": "Rashi on Sanhedrin 98a:17:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Sanhedrin_98a.17.1",
-      "canonical_excerpt_he": "אמר ליה - ר' יהושע למשיח לאימת אתי מר אמר ליה היום:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5678-02-18",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5866,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.87,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayechi-5678-02-11",
-          "sefaria_ref": "Sanhedrin 98a:17",
-          "display_he": "סנהדרין צ״ח ע״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Sanhedrin_98a.17.1"
-    },
-    {
-      "citation_id": "cit-vayechi-5678-02-11",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 431,
-        "char_end": 446,
-        "exact_text": "אתי מר א\"ל היום"
+        "exact_text": "דשאיל למשיח אימת אתי מר א\"ל היום"
       },
       "category": "bavli",
       "citation_mode": "paraphrase",
@@ -1651,7 +1757,7 @@
       "display_ref_he": "סנהדרין צ״ח ע״א",
       "sefaria_ref": "Sanhedrin 98a:17",
       "sefaria_url": "https://www.sefaria.org/Sanhedrin_98a.17",
-      "canonical_excerpt_he": "אֲזַל לְגַבֵּיהּ. אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ רַבִּי וּמוֹרִי! אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ בַּר לֵיוַאי. אֲמַר לֵיהּ: לְאֵימַת אָתֵי מָר? אֲמַר לֵיהּ: הַיּוֹם. אֲתָא לְגַבֵּי אֵלִיָּהוּ. אֲמַר לֵיהּ: מַאי אֲמַר לָךְ? אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ בַּר לֵיוַאי. אֲמַר לֵיהּ: אַבְטְחָךְ לָךְ וְלַאֲבוּךְ לְעָלְמָא דְּאָתֵי. אֲמַר לֵיהּ: שַׁקּוֹרֵי קָא שַׁקַּר",
+      "canonical_excerpt_he": "אֲזַל לְגַבֵּיהּ. אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ רַבִּי וּמוֹרִי! אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ בַּר לֵיוַאי. אֲמַר לֵיהּ: לְאֵימַת אָתֵי מָר? אֲמַר לֵיהּ: הַיּוֹם. אֲתָא לְגַבֵּי אֵלִיָּהוּ. אֲמַר לֵיהּ: מַאי אֲמַר לָךְ? אֲמַר לֵיהּ: שָׁלוֹם עָלֶיךָ בַּר לֵיוַאי. אֲמַר לֵיהּ: אַבְטְחָךְ לָךְ וְלַאֲבוּךְ לְעָלְמָא דְּאָתֵי. אֲמַר לֵיהּ: שַׁקּוֹרֵי קָא שַׁקַּר בִּי, דַּאֲמַר לִי ״הַיּוֹם אָתֵינָא״ וְלָא אֲתָא. אֲמַר לֵיהּ: הָכִי אָמַר לָךְ: ״הַיּוֹם אִם בְּקֹלוֹ תִשְׁמָעוּ״.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1661,17 +1767,17 @@
       "verification": {
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5678-02-11",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5678-02-s05-254",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7586,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6489,
+            "relevance": 0.7248,
+            "topic_alignment": 0.7461,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1679,30 +1785,19 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5678-02-18",
-          "sefaria_ref": "Rashi on Sanhedrin 98a:17:1",
-          "display_he": "רש\"י על סנהדרין צ״ח ע״א:י״ז:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          129,
-          160
-        ]
-      ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-ab045731",
-      "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה"
+      "quote_spans": [
+        [
+          120,
+          160
+        ]
+      ]
     }
   ],
   "parallels": [

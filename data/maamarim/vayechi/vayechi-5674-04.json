@@ -522,6 +522,55 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
+      "citation_id": "cit-cue-vayechi-5674-04-s01-124",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1321,
+        "char_end": 1338,
+        "exact_text": "כברש\"י חולין (ק\"כ"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על חולין קכ ע\"א",
+      "sefaria_ref": "External:רש\"י על חולין קכ ע\"א",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5674-04-s01-124",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayechi-5674-04-s01-124",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-vayechi-5674-04-06",
       "seg_index": 2,
       "source_anchor": {

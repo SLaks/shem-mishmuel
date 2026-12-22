@@ -141,16 +141,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 29,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 68,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 602,
             "replace_len": 0,
             "text": "”"
@@ -218,7 +208,7 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
     },
     {
-      "citation_id": "cit-vayechi-5671-05-04",
+      "citation_id": "cit-cue-vayechi-5671-05-s01-015",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 24,
@@ -226,12 +216,12 @@
         "exact_text": "סימן מסר להם כל גואל שיבוא ויאמר גאולה כפולה"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
       "display_ref_he": "פרקי דרבי אליעזר מ״ח:י״ז",
       "sefaria_ref": "Pirkei DeRabbi Eliezer 48:17",
       "sefaria_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_48.17",
-      "canonical_excerpt_he": "...פָּקַדְתִּי״. צָדִ״י צָדִ״י – בּוֹ עָתִיד הַקָּדוֹשׁ בָּרוּךְ הוּא לִגְאֹל אֶת יִשְׂרָאֵל מִשִּׁעְבּוּד אַרְבַּע מַלְכֻיּוֹת וְלֹאמַר לָהֶם: ״צֶמַח צִמַּחְתִּי לָכֶם״, שֶׁנֶּאֱמַר: ״וְאָמַרְתָּ אֵלָיו כֹּה אָמַר ה' צְבָאוֹת לֵאמֹר הִנֵּה אִישׁ צֶמַח שְׁמוֹ וּמִתַּחְתָּיו יִצְמָח״. וְכֻלָּם לֹא נִמְסְרוּ אֶלָּא לְאַבְרָהָם אָבִינוּ, וְאַבְרָהָם מְסָרָן לְיִצְחָק, וְיִצְחָק מְסָרָן לְיַעֲקֹב, וְיַעֲקֹב מָסַר סוֹד הַגְּאֻלָּה לְיוֹסֵף, שֶׁנֶּאֱמַר: ״וֵאלֹהִים פָּקֹד יִפְקֹד אֶתְכֶם״. וְיוֹסֵף בְּנוֹ מָסַר סוֹד הַגְּאֻלָּה לְאֶחָיו וְאָמַר לָהֶם:...",
+      "canonical_excerpt_he": "...לְסֶרַח בִּתּוֹ. וּכְשֶׁבָּאוּ מֹשֶׁה וְאַהֲרֹן אֵצֶל זִקְנֵי יִשְׂרָאֵל וְעָשׂוּ הָאוֹתוֹת לְעֵינֵיהֶם, הָלְכוּ אֵצֶל סֶרַח בַּת אָשֵׁר. אָמְרוּ לָהּ: בָּא אָדָם אֶחָד אֶצְלֵנוּ וְעָשָׂה אוֹתוֹת לְעֵינֵינוּ כָּךְ וְכָךְ. אָמְרָה לָהֶם: אֵין בָּאוֹתוֹת הָאֵלּוּ מַמָּשׁ. אָמְרוּ לָהּ: וַהֲרֵי אָמַר ״פָּקֹד יִפְקֹד אֱלֹהִים אֶתְכֶם״. אָמְרָה לָהֶם: הוּא הָאִישׁ הֶעָתִיד לִגְאֹל אֶת יִשְׂרָאֵל מִמִּצְרַיִם, שֶׁכֵּן שָׁמַעְתִּי מֵאַבָּא פֵּ״ה וּפֵּ״ה – ״פָּקֹד פָּקַדְתִּי״. מִיָּד הֶאֱמִינוּ הָעָם בֵּאלֹהֵיהֶם וּבִשְׁלוּחוֹ, שֶׁנֶּאֱמַר:...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -239,22 +229,22 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5671-05-04",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5671-05-s01-015",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6565,
+          "composite_score": 0.7549,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4643,
-            "relevance": 0.6748,
+            "lexical_fidelity": 0.5979,
+            "relevance": 0.9,
             "topic_alignment": 0.7567,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -262,10 +252,73 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
+      "extra_anchors": [
+        {
+          "char_start": 517,
+          "char_end": 575,
+          "exact_text": "בפדר\"א דאותיות מנצפ\"ך הכפולות מורה על גאולתן של ישראל יע\"ש",
+          "excerpt_he": "רַבִּי אֱלִיעֶזֶר אוֹמֵר: חֲמִשָּׁה אוֹתִיּוֹת שֶׁנִּכְפְּלוּ בְּכָל הָאוֹתִיּוֹת שֶׁבַּתּוֹרָה כֻּלָּם לְסוֹד גְּאֻלּוֹת. כָּ״ף כָּ״ף – אַבְרָהָם אָבִינוּ נִגְאַל מֵאוּר כַּשְׂדִּים, שֶׁנֶּאֱמַר: ״לֶךְ לְךָ מֵאַרְצְךָ״. מֵ״ם מֵ״ם – נִגְאַל בּוֹ יִצְחָק אָבִינוּ מִיַּד פְּלִשְׁתִּים, שֶׁנֶּאֱמַר: ״לֵךְ מֵעִמָּנוּ״. נוּ״ן נוּ״ן – נִגְאַל בּוֹ יַעֲקֹב אָבִינוּ, שֶׁנֶּאֱמַר: ״הַצִּילֵנִי נָא מִיַּד אָחִי״. פֵּ״א פֵּ״א – בּוֹ נִגְאֲלוּ אֲבוֹתֵינוּ מִמִּצְרַיִם, שֶׁנֶּאֱמַר: ״פָּקֹד פָּקַדְתִּי״. צָדִ״י צָדִ״י – בּוֹ עָתִיד הַקָּדוֹשׁ בָּרוּךְ הוּא לִגְאֹל אֶת יִשְׂרָאֵל מִשִּׁעְבּוּד אַרְבַּע מַלְכֻיּוֹת וְלֹאמַר לָהֶם:...",
+          "quote_spans": [
+            [
+              0,
+              17
+            ]
+          ]
+        }
+      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
       "source_version_url": "http://sefaria.org.il"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5671-05-s01-014",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 117,
+        "char_end": 190,
+        "exact_text": "הרמב\"ן דהוא כעין לשון מכירה שהחפץ נעשה של הלוקח לא שיסתלק המוכר א\"ע מהחפץ"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן",
+      "sefaria_ref": "External:רמב\"ן",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5671-05-s01-014",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayechi-5671-05-s01-014",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
     },
     {
       "citation_id": "cit-mem-vayechi-5671-05-s01-01",

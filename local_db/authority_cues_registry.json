@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T16:27:32.194878+00:00",
+  "updated_at": "2026-12-22T12:24:23.014191+00:00",
   "authorities": [
     {
       "authority_id": "auto_shem_mishmuel",
@@ -341,7 +341,7 @@
         "דברי חז\"ל"
       ],
       "sefaria_book_prefixes": [
-        "Bereshit Rabbah%"
+        "Bamidbar Rabbah%"
       ],
       "status": "active",
       "zone_rule": {
@@ -360,9 +360,8 @@
       "category": "rishonim",
       "aliases_he": [
         "תרגום אונקלוס",
-        "תרגום יונתן",
         "תרגום",
-        "אונקלוס"
+        "תרגום יונתן"
       ],
       "sefaria_book_prefixes": [
         "Onkelos %",
@@ -389,8 +388,7 @@
       "aliases_he": [
         "רש\"י",
         "פירוש רש\"י",
-        "פירש\"י",
-        "פרש\"י"
+        "פירש\"י"
       ],
       "sefaria_book_prefixes": [
         "Rashi on %"
@@ -583,6 +581,20 @@
       ],
       "sefaria_book_prefixes": [
         "Kuzari%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "rabbeinu_yonah",
+      "category": "rishonim",
+      "aliases_he": [
+        "שערי תשובה",
+        "רבינו יונה",
+        "רבנו יונה",
+        "ר\"י"
+      ],
+      "sefaria_book_prefixes": [
+        "Sha'arei Teshuvah%"
       ],
       "status": "active"
     },
@@ -3012,16 +3024,156 @@
       "status": "active"
     },
     {
-      "authority_id": "rabbeinu_yonah",
-      "category": "rishonim",
+      "authority_id": "auto_davar_beitto",
+      "category": "midrash_aggadah",
       "aliases_he": [
-        "רבינו יונה",
-        "רבנו יונה",
-        "שערי תשובה",
-        "ר\"י"
+        "דבר בעתו"
       ],
       "sefaria_book_prefixes": [
-        "Sha'arei Teshuvah%"
+        "Davar BeItto%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_harchev_davar_on_genesis",
+      "category": "midrash_aggadah",
+      "aliases_he": [
+        "הרחב דבר על בראשית"
+      ],
+      "sefaria_book_prefixes": [
+        "Harchev Davar on %"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_midrash_bechiddush_on_pesach_haggadah",
+      "category": "midrash_aggadah",
+      "aliases_he": [
+        "מדרש בחדוש על הגדה של פסח"
+      ],
+      "sefaria_book_prefixes": [
+        "Midrash BeChiddush on %"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_sifrei_devarim",
+      "category": "midrash_halacha",
+      "aliases_he": [
+        "ספרי דברים"
+      ],
+      "sefaria_book_prefixes": [
+        "Sifrei Devarim%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_halakhot_gedolot",
+      "category": "rishonim",
+      "aliases_he": [
+        "הלכות גדולות"
+      ],
+      "sefaria_book_prefixes": [
+        "Halakhot Gedolot%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_hadar_zekenim",
+      "category": "rishonim",
+      "aliases_he": [
+        "הדר זקנים"
+      ],
+      "sefaria_book_prefixes": [
+        "Hadar Zekenim on Torah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_levush_haorah",
+      "category": "rishonim",
+      "aliases_he": [
+        "לבוש האורה"
+      ],
+      "sefaria_book_prefixes": [
+        "Levush HaOrah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_od_yosef_chai_derashot",
+      "category": "rishonim",
+      "aliases_he": [
+        "עוד יוסף חי; דרשות"
+      ],
+      "sefaria_book_prefixes": [
+        "Od Yosef Chai; Derashot%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_derush_al_hatorah",
+      "category": "maharal",
+      "aliases_he": [
+        "דרוש על התורה"
+      ],
+      "sefaria_book_prefixes": [
+        "Derush al HaTorah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_sod_yesharim",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "סוד ישרים"
+      ],
+      "sefaria_book_prefixes": [
+        "Sod Yesharim%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_divrei_david_rashi",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "דברי דוד"
+      ],
+      "sefaria_book_prefixes": [
+        "Divrei David on Rashi%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_machshavot_charutz",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "מחשבות חרוץ"
+      ],
+      "sefaria_book_prefixes": [
+        "Machshavot Charutz%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_tzipita_leyeshuah",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "מאמר צפית לישועה"
+      ],
+      "sefaria_book_prefixes": [
+        "Ma'amar Tzipita LeYeshuah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_marbeh_lesaper_on_pesach_haggadah",
+      "category": "liturgy",
+      "aliases_he": [
+        "מרבה לספר על הגדה של פסח"
+      ],
+      "sefaria_book_prefixes": [
+        "Marbeh Lesaper on %"
       ],
       "status": "active"
     }
@@ -3029,84 +3181,31 @@
   "candidate_cues": [
     {
       "token_he": "האריז\"ל",
+      "count": 22
+    },
+    {
+      "token_he": "הב\"ח",
       "count": 8
     },
     {
       "token_he": "הא\"ע",
-      "count": 4
+      "count": 5
     },
     {
       "token_he": "האר\"י",
-      "count": 3
-    },
-    {
-      "token_he": "הב\"ח",
-      "count": 3
+      "count": 4
     },
     {
       "token_he": "הרמ\"ע",
+      "count": 3
+    },
+    {
+      "token_he": "פדר\"א",
       "count": 2
-    }
-  ],
-  "disciple_witness_rules": [
-    {
-      "master_id": "harim_gur",
-      "master_he": "חידושי הרי\"ם מגור",
-      "aliases_he": [
-        "הרי\"ם",
-        "הרי\"מ",
-        "חידושי הרי\"ם",
-        "חדושי הרי\"ם",
-        "אדמו\"ר מגור",
-        "אדומו\"ר מגור",
-        "הרבי מגור"
-      ],
-      "disciple_sefaria_prefixes": [
-        "Sefat Emet%"
-      ],
-      "attribution_markers_he": [
-        "אא\"ז",
-        "מו\"ז",
-        "אמו\"ז"
-      ]
     },
     {
-      "master_id": "kotzk",
-      "master_he": "הרבי מקוצק",
-      "aliases_he": [
-        "קוצק",
-        "קאצק"
-      ],
-      "disciple_sefaria_prefixes": [
-        "Sefat Emet%",
-        "Peri Tzadik%"
-      ],
-      "attribution_markers_he": [
-        "קאצק",
-        "קוצק",
-        "קאצ"
-      ]
-    },
-    {
-      "master_id": "peshischa",
-      "master_he": "רבי שמחה בונם מפרשיסחא והיהודי הקדוש",
-      "aliases_he": [
-        "פרשיסחא",
-        "פשיסחא",
-        "היהודי הקדוש"
-      ],
-      "disciple_sefaria_prefixes": [
-        "Sefat Emet%",
-        "Peri Tzadik%",
-        "Tiferet Shlomo%",
-        "Mei HaShiloach%"
-      ],
-      "attribution_markers_he": [
-        "פרשיסחא",
-        "פשיסחא",
-        "בונם",
-        "היהודי"
-      ]
+      "token_he": "רח\"ו",
+      "count": 2
     }
   ]
 }
