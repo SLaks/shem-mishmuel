@@ -405,6 +405,11 @@ def main() -> int:
         for t in lrn_traps:
             t_row = trap_texts.get(t.bad_sefaria_ref)
             if t_row and t_row[3]:
+                tgt_clean = trim_word_boundary(clean_for_blind_llm(t_row[3]), 480)
+                # Guard against backfilled attribution/edition-only rejects whose text literally
+                # matches the anchor (which cause false Canary failures under context-free blinding).
+                if czm.asymmetric_word_overlap(t.anchor_text, tgt_clean) >= 0.25:
+                    continue
                 sm_seg_ref, sm_trim, _ = cit_canary_pool[len(hard_cit_traps) % len(cit_canary_pool)]
                 trap_ctx = (
                     t.example_context_he
@@ -417,7 +422,7 @@ def main() -> int:
                         trap_ctx,
                         t.anchor_text,
                         t.bad_sefaria_ref,
-                        trim_word_boundary(clean_for_blind_llm(t_row[3]), 480),
+                        tgt_clean,
                     )
                 )
 
