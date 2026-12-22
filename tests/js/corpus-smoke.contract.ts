@@ -47,6 +47,44 @@ function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
   return runs.map((r) => r.text).join("");
 }
 
+function runStdlibPython(
+  repoRoot: string,
+  pyScript: string,
+  args: readonly string[],
+): string {
+  const env = { ...process.env, PYTHONPATH: path.join(repoRoot, "scripts") };
+  const venvCandidates = [
+    path.join(repoRoot, ".venv", "bin", "python"),
+    path.join(repoRoot, ".venv", "Scripts", "python.exe"),
+  ];
+  for (const bin of venvCandidates) {
+    if (fs.existsSync(bin)) {
+      return execFileSync(bin, ["-c", pyScript, ...args], { cwd: repoRoot, env, encoding: "utf8" });
+    }
+  }
+  const candidates: [string, string[]][] = [
+    ["uv", ["run", "--no-sync", "python", "-c", pyScript, ...args]],
+    ["python3", ["-c", pyScript, ...args]],
+    ["python", ["-c", pyScript, ...args]],
+  ];
+  let lastError: unknown = null;
+  for (const [cmd, cmdArgs] of candidates) {
+    try {
+      return execFileSync(cmd, cmdArgs, { cwd: repoRoot, env, encoding: "utf8" });
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code === "ENOENT") {
+        lastError = err;
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("No Python interpreter (venv, uv, python3, or python) found for cross-runtime parity check");
+}
+
 describe("Live corpus contract smoke checks (structural invariants only)", () => {
   it("precomputed citation highlight spans partition losslessly across every shard", () => {
     const files = listJsonFiles(CORPUS_DIR);
@@ -162,15 +200,7 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       "qs = json.loads(sys.argv[1])",
       "print(json.dumps([norm_client_query(q) for q in qs], ensure_ascii=False))",
     ].join("; ");
-    const pyOut = execFileSync(
-      "uv",
-      ["run", "python", "-c", pyScript, JSON.stringify(sampleQueries)],
-      {
-        cwd: repoRoot,
-        env: { ...process.env, PYTHONPATH: path.join(repoRoot, "scripts") },
-        encoding: "utf8",
-      },
-    );
+    const pyOut = runStdlibPython(repoRoot, pyScript, [JSON.stringify(sampleQueries)]);
     const pyParsed = JSON.parse(pyOut.trim()) as unknown[];
     const jsParsed = sampleQueries.map((q) => tokenizeClientQuery(q));
     assert.deepEqual(jsParsed, pyParsed);
