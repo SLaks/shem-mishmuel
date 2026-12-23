@@ -252,13 +252,56 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
     expect("/data/indexes/sources.json" in manifestJson.files).toBe(false);
     expect("/data/indexes/sources_manifest.json" in manifestJson.files).toBe(true);
 
+    const observedDataRequestUrls: string[] = [];
+    page.on("request", (req) => {
+      const u = new URL(req.url());
+      if (u.pathname.startsWith("/data/")) {
+        observedDataRequestUrls.push(`${u.pathname}${u.search}`);
+      }
+    });
+
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const domHashSummary = await page.evaluate(() => {
+      const scriptEl = document.getElementById("sm-url-hashes");
+      const raw = scriptEl?.textContent ?? "";
+      const grouped = raw ? (JSON.parse(raw) as Record<string, Record<string, string>>) : {};
+      const fontHref =
+        document.querySelector('link[rel="preload"][as="font"]')?.getAttribute("href") ?? "";
+      const manifestHref =
+        document.querySelector('link[rel="manifest"]')?.getAttribute("href") ?? "";
+      const iconHref =
+        document.querySelector('link[rel="icon"]')?.getAttribute("href") ?? "";
+      return {
+        hasScript: scriptEl !== null,
+        rootKeys: Object.keys(grouped["/"] ?? {}).sort(),
+        dataRootKeys: Object.keys(grouped["/data/"] ?? {}).sort(),
+        fontHref,
+        manifestHref,
+        iconHref,
+      };
+    });
+    expect(domHashSummary.hasScript).toBe(true);
+    expect(domHashSummary.rootKeys).toEqual(
+      expect.arrayContaining(["favicon.ico", "favicon.svg", "site.webmanifest", "sw.js"]),
+    );
+    expect(domHashSummary.dataRootKeys).toEqual(
+      expect.arrayContaining(["asset_manifest.json", "manifest.json", "themes.json", "toc.json"]),
+    );
+    expect(domHashSummary.fontHref).toMatch(/^\/fonts\/SBL_Hbrw\.ttf\?v=[0-9a-f]{8}$/);
+    expect(domHashSummary.manifestHref).toMatch(/^\/site\.webmanifest\?v=[0-9a-f]{8}$/);
+    expect(domHashSummary.iconHref).toMatch(/^\/favicon\.svg\?v=[0-9a-f]{8}$/);
 
     await page.getByRole("button", { name: /סימניות, הערות אישיות ומעקב לימוד/ }).click();
     const hub = page.getByRole("dialog", { name: /הלימוד שלי/ });
     await expect(hub).toBeVisible();
     await hub.getByRole("tab", { name: "גיבוי ואופליין" }).click();
+    await expect(hub.locator('[data-offline-scope="indexes"]')).toContainText(/KB|MB/);
+    expect(observedDataRequestUrls.length).toBeGreaterThan(0);
+    for (const reqUrl of observedDataRequestUrls) {
+      expect(reqUrl).toMatch(/^\/data\/.+\.json\?v=[0-9a-f]{8}$/);
+    }
 
     const indexesBtn = hub.locator('[data-offline-scope="indexes"]');
     const sectionBtn = hub.locator('[data-offline-scope="section"]');

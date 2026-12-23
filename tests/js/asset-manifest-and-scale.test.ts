@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
+import { setUrlHashesForTesting } from "../../web/hashed-fetch.ts";
 import {
   ensureAssetManifestLoaded,
+  fetchManifest,
+  fetchToc,
   getAllDataModulePaths,
   hasDataModule,
   loadData,
@@ -28,7 +31,7 @@ import {
 const SAMPLE_ASSET_MANIFEST: AssetManifestDoc = {
   schema_version: "1.0.0",
   generated_at: "2026-12-23T00:00:00Z",
-  total_files: 8,
+  total_files: 9,
   total_bytes: 5_200_000,
   files: {
     "/data/manifest.json": { sha256_8: "1111aaaa", size_bytes: 8_000 },
@@ -41,6 +44,19 @@ const SAMPLE_ASSET_MANIFEST: AssetManifestDoc = {
     "/data/maamarim/vayeshev/vayeshev-5671-01.json": { sha256_8: "88881111", size_bytes: 1_000_000 },
     "/data/maamarim/miketz/miketz-5671-01.json": { sha256_8: "99992222", size_bytes: 1_000_000 },
   },
+};
+
+const SAMPLE_HTML_HASHES: Readonly<Record<string, string>> = {
+  "/data/asset_manifest.json": "a55e7000",
+  "/data/manifest.json": "1111aaaa",
+  "/data/toc.json": "2222bbbb",
+  "/data/themes.json": "3333cccc",
+  "/data/indexes/sources_manifest.json": "4444dddd",
+  "/data/indexes/sources/tanach.json": "5555eeee",
+  "/data/audits/index.json": "6666ffff",
+  "/data/audits/vayeshev.json": "77770000",
+  "/data/maamarim/vayeshev/vayeshev-5671-01.json": "88881111",
+  "/data/maamarim/miketz/miketz-5671-01.json": "99992222",
 };
 
 const SAMPLE_SOURCES_MANIFEST: SourcesManifestLookupDoc = {
@@ -80,6 +96,7 @@ const originalFetch = globalThis.fetch;
 afterEach(() => {
   globalThis.fetch = originalFetch;
   setAssetManifestForTesting(null);
+  setUrlHashesForTesting(null);
   queryClient.clear();
 });
 
@@ -158,7 +175,29 @@ describe("resolveSourceShardForRef single-category routing", () => {
   });
 });
 
-describe("queries.ts static fetch, shard-assembled sources, and zero-heap offline streaming", () => {
+describe("queries.ts static fetch, T=0 HTML-hashed boot, shard-assembled sources, and zero-heap offline streaming", () => {
+  it("versions /data/manifest.json and /data/toc.json on T=0 from HTML hashes without fetching asset_manifest.json", async () => {
+    setUrlHashesForTesting(SAMPLE_HTML_HASHES);
+    const bootUrls: string[] = [];
+    globalThis.fetch = (input: string | URL | Request): Promise<Response> => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      bootUrls.push(url);
+      if (url === "/data/manifest.json?v=1111aaaa") {
+        return Promise.resolve(new Response(JSON.stringify({ schema_version: "1.0.0" }), { status: 200 }));
+      }
+      if (url === "/data/toc.json?v=2222bbbb") {
+        return Promise.resolve(new Response(JSON.stringify({ schema_version: "1.0.0", sections: [] }), { status: 200 }));
+      }
+      return Promise.resolve(new Response("Not found", { status: 404 }));
+    };
+
+    await Promise.all([fetchManifest(), fetchToc()]);
+    assert.deepEqual(bootUrls, [
+      "/data/manifest.json?v=1111aaaa",
+      "/data/toc.json?v=2222bbbb",
+    ]);
+  });
+
   it("loads versioned static JSON, rejects missing modules, and assembles sources from shards without sources.json", async () => {
     setAssetManifestForTesting(SAMPLE_ASSET_MANIFEST);
     assert.equal(hasDataModule("data/indexes/sources_manifest.json"), true);
@@ -234,19 +273,20 @@ describe("queries.ts static fetch, shard-assembled sources, and zero-heap offlin
     ]);
   });
 
-  it("streams offline packs without hydrating TanStack Query heap and fetches asset_manifest once", async () => {
+  it("streams offline packs without hydrating TanStack Query heap and fetches hashed asset_manifest.json?v=<sha8>", async () => {
+    setUrlHashesForTesting(SAMPLE_HTML_HASHES);
     const fetchedUrls: string[] = [];
     globalThis.fetch = (input: string | URL | Request): Promise<Response> => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
       fetchedUrls.push(url);
-      if (url === "/data/asset_manifest.json") {
+      if (url === "/data/asset_manifest.json?v=a55e7000") {
         return Promise.resolve(new Response(JSON.stringify(SAMPLE_ASSET_MANIFEST), { status: 200 }));
       }
       return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
     };
 
     const loaded = await ensureAssetManifestLoaded();
-    assert.equal(loaded?.total_files, 8);
+    assert.equal(loaded?.total_files, 9);
 
     const progressUpdates: [number, number][] = [];
     const res = await streamPathsToOfflineCache(
@@ -264,6 +304,7 @@ describe("queries.ts static fetch, shard-assembled sources, and zero-heap offlin
     assert.equal(progressUpdates.at(-1)?.[0], 2);
     // TanStack Query cache must remain completely empty (zero heap retention!)
     assert.equal(queryClient.getQueryCache().getAll().length, 0);
+    assert.equal(fetchedUrls.includes("/data/asset_manifest.json?v=a55e7000"), true);
     assert.equal(fetchedUrls.includes("/data/manifest.json?v=1111aaaa"), true);
     assert.equal(fetchedUrls.includes("/data/toc.json?v=2222bbbb"), true);
   });

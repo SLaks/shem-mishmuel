@@ -4,6 +4,7 @@
  * Two-Ink tokens, 4-state Verification Seals, and below-span Citation Slips.
  */
 
+import { hashedFetch } from "../../hashed-fetch.ts";
 import { safeHttpUrl } from "../../ui-helpers.ts";
 
 export type DemoRouteKey = "app" | "gallery" | "d1" | "d2" | "d3";
@@ -886,7 +887,7 @@ export async function initDemoShell(
     const existing = cache.get(id);
     if (existing !== undefined) return existing;
     const meta = DEMO_MAAMARIM.find((m) => m.id === id) ?? DEFAULT_DEMO_MAAMAR;
-    const resp = await fetch(meta.path);
+    const resp = await hashedFetch(meta.path);
     if (!resp.ok) throw new Error(`HTTP ${String(resp.status)} loading ${meta.path}`);
     const data = (await resp.json()) as DemoMaamar;
     cache.set(id, data);

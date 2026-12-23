@@ -23,8 +23,12 @@ import { describe, it } from "node:test";
 import {
   DIST_ASSETS_HARD_LIMIT_BYTES,
   DIST_DATA_HARD_LIMIT_BYTES,
+  DIST_INDEX_HTML_GZIP_HARD_LIMIT_BYTES,
+  assertHtmlEmbedsAllNonBundledHashes,
   buildDevAssetManifest,
+  buildDevNonBundledUrlHashes,
 } from "../../scripts/build-corpus-static.ts";
+import { injectUrlHashesIntoHtml } from "../../web/hashed-url-registry.ts";
 import { tokenizeClientQuery } from "../../web/search-matcher.ts";
 
 import {
@@ -300,5 +304,24 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
     assert.equal(pyContract.exceeded_count, 0);
     assert.equal(pyContract.limits["dist_assets_bundle_ceiling"], DIST_ASSETS_HARD_LIMIT_BYTES);
     assert.equal(pyContract.limits["deployed_static_data_total_ceiling"], DIST_DATA_HARD_LIMIT_BYTES);
+    assert.equal(
+      pyContract.limits["dist_index_html_gzip_ceiling"],
+      DIST_INDEX_HTML_GZIP_HARD_LIMIT_BYTES,
+    );
+
+    // Verify 100% of live public/*, /sw.js, /data/asset_manifest.json, and /data/**/*.json URLs
+    // match web/hashed-url-registry.ts and stamp cleanly into real index.html with zero unhashed links
+    const devUrlHashes = buildDevNonBundledUrlHashes({
+      rootDir: repoRoot,
+      swCode: "// contract-sw-probe",
+    });
+    const rawIndexHtml = fs.readFileSync(path.join(repoRoot, "index.html"), "utf8");
+    // Simulate Vite replacing /web/styles.css with fingerprinted /assets/main-contract1.css in build output
+    const simulatedBuiltHtml = rawIndexHtml.replace(
+      'href="/web/styles.css"',
+      'href="/assets/main-contract1.css"',
+    );
+    const stampedHtml = injectUrlHashesIntoHtml(simulatedBuiltHtml, devUrlHashes);
+    assertHtmlEmbedsAllNonBundledHashes(stampedHtml, "index.html", devUrlHashes);
   });
 });

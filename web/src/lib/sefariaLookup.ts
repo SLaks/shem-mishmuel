@@ -13,6 +13,7 @@
  *      `https://www.sefaria.org/...` URL validation, and graceful offline degradation.
  */
 
+import { externalOriginFetch } from "../../hashed-fetch.ts";
 import type { Maamar, TopicItem, TopicsDocument } from "../types/corpus.ts";
 import { buildRawToPointedMap } from "../reader/makorSegments.ts";
 import {
@@ -1102,9 +1103,13 @@ function isAbortError(err: unknown, signal?: AbortSignal): boolean {
   return false;
 }
 
-function getDefaultFetch(): SefariaFetchFn | null {
-  const fn = (globalThis as { readonly fetch?: unknown }).fetch;
-  return typeof fn === "function" ? (fn.bind(globalThis) as SefariaFetchFn) : null;
+function getDefaultFetch(): SefariaFetchFn {
+  return (url, init) => {
+    const reqInit: RequestInit = {};
+    if (init?.signal !== undefined) reqInit.signal = init.signal;
+    if (init?.headers !== undefined) reqInit.headers = { ...init.headers };
+    return externalOriginFetch(url, reqInit);
+  };
 }
 
 /**
@@ -1130,9 +1135,6 @@ export function createSefariaLookupClient(config?: {
       return { kind: "aborted" };
     }
     const fetchFn = config?.fetchImpl ?? getDefaultFetch();
-    if (fetchFn === null) {
-      return { kind: "offline", message: "Fetch API unavailable" };
-    }
 
     const controller = new AbortController();
     const timeoutBox = { fired: false };

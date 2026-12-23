@@ -5,7 +5,17 @@ import {
   type QueryFunction,
 } from "@tanstack/react-query";
 import {
-  buildVersionedDataUrl,
+  getEmbeddedDataUrlPaths,
+  hasEmbeddedUrlHash,
+  hashedFetch,
+  resolveHashedUrl,
+  setUrlHashesForTesting,
+  tryGetEmbeddedUrlHash,
+  VITE_FINGERPRINTED_ASSET_PATH_PATTERN,
+  viteBundledAssetFetch,
+} from "../../hashed-fetch.ts";
+import { REGISTERED_STATIC_URLS } from "../../hashed-url-registry.ts";
+import {
   isValidAssetManifestDoc,
   normalizeCorpusDataPath,
   sumPackBytes,
@@ -38,7 +48,17 @@ export interface UnresolvedDoc {
 }
 
 export const OFFLINE_CACHE_NAME = "sm-sefer-v2";
-const ASSET_MANIFEST_URL = "/data/asset_manifest.json";
+const ASSET_MANIFEST_URL = REGISTERED_STATIC_URLS.assetManifest;
+
+const OFFLINE_SHELL_STATIC_URLS: readonly string[] = [
+  REGISTERED_STATIC_URLS.assetManifest,
+  REGISTERED_STATIC_URLS.sblHebrewFont,
+  REGISTERED_STATIC_URLS.siteWebmanifest,
+  REGISTERED_STATIC_URLS.faviconSvg,
+  REGISTERED_STATIC_URLS.faviconIco,
+  REGISTERED_STATIC_URLS.icon192,
+  REGISTERED_STATIC_URLS.icon512,
+];
 
 let assetManifestDoc: AssetManifestDoc | null = null;
 let assetManifestLoaded = false;
@@ -52,11 +72,28 @@ export function getAssetManifest(): AssetManifestDoc | null {
   return assetManifestDoc;
 }
 
-/** Test-only hook for hermetic unit tests without live browser `fetch`. */
-export function setAssetManifestForTesting(doc: AssetManifestDoc | null): void {
+/**
+ * Test-only hook for hermetic unit tests without a browser DOM (`#sm-url-hashes`).
+ * Seeds both `assetManifestDoc` (byte sizes) and `setUrlHashesForTesting()` (`sha256_8` lookup).
+ */
+export function setAssetManifestForTesting(
+  doc: AssetManifestDoc | null,
+  assetManifestHash = "a55e7000",
+): void {
   assetManifestDoc = doc;
   assetManifestLoaded = doc !== null;
   assetManifestPromise = null;
+  if (doc === null) {
+    setUrlHashesForTesting(null);
+    return;
+  }
+  const hashes: Record<string, string> = {
+    [ASSET_MANIFEST_URL]: assetManifestHash,
+  };
+  for (const [filePath, entry] of Object.entries(doc.files)) {
+    hashes[filePath] = entry.sha256_8;
+  }
+  setUrlHashesForTesting(hashes);
 }
 
 export async function ensureAssetManifestLoaded(): Promise<AssetManifestDoc | null> {
@@ -66,7 +103,7 @@ export async function ensureAssetManifestLoaded(): Promise<AssetManifestDoc | nu
   if (assetManifestPromise !== null) {
     return assetManifestPromise;
   }
-  assetManifestPromise = fetch(ASSET_MANIFEST_URL)
+  assetManifestPromise = hashedFetch(ASSET_MANIFEST_URL)
     .then(async (res) => {
       if (!res.ok) {
         return null;
@@ -87,27 +124,25 @@ export async function ensureAssetManifestLoaded(): Promise<AssetManifestDoc | nu
 }
 
 export function hasDataModule(relPath: string): boolean {
-  if (assetManifestDoc === null) {
+  const key = normalizeDataPath(relPath);
+  if (key === ASSET_MANIFEST_URL) {
     return false;
   }
-  return assetManifestDoc.files[normalizeDataPath(relPath)] !== undefined;
+  if (hasEmbeddedUrlHash(key)) {
+    return true;
+  }
+  if (assetManifestDoc !== null) {
+    return assetManifestDoc.files[key] !== undefined;
+  }
+  return false;
 }
 
 async function fetchRawDataJson<T = unknown>(relPath: string): Promise<T> {
   const key = normalizeDataPath(relPath);
-  if (
-    !assetManifestLoaded &&
-    key !== "/data/manifest.json" &&
-    key !== "/data/toc.json" &&
-    key !== ASSET_MANIFEST_URL
-  ) {
-    await ensureAssetManifestLoaded();
-  }
-  if (assetManifestDoc !== null && assetManifestDoc.files[key] === undefined) {
+  if (!hasDataModule(key)) {
     throw new Error(`Missing data module: ${key}`);
   }
-  const url = buildVersionedDataUrl(key, assetManifestDoc);
-  const res = await fetch(url);
+  const res = await hashedFetch(key);
   if (!res.ok) {
     throw new Error(`Failed to fetch data module ${key}: HTTP ${String(res.status)}`);
   }
@@ -119,10 +154,14 @@ export async function loadData<T = unknown>(relPath: string): Promise<T> {
 }
 
 export function getAllDataModulePaths(): readonly string[] {
-  if (assetManifestDoc === null) {
-    return [];
+  const embedded = getEmbeddedDataUrlPaths();
+  if (embedded.length > 0) {
+    return embedded;
   }
-  return Object.keys(assetManifestDoc.files);
+  if (assetManifestDoc !== null) {
+    return Object.keys(assetManifestDoc.files);
+  }
+  return [];
 }
 
 export function getAllDataModuleLoaders(): readonly (() => Promise<unknown>)[] {
@@ -143,7 +182,7 @@ async function loadSourcesDocumentFromShards(
         entry.shard_path ?? entry.path ?? shardPattern.replace("{category}", cid);
       return { cid, path };
     })
-    .filter((s) => s.cid !== "" && (!assetManifestLoaded || hasDataModule(s.path)));
+    .filter((s) => s.cid !== "" && hasDataModule(s.path));
 
   const shardDocs = await Promise.all(
     specs.map((s) => fetchRawDataJson<SourcesDocument>(s.path)),
@@ -213,27 +252,21 @@ export const queryKeys = {
 export function fetchManifest(): Promise<Manifest> {
   return queryClient.query({
     queryKey: queryKeys.manifest,
-    queryFn: async () => {
-      const [, manifest] = await Promise.all([
-        ensureAssetManifestLoaded(),
-        fetchRawDataJson<Manifest>("data/manifest.json"),
-      ]);
-      return manifest;
-    },
+    queryFn: () => fetchRawDataJson<Manifest>(REGISTERED_STATIC_URLS.corpusManifest),
   });
 }
 
 export function fetchToc(): Promise<TocDocument> {
   return queryClient.query({
     queryKey: queryKeys.toc,
-    queryFn: () => loadData<TocDocument>("data/toc.json"),
+    queryFn: () => loadData<TocDocument>(REGISTERED_STATIC_URLS.toc),
   });
 }
 
 export function fetchTopics(): Promise<TopicsDocument> {
   return queryClient.query({
     queryKey: queryKeys.topics,
-    queryFn: () => loadData<TopicsDocument>("data/indexes/topics.json"),
+    queryFn: () => loadData<TopicsDocument>(REGISTERED_STATIC_URLS.topics),
   });
 }
 
@@ -247,7 +280,7 @@ export function fetchSources(): Promise<SourcesDocument> {
 export function fetchThemes(): Promise<ThemesDocument> {
   return queryClient.query({
     queryKey: queryKeys.themes,
-    queryFn: () => loadData<ThemesDocument>("data/themes.json"),
+    queryFn: () => loadData<ThemesDocument>(REGISTERED_STATIC_URLS.themes),
   });
 }
 
@@ -299,7 +332,7 @@ export function maamarQueryOptions(
 }
 
 export function graphTopologyQueryOptions(
-  path = "data/indexes/graph_topology.json",
+  path: string = REGISTERED_STATIC_URLS.graphTopology,
 ): CorpusQueryOptions<unknown, ReturnType<typeof queryKeys.graphTopology>> {
   return queryOptions({
     queryKey: queryKeys.graphTopology(path),
@@ -319,7 +352,7 @@ export function graphDetailsQueryOptions(
 }
 
 export function kushyaIndexQueryOptions<T = unknown>(
-  path = "data/indexes/kushya_index.json",
+  path: string = REGISTERED_STATIC_URLS.kushyaIndex,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.kushyaIndex>> {
   return queryOptions({
     queryKey: queryKeys.kushyaIndex(path),
@@ -328,7 +361,7 @@ export function kushyaIndexQueryOptions<T = unknown>(
 }
 
 export function sourcesManifestQueryOptions<T = unknown>(
-  path = "data/indexes/sources_manifest.json",
+  path: string = REGISTERED_STATIC_URLS.sourcesManifest,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.sourcesManifest>> {
   return queryOptions({
     queryKey: queryKeys.sourcesManifest(path),
@@ -348,7 +381,7 @@ export function sourcesShardQueryOptions<T = unknown>(
 }
 
 export function concordanceTermsQueryOptions<T = unknown>(
-  path = "data/indexes/concordance_terms.json",
+  path: string = REGISTERED_STATIC_URLS.concordanceTerms,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.concordanceTerms>> {
   return queryOptions({
     queryKey: queryKeys.concordanceTerms(path),
@@ -357,7 +390,7 @@ export function concordanceTermsQueryOptions<T = unknown>(
 }
 
 export function crossYearMatrixQueryOptions<T = unknown>(
-  path = "data/indexes/cross_year_matrix.json",
+  path: string = REGISTERED_STATIC_URLS.crossYearMatrix,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.crossYearMatrix>> {
   return queryOptions({
     queryKey: queryKeys.crossYearMatrix(path),
@@ -366,7 +399,7 @@ export function crossYearMatrixQueryOptions<T = unknown>(
 }
 
 export function biureiMusagimQueryOptions<T = unknown>(
-  path = "data/indexes/biurei_musagim.json",
+  path: string = REGISTERED_STATIC_URLS.biureiMusagim,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.biureiMusagim>> {
   return queryOptions({
     queryKey: queryKeys.biureiMusagim(path),
@@ -375,7 +408,7 @@ export function biureiMusagimQueryOptions<T = unknown>(
 }
 
 export function eraAndLineageQueryOptions<T = unknown>(
-  path = "data/indexes/era_and_lineage.json",
+  path: string = REGISTERED_STATIC_URLS.eraAndLineage,
 ): CorpusQueryOptions<T, ReturnType<typeof queryKeys.eraAndLineage>> {
   return queryOptions({
     queryKey: queryKeys.eraAndLineage(path),
@@ -534,14 +567,14 @@ export async function streamPathsToOfflineCache(
       const relPath = paths[idx];
       idx += 1;
       if (relPath === undefined || relPath === "") continue;
-      const versionedUrl = buildVersionedDataUrl(relPath, assetManifestDoc);
       try {
+        const versionedUrl = resolveHashedUrl(relPath);
         if (cache !== null) {
           const hit = await cache.match(versionedUrl);
           if (hit !== undefined) {
             cachedCount += 1;
           } else {
-            const res = await fetch(versionedUrl);
+            const res = await hashedFetch(relPath);
             if (res.ok) {
               await cache.put(versionedUrl, res);
               const normTargetPath = versionedUrl.split("?", 1)[0] ?? "";
@@ -567,7 +600,7 @@ export async function streamPathsToOfflineCache(
             }
           }
         } else {
-          const res = await fetch(versionedUrl);
+          const res = await hashedFetch(relPath);
           if (res.ok) {
             await res.arrayBuffer();
             cachedCount += 1;
@@ -585,29 +618,61 @@ export async function streamPathsToOfflineCache(
     Array.from({ length: Math.min(concurrency, total) }, () => worker()),
   );
 
-  // Also ensure active `/assets/*` JS/CSS bundles and `/data/asset_manifest.json` are cached
+  // Also ensure active hashed non-bundled shell assets & Rollup-fingerprinted `/assets/*` bundles are cached
   if (typeof window !== "undefined") {
-    const assetUrls = new Set<string>([`${window.location.origin}${ASSET_MANIFEST_URL}`]);
+    const nonBundledToWarm = OFFLINE_SHELL_STATIC_URLS.filter(
+      (p) => tryGetEmbeddedUrlHash(p) !== null,
+    );
+    await Promise.all(
+      nonBundledToWarm.map(async (shellPath) => {
+        try {
+          const versionedUrl = resolveHashedUrl(shellPath);
+          if (cache !== null) {
+            const existing = await cache.match(versionedUrl);
+            if (existing === undefined) {
+              const res = await hashedFetch(shellPath);
+              if (res.ok) {
+                await cache.put(versionedUrl, res);
+              }
+            }
+          } else {
+            await hashedFetch(shellPath);
+          }
+        } catch {
+          // Ignore shell asset cache failure
+        }
+      }),
+    );
+
+    const bundledAssetUrls = new Set<string>();
     if (typeof performance !== "undefined" && typeof performance.getEntriesByType === "function") {
       for (const entry of performance.getEntriesByType("resource")) {
-        if (entry.name.startsWith(`${window.location.origin}/assets/`)) {
-          assetUrls.add(entry.name);
+        try {
+          const parsed = new URL(entry.name);
+          if (
+            parsed.origin === window.location.origin &&
+            VITE_FINGERPRINTED_ASSET_PATH_PATTERN.test(parsed.pathname)
+          ) {
+            bundledAssetUrls.add(entry.name);
+          }
+        } catch {
+          // Ignore non-URL resource timing entries
         }
       }
     }
     await Promise.all(
-      [...assetUrls].map(async (u) => {
+      [...bundledAssetUrls].map(async (u) => {
         try {
           if (cache !== null) {
             const existing = await cache.match(u);
             if (existing === undefined) {
-              const res = await fetch(u);
+              const res = await viteBundledAssetFetch(u);
               if (res.ok) {
                 await cache.put(u, res);
               }
             }
           } else {
-            await fetch(u);
+            await viteBundledAssetFetch(u);
           }
         } catch {
           // Ignore shell asset cache failure

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { attachBottomSheetSwipe } from "../bottom-sheet.ts";
+import { resolveHashedUrl } from "../hashed-fetch.ts";
+import { REGISTERED_STATIC_URLS } from "../hashed-url-registry.ts";
 import {
   getMistakeCount,
   getMistakes,
@@ -3593,7 +3595,12 @@ export function App(): ReactNode {
     window.addEventListener("storage", onStorage);
 
     if ("serviceWorker" in navigator && import.meta.env.PROD) {
-      void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      try {
+        const swUrl = resolveHashedUrl(REGISTERED_STATIC_URLS.serviceWorker);
+        void navigator.serviceWorker.register(swUrl, { scope: "/" }).catch(() => undefined);
+      } catch {
+        // Skip SW registration if embedded URL hashes are absent
+      }
     }
 
     const syncHashLayer = (): void => {

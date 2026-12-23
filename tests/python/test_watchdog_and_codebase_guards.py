@@ -1604,9 +1604,65 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             text = ts_path.read_text(encoding="utf-8")
             if "import.meta.glob" in text and "data" in text:
                 offenders.append(f"{rel}: uses import.meta.glob on data/")
-            if "indexes/sources.json" in text:
+            if "indexes/sources.json" in text and rel != "web/hashed-url-registry.ts":
                 offenders.append(f"{rel}: references monolithic indexes/sources.json")
         self.assertEqual(offenders, [], msg=f"Static corpus delivery guard violations: {offenders}")
+
+    def test_all_web_fetches_and_index_html_assets_use_hashed_url_registry(self) -> None:
+        """All browser fetch() calls must go through web/hashed-fetch.ts and all index.html/webmanifest static URLs must be registered."""
+        web_dir = ROOT / "web"
+        registry_text = (web_dir / "hashed-url-registry.ts").read_text(encoding="utf-8")
+        allowed_raw_fetch_files = {
+            "web/hashed-fetch.ts",
+            "web/sw/sw.ts",
+        }
+        raw_fetch_call_re = re.compile(r"(?<![.\w$])fetch\s*\(|\b(?:window|globalThis|self)\s*\.\s*fetch\b")
+        fetch_offenders: list[str] = []
+        for ts_path in sorted(web_dir.rglob("*")):
+            if not ts_path.is_file() or ts_path.suffix not in {".ts", ".tsx"}:
+                continue
+            rel = ts_path.relative_to(ROOT).as_posix()
+            if rel in allowed_raw_fetch_files:
+                continue
+            # Strip comments before scanning so docstrings mentioning `fetch()` do not false-positive
+            stripped = re.sub(r"/\*[\s\S]*?\*/|//.*", "", ts_path.read_text(encoding="utf-8"))
+            if raw_fetch_call_re.search(stripped):
+                fetch_offenders.append(rel)
+        self.assertEqual(
+            fetch_offenders,
+            [],
+            msg=f"Direct raw fetch() banned outside web/hashed-fetch.ts and web/sw/sw.ts: {fetch_offenders}",
+        )
+
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        vite_bundled_source_entries = {"/web/styles.css", "/web/src/main.tsx"}
+        unregistered_html_assets: list[str] = []
+        checked_html_assets: list[str] = []
+        for m in re.finditer(
+            r'(?:href|src|content)=["\'](?:https://shem-mishmuel\.slaks\.net)?(/[^"\']+)["\']',
+            index_html,
+        ):
+            asset_path = m.group(1).split("?", 1)[0]
+            if asset_path == "/" or asset_path in vite_bundled_source_entries:
+                continue
+            checked_html_assets.append(asset_path)
+            if f'"{asset_path}"' not in registry_text:
+                unregistered_html_assets.append(asset_path)
+        self.assertGreaterEqual(
+            len(checked_html_assets),
+            6,
+            msg=f"Expected >= 6 non-Vite-bundled static asset refs in index.html, got {checked_html_assets}",
+        )
+        webmanifest = json.loads((ROOT / "public" / "site.webmanifest").read_text(encoding="utf-8"))
+        for icon in webmanifest.get("icons", []):
+            icon_src = str(icon.get("src", "")).split("?", 1)[0]
+            if icon_src and f'"{icon_src}"' not in registry_text:
+                unregistered_html_assets.append(f"site.webmanifest:{icon_src}")
+        self.assertEqual(
+            unregistered_html_assets,
+            [],
+            msg=f"Static URLs in index.html / site.webmanifest missing from web/hashed-url-registry.ts: {unregistered_html_assets}",
+        )
 
     def test_scale_budgets_rules_valid_and_documented_in_skills(self) -> None:
         """Every ScaleBudgetRule must pass against live repo data and be explicitly documented in .agents/skills/."""

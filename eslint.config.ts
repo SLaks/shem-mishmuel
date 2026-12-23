@@ -46,6 +46,95 @@ const noDescendantDirSelectorRule: Rule.RuleModule = {
   },
 };
 
+function unwrapTsExpressions(node: Record<string, unknown>): Record<string, unknown> {
+  let curr = node;
+  while (
+    curr["type"] === "TSAsExpression" ||
+    curr["type"] === "TSTypeAssertion" ||
+    curr["type"] === "TSNonNullExpression" ||
+    curr["type"] === "TSSatisfiesExpression" ||
+    curr["type"] === "ParenthesizedExpression"
+  ) {
+    const inner = curr["expression"];
+    if (typeof inner !== "object" || inner === null) {
+      break;
+    }
+    curr = inner as Record<string, unknown>;
+  }
+  return curr;
+}
+
+/**
+ * Custom TS/React rule: ban direct `fetch`, `window.fetch`, `globalThis.fetch`, or
+ * `(globalThis as ...).fetch` references in `web/` outside `web/hashed-fetch.ts` and `web/sw/sw.ts`.
+ * Enforces that every fetched URL is registered with a build-time hash in `index.html`.
+ */
+const noRawFetchRule: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "Ban raw fetch() in web/; route through hashedFetch(), viteBundledAssetFetch(), or externalOriginFetch() in web/hashed-fetch.ts.",
+    },
+    messages: {
+      noRawFetch:
+        "Direct fetch() is banned in web/. Register non-Vite-bundled URLs in web/hashed-url-registry.ts and call hashedFetch() (or externalOriginFetch() / viteBundledAssetFetch()) from web/hashed-fetch.ts so every fetched URL carries a build-time hash.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program(programNode) {
+        const globalScope = context.sourceCode.getScope(programNode);
+        for (const throughRef of globalScope.through) {
+          if (throughRef.identifier.name === "fetch") {
+            context.report({
+              node: throughRef.identifier as unknown as Rule.Node,
+              messageId: "noRawFetch",
+            });
+          }
+        }
+        const fetchVar = globalScope.set.get("fetch");
+        if (fetchVar?.defs.length === 0) {
+          for (const ref of fetchVar.references) {
+            context.report({
+              node: ref.identifier as unknown as Rule.Node,
+              messageId: "noRawFetch",
+            });
+          }
+        }
+      },
+      MemberExpression(node) {
+        const rec = node as unknown as Record<string, unknown>;
+        const prop = rec["property"] as Record<string, unknown> | undefined;
+        const computed = rec["computed"] === true;
+        const isFetchProp =
+          (!computed && prop?.["type"] === "Identifier" && prop["name"] === "fetch") ||
+          (computed && prop?.["type"] === "Literal" && prop["value"] === "fetch");
+        if (!isFetchProp) {
+          return;
+        }
+        const rawObj = rec["object"];
+        if (typeof rawObj !== "object" || rawObj === null) {
+          return;
+        }
+        const targetObj = unwrapTsExpressions(rawObj as Record<string, unknown>);
+        if (
+          targetObj["type"] === "Identifier" &&
+          (targetObj["name"] === "globalThis" ||
+            targetObj["name"] === "window" ||
+            targetObj["name"] === "self")
+        ) {
+          context.report({
+            node: node as unknown as Rule.Node,
+            messageId: "noRawFetch",
+          });
+        }
+      },
+    };
+  },
+};
+
 export default defineConfig(
   globalIgnores([
     ".githooks/**",
@@ -156,6 +245,21 @@ export default defineConfig(
           message: "Direct outerHTML writes are banned in web/; build typed DOM/JSX nodes instead.",
         },
       ],
+    },
+  },
+  {
+    name: "shem-mishmuel/ban-raw-fetch",
+    files: ["web/**/*.ts", "web/**/*.tsx"],
+    ignores: ["web/hashed-fetch.ts", "web/sw/**/*.ts"],
+    plugins: {
+      smFetchGuard: {
+        rules: {
+          "no-raw-fetch": noRawFetchRule,
+        },
+      },
+    },
+    rules: {
+      "smFetchGuard/no-raw-fetch": "error",
     },
   },
   {

@@ -1,26 +1,27 @@
 declare const self: ServiceWorkerGlobalScope;
+declare const __SM_SHELL_URLS__: readonly string[];
 
 const CACHE_NAME = "sm-sefer-v2";
 
-const APP_SHELL_URLS: readonly string[] = [
-  "/",
-  "/index.html",
-  "/fonts/SBL_Hbrw.ttf",
-  "/site.webmanifest",
-  "/favicon.svg",
-  "/favicon.ico",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-];
+const VERSION_PARAM_RE = /^[0-9a-f]{8}$/;
+const FINGERPRINTED_VITE_ASSET_RE = /^\/assets\/.+-[A-Za-z0-9_-]{6,}\.[a-z0-9]+$/i;
 
-async function putAndPruneStaleDataVersions(
+function isImmutableContentVersionedUrl(url: URL): boolean {
+  const vParam = url.searchParams.get("v");
+  if (vParam !== null && VERSION_PARAM_RE.test(vParam)) {
+    return true;
+  }
+  return FINGERPRINTED_VITE_ASSET_RE.test(url.pathname);
+}
+
+async function putAndPruneStaleVersions(
   cache: Cache,
   request: Request,
   response: Response,
 ): Promise<void> {
   await cache.put(request, response);
   const reqUrl = new URL(request.url);
-  if (!reqUrl.pathname.startsWith("/data/") || reqUrl.search === "") {
+  if (reqUrl.search === "") {
     return;
   }
   const keys = await cache.keys(request, { ignoreSearch: true });
@@ -33,7 +34,9 @@ async function putAndPruneStaleDataVersions(
 
 self.addEventListener("install", (event: ExtendableEvent) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll([...APP_SHELL_URLS]).catch(() => undefined)),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll([...__SM_SHELL_URLS__]).catch(() => undefined)),
   );
   void self.skipWaiting();
 });
@@ -53,7 +56,7 @@ self.addEventListener("fetch", (event: FetchEvent) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // SPA navigation fallback to cached index.html when offline
+  // SPA navigation: network-first (bypassing stale HTTP cache on reload) with offline cached index.html fallback
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -69,44 +72,46 @@ self.addEventListener("fetch", (event: FetchEvent) => {
     return;
   }
 
-  // Network-first with offline cache fallback for unversioned `/data/asset_manifest.json`
-  if (url.pathname === "/data/asset_manifest.json") {
+  // Only content-versioned requests (`?v=<sha256_8>` or fingerprinted `/assets/*-<hash>.<ext>`) are served cache-first
+  if (isImmutableContentVersionedUrl(url)) {
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            void caches.open(CACHE_NAME).then((c) => c.put(request, clone));
-          }
-          return res;
-        })
-        .catch(async () => (await caches.match(request)) ?? Response.error()),
+      caches.match(request).then((cached) => {
+        if (cached !== undefined) return cached;
+        return fetch(request)
+          .then((res) => {
+            if (res.ok) {
+              const clone = res.clone();
+              void caches
+                .open(CACHE_NAME)
+                .then((c) => putAndPruneStaleVersions(c, request, clone));
+            }
+            return res;
+          })
+          .catch(async () => {
+            const anyVersion = await caches.match(request, { ignoreSearch: true });
+            return anyVersion ?? Response.error();
+          });
+      }),
     );
     return;
   }
 
-  // Cache-first for static & content-versioned (`?v=<sha8>`) assets, pruning older `?v=` versions
+  // Unversioned fallback requests: network-first so unversioned responses can never stick forever in CacheStorage
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached !== undefined) return cached;
-      return fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            void caches
-              .open(CACHE_NAME)
-              .then((c) => putAndPruneStaleDataVersions(c, request, clone));
-          }
-          return res;
-        })
-        .catch(async () => {
-          if (url.pathname.startsWith("/data/")) {
-            const anyVersion = await caches.match(request, { ignoreSearch: true });
-            if (anyVersion !== undefined) return anyVersion;
-          }
-          return Response.error();
-        });
-    }),
+    fetch(request)
+      .then((res) => {
+        if (res.ok) {
+          const clone = res.clone();
+          void caches.open(CACHE_NAME).then((c) => c.put(request, clone));
+        }
+        return res;
+      })
+      .catch(async () => {
+        const exact = await caches.match(request);
+        if (exact !== undefined) return exact;
+        const anyVersion = await caches.match(request, { ignoreSearch: true });
+        return anyVersion ?? Response.error();
+      }),
   );
 });
 

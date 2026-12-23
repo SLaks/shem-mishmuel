@@ -48,6 +48,21 @@ SCALE_BUDGET_RULES: tuple[ScaleBudgetRule, ...] = (
         ),
     ),
     ScaleBudgetRule(
+        budget_id="dist_index_html_gzip_ceiling",
+        target_glob="dist/index.html",
+        metric="gzip_bytes",
+        warn_threshold=45 * 1024,
+        hard_limit=65 * 1024,
+        optional_target=True,
+        remediation_skill=".agents/skills/shem-mishmuel-web-dev/SKILL.md#scale-budgets",
+        remediation_action=(
+            "Embedded <script id='sm-url-hashes'> in dist/index.html approaches 45-65 KB gzipped: "
+            "keep only top-level entrypoints + /data/asset_manifest.json?v=<sha8> + public/* + /sw.js "
+            "embedded directly in index.html while resolving per-discourse /data/maamarim/** hashes "
+            "from the content-hashed /data/asset_manifest.json?v=<sha8>."
+        ),
+    ),
+    ScaleBudgetRule(
         budget_id="deployed_static_data_total_ceiling",
         target_glob="dist/data",
         metric="dir_total_bytes",

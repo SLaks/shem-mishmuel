@@ -6,24 +6,82 @@ import { defineConfig, transformWithEsbuild } from "vite";
 import {
   assertDistScaleBudgets,
   buildDevAssetManifest,
+  buildDevNonBundledUrlHashes,
+  buildPublicAssetHashes,
+  buildServiceWorkerPrecacheUrls,
+  collectDistNonBundledUrlHashes,
   emitMinifiedStaticData,
   isExcludedWebDataPath,
+  stampDistHtmlFilesWithUrlHashes,
+  stampDistWebmanifestIcons,
 } from "./scripts/build-corpus-static.ts";
+import {
+  formatVersionedUrl,
+  injectUrlHashesIntoHtml,
+  REGISTERED_STATIC_URLS,
+} from "./web/hashed-url-registry.ts";
 
-function serviceWorkerTsPlugin(): Plugin {
-  const swSourcePath = path.resolve(import.meta.dirname, "web/sw/sw.ts");
+function createServiceWorkerCompiler(rootDir: string): () => Promise<string> {
+  const swSourcePath = path.resolve(rootDir, "web/sw/sw.ts");
+  const publicDir = path.resolve(rootDir, "public");
+  let cachedKey: string | null = null;
+  let cachedCode: string | null = null;
 
-  async function compileServiceWorker(): Promise<string> {
+  return async function compileServiceWorker(): Promise<string> {
+    const swStat = fs.statSync(swSourcePath);
+    const publicHashes = buildPublicAssetHashes(publicDir);
+    const shellUrls = buildServiceWorkerPrecacheUrls(publicHashes);
+    const cacheKey = `${String(swStat.mtimeMs)}:${JSON.stringify(shellUrls)}`;
+    if (cachedKey === cacheKey && cachedCode !== null) {
+      return cachedCode;
+    }
     const tsSource = fs.readFileSync(swSourcePath, "utf8");
     const transformed = await transformWithEsbuild(tsSource, swSourcePath, {
       loader: "ts",
       target: "es2022",
       format: "iife",
       minify: true,
+      define: {
+        __SM_SHELL_URLS__: JSON.stringify(shellUrls),
+      },
     });
+    cachedKey = cacheKey;
+    cachedCode = transformed.code;
     return transformed.code;
-  }
+  };
+}
 
+function cssPublicAssetHashPlugin(): Plugin {
+  const publicDir = path.resolve(import.meta.dirname, "public");
+  return {
+    name: "shem-mishmuel-css-public-asset-hash",
+    enforce: "pre",
+    transform(code, id) {
+      const cleanId = id.split("?", 1)[0] ?? "";
+      if (!cleanId.endsWith(".css") || !code.includes(REGISTERED_STATIC_URLS.sblHebrewFont)) {
+        return null;
+      }
+      const publicHashes = buildPublicAssetHashes(publicDir);
+      const fontHash = publicHashes[REGISTERED_STATIC_URLS.sblHebrewFont];
+      if (fontHash === undefined) {
+        return null;
+      }
+      const versionedFontUrl = formatVersionedUrl(
+        REGISTERED_STATIC_URLS.sblHebrewFont,
+        fontHash,
+      );
+      return {
+        code: code.replace(
+          /url\(\s*["']?\/fonts\/SBL_Hbrw\.ttf(?:\?v=[0-9a-f]{8})?["']?\s*\)/g,
+          `url("${versionedFontUrl}")`,
+        ),
+        map: null,
+      };
+    },
+  };
+}
+
+function serviceWorkerTsPlugin(compileServiceWorker: () => Promise<string>): Plugin {
   return {
     name: "shem-mishmuel-sw-ts",
     configureServer(server) {
@@ -55,7 +113,7 @@ function serviceWorkerTsPlugin(): Plugin {
   };
 }
 
-function corpusStaticDataPlugin(): Plugin {
+function corpusStaticDataPlugin(compileServiceWorker: () => Promise<string>): Plugin {
   const rootDir = import.meta.dirname;
   const dataDir = path.resolve(rootDir, "data");
   const distDir = path.resolve(rootDir, "dist");
@@ -63,6 +121,18 @@ function corpusStaticDataPlugin(): Plugin {
 
   return {
     name: "shem-mishmuel-corpus-static-data",
+    transformIndexHtml: {
+      order: "post",
+      async handler(html, ctx) {
+        // In `vite build`, `closeBundle()` stamps exact minified `dist/` hashes after all `dist/data/**` files are emitted.
+        if (ctx.server === undefined) {
+          return html;
+        }
+        const swCode = await compileServiceWorker();
+        const devHashes = buildDevNonBundledUrlHashes({ rootDir, swCode });
+        return injectUrlHashesIntoHtml(html, devHashes);
+      },
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url ?? "";
@@ -110,12 +180,16 @@ function corpusStaticDataPlugin(): Plugin {
       });
     },
     closeBundle() {
-      fs.copyFileSync(path.join(distDir, "index.html"), path.join(distDir, "404.html"));
       emitMinifiedStaticData(dataDir, distDataDir);
-      assertDistScaleBudgets(distDir);
+      stampDistWebmanifestIcons(distDir);
+      const distHashes = collectDistNonBundledUrlHashes(distDir);
+      stampDistHtmlFilesWithUrlHashes(distDir, distHashes);
+      assertDistScaleBudgets(distDir, distHashes);
     },
   };
 }
+
+const compileSw = createServiceWorkerCompiler(import.meta.dirname);
 
 export default defineConfig({
   server: {
@@ -152,5 +226,10 @@ export default defineConfig({
       },
     },
   },
-  plugins: [react(), serviceWorkerTsPlugin(), corpusStaticDataPlugin()],
+  plugins: [
+    cssPublicAssetHashPlugin(),
+    react(),
+    serviceWorkerTsPlugin(compileSw),
+    corpusStaticDataPlugin(compileSw),
+  ],
 });
