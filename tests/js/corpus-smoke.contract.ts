@@ -9,13 +9,15 @@
  * bounded scores, accurate chronology tiers) — NEVER exact counts or floors
  * like `kushyaTethers.length === 2` or `primaryQuoted >= 1700`.
  *
- * NOTE: In CI `web-checks`, no Python `.venv` or `uv` environment is installed
- * (only bare system `python3` stdlib), so `runStdlibPython` snippets MUST import
- * only stdlib-only modules (never `smlib.schemas` / `pydantic` / `orjson`).
+ * Both local dev and CI `web-checks` provision the locked `uv` `.venv`
+ * (`./.github/actions/setup-python-uv`), so `runVenvPython` executes directly
+ * against the real `smlib.*` / Pydantic v2 Python implementation with zero
+ * special-casing or stdlib-only substitutes.
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import {
@@ -69,7 +71,7 @@ function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
   return runs.map((r) => r.text).join("");
 }
 
-function runStdlibPython(
+function runVenvPython(
   repoRoot: string,
   pyScript: string,
   args: readonly string[],
@@ -81,30 +83,25 @@ function runStdlibPython(
   ];
   for (const bin of venvCandidates) {
     if (fs.existsSync(bin)) {
-      return execFileSync(bin, ["-S", "-c", pyScript, ...args], { cwd: repoRoot, env, encoding: "utf8" });
+      return execFileSync(bin, ["-c", pyScript, ...args], { cwd: repoRoot, env, encoding: "utf8" });
     }
   }
-  const candidates: [string, string[]][] = [
-    ["uv", ["run", "--no-sync", "python", "-S", "-c", pyScript, ...args]],
-    ["python3", ["-S", "-c", pyScript, ...args]],
-    ["python", ["-S", "-c", pyScript, ...args]],
-  ];
-  let lastError: unknown = null;
-  for (const [cmd, cmdArgs] of candidates) {
-    try {
-      return execFileSync(cmd, cmdArgs, { cwd: repoRoot, env, encoding: "utf8" });
-    } catch (err) {
-      const code = (err as NodeJS.ErrnoException).code;
-      if (code === "ENOENT") {
-        lastError = err;
-        continue;
-      }
-      throw err;
+  try {
+    return execFileSync("uv", ["run", "--no-sync", "python", "-c", pyScript, ...args], {
+      cwd: repoRoot,
+      env,
+      encoding: "utf8",
+    });
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "ENOENT") {
+      throw new Error(
+        "Locked Python .venv not found for cross-runtime contract tests; run `uv sync --locked` first.",
+        { cause: err },
+      );
     }
+    throw err;
   }
-  throw lastError instanceof Error
-    ? lastError
-    : new Error("No Python interpreter (venv, uv, python3, or python) found for cross-runtime parity check");
 }
 
 describe("Live corpus contract smoke checks (structural invariants only)", () => {
@@ -222,13 +219,13 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       "qs = json.loads(sys.argv[1])",
       "print(json.dumps([norm_client_query(q) for q in qs], ensure_ascii=False))",
     ].join("; ");
-    const pyOut = runStdlibPython(repoRoot, pyScript, [JSON.stringify(sampleQueries)]);
+    const pyOut = runVenvPython(repoRoot, pyScript, [JSON.stringify(sampleQueries)]);
     const pyParsed = JSON.parse(pyOut.trim()) as unknown[];
     const jsParsed = sampleQueries.map((q) => tokenizeClientQuery(q));
     assert.deepEqual(jsParsed, pyParsed);
   });
 
-  it("synthesizes dev asset_manifest excluding monolithic sources.json, routes live source refs to shards, and syncs TS/Python scale ceilings via stdlib AST", () => {
+  it("validates TS asset_manifest against real Pydantic AssetManifestDocument, routes live source refs, and runs real evaluate_scale_budgets", () => {
     const devManifest = buildDevAssetManifest(DATA_DIR);
     assert.equal(devManifest.schema_version, "1.0.0");
     assert.ok(devManifest.total_files > 0);
@@ -266,29 +263,42 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       }
     }
 
-    // Pure Python stdlib AST extraction (no pydantic/.venv required in CI web-checks!)
     const repoRoot = path.resolve(import.meta.dirname, "../..");
-    const pyAstScript = [
-      "import ast, json",
+    const pyContractScript = [
+      "import json, sys",
       "from pathlib import Path",
-      "def _ev(n):",
-      "  if isinstance(n, ast.Constant): return n.value",
-      "  if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mult): return _ev(n.left) * _ev(n.right)",
-      "  return ast.literal_eval(n)",
-      "tree = ast.parse(Path('scripts/smlib/scale_budgets.py').read_text(encoding='utf-8'))",
-      "limits = {}",
-      "for node in ast.walk(tree):",
-      "  if isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'ScaleBudgetRule':",
-      "    kw = {k.arg: _ev(k.value) for k in node.keywords if k.arg in ('budget_id', 'hard_limit')}",
-      "    if 'budget_id' in kw and 'hard_limit' in kw:",
-      "      limits[kw['budget_id']] = kw['hard_limit']",
-      "print(json.dumps(limits))",
-    ].join("\n");
-    const pyLimits = JSON.parse(
-      runStdlibPython(repoRoot, pyAstScript, []).trim(),
-    ) as Readonly<Record<string, number>>;
-    assert.ok(Object.keys(pyLimits).length >= 10);
-    assert.equal(pyLimits["dist_assets_bundle_ceiling"], DIST_ASSETS_HARD_LIMIT_BYTES);
-    assert.equal(pyLimits["deployed_static_data_total_ceiling"], DIST_DATA_HARD_LIMIT_BYTES);
+      "from smlib.schemas import AssetManifestDocument",
+      "from smlib.scale_budgets import SCALE_BUDGET_RULES, evaluate_scale_budgets",
+      "raw_manifest = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))",
+      "validated = AssetManifestDocument.model_validate(raw_manifest)",
+      "rep = evaluate_scale_budgets(repo_root=Path.cwd(), include_build_outputs=False)",
+      "limits = {r.budget_id: r.hard_limit for r in SCALE_BUDGET_RULES}",
+      "print(json.dumps({'validated_files': validated.total_files, 'rules_checked': len(rep.results), 'exceeded_count': len(rep.exceeded), 'limits': limits}))",
+    ].join("; ");
+
+    // Write synthesized devManifest to an OS temp file so large manifests never hit argv length limits at 68 sections
+    const tmpManifestPath = path.join(
+      fs.mkdtempSync(path.join(os.tmpdir(), "sm-contract-")),
+      "asset_manifest.json",
+    );
+    let pyOutRaw: string;
+    try {
+      fs.writeFileSync(tmpManifestPath, JSON.stringify(devManifest), "utf8");
+      pyOutRaw = runVenvPython(repoRoot, pyContractScript, [tmpManifestPath]);
+    } finally {
+      fs.rmSync(path.dirname(tmpManifestPath), { recursive: true, force: true });
+    }
+
+    const pyContract = JSON.parse(pyOutRaw.trim()) as {
+      readonly validated_files: number;
+      readonly rules_checked: number;
+      readonly exceeded_count: number;
+      readonly limits: Readonly<Record<string, number>>;
+    };
+    assert.equal(pyContract.validated_files, devManifest.total_files);
+    assert.ok(pyContract.rules_checked >= 8);
+    assert.equal(pyContract.exceeded_count, 0);
+    assert.equal(pyContract.limits["dist_assets_bundle_ceiling"], DIST_ASSETS_HARD_LIMIT_BYTES);
+    assert.equal(pyContract.limits["deployed_static_data_total_ceiling"], DIST_DATA_HARD_LIMIT_BYTES);
   });
 });
