@@ -72,6 +72,21 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
      uv run python scripts/verify_docs.py
      ```
 
+## Automatic Scale Budgets & Sharding Playbook (`#scale-budgets`)
+
+`scripts/smlib/scale_budgets.py` (`SCALE_BUDGET_RULES`, evaluated on every `validate_data.py` and `audit_corpus_health.py` run) enforces proactive sharding before growing files degrade browser load times, CI memory, or GitHub Pages limits. Whenever a budget hits `warn` (`>= warn_threshold`) or `exceeded` (`>= hard_limit`), implement its exact sharding step rather than bumping the limit:
+
+- **`graph_topology_gzip_ceiling`** (`data/indexes/graph_topology.json`, warn `300 KB` gz / hard `350 KB` gz, superseded by `data/indexes/graph_topology_compact.json`): Move verbose edge snippets and labels out of `build_graph_topology()` (`scripts/smlib/corpus_commit.py`) into `data/indexes/graph_details/{section_id}.json` and encode global topology nodes/edges as compact integer-indexed tables.
+- **`beit_midrash_graph_raw_ceiling`** (`data/indexes/graph.json`, warn `6.0 MB` / hard `8.5 MB`, superseded by `data/indexes/graph_pillars/manifest.json`): Split `build_beit_midrash_graph.py` & `corpus_commit.py` outputs by study-goal subtab into `data/indexes/graph_pillars/{bridges,meshalim,lineage,expounders,echoes}.json` + `manifest.json`, and lazy-load only the active subtab in `TopicsView.tsx`.
+- **`cross_year_matrix_raw_ceiling`** (`data/indexes/cross_year_matrix.json`, warn `6.0 MB` / hard `8.5 MB`, superseded by `data/indexes/cross_year/manifest.json`): Emit per-section `data/indexes/cross_year/{section_id}.json` + `manifest.json` in `corpus_commit.py` and fetch only the active section shard in `SeferReader.tsx` and `TopicsView.tsx`.
+- **`kushya_index_raw_ceiling`** (`data/indexes/kushya_index.json`, warn `3.5 MB` / hard `5.5 MB`, superseded by `data/indexes/kushya/manifest.json`): Emit per-section `data/indexes/kushya/{section_id}.json` + compact cross-section header `data/indexes/kushya/manifest.json` for `/topics/questions`.
+- **`concordance_terms_raw_ceiling`** (`data/indexes/concordance_terms.json`, warn `4.0 MB` / hard `6.5 MB`, superseded by `data/indexes/concordance/manifest.json`): Partition terms by initial Hebrew root letter (`data/indexes/concordance/{letter}.json` + `manifest.json`) in `corpus_commit.py` and load only the clicked word's letter shard in `WordLookupPopover.tsx`.
+- **`sources_category_shard_raw_ceiling`** (`data/indexes/sources/*.json`, warn `5.0 MB` / hard `7.5 MB`): Sub-shard oversized source category files (starting with `tanach.json` into `tanach_torah.json`, `tanach_neviim.json`, and `tanach_ketuvim.json`) in `build_sharded_sources_indexes()` while keeping `sources_manifest.json` `book_slug` routing synchronized.
+- **`full_text_search_shard_count_trigger`** (`data/maamarim/**/*.json`, warn `600` shards / hard `850` shards, superseded by `data/indexes/search/manifest.json`): Emit per-volume inverted/posting search shards (`data/indexes/search/{volume_id}.json` + `manifest.json`) in `corpus_commit.py` so `SearchModal.tsx` queries posting shards instead of downloading every discourse shard.
+- **`pipeline_learning_raw_ceiling`** (`local_db/pipeline_learning.json`, warn `7.5 MB` / hard `10.0 MB`, superseded by `local_db/pipeline_learning/manifest.json`): Run `uv run python scripts/pipeline_learning_cli.py --compact` first; if compacted size still exceeds `10.0 MB` (or locked write exceeds `1.5s`), shard `AdaptiveLearningStore` per pipeline into `local_db/pipeline_learning/{pipeline_id}.json` with per-pipeline file locks.
+
+Also register every new `.py` script outside `scripts/smlib/` and `scripts/legacy/` in `PIPELINE_STAGES`, `MANUAL_UTILITIES`, or `SHARED_LIBRARY_MODULES` in `scripts/smlib/pipeline_manifest.py` (`validate_script_classification()`), and ensure `--dry-run` paths perform zero `mkdir` or file writes.
+
 ## Further Reference
 
 - Exact `smlib` exports & signatures: [smlib-api.md](./references/smlib-api.md) (`citation_graph`, `quote_worthiness`, `ExpounderStage1Verdict`, `ExpounderStage2Verdict`)

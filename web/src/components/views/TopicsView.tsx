@@ -1383,7 +1383,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   const lineageParams = useTopicsViewParams("stream", LINEAGE_GROUP_IDS);
   const expParams = useTopicsViewParams("tier", EXPOUNDERS_GROUP_IDS);
 
-  const hasSourcesIndexFile = hasDataModule("data/indexes/sources.json");
+  const hasSourcesIndexFile = hasDataModule("data/indexes/sources_manifest.json");
   const { data: sourcesDoc } = useQuery({
     ...sourcesIndexQueryOptions(),
     enabled: topicSubtab === "expounders" && hasSourcesIndexFile,

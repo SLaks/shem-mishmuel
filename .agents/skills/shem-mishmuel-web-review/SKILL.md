@@ -25,6 +25,7 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
 1. **TanStack Query & Async Loading Safety (BLOCKING)**
    - BLOCK any `useQuery({ queryKey: X, queryFn })` that calls `fetchMaamar(...)` or any wrapper invoking `queryClient.query({ queryKey: X, ... })` with the same `queryKey` (causes permanent self-deadlock stuck in loading state). Require raw `loadData<T>(path)` inside `queryFn`.
    - Verify secondary/target shard fetches inside list rows or `<details>` panels are gated by `enabled: isOpen && ...` so expanding slips or rendering tabs does not trigger eager N+1 shard storms.
+   - **BLOCK** any `import.meta.glob` targeting `/data/**`, any frontend reference to monolithic `data/indexes/sources.json` (require `sources_manifest.json` + `resolveSourceShardForRef` / `sourcesShardQueryOptions`), any offline-caching loop that hydrates full corpus JSON into `queryClient` heap instead of streaming into `CacheStorage` (`streamPathsToOfflineCache`), or any increase/bypass of `DIST_ASSETS_HARD_LIMIT_BYTES` (`5 MB`) in `scripts/build-corpus-static.ts`.
    - Flag any `queryClient.getQueryData()` read inside a render body (non-reactive); require `useQuery` + `select` or restricting `getQueryData` to imperative callbacks.
    - Verify Playwright tests assert **resolved** content (not just `<details[open]>` or loading placeholders).
 

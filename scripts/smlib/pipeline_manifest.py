@@ -1,12 +1,17 @@
-"""Declarative Shem MiShmuel Import Pipeline Stage Registry (`smlib.pipeline_manifest`).
+"""Declarative Shem MiShmuel Import Pipeline Stage & Manual Utility Registry (`smlib.pipeline_manifest`).
 
-Single source of truth for all ordered stages of a *Shem MiShmuel* range import,
-from range resolution through Option C authoring, post-merge Steps 6A-6F, Phase 2
-apparatus, cross-year evolution, post-import cross-corpus enrichment, and Step 7
-validation gates.
+Single source of truth for:
+  1. `PIPELINE_STAGES`: all 40 ordered stages of a *Shem MiShmuel* range import,
+     from range resolution through Option C authoring, post-merge Steps 6A-6H, and Step 7 gates.
+  2. `MANUAL_UTILITIES`: event-driven out-of-band maintenance, backfill, database-bootstrap,
+     batch-validation, and diagnostic CLIs run between imports, each linked to the shared
+     DAG stage or `smlib` hook that guarantees future-import parity.
+  3. `SHARED_LIBRARY_MODULES`: non-DAG helper/library Python modules under `scripts/` and
+     `.agents/skills/*/scripts/` imported by stages or workflow runners.
 
-Verified by `scripts/verify_docs.py` (ensuring `SKILL.md` documents every stage and
-every entrypoint exists) and `tests/python/test_e2e_mini_pipeline.py`.
+Verified by `scripts/verify_docs.py` (ensuring `SKILL.md` documents every stage and manual
+utility and every entrypoint exists), `tests/python/test_watchdog_and_codebase_guards.py`
+(exhaustive 100% classification of active `.py` scripts), and `tests/python/test_e2e_mini_pipeline.py`.
 """
 
 from __future__ import annotations
@@ -19,6 +24,12 @@ from .schemas import _StrictSchemaModel
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 ModelTier = Literal["deterministic", "flash", "inherit"]
+UtilityTrigger = Literal[
+    "override_edit",
+    "rule_change_backfill",
+    "registry_or_db_bootstrap",
+    "diagnostics_and_ops",
+]
 
 
 class PipelineStageSpec(_StrictSchemaModel):
@@ -33,6 +44,18 @@ class PipelineStageSpec(_StrictSchemaModel):
     requires_run_dir: bool = True
     depends_on: tuple[str, ...] = ()
     emitted_artifacts: tuple[str, ...] = ()
+
+
+class ManualUtilitySpec(_StrictSchemaModel):
+    """Frozen declarative contract for an out-of-band maintenance, bootstrap, or diagnostic CLI."""
+
+    utility_id: str
+    entrypoint: str
+    trigger: UtilityTrigger
+    shared_dag_hook: str
+    mutates_shards: bool = False
+    mutates_local_db: bool = False
+    requires_network: bool = False
 
 
 PIPELINE_STAGES: tuple[PipelineStageSpec, ...] = (
@@ -338,12 +361,154 @@ PIPELINE_STAGES: tuple[PipelineStageSpec, ...] = (
     ),
 )
 
+MANUAL_UTILITIES: tuple[ManualUtilitySpec, ...] = (
+    ManualUtilitySpec(
+        utility_id="clean_corpus_glosses",
+        entrypoint="scripts/clean_corpus_glosses.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="gloss_filter + assemble_and_merge + validate_data",
+        mutates_shards=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="build_beit_midrash_graph",
+        entrypoint="scripts/build_beit_midrash_graph.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="corpus_commit + assemble_and_merge + enrich_post_import",
+    ),
+    ManualUtilitySpec(
+        utility_id="rebuild_matching_indexes",
+        entrypoint="scripts/rebuild_matching_indexes.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="corpus_commit.rebuild_and_commit_corpus_indexes",
+    ),
+    ManualUtilitySpec(
+        utility_id="repair_citation_labels",
+        entrypoint="scripts/repair_citation_labels.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="hebrew_ref_resolver + corpus_commit",
+        mutates_shards=True,
+        mutates_local_db=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="sefaria_export_ingester",
+        entrypoint="scripts/sefaria_export_ingester.py",
+        trigger="registry_or_db_bootstrap",
+        shared_dag_hook="prefetch_missing_sources + expand_parallel_corpus",
+        mutates_local_db=True,
+        requires_network=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="fetch_tanach_and_refs",
+        entrypoint="scripts/fetch_tanach_and_refs.py",
+        trigger="registry_or_db_bootstrap",
+        shared_dag_hook="prefetch_missing_sources + expand_parallel_corpus",
+        mutates_local_db=True,
+        requires_network=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="fetch_sefaria",
+        entrypoint="scripts/fetch_sefaria.py",
+        trigger="registry_or_db_bootstrap",
+        shared_dag_hook="ingest + smlib.sefaria_client",
+        mutates_local_db=True,
+        requires_network=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="pipeline_learning_cli",
+        entrypoint="scripts/pipeline_learning_cli.py",
+        trigger="override_edit",
+        shared_dag_hook="smlib.adaptive_learning.AdaptiveLearningStore",
+        mutates_local_db=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="audit_corpus_health",
+        entrypoint="scripts/audit_corpus_health.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="validate_data --report + post_merge_verify",
+        mutates_local_db=True,
+    ),
+    ManualUtilitySpec(
+        utility_id="eval_parallel_recall",
+        entrypoint="scripts/eval_parallel_recall.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="parallels (parallel_retriever.py)",
+    ),
+    ManualUtilitySpec(
+        utility_id="validate_batch",
+        entrypoint="scripts/validate_batch.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="worker self-validator across all batch_kind stages",
+    ),
+    ManualUtilitySpec(
+        utility_id="collect_blind_verdicts",
+        entrypoint="scripts/collect_blind_verdicts.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="Option B read-only blind-mashgiach fallback",
+    ),
+    ManualUtilitySpec(
+        utility_id="run_affected_checks",
+        entrypoint="scripts/run_affected_checks.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="pre-commit CI verification selector",
+    ),
+    ManualUtilitySpec(
+        utility_id="prepare_citation_batches",
+        entrypoint="scripts/prepare_citation_batches.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="build_compact_packets + Option C authoring",
+    ),
+    ManualUtilitySpec(
+        utility_id="prepare_citation_blind_batches",
+        entrypoint="scripts/prepare_citation_blind_batches.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="blind (prepare_blind_batches.py + citation_scorer.should_auto_accept)",
+    ),
+    ManualUtilitySpec(
+        utility_id="prepare_citation_review_packets",
+        entrypoint="scripts/prepare_citation_review_packets.py",
+        trigger="diagnostics_and_ops",
+        shared_dag_hook="post_merge_verify Step 7B (audit_shard_deterministic)",
+    ),
+    ManualUtilitySpec(
+        utility_id="merge_extracted_citations",
+        entrypoint="scripts/merge_extracted_citations.py",
+        trigger="rule_change_backfill",
+        shared_dag_hook="assemble_and_merge + shard_finalizer",
+        mutates_shards=True,
+        mutates_local_db=True,
+    ),
+)
+
+SHARED_LIBRARY_MODULES: tuple[str, ...] = (
+    ".agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py",
+    ".agents/skills/shem-mishmuel-pipeline/scripts/wave_runner_core.py",
+    "scripts/citation_chain_builder.py",
+    "scripts/citation_highlighter.py",
+    "scripts/citation_zone_matcher.py",
+    "scripts/gloss_filter.py",
+    "scripts/hebrew_ref_data.py",
+    "scripts/hebrew_ref_resolver.py",
+    "scripts/nikud_aligner.py",
+    "scripts/ocr_scan_witness.py",
+    "scripts/rashei_tevos_resolver.py",
+    "scripts/sefaria_nlp.py",
+    "scripts/shard_finalizer.py",
+    "scripts/source_license_resolver.py",
+    "scripts/unresolved_sources_store.py",
+)
+
 STAGES_BY_ID: dict[str, PipelineStageSpec] = {s.stage_id: s for s in PIPELINE_STAGES}
+UTILITIES_BY_ID: dict[str, ManualUtilitySpec] = {u.utility_id: u for u in MANUAL_UTILITIES}
 
 
 def get_stage(stage_id: str) -> PipelineStageSpec:
     """Return the `PipelineStageSpec` for `stage_id`, raising `KeyError` if unknown."""
     return STAGES_BY_ID[stage_id]
+
+
+def get_manual_utility(utility_id: str) -> ManualUtilitySpec:
+    """Return the `ManualUtilitySpec` for `utility_id`, raising `KeyError` if unknown."""
+    return UTILITIES_BY_ID[utility_id]
 
 
 def validate_manifest_dag(*, repo_root: Path | None = None) -> list[str]:
@@ -366,6 +531,57 @@ def validate_manifest_dag(*, repo_root: Path | None = None) -> list[str]:
     return errors
 
 
+def validate_script_classification(*, repo_root: Path | None = None) -> list[str]:
+    """Ensure every active `.py` file outside `smlib/` and `legacy/` is classified in exactly one manifest tier."""
+    root = (ROOT if repo_root is None else Path(repo_root)).resolve()
+    errors: list[str] = []
+
+    dag_eps = {st.entrypoint for st in PIPELINE_STAGES}
+    seen_util_ids: set[str] = set()
+    util_eps: set[str] = set()
+    for u in MANUAL_UTILITIES:
+        if u.utility_id in seen_util_ids:
+            errors.append(f"Duplicate utility_id in MANUAL_UTILITIES: {u.utility_id}")
+        seen_util_ids.add(u.utility_id)
+        if not (root / u.entrypoint).is_file():
+            errors.append(f"Missing entrypoint for manual_utility {u.utility_id}: {u.entrypoint}")
+        if u.entrypoint in dag_eps:
+            errors.append(f"Entrypoint {u.entrypoint} cannot appear in both PIPELINE_STAGES and MANUAL_UTILITIES")
+        if u.entrypoint in util_eps:
+            errors.append(f"Duplicate entrypoint in MANUAL_UTILITIES: {u.entrypoint}")
+        util_eps.add(u.entrypoint)
+
+    lib_eps: set[str] = set()
+    for lp in SHARED_LIBRARY_MODULES:
+        if not (root / lp).is_file():
+            errors.append(f"Missing shared library module in SHARED_LIBRARY_MODULES: {lp}")
+        if lp in dag_eps or lp in util_eps:
+            errors.append(f"SHARED_LIBRARY_MODULES entry {lp} overlaps PIPELINE_STAGES or MANUAL_UTILITIES")
+        if lp in lib_eps:
+            errors.append(f"Duplicate entry in SHARED_LIBRARY_MODULES: {lp}")
+        lib_eps.add(lp)
+
+    classified = dag_eps | util_eps | lib_eps
+    active_py_files: set[str] = set()
+    for scan_dir in (root / "scripts", root / ".agents" / "skills"):
+        if not scan_dir.is_dir():
+            continue
+        for fp in sorted(scan_dir.rglob("*.py")):
+            rel = fp.resolve().relative_to(root)
+            if any(part in ("smlib", "legacy", "__pycache__") for part in rel.parts):
+                continue
+            if fp.name == "__init__.py":
+                continue
+            active_py_files.add(rel.as_posix())
+
+    unclassified = sorted(active_py_files - classified)
+    errors.extend(
+        f"Unclassified Python script {rel!r}: register in PIPELINE_STAGES, MANUAL_UTILITIES, or SHARED_LIBRARY_MODULES"
+        for rel in unclassified
+    )
+    return errors
+
+
 def all_required_verifier_stages() -> tuple[str, ...]:
     """Return all unique `verify_stage_outputs.py --stage` names declared in the manifest."""
     seen: list[str] = []
@@ -385,12 +601,19 @@ def all_required_batch_kinds() -> tuple[str, ...]:
 
 
 __all__ = [
+    "MANUAL_UTILITIES",
+    "ManualUtilitySpec",
     "ModelTier",
-    "PipelineStageSpec",
     "PIPELINE_STAGES",
+    "PipelineStageSpec",
+    "SHARED_LIBRARY_MODULES",
     "STAGES_BY_ID",
+    "UTILITIES_BY_ID",
+    "UtilityTrigger",
+    "all_required_batch_kinds",
+    "all_required_verifier_stages",
+    "get_manual_utility",
     "get_stage",
     "validate_manifest_dag",
-    "all_required_verifier_stages",
-    "all_required_batch_kinds",
+    "validate_script_classification",
 ]

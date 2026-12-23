@@ -173,6 +173,14 @@ __all__ = [
     "ShardDict",
     "resolve_citation_mode_and_status",
     "extract_raw_verdict_fields",
+    "ScaleBudgetMetric",
+    "ScaleBudgetStatus",
+    "AssetManifestFileEntry",
+    "AssetManifestDocument",
+    "ScaleBudgetRule",
+    "ScaleBudgetCheckResult",
+    "ScaleBudgetReport",
+    "OtzariaTargetPreflightReport",
 ]
 
 
@@ -2552,3 +2560,86 @@ class AdaptivePatternAuditRow(_StrictSchemaModel):
 
     def __getitem__(self, item: str) -> Any:
         return getattr(self, item)
+
+
+ScaleBudgetMetric = Literal["raw_bytes", "gzip_bytes", "file_count", "dir_total_bytes"]
+ScaleBudgetStatus = Literal["ok", "warn", "exceeded", "superseded", "missing_optional"]
+
+
+class AssetManifestFileEntry(_StrictSchemaModel):
+    """Per-file content hash and byte size in `dist/data/asset_manifest.json`."""
+
+    sha256_8: str = Field(pattern=r"^[0-9a-f]{8}$")
+    size_bytes: StrictInt = Field(ge=0)
+
+
+class AssetManifestDocument(_StrictSchemaModel):
+    """Top-level build/dev manifest mapping normalized `/data/...` paths to hashes and byte sizes."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=1)
+    total_files: StrictInt = Field(ge=0)
+    total_bytes: StrictInt = Field(ge=0)
+    files: dict[str, AssetManifestFileEntry] = Field(default_factory=dict)
+
+
+class ScaleBudgetRule(_StrictSchemaModel):
+    """Declarative scale threshold and self-triggering sharding playbook for growing data/build artifacts."""
+
+    budget_id: str = Field(min_length=1)
+    target_glob: str = Field(min_length=1)
+    metric: ScaleBudgetMetric
+    warn_threshold: StrictInt = Field(ge=1)
+    hard_limit: StrictInt = Field(ge=1)
+    optional_target: bool = False
+    superseded_when_path_exists: str | None = None
+    remediation_skill: str = Field(min_length=1)
+    remediation_action: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _validate_threshold_ordering(self) -> ScaleBudgetRule:
+        if self.warn_threshold >= self.hard_limit:
+            raise ValueError(
+                f"ScaleBudgetRule {self.budget_id}: warn_threshold ({self.warn_threshold}) "
+                f"must be strictly less than hard_limit ({self.hard_limit})"
+            )
+        return self
+
+
+class ScaleBudgetCheckResult(_StrictSchemaModel):
+    """Evaluated outcome for one `ScaleBudgetRule` against a concrete path or glob."""
+
+    budget_id: str = Field(min_length=1)
+    subject_path: str = Field(min_length=1)
+    metric: ScaleBudgetMetric
+    status: ScaleBudgetStatus
+    measured_value: StrictInt = Field(ge=0)
+    warn_threshold: StrictInt = Field(ge=1)
+    hard_limit: StrictInt = Field(ge=1)
+    remediation_skill: str = Field(min_length=1)
+    remediation_action: str = Field(min_length=1)
+
+
+class ScaleBudgetReport(_StrictSchemaModel):
+    """Aggregated scale-budget evaluation report across corpus indexes, learning state, and build outputs."""
+
+    results: tuple[ScaleBudgetCheckResult, ...] = ()
+    bundled_corpus_chunks_in_dist_assets: tuple[str, ...] = ()
+
+    @property
+    def warnings(self) -> tuple[ScaleBudgetCheckResult, ...]:
+        return tuple(r for r in self.results if r.status == "warn")
+
+    @property
+    def exceeded(self) -> tuple[ScaleBudgetCheckResult, ...]:
+        return tuple(r for r in self.results if r.status == "exceeded")
+
+
+class OtzariaTargetPreflightReport(_StrictSchemaModel):
+    """Step 3 preflight summary verifying registered Otzaria gap targets against `external_segments`."""
+
+    total_targets: StrictInt = Field(ge=0)
+    cached_on_disk: StrictInt = Field(ge=0)
+    indexed_in_sqlite: StrictInt = Field(ge=0)
+    auto_indexed_segments: StrictInt = Field(ge=0)
+    missing_uncached_repo_paths: tuple[str, ...] = ()

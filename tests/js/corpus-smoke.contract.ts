@@ -14,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
+import { buildDevAssetManifest } from "../../scripts/build-corpus-static.ts";
 import { tokenizeClientQuery } from "../../web/search-matcher.ts";
 
 import {
@@ -30,11 +31,24 @@ import {
   profileMaamarDifficulty,
   resolveReadingLensCapabilities,
 } from "../../web/src/lib/readingLens.ts";
+import {
+  resolveSourceShardForRef,
+  type SourcesManifestLookupDoc,
+} from "../../web/src/lib/sourceSnippetLookup.ts";
 import { buildAnnotatedMakorNodes } from "../../web/src/reader/makorSegments.ts";
-import type { GraphDocument, Maamar } from "../../web/src/types/corpus.ts";
+import type {
+  GraphDocument,
+  Maamar,
+  SourcesDocument,
+} from "../../web/src/types/corpus.ts";
 
+const DATA_DIR = path.resolve(import.meta.dirname, "../../data");
 const CORPUS_DIR = path.resolve(import.meta.dirname, "../../data/maamarim");
 const GRAPH_PATH = path.resolve(import.meta.dirname, "../../data/indexes/graph.json");
+const SOURCES_MANIFEST_PATH = path.resolve(
+  import.meta.dirname,
+  "../../data/indexes/sources_manifest.json",
+);
 
 function listJsonFiles(dir: string): string[] {
   return fs
@@ -204,5 +218,60 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
     const pyParsed = JSON.parse(pyOut.trim()) as unknown[];
     const jsParsed = sampleQueries.map((q) => tokenizeClientQuery(q));
     assert.deepEqual(jsParsed, pyParsed);
+  });
+
+  it("synthesizes dev asset_manifest excluding monolithic sources.json, routes live source refs to shards, and passes Python scale_budgets", () => {
+    const devManifest = buildDevAssetManifest(DATA_DIR);
+    assert.equal(devManifest.schema_version, "1.0.0");
+    assert.ok(devManifest.total_files > 0);
+    assert.ok(devManifest.total_bytes > 0);
+    assert.equal("/data/indexes/sources.json" in devManifest.files, false);
+    assert.equal("/data/indexes/sources_manifest.json" in devManifest.files, true);
+    assert.equal("/data/indexes/graph.json" in devManifest.files, true);
+
+    const sourcesManifest = JSON.parse(
+      fs.readFileSync(SOURCES_MANIFEST_PATH, "utf8"),
+    ) as SourcesManifestLookupDoc;
+    const corpora = sourcesManifest.corpora ?? [];
+    assert.ok(corpora.length > 0);
+
+    for (const corp of corpora) {
+      const corpusId = corp.corpus_id ?? corp.category ?? "";
+      const relShard = corp.shard_path ?? corp.path ?? "";
+      assert.ok(corpusId.length > 0 && relShard.length > 0);
+      const shardKey = `/data/${relShard.replace(/^data\//, "")}`;
+      assert.equal(
+        shardKey in devManifest.files,
+        true,
+        `Missing source category shard ${shardKey} in synthesized asset_manifest`,
+      );
+      const shardAbs = path.resolve(DATA_DIR, "..", relShard);
+      const shardDoc = JSON.parse(
+        fs.readFileSync(shardAbs, "utf8"),
+      ) as SourcesDocument;
+      const sampleRef = shardDoc.corpora[0]?.books[0]?.loci[0]?.sefaria_ref;
+      if (sampleRef !== undefined && sampleRef.length > 0) {
+        const resolved = resolveSourceShardForRef(sourcesManifest, sampleRef);
+        // If a book_slug is shared across multiple categories, resolveSourceShardForRef returns null
+        // intentionally to trigger multi-shard fallback; otherwise it must match corpusId.
+        if (resolved !== null) {
+          assert.equal(resolved.corpusId, corpusId);
+        }
+      }
+    }
+
+    const repoRoot = path.resolve(import.meta.dirname, "../..");
+    const pyBudgetScript = [
+      "import json",
+      "from pathlib import Path",
+      "from smlib.scale_budgets import evaluate_scale_budgets",
+      "rep = evaluate_scale_budgets(repo_root=Path.cwd(), include_build_outputs=False)",
+      "print(json.dumps({'rules_checked': len(rep.results), 'exceeded_count': len(rep.exceeded)}))",
+    ].join("; ");
+    const pyBudgetOut = JSON.parse(
+      runStdlibPython(repoRoot, pyBudgetScript, []).trim(),
+    ) as { readonly rules_checked: number; readonly exceeded_count: number };
+    assert.ok(pyBudgetOut.rules_checked >= 8);
+    assert.equal(pyBudgetOut.exceeded_count, 0);
   });
 });

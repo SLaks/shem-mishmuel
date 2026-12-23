@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import {
   clearStudyTable,
   exportStudyData,
@@ -17,12 +17,18 @@ import {
   upsertChazarahCards,
 } from "../../../study-store.ts";
 import {
+  ensureAssetManifestLoaded,
   getAllDataModulePaths,
-  loadData,
-  queryClient,
-  queryKeys,
+  getAssetManifest,
+  streamPathsToOfflineCache,
 } from "../../data/queries.ts";
-import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import { getUiDir, getUiStrings, sectionTitleUi } from "../../i18n/strings.ts";
+import {
+  formatByteSizeUi,
+  selectOfflinePackPaths,
+  sumPackBytes,
+  type OfflinePackScope,
+} from "../../lib/assetManifest.ts";
 import {
   exportSefariaSourceSheetJson,
   exportStudyTableMarkdown,
@@ -46,9 +52,24 @@ export function StudyHubModal(): ReactNode {
   useAppSelector((s) => s.studyRevision);
 
   const [offlineStatus, setOfflineStatus] = useState("");
+  const [offlineScope, setOfflineScope] = useState<OfflinePackScope>("section");
   const [revealedCardIds, setRevealedCardIds] = useState<Readonly<Record<string, boolean>>>({});
   const [practiceAll, setPracticeAll] = useState(false);
   const [sheetTitle, setSheetTitle] = useState("");
+  const [loadedAssetManifest, setLoadedAssetManifest] = useState(() => getAssetManifest());
+
+  useEffect(() => {
+    if (loadedAssetManifest !== null) return;
+    let active = true;
+    void ensureAssetManifestLoaded().then((doc) => {
+      if (active && doc !== null) {
+        setLoadedAssetManifest(doc);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [loadedAssetManifest]);
 
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -136,43 +157,65 @@ export function StudyHubModal(): ReactNode {
     }
   };
 
+  const activeSectionId =
+    (currentMaamar !== null ? tocById[currentMaamar.maamar_id]?.section_id : undefined) ??
+    flatTocList[0]?.section_id ??
+    null;
+  const activeSectionTitleHe =
+    (activeSectionId !== null
+      ? flatTocList.find((e) => e.section_id === activeSectionId)?.section_title_he
+      : undefined) ?? "";
+  const activeSectionLabel =
+    activeSectionId !== null
+      ? sectionTitleUi(uiLang, activeSectionId, activeSectionTitleHe || activeSectionId)
+      : "";
+
+  const allOfflinePaths = getAllDataModulePaths();
+  const assetManifest = loadedAssetManifest ?? getAssetManifest();
+  const indexesPaths = selectOfflinePackPaths(allOfflinePaths, "indexes", activeSectionId);
+  const sectionPaths = selectOfflinePackPaths(allOfflinePaths, "section", activeSectionId);
+  const effectiveOfflineScope: OfflinePackScope =
+    offlineScope === "section" && (activeSectionId === null || activeSectionLabel === "")
+      ? "indexes"
+      : offlineScope;
+  const targetOfflinePaths = selectOfflinePackPaths(
+    allOfflinePaths,
+    effectiveOfflineScope,
+    activeSectionId,
+  );
+
+  const indexesSizeUi = formatByteSizeUi(sumPackBytes(indexesPaths, assetManifest));
+  const sectionSizeUi = formatByteSizeUi(sumPackBytes(sectionPaths, assetManifest));
+  const fullSizeUi = formatByteSizeUi(sumPackBytes(allOfflinePaths, assetManifest));
+
   const handleCacheOffline = async (): Promise<void> => {
-    const paths = getAllDataModulePaths();
-    let done = 0;
+    const paths = selectOfflinePackPaths(
+      getAllDataModulePaths(),
+      effectiveOfflineScope,
+      activeSectionId,
+    );
     const total = paths.length;
     setOfflineStatus(dict.cacheOfflineProgress(0, total));
-    let idx = 0;
-    const worker = async (): Promise<void> => {
-      while (idx < paths.length) {
-        const relPath = paths[idx];
-        idx += 1;
-        if (!relPath) continue;
-        try {
-          await queryClient.query({
-            queryKey: queryKeys.dataFile(relPath),
-            queryFn: () => loadData(relPath),
-          });
-        } catch {
-          // ignore individual failures
+    const res = await streamPathsToOfflineCache(paths, {
+      concurrency: 10,
+      onProgress: (done, tot) => {
+        if (done === 0 || done % 15 === 0 || done === tot) {
+          setOfflineStatus(
+            done >= tot ? dict.cacheOfflineDone : dict.cacheOfflineProgress(done, tot),
+          );
         }
-        done += 1;
-        if (done % 15 === 0 || done === total) {
-          setOfflineStatus(done >= total ? dict.cacheOfflineDone : dict.cacheOfflineProgress(done, total));
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 12 }, worker));
-    const loadedAssets = performance
-      .getEntriesByType("resource")
-      .map((entry) => entry.name)
-      .filter((u) => u.startsWith(`${window.location.origin}/assets/`));
-    await Promise.all(
-      loadedAssets.map((u) =>
-        fetch(u).catch(() => {
-          // ignore cache fetch failure
-        }),
-      ),
-    );
+      },
+    });
+    if (res.quotaExceeded === true) {
+      const neededUi = formatByteSizeUi(res.neededBytes ?? 0);
+      const availUi = formatByteSizeUi(res.availableBytes ?? 0);
+      setOfflineStatus(
+        isEn
+          ? `Insufficient browser storage (${availUi} free, ${neededUi} required). Select a smaller offline pack.`
+          : `אין די שטח אחסון בדפדפן (${availUi} פנויים, נדרשים ${neededUi}). בחרו חבילת אופליין מצומצמת יותר.`,
+      );
+      return;
+    }
     setOfflineStatus(dict.cacheOfflineDone);
   };
 
@@ -637,6 +680,51 @@ export function StudyHubModal(): ReactNode {
                 />
               </label>
             </div>
+            <div
+              role="group"
+              aria-label={isEn ? "Offline download scope" : "היקף שמירה לקריאה אופליין"}
+              style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}
+            >
+              <button
+                type="button"
+                className={`prefs-opt-btn${effectiveOfflineScope === "indexes" ? " active" : ""}`}
+                aria-pressed={effectiveOfflineScope === "indexes"}
+                data-offline-scope="indexes"
+                onClick={() => {
+                  setOfflineScope("indexes");
+                }}
+              >
+                {isEn ? "Core Indexes" : "מפתחות בלבד"}
+                {indexesSizeUi !== "" ? ` (${indexesSizeUi})` : ""}
+              </button>
+              {activeSectionId !== null && activeSectionLabel !== "" && (
+                <button
+                  type="button"
+                  className={`prefs-opt-btn${effectiveOfflineScope === "section" ? " active" : ""}`}
+                  aria-pressed={effectiveOfflineScope === "section"}
+                  data-offline-scope="section"
+                  onClick={() => {
+                    setOfflineScope("section");
+                  }}
+                >
+                  {isEn ? "Current Section: " : "מדור נוכחי: "}
+                  <bdi dir="rtl">{activeSectionLabel}</bdi>
+                  {sectionSizeUi !== "" ? ` (${sectionSizeUi})` : ""}
+                </button>
+              )}
+              <button
+                type="button"
+                className={`prefs-opt-btn${effectiveOfflineScope === "full" ? " active" : ""}`}
+                aria-pressed={effectiveOfflineScope === "full"}
+                data-offline-scope="full"
+                onClick={() => {
+                  setOfflineScope("full");
+                }}
+              >
+                {isEn ? "Full Sefer" : "כל הספר"}
+                {fullSizeUi !== "" ? ` (${fullSizeUi})` : ""}
+              </button>
+            </div>
             <button
               type="button"
               id="btn-cache-offline"
@@ -647,7 +735,18 @@ export function StudyHubModal(): ReactNode {
             >
               <DownloadIcon size={14} />
               {" "}
-              {dict.cacheOfflineBtn}
+              {effectiveOfflineScope === "full"
+                ? dict.cacheOfflineBtn
+                : effectiveOfflineScope === "section"
+                  ? isEn
+                    ? "Save Current Section Offline"
+                    : "שמור מדור נוכחי לקריאה אופליין"
+                  : isEn
+                    ? "Save Core Indexes Offline"
+                    : "שמור מפתחות לקריאה אופליין"}
+              {targetOfflinePaths.length > 0
+                ? ` (${String(targetOfflinePaths.length)})`
+                : ""}
             </button>
             <div id="offline-cache-status" className="toc-meta-mini">
               {offlineStatus}

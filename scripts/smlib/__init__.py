@@ -23,10 +23,11 @@ Modules:
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
 - `smlib.paths`             Canonical repo, data, local_db, SQLite, and registry path constants.
 - `smlib.phase3_indexes`    Deterministic Phase 3 index builders (`biurei_musagim.json` and `era_and_lineage.json`).
-- `smlib.pipeline_manifest` Declarative pipeline stage DAG and validator/verifier parity registry.
+- `smlib.pipeline_manifest` Declarative pipeline stage DAG, manual utility registry, and exhaustive script classification.
 - `smlib.quote_worthiness` Adaptive quote-worthiness, 68-vol *Shem MiShmuel* contrastive prose log-odds, and concept-vs-glue classification.
 - `smlib.red_flags`         Stop-the-Line red-flag clustering, circuit breakers, and pause reporting.
-- `smlib.schemas`           Pydantic v2 typed contracts for blind verdicts, author decisions, zones, and girsa resolution.
+- `smlib.scale_budgets`     Declarative data, index, learning-store, and frontend bundle scale ratchets & sharding playbooks.
+- `smlib.schemas`           Pydantic v2 typed contracts for blind verdicts, author decisions, zones, scale budgets, and girsa resolution.
 - `smlib.sefaria_client`    Sefaria v1 texts client with cache envelopes and title-mismatch guard.
 - `smlib.catalog`           Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
@@ -73,6 +74,7 @@ __all__ = [
     "pipeline_manifest",
     "quote_worthiness",
     "red_flags",
+    "scale_budgets",
     "schemas",
     "sefaria_client",
     "topic_matcher",

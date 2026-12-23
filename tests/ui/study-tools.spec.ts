@@ -234,4 +234,70 @@ test.describe("Active Study Tools: Bookmarks, Notes, Highlights, Attribution Cop
 
     await cleanContext.close();
   });
+
+  test("tiered offline packs preserve Hebrew Parsha titles in he/en, stream Core Indexes to CacheStorage, and omit monolithic sources.json", async ({
+    page,
+  }) => {
+    // Monolithic /data/indexes/sources.json is excluded (404), while /data/asset_manifest.json is served (200)
+    const monoSourcesResp = await page.request.get("/data/indexes/sources.json");
+    expect(monoSourcesResp.status()).toBe(404);
+
+    const manifestResp = await page.request.get("/data/asset_manifest.json");
+    expect(manifestResp.status()).toBe(200);
+    const manifestJson = (await manifestResp.json()) as {
+      readonly schema_version: string;
+      readonly files: Record<string, { readonly sha256_8: string; readonly size_bytes: number }>;
+    };
+    expect(manifestJson.schema_version).toBe("1.0.0");
+    expect("/data/indexes/sources.json" in manifestJson.files).toBe(false);
+    expect("/data/indexes/sources_manifest.json" in manifestJson.files).toBe(true);
+
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    await page.getByRole("button", { name: /סימניות, הערות אישיות ומעקב לימוד/ }).click();
+    const hub = page.getByRole("dialog", { name: /הלימוד שלי/ });
+    await expect(hub).toBeVisible();
+    await hub.getByRole("tab", { name: "גיבוי ואופליין" }).click();
+
+    const indexesBtn = hub.locator('[data-offline-scope="indexes"]');
+    const sectionBtn = hub.locator('[data-offline-scope="section"]');
+    const fullBtn = hub.locator('[data-offline-scope="full"]');
+
+    await expect(indexesBtn).toContainText("מפתחות בלבד");
+    await expect(sectionBtn).toContainText("מדור נוכחי:");
+    await expect(sectionBtn).toContainText("פרשת וישב");
+    await expect(fullBtn).toContainText("כל הספר");
+
+    // Default scope is Current Section when viewing a discourse
+    await expect(sectionBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(indexesBtn).toHaveAttribute("aria-pressed", "false");
+
+    // Select Core Indexes and stream to CacheStorage
+    await indexesBtn.click();
+    await expect(indexesBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(sectionBtn).toHaveAttribute("aria-pressed", "false");
+
+    await hub.locator("#btn-cache-offline").click();
+    await expect(hub.locator("#offline-cache-status")).toContainText(
+      "כל המאמרים נשמרו לקריאה אופליין!",
+      { timeout: 15_000 },
+    );
+
+    // Switch UI language to English in-place and confirm Parsha title stays in Hebrew
+    await page.keyboard.press("l");
+    await expect(page.locator("html")).toHaveAttribute("data-ui-lang", "en");
+    const enHub = page.getByRole("dialog", { name: /My Study/ });
+    await expect(enHub.locator('[data-offline-scope="indexes"]')).toContainText("Core Indexes");
+    await expect(enHub.locator('[data-offline-scope="section"]')).toContainText("Current Section:");
+    await expect(enHub.locator('[data-offline-scope="section"]')).toContainText("פרשת וישב");
+    await expect(enHub.locator('[data-offline-scope="full"]')).toContainText("Full Sefer");
+
+    await enHub.getByRole("button", { name: "Close" }).click();
+
+    // Verify Source Index (/sources) loads cleanly from shards without /data/indexes/sources.json
+    await page.goto("/sources");
+    await expect(page.getByRole("heading", { level: 2, name: /Source Index|מפתח מראי מקומות/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "בראשית" }).first()).toBeVisible();
+  });
 });

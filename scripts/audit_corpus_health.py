@@ -562,10 +562,26 @@ def run_corpus_health_audit(
             "precision_red_flag_count": len(precision_red_flags),
             "precision_red_flags": precision_red_flags,
         },
+        "scale_budgets": _build_scale_budgets_telemetry(eff_shards_dir),
     }
     if write and eff_report_path is not None:
         atomic_write_json(eff_report_path, report, indent=2)
     return report
+
+
+def _build_scale_budgets_telemetry(shards_dir: Path) -> dict[str, object]:
+    from smlib.scale_budgets import evaluate_scale_budgets, format_exceeded_budget_error, format_warn_budget_notice
+
+    # Infer effective repo root when shards_dir is `<root>/data/maamarim`
+    cand_root = shards_dir.parent.parent if shards_dir.name == "maamarim" and shards_dir.parent.name == "data" else ROOT
+    rep = evaluate_scale_budgets(repo_root=cand_root, include_build_outputs=(cand_root == ROOT))
+    return {
+        "warning_count": len(rep.warnings),
+        "exceeded_count": len(rep.exceeded),
+        "bundled_corpus_chunks": list(rep.bundled_corpus_chunks_in_dist_assets),
+        "warnings": [format_warn_budget_notice(w) for w in rep.warnings],
+        "exceeded": [format_exceeded_budget_error(e) for e in rep.exceeded],
+    }
 
 
 def print_health_summary(report: dict[str, Any]) -> None:
@@ -587,6 +603,15 @@ def print_health_summary(report: dict[str, Any]) -> None:
     print(f"  Excerpt high-IDF misses:     {cr['excerpt_high_idf_miss_count']}")
     print(f"  Nikud minority bigrams:      {nk['minority_bigram_outlier_count']}")
     print(f"  Nikud->typo queued items:    {nk['routed_typo_queue_count']}")
+    sb_doc = report.get("scale_budgets") or {}
+    print(
+        f"  Scale budget alerts:         {int(sb_doc.get('warning_count', 0))} warn / "
+        f"{int(sb_doc.get('exceeded_count', 0))} exceeded"
+    )
+    for sb_msg in (sb_doc.get("warnings") or [])[:5]:
+        print(f"    - WARN: {sb_msg}")
+    for sb_err in (sb_doc.get("exceeded") or [])[:5]:
+        print(f"    - EXCEEDED: {sb_err}")
     drift_doc = report.get("learning_channel_drift") or {}
     drift_cnt = int(drift_doc.get("alert_count", 0))
     print(f"  Learning channel drift:      {drift_cnt}")

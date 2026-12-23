@@ -1576,6 +1576,69 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             msg=f"dict[str, Any] count ({total}) exceeded ratchet ceiling 1615; prefer Pydantic models in smlib.schemas",
         )
 
+    def test_exhaustive_python_script_classification(self) -> None:
+        """100% of active Python files outside scripts/smlib/ and scripts/legacy/ must be classified."""
+        from smlib.pipeline_manifest import (
+            MANUAL_UTILITIES,
+            SHARED_LIBRARY_MODULES,
+            validate_script_classification,
+        )
+
+        self.assertEqual(validate_script_classification(repo_root=ROOT), [])
+        self.assertGreaterEqual(len(MANUAL_UTILITIES), 17)
+        self.assertGreaterEqual(len(SHARED_LIBRARY_MODULES), 15)
+        for spec in MANUAL_UTILITIES:
+            self.assertTrue(
+                (ROOT / spec.entrypoint).is_file(),
+                msg=f"Missing manual utility entrypoint on disk: {spec.entrypoint}",
+            )
+
+    def test_no_import_meta_glob_on_data_or_monolithic_sources_in_web(self) -> None:
+        """Frontend code under web/ must never bundle /data/**/*.json via import.meta.glob or fetch monolithic sources.json."""
+        web_dir = ROOT / "web"
+        offenders: list[str] = []
+        for ts_path in sorted(web_dir.rglob("*")):
+            if not ts_path.is_file() or ts_path.suffix not in {".ts", ".tsx"}:
+                continue
+            rel = ts_path.relative_to(ROOT).as_posix()
+            text = ts_path.read_text(encoding="utf-8")
+            if "import.meta.glob" in text and "data" in text:
+                offenders.append(f"{rel}: uses import.meta.glob on data/")
+            if "indexes/sources.json" in text:
+                offenders.append(f"{rel}: references monolithic indexes/sources.json")
+        self.assertEqual(offenders, [], msg=f"Static corpus delivery guard violations: {offenders}")
+
+    def test_scale_budgets_rules_valid_and_documented_in_skills(self) -> None:
+        """Every ScaleBudgetRule must pass against live repo data and be explicitly documented in .agents/skills/."""
+        from smlib.scale_budgets import SCALE_BUDGET_RULES, evaluate_scale_budgets
+
+        self.assertGreaterEqual(len(SCALE_BUDGET_RULES), 10)
+        report = evaluate_scale_budgets(repo_root=ROOT, include_build_outputs=False)
+        self.assertEqual(
+            len(report.exceeded),
+            0,
+            msg=f"Live corpus violated hard scale budget: {[e.budget_id for e in report.exceeded]}",
+        )
+
+        skills_text = "\n".join(
+            md.read_text(encoding="utf-8") for md in sorted((ROOT / ".agents" / "skills").rglob("SKILL.md"))
+        )
+        missing_in_skills: list[str] = []
+        missing_skill_files: list[str] = []
+        for rule in SCALE_BUDGET_RULES:
+            skill_rel = rule.remediation_skill.split("#", 1)[0]
+            if not (ROOT / skill_rel).is_file():
+                missing_skill_files.append(f"{rule.budget_id} -> {rule.remediation_skill}")
+            if rule.budget_id not in skills_text:
+                missing_in_skills.append(rule.budget_id)
+
+        self.assertEqual(missing_skill_files, [], msg=f"Missing remediation_skill files: {missing_skill_files}")
+        self.assertEqual(
+            missing_in_skills,
+            [],
+            msg=f"ScaleBudgetRule IDs missing from .agents/skills/**/SKILL.md: {missing_in_skills}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

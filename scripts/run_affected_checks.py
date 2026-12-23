@@ -114,6 +114,8 @@ def _is_contract_trigger(rel: str) -> bool:
         "web/search-matcher.ts",
         "tests/js/corpus-smoke.contract.ts",
         "scripts/smlib/schemas.py",
+        "scripts/smlib/scale_budgets.py",
+        "scripts/smlib/pipeline_manifest.py",
         "scripts/smlib/corpus_commit.py",
         "scripts/citation_highlighter.py",
     )

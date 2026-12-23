@@ -13,19 +13,21 @@ Actions performed:
      "ראשי תיבות" abbreviation explanations) plus intra-maamar duplicates.
   4. Drops all curated obvious / plain-Hebrew / universally known / text-self-explained
      glosses so `glosses_he` explains ONLY genuinely non-obvious terms.
+  5. Runs `shard_finalizer.finalize_shard()` on modified shards before atomic commit,
+     and stays idempotent across repeat runs once historical trims/drops are already applied.
 
 Usage:
-  python scripts/clean_corpus_glosses.py --dry-run
-  python scripts/clean_corpus_glosses.py --apply
+  uv run python scripts/clean_corpus_glosses.py --dry-run
+  uv run python scripts/clean_corpus_glosses.py --apply
 """
 
 from __future__ import annotations
 
 import argparse
-import json
-import sys
 from datetime import datetime, timezone
+import json
 from pathlib import Path
+import sys
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,19 +37,30 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import gloss_filter as gf
 import rashei_tevos_resolver as rtr
+import shard_finalizer as sf
+import source_license_resolver as slr
+from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
-from smlib.io import ensure_utf8_stdio
+from smlib.citation_scorer import CitationCorpusContext
+from smlib.io import ensure_utf8_stdio, open_readonly_or_empty_sqlite
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
-
+SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 CURATED_GLOSS_OVERRIDES_PATH = ROOT / "local_db" / "curated_gloss_overrides.json"
-TRIMS, CURATED_OBVIOUS_DROPS = gf.load_curated_gloss_overrides(CURATED_GLOSS_OVERRIDES_PATH)
 
 
-def run_cleanup(*, apply: bool) -> int:
+def run_cleanup(
+    *,
+    apply: bool,
+    overrides_path: Path | None = None,
+    sqlite_path: Path | None = None,
+) -> int:
     ensure_utf8_stdio()
+    eff_overrides_path = CURATED_GLOSS_OVERRIDES_PATH if overrides_path is None else overrides_path
+    eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
+    trims, curated_obvious_drops = gf.load_curated_gloss_overrides(eff_overrides_path)
     overrides = rtr.load_contextual_overrides()
     shard_paths = sorted(SHARDS_DIR.rglob("*.json"))
 
@@ -64,18 +77,22 @@ def run_cleanup(*, apply: bool) -> int:
     remaining_rt_overlaps: list[tuple[str, int, str, list[str]]] = []
 
     seen_trims: set[tuple[str, int, str]] = set()
+    already_trimmed: set[tuple[str, int, str]] = set()
     seen_curated: set[tuple[str, int, str]] = set()
+    scanned_seg_raw: dict[tuple[str, int], str] = {}
+    scanned_seg_phrases: dict[tuple[str, int], set[str]] = {}
     pending_writes: list[tuple[Path, dict[str, Any]]] = []
 
     for sp in shard_paths:
         doc = json.loads(sp.read_text(encoding="utf-8"))
-        mid = doc["maamar_id"]
+        mid = str(doc["maamar_id"])
         shard_changed = False
         seen_gl_keys: set[str] = set()
 
         for seg in doc.get("segments", []):
             sidx = int(seg["seg_index"])
-            raw = seg["source_raw"]
+            raw = str(seg["source_raw"])
+            scanned_seg_raw[(mid, sidx)] = raw
 
             old_rts = seg.get("rashei_tevos", [])
             new_rts = rtr.extract_rashei_tevos(raw, maamar_id=mid, seg_index=sidx, contextual_overrides=overrides)
@@ -100,9 +117,9 @@ def run_cleanup(*, apply: bool) -> int:
                 gtxt = str(gl["gloss_he"])
                 key = (mid, sidx, ph)
 
-                if key in TRIMS:
+                if key in trims:
                     seen_trims.add(key)
-                    new_ph, new_gtxt = TRIMS[key]
+                    new_ph, new_gtxt = trims[key]
                     win_lo = max(0, gs - 2)
                     win_hi = min(len(raw), ge + 2)
                     rel_pos = raw[win_lo:win_hi].find(new_ph)
@@ -124,7 +141,7 @@ def run_cleanup(*, apply: bool) -> int:
                     gtxt = new_gtxt
                     trimmed += 1
                     shard_changed = True
-                elif key in CURATED_OBVIOUS_DROPS:
+                elif key in curated_obvious_drops:
                     seen_curated.add(key)
                     dropped_curated_obvious += 1
                     shard_changed = True
@@ -156,33 +173,86 @@ def run_cleanup(*, apply: bool) -> int:
                 if ov_rts:
                     remaining_rt_overlaps.append((mid, sidx, ph, ov_rts))
 
+            scanned_seg_phrases[(mid, sidx)] = {str(g["phrase_he"]) for g in new_glosses}
+
             if new_glosses != old_glosses:
                 shard_changed = True
             if new_glosses:
                 seg["glosses_he"] = new_glosses
                 after_glosses += len(new_glosses)
                 segs_with_glosses_after += 1
-            else:
-                if "glosses_he" in seg:
-                    seg.pop("glosses_he", None)
-                    shard_changed = True
+            elif "glosses_he" in seg:
+                seg.pop("glosses_he", None)
+                shard_changed = True
 
         if shard_changed:
             shards_modified += 1
             pending_writes.append((sp, doc))
 
-    missing_trims = set(TRIMS) - seen_trims
-    missing_curated = CURATED_OBVIOUS_DROPS - seen_curated
+    missing_trims: list[tuple[str, int, str]] = []
+    for t_key, (new_ph, _new_gtxt) in trims.items():
+        if t_key in seen_trims:
+            continue
+        seg_key = (t_key[0], t_key[1])
+        seg_raw_txt = scanned_seg_raw.get(seg_key)
+        if seg_raw_txt is not None and (new_ph in scanned_seg_phrases.get(seg_key, set()) or new_ph in seg_raw_txt):
+            already_trimmed.add(t_key)
+        else:
+            missing_trims.append(t_key)
+
+    missing_curated = [
+        c_key
+        for c_key in curated_obvious_drops
+        if c_key not in seen_curated and (c_key[0], c_key[1]) not in scanned_seg_raw
+    ]
+    already_dropped_curated = len(curated_obvious_drops) - len(seen_curated) - len(missing_curated)
+
     if missing_trims or missing_curated:
-        msg = f"Expected cleanup targets missing/unmatched: trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}"
+        msg = (
+            f"Expected cleanup target segments missing from scanned shards: "
+            f"trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}"
+        )
         print(f"ERROR: {msg}")
         return 1
+
+    audits_doc: dict[str, Any] = {}
+    if pending_writes:
+        # Finalize changed shards in-memory even during --dry-run so span/editorial parity is verified before --apply.
+        audits_dir = DATA_DIR / "audits"
+        audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
+        audits_by_id = {
+            str(a["audit_id"]): a for a in (audits_doc.get("audits") or []) if isinstance(a, dict) and "audit_id" in a
+        }
+        needed_refs = {
+            str(c.get("sefaria_ref") or "").strip()
+            for _sp, d in pending_writes
+            for c in (d.get("citations") or [])
+            if str(c.get("sefaria_ref") or "").strip() and not str(c.get("sefaria_ref") or "").startswith("External:")
+        }
+        ctx = (
+            CitationCorpusContext.from_sqlite(eff_sqlite_path, needed_refs=needed_refs)
+            if eff_sqlite_path.exists()
+            else CitationCorpusContext()
+        )
+        lic_resolver = slr.SourceLicenseResolver()
+        with open_readonly_or_empty_sqlite(eff_sqlite_path) as conn:
+            cur = conn.cursor()
+            for _sp, doc in pending_writes:
+                sf.finalize_shard(
+                    doc,
+                    sqlite_cur=cur,
+                    sqlite_conn=conn,
+                    audits_by_id=audits_by_id,
+                    lic_resolver=lic_resolver,
+                    ctx=ctx,
+                    close_spans=False,
+                    create_editorial_if_missing=False,
+                )
 
     if apply and pending_writes:
         from smlib.io import atomic_write_json
 
         if (DATA_DIR / "indexes").is_dir() and MANIFEST_PATH.exists():
-            from smlib.audits_store import load_audits_doc
             from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 
             all_shard_docs = {str(d.get("maamar_id") or sp.stem): d for sp, d in pending_writes}
@@ -190,13 +260,11 @@ def run_cleanup(*, apply: bool) -> int:
                 if sp.stem not in all_shard_docs:
                     d_other = json.loads(sp.read_text(encoding="utf-8"))
                     all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
-            audits_dir = DATA_DIR / "audits"
-            audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
             rebuild_and_commit_corpus_indexes(
                 data_dir=DATA_DIR,
                 shard_docs=all_shard_docs,
                 audits_doc=audits_doc,
-                sqlite_path=ROOT / "local_db" / "sefaria.sqlite",
+                sqlite_path=eff_sqlite_path,
                 changed_shard_writes=pending_writes,
                 stage="clean_corpus_glosses",
             )
@@ -217,9 +285,9 @@ def run_cleanup(*, apply: bool) -> int:
     print(f"  after_glosses:            {after_glosses}")
     print(f"  segs_with_glosses_before: {segs_with_glosses_before}")
     print(f"  segs_with_glosses_after:  {segs_with_glosses_after}")
-    print(f"  trimmed:                  {trimmed}")
+    print(f"  trimmed:                  {trimmed} (already_trimmed={len(already_trimmed)})")
     print(f"  dropped_rt_guardrail:     {dropped_rt_guardrail}")
-    print(f"  dropped_curated_obvious:  {dropped_curated_obvious}")
+    print(f"  dropped_curated_obvious:  {dropped_curated_obvious} (already_dropped={already_dropped_curated})")
     print(f"  dropped_duplicate:        {dropped_duplicate}")
     print(f"  remaining_rt_overlaps:    {len(remaining_rt_overlaps)} -> {remaining_rt_overlaps}")
     return 0

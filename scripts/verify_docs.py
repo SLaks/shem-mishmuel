@@ -167,14 +167,27 @@ def main() -> int:
     scripts_dir = str(ROOT / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
-    from smlib.pipeline_manifest import PIPELINE_STAGES, validate_manifest_dag
+    from smlib.pipeline_manifest import (
+        MANUAL_UTILITIES,
+        PIPELINE_STAGES,
+        validate_manifest_dag,
+        validate_script_classification,
+    )
 
     errors.extend(validate_manifest_dag(repo_root=ROOT))
+    errors.extend(validate_script_classification(repo_root=ROOT))
     for st in PIPELINE_STAGES:
         ep_name = Path(st.entrypoint).name
         if ep_name not in skill_txt:
             errors.append(
                 f"[SKILL.md] Missing pipeline manifest stage {st.stage_id!r} ({st.step_label}): {st.entrypoint}"
+            )
+    combined_ops_docs = "\n".join([skill_txt, agents_txt])
+    for mu in MANUAL_UTILITIES:
+        ep_name = Path(mu.entrypoint).name
+        if ep_name not in combined_ops_docs:
+            errors.append(
+                f"[SKILL.md / AGENTS.md] Missing manual_utility documentation for {mu.utility_id!r}: {mu.entrypoint}"
             )
 
     if errors:

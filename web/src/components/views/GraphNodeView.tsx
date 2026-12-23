@@ -7,6 +7,8 @@ import {
   hasDataModule,
   maamarQueryOptions,
   sourcesIndexQueryOptions,
+  sourcesManifestQueryOptions,
+  sourcesShardQueryOptions,
 } from "../../data/queries.ts";
 import {
   formatHebrewYearDisplay,
@@ -17,14 +19,18 @@ import {
 } from "../../i18n/strings.ts";
 import { buildGraphNodeDetail } from "../../lib/graphNodeDetail.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import { lookupSourceLocus } from "../../lib/sourceSnippetLookup.ts";
+import {
+  lookupSourceLocus,
+  resolveSourceShardForRef,
+  type SourcesManifestLookupDoc,
+} from "../../lib/sourceSnippetLookup.ts";
 import { getCompiledTopology } from "../../reader/engineAdapters.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import {
   openDynastyMasterPopup,
   openEntitySnippetPopup,
 } from "../../state/entityPopupStore.ts";
-import type { UiLang } from "../../types/corpus.ts";
+import type { SourcesDocument, UiLang } from "../../types/corpus.ts";
 import { intToGematria, normalizeExternalUrl } from "../../utils/format.ts";
 import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 import { ChevronStartIcon, ExternalLinkIcon } from "../common/Icons.tsx";
@@ -110,13 +116,41 @@ export const GraphNodeView = memo(function GraphNodeView({
     });
   }, [effectiveGraph, effectiveMotifs, nodeId, originMaamar, tocById, topologyDoc, topics]);
 
-  // Lazy-load sources.json only when this node actually has a Primary Graph Source
+  // Lazy-load only the targeted category source shard when this node has a Primary Graph Source
   const hasParentSourceRef = (detail.parentSource?.sefariaRef ?? "").trim() !== "";
-  const hasSourcesIndex = hasDataModule("data/indexes/sources.json");
-  const { data: sourcesDoc, isLoading: sourcesLoading } = useQuery({
-    ...sourcesIndexQueryOptions(),
-    enabled: hasParentSourceRef && hasSourcesIndex,
+  const sourcesManifestPath = "data/indexes/sources_manifest.json";
+  const hasSourcesManifest = hasDataModule(sourcesManifestPath);
+  const { data: sourcesManifestDoc, isLoading: sourcesManifestLoading } = useQuery({
+    ...sourcesManifestQueryOptions<SourcesManifestLookupDoc>(sourcesManifestPath),
+    enabled: hasParentSourceRef && hasSourcesManifest,
   });
+  const targetedParentShard = useMemo(
+    () =>
+      hasParentSourceRef
+        ? resolveSourceShardForRef(sourcesManifestDoc, detail.parentSource?.sefariaRef)
+        : null,
+    [detail.parentSource?.sefariaRef, hasParentSourceRef, sourcesManifestDoc],
+  );
+  const canLoadParentShard =
+    targetedParentShard !== null && hasDataModule(targetedParentShard.shardPath);
+  const { data: targetedParentSourcesDoc, isLoading: parentShardLoading } = useQuery({
+    ...sourcesShardQueryOptions<SourcesDocument>(
+      targetedParentShard?.corpusId ?? "none",
+      targetedParentShard?.shardPath ?? "none",
+    ),
+    enabled: hasParentSourceRef && hasSourcesManifest && canLoadParentShard,
+  });
+  const { data: fallbackParentSourcesDoc, isLoading: fallbackParentLoading } = useQuery({
+    ...sourcesIndexQueryOptions(),
+    enabled:
+      hasParentSourceRef &&
+      hasSourcesManifest &&
+      sourcesManifestDoc !== undefined &&
+      !canLoadParentShard,
+  });
+  const sourcesDoc = targetedParentSourcesDoc ?? fallbackParentSourcesDoc;
+  const sourcesLoading =
+    sourcesManifestLoading || parentShardLoading || fallbackParentLoading;
 
   const parentSourceLocus = useMemo(
     () =>

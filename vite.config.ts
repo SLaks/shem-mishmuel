@@ -3,6 +3,12 @@ import path from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig, transformWithEsbuild } from "vite";
+import {
+  assertDistScaleBudgets,
+  buildDevAssetManifest,
+  emitMinifiedStaticData,
+  isExcludedWebDataPath,
+} from "./scripts/build-corpus-static.ts";
 
 function serviceWorkerTsPlugin(): Plugin {
   const swSourcePath = path.resolve(import.meta.dirname, "web/sw/sw.ts");
@@ -49,6 +55,68 @@ function serviceWorkerTsPlugin(): Plugin {
   };
 }
 
+function corpusStaticDataPlugin(): Plugin {
+  const rootDir = import.meta.dirname;
+  const dataDir = path.resolve(rootDir, "data");
+  const distDir = path.resolve(rootDir, "dist");
+  const distDataDir = path.resolve(distDir, "data");
+
+  return {
+    name: "shem-mishmuel-corpus-static-data",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const rawUrl = req.url ?? "";
+        let reqPath: string;
+        try {
+          reqPath = decodeURIComponent(rawUrl.split("?", 1)[0] ?? "");
+        } catch {
+          res.statusCode = 400;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify({ error: "Malformed URI" }));
+          return;
+        }
+        if (!reqPath.startsWith("/data/") || !reqPath.endsWith(".json")) {
+          next();
+          return;
+        }
+        if (reqPath === "/data/asset_manifest.json") {
+          const manifest = buildDevAssetManifest(dataDir);
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.setHeader("Cache-Control", "no-cache");
+          res.end(JSON.stringify(manifest));
+          return;
+        }
+        if (isExcludedWebDataPath(reqPath)) {
+          res.statusCode = 404;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify({ error: "Excluded monolithic data path" }));
+          return;
+        }
+        const relFromData = reqPath.slice("/data/".length);
+        const candidateAbs = path.resolve(dataDir, relFromData);
+        if (
+          !candidateAbs.startsWith(`${dataDir}${path.sep}`) ||
+          !fs.existsSync(candidateAbs) ||
+          !fs.statSync(candidateAbs).isFile()
+        ) {
+          res.statusCode = 404;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify({ error: "Not found" }));
+          return;
+        }
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache");
+        res.end(fs.readFileSync(candidateAbs));
+      });
+    },
+    closeBundle() {
+      fs.copyFileSync(path.join(distDir, "index.html"), path.join(distDir, "404.html"));
+      emitMinifiedStaticData(dataDir, distDataDir);
+      assertDistScaleBudgets(distDir);
+    },
+  };
+}
+
 export default defineConfig({
   server: {
     watch: {
@@ -84,15 +152,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    react(),
-    serviceWorkerTsPlugin(),
-    {
-      name: "copy-404",
-      apply: "build",
-      closeBundle() {
-        fs.copyFileSync("dist/index.html", "dist/404.html");
-      },
-    },
-  ],
+  plugins: [react(), serviceWorkerTsPlugin(), corpusStaticDataPlugin()],
 });

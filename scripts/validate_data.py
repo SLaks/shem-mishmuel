@@ -2132,6 +2132,30 @@ def main(argv: list[str] | None = None) -> int:
             f"Corpus vocalization ratio {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / corpus_voc_tokens:.2%}) < 97.0%",
         )
 
+    from smlib.scale_budgets import (
+        evaluate_scale_budgets,
+        format_exceeded_budget_error,
+        format_warn_budget_notice,
+    )
+
+    scale_report = evaluate_scale_budgets(repo_root=ROOT, include_build_outputs=True)
+    for b_chunk in scale_report.bundled_corpus_chunks_in_dist_assets:
+        errs.add(
+            "scale_budget(dist_assets_corpus_json)",
+            f"Corpus JSON payload bundled into Rollup JS chunk dist/assets/{b_chunk}; "
+            "remove import.meta.glob('/data/...') and serve static JSON from dist/data/.",
+        )
+    eps_map = manifest.get("entrypoints") or {}
+    declared_ep_paths = {str(v) for v in eps_map.values() if isinstance(v, str)}
+    for ex_res in scale_report.exceeded:
+        if ex_res.measured_value == 0:
+            is_declared = ex_res.subject_path in declared_ep_paths or (
+                ex_res.budget_id == "sources_category_shard_raw_ceiling" and "sources_shard_pattern" in eps_map
+            )
+            if not is_declared:
+                continue
+        errs.add(f"scale_budget({ex_res.budget_id})", format_exceeded_budget_error(ex_res))
+
     if errs.errors:
         print(f"VALIDATION FAILED ({len(errs.errors)} error(s)):")
         for e in errs.errors[:40]:
@@ -2158,6 +2182,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  Editorial parity warns:   {len(editorial_warnings)} (pass --strict-editorial to fail)")
     if lattice_warnings:
         print(f"  Status lattice warns:     {len(lattice_warnings)} (pass --strict-status-lattice to fail)")
+    if scale_report.warnings:
+        print(f"  Scale budget warnings:    {len(scale_report.warnings)}")
+        for w_res in scale_report.warnings:
+            print(f"    - {format_warn_budget_notice(w_res)}")
     if args.report:
         import audit_corpus_health as ach
 

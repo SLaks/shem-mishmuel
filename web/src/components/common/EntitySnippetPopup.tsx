@@ -13,6 +13,8 @@ import {
   hasDataModule,
   maamarQueryOptions,
   sourcesIndexQueryOptions,
+  sourcesManifestQueryOptions,
+  sourcesShardQueryOptions,
 } from "../../data/queries.ts";
 import {
   formatHebrewYearDisplay,
@@ -27,7 +29,11 @@ import {
 } from "../../lib/graphNodeDetail.ts";
 import type { CompiledGraphIndex } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import { lookupSourceLocus } from "../../lib/sourceSnippetLookup.ts";
+import {
+  lookupSourceLocus,
+  resolveSourceShardForRef,
+  type SourcesManifestLookupDoc,
+} from "../../lib/sourceSnippetLookup.ts";
 import {
   pushTransientPopupPopHandler,
   unregisterTransientPopupPopHandler,
@@ -38,6 +44,7 @@ import type {
   CompassDirection,
   GraphDocument,
   Maamar,
+  SourcesDocument,
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
@@ -86,7 +93,7 @@ interface PopupCoords {
   readonly placedAbove: boolean;
 }
 
-const DEFAULT_SOURCES_PATH = "data/indexes/sources.json";
+const DEFAULT_SOURCES_MANIFEST_PATH = "data/indexes/sources_manifest.json";
 
 export const EntitySnippetPopup = memo(function EntitySnippetPopup({
   item,
@@ -269,12 +276,43 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
     !isMaamar &&
     !hasDirectSourceExcerpt &&
     (item.sefariaRef ?? "").trim() !== "" &&
-    hasDataModule(DEFAULT_SOURCES_PATH);
+    hasDataModule(DEFAULT_SOURCES_MANIFEST_PATH);
 
-  const { data: sourcesDoc, isLoading: sourcesLoading } = useQuery({
-    ...sourcesIndexQueryOptions(),
+  const { data: sourcesManifestDoc, isLoading: manifestLoading } = useQuery({
+    ...sourcesManifestQueryOptions<SourcesManifestLookupDoc>(DEFAULT_SOURCES_MANIFEST_PATH),
     enabled: shouldFetchSourcesIndex,
   });
+
+  const targetedSourceShard = useMemo(
+    () =>
+      shouldFetchSourcesIndex
+        ? resolveSourceShardForRef(sourcesManifestDoc, item.sefariaRef)
+        : null,
+    [item.sefariaRef, shouldFetchSourcesIndex, sourcesManifestDoc],
+  );
+
+  const canLoadTargetedShard =
+    targetedSourceShard !== null && hasDataModule(targetedSourceShard.shardPath);
+
+  const { data: targetedSourcesDoc, isLoading: targetedShardLoading } = useQuery({
+    ...sourcesShardQueryOptions<SourcesDocument>(
+      targetedSourceShard?.corpusId ?? "none",
+      targetedSourceShard?.shardPath ?? "none",
+    ),
+    enabled: shouldFetchSourcesIndex && canLoadTargetedShard,
+  });
+
+  const { data: fallbackSourcesDoc, isLoading: fallbackSourcesLoading } = useQuery({
+    ...sourcesIndexQueryOptions(),
+    enabled:
+      shouldFetchSourcesIndex &&
+      sourcesManifestDoc !== undefined &&
+      !canLoadTargetedShard,
+  });
+
+  const sourcesDoc = targetedSourcesDoc ?? fallbackSourcesDoc;
+  const sourcesLoading =
+    manifestLoading || targetedShardLoading || fallbackSourcesLoading;
 
   const matchedSourceLocus = useMemo(
     () => (shouldFetchSourcesIndex ? lookupSourceLocus(sourcesDoc, item.sefariaRef) : undefined),

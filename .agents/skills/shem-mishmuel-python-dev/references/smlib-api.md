@@ -287,7 +287,12 @@ Deterministic Phase 3 index builders (`DEFAULT_BIUREI_MUSAGIM_CURATED_PATH`, `DE
 ---
 
 ## `smlib/pipeline_manifest.py`
-Declarative import-pipeline stage registry (`PipelineStageSpec`, `PIPELINE_STAGES`, `STAGES_BY_ID`, `get_stage()`, `validate_manifest_dag()`, `all_required_verifier_stages()`, `all_required_batch_kinds()`) verified by `scripts/verify_docs.py` and offline zero-token `tests/python/test_e2e_mini_pipeline.py`.
+Declarative import-pipeline stage, out-of-band manual utility, and shared library registry (`PipelineStageSpec`, `PIPELINE_STAGES`, `STAGES_BY_ID`, `get_stage()`, `UtilityTrigger`, `ManualUtilitySpec`, `MANUAL_UTILITIES`, `UTILITIES_BY_ID`, `get_manual_utility()`, `SHARED_LIBRARY_MODULES`, `validate_manifest_dag()`, `validate_script_classification()`, `all_required_verifier_stages()`, `all_required_batch_kinds()`) verified by `scripts/verify_docs.py`, `tests/python/test_watchdog_and_codebase_guards.py`, and `tests/python/test_e2e_mini_pipeline.py`.
+
+---
+
+## `smlib/scale_budgets.py`
+Declarative scale budgets and self-triggering sharding playbooks across growing corpus indexes, `local_db/pipeline_learning.json`, and `dist/` frontend outputs: `SCALE_BUDGET_RULES`, `RULES_BY_ID`, `evaluate_scale_budgets(*, repo_root=None, include_build_outputs=True, rules=SCALE_BUDGET_RULES) -> ScaleBudgetReport`, `find_bundled_corpus_chunks_in_dist_assets(dist_assets_dir)`, `format_exceeded_budget_error(res)`, and `format_warn_budget_notice(res)` (backed by `AssetManifestFileEntry`, `AssetManifestDocument`, `ScaleBudgetRule`, `ScaleBudgetCheckResult`, `ScaleBudgetReport`, and `OtzariaTargetPreflightReport` in `smlib.schemas`).
 
 ---
 

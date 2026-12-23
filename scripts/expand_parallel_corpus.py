@@ -45,6 +45,7 @@ import fetch_tanach_and_refs as ftr
 import hebrew_ref_resolver as hrr
 import maamar_splitter as ms
 from smlib import net as smnet
+from smlib.schemas import OtzariaTargetPreflightReport
 from smlib.catalog import (
     NODE_CATALOG,
     STREAM_PREFIX_RULES,
@@ -255,7 +256,6 @@ def verify_sefaria_title_match(requested_ref: str, data: dict[str, Any]) -> bool
 
 
 def fetch_cocitations_phase(dry_run: bool = False) -> None:
-    COCITE_DIR.mkdir(parents=True, exist_ok=True)
     verified_refs: set[str] = set()
     reg_epc = get_works_registry()
     for p in sorted(DATA_MAAMARIM.rglob("*.json")):
@@ -284,6 +284,7 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
     )
     if dry_run or not todo:
         return
+    COCITE_DIR.mkdir(parents=True, exist_ok=True)
 
     def _worker(sr: str) -> tuple[str, int, int]:
         enc = urllib.parse.quote(sr.replace(" ", "_").replace(":", "."))
@@ -491,8 +492,6 @@ def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
 
 
 def fetch_parallel_works_phase(dry_run: bool = False) -> None:
-    PW_DIR.mkdir(parents=True, exist_ok=True)
-    PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
 
     # Dynamic Maharsha Tractate works from top 40 cited dapim in data/maamarim
     talmud_dapim_counts: dict[tuple[str, str], int] = {}
@@ -519,6 +518,8 @@ def fetch_parallel_works_phase(dry_run: bool = False) -> None:
         )
         return
 
+    PW_DIR.mkdir(parents=True, exist_ok=True)
+    PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
     # 1. Fetch work specs via /api/v2/raw/index/<title> + /api/texts/<leaf>
     _fetch_work_spec_list(TARGET_PARALLEL_WORKS, dry_run=dry_run)
 
@@ -550,7 +551,8 @@ def fetch_parallel_works_phase(dry_run: bool = False) -> None:
 
 
 def fetch_shem_mishmuel_phase(dry_run: bool = False) -> None:
-    SM_FULL_DIR.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        SM_FULL_DIR.mkdir(parents=True, exist_ok=True)
     todo: list[tuple[str, str, str]] = []
     reused = 0
     for node_name, (sec_id, _vol_id, _stype, _ord, _title_he, _aliases) in NODE_CATALOG.items():
@@ -955,6 +957,76 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
     safe_print(
         f"[shem_mishmuel_corpus] Added {sm_added} new units (total {tot_sm}).\n"
         f"SQLite summary: segments={tot_segs}, segments_fts={tot_fts}, cocitations={tot_coc}, shem_mishmuel_corpus={tot_sm}"
+    )
+    check_otzaria_targets_coverage()
+
+
+def check_otzaria_targets_coverage(
+    *,
+    db_path: Path | None = None,
+    otzaria_dir: Path | None = None,
+    dry_run: bool = False,
+) -> OtzariaTargetPreflightReport:
+    """Verify `works_registry.iter_otzaria_targets()` coverage in `external_segments`, auto-indexing cached files."""
+    import external_source_resolver as esr
+    import ingest_otzaria_parallels as iop
+
+    eff_db = DB_PATH if db_path is None else db_path
+    eff_otz_dir = esr.OTZARIA_DIR if otzaria_dir is None else otzaria_dir
+    targets = get_works_registry().iter_otzaria_targets()
+    indexed_works: set[str] = set()
+    if eff_db.is_file():
+        with open_sqlite(eff_db, readonly=True) as rcon:
+            has_tbl = rcon.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'"
+            ).fetchone()
+            if has_tbl is not None:
+                indexed_works = {
+                    str(r[0]).strip()
+                    for r in rcon.execute("SELECT DISTINCT work_he FROM external_segments WHERE provider = 'otzaria'")
+                    if r[0]
+                }
+
+    cached_cnt = 0
+    unindexed_cached = 0
+    missing_uncached: list[str] = []
+    for w_ent, repo_path in targets:
+        cache_fp = eff_otz_dir / f"{esr.safe_slug(repo_path)}.json"
+        is_cached = cache_fp.is_file()
+        is_indexed = w_ent.sefer_he in indexed_works
+        if is_cached:
+            cached_cnt += 1
+            if not is_indexed:
+                unindexed_cached += 1
+        elif not is_indexed:
+            missing_uncached.append(repo_path)
+
+    added_segs = 0
+    if unindexed_cached > 0 and not dry_run and eff_db.is_file() and eff_db.resolve() == DB_PATH.resolve():
+        idx_res = iop.index_gap_works()
+        added_segs = int(idx_res.get("added_segments") or 0)
+        with open_sqlite(eff_db, readonly=True) as rcon2:
+            indexed_works = {
+                str(r[0]).strip()
+                for r in rcon2.execute("SELECT DISTINCT work_he FROM external_segments WHERE provider = 'otzaria'")
+                if r[0]
+            }
+
+    indexed_cnt = sum(1 for w_ent, _rp in targets if w_ent.sefer_he in indexed_works)
+    if missing_uncached:
+        log.warning(
+            "Otzaria preflight: %d/%d registered Otzaria target(s) are neither indexed nor cached on disk "
+            "(sample: %s). Run `uv run python scripts/ingest_otzaria_parallels.py --fetch --index` when online.",
+            len(missing_uncached),
+            len(targets),
+            missing_uncached[:3],
+        )
+    return OtzariaTargetPreflightReport(
+        total_targets=len(targets),
+        cached_on_disk=cached_cnt,
+        indexed_in_sqlite=indexed_cnt,
+        auto_indexed_segments=added_segs,
+        missing_uncached_repo_paths=tuple(missing_uncached),
     )
 
 

@@ -183,9 +183,10 @@ def list_gcs_objects(prefix: str, *, limiter: smnet.HostRateLimiter | None = Non
     return items
 
 
-def discover_export_targets(*, use_cache: bool = True) -> dict[str, Any]:
+def discover_export_targets(*, use_cache: bool = True, dry_run: bool = False) -> dict[str, Any]:
     """Discover all target `Hebrew/merged.json`, `links*.csv`, and `misc/*topic*` objects on gs://sefaria-export."""
-    RAW_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        RAW_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     if use_cache and CATALOG_CACHE.exists():
         try:
             cached = json.loads(CATALOG_CACHE.read_text(encoding="utf-8"))
@@ -233,16 +234,14 @@ def discover_export_targets(*, use_cache: bool = True) -> dict[str, Any]:
         "link_files": link_files,
         "misc_files": sorted(set(misc_files)),
     }
-    atomic_write_json(CATALOG_CACHE, manifest)
+    if not dry_run:
+        atomic_write_json(CATALOG_CACHE, manifest)
     return manifest
 
 
 def fetch_export_phase(*, dry_run: bool = False, max_workers: int = 6) -> dict[str, int]:
     """Download uncached `Sefaria-Export` works, links CSVs, and topic graphs into `local_db/sefaria_raw/export/`."""
-    manifest = discover_export_targets(use_cache=False)
-    WORKS_DIR.mkdir(parents=True, exist_ok=True)
-    LINKS_DIR.mkdir(parents=True, exist_ok=True)
-    MISC_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = discover_export_targets(use_cache=dry_run, dry_run=dry_run)
 
     works_to_dl = [
         w for w in manifest.get("works", []) if not (WORKS_DIR / f"{_slug_for_gcs(w['gcs_name'])}.json").exists()
@@ -266,6 +265,9 @@ def fetch_export_phase(*, dry_run: bool = False, max_workers: int = 6) -> dict[s
             "misc_planned": len(misc_to_dl),
         }
 
+    WORKS_DIR.mkdir(parents=True, exist_ok=True)
+    LINKS_DIR.mkdir(parents=True, exist_ok=True)
+    MISC_DIR.mkdir(parents=True, exist_ok=True)
     limiter = smnet.HostRateLimiter(rate_per_sec=8.0, burst=16)
     ok_works = 0
     ok_links = 0

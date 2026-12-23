@@ -81,7 +81,6 @@ def fetch_gap_works(*, dry_run: bool = False, max_workers: int = 6) -> dict[str,
     reg = get_works_registry()
     targets = reg.iter_otzaria_targets()
     cat_map = _load_otzaria_catalog_map()
-    esr.OTZARIA_DIR.mkdir(parents=True, exist_ok=True)
 
     pending: list[tuple[WorkEntry, str, str, str, str]] = []
     cached_cnt = 0
@@ -98,6 +97,7 @@ def fetch_gap_works(*, dry_run: bool = False, max_workers: int = 6) -> dict[str,
     log.info("Otzaria exact-path plan: total=%d, cached=%d, to_download=%d", len(targets), cached_cnt, len(pending))
     if dry_run:
         return {"total_otzaria": len(targets), "cached": cached_cnt, "to_download": len(pending)}
+    esr.OTZARIA_DIR.mkdir(parents=True, exist_ok=True)
 
     limiter = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
     ok_otz = 0
