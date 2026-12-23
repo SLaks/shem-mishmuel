@@ -10,7 +10,7 @@ import {
   formatOccasionLabel,
   formatRefUi,
   intToGematria,
-} from "../../ui-helpers.js";
+} from "../../ui-helpers.ts";
 import type { UiLang } from "../types/corpus.ts";
 
 export interface MotifRelationLabels {

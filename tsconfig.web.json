@@ -39,5 +39,12 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": false
   },
-  "include": ["web/src/**/*.ts", "web/src/**/*.tsx", "web/*.d.ts"]
+  "include": [
+    "web/src/**/*.ts",
+    "web/src/**/*.tsx",
+    "web/*.ts",
+    "web/eslint-plugins.d.ts",
+    "web/demos/**/*.ts"
+  ],
+  "exclude": ["web/sw/**/*.ts"]
 }

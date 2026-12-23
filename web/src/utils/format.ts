@@ -11,7 +11,7 @@ import {
   safeHttpUrl,
   stripExtPrefix,
   type CitationAvailabilityFields,
-} from "../../ui-helpers.js";
+} from "../../ui-helpers.ts";
 
 export {
   EXTERNAL_REF_PREFIXES,

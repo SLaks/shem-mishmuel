@@ -1,40 +1,50 @@
+import type { DemoMaamar, DemoRenderState } from "../shared/demo-core.ts";
 import {
   buildSegmentParagraph,
   createSealSvg,
   createSlipController,
   el,
+  getDemoSigil,
   getSealStatus,
   initDemoShell,
   intToGematria,
-} from "/web/demos/shared/demo-core.js";
+} from "../shared/demo-core.ts";
 
-const stage = document.getElementById("d2-stage");
+const stageEl = document.getElementById("d2-stage");
+if (!stageEl) {
+  throw new Error("Missing #d2-stage mount element");
+}
+const stage: HTMLElement = stageEl;
 const slipCtrl = createSlipController(stage);
 
-function setPairHover(root, citId, on) {
+function setPairHover(root: HTMLElement, citId: string, on: boolean): void {
   root.querySelectorAll(`[data-cit-id="${citId}"]`).forEach((node) => {
     node.classList.toggle("is-hover", on);
   });
 }
 
-function positionEinMishpat(gridEl, einCol) {
-  if (window.innerWidth <= 980) return;
+function positionEinMishpat(gridEl: HTMLElement, einCol: HTMLElement): void {
+  const items = Array.from(einCol.querySelectorAll<HTMLElement>(".d2-em-item"));
+  if (window.innerWidth <= 980) {
+    for (const item of items) item.style.top = "";
+    einCol.style.minHeight = "";
+    return;
+  }
   const einRect = einCol.getBoundingClientRect();
-  const items = [...einCol.querySelectorAll(".d2-em-item")];
   let minTop = 34;
   for (const item of items) {
-    const cid = item.getAttribute("data-cit-id");
-    const anchor = gridEl.querySelector(`.cit-phrase[data-cit-id="${cid}"]`);
+    const cid = item.getAttribute("data-cit-id") || "";
+    const anchor = cid ? gridEl.querySelector(`.cit-phrase[data-cit-id="${cid}"]`) : null;
     const desired = anchor ? Math.round(anchor.getBoundingClientRect().top - einRect.top) : minTop;
     const placed = Math.max(minTop, desired);
-    item.style.top = `${placed}px`;
+    item.style.top = `${String(placed)}px`;
     const itemH = Math.max(26, item.offsetHeight + 4);
     minTop = placed + itemH;
   }
-  einCol.style.minHeight = `${Math.max(minTop + 20, 400)}px`;
+  einCol.style.minHeight = `${String(Math.max(minTop + 20, 400))}px`;
 }
 
-function renderDaf(maamar, { showNikud }) {
+function renderDaf(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   slipCtrl.close();
   stage.textContent = "";
 
@@ -71,9 +81,9 @@ function renderDaf(maamar, { showNikud }) {
   const grid = el("div", { class: "d2-grid" }, [einCol, makorCol, biurCol]);
   stage.appendChild(grid);
 
-  const allCits = maamar.citations || [];
+  const allCits = maamar.citations ?? [];
 
-  (maamar.segments || []).forEach((seg) => {
+  (maamar.segments ?? []).forEach((seg) => {
     if (seg.discourse_role === "year_header" && (seg.source_raw || "").length < 40) return;
     const gem = intToGematria(seg.seg_index);
     const segWrap = el("section", { class: "d2-seg-wrap", "data-seg": seg.seg_index }, [
@@ -83,8 +93,12 @@ function renderDaf(maamar, { showNikud }) {
     const p = buildSegmentParagraph(seg, allCits, {
       showNikud,
       sigilMode: "letter",
-      onCitationClick: (anchorEl, cit) => slipCtrl.open(anchorEl, cit, maamar),
-      onCitationHover: (cid, on) => setPairHover(grid, cid, on),
+      onCitationClick: (anchorEl, cit) => {
+        slipCtrl.open(anchorEl, cit, maamar);
+      },
+      onCitationHover: (cid, on) => {
+        setPairHover(grid, cid, on);
+      },
     });
     segWrap.appendChild(p);
     makorCol.appendChild(segWrap);
@@ -98,9 +112,10 @@ function renderDaf(maamar, { showNikud }) {
       );
     }
 
-    const segCits = allCits.filter((c) => c.seg_index === seg.seg_index && c.source_anchor);
+    const segCits = allCits.filter((c) => c.seg_index === seg.seg_index && Boolean(c.source_anchor));
     segCits.forEach((cit) => {
       const refUi = cit.display_ref_he || cit.sefaria_ref || "";
+      const sigil = getDemoSigil(cit);
       const emBtn = el(
         "div",
         {
@@ -108,17 +123,23 @@ function renderDaf(maamar, { showNikud }) {
           role: "button",
           tabindex: "0",
           "data-cit-id": cit.citation_id,
-          "aria-label": `${cit._demoSigil || ""} ${refUi}`,
-          onClick: (ev) => {
+          "aria-label": `${sigil} ${refUi}`,
+          onClick: (ev: Event) => {
             ev.stopPropagation();
-            const inlineAnchor = makorCol.querySelector(`.cit-phrase[data-cit-id="${cit.citation_id}"]`);
+            const inlineAnchor = makorCol.querySelector<HTMLElement>(
+              `.cit-phrase[data-cit-id="${cit.citation_id}"]`,
+            );
             if (inlineAnchor) slipCtrl.open(inlineAnchor, cit, maamar);
           },
-          onMouseenter: () => setPairHover(grid, cit.citation_id, true),
-          onMouseleave: () => setPairHover(grid, cit.citation_id, false),
+          onMouseenter: () => {
+            setPairHover(grid, cit.citation_id, true);
+          },
+          onMouseleave: () => {
+            setPairHover(grid, cit.citation_id, false);
+          },
         },
         [
-          el("span", { class: "d2-em-sig" }, cit._demoSigil || ""),
+          el("span", { class: "d2-em-sig" }, sigil),
           el("span", { class: "d2-em-ref", dir: "rtl" }, refUi),
           createSealSvg(getSealStatus(cit), 12),
         ],
@@ -127,12 +148,14 @@ function renderDaf(maamar, { showNikud }) {
     });
   });
 
-  requestAnimationFrame(() => positionEinMishpat(grid, einCol));
+  requestAnimationFrame(() => {
+    positionEinMishpat(grid, einCol);
+  });
 }
 
 window.addEventListener("resize", () => {
-  const g = stage.querySelector(".d2-grid");
-  const e = stage.querySelector(".d2-col-ein");
+  const g = stage.querySelector<HTMLElement>(".d2-grid");
+  const e = stage.querySelector<HTMLElement>(".d2-col-ein");
   if (g && e) positionEinMishpat(g, e);
 });
 

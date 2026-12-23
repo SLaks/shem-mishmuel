@@ -9,7 +9,7 @@ import type {
   SciteReverseSourceItem,
   ShortestPathBridgeRoute,
 } from "../components/views/GraphExplorerPanel.tsx";
-import { matchesQuery } from "../../search-matcher.js";
+import { matchesQuery } from "../../search-matcher.ts";
 import { formatHebrewYearDisplay,
   formatNumericHebrewYear, formatRefUi } from "../i18n/strings.ts";
 import {

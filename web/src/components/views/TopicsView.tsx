@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { matchesQuery } from "../../../search-matcher.js";
+import { matchesQuery } from "../../../search-matcher.ts";
 import {
   crossYearMatrixQueryOptions,
   graphTopologyQueryOptions,

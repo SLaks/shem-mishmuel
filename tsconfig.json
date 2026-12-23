@@ -4,7 +4,7 @@
     // Type-check only: Node runs the tests directly via native type stripping.
     "noEmit": true,
     "target": "es2024",
-    "lib": ["es2024"],
+    "lib": ["es2024", "dom", "dom.iterable"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "types": ["node"],
@@ -16,10 +16,6 @@
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": false,
     "resolveJsonModule": true,
-
-    // `eslint.config.js` is type-checked too (it uses `// @ts-check` idioms).
-    "allowJs": true,
-    "checkJs": true,
 
     // Every strict family flag plus all opt-in strictness checks.
     "strict": true,
@@ -46,5 +42,11 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": false
   },
-  "include": ["tests/js/**/*.ts", "web/*.d.ts", "eslint.config.js"]
+  "include": [
+    "tests/js/**/*.ts",
+    "web/*.ts",
+    "web/eslint-plugins.d.ts",
+    "scripts/node-ts-resolver.ts"
+  ],
+  "exclude": ["web/sw/**/*.ts"]
 }

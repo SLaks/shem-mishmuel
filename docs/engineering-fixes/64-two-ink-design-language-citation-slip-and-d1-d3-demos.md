@@ -4,7 +4,7 @@
 
 - Replaces rainbow stream badges, emoji-prefixed UI buttons, decorative double borders, and an intrusive full-height citation drawer with a cohesive **Two-Ink Sefer Craft** design system across the React reading application ([web/styles.css](../../web/styles.css), [index.html](../../index.html), [Icons.tsx](../../web/src/components/common/Icons.tsx), [DisplayPrefsPopover.tsx](../../web/src/components/common/DisplayPrefsPopover.tsx)).
 - Reorganizes citation, parallel, and internal self-reference popups into an anchored **below-span Citation Slip** ([CitationSlip.tsx](../../web/src/components/reader/CitationSlip.tsx), [CitationSlip.module.css](../../web/src/components/reader/CitationSlip.module.css)) whose Layer 1 presents strictly the source reference, 4-state Verification Seal, external source link, and source excerpt directly below the clicked *Shem MiShmuel* span, progressively disclosing witnesses, expounders, parallels, cross-references, unavailable search leads, and verification receipts in Layer-2 underline tabs (and reserving `#source-drawer` for the dockable Blind Audit viewer).
-- Builds three interactive layout prototypes (`D1: Quiet Codex`, `D2: Tzuras HaDaf`, `D3: Study Desk`) plus a shared design-system gallery under `web/demos/` ([web/demos/index.html](../../web/demos/index.html)) powered by real corpus JSON shards and safe DOM construction ([demo-core.js](../../web/demos/shared/demo-core.js)).
+- Builds three interactive layout prototypes (`D1: Quiet Codex`, `D2: Tzuras HaDaf`, `D3: Study Desk`) plus a shared design-system gallery under `web/demos/` ([web/demos/index.html](../../web/demos/index.html)) powered by real corpus JSON shards and safe DOM construction ([demo-core.js](../../web/demos/shared/demo-core.ts)).
 
 ---
 
@@ -50,7 +50,7 @@
 
 ### 3. Interactive D1–D3 Layout Prototypes (`web/demos/`)
 
-1. **Shared Corpus & Slip Runtime** ([demo-core.js](../../web/demos/shared/demo-core.js), [tokens.css](../../web/demos/shared/tokens.css)):
+1. **Shared Corpus & Slip Runtime** ([demo-core.js](../../web/demos/shared/demo-core.ts), [tokens.css](../../web/demos/shared/tokens.css)):
    - Fetches real corpus JSON shards (`/data/maamarim/vayeshev/vayeshev-5680-01.json` and `vayeshev-5671-01.json`) via safe DOM helpers (`createElement` / `textContent`, zero `innerHTML`) with shared Linen/Sepia/Ink theme persistence, Nikud toggle, raw-to-pointed span mapping, and a shared below-span Citation Slip controller.
    - Serves Vite dev assets via external `.js` entry modules (`web/demos/index.js`, `d1-quiet-codex.js`, `d2-tzuras-hadaf.js`, `d3-study-desk.js`) to avoid `@vitejs/plugin-react` `?html-proxy` script-transform failures on auxiliary HTML pages, and uses local `/fonts/SBL_Hbrw.ttf` plus system font stacks for zero offline console errors.
 2. **Three Distinct Typographic Directions**:

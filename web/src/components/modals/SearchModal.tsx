@@ -1,5 +1,5 @@
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { findFullTextMatch, matchesQuery, stripDiacriticsOnly } from "../../../search-matcher.js";
+import { findFullTextMatch, matchesQuery, stripDiacriticsOnly } from "../../../search-matcher.ts";
 import { prefetchAllMaamarim } from "../../data/queries.ts";
 import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";

@@ -6,7 +6,7 @@ import {
   type RouteContext,
   type RouteInput,
   type Router,
-} from "../../router.js";
+} from "../../router.ts";
 
 export type AppRouteHandler = (route: ParsedRoute, ctx: RouteContext) => void | Promise<void>;
 

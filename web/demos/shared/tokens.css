@@ -148,8 +148,8 @@
   --btn-seal-bg: #94D1AF;
   --btn-seal-ink: #121110;
 
-  --e1: 0 0 0 1px var(--rule-2);
-  --e2: 0 0 0 1px var(--rule-2);
+  --e1: 0 0 0 1px #635D53;
+  --e2: 0 0 0 1px #635D53;
 }
 
 *,
@@ -183,7 +183,7 @@ button:focus-visible {
   vertical-align: middle;
 }
 
-[dir="rtl"] .icon-directional {
+.icon-directional:dir(rtl) {
   transform: scaleX(-1);
 }
 
@@ -419,12 +419,12 @@ button:focus-visible {
   content: "";
   position: absolute;
   top: -6px;
-  left: var(--tick-x, 50%);
+  inset-inline-start: var(--tick-x, 50%);
   width: 10px;
   height: 10px;
   background: var(--paper-1);
   border-top: 1px solid var(--rule-2);
-  border-left: 1px solid var(--rule-2);
+  border-inline-start: 1px solid var(--rule-2);
   transform: translateX(-50%) rotate(45deg);
   pointer-events: none;
 }
@@ -433,9 +433,9 @@ button:focus-visible {
   top: auto;
   bottom: -6px;
   border-top: none;
-  border-left: none;
+  border-inline-start: none;
   border-bottom: 1px solid var(--rule-2);
-  border-right: 1px solid var(--rule-2);
+  border-inline-end: 1px solid var(--rule-2);
 }
 
 .demo-slip-head {
@@ -603,11 +603,11 @@ button:focus-visible {
 @media (max-width: 719px) {
   .demo-slip {
     position: fixed;
-    top: auto !important;
-    left: 0 !important;
-    right: 0 !important;
+    top: auto;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: 0;
-    width: 100% !important;
+    width: 100%;
     max-height: 70dvh;
     border-radius: var(--r3) var(--r3) 0 0;
     border-inline: none;

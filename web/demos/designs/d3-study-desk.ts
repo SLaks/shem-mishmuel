@@ -1,3 +1,10 @@
+import type {
+  DemoCitation,
+  DemoMaamar,
+  DemoParallel,
+  DemoRenderState,
+  SlipTabId,
+} from "../shared/demo-core.ts";
 import {
   buildHighlightedExcerpt,
   buildSegmentParagraph,
@@ -8,23 +15,40 @@ import {
   getSealStatus,
   initDemoShell,
   intToGematria,
-} from "/web/demos/shared/demo-core.js";
+} from "../shared/demo-core.ts";
 
-const railEl = document.getElementById("d3-rail");
-const centerEl = document.getElementById("d3-center");
-const ledgerEl = document.getElementById("d3-ledger");
+const railNode = document.getElementById("d3-rail");
+const centerNode = document.getElementById("d3-center");
+const ledgerNode = document.getElementById("d3-ledger");
+if (!railNode || !centerNode || !ledgerNode) {
+  throw new Error("Missing D3 mount elements");
+}
+const railEl: HTMLElement = railNode;
+const centerEl: HTMLElement = centerNode;
+const ledgerEl: HTMLElement = ledgerNode;
 
-let currentMaamar = null;
+interface HandoffState {
+  readonly tabId: SlipTabId;
+  readonly cit: DemoCitation;
+  readonly segParallels: readonly DemoParallel[];
+}
+
+let currentMaamar: DemoMaamar | null = null;
 let activeSegIdx = 1;
-let pinnedCit = null;
-let handoffState = null;
-let observer = null;
+let pinnedCit: DemoCitation | null = null;
+let handoffState: HandoffState | null = null;
+let observer: IntersectionObserver | null = null;
 
-function renderLedger() {
+function renderLedger(): void {
   ledgerEl.textContent = "";
   if (!currentMaamar) return;
+  const maamar = currentMaamar;
 
-  const pinSlot = el("div", { class: "d3-pin-slot", id: "d3-pin-slot", ...(pinnedCit ? {} : { hidden: "" }) });
+  const pinSlot = el("div", {
+    class: "d3-pin-slot",
+    id: "d3-pin-slot",
+    ...(pinnedCit ? {} : { hidden: "" }),
+  });
   if (pinnedCit) {
     const refUi = pinnedCit.display_ref_he || pinnedCit.sefaria_ref || "";
     pinSlot.appendChild(
@@ -48,7 +72,9 @@ function renderLedger() {
         ),
       ]),
     );
-    pinSlot.appendChild(buildHighlightedExcerpt(pinnedCit.canonical_excerpt_he, pinnedCit.quote_spans));
+    pinSlot.appendChild(
+      buildHighlightedExcerpt(pinnedCit.canonical_excerpt_he, pinnedCit.quote_spans),
+    );
   }
   ledgerEl.appendChild(pinSlot);
 
@@ -73,7 +99,7 @@ function renderLedger() {
       ]),
     ]);
     if (tabId === "expounders") {
-      (cit.expounding_sources || []).forEach((exp) => {
+      (cit.expounding_sources ?? []).forEach((exp) => {
         handoffBlock.appendChild(
           el("div", { class: "demo-slip-row" }, [
             el("strong", { dir: "rtl" }, exp.display_he),
@@ -85,7 +111,11 @@ function renderLedger() {
       segParallels.forEach((p) => {
         handoffBlock.appendChild(
           el("div", { class: "demo-slip-row" }, [
-            el("strong", { dir: "rtl" }, p.display_ref_he || p.sefaria_ref || p.target_work?.sefer_he || ""),
+            el(
+              "strong",
+              { dir: "rtl" },
+              p.display_ref_he || p.sefaria_ref || p.target_work?.sefer_he || "",
+            ),
             p.one_line_note_he ? el("div", { dir: "rtl" }, p.one_line_note_he) : null,
           ]),
         );
@@ -108,7 +138,7 @@ function renderLedger() {
           ),
         ]),
       );
-      if (cit.diyuk_check?.has_verbal_diyuk && cit.diyuk_check.diyuk_phrase_he) {
+      if ((cit.diyuk_check?.has_verbal_diyuk ?? false) && cit.diyuk_check?.diyuk_phrase_he) {
         handoffBlock.appendChild(
           el("div", { class: "demo-slip-row" }, `דיוק מילולי: ”${cit.diyuk_check.diyuk_phrase_he}“`),
         );
@@ -117,28 +147,35 @@ function renderLedger() {
     ledgerEl.appendChild(handoffBlock);
   }
 
-  const seg = (currentMaamar.segments || []).find((s) => s.seg_index === activeSegIdx);
+  const seg = (maamar.segments ?? []).find((s) => s.seg_index === activeSegIdx);
   const gem = intToGematria(activeSegIdx);
   ledgerEl.appendChild(
     el("div", { class: "d3-ledger-block" }, [
       el("div", { class: "d3-ledger-title" }, [el("span", null, `ביאור מהלך · אות ${gem}`)]),
       el(
         "div",
-        { style: "font-family:var(--font-biur);font-size:1rem;line-height:1.6;color:var(--ink-2);", dir: "rtl" },
-        seg?.step_he || currentMaamar.mavo?.summary_he || "",
+        {
+          style: "font-family:var(--font-biur);font-size:1rem;line-height:1.6;color:var(--ink-2);",
+          dir: "rtl",
+        },
+        seg?.step_he || maamar.mavo?.summary_he || "",
       ),
     ]),
   );
 
-  const segCits = (currentMaamar.citations || []).filter((c) => c.seg_index === activeSegIdx);
+  const segCits = (maamar.citations ?? []).filter((c) => c.seg_index === activeSegIdx);
   const citsBlock = el("div", { class: "d3-ledger-block" }, [
     el("div", { class: "d3-ledger-title" }, [
-      el("span", null, `מראי מקומות באות ${gem} (${segCits.length})`),
+      el("span", null, `מראי מקומות באות ${gem} (${String(segCits.length)})`),
     ]),
   ]);
   if (segCits.length === 0) {
     citsBlock.appendChild(
-      el("div", { style: "font-size:var(--fs-micro);color:var(--ink-3);" }, "אין ציטוטים מסומנים בפסקה זו."),
+      el(
+        "div",
+        { style: "font-size:var(--fs-micro);color:var(--ink-3);" },
+        "אין ציטוטים מסומנים בפסקה זו.",
+      ),
     );
   } else {
     const list = el("div", { class: "d3-ledger-list" });
@@ -151,8 +188,10 @@ function renderLedger() {
             type: "button",
             class: "d3-cit-row",
             onClick: () => {
-              const anchor = centerEl.querySelector(`.cit-phrase[data-cit-id="${cit.citation_id}"]`);
-              if (anchor) slipCtrl.open(anchor, cit, currentMaamar);
+              const anchor = centerEl.querySelector<HTMLElement>(
+                `.cit-phrase[data-cit-id="${cit.citation_id}"]`,
+              );
+              if (anchor) slipCtrl.open(anchor, cit, maamar);
             },
           },
           [el("span", { dir: "rtl" }, refUi), createSealSvg(getSealStatus(cit), 12)],
@@ -163,10 +202,12 @@ function renderLedger() {
   }
   ledgerEl.appendChild(citsBlock);
 
-  const segPars = (currentMaamar.parallels || []).filter((p) => p.seg_index === activeSegIdx);
+  const segPars = (maamar.parallels ?? []).filter((p) => p.seg_index === activeSegIdx);
   if (segPars.length > 0) {
     const parsBlock = el("div", { class: "d3-ledger-block" }, [
-      el("div", { class: "d3-ledger-title" }, [el("span", null, `עיונים והשוואות (${segPars.length})`)]),
+      el("div", { class: "d3-ledger-title" }, [
+        el("span", null, `עיונים והשוואות (${String(segPars.length)})`),
+      ]),
     ]);
     segPars.forEach((p) => {
       parsBlock.appendChild(
@@ -177,7 +218,11 @@ function renderLedger() {
             p.display_ref_he || p.target_work?.sefer_he || "",
           ),
           p.one_line_note_he
-            ? el("div", { dir: "rtl", style: "font-size:var(--fs-micro);color:var(--ink-2);" }, p.one_line_note_he)
+            ? el(
+                "div",
+                { dir: "rtl", style: "font-size:var(--fs-micro);color:var(--ink-2);" },
+                p.one_line_note_he,
+              )
             : null,
         ]),
       );
@@ -197,16 +242,16 @@ const slipCtrl = createSlipController(centerEl, {
   },
 });
 
-function updateActiveSeg(segIdx) {
+function updateActiveSeg(segIdx: number): void {
   if (activeSegIdx === segIdx) return;
   activeSegIdx = segIdx;
-  railEl.querySelectorAll(".d3-outline-btn").forEach((btn) => {
-    btn.classList.toggle("active", Number(btn.dataset.seg) === segIdx);
+  railEl.querySelectorAll<HTMLElement>(".d3-outline-btn").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset["seg"]) === segIdx);
   });
   renderLedger();
 }
 
-function renderDesk(maamar, { showNikud }) {
+function renderDesk(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   currentMaamar = maamar;
   pinnedCit = null;
   handoffState = null;
@@ -218,7 +263,7 @@ function renderDesk(maamar, { showNikud }) {
   railEl.textContent = "";
   centerEl.textContent = "";
 
-  const bodySegs = (maamar.segments || []).filter(
+  const bodySegs = (maamar.segments ?? []).filter(
     (s) => !(s.discourse_role === "year_header" && (s.source_raw || "").length < 40),
   );
   activeSegIdx = bodySegs[0]?.seg_index ?? 1;
@@ -235,7 +280,9 @@ function renderDesk(maamar, { showNikud }) {
           "data-seg": seg.seg_index,
           onClick: () => {
             updateActiveSeg(seg.seg_index);
-            centerEl.querySelector(`[data-seg="${seg.seg_index}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            centerEl
+              .querySelector(`[data-seg="${String(seg.seg_index)}"]`)
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
           },
         },
         [
@@ -252,30 +299,38 @@ function renderDesk(maamar, { showNikud }) {
   );
   inner.appendChild(el("h1", { class: "d3-title", dir: "rtl" }, maamar.title?.header_he || ""));
   if (maamar.title?.dibur_hamatchil_he) {
-    inner.appendChild(el("p", { class: "d3-dh", dir: "rtl" }, `ד״ה ${maamar.title.dibur_hamatchil_he}`));
+    inner.appendChild(
+      el("p", { class: "d3-dh", dir: "rtl" }, `ד״ה ${maamar.title.dibur_hamatchil_he}`),
+    );
   }
 
   if (maamar.mavo) {
     const tbody = el("tbody");
     if (maamar.mavo.summary_he) {
-      tbody.appendChild(el("tr", null, [el("th", null, "מהלך"), el("td", { dir: "rtl" }, maamar.mavo.summary_he)]));
+      tbody.appendChild(
+        el("tr", null, [el("th", null, "מהלך"), el("td", { dir: "rtl" }, maamar.mavo.summary_he)]),
+      );
     }
     if (maamar.mavo.core_yesod?.statement_he) {
       tbody.appendChild(
-        el("tr", null, [el("th", null, "יסוד"), el("td", { dir: "rtl" }, maamar.mavo.core_yesod.statement_he)]),
+        el("tr", null, [
+          el("th", null, "יסוד"),
+          el("td", { dir: "rtl" }, maamar.mavo.core_yesod.statement_he),
+        ]),
       );
     }
-    if (maamar.mavo.kushyos?.[0]?.question_he) {
+    const firstKushya = maamar.mavo.kushyos?.[0]?.question_he;
+    if (firstKushya) {
       tbody.appendChild(
-        el("tr", null, [el("th", null, "קושיא מרכזית"), el("td", { dir: "rtl" }, maamar.mavo.kushyos[0].question_he)]),
+        el("tr", null, [el("th", null, "קושיא מרכזית"), el("td", { dir: "rtl" }, firstKushya)]),
       );
     }
     inner.appendChild(el("table", { class: "d3-mavo-table", "aria-label": "טבלת מבוא" }, [tbody]));
   }
 
-  const allCits = maamar.citations || [];
+  const allCits = maamar.citations ?? [];
   let citCursor = 0;
-  const segNodes = [];
+  const segNodes: HTMLElement[] = [];
 
   bodySegs.forEach((seg) => {
     const segCitsCount = allCits.filter((c) => c.seg_index === seg.seg_index).length;
@@ -318,7 +373,10 @@ function renderDesk(maamar, { showNikud }) {
       },
       { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 },
     );
-    segNodes.forEach((n) => observer.observe(n));
+    const obs = observer;
+    segNodes.forEach((n) => {
+      obs.observe(n);
+    });
   }
 }
 

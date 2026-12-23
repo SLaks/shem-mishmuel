@@ -5,8 +5,8 @@
  */
 
 import { useSyncExternalStore } from "react";
-import type { MistakeCategoryId, MistakeLocation } from "../../mistake-store.js";
-import type { LastRead } from "../../study-store.js";
+import type { MistakeCategoryId, MistakeLocation } from "../../mistake-store.ts";
+import type { LastRead } from "../../study-store.ts";
 import type {
   ActiveView,
   AuditEntry,

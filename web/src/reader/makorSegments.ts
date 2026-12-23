@@ -8,7 +8,7 @@
  * replacing stable DOM `Text` nodes during hover, bookmark, or drawer updates.
  */
 
-import { formatRefUi } from "../../ui-helpers.js";
+import { formatRefUi } from "../../ui-helpers.ts";
 import type {
   Citation,
   RasheiTevosSpan,

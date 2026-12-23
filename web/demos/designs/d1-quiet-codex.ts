@@ -1,15 +1,20 @@
+import type { DemoMaamar, DemoRenderState } from "../shared/demo-core.ts";
 import {
   buildSegmentParagraph,
   createSlipController,
   el,
   initDemoShell,
   intToGematria,
-} from "/web/demos/shared/demo-core.js";
+} from "../shared/demo-core.ts";
 
-const stage = document.getElementById("d1-stage");
+const stageEl = document.getElementById("d1-stage");
+if (!stageEl) {
+  throw new Error("Missing #d1-stage mount element");
+}
+const stage: HTMLElement = stageEl;
 const slipCtrl = createSlipController(stage);
 
-function renderCodex(maamar, { showNikud }) {
+function renderCodex(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   slipCtrl.close();
   stage.textContent = "";
 
@@ -45,12 +50,12 @@ function renderCodex(maamar, { showNikud }) {
 
   col.appendChild(el("div", { class: "d1-fleuron", "aria-hidden": "true" }, "❧"));
 
-  const allCits = maamar.citations || [];
+  const allCits = maamar.citations ?? [];
   let citCursor = 0;
 
-  (maamar.segments || []).forEach((seg) => {
+  (maamar.segments ?? []).forEach((seg) => {
     if (seg.discourse_role === "year_header" && (seg.source_raw || "").length < 40) {
-      col.appendChild(el("div", { class: "d1-year-break", dir: "rtl" }, seg.source_raw));
+      col.appendChild(el("div", { class: "d1-year-break", dir: "rtl" }, seg.source_raw || ""));
       return;
     }
 
@@ -73,7 +78,9 @@ function renderCodex(maamar, { showNikud }) {
         showNikud,
         sigilMode: "numeric",
         startSigilIndex: citCursor,
-        onCitationClick: (anchorEl, cit) => slipCtrl.open(anchorEl, cit, maamar),
+        onCitationClick: (anchorEl, cit) => {
+          slipCtrl.open(anchorEl, cit, maamar);
+        },
       }),
     );
     citCursor += segCitsCount;
@@ -81,7 +88,7 @@ function renderCodex(maamar, { showNikud }) {
     if (seg.step_he) {
       const shoulder = el(
         "aside",
-        { class: "d1-shoulder", dir: "rtl", id: `d1-shoulder-${seg.seg_index}` },
+        { class: "d1-shoulder", dir: "rtl", id: `d1-shoulder-${String(seg.seg_index)}` },
         seg.step_he,
       );
       const mobileBtn = el(

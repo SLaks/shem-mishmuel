@@ -2,7 +2,7 @@
 
 ## Summary
 
-Adds a bilingual (`he` / `en`) Mistake Reporting & Collection UI across the *Shem MiShmuel* web application ([web/mistake-store.js](../../web/mistake-store.js), `web/app.js`, [index.html](../../index.html), [web/styles.css](../../web/styles.css)) so readers can flag issues from any passage, text selection, citation/parallel/self-reference drawer, or pinned inline tooltip with an explicit category and optional string context, persist them locally in `localStorage` (`sm_mistakes_v1`), manage the queue (filter, edit, delete, clear, JSON export/import), and copy a structured Markdown report (`formatMistakesForPrompt`) ready to paste directly into an AI coding session.
+Adds a bilingual (`he` / `en`) Mistake Reporting & Collection UI across the *Shem MiShmuel* web application ([web/mistake-store.js](../../web/mistake-store.ts), `web/app.js`, [index.html](../../index.html), [web/styles.css](../../web/styles.css)) so readers can flag issues from any passage, text selection, citation/parallel/self-reference drawer, or pinned inline tooltip with an explicit category and optional string context, persist them locally in `localStorage` (`sm_mistakes_v1`), manage the queue (filter, edit, delete, clear, JSON export/import), and copy a structured Markdown report (`formatMistakesForPrompt`) ready to paste directly into an AI coding session.
 
 ## Details
 

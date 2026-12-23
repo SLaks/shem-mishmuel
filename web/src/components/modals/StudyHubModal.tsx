@@ -15,7 +15,7 @@ import {
   reorderStudyTableItem,
   updateChazarahCard,
   upsertChazarahCards,
-} from "../../../study-store.js";
+} from "../../../study-store.ts";
 import {
   getAllDataModulePaths,
   loadData,

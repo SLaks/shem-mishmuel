@@ -14,7 +14,7 @@ import {
   type MistakeCategoryId,
   type MistakeLocation,
   type MistakeRecord,
-} from "../../../mistake-store.js";
+} from "../../../mistake-store.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import {
   bumpMistakeRevision,

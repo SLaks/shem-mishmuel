@@ -1,6 +1,6 @@
 import { memo, useMemo, type CSSProperties, type ReactNode } from "react";
-import { serializeRevealedSet } from "../../../router.js";
-import { isMaamarLearned } from "../../../study-store.js";
+import { serializeRevealedSet } from "../../../router.ts";
+import { isMaamarLearned } from "../../../study-store.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import {
   buildMaamarBlueprintNodes,

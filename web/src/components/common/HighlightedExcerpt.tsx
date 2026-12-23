@@ -2,7 +2,7 @@ import { memo, type ReactNode } from "react";
 import {
   buildCenteredExcerptPreviewRuns,
   buildExcerptHighlightRuns,
-} from "../../../citation-highlight.js";
+} from "../../../citation-highlight.ts";
 
 export interface HighlightedExcerptProps {
   readonly text: string | null | undefined;

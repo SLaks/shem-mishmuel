@@ -91,8 +91,8 @@
 
 .d2-em-item {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   padding: 3px var(--s2) 3px 6px;
   font-family: var(--font-ui);
   font-size: 12px;
@@ -177,7 +177,7 @@
     padding-top: var(--s3);
   }
   .d2-em-item {
-    position: static !important;
+    position: static;
     margin-bottom: 4px;
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { attachBottomSheetSwipe } from "../../../bottom-sheet.js";
+import { attachBottomSheetSwipe } from "../../../bottom-sheet.ts";
 
 export interface UseBottomSheetSwipeOptions {
   readonly sheetRef: RefObject<HTMLElement | null>;

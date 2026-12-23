@@ -13,8 +13,8 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { getMistakes } from "../../../mistake-store.js";
-import { serializeRevealedSet } from "../../../router.js";
+import { getMistakes } from "../../../mistake-store.ts";
+import { serializeRevealedSet } from "../../../router.ts";
 import {
   addStudyTableItem,
   getAllHighlights,
@@ -24,8 +24,8 @@ import {
   removeStudyTableItem,
   type Highlight,
   type SegmentNote,
-} from "../../../study-store.js";
-import { getNumberedCitations } from "../../../ui-helpers.js";
+} from "../../../study-store.ts";
+import { getNumberedCitations } from "../../../ui-helpers.ts";
 import {
   crossYearMatrixQueryOptions,
   graphDetailsQueryOptions,

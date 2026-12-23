@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from "react";
-import type { Highlight, SegmentNote } from "../../../study-store.js";
-import { formatRefUi } from "../../../ui-helpers.js";
+import type { Highlight, SegmentNote } from "../../../study-store.ts";
+import { formatRefUi } from "../../../ui-helpers.ts";
 import {
   ROLE_LABELS,
   getUiDir,

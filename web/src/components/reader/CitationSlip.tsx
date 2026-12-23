@@ -11,7 +11,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { attachBottomSheetSwipe } from "../../../bottom-sheet.js";
+import { attachBottomSheetSwipe } from "../../../bottom-sheet.ts";
 import { maamarQueryOptions } from "../../data/queries.ts";
 import {
   authorNameUi,
@@ -61,7 +61,7 @@ import {
   safeHttpUrl,
   truncateAtWordBoundary,
 } from "../../utils/format.ts";
-import { getNumberedCitations } from "../../../ui-helpers.js";
+import { getNumberedCitations } from "../../../ui-helpers.ts";
 import {
   buildDisputationComparePairs,
   buildDiyukWordAlignmentWithVariant,

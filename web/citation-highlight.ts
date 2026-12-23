@@ -1,22 +1,51 @@
 /**
  * Pure client-side normalizer and run partitioner for precomputed quoted-phrase
  * (`quote_spans`) and verbal-diyuk (`diyuk_span`) citation excerpt highlights.
+ *
+ * Span inputs are typed as `unknown` on purpose: they come straight from
+ * corpus JSON (`quote_spans`, `diyuk_check.diyuk_span`) and are validated,
+ * clamped, and normalized at runtime.
  */
 
-function parseSpanPair(raw, maxLen) {
-  if (!raw || !Number.isFinite(maxLen) || maxLen <= 0) return null;
-  let start;
-  let end;
+/** A normalized, half-open `[start, end)` character span. */
+export interface ExcerptSpan {
+  start: number;
+  end: number;
+}
+
+/** Contiguous formatted slice within a highlighted citation excerpt. */
+export interface ExcerptHighlightRun {
+  readonly text: string;
+  readonly isQuote: boolean;
+  readonly isDiyuk: boolean;
+}
+
+export interface HighlightOptions {
+  /** Raw `[start, end]` tuples or `{ start, end }` objects. */
+  readonly quoteSpans?: unknown;
+  /** Raw `[start, end]` tuple or `{ start, end }` object. */
+  readonly diyukSpan?: unknown;
+}
+
+function parseSpanPair(raw: unknown, maxLen: number): ExcerptSpan | null {
+  if (raw === null || raw === undefined || !Number.isFinite(maxLen) || maxLen <= 0) {
+    return null;
+  }
+  let start: unknown;
+  let end: unknown;
   if (Array.isArray(raw) && raw.length === 2) {
     start = raw[0];
     end = raw[1];
   } else if (typeof raw === "object") {
-    start = raw.start;
-    end = raw.end;
+    const obj = raw as { readonly start?: unknown; readonly end?: unknown };
+    start = obj.start;
+    end = obj.end;
   } else {
     return null;
   }
-  if (!Number.isInteger(start) || !Number.isInteger(end)) return null;
+  if (typeof start !== "number" || typeof end !== "number" || !Number.isInteger(start) || !Number.isInteger(end)) {
+    return null;
+  }
   const clampedStart = Math.max(0, Math.min(maxLen, start));
   const clampedEnd = Math.max(0, Math.min(maxLen, end));
   return clampedStart < clampedEnd ? { start: clampedStart, end: clampedEnd } : null;
@@ -26,16 +55,23 @@ function parseSpanPair(raw, maxLen) {
  * Normalize an array of precomputed `[start, end]` or `{ start, end }` spans
  * into sorted, non-overlapping `{ start, end }` objects clamped to `[0, maxLen]`.
  */
-export function normalizeExcerptSpans(rawSpans, maxLen) {
-  if (!Array.isArray(rawSpans) || !rawSpans.length || !Number.isFinite(maxLen) || maxLen <= 0) {
+export function normalizeExcerptSpans(rawSpans: unknown, maxLen: number): ExcerptSpan[] {
+  if (!Array.isArray(rawSpans) || rawSpans.length === 0 || !Number.isFinite(maxLen) || maxLen <= 0) {
     return [];
   }
-  const parsed = rawSpans
-    .map((item) => parseSpanPair(item, maxLen))
-    .filter(Boolean)
-    .sort((a, b) => a.start - b.start || a.end - b.end);
+  const parsed: ExcerptSpan[] = [];
+  for (const item of rawSpans) {
+    const span = parseSpanPair(item, maxLen);
+    if (span !== null) {
+      parsed.push(span);
+    }
+  }
+  parsed.sort((a, b) => {
+    const cmp = a.start - b.start;
+    return cmp !== 0 ? cmp : a.end - b.end;
+  });
 
-  const nonOverlapping = [];
+  const nonOverlapping: ExcerptSpan[] = [];
   let prevEnd = 0;
   for (const sp of parsed) {
     if (sp.start >= prevEnd) {
@@ -43,7 +79,9 @@ export function normalizeExcerptSpans(rawSpans, maxLen) {
       prevEnd = sp.end;
     } else if (sp.end > prevEnd && nonOverlapping.length > 0) {
       const last = nonOverlapping[nonOverlapping.length - 1];
-      last.end = sp.end;
+      if (last !== undefined) {
+        last.end = sp.end;
+      }
       prevEnd = sp.end;
     }
   }
@@ -53,38 +91,42 @@ export function normalizeExcerptSpans(rawSpans, maxLen) {
 /**
  * Normalize a precomputed `[start, end]` or `{ start, end }` diyuk span.
  */
-export function normalizeDiyukSpan(rawSpan, maxLen) {
+export function normalizeDiyukSpan(rawSpan: unknown, maxLen: number): ExcerptSpan | null {
   return parseSpanPair(rawSpan, maxLen);
 }
 
-function partitionHighlightRuns(text, quoteSpans, diyukSpan) {
+function partitionHighlightRuns(
+  text: string,
+  quoteSpans: unknown,
+  diyukSpan: unknown,
+): ExcerptHighlightRun[] {
   if (!text) return [];
 
   const qList = normalizeExcerptSpans(quoteSpans, text.length);
   const dSpan = normalizeDiyukSpan(diyukSpan, text.length);
-  if (!qList.length && !dSpan) {
+  if (qList.length === 0 && dSpan === null) {
     return [{ text, isQuote: false, isDiyuk: false }];
   }
 
-  const bounds = new Set([0, text.length]);
+  const bounds = new Set<number>([0, text.length]);
   for (const s of qList) {
     bounds.add(s.start);
     bounds.add(s.end);
   }
-  if (dSpan) {
+  if (dSpan !== null) {
     bounds.add(dSpan.start);
     bounds.add(dSpan.end);
   }
 
   const sorted = Array.from(bounds).sort((a, b) => a - b);
-  const runs = [];
+  const runs: ExcerptHighlightRun[] = [];
   for (let i = 0; i < sorted.length - 1; i++) {
     const a = sorted[i];
     const b = sorted[i + 1];
-    if (a >= b) continue;
+    if (a === undefined || b === undefined || a >= b) continue;
     const mid = (a + b) / 2;
     const isQuote = qList.some((s) => mid >= s.start && mid <= s.end);
-    const isDiyuk = Boolean(dSpan && mid >= dSpan.start && mid <= dSpan.end);
+    const isDiyuk = dSpan !== null && mid >= dSpan.start && mid <= dSpan.end;
     runs.push({ text: text.slice(a, b), isQuote, isDiyuk });
   }
   return runs;
@@ -93,9 +135,12 @@ function partitionHighlightRuns(text, quoteSpans, diyukSpan) {
 /**
  * Partition `rawExcerpt` into contiguous runs with `isQuote` and `isDiyuk` flags.
  */
-export function buildExcerptHighlightRuns(rawExcerpt, options = {}) {
+export function buildExcerptHighlightRuns(
+  rawExcerpt: string | null | undefined,
+  options?: HighlightOptions | null,
+): ExcerptHighlightRun[] {
   if (!rawExcerpt) return [];
-  const opts = options || {};
+  const opts = options ?? {};
   return partitionHighlightRuns(rawExcerpt, opts.quoteSpans, opts.diyukSpan);
 }
 
@@ -104,12 +149,12 @@ export function buildExcerptHighlightRuns(rawExcerpt, options = {}) {
  * highlight span when `rawExcerpt` exceeds `maxChars`.
  */
 export function buildCenteredExcerptPreviewRuns(
-  rawExcerpt,
-  options = {},
-  maxChars = 200
-) {
+  rawExcerpt: string | null | undefined,
+  options?: HighlightOptions | null,
+  maxChars = 200,
+): ExcerptHighlightRun[] {
   if (!rawExcerpt) return [];
-  const opts = options || {};
+  const opts = options ?? {};
   const quoteSpans = normalizeExcerptSpans(opts.quoteSpans, rawExcerpt.length);
   const diyukSpan = normalizeDiyukSpan(opts.diyukSpan, rawExcerpt.length);
 
@@ -117,8 +162,8 @@ export function buildCenteredExcerptPreviewRuns(
     return partitionHighlightRuns(rawExcerpt, quoteSpans, diyukSpan);
   }
 
-  const focus = quoteSpans[0] || diyukSpan;
-  if (!focus) {
+  const focus = quoteSpans[0] ?? diyukSpan;
+  if (focus === null) {
     const sp = rawExcerpt.lastIndexOf(" ", maxChars);
     const cut = sp >= maxChars * 0.55 ? sp : maxChars;
     const slice = rawExcerpt.slice(0, cut);
@@ -143,13 +188,19 @@ export function buildCenteredExcerptPreviewRuns(
   }
 
   const slice = rawExcerpt.slice(winStart, winEnd);
-  const clipSpan = (s) => {
-    if (!s || s.end <= winStart || s.start >= winEnd) return null;
+  const clipSpan = (s: ExcerptSpan | null): ExcerptSpan | null => {
+    if (s === null || s.end <= winStart || s.start >= winEnd) return null;
     const cs = Math.max(0, s.start - winStart);
     const ce = Math.min(slice.length, s.end - winStart);
     return ce > cs ? { start: cs, end: ce } : null;
   };
-  const winQuotes = quoteSpans.map(clipSpan).filter(Boolean);
+  const winQuotes: ExcerptSpan[] = [];
+  for (const qs of quoteSpans) {
+    const clipped = clipSpan(qs);
+    if (clipped !== null) {
+      winQuotes.push(clipped);
+    }
+  }
   const winDiyuk = clipSpan(diyukSpan);
 
   const runs = partitionHighlightRuns(slice, winQuotes, winDiyuk);
@@ -158,7 +209,7 @@ export function buildCenteredExcerptPreviewRuns(
 
   if (prefix) {
     const first = runs[0];
-    if (first && !first.isQuote && !first.isDiyuk) {
+    if (first !== undefined && !first.isQuote && !first.isDiyuk) {
       runs[0] = { text: `${prefix}${first.text}`, isQuote: false, isDiyuk: false };
     } else {
       runs.unshift({ text: prefix, isQuote: false, isDiyuk: false });
@@ -166,35 +217,11 @@ export function buildCenteredExcerptPreviewRuns(
   }
   if (suffix) {
     const last = runs[runs.length - 1];
-    if (last && !last.isQuote && !last.isDiyuk) {
+    if (last !== undefined && !last.isQuote && !last.isDiyuk) {
       runs[runs.length - 1] = { text: `${last.text}${suffix}`, isQuote: false, isDiyuk: false };
     } else {
       runs.push({ text: suffix, isQuote: false, isDiyuk: false });
     }
   }
   return runs;
-}
-
-// Thin HTML adapters retained solely for the untracked `demos.html` Rollup entry (`web/demos/makor-renderer.js`);
-// deliberately omitted from `citation-highlight.d.ts` so strict TS production code and tests use structured runs.
-function defaultHtmlEsc(str) {
-  return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-function runsToHtml(runs, escFn) {
-  const esc = typeof escFn === "function" ? escFn : defaultHtmlEsc;
-  return runs.map((r) => {
-    const s = esc(r.text);
-    if (r.isQuote && r.isDiyuk) return `<mark class="cit-quote-mark diyuk-mark">${s}</mark>`;
-    if (r.isQuote) return `<mark class="cit-quote-mark">${s}</mark>`;
-    return r.isDiyuk ? `<mark class="diyuk-mark">${s}</mark>` : s;
-  }).join("");
-}
-
-export function highlightCitationExcerpt(rawExcerpt, options = {}, escFn = defaultHtmlEsc) {
-  return runsToHtml(buildExcerptHighlightRuns(rawExcerpt, options), escFn);
-}
-
-export function buildCenteredExcerptPreview(rawExcerpt, options = {}, escFn = defaultHtmlEsc, maxChars = 200) {
-  return runsToHtml(buildCenteredExcerptPreviewRuns(rawExcerpt, options, maxChars), escFn);
 }

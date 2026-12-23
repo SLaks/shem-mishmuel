@@ -8,8 +8,8 @@ import {
   useRef,
   type ReactNode,
 } from "react";
-import { matchesQuery } from "../../../search-matcher.js";
-import { getBookmarks, getLearnedSet } from "../../../study-store.js";
+import { matchesQuery } from "../../../search-matcher.ts";
+import { getBookmarks, getLearnedSet } from "../../../study-store.ts";
 import {
   OCCASION_BUCKET_LABELS_EN,
   SECTION_LABELS_EN,

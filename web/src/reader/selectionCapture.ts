@@ -2,7 +2,7 @@ import {
   locateSelectionInSource,
   type MistakeCategoryId,
   type MistakeLocation,
-} from "../../mistake-store.js";
+} from "../../mistake-store.ts";
 import type { ActiveView, Maamar } from "../types/corpus.ts";
 
 export interface CapturedSelection {

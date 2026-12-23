@@ -1,5 +1,5 @@
 import { memo, useEffect, useState, type ReactNode } from "react";
-import { getMistakeCount } from "../../../mistake-store.js";
+import { getMistakeCount } from "../../../mistake-store.ts";
 import { formatHebrewYearDisplay, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { ActiveView } from "../../types/corpus.ts";

@@ -1,5 +1,66 @@
 import TinyGesture from "tinygesture";
 
+export interface SheetStyle {
+  transition: string;
+  transform: string;
+  opacity: string;
+}
+
+export interface SheetElement {
+  readonly style: SheetStyle;
+  readonly classList: { contains(token: string): boolean };
+  readonly offsetHeight?: number;
+}
+
+export interface ScrollElement {
+  readonly scrollTop: number;
+}
+
+export interface BackdropElement {
+  readonly style: SheetStyle;
+}
+
+export interface GestureEventTarget {
+  closest?(selector: string): unknown;
+}
+
+export interface GestureLike {
+  touchMoveX: number | null;
+  touchMoveY: number | null;
+  velocityY: number | null;
+  on(type: "panstart", listener: (event: { target?: GestureEventTarget | null }) => void): unknown;
+  on(type: "panmove" | "panend", listener: () => void): unknown;
+  destroy(): void;
+}
+
+export type GestureConstructor = new (
+  el: SheetElement,
+  options: { mouseSupport: boolean; pressThreshold: number },
+) => GestureLike;
+
+export interface BottomSheetOptions {
+  readonly scrollEl?: ScrollElement | null;
+  readonly backdropEl?: BackdropElement | null;
+  readonly handleSelector?: string | null;
+  readonly onDismiss?: () => void;
+  readonly isEnabled?: () => boolean;
+  /** Defaults to TinyGesture; injectable for unit tests. */
+  readonly GestureClass?: GestureConstructor;
+}
+
+export interface BottomSheetHandle {
+  /** Cancels pending dismiss / snap-back timers, resets styles, and tears down the gesture. Idempotent. */
+  destroy(): void;
+  reset(): void;
+}
+
+const DEFAULT_GESTURE_CLASS = TinyGesture as unknown as GestureConstructor;
+
+function defaultIsEnabled(): boolean {
+  const win = (globalThis as { readonly window?: { readonly innerWidth: number } }).window;
+  return win !== undefined && win.innerWidth <= 640;
+}
+
 /**
  * Attaches swipe-down-to-dismiss behavior to a mobile bottom sheet using TinyGesture.
  * Only activates when `isEnabled()` returns true (e.g. mobile viewport <= 640px)
@@ -12,16 +73,18 @@ import TinyGesture from "tinygesture";
  * `GestureClass` is injectable for unit tests.
  */
 export function attachBottomSheetSwipe(
-  sheetEl,
-  {
+  sheetEl: SheetElement | null | undefined,
+  options: BottomSheetOptions = {},
+): BottomSheetHandle | null {
+  const {
     scrollEl = null,
     backdropEl = null,
     handleSelector = ".drawer-header, .modal-header",
     onDismiss,
-    isEnabled = () => window.innerWidth <= 640,
-    GestureClass = TinyGesture,
-  } = {}
-) {
+    isEnabled = defaultIsEnabled,
+    GestureClass = DEFAULT_GESTURE_CLASS,
+  } = options;
+
   if (!sheetEl || typeof onDismiss !== "function") return null;
 
   const gesture = new GestureClass(sheetEl, {
@@ -33,17 +96,17 @@ export function attachBottomSheetSwipe(
   let startedOnHandle = false;
   let currentDy = 0;
   let destroyed = false;
-  let dismissTimer = null;
-  let snapBackTimer = null;
+  let dismissTimer: ReturnType<typeof setTimeout> | null = null;
+  let snapBackTimer: ReturnType<typeof setTimeout> | null = null;
 
-  const clearSnapBack = () => {
+  const clearSnapBack = (): void => {
     if (snapBackTimer !== null) {
       clearTimeout(snapBackTimer);
       snapBackTimer = null;
     }
   };
 
-  const resetStyles = () => {
+  const resetStyles = (): void => {
     sheetEl.style.transition = "";
     sheetEl.style.transform = "";
     if (backdropEl) {
@@ -58,8 +121,8 @@ export function attachBottomSheetSwipe(
     if (destroyed || dismissTimer !== null) return;
     if (!isEnabled() || sheetEl.classList.contains("hidden")) return;
 
-    const target = e?.target;
-    startedOnHandle = Boolean(handleSelector && target?.closest?.(handleSelector));
+    const target = e.target;
+    startedOnHandle = Boolean(handleSelector && target?.closest?.(handleSelector) !== null && target?.closest?.(handleSelector) !== undefined);
     const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
     if (startedOnHandle || scrollTop <= 2) {
       dragging = true;
@@ -83,16 +146,18 @@ export function attachBottomSheetSwipe(
     if (dy > 0) {
       currentDy = dy;
       sheetEl.style.transition = "none";
-      sheetEl.style.transform = `translateY(${dy}px)`;
+      sheetEl.style.transform = `translateY(${String(dy)}px)`;
       if (backdropEl) {
         backdropEl.style.transition = "none";
-        const ratio = Math.max(0.15, 1 - dy / Math.max(240, sheetEl.offsetHeight || 400));
+        const sheetHeight =
+          sheetEl.offsetHeight !== undefined && sheetEl.offsetHeight > 0 ? sheetEl.offsetHeight : 400;
+        const ratio = Math.max(0.15, 1 - dy / Math.max(240, sheetHeight));
         backdropEl.style.opacity = String(ratio);
       }
     }
   });
 
-  const finishDrag = (shouldDismiss) => {
+  const finishDrag = (shouldDismiss: boolean): void => {
     if (!dragging) return;
     dragging = false;
 
@@ -127,7 +192,8 @@ export function attachBottomSheetSwipe(
 
   gesture.on("panend", () => {
     if (!dragging) return;
-    const height = sheetEl.offsetHeight || 400;
+    const height =
+      sheetEl.offsetHeight !== undefined && sheetEl.offsetHeight > 0 ? sheetEl.offsetHeight : 400;
     const fastSwipe = (gesture.velocityY ?? 0) > 8;
     const farSwipe = currentDy > Math.min(120, height * 0.28);
     finishDrag(fastSwipe || farSwipe);

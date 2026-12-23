@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useMemo, type ReactNode } from "react";
-import { matchesQuery } from "../../../search-matcher.js";
+import { matchesQuery } from "../../../search-matcher.ts";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
 import { courtLabelUi, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { DynastyMasterNode, EraAndLineageDocument } from "../../lib/biureiMusagim.ts";

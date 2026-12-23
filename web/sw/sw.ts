@@ -1,6 +1,8 @@
+declare const self: ServiceWorkerGlobalScope;
+
 const CACHE_NAME = "sm-sefer-v2";
 
-const APP_SHELL_URLS = [
+const APP_SHELL_URLS: readonly string[] = [
   "/",
   "/index.html",
   "/fonts/SBL_Hbrw.ttf",
@@ -11,23 +13,23 @@ const APP_SHELL_URLS = [
   "/icons/icon-512.png",
 ];
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", (event: ExtendableEvent) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL_URLS).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll([...APP_SHELL_URLS]).catch(() => undefined)),
   );
-  self.skipWaiting();
+  void self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", (event: ExtendableEvent) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))),
   );
-  self.clients.claim();
+  void self.clients.claim();
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", (event: FetchEvent) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
@@ -40,11 +42,11 @@ self.addEventListener("fetch", (event) => {
         .then((res) => {
           if (res.ok) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("/index.html", clone));
+            void caches.open(CACHE_NAME).then((c) => c.put("/index.html", clone));
           }
           return res;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(async () => (await caches.match("/index.html")) ?? Response.error()),
     );
     return;
   }
@@ -52,14 +54,16 @@ self.addEventListener("fetch", (event) => {
   // Cache-first for static & content-hashed assets (including bundled JSON data chunks)
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
+      if (cached !== undefined) return cached;
       return fetch(request).then((res) => {
         if (res.ok) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(request, clone));
+          void caches.open(CACHE_NAME).then((c) => c.put(request, clone));
         }
         return res;
       });
-    })
+    }),
   );
 });
+
+export {};

@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
-import type { Highlight, SegmentNote } from "../../../study-store.js";
+import type { Highlight, SegmentNote } from "../../../study-store.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
 import { CloseIcon, NoteIcon } from "../common/Icons.tsx";

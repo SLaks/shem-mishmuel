@@ -2,13 +2,13 @@
 
 ## Summary
 
-Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-side router ([router.js](../../web/router.js)) built on the native browser **Navigation API** (`window.navigation`) and **`URLPattern`** (with a History API + RegExp fallback for older browsers). Every view, discourse, paragraph (`seg_index`), sub-paragraph (`sub_index`), open footnote or blind-audit drawer, provenance modal, highlighted *kushya*, study mode (`elucidated` / `pure` / `kinyan`), revealed *Kinyan* cards/segments, Table of Contents axis, search filter, Topics subtab, Sources corpus filter, and focused Thematic Pathway is encoded directly in the URL so refreshing the browser or navigating Back/Forward restores the full application state. Deep links work seamlessly across local Vite serving ([vite.config.js](../../vite.config.js), originally `scripts/serve.py`) and GitHub Pages ([ci.yml](../../.github/workflows/ci.yml)) via root-absolute asset URLs and an identical `404.html` SPA entrypoint.
+Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-side router ([router.js](../../web/router.ts)) built on the native browser **Navigation API** (`window.navigation`) and **`URLPattern`** (with a History API + RegExp fallback for older browsers). Every view, discourse, paragraph (`seg_index`), sub-paragraph (`sub_index`), open footnote or blind-audit drawer, provenance modal, highlighted *kushya*, study mode (`elucidated` / `pure` / `kinyan`), revealed *Kinyan* cards/segments, Table of Contents axis, search filter, Topics subtab, Sources corpus filter, and focused Thematic Pathway is encoded directly in the URL so refreshing the browser or navigating Back/Forward restores the full application state. Deep links work seamlessly across local Vite serving ([vite.config.js](../../vite.config.ts), originally `scripts/serve.py`) and GitHub Pages ([ci.yml](../../.github/workflows/ci.yml)) via root-absolute asset URLs and an identical `404.html` SPA entrypoint.
 
 ---
 
 ## Details
 
-### 1. Path & Query State Schema ([router.js](../../web/router.js))
+### 1. Path & Query State Schema ([router.js](../../web/router.ts))
 
 - **Semantic Paths**:
   - `/` — Default reader home (first discourse in `data/toc.json`, canonicalizing legacy `/#<maamar_id>` hashes via `history.replaceState` on boot).
@@ -22,7 +22,7 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
   - Any view serializes `modal=provenance` when the Provenance & Blind Verification dialog is open.
 - **Dual Matcher Support**: Uses native `new URLPattern({ pathname })` where supported (Chromium/Edge/Node 24+) and falls back transparently to matching RegExp patterns when `URLPattern` is unavailable.
 
-### 2. Navigation API Integration & Edge-Case Safeguards ([router.js](../../web/router.js), `app.js`)
+### 2. Navigation API Integration & Edge-Case Safeguards ([router.js](../../web/router.ts), `app.js`)
 
 - **Scroll & Focus Control (`scroll: "manual"`, `focusReset`)**:
   - `window.navigation`'s `navigate` event listener intercepts same-origin non-asset app URLs (`isAppUrl()` excludes `/data/*` and static file extensions) with `scroll: "manual"` so programmatic paragraph/theme scrolling (`scroll-margin-top: 84px` in [styles.css](../../web/styles.css)) and stay-in-place drawer/modal opens never collide with browser scroll restoration.
@@ -30,7 +30,7 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
   - Rapid superseded navigations attach `.catch(() => {})` on `.committed` and `.finished` promises and check `AbortSignal.aborted` after async shard or `audits.json` fetches (`await state.auditsReady` before restoring `?footnote=` or `?audit=` drawers on cold refresh).
 - **Debounced Paragraph Scroll-Spy**: Scrolling through a discourse updates `/maamar/:maamarId/:seg/:sub` via `{ replace: true, info: { source: "scroll-sync" } }` after a `180ms` debounce, suppressed for `900ms` during programmatic jumps so smooth-scrolling animations never overwrite the target segment.
 
-### 3. Root-Absolute Assets & Static SPA Fallback ([index.html](../../index.html), [site.webmanifest](../../public/site.webmanifest), [vite.config.js](../../vite.config.js), [ci.yml](../../.github/workflows/ci.yml))
+### 3. Root-Absolute Assets & Static SPA Fallback ([index.html](../../index.html), [site.webmanifest](../../public/site.webmanifest), [vite.config.js](../../vite.config.ts), [ci.yml](../../.github/workflows/ci.yml))
 
 - Updated stylesheet, script, icon, and manifest references in [index.html](../../index.html) and [site.webmanifest](../../public/site.webmanifest) from relative `./` to root-absolute `/...`, and resolved `dataUrl(...)` against `new URL("./", import.meta.url)` so nested URLs such as `/maamar/vayeshev-5671-01/4/2` never resolve assets relative to `/maamar/...`.
 - Updated `SeferRequestHandler.translate_path()` in `scripts/serve.py` (later removed in favor of Vite's native `appType: "spa"` fallback; see [Note 20](./20-reading-experience-ergonomics-study-tools-and-bottom-sheets.md)) with path-containment validation and extension-based static asset detection (`STATIC_ASSET_EXTS`) so any non-asset deep link falls back to `index.html` while missing `.js`/`.css`/`.json`/icon files still return HTTP `404`.

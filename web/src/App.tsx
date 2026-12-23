@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { attachBottomSheetSwipe } from "../bottom-sheet.js";
+import { attachBottomSheetSwipe } from "../bottom-sheet.ts";
 import {
   getMistakeCount,
   getMistakes,
   type MistakeCategoryId,
   type MistakeLocation,
-} from "../mistake-store.js";
+} from "../mistake-store.ts";
 import {
   parseRevealedParam,
   serializeRevealedSet,
   type ParsedRoute,
   type RouteContext,
   type RouteInput,
-} from "../router.js";
+} from "../router.ts";
 import {
   getAllHighlights,
   getAllNotes,
@@ -24,14 +24,14 @@ import {
   addSegmentHighlight,
   removeSegmentHighlight,
   upsertChazarahCards,
-} from "../study-store.js";
+} from "../study-store.ts";
 import { generateChazarahCardsForMaamar } from "./lib/chazarahAndTable.ts";
 import {
   formatRefUi,
   getNumberedCitations,
   inferAuditSectionFromId,
   resolveCitationParam,
-} from "../ui-helpers.js";
+} from "../ui-helpers.ts";
 import {
   ChevronEndIcon,
   ChevronStartIcon,
