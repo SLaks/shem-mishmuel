@@ -28,6 +28,7 @@ from smlib.adaptive_learning import (
     record_typo_run_feedback,
     sync_rt_overrides_to_learning,
 )
+from smlib.adaptive_patterns import load_pattern_seed_registry, record_pattern_feedback
 from smlib.paths import MAAMARIM_DIR, RT_OVERRIDES_PATH
 from smlib.blind import enforce_canary_gate, gate, load_typed_verdicts_map
 from smlib.io import ensure_utf8_stdio
@@ -91,7 +92,7 @@ def ingest_typo_run(
             triage_verdicts=triage_verdicts,
             blind_key_items=key_items,
             blind_verdicts=blind_verdicts,
-            protected_geresh=dt._GERESH_TYPO_WATCHLIST,
+            protected_geresh=dt.get_geresh_typo_watchlist(eff_learning_path),
         ),
     )
     return {
@@ -175,6 +176,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--sync-rt-overrides", action="store_true", help="Sync validated RT contextual overrides into learning store"
     )
+    ap.add_argument(
+        "--record-pattern",
+        nargs=3,
+        metavar=("PATTERN_ID", "ACTION", "TOKEN"),
+        help="Record add/suppress feedback for a declarative pattern_registry group",
+    )
+    ap.add_argument(
+        "--source-id",
+        default="cli_manual",
+        help="Distinct source identifier for --record-pattern",
+    )
     args = ap.parse_args(argv)
 
     lp = Path(args.learning_path)
@@ -216,9 +228,36 @@ def main(argv: list[str] | None = None) -> int:
         out_payload["compact"] = AdaptiveLearningStore.locked_update(
             lp,
             lambda store: store.compact_store(
-                protected_keys_by_bucket={("typo", "known_good_geresh"): frozenset(dt._GERESH_TYPO_WATCHLIST)}
+                protected_keys_by_bucket={("typo", "known_good_geresh"): frozenset(dt.get_geresh_typo_watchlist(lp))}
             ),
         )
+
+    if args.record_pattern:
+        did = True
+        pid, act, tok = args.record_pattern
+        seed_reg = load_pattern_seed_registry().patterns
+        if pid not in seed_reg:
+            raise ValueError(f"Unknown pattern_id {pid!r}; valid: {sorted(seed_reg)}")
+        if act not in ("add", "suppress"):
+            raise ValueError(f"Invalid --record-pattern action {act!r}; expected 'add' or 'suppress'")
+        rec_res = AdaptiveLearningStore.locked_update(
+            lp,
+            lambda store: record_pattern_feedback(
+                store,
+                pattern_id=pid,
+                tokens=[tok],
+                action=act,
+                source_id=args.source_id,
+                run_id="",
+            ),
+        )
+        out_payload["record_pattern"] = {
+            "pattern_id": pid,
+            "action": act,
+            "token": tok,
+            "source_id": args.source_id,
+            "entry": rec_res,
+        }
 
     if args.sync_rt_overrides:
         did = True

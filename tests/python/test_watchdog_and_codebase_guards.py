@@ -1309,19 +1309,19 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     and node.func.attr == "get"
                     and node.args
                     and isinstance(node.args[0], ast.Constant)
-                    and node.args[0].value == "maamarim"
+                    and node.args[0].value in ("maamarim", "targets")
                     and isinstance(node.func.value, ast.Name)
                     and "plan" in node.func.value.id.lower()
                 ):
-                    bad.append(f"{rel}:{node.lineno} {node.func.value.id}.get('maamarim')")
+                    bad.append(f"{rel}:{node.lineno} {node.func.value.id}.get({node.args[0].value!r})")
                 elif (
                     isinstance(node, ast.Subscript)
                     and isinstance(node.slice, ast.Constant)
-                    and node.slice.value == "maamarim"
+                    and node.slice.value in ("maamarim", "targets")
                     and isinstance(node.value, ast.Name)
                     and "plan" in node.value.id.lower()
                 ):
-                    bad.append(f"{rel}:{node.lineno} {node.value.id}['maamarim']")
+                    bad.append(f"{rel}:{node.lineno} {node.value.id}[{node.slice.value!r}]")
         self.assertEqual(
             bad,
             [],
@@ -1339,6 +1339,26 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             if "AdaptiveLearningStore" not in src:
                 continue
             tree = ast.parse(src, filename=str(p))
+            store_vars: set[str] = set()
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Assign, ast.AnnAssign)):
+                    val = node.value
+                    if isinstance(val, ast.Call):
+                        fn_name = ""
+                        if isinstance(val.func, ast.Name):
+                            fn_name = val.func.id
+                        elif isinstance(val.func, ast.Attribute):
+                            fn_name = val.func.attr
+                        if fn_name in (
+                            "AdaptiveLearningStore",
+                            "load",
+                            "load_learning_store",
+                            "get_cached_learning_store",
+                        ):
+                            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                            for t in targets:
+                                if isinstance(t, ast.Name):
+                                    store_vars.add(t.id)
             for node in ast.walk(tree):
                 if (
                     isinstance(node, ast.Call)
@@ -1346,7 +1366,7 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     and node.func.attr == "save"
                     and not node.args
                     and isinstance(node.func.value, ast.Name)
-                    and "store" in node.func.value.id.lower()
+                    and ("store" in node.func.value.id.lower() or node.func.value.id in store_vars)
                 ):
                     bad.append(f"{rel}:{node.lineno} {node.func.value.id}.save()")
         self.assertEqual(bad, [], msg=f"Use AdaptiveLearningStore.locked_update() instead of store.save(): {bad}")
@@ -1531,6 +1551,30 @@ class TestStaticCodebaseGuards(unittest.TestCase):
 
         eslint_cfg = (ROOT / "eslint.config.ts").read_text(encoding="utf-8")
         self.assertIn("shem-mishmuel/ban-javascript-files", eslint_cfg)
+
+    def test_all_adaptive_pattern_seed_groups_compile_and_have_consumers(self) -> None:
+        """Every declarative pattern group in adaptive_patterns_seed.json must compile and have active consumers."""
+        from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk, load_pattern_seed_registry
+
+        seed_reg = load_pattern_seed_registry().patterns
+        self.assertGreaterEqual(len(seed_reg), 26)
+        combined_src = "\n".join(p.read_text(encoding="utf-8") for p in self._active_py_files())
+        unused: list[str] = []
+        for pid in sorted(seed_reg):
+            rx = load_compiled_adaptive_regex_from_disk(pid)
+            self.assertIsNotNone(rx.pattern)
+            if f'"{pid}"' not in combined_src and f"'{pid}'" not in combined_src:
+                unused.append(pid)
+        self.assertEqual(unused, [], msg=f"Unused adaptive_patterns_seed.json groups: {unused}")
+
+    def test_untyped_dict_str_any_ratchet(self) -> None:
+        """Ratchet untyped dict[str, Any] annotations across active Python modules so count only trends down."""
+        total = sum(p.read_text(encoding="utf-8").count("dict[str, Any]") for p in self._active_py_files())
+        self.assertLessEqual(
+            total,
+            1615,
+            msg=f"dict[str, Any] count ({total}) exceeded ratchet ceiling 1615; prefer Pydantic models in smlib.schemas",
+        )
 
 
 if __name__ == "__main__":

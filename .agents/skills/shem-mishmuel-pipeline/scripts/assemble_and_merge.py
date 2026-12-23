@@ -418,6 +418,7 @@ def compile_run_shards(
     run_dir: Path,
     *,
     learning_path: Path | None = None,
+    defer_disk_write: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
     """
     Compiles newly authored & blind-verified Option-C packets in `run_dir` into validated shard dicts,
@@ -912,18 +913,26 @@ def compile_run_shards(
                         "source_provider",
                         "source_url",
                         "source_version_title",
+                        "source_version_url",
                     ):
                         if prev_c.get(keep_field) and not cit_obj.get(keep_field):
                             cit_obj[keep_field] = prev_c[keep_field]
                     prev_dk = prev_c.get("diyuk_check")
-                    if isinstance(prev_dk, dict) and prev_dk.get("girsa_variant_kind"):
+                    if isinstance(prev_dk, dict) and (
+                        prev_dk.get("girsa_variant_kind") or prev_dk.get("girsa_variant_note_he")
+                    ):
                         cur_dk = dict(cit_obj.get("diyuk_check") or {})
                         cur_dk.setdefault("has_verbal_diyuk", bool(prev_dk.get("has_verbal_diyuk", False)))
                         cur_dk.setdefault(
                             "diyuk_phrase_in_sefaria", bool(prev_dk.get("diyuk_phrase_in_sefaria", False))
                         )
-                        cur_dk["girsa_variant_kind"] = prev_dk["girsa_variant_kind"]
-                        if prev_dk.get("girsa_variant_note_he") and not cur_dk.get("girsa_variant_note_he"):
+                        if prev_dk.get("girsa_variant_kind"):
+                            cur_dk["girsa_variant_kind"] = prev_dk["girsa_variant_kind"]
+                        if (
+                            prev_dk.get("girsa_variant_note_he")
+                            and not cur_dk.get("girsa_variant_note_he")
+                            and prev_c.get("canonical_excerpt_he") == cit_obj.get("canonical_excerpt_he")
+                        ):
                             cur_dk["girsa_variant_note_he"] = prev_dk["girsa_variant_note_he"]
                         cit_obj["diyuk_check"] = cur_dk
             if preserved_postmerge_cits:
@@ -1115,9 +1124,10 @@ def compile_run_shards(
             dt.apply_persisted_nikud_overrides_to_shard(shard_doc, nikud_ctx_overrides)
             dt.apply_persisted_typo_overrides_to_shard(shard_doc, typo_overrides)
 
-            sec_dir = DATA_DIR / "maamarim" / sec_id
-            sec_dir.mkdir(parents=True, exist_ok=True)
-            atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
+            if not defer_disk_write:
+                sec_dir = DATA_DIR / "maamarim" / sec_id
+                sec_dir.mkdir(parents=True, exist_ok=True)
+                atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
             built_shards.append(shard_doc)
 
             tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
@@ -1155,6 +1165,7 @@ def upgrade_and_rebuild_global_indexes(
     extra_topics: list[tuple[str, dict[str, Any]]] | None = None,
     *,
     run_mids: set[str] | None = None,
+    in_memory_shards: list[dict[str, Any]] | None = None,
 ) -> None:
     """
     Loads ALL shards currently under `data/maamarim/*/*.json`, applies deterministic quality
@@ -1193,7 +1204,7 @@ def upgrade_and_rebuild_global_indexes(
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     curated_gloss_trims, curated_gloss_drops = gf.load_curated_gloss_overrides()
     cue_pat = re.compile(
-        r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י)\s+([^.,:;]{12,75})"
+        r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י|רמב\"ן|זוה\"ק|זוהר|מהר\"ל)\s+([^.,:;]{12,75})"
     )
     quote_memory_doc = load_corpus_quote_memory()
     fts_skips = SkipCounter("assemble_fts_backfill", logger=log)
@@ -1204,8 +1215,14 @@ def upgrade_and_rebuild_global_indexes(
         conn_fts = fts_stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
         cur_fts = conn_fts.cursor()
         rnh_shingle_index = rnh.build_tanach_shingle_index(cur_fts)
-        for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
-            doc = fast_loads(sp.read_bytes())
+        in_mem_by_path: dict[Path, dict[str, Any]] = {}
+        for im_doc in in_memory_shards or []:
+            im_sec = str(im_doc["section_id"])
+            im_mid = str(im_doc["maamar_id"])
+            in_mem_by_path[DATA_DIR / "maamarim" / im_sec / f"{im_mid}.json"] = im_doc
+        disk_paths = set((DATA_DIR / "maamarim").rglob("*.json")) if (DATA_DIR / "maamarim").exists() else set()
+        for sp in sorted(disk_paths | set(in_mem_by_path.keys())):
+            doc = in_mem_by_path[sp] if sp in in_mem_by_path else fast_loads(sp.read_bytes())
             mid = doc["maamar_id"]
             sec_id = doc["section_id"]
             segs_map = {s["seg_index"]: s for s in doc["segments"]}
@@ -2556,18 +2573,20 @@ def main() -> int:
     extra_topics: list[tuple[str, dict[str, Any]]] = []
     run_mids: set[str] | None = None
     lp = Path(args.learning_path) if args.learning_path else None
+    in_mem_shards: list[dict[str, Any]] | None = None
     if args.merge_option_c:
         if not args.run_dir:
             ap.error("--merge-option-c requires --run-dir")
         extra_topics = merge_option_c_existing(Path(args.run_dir))
     elif args.run_dir:
-        built_shards, extra_audits, extra_topics = compile_run_shards(
+        in_mem_shards, extra_audits, extra_topics = compile_run_shards(
             Path(args.run_dir),
             learning_path=lp,
+            defer_disk_write=True,
         )
-        run_mids = {str(d["maamar_id"]) for d in built_shards if d.get("maamar_id")}
+        run_mids = {str(d["maamar_id"]) for d in in_mem_shards if d.get("maamar_id")}
 
-    upgrade_and_rebuild_global_indexes(extra_audits, extra_topics, run_mids=run_mids)
+    upgrade_and_rebuild_global_indexes(extra_audits, extra_topics, run_mids=run_mids, in_memory_shards=in_mem_shards)
     return 0
 
 

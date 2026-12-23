@@ -1391,8 +1391,8 @@ def _load_learned_nikud_full(
         return cached
     try:
         store = AdaptiveLearningStore.load(lp)
-    except Exception as exc:
-        log.debug("Could not load nikud adaptive learning state from %s: %s", lp, exc)
+    except (OSError, ValueError) as exc:
+        log.warning("Could not load nikud adaptive learning state from %s: %s", lp, exc)
         return [], set(), {}, {}
     bigrams: list[dict[str, Any]] = []
     for pay in store.get_active_payloads("nikud", "learned_bigram_overrides").values():

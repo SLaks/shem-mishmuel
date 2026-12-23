@@ -42,7 +42,7 @@ from smlib.citation_matcher import is_quote_only_parallel
 from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import matches_with_proclitics
-from smlib.hebrew_text import strip_diacritics, trim_word_boundary
+from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_diacritics, trim_word_boundary
 from smlib.io import atomic_write_json, atomic_write_text, read_json
 from smlib.schemas import (
     AuditGateSummary,
@@ -62,7 +62,7 @@ DEFAULT_SEED = 20261218
 DEFAULT_PER_SECTION = 3
 
 _HE_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
-_OTZARIA_CHUNK_RE = re.compile(r"#\d+$|\(קטע\s+[^)]+\)")
+_OTZARIA_CHUNK_RE = RAW_CHUNK_MARKER_RE
 _PAREN_RE = re.compile(r"\([^()]*\)")
 _ZOHAR_MULTI_SEC_RE = re.compile(r"^Zohar,\s+.+\s+\d+:(\d+)")
 _YEAR_WORK_DISPLAY_RE = re.compile(r"(?:שפת אמת|שם משמואל)")

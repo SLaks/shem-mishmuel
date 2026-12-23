@@ -44,7 +44,12 @@ from smlib.hebrew_norm import (
     strip_proclitics,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
-from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+from functools import lru_cache
+from smlib.adaptive_patterns import (
+    load_compiled_adaptive_regex_from_disk,
+    load_effective_pattern_set_from_disk,
+    record_pattern_feedback,
+)
 from smlib.io import atomic_write_json
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue
 
@@ -71,12 +76,28 @@ _ROOT_SUFFIX_RX = re.compile(r"(?:ימ|ינ|ות|המ|הנ|כמ|כנ|הו|ה|ו|
 _FINAL_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
 
 _DIYUK_QUOTE_CLEAN_RX = re.compile(r'["”״\'׳()\[\],.;:!?]+')
-_DIYUK_LEAD_PREFIX_RX = re.compile(
-    r"^(?:תוספת\s+תיבת|דיוק\s+שם|מדוע\s+הקדים|לשון|מלשון|תיבת|מלת|מילת|דיוק|הדיוק|טעמי|אזכור|לומר)\s+"
-)
-_DIYUK_TAIL_SPLIT_RX = re.compile(
-    r"\s+(?:מלשון|לשון|פירוש|מדוע|שמשמע|כלומר|ואילו|ולא|בלי|בלא|כי|מיותר|ע[\"״]כ|מול|קודם|-|–)(?:\s+|$)"
-)
+
+
+def _get_diyuk_lead_prefix_rx(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk(
+        "diyuk_lead_prefixes",
+        prefix_expr=r"^",
+        suffix_expr=r"\s+",
+        learning_path=learning_path,
+    )
+
+
+def _get_diyuk_tail_split_rx(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk(
+        "diyuk_tail_split_cues",
+        prefix_expr=r"\s+",
+        suffix_expr=r"(?:\s+|$)",
+        learning_path=learning_path,
+    )
+
+
+_DIYUK_LEAD_PREFIX_RX = _get_diyuk_lead_prefix_rx()
+_DIYUK_TAIL_SPLIT_RX = _get_diyuk_tail_split_rx()
 _DIYUK_TRAILING_META: frozenset[str] = load_effective_pattern_set_from_disk("diyuk_trailing_meta")
 _DIYUK_SINGLE_SKIP: frozenset[str] = load_effective_pattern_set_from_disk("diyuk_single_skip")
 
@@ -105,126 +126,121 @@ CONTENT_ABBR: dict[str, tuple[str, ...]] = {
     "שהש": ("שיר", "השירים"),
 }
 
-DROP_ABBR: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_drop_abbr")
-
-STOP_WORDS: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_stop_words")
-
-TRAILING_DANGLING: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_trailing_dangling")
-
-LEADING_META: frozenset[str] = load_effective_pattern_set_from_disk("citation_highlight_leading_meta")
-
-# Unambiguous >=3-letter stems safe for full 0-3 proclitic matching (excluding stems whose
-# prefixed forms are distinct Hebrew content words like `מאמר`, `שמן`, `מלא`, `בעל`, `שאל`, `בכי`, `שדי`).
-_STOP_SAFE_PROCLITIC_STEMS = frozenset(
+# Ambiguous short/Aramaic stems whose prefixed forms collide with Hebrew content roots
+# (`מאמר`, `שמן`, `מלא`, `בעל`, `שאל`, `בכי`, `שדי`) — constrained away from full 0-3 proclitics:
+_AMBIGUOUS_FULL_PROCLITIC_EXCLUSIONS = frozenset(
     {
-        "זאת",
-        "הוא",
-        "היא",
-        "אשר",
-        "אלא",
-        "אבל",
-        "כמו",
-        "עוד",
-        "אחר",
-        "תחת",
-        "בין",
-        "תוך",
-        "לפי",
-        "היה",
-        "היו",
-        "יהיה",
-        "להיות",
-        "אמרו",
-        "אומר",
-        "נאמר",
-        "כתיב",
-        "כתוב",
-        "היינו",
-        "כדי",
-        "לכן",
-        "לפיכך",
-        "אינו",
-        "אינה",
-        "אינם",
-        "שום",
-        "אותו",
-        "אותה",
-        "אותם",
-        "שלו",
-        "בהם",
-        "להם",
-        "לנו",
-        "אלו",
-        "הללו",
-        "כבר",
-        "הנה",
-        "הרי",
-        "אצל",
-        "ממנו",
-        "ממנה",
-        "עליו",
-        "עליהם",
-        "אליו",
-        "אליהם",
+        "אין",
+        "אמר",
+        "ד",
+        "דא",
+        "די",
+        "הא",
+        "הכי",
+        "ידי",
+        "כאשר",
+        "כד",
+        "לא",
+        "להו",
+        "ליה",
+        "מאי",
+        "מניה",
+        "מפני",
+        "פי",
+        "פני",
     }
 )
-_STOP_VAV_SHIN_STEMS = frozenset(
+_VAV_SHIN_ELIGIBLE_STEMS = frozenset(
     {"לא", "אין", "כי", "גם", "כל", "עם", "זה", "זו", "הם", "הן", "כן", "מה", "מי", "יש", "אם", "רק", "אמר"}
 )
-_STOP_VAV_ONLY_STEMS = frozenset({"את", "של", "על", "אל", "מן", "לו", "לי", "לה", "בו", "בה", "או", "כך", "עד"})
-_TRAILING_SAFE_PROCLITIC_STEMS = frozenset(
-    {"אלא", "אשר", "כדי", "לפי", "בין", "תחת", "אצל", "אבל", "נאמר", "כתיב", "כמו", "לכן", "לפיכך"}
-)
-_TRAILING_VAV_SHIN_STEMS = frozenset({"לא", "אין", "כי", "גם", "עם"})
-_TRAILING_VAV_ONLY_STEMS = frozenset({"של", "את", "על", "אל", "מן", "או"})
-_LEADING_META_SAFE_STEMS = frozenset({"נאמר", "כתיב", "כתוב", "הנה", "אלא"})
-_LEADING_META_VAV_SHIN_STEMS = frozenset({"כי", "כן"})
+_VAV_ONLY_ELIGIBLE_STEMS = frozenset({"את", "של", "על", "אל", "מן", "לו", "לי", "לה", "בו", "בה", "או", "כך", "עד"})
 
 
-def _is_stop_word(letters: str) -> bool:
+@lru_cache(maxsize=32)
+def _derive_proclitic_tiers(
+    active_tokens: frozenset[str],
+    allow_vav_only: bool,
+) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    safe_full = frozenset(t for t in active_tokens if len(t) >= 3 and t not in _AMBIGUOUS_FULL_PROCLITIC_EXCLUSIONS)
+    vav_shin = frozenset(t for t in active_tokens if t in _VAV_SHIN_ELIGIBLE_STEMS)
+    vav_only = frozenset(t for t in active_tokens if t in _VAV_ONLY_ELIGIBLE_STEMS) if allow_vav_only else frozenset()
+    return safe_full, vav_shin, vav_only
+
+
+def _get_drop_abbr(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("citation_highlight_drop_abbr", learning_path=learning_path)
+
+
+def _get_stop_words(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("citation_highlight_stop_words", learning_path=learning_path)
+
+
+def _get_trailing_dangling(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("citation_highlight_trailing_dangling", learning_path=learning_path)
+
+
+def _get_leading_meta(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("citation_highlight_leading_meta", learning_path=learning_path)
+
+
+DROP_ABBR: frozenset[str] = _get_drop_abbr()
+STOP_WORDS: frozenset[str] = _get_stop_words()
+TRAILING_DANGLING: frozenset[str] = _get_trailing_dangling()
+LEADING_META: frozenset[str] = _get_leading_meta()
+
+
+def _is_stop_word(letters: str, *, stop_words: frozenset[str] | None = None) -> bool:
     if not letters:
         return False
-    if letters in STOP_WORDS:
+    eff_sw = _get_stop_words() if stop_words is None else stop_words
+    if letters in eff_sw:
         return True
-    if matches_with_proclitics(letters, _STOP_SAFE_PROCLITIC_STEMS):
+    safe_stems, vs_stems, v_stems = _derive_proclitic_tiers(eff_sw, True)
+    if safe_stems and matches_with_proclitics(letters, safe_stems):
         return True
-    hit_vs = strip_proclitic_prefix(letters, _STOP_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    hit_vs = strip_proclitic_prefix(letters, vs_stems, allow_leading_he_drop=False)
     if hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד"):
         return True
-    hit_v = strip_proclitic_prefix(letters, _STOP_VAV_ONLY_STEMS, allow_leading_he_drop=False)
+    hit_v = strip_proclitic_prefix(letters, v_stems, allow_leading_he_drop=False)
     if hit_v is not None and hit_v[0] == "ו":
         return True
-    hit_prep = strip_proclitic_prefix(letters, ("פני", "ידי", "הם", "הן"), allow_leading_he_drop=False)
+    prep_targets = tuple(t for t in ("פני", "ידי", "הם", "הן") if t in eff_sw)
+    hit_prep = strip_proclitic_prefix(letters, prep_targets, allow_leading_he_drop=False) if prep_targets else None
     if hit_prep is not None and hit_prep[0] in ("ב", "ל", "מ", "וב", "ול", "ומ"):
         return True
-    return letters == "לאמר"
+    return letters == "לאמר" and "אמר" in eff_sw
 
 
-def _is_trailing_dangling(letters: str) -> bool:
+def _is_trailing_dangling(letters: str, *, trailing_dangling: frozenset[str] | None = None) -> bool:
     if not letters:
         return False
-    if letters in TRAILING_DANGLING:
+    eff_td = _get_trailing_dangling() if trailing_dangling is None else trailing_dangling
+    if letters in eff_td:
         return True
-    if matches_with_proclitics(letters, _TRAILING_SAFE_PROCLITIC_STEMS):
+    safe_stems, vs_stems, v_stems = _derive_proclitic_tiers(eff_td, True)
+    if safe_stems and matches_with_proclitics(letters, safe_stems):
         return True
-    hit_vs = strip_proclitic_prefix(letters, _TRAILING_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    hit_vs = strip_proclitic_prefix(letters, vs_stems, allow_leading_he_drop=False)
     if hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד"):
         return True
-    hit_v = strip_proclitic_prefix(letters, _TRAILING_VAV_ONLY_STEMS, allow_leading_he_drop=False)
+    hit_v = strip_proclitic_prefix(letters, v_stems, allow_leading_he_drop=False)
     if hit_v is not None and hit_v[0] == "ו":
         return True
-    hit_prep = strip_proclitic_prefix(letters, ("פני", "ידי"), allow_leading_he_drop=False)
+    prep_targets = tuple(t for t in ("פני", "ידי") if t in eff_td)
+    hit_prep = strip_proclitic_prefix(letters, prep_targets, allow_leading_he_drop=False) if prep_targets else None
     return hit_prep is not None and hit_prep[0] in ("ב", "ל", "מ", "וב", "ול", "ומ")
 
 
-def _is_leading_meta(letters: str) -> bool:
+def _is_leading_meta(letters: str, *, leading_meta: frozenset[str] | None = None) -> bool:
     if not letters:
         return False
-    if letters in LEADING_META:
+    eff_lm = _get_leading_meta() if leading_meta is None else leading_meta
+    if letters in eff_lm:
         return True
-    if matches_with_proclitics(letters, _LEADING_META_SAFE_STEMS):
+    safe_stems, vs_stems, _ = _derive_proclitic_tiers(eff_lm, False)
+    if safe_stems and matches_with_proclitics(letters, safe_stems):
         return True
-    hit_vs = strip_proclitic_prefix(letters, _LEADING_META_VAV_SHIN_STEMS, allow_leading_he_drop=False)
+    hit_vs = strip_proclitic_prefix(letters, vs_stems, allow_leading_he_drop=False)
     return hit_vs is not None and hit_vs[0] in ("ו", "ש", "וש", "ד", "וד")
 
 
@@ -298,7 +314,7 @@ def _strip_proclitics(fin: str) -> tuple[str, ...]:
     out: list[str] = [_to_skel(fin)]
     if len(fin) == 3 and fin[0] == "ה" and fin not in NON_ARTICLE_H3:
         s1 = fin[1:]
-        if s1 not in STOP_WORDS:
+        if s1 not in _get_stop_words():
             out.append(s1)
     if len(fin) >= 4 and is_valid_proclitic_prefix(fin[0]):
         s1 = _to_skel(fin[1:])
@@ -401,7 +417,7 @@ def _word_sim(a: _HebToken, b: _HebToken) -> tuple[float, bool]:
         for bp in b_p:
             if len(ap) >= 2 and len(bp) >= 2:
                 if ap == bp:
-                    is_st = ap in STOP_WORDS
+                    is_st = ap in _get_stop_words()
                     return (0.9 if is_st else 2.4, (not is_st) and len(ap) >= 3)
                 if len(ap) >= 3 and _norm_end(ap) == _norm_end(bp):
                     return (2.1, True)
@@ -492,7 +508,7 @@ def _tokenize(
             continue
         in_paren = _in_paren(start)
         has_q = bool(_HAS_QUOTE_RX.search(raw))
-        if has_q and bare in DROP_ABBR:
+        if has_q and bare in _get_drop_abbr():
             continue
         if has_q and bare in CONTENT_ABBR:
             tokens.extend(
@@ -646,9 +662,13 @@ def _count_non_paren_words_in_span(text: str, start: int, end: int) -> int:
 _LEFT_EDGE_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
 _EDGE_STOP_PUNCT_RE = re.compile(r"[.?!:;,\n]")
 _EDGE_WORD_RX = re.compile(rf"[\u05D0-\u05EA{DIACRITICS_RE.pattern[1:-1]}\"׳״'-]+")
-_DIYUK_SOURCE_CUE_STEMS: frozenset[str] = frozenset(
-    {'רש"י', "תוס'", "תוספות", 'זוה"ק', "זוהר", "מדרש", "גמרא", 'ש"ס', 'רמב"ן', 'רמב"ם'}
-)
+
+
+def _get_diyuk_source_cue_stems(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("diyuk_source_cue_stems", learning_path=learning_path)
+
+
+_DIYUK_SOURCE_CUE_STEMS: frozenset[str] = _get_diyuk_source_cue_stems()
 
 
 def _resolve_left_edge_particles(learning_path: Path | None = None) -> frozenset[str]:
@@ -978,6 +998,14 @@ def _build_diyuk_word_pattern(word_he: str) -> str:
     return pat
 
 
+@lru_cache(maxsize=1024)
+def _compile_diyuk_pattern_cached(pattern_str: str) -> re.Pattern[str] | None:
+    try:
+        return re.compile(pattern_str)
+    except re.error:
+        return None
+
+
 def find_diyuk_span(
     excerpt: str,
     diyuk_phrase: str,
@@ -990,11 +1018,16 @@ def find_diyuk_span(
 
     # Never highlight a bare source-attribution cue (e.g. ברש"י, בתוס', בזוה"ק) as a verbal diyuk_span
     raw_cue_norm = norm_quotes(strip_diacritics(str(diyuk_phrase))).strip(".,;:?!()[]–—- ")
-    if raw_cue_norm and " " not in raw_cue_norm and matches_with_proclitics(raw_cue_norm, _DIYUK_SOURCE_CUE_STEMS):
+    eff_cue_stems = _get_diyuk_source_cue_stems()
+    if raw_cue_norm and " " not in raw_cue_norm and matches_with_proclitics(raw_cue_norm, eff_cue_stems):
         return None
+    eff_lead_rx = _get_diyuk_lead_prefix_rx()
+    eff_tail_rx = _get_diyuk_tail_split_rx()
+    eff_single_skip = load_effective_pattern_set_from_disk("diyuk_single_skip")
+    eff_trailing_meta = load_effective_pattern_set_from_disk("diyuk_trailing_meta")
     cleaned = _DIYUK_QUOTE_CLEAN_RX.sub(" ", str(diyuk_phrase)).strip()
     while True:
-        nxt = _DIYUK_LEAD_PREFIX_RX.sub("", cleaned).strip()
+        nxt = eff_lead_rx.sub("", cleaned).strip()
         if nxt == cleaned:
             break
         cleaned = nxt
@@ -1002,11 +1035,11 @@ def find_diyuk_span(
         return None
 
     candidates: list[str] = [cleaned]
-    core_head = _DIYUK_TAIL_SPLIT_RX.split(cleaned, maxsplit=1)[0].strip()
+    core_head = eff_tail_rx.split(cleaned, maxsplit=1)[0].strip()
     if core_head and core_head != cleaned:
         core_words = [w for w in re.split(r"[\s\u05BE]+", core_head) if _HAS_HEB_RX.search(w)]
         if len(core_words) >= 2 or (
-            len(core_words) == 1 and _NON_HEB_RX.sub("", strip_diacritics(core_words[0])) not in _DIYUK_SINGLE_SKIP
+            len(core_words) == 1 and _NON_HEB_RX.sub("", strip_diacritics(core_words[0])) not in eff_single_skip
         ):
             candidates.append(core_head)
 
@@ -1014,7 +1047,7 @@ def find_diyuk_span(
     if 2 <= len(cleaned_words) <= 4:
         # Trim trailing explanatory adjectives/phrases like "טעמי וימאן המפסיקים" -> "וימאן"
         trimmed = list(cleaned_words)
-        while len(trimmed) > 1 and _NON_HEB_RX.sub("", strip_diacritics(trimmed[-1])) in _DIYUK_TRAILING_META:
+        while len(trimmed) > 1 and _NON_HEB_RX.sub("", strip_diacritics(trimmed[-1])) in eff_trailing_meta:
             trimmed.pop()
         if 1 <= len(trimmed) < len(cleaned_words):
             cand = " ".join(trimmed)
@@ -1023,7 +1056,7 @@ def find_diyuk_span(
         # Drop single leading descriptive noun when >=1 strong content word (>=3 letters) remains
         tail = " ".join(cleaned_words[1:])
         tail_letters = _NON_HEB_RX.sub("", strip_diacritics(tail))
-        if len(tail_letters) >= 3 and tail not in _DIYUK_SINGLE_SKIP and tail not in candidates:
+        if len(tail_letters) >= 3 and tail not in eff_single_skip and tail not in candidates:
             candidates.append(tail)
 
     sep = r'[\s\u05BE\u05C0\u05C3\u05C6,.;:"״\'׳()\-–]+'
@@ -1038,9 +1071,8 @@ def find_diyuk_span(
         if not word_pats:
             continue
         pattern_str = bound_start + sep.join(word_pats) + bound_end
-        try:
-            rx = re.compile(pattern_str)
-        except re.error:
+        rx = _compile_diyuk_pattern_cached(pattern_str)
+        if rx is None:
             continue
         matches = [
             [m.start(), m.end()]
@@ -1609,6 +1641,7 @@ def merge_llm_batches(
     eff_overrides_path = DEFAULT_OVERRIDES_PATH if overrides_path is None else overrides_path
     eff_issues_path = DEFAULT_ISSUES_PATH if issues_path is None else issues_path
     excerpts_by_key: dict[str, str] = {}
+    diyuk_phrases_by_key: dict[str, str] = {}
     for sp in _iter_shard_paths(eff_maamarim_dir):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = str(doc.get("maamar_id") or "")
@@ -1617,6 +1650,9 @@ def merge_llm_batches(
             raw_ex = cit.get("canonical_excerpt_he") or ""
             if raw_ex:
                 excerpts_by_key[_override_key(mid, cid, 0)] = raw_ex
+                dp_raw = str((cit.get("diyuk_check") or {}).get("diyuk_phrase_he") or "").strip()
+                if dp_raw:
+                    diyuk_phrases_by_key[_override_key(mid, cid, 0)] = dp_raw
             for idx, ea in enumerate(cit.get("extra_anchors") or [], 1):
                 ea_ex = ea.get("excerpt_he") or raw_ex
                 if ea_ex:
@@ -1634,6 +1670,7 @@ def merge_llm_batches(
     accepted_diyuks = 0
     rejected_quotes = 0
     rejected_diyuks = 0
+    learned_diyuk_meta_tokens: set[str] = set()
 
     for of in out_files:
         rows = json.loads(of.read_text(encoding="utf-8"))
@@ -1687,8 +1724,20 @@ def merge_llm_batches(
                 else:
                     d_sp, d_err = resolve_diyuk_substring(excerpt, raw_d)
                     if d_sp is not None:
-                        entry["diyuk_substring"] = excerpt[d_sp[0] : d_sp[1]]
+                        resolved_sub = excerpt[d_sp[0] : d_sp[1]]
+                        entry["diyuk_substring"] = resolved_sub
                         accepted_diyuks += 1
+                        orig_dp = _DIYUK_QUOTE_CLEAN_RX.sub(" ", diyuk_phrases_by_key.get(key, "")).strip()
+                        sub_plain = _DIYUK_QUOTE_CLEAN_RX.sub(" ", strip_diacritics(resolved_sub)).strip()
+                        orig_plain = strip_diacritics(orig_dp)
+                        if orig_plain and sub_plain and orig_plain.startswith(sub_plain + " "):
+                            rem_toks = [
+                                t
+                                for t in orig_plain[len(sub_plain) :].split()
+                                if len(t) >= 3 and _HAS_HEB_RX.fullmatch(t)
+                            ]
+                            if len(rem_toks) == 1:
+                                learned_diyuk_meta_tokens.add(rem_toks[0])
                     else:
                         rejected_diyuks += 1
                         skips.add("rejected_diyuk", example=f"{key}: {d_err}")
@@ -1707,6 +1756,20 @@ def merge_llm_batches(
     skips.log_summary()
     skips.flush(stage="citation_highlighter", code="merge_skips", log_path=eff_issues_path)
     atomic_write_json(eff_overrides_path, overrides, sort_keys=True, trailing_newline=False)
+
+    if learned_diyuk_meta_tokens and eff_maamarim_dir.resolve().is_relative_to(ROOT.resolve()):
+        run_tag = f"hl_merge:{run_dir.name}:{hashlib.sha1('|'.join(sorted(learned_diyuk_meta_tokens)).encode('utf-8')).hexdigest()[:8]}"
+        AdaptiveLearningStore.locked_update(
+            DEFAULT_LEARNING_PATH,
+            lambda store: record_pattern_feedback(
+                store,
+                pattern_id="diyuk_trailing_meta",
+                tokens=sorted(learned_diyuk_meta_tokens),
+                action="add",
+                source_id=run_dir.name,
+                run_id=run_tag,
+            ),
+        )
 
     return {
         "out_files": len(out_files),

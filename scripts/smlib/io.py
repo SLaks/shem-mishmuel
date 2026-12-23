@@ -13,6 +13,7 @@ from contextlib import contextmanager
 import hashlib
 import io
 import json
+import logging
 import math
 import os
 import sqlite3
@@ -346,6 +347,9 @@ def fast_loads(raw: str | bytes) -> Any:
     return json.loads(raw)
 
 
+_VALID_ON_CORRUPT_MODES = frozenset({"raise", "none"})
+
+
 def read_json(
     path: str | os.PathLike[str],
     *,
@@ -353,6 +357,8 @@ def read_json(
     on_corrupt: str = "raise",
 ) -> Any:
     """Read and parse a UTF-8 JSON file using `fast_loads` with explicit missing/corrupt semantics."""
+    if on_corrupt not in _VALID_ON_CORRUPT_MODES:
+        raise ValueError(f"Invalid on_corrupt mode {on_corrupt!r}; expected 'raise' or 'none'")
     p = Path(path)
     if not p.exists():
         if missing is not _MISSING:
@@ -362,20 +368,19 @@ def read_json(
     try:
         return fast_loads(raw)
     except (ValueError, UnicodeDecodeError):
-        if on_corrupt == "raise":
-            raise
         if on_corrupt == "none":
             return None
         raise
 
 
 class FileBackedCache(Generic[_T]):
-    """Thread-safe cache keyed on `(norm_path, st_ino, st_mtime_ns, st_size)`."""
+    """Thread-safe single-flight cache keyed on `(norm_path, st_ino, st_mtime_ns, st_size)`."""
 
     def __init__(self, loader: Callable[[Path], _T]) -> None:
         self._loader = loader
         self._lock = threading.Lock()
         self._entries: dict[str, tuple[tuple[int, int, int], _T]] = {}
+        self._key_locks: dict[str, threading.RLock] = {}
 
     @staticmethod
     def _stat_sig(p: Path) -> tuple[int, int, int]:
@@ -390,10 +395,28 @@ class FileBackedCache(Generic[_T]):
             hit = self._entries.get(norm)
             if hit is not None and hit[0] == sig:
                 return hit[1]
-        val = self._loader(p)
-        with self._lock:
-            self._entries[norm] = (sig, val)
-        return val
+            klock = self._key_locks.get(norm)
+            if klock is None:
+                klock = threading.RLock()
+                self._key_locks[norm] = klock
+
+        with klock:
+            sig_before = self._stat_sig(p)
+            with self._lock:
+                hit2 = self._entries.get(norm)
+                if hit2 is not None and hit2[0] == sig_before:
+                    return hit2[1]
+            val = self._loader(p)
+            try:
+                sig_after = self._stat_sig(p)
+            except OSError:
+                sig_after = None
+            if sig_after is not None and sig_after == sig_before:
+                with self._lock:
+                    cur = self._entries.get(norm)
+                    if cur is None or cur[0][1] <= sig_after[1]:
+                        self._entries[norm] = (sig_after, val)
+            return val
 
     def clear(self) -> None:
         with self._lock:
@@ -436,8 +459,10 @@ def open_sqlite(
         if not readonly:
             try:
                 con.execute("PRAGMA recursive_triggers = ON")
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as exc:
+                logging.getLogger("smlib.io").warning(
+                    "Failed enabling PRAGMA recursive_triggers=ON on %s: %s", path, exc
+                )
         if busy_timeout_ms > 0:
             con.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
         if not is_memory:

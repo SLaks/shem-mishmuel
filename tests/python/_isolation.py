@@ -94,6 +94,8 @@ def install_issues_log_isolation() -> Path:
     _TEMP_ISSUES_DIR = tempfile.mkdtemp(prefix="sm_test_issues_")
     issues_path = Path(_TEMP_ISSUES_DIR) / "pipeline_issues.jsonl"
     os.environ["SM_ISSUES_LOG_PATH"] = str(issues_path)
+    if not os.environ.get("SM_HEALTH_REPORT_PATH", "").strip():
+        os.environ["SM_HEALTH_REPORT_PATH"] = str(Path(_TEMP_ISSUES_DIR) / "corpus_health_report.json")
 
     def _cleanup_temp_dir() -> None:
         if _TEMP_ISSUES_DIR:

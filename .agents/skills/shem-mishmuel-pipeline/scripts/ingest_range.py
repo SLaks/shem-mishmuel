@@ -35,6 +35,7 @@ import expand_parallel_corpus as epc
 from smlib import hebrew_text as ht, net as smnet
 from smlib.io import atomic_write_json, safe_slug
 from smlib.logging_utils import SkipCounter, get_logger
+from smlib.schemas import RangePlan, RangePlanTarget
 from smlib.red_flags import (
     EXIT_RED_FLAG_PAUSE,
     CircuitBreaker,
@@ -130,14 +131,15 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
     return (seg_raw, False)
 
 
-def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None) -> dict[str, int]:
+def ingest_node(target: RangePlanTarget | dict[str, Any], *, breaker: CircuitBreaker | None = None) -> dict[str, int]:
+    tgt_obj = target if isinstance(target, RangePlanTarget) else RangePlanTarget.model_validate(target)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     COCITE_DIR.mkdir(parents=True, exist_ok=True)
     NAKDAN_DIR.mkdir(parents=True, exist_ok=True)
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
 
-    sec_slug = safe_slug(target["section_id"])
-    book_ref = target["sefaria_book_ref"]
+    sec_slug = safe_slug(tgt_obj.section_id)
+    book_ref = tgt_obj.sefaria_book_ref
     enc_ref = urllib.parse.quote(book_ref)
 
     text_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
@@ -151,8 +153,8 @@ def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None
     raw_he: list[Any] = data.get("he") or []
     he_chapters: list[list[str]] = [raw_he] if raw_he and isinstance(raw_he[0], str) else raw_he
 
-    ch_start = target.get("chapter_start") or 1
-    ch_end = min(target.get("chapter_end") or len(he_chapters), len(he_chapters))
+    ch_start = tgt_obj.chapter_start or 1
+    ch_end = min(tgt_obj.chapter_end or len(he_chapters), len(he_chapters))
 
     # Single section-wide Sefaria links call (matches fetch_sefaria.py format!)
     links_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
@@ -198,9 +200,7 @@ def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None
     for ch_num in range(ch_start, ch_end + 1):
         if breaker is not None and breaker.triggered:
             break
-        ch_ref = (
-            f"{book_ref} {ch_num}" if len(he_chapters) > 1 or target["sefaria_node"] != "Introduction" else book_ref
-        )
+        ch_ref = f"{book_ref} {ch_num}" if len(he_chapters) > 1 or tgt_obj.sefaria_node != "Introduction" else book_ref
         nak_file = NAKDAN_DIR / f"nakdan_{sec_slug}_{ch_num:03d}.json"
         if nak_file.exists():
             cached_nk = json.loads(nak_file.read_text(encoding="utf-8"))
@@ -235,7 +235,7 @@ def ingest_node(target: dict[str, Any], *, breaker: CircuitBreaker | None = None
         atomic_write_json(
             nak_file,
             {
-                "section_id": target["section_id"],
+                "section_id": tgt_obj.section_id,
                 "chapter": ch_num,
                 "sefaria_ref": ch_ref,
                 "all_vocalized": ch_ok,
@@ -342,13 +342,13 @@ def main() -> int:
 
     plan_path = Path(args.plan)
     run_dir = plan_path.parent
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    plan = RangePlan.model_validate(json.loads(plan_path.read_text(encoding="utf-8")))
     breaker = None if args.ack_red_flags else CircuitBreaker()
-    for t in plan["targets"]:
+    for t in plan.targets:
         if breaker is not None and breaker.triggered:
             break
         stats = ingest_node(t, breaker=breaker)
-        print(f"[{t['sefaria_book_ref']}] {stats}")
+        print(f"[{t.sefaria_book_ref}] {stats}")
     skip_snap = SKIPS.summary()
     SKIPS.flush()
     SKIPS.log_summary()

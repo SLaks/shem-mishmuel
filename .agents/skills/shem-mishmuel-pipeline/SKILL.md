@@ -85,6 +85,8 @@ uv run python scripts/expand_parallel_corpus.py --fetch                # BypassS
 uv run python scripts/expand_parallel_corpus.py --fetch --only-liturgy # Liturgy, Semag, Mekhilta, Yosippon, clean Zohar
 uv run python scripts/semantic_embeddings.py --download-model          # BypassSandbox=true once
 uv run python scripts/expand_parallel_corpus.py --index                # Indexes Sefaria, liturgy, SM chronograms & external_cocitations
+uv run python scripts/ingest_otzaria_parallels.py --index              # Indexes cached Otzaria/Wikisource/ChabadLibrary gap works (--fetch when network available)
+uv run python scripts/repair_sqlite_taxonomy.py --repair               # Re-derives SQLite categories, chronology_tier, era_year & mega-blob chunks
 uv run python scripts/semantic_embeddings.py --recompute-centroids     # Fast linear debiasing centroids (or --rebuild for 140-word chunks)
 uv run python scripts/semantic_embeddings.py --sync-meta               # Sync embedding_meta row (model, embed_dim) without recomputing vectors
 uv run python scripts/semantic_embeddings.py --build
@@ -189,9 +191,10 @@ uv run python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir loc
 # Run blind-mashgiach (Model: inherit, --kind selfref_blind) -> selfref_blind_verdicts/srbverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/temporal_selfref_resolver.py --merge --run-dir local_db/runs/<run_id>
-# Run RT-aware authority-cue rescan (Step 6C-bis) and hybrid unresolved hunter (Step 6C-ter) when uncovered obligations or unresolved citations remain:
+# Run RT-aware authority-cue rescan (Step 6C-bis), hybrid unresolved hunter, and external-override application (Step 6C-ter) when uncovered obligations or unresolved citations remain:
 #   uv run python scripts/authority_cue_scanner.py --scan-uncovered --run-dir local_db/runs/<run_id>
 #   uv run python scripts/resolve_unresolved_citations.py --mode harvest --run-dir local_db/runs/<run_id>
+#   uv run python scripts/apply_external_source_fixes.py
 ```
 *(Note: Run `verify_stage_outputs.py --stage post-merge` in **Step 7** AFTER Step 6F `--fetch-dicta`, Phase 2 apparatus, cross-year evolution, and `enrich_corpus_post_import.py` so `missing_dicta_cache` and Step 7B `P0 == 0` audit gates verify the final post-mutation shards.)*
 *(Both `temporal_selfref_resolver.py --prepare-candidates`/`--merge` and `parallel_retriever.py --retrieve` auto-scope to `<run_dir>/range_plan.json` whenever present; after importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
@@ -237,12 +240,12 @@ uv run python scripts/cross_year_evolution.py --apply --run-dir local_db/runs/<r
 ```
 
 ### Step 7: End-to-End Validation & Health Telemetry
-Run editorial punctuation repair, parallel/excerpt audit refresh, cross-corpus post-import enrichment (which also refreshes Phase 3 `biurei_musagim.json` & `era_and_lineage.json` indexes via `smlib.corpus_commit`), SQLite optimization, the final blocking `--stage post-merge` gate (including `missing_dicta_cache` and Step 7B `P0 == 0`), the blocking `--audit-process` gate, `validate_data.py --report`, and `verify_docs.py`:
+Run editorial punctuation repair, cross-corpus post-import enrichment (which also refreshes Phase 3 `biurei_musagim.json` & `era_and_lineage.json` indexes via `smlib.corpus_commit`), final parallel/excerpt/highlight/rescore audit refresh (`refresh_corpus_audit_fixes.py`), SQLite optimization, the final blocking `--stage post-merge` gate (including `missing_dicta_cache` and Step 7B `P0 == 0`), the blocking `--audit-process` gate, `validate_data.py --report`, and `verify_docs.py`:
 - **Post-Merge Ordering & Hard Gates (incl. Step 7B Auto-Audit)**: Ensure `citation_highlighter.annotate_shard_citations(doc)` runs **after** `citation_chain_builder.process_shard_chains_and_diyuk()` and `editorial_sync.sync_shard_editorial()` (so popped `quote_spans` are always recomputed with adaptive-learning left-edge polarity/clause particles and laminar `quote_spans` x `diyuk_span` nesting), `score_maamar_citations()` scores every citation (`0` missing `accuracy_scores`, `source_text_available=False` capped at `<= 0.45`, cue-masked lexical fidelity and work-dispersion entropy guard active), `POST_1926_ANACHRONISM` citations are replaced or pruned, 1-indexed Bavli amud refs are normalized to `<daf>[ab]`, `verified_girsa_variant` is restricted to `direct_quote`/`composite_quote`, `mavo.kushyos[].resolved_in_segs` stays synced with `segments[].resolves_kushya_ids`, `punct_edits` never split Hebrew words, partial crossing citation overlaps (`PARTIAL_OVERLAP_SPAN`) and duplicate paragraph `implicit_allusion` concepts are eliminated, raw `#<id>` / `(קטע ...)` Otzaria chunk IDs are stripped from `display_ref_he` and `collective_witnesses`, and **Step 7B** (`prepare_citation_review_packets.audit_shard_deterministic` + `summarize_audit_issues`) enforces `P0 == 0` for all in-scope shards inside `verify_stage_outputs.py --stage post-merge`.
 ```powershell
 uv run python scripts/repair_editorial_punct.py --run-dir local_db/runs/<run_id>
-uv run python scripts/refresh_corpus_audit_fixes.py --run-dir local_db/runs/<run_id>
 uv run python scripts/enrich_corpus_post_import.py
+uv run python scripts/refresh_corpus_audit_fixes.py --run-dir local_db/runs/<run_id>
 uv run python scripts/optimize_sqlite.py --apply
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id>
 uv run python scripts/ingest_user_report.py --audit-process --run-dir local_db/runs/<run_id>

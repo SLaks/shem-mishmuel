@@ -46,7 +46,7 @@ from smlib.collective_motifs import (
     question_window_boost,
     target_candidate_count,
 )
-from smlib.hebrew_norm import strip_proclitic_prefix, strip_proclitics
+from smlib.hebrew_norm import int_to_hebrew_gematria, strip_proclitic_prefix, strip_proclitics
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
@@ -708,45 +708,7 @@ def flatten_text_with_refs(data: dict[str, Any]) -> list[tuple[str, str, str, st
     results: list[tuple[str, str, str, str]] = []
 
     def int_to_gem(n: int) -> str:
-        vals = [
-            (400, "ת"),
-            (300, "ש"),
-            (200, "ר"),
-            (100, "ק"),
-            (90, "צ"),
-            (80, "פ"),
-            (70, "ע"),
-            (60, "ס"),
-            (50, "נ"),
-            (40, "מ"),
-            (30, "ל"),
-            (20, "כ"),
-            (10, "י"),
-            (9, "ט"),
-            (8, "ח"),
-            (7, "ז"),
-            (6, "ו"),
-            (5, "ה"),
-            (4, "ד"),
-            (3, "ג"),
-            (2, "ב"),
-            (1, "א"),
-        ]
-        r = n
-        o = ""
-        while r > 0:
-            if r == 15:
-                o += "טו"
-                break
-            if r == 16:
-                o += "טז"
-                break
-            for v, c in vals:
-                if r >= v:
-                    o += c
-                    r -= v
-                    break
-        return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
+        return int_to_hebrew_gematria(n)
 
     def rec(val: Any, ref: str, href: str) -> None:
         if isinstance(val, str):
@@ -842,45 +804,7 @@ def extract_anchor_content_tokens(anchor_text: str, cue: str) -> list[str]:
 
 
 def int_to_gem_simple(n: int) -> str:
-    vals = [
-        (400, "ת"),
-        (300, "ש"),
-        (200, "ר"),
-        (100, "ק"),
-        (90, "צ"),
-        (80, "פ"),
-        (70, "ע"),
-        (60, "ס"),
-        (50, "נ"),
-        (40, "מ"),
-        (30, "ל"),
-        (20, "כ"),
-        (10, "י"),
-        (9, "ט"),
-        (8, "ח"),
-        (7, "ז"),
-        (6, "ו"),
-        (5, "ה"),
-        (4, "ד"),
-        (3, "ג"),
-        (2, "ב"),
-        (1, "א"),
-    ]
-    r = n
-    o = ""
-    while r > 0:
-        if r == 15:
-            o += "טו"
-            break
-        if r == 16:
-            o += "טז"
-            break
-        for v, c in vals:
-            if r >= v:
-                o += c
-                r -= v
-                break
-    return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
+    return int_to_hebrew_gematria(n)
 
 
 BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted(

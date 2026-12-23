@@ -30,7 +30,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from pathlib import Path
-import re
 import sqlite3
 import sys
 from typing import Any
@@ -64,7 +63,7 @@ from smlib.citation_graph import (
 from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.hebrew_norm import center_chiddush_excerpt, check_excerpt_footnote_entailment
-from smlib.hebrew_text import strip_raw_chunk_suffix
+from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_raw_chunk_suffix
 from smlib.io import ensure_utf8_stdio, fast_loads, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.schemas import resolve_run_scope
@@ -74,7 +73,7 @@ MAAMARIM_DIR = DATA_DIR / "maamarim"
 DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 log = get_logger("refresh_corpus_audit_fixes")
-_OTZARIA_CHUNK_MARKER_RE = re.compile(r"#\d+$|\(קטע\s+[^)]+\)")
+_OTZARIA_CHUNK_MARKER_RE = RAW_CHUNK_MARKER_RE
 
 
 def _build_maamar_text(doc: dict[str, Any]) -> str:

@@ -38,8 +38,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk, record_pattern_feedback
 from smlib.batching import pack_batches
 from smlib.blind import gate, load_verdicts_deterministic
+from smlib.schemas import RangePlan
 from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he
 from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes
 from smlib.hebrew_text import clean_html, trim_word_boundary
@@ -61,23 +64,27 @@ MAX_AUTHOR_BATCH_BYTES = 38_000
 HTML_RE = re.compile(r"<[^>]+>")
 BOLD_HEAD_RE = re.compile(r"^\s*<b>(.*?)</b>", re.DOTALL)
 
-CONTINUATION_OPEN_RE = re.compile(
-    r"^(?:ו?נראה|ו?הנה|ו?בזה|ו?לפי|ו?לפ[\"״]ז|ו?ע[\"״]כ|ו?לכך|ו?יש\s+לומר|ו?י[\"״]ל|אמנם|אך|עוד|"
-    r"נמצא|ו?מעתה|ו?עפ[\"״]י|ו?הענין|ו?העניין|ו?א[\"״]כ|ו?ז[\"״]ש|ו?זהו|ו?באמת|ו?כמו\s+ש|ו?כן|"
-    r"ו?ע[\"״]ז|ו?ע[\"״]י|ו?מזה|ו?הטעם|ו?יתכן|ו?איך|ו?לכן|ו?מה\s+ש|ו?אם\s+כן|ו?אפשר|"
-    r"ו?אחר|ו?אח[\"״]כ|ו?עכ[\"״]פ|ו?כל\s+זה|ו?הוא\s+הענין|ו?כעין|ו?דוגמא|ו?מטעם|ו?ממילא|"
-    r"ו?היינו|ו?פירוש|ו?ביאור|ו?התשובה|ו?התירוץ|ו?ע[\"״]ד|ו?כ[\"״]ז|ו?אולי|ו?לכאורה|ו?כבר|"
-    r"ו?ידוע|ו?איתא|ו?זאת|ו?ממוצא|ו?האר[\"״]י|לפי[\"״]ז|אבל|ו?להיות|ו?שמא|ו?תדע|ו?הוסיף|"
-    r"ו?יש\s+לפרש|ו?כפי|ו?בדוגמא|ולכאורה)\b"
-)
 
-FRESH_TOPIC_OPEN_RE = re.compile(
-    r"^(?:להבין|ענין|עניין|במדרש|במ[\"״]ר|במד[\"״]ר|כתיב|שנאמר|ברש[\"״]י|ברמב[\"״]ן|בזוה[\"״]ק|בזוהר|"
-    r"בש[\"״]ס|בגמרא|במכילתא|בפסיקתא|בט[\"״]ז|בשו[\"״]ע|בספר|בס[\"״]י|במהר[\"״]ל|איתא\s+ב|תניא|"
-    r"כ[\"״]ק\s+א(?:א)?מו[\"״]ר|הנה\s+בפרשה|קמה\s+אלומתי|וישב\s+יעקב|וישראל\s+אהב|ועתה\s+לכו|"
-    r"ויבא\s+יוסף|וישלחהו|ולא\s+זכר|וימאן|ויהי\s+בעת|קבעום|ועשאום|כשעמדה|שעמדה|מאי\s+חנוכה|"
-    r"נר\s+חנוכה|מזוזה|הנרות\s+הללו|היוונים|יוסף\s+בן)\b"
-)
+def _get_continuation_open_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk(
+        "splitter_continuation_openers",
+        prefix_expr=r"^ו?",
+        suffix_expr=r"\b",
+        learning_path=learning_path,
+    )
+
+
+def _get_fresh_topic_open_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk(
+        "splitter_fresh_topic_openers",
+        prefix_expr=r"^",
+        suffix_expr=r"\b",
+        learning_path=learning_path,
+    )
+
+
+CONTINUATION_OPEN_RE = _get_continuation_open_re()
+FRESH_TOPIC_OPEN_RE = _get_fresh_topic_open_re()
 
 
 def strip_html(s: str) -> str:
@@ -277,9 +284,11 @@ def propose_chapter_splits(html_segs: list[str], plain_segs: list[str] | None = 
         txt = norm_quotes(plains[s_idx - 1])
         bold = norm_quotes(extract_bold_prefix(html_segs[s_idx - 1])) if s_idx <= len(html_segs) else ""
         bold_words = [w for w in bold.split() if len(w) >= 2]
-        is_cont = bool(CONTINUATION_OPEN_RE.match(txt))
-        has_multi_bold = len(bold_words) >= 2 and not CONTINUATION_OPEN_RE.match(bold)
-        has_fresh = bool(FRESH_TOPIC_OPEN_RE.match(txt)) and not is_cont
+        cont_rx = _get_continuation_open_re()
+        fresh_rx = _get_fresh_topic_open_re()
+        is_cont = bool(cont_rx.match(txt))
+        has_multi_bold = len(bold_words) >= 2 and not cont_rx.match(bold)
+        has_fresh = bool(fresh_rx.match(txt)) and not is_cont
         # A plain non-continuation opening with bold marker also hints at a new maamar
         if has_multi_bold or has_fresh or (bold and not is_cont and not txt.startswith("ו")):
             starts.append(s_idx)
@@ -482,38 +491,38 @@ def cmd_prepare_existing(run_dir: Path) -> int:
 
 def cmd_prepare_run(plan_path: Path, run_dir: Path) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    plan = RangePlan.model_validate(json.loads(plan_path.read_text(encoding="utf-8")))
     records: list[dict[str, Any]] = []
 
-    for tgt in plan["targets"]:
-        sec_id = tgt["section_id"]
-        chapters = load_section_chapters(sec_id, tgt["sefaria_book_ref"])
+    for tgt in plan.targets:
+        sec_id = tgt.section_id
+        chapters = load_section_chapters(sec_id, tgt.sefaria_book_ref)
         active_year = ('תרע"א', 5671)
-        hdr_filter = re.compile(tgt["header_filter_regex"]) if tgt.get("header_filter_regex") else None
+        hdr_filter = re.compile(tgt.header_filter_regex) if tgt.header_filter_regex else None
 
         for ch_obj in chapters:
             ch_num = ch_obj["chapter"]
-            if tgt.get("chapter_start") and ch_num < tgt["chapter_start"]:
+            if tgt.chapter_start and ch_num < tgt.chapter_start:
                 continue
-            if tgt.get("chapter_end") and ch_num > tgt["chapter_end"]:
+            if tgt.chapter_end and ch_num > tgt.chapter_end:
                 continue
             plain_segs = ch_obj["raw"]
             html_segs = ch_obj["html"]
             if not plain_segs:
                 continue
 
-            active_year, occ = parse_year_and_occasion(plain_segs[0], active_year, sec_id, tgt["section_type"])
+            active_year, occ = parse_year_and_occasion(plain_segs[0], active_year, sec_id, tgt.section_type)
             yr_he, yr_num = active_year
 
             if hdr_filter and not (
                 hdr_filter.search(plain_segs[0]) or (len(plain_segs) > 1 and hdr_filter.search(plain_segs[1][:120]))
             ):
                 continue
-            if tgt.get("virtual_occasion_tag") and tgt["virtual_occasion_tag"] not in occ["tags"]:
-                occ["tags"].append(tgt["virtual_occasion_tag"])
-            if tgt.get("year_min") and yr_num < tgt["year_min"]:
+            if tgt.virtual_occasion_tag and tgt.virtual_occasion_tag not in occ["tags"]:
+                occ["tags"].append(tgt.virtual_occasion_tag)
+            if tgt.year_min and yr_num < tgt.year_min:
                 continue
-            if tgt.get("year_max") and yr_num > tgt["year_max"]:
+            if tgt.year_max and yr_num > tgt.year_max:
                 continue
 
             has_hdr, proposed = propose_chapter_splits(html_segs, plain_segs)
@@ -531,11 +540,11 @@ def cmd_prepare_run(plan_path: Path, run_dir: Path) -> int:
                 {
                     "chapter_key": f"{sec_id}:{ch_num}",
                     "section_id": sec_id,
-                    "volume_id": tgt["volume_id"],
-                    "section_type": tgt["section_type"],
-                    "section_title_he": tgt["title_he"],
-                    "section_order": tgt["order"],
-                    "sefaria_book_ref": tgt["sefaria_book_ref"],
+                    "volume_id": tgt.volume_id,
+                    "section_type": tgt.section_type,
+                    "section_title_he": tgt.title_he,
+                    "section_order": tgt.order,
+                    "sefaria_book_ref": tgt.sefaria_book_ref,
                     "chapter": ch_num,
                     "sefaria_ref": ch_obj["sefaria_ref"],
                     "year": {"hebrew": yr_he, "numeric": yr_num, "historical_era": era_code, "era_label_he": era_he},
@@ -640,6 +649,36 @@ def verify_split_outputs(run_dir: Path) -> int:
 
     out_path = run_dir / "split_chapters.json"
     atomic_write_json(out_path, {"chapters": list(final_chapters.values())})
+    if run_dir.resolve().is_relative_to(ROOT.resolve()):
+        new_cont_cues: list[str] = []
+        for ch_rec in final_chapters.values():
+            if not ch_rec.get("needs_llm"):
+                continue
+            prop_starts = {int(g[0]) for g in (ch_rec.get("proposed_groups") or []) if isinstance(g, list) and g}
+            auth_starts = {int(g[0]) for g in (ch_rec.get("groups") or []) if isinstance(g, list) and g}
+            prev_by_s = {
+                int(p[0]): str(p[2] or "")
+                for p in (ch_rec.get("previews") or [])
+                if isinstance(p, list) and len(p) >= 3
+            }
+            for merged_s in sorted(prop_starts - auth_starts):
+                lead_toks = norm_quotes(prev_by_s.get(merged_s, "")).split()
+                if lead_toks:
+                    w0 = lead_toks[0].strip(".,;:?!()[]")
+                    if len(w0) >= 3 and all("\u05d0" <= c <= "\u05ea" or c == '"' for c in w0):
+                        new_cont_cues.append(w0[1:] if (len(w0) >= 4 and w0.startswith("ו")) else w0)
+        if new_cont_cues:
+            AdaptiveLearningStore.locked_update(
+                DEFAULT_LEARNING_PATH,
+                lambda store: record_pattern_feedback(
+                    store,
+                    pattern_id="splitter_continuation_openers",
+                    tokens=new_cont_cues,
+                    action="add",
+                    source_id=run_dir.name,
+                    run_id=f"split_check:{run_dir.name}",
+                ),
+            )
     tot_maamarim = sum(len(c["groups"]) for c in final_chapters.values())
     print(f"SPLIT CHECK PASSED: {len(final_chapters)} chapters -> {tot_maamarim} cohesive maamarim -> {out_path}")
     return 0

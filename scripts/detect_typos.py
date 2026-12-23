@@ -250,9 +250,17 @@ for _fch, _mch in FINAL_TO_MEDIAL.items():
     OCR_CONFUSION_MAP.setdefault(_fch, set()).add(_mch)
     OCR_CONFUSION_MAP.setdefault(_mch, set()).add(_fch)
 
-CITATION_CUE_STOPWORDS: frozenset[str] = load_effective_pattern_set_from_disk("typo_citation_cue_stopwords")
 
-_GERESH_TYPO_WATCHLIST: frozenset[str] = frozenset({"אבו'", "בחו'"})
+def _get_citation_cue_stopwords(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("typo_citation_cue_stopwords", learning_path=learning_path)
+
+
+def get_geresh_typo_watchlist(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("geresh_typo_watchlist", learning_path=learning_path)
+
+
+CITATION_CUE_STOPWORDS: frozenset[str] = _get_citation_cue_stopwords()
+_GERESH_TYPO_WATCHLIST: frozenset[str] = get_geresh_typo_watchlist()
 
 _PIOTRKOW_ELISION_EXTRA_BASES: frozenset[str] = frozenset(
     {
@@ -1546,7 +1554,7 @@ def _expected_work_words(sref: str, display_ref_he: str) -> set[str]:
     out: set[str] = set()
     for src in (display_ref_he,):
         for w in re.findall(r"[\u05D0-\u05EA]+", norm_search_consonants(src or "")):
-            if len(w) >= 4 and w not in _BIBLIO_GENERIC_WORDS and w not in CITATION_CUE_STOPWORDS:
+            if len(w) >= 4 and w not in _BIBLIO_GENERIC_WORDS and w not in _get_citation_cue_stopwords():
                 out.add(w)
     low_sref = (sref or "").lower()
     if low_sref:
@@ -1700,7 +1708,7 @@ def find_citation_anchor_anomalies(
                     PLAIN_HEB_RE.match(orig)
                     and exp_work_words
                     and len(orig) >= 4
-                    and orig not in CITATION_CUE_STOPWORDS
+                    and orig not in _get_citation_cue_stopwords()
                 ):
                     orig_variants = [orig]
                     st_orig4 = strip_proclitics(orig, max_strip=1, min_stem_len=4)
@@ -1798,7 +1806,7 @@ def find_citation_anchor_anomalies(
                 # 3. Quote edit-1 comparison inside citation anchor against full canonical excerpt
                 if not in_anchor or not PLAIN_HEB_RE.match(orig):
                     continue
-                if len(orig) < 4 or orig in CITATION_CUE_STOPWORDS:
+                if len(orig) < 4 or orig in _get_citation_cue_stopwords():
                     continue
                 st_orig3 = strip_proclitics(orig, max_strip=1, min_stem_len=3)
                 if orig in ex_stems or (st_orig3 != orig and st_orig3 in ex_stems):

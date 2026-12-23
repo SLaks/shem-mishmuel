@@ -21,6 +21,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 from smlib.adaptive_learning import AdaptiveLearningStore
+from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk, load_effective_pattern_set_from_disk
 from smlib.collective_motifs import (
     classify_cue_family,
     classify_cue_multiplicity,
@@ -37,60 +38,20 @@ from smlib.schemas import resolve_run_scope
 DATA_DIR = ROOT / "data" / "maamarim"
 OUT_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 
+
 # Strictly prefix-free canonical stems for trailing dangling-token trimming.
 # Safe proclitic variants (`ו`/`ש` + stem, plus `ו`+`את`/`דוק`, `ל`+`אמר`) are matched dynamically.
-DANGLING_ENDS = {
-    "אמר",
-    "אמרו",
-    "את",
-    "אל",
-    "על",
-    "כל",
-    "של",
-    "כי",
-    "אלא",
-    "אם",
-    "או",
-    "לא",
-    "כדי",
-    "מה",
-    "מי",
-    "הוא",
-    "היא",
-    "זה",
-    "זו",
-    "עם",
-    "בין",
-    "מן",
-    "עד",
-    "פן",
-    "הרי",
-    "רבי",
-    "רב",
-    "בן",
-    "ש",
-    "ד",
-    "ב",
-    "ל",
-    "כ",
-    "מ",
-    "ה",
-    "ו",
-    "הי",
-    "לכך",
-    "דוק",
-    "עש",
-    "וא",
-    "וכ",
-    "וכו",
-    "וגו",
-}
+def _get_vague_dangling_ends(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("vague_dangling_ends", learning_path=learning_path)
+
+
+DANGLING_ENDS: frozenset[str] = _get_vague_dangling_ends()
 _DANGLING_CONJ_STEMS = frozenset({"אמר", "אמרו", "לא", "כי", "רבי", "הי", "לכך", "הוא", "היא"})
 _DANGLING_VAV_ONLY_STEMS = frozenset({"את", "דוק"})
 
 
 def _is_dangling_end_token(clean_tok: str) -> bool:
-    if clean_tok in DANGLING_ENDS:
+    if clean_tok in _get_vague_dangling_ends():
         return True
     res = strip_proclitic_prefix(clean_tok, _DANGLING_CONJ_STEMS)
     if res is not None and res[0] in ("ו", "ש") and res[1] in _DANGLING_CONJ_STEMS:
@@ -131,13 +92,18 @@ TRAILING_CUE_RE = re.compile(
 
 PRE_INTRO_ONLY_RE = re.compile(r"^\s*(?:ו?הדבר\s+ידוע|ו?עוד\s+הדבר\s+ידוע|כידוע)\s*$")
 
-STOP_BREAK_RE = re.compile(
-    r"[,;:\]\)]|"
-    r"\s+(?:ע\"ש|ע[\"״]ש|עכ[\"״]ד|עכ[\"״]ל|וק\"ל|ודו\"ק|וע\"כ|ולכך|לכך|ולפי|ולפ\"ז|ומעתה|אך|אבל|רק|ולהנ\"ל|ובזה)\b"
-)
+
+def _get_stop_break_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    cue_rx = load_compiled_adaptive_regex_from_disk(
+        "vague_stop_break_cues",
+        prefix_expr=r"\s+",
+        suffix_expr=r"\b",
+        learning_path=learning_path,
+    )
+    return re.compile(rf"[,;:\]\)]|{cue_rx.pattern}")
 
 
-EXTERNAL_BMAK_RE = re.compile(r"(?:במק[\"״׳']א|במקום\s+אחר)")
+STOP_BREAK_RE = _get_stop_break_re()
 
 
 def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, int, str]:
@@ -191,11 +157,11 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
             if m_comma:
                 search_pos = m_comma.end()
 
-        m_brk = STOP_BREAK_RE.search(tail, search_pos)
+        m_brk = _get_stop_break_re().search(tail, search_pos)
         if m_brk:
             pos = m_brk.start()
             if pos < 18:
-                m_next = STOP_BREAK_RE.search(tail, m_brk.end())
+                m_next = _get_stop_break_re().search(tail, m_brk.end())
                 if m_next and m_next.start() <= 165:
                     pos = m_next.start()
             ce = cue_end + pos

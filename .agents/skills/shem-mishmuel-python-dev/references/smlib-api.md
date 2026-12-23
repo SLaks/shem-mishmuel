@@ -170,7 +170,7 @@ Deterministic Cross-Year Chronological Evolution (`5670-5686`) & Calendar-Bridge
 
 ## `smlib/collective_motifs.py` (Collective Motif Clustering & Option C Builders)
 
-- `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`, `extract_provider_from_ref(ref_str)`.
+- `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `EXTERNAL_BMAK_RE`, `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`, `extract_provider_from_ref(ref_str)`.
 - `compile_vague_cue_pattern(store=None, *, learning_path=None)` and `discover_candidate_collective_cues(shard_docs, *, min_count=2)`: dynamic prefix-free collective cue compilation with automatic proclitic handling and `AdaptiveLearningStore` integration.
 - `classify_cue_family(cue)`, `classify_cue_multiplicity(cue, cue_family=None)`, `target_candidate_count(multiplicity)`.
 - `extract_base_locus_ref(...)`, `motif_content_stems(...)`, `compute_motif_signature(...)`, `cluster_vague_items_into_motifs(...)`, `match_item_to_registry(...)`.
@@ -299,7 +299,7 @@ Declarative import-pipeline stage registry (`PipelineStageSpec`, `PIPELINE_STAGE
 ---
 
 ## `smlib/adaptive_patterns.py`
-Seed-registry + `AdaptiveLearningStore` (`pattern_registry`) overlay loader for Hebrew word lists, stop words, framing cues, and compiled regexes backed by `scripts/smlib/adaptive_patterns_seed.json`: `load_pattern_seed_registry()`, `get_effective_pattern_tokens()`, `get_effective_pattern_tuple()`, `get_seed_pattern_set()`, `get_seed_pattern_tuple()`, `load_effective_pattern_set_from_disk()`, `load_effective_pattern_tuple_from_disk()`, `compile_adaptive_regex()`, `record_pattern_feedback()`, and `audit_pattern_registry_stats()`.
+Seed-registry + `AdaptiveLearningStore` (`pattern_registry`) overlay loader for Hebrew word lists, stop words, framing cues, and compiled regexes backed by `scripts/smlib/adaptive_patterns_seed.json`: `load_pattern_seed_registry()`, `get_effective_pattern_tokens()`, `get_effective_pattern_tuple()`, `get_seed_pattern_set()`, `get_seed_pattern_tuple()`, `load_effective_pattern_set_from_disk()`, `load_effective_pattern_tuple_from_disk()`, `compile_adaptive_regex(..., quote_flexible=True)`, `load_compiled_adaptive_regex_from_disk()`, `record_pattern_feedback()`, and `audit_pattern_registry_stats()`.
 
 ---
 

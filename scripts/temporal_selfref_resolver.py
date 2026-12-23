@@ -236,7 +236,13 @@ BEIT_ABBA_CUE_RE = re.compile(
     r'אאמו["״]ר(?:\s+ז(?:צוק|נללה|צללה|צ)["״](?:ל|ה))?|'
     r'מפי\s+אבא\s+מארי|אבא\s+מארי(?:\s+ז["״]ל)?|אבני\s+נזר|אגלי\s+טל)'
 )
-_BEIT_ABBA_STOP_STEMS: frozenset[str] = load_effective_pattern_set_from_disk("beit_abba_stop_stems")
+
+
+def _get_beit_abba_stop_stems(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("beit_abba_stop_stems", learning_path=learning_path)
+
+
+_BEIT_ABBA_STOP_STEMS: frozenset[str] = _get_beit_abba_stop_stems()
 _MINHASH_MASK = (1 << 64) - 1
 _MINHASH_SEEDS: tuple[tuple[int, int], ...] = tuple(
     (
@@ -2213,7 +2219,7 @@ def extract_beit_abba_spans(text: str, *, max_chars: int = 280) -> list[tuple[st
 def _beit_abba_features(span_he: str) -> tuple[list[str], set[str]]:
     """Return `(stems, shingle_features)` for MinHash LSH clustering."""
     words = [_strip_prefix_stem(w) for w in _norm_words(span_he) if len(w) >= 3]
-    stems = [w for w in words if w not in _BEIT_ABBA_STOP_STEMS and len(w) >= 3]
+    stems = [w for w in words if w not in _get_beit_abba_stop_stems() and len(w) >= 3]
     feats: set[str] = set()
     for i in range(len(stems)):
         feats.add(f"1:{stems[i]}")

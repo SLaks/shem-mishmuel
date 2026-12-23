@@ -53,6 +53,7 @@ from smlib.io import (
 )
 from smlib.logging_utils import SkipCounter, get_logger
 from smlib.sefaria_client import join_jagged_text
+from smlib.schemas import RangePlan
 from smlib.watchdog import ProgressWatchdog
 from smlib.works_registry import get_works_registry
 
@@ -745,7 +746,9 @@ def _build_packets_with_conn(
             )
             wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
     else:
-        for tgt in plan["targets"]:
+        typed_plan = plan if isinstance(plan, RangePlan) else RangePlan.model_validate(plan)
+        for tgt_model in typed_plan.targets:
+            tgt = tgt_model.model_dump()
             sec_id = tgt["section_id"]
             sec_slug = safe_slug(sec_id)
             links_by_ch = _load_section_links(sec_slug)

@@ -567,17 +567,20 @@ def compute_motif_signature(
 
 
 def load_motif_registry(path: Path | None = None) -> dict[str, Any]:
-    """Load `local_db/collective_motif_registry.json` safely, returning an empty shell if absent."""
+    """Load `local_db/collective_motif_registry.json` safely, flagging `_degraded=True` on parse/read failure."""
     target = path or DEFAULT_REGISTRY_PATH
     if not target.exists():
         return {"schema_version": "1.0.0", "motifs": {}}
     try:
-        doc = json.loads(target.read_text(encoding="utf-8"))
+        from .io import fast_loads
+
+        doc = fast_loads(target.read_bytes())
         if isinstance(doc, dict) and isinstance(doc.get("motifs"), dict):
             return doc
-    except Exception as exc:
-        LOG.warning("Failed to parse %s (%s); treating registry as empty.", target, exc)
-    return {"schema_version": "1.0.0", "motifs": {}}
+        LOG.warning("Invalid motif registry shape at %s; marking degraded.", target)
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        LOG.warning("Failed to parse %s (%s); marking motif registry degraded.", target, exc)
+    return {"schema_version": "1.0.0", "motifs": {}, "_degraded": True}
 
 
 def _stems_match(stems_a: set[str], stems_b: set[str], same_locus: bool) -> bool:
@@ -1041,6 +1044,10 @@ def build_collective_motif_registry(
         "motifs": dict(sorted(motifs.items())),
     }
     if write and eff_out is not None:
+        if existing.get("_degraded") and Path(eff_existing).resolve() == Path(eff_out).resolve():
+            raise RuntimeError(
+                f"Refusing to overwrite degraded collective_motif_registry at {eff_out}; inspect/restore corrupt JSON first."
+            )
         atomic_write_json(eff_out, payload, indent=2)
     return payload
 

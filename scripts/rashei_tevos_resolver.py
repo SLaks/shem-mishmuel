@@ -42,6 +42,7 @@ from smlib.hebrew_norm import (
 )
 from smlib.io import fast_loads
 from smlib.logging_utils import get_logger
+from smlib.catalog import YEAR_MAP
 from smlib.schemas import LearnedGereshException
 
 _LOG = get_logger("rashei_tevos_resolver")
@@ -51,27 +52,7 @@ CONTEXTUAL_OVERRIDES_PATH = ROOT / "local_db" / "rashei_tevos_contextual_overrid
 GERSHAYIM_RE = re.compile(r'[\u05D0-\u05EA]+(?:"|\'\'|\u05F4)[\u05D0-\u05EA]+')
 GERESH_RE = re.compile(r"[\u05D0-\u05EA]+(?:\'|\u05F3)(?![\u05D0-\u05EA])")
 
-YEAR_SET: set[str] = {
-    'תר"ע',
-    'תרע"א',
-    'תרע"ב',
-    'תרע"ג',
-    'תרע"ד',
-    'תרע"ה',
-    'תרע"ו',
-    'תרע"ז',
-    'תרע"ח',
-    'תרע"ט',
-    'תר"פ',
-    'תר"ף',
-    'תרפ"א',
-    'תרפ"ב',
-    'תרפ"ג',
-    'תרפ"ד',
-    'תרפ"ה',
-    'תרפ"ו',
-    'תשרע"ו',
-}
+YEAR_SET: set[str] = set(YEAR_MAP.keys())
 
 PROCLITIC_WORD_MAP: dict[str, str] = {
     "": "",

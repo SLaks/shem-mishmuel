@@ -200,6 +200,49 @@ def load_effective_pattern_tuple_from_disk(
     return get_effective_pattern_tuple(pattern_id, store, seed_path=seed_path)
 
 
+_QUOTE_CLASS = r'["״' "\u05f4]"
+_APOS_CLASS = r"['׳\u05F3]"
+
+
+def _flex_quote_escape(token: str) -> str:
+    """Escape a Hebrew token/phrase for regex compilation with flexible ASCII/Hebrew quote & whitespace matching."""
+    parts: list[str] = []
+    i = 0
+    n = len(token)
+    while i < n:
+        ch = token[i]
+        if ch.isspace():
+            while i < n and token[i].isspace():
+                i += 1
+            parts.append(r"\s+")
+            continue
+        if ch in ('"', "״"):
+            parts.append(_QUOTE_CLASS)
+        elif ch in ("'", "׳"):
+            parts.append(_APOS_CLASS)
+        else:
+            parts.append(re.escape(ch))
+        i += 1
+    return "".join(parts)
+
+
+@lru_cache(maxsize=256)
+def _compile_cached_regex(
+    pattern_id: str,
+    tokens_key: tuple[str, ...],
+    eff_prefix: str,
+    suffix_expr: str,
+    flags: int,
+    quote_flexible: bool,
+) -> re.Pattern[str]:
+    del pattern_id
+    if not tokens_key:
+        return re.compile(r"(?!x)x", flags)
+    esc = _flex_quote_escape if quote_flexible else re.escape
+    alt = "|".join(esc(t) for t in tokens_key)
+    return re.compile(f"{eff_prefix}(?:{alt}){suffix_expr}", flags)
+
+
 def compile_adaptive_regex(
     pattern_id: str,
     store: AdaptiveLearningStore,
@@ -207,16 +250,39 @@ def compile_adaptive_regex(
     prefix_expr: str | None = None,
     suffix_expr: str = "",
     flags: int = 0,
+    quote_flexible: bool = True,
     seed_path: Path | None = None,
 ) -> re.Pattern[str]:
     """Compile a longest-first escaped alternation regex from the effective adaptive token set."""
     spec = get_pattern_spec(pattern_id, seed_path=seed_path)
-    tokens = sorted(get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path), key=lambda t: (-len(t), t))
-    if not tokens:
-        return re.compile(r"(?!x)x", flags)
+    tokens = tuple(
+        sorted(get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path), key=lambda t: (-len(t), t))
+    )
     eff_prefix = (_PROCLITIC_PREFIX_EXPR if spec.proclitic_aware else "") if prefix_expr is None else prefix_expr
-    alt = "|".join(re.escape(t) for t in tokens)
-    return re.compile(f"{eff_prefix}(?:{alt}){suffix_expr}", flags)
+    return _compile_cached_regex(pattern_id, tokens, eff_prefix, suffix_expr, flags, quote_flexible)
+
+
+def load_compiled_adaptive_regex_from_disk(
+    pattern_id: str,
+    *,
+    prefix_expr: str | None = None,
+    suffix_expr: str = "",
+    flags: int = 0,
+    quote_flexible: bool = True,
+    learning_path: Path | None = None,
+    seed_path: Path | None = None,
+) -> re.Pattern[str]:
+    """Compile an `mtime_ns`-invalidated adaptive regex directly from disk `pipeline_learning.json` + seed registry."""
+    target = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    spec = get_pattern_spec(pattern_id, seed_path=seed_path)
+    eff_set = (
+        get_effective_pattern_tokens(pattern_id, get_cached_learning_store(target), seed_path=seed_path)
+        if target.is_file()
+        else get_seed_pattern_set(pattern_id, seed_path=seed_path)
+    )
+    tokens = tuple(sorted(eff_set, key=lambda t: (-len(t), t)))
+    eff_prefix = (_PROCLITIC_PREFIX_EXPR if spec.proclitic_aware else "") if prefix_expr is None else prefix_expr
+    return _compile_cached_regex(pattern_id, tokens, eff_prefix, suffix_expr, flags, quote_flexible)
 
 
 def record_pattern_feedback(
@@ -339,6 +405,7 @@ __all__ = [
     "load_effective_pattern_set_from_disk",
     "load_effective_pattern_tuple_from_disk",
     "compile_adaptive_regex",
+    "load_compiled_adaptive_regex_from_disk",
     "record_pattern_feedback",
     "audit_pattern_registry_stats",
 ]

@@ -24,6 +24,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -490,7 +491,8 @@ def run_corpus_health_audit(
     eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
     eff_cache_dir = CACHE_DIR if cache_dir is None else cache_dir
     eff_nakdan_dir = NAKDAN_RAW_DIR if nakdan_dir is None else nakdan_dir
-    eff_report_path = DEFAULT_REPORT_PATH if report_path is None else report_path
+    env_rep = os.environ.get("SM_HEALTH_REPORT_PATH", "").strip()
+    eff_report_path = (Path(env_rep) if env_rep else DEFAULT_REPORT_PATH) if report_path is None else report_path
     eff_learning_path = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
     shard_docs: dict[str, dict[str, Any]] = {}
     if eff_shards_dir.exists():
@@ -499,8 +501,8 @@ def run_corpus_health_audit(
                 doc = json.loads(sp.read_text(encoding="utf-8"))
                 mid = str(doc.get("maamar_id") or sp.stem)
                 shard_docs[mid] = doc
-            except Exception as exc:
-                log.debug("Skipping unreadable shard %s: %s", sp, exc)
+            except (OSError, ValueError) as exc:
+                log.warning("Skipping unreadable shard %s: %s", sp, exc)
 
     sec_nikud_cache: dict[str, bool] = {}
     missing_cache = sorted(
@@ -589,10 +591,17 @@ def print_health_summary(report: dict[str, Any]) -> None:
     drift_cnt = int(drift_doc.get("alert_count", 0))
     print(f"  Learning channel drift:      {drift_cnt}")
     for alert in (drift_doc.get("alerts") or [])[:5]:
-        print(
-            f"    - {alert.get('pipeline')}/{alert.get('channel')}: "
-            f"rate={alert.get('recent_rate')} vs baseline={alert.get('baseline_rate')}"
-        )
+        prec = alert.get("precision")
+        if prec is not None:
+            print(
+                f"    - {alert.get('pipeline')}/{alert.get('channel')}: "
+                f"precision={float(prec):.1%} ({alert.get('positive', 0)}/{alert.get('total', 0)} positive)"
+            )
+        else:
+            print(
+                f"    - {alert.get('pipeline')}/{alert.get('channel')}: "
+                f"rate={alert.get('recent_rate')} vs baseline={alert.get('baseline_rate')}"
+            )
 
 
 def run_citation_scoring_audit(
@@ -618,8 +627,8 @@ def run_citation_scoring_audit(
                 sr = str(c.get("sefaria_ref") or "").strip()
                 if sr and not sr.startswith("External:"):
                     needed_refs.add(sr)
-        except Exception as exc:
-            log.debug("Skipping unreadable shard %s: %s", sp, exc)
+        except (OSError, ValueError) as exc:
+            log.warning("Skipping unreadable shard %s: %s", sp, exc)
 
     ctx = (
         CitationCorpusContext.from_sqlite(eff_sqlite_path, needed_refs=needed_refs)

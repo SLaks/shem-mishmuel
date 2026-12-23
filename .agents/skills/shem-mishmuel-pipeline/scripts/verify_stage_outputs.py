@@ -78,6 +78,7 @@ from smlib.red_flags import (
     write_red_flag_pause_report,
 )
 from smlib.schemas import (
+    load_range_plan,
     BlindCitationVerdict,
     OptionCBlindVerdict,
     ParallelBlindVerdict,
@@ -281,13 +282,13 @@ def _finalize_stage_red_flags(
 
 
 def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
-    plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
+    plan = load_range_plan(run_dir)
     retry_items: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     total_checked = 0
 
-    for tgt in plan["targets"]:
-        sec_id = tgt["section_id"]
+    for tgt in plan.targets:
+        sec_id = tgt.section_id
         sec_slug = safe_slug(sec_id)
         t_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
         l_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
@@ -296,7 +297,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
             retry_items.append(
                 {
                     "section_id": sec_id,
-                    "sefaria_book_ref": tgt["sefaria_book_ref"],
+                    "sefaria_book_ref": tgt.sefaria_book_ref,
                     "reason": "missing_text_or_links_cache",
                 }
             )
@@ -305,7 +306,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                     "stage": "ingest",
                     "severity": "retry_required",
                     "issue_type": "missing_nakdan_or_unvocalized",
-                    "target_id": tgt["sefaria_book_ref"],
+                    "target_id": tgt.sefaria_book_ref,
                     "detail": "Missing cached Sefaria text or links JSON.",
                 }
             )
@@ -314,8 +315,8 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         he_chs = json.loads(t_file.read_text(encoding="utf-8")).get("he") or []
         if he_chs and isinstance(he_chs[0], str):
             he_chs = [he_chs]
-        ch_s = tgt.get("chapter_start") or 1
-        ch_e = min(tgt.get("chapter_end") or len(he_chs), len(he_chs))
+        ch_s = tgt.chapter_start or 1
+        ch_e = min(tgt.chapter_end or len(he_chs), len(he_chs))
 
         sec_nk_file = NAKDAN_DIR / f"shem_mishmuel_{sec_slug}_nikud.json"
         sec_nk = json.loads(sec_nk_file.read_text(encoding="utf-8")) if sec_nk_file.exists() else None
@@ -334,7 +335,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                         "stage": "ingest",
                         "severity": "retry_required",
                         "issue_type": "missing_nakdan_or_unvocalized",
-                        "target_id": f"{tgt['sefaria_book_ref']} {ch_num}",
+                        "target_id": f"{tgt.sefaria_book_ref} {ch_num}",
                         "detail": f"Missing Nakdan chapter file for {sec_id} chapter {ch_num}.",
                     }
                 )
@@ -355,7 +356,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                         "stage": "ingest",
                         "severity": "retry_required",
                         "issue_type": "missing_nakdan_or_unvocalized",
-                        "target_id": f"{tgt['sefaria_book_ref']} {ch_num}",
+                        "target_id": f"{tgt.sefaria_book_ref} {ch_num}",
                         "detail": f"Truncated Nakdan chapter: got {len(nk_segs)} segment(s), expected {expected_segs}.",
                     }
                 )
@@ -378,7 +379,7 @@ def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                             "stage": "ingest",
                             "severity": "retry_required",
                             "issue_type": "missing_nakdan_or_unvocalized",
-                            "target_id": f"{tgt['sefaria_book_ref']} {ch_num}:{s_idx}",
+                            "target_id": f"{tgt.sefaria_book_ref} {ch_num}:{s_idx}",
                             "detail": f"Only {voc}/{tot} ({ratio:.0%}) vocalizable Hebrew words pointed (Dicta API fallback or plene drop detected).",
                         }
                     )

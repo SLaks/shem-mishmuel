@@ -45,6 +45,7 @@ from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     resolve_learning_path,
 )
+from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from smlib.batching import pack_batches
 from smlib.blind import (
     coerce_verdict,
@@ -91,9 +92,12 @@ class HunterConfig:
 
 DEFAULT_HUNTER_CONFIG = HunterConfig()
 
-_ORAL_CUE_RE = re.compile(
-    r"(?:שמעתי\s+מ|הגיד\s+כ[\"״']?ק|אמר\s+כ[\"״']?ק|מסורת|ששמעתי|אדמו[\"״']?ר\s+זלל|אאמו[\"״']?ר)"
-)
+
+def _get_oral_cue_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("oral_tradition_cues", learning_path=learning_path)
+
+
+_ORAL_CUE_RE = _get_oral_cue_re()
 
 
 def _load_shard_docs(shards_dir: Path | None = None) -> dict[str, dict[str, Any]]:
@@ -1509,7 +1513,8 @@ def mode_commit_overrides(
             if ent.get("is_oral_candidate"):
                 anchor_ctx = f"{ent.get('anchor_text', '')} {ent.get('surrounding_context_he', '')}"
                 is_oral_explicit = (
-                    bool(_ORAL_CUE_RE.search(anchor_ctx)) or ent.get("oral_vs_written_hint") == "likely_oral_table_talk"
+                    bool(_get_oral_cue_re(learning_path=learning_path).search(anchor_ctx))
+                    or ent.get("oral_vs_written_hint") == "likely_oral_table_talk"
                 )
                 if is_oral_explicit:
                     confirmed_oral_map[uid] = {

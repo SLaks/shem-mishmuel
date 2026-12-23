@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm
+from smlib.adaptive_patterns import load_effective_pattern_set_from_disk, load_effective_pattern_tuple_from_disk
 from smlib.batching import pack_batches
 from smlib.blind import gate
 from smlib.io import atomic_write_json, fetch_segments_map_by_refs, open_sqlite
@@ -44,30 +45,12 @@ MAX_BATCH_BYTES = 39_500
 MAX_BATCH_LINES = 350
 LONG_SEG_MIN_WORDS = 135
 
-DANGLING_END_WORDS = {
-    "אמר",
-    "ואמר",
-    "אמרו",
-    "ואמרו",
-    "של",
-    "על",
-    "אל",
-    "את",
-    "כי",
-    "אלא",
-    "מה",
-    "כדי",
-    "ולא",
-    "הלא",
-    "שלא",
-    "בלא",
-    "הנה",
-    "בו",
-    "בה",
-    "לו",
-    "לה",
-    "לפי",
-}
+
+def _get_dangling_end_words(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("citation_batch_dangling_ends", learning_path=learning_path)
+
+
+DANGLING_END_WORDS: frozenset[str] = _get_dangling_end_words()
 
 BIUR_CUE_RE = re.compile(
     r'\([^)]{2,45}\)|פסוק|כתוב|נאמר|מדרש|גמרא|ש"ס|ירושלמי|משנה|תוספתא|רש"י|רמב"ם|רמב"ן|'
@@ -75,22 +58,11 @@ BIUR_CUE_RE = re.compile(
 )
 
 
-RHETORIC_SPLIT_CUES = (
-    "והנה",
-    "אמנם",
-    "אך",
-    "ולפי האמור",
-    "ונראה לפרש",
-    "ונראה לומר",
-    "ובזה יובן",
-    "והענין הוא",
-    "ומעתה",
-    "ויש לומר",
-    'ולפ"ז',
-    'ולפי"ז',
-    "ובאמת",
-    "וממוצא",
-)
+def _get_rhetoric_split_cues(learning_path: Path | None = None) -> tuple[str, ...]:
+    return load_effective_pattern_tuple_from_disk("rhetoric_split_cues", learning_path=learning_path)
+
+
+RHETORIC_SPLIT_CUES: tuple[str, ...] = _get_rhetoric_split_cues()
 
 
 def propose_paragraph_splits(
@@ -136,7 +108,7 @@ def is_truncated_trailing(exact_text: str) -> bool:
     if not words:
         return False
     last_clean = words[-1].strip(".,;:?!()[]\"'")
-    if last_clean in DANGLING_END_WORDS:
+    if last_clean in _get_dangling_end_words():
         return True
     if len(words) >= 2 and f"{words[-2].strip('.,;:')} {last_clean}" in ("לא כדי", "מה שמתוקן"):
         return True

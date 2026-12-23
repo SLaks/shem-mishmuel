@@ -29,6 +29,7 @@ from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
     get_cached_learning_store,
+    is_plausible_rt_expansion,
     sync_rt_overrides_to_learning,
 )
 from smlib.batching import pack_batches
@@ -45,7 +46,12 @@ BATCHES_DIR = ROOT / "local_db" / "rt_disambig_batches"
 AUTHORED_DIR = ROOT / "local_db" / "rt_disambig_authored"
 MAX_BATCH_BYTES = 36_000
 
-CORRUPT_SUBSTRINGS: tuple[str, ...] = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
+
+def _get_corrupt_substrings(learning_path: Path | None = None) -> tuple[str, ...]:
+    return load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes", learning_path=learning_path)
+
+
+CORRUPT_SUBSTRINGS: tuple[str, ...] = _get_corrupt_substrings()
 
 
 def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
@@ -96,7 +102,7 @@ def _scan_units_into_inventory(units: list[dict[str, Any]]) -> dict[str, Any]:
                 if det_exp:
                     det_counts[status] += 1
                     corrupt_hits.extend(
-                        f"{mid}:{sidx} {tok} -> {det_exp}" for bad in CORRUPT_SUBSTRINGS if bad in det_exp
+                        f"{mid}:{sidx} {tok} -> {det_exp}" for bad in _get_corrupt_substrings() if bad in det_exp
                     )
                 elif poly_opts:
                     seq += 1
@@ -497,11 +503,14 @@ def run_apply() -> int:
         if "/" in exp and "דפוס:" not in exp:
             bad_rows.append(f"{iid} ({it['abbr']}): slash in '{exp}'")
             continue
-        if any(bad in exp for bad in CORRUPT_SUBSTRINGS):
+        if any(bad in exp for bad in _get_corrupt_substrings()):
             bad_rows.append(f"{iid} ({it['abbr']}): corrupt '{exp}'")
             continue
         if not any("\u05d0" <= ch <= "\u05ea" for ch in exp):
             bad_rows.append(f"{iid} ({it['abbr']}): non-Hebrew '{exp}'")
+            continue
+        if not is_plausible_rt_expansion(str(it["abbr"]), exp):
+            bad_rows.append(f"{iid} ({it['abbr']}): implausible '{exp}'")
             continue
         ov_key = f"{it['maamar_id']}:{it['seg_index']}:{it['char_start']}:{it['abbr']}"
         overrides[ov_key] = exp

@@ -19,6 +19,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from smlib import hebrew_text as ht
+from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
 from smlib.hebrew_norm import strip_proclitics
 
 # Nikud/cantillation marks only (maqaf, paseq, sof pasuq, nun hafukha are preserved and then
@@ -28,35 +29,12 @@ NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 PAREN_CONTENT_RE = re.compile(r"\(([^)]+)\)")
 PAREN_STRIP_RE = re.compile(r"\([^)]*\)")
 
-STOP_WORDS: set[str] = {
-    "של",
-    "את",
-    "על",
-    "אל",
-    "מן",
-    "כי",
-    "גם",
-    "או",
-    "אם",
-    "לא",
-    "הוא",
-    "היא",
-    "הם",
-    "הן",
-    "זה",
-    "זו",
-    "אלו",
-    "כל",
-    "עד",
-    "עם",
-    "בן",
-    "בת",
-    "בו",
-    "בה",
-    "לו",
-    "לה",
-    "שם",
-}
+
+def _get_gloss_stop_words(learning_path: Path | None = None) -> frozenset[str]:
+    return load_effective_pattern_set_from_disk("gloss_stop_words", learning_path=learning_path)
+
+
+STOP_WORDS: frozenset[str] = _get_gloss_stop_words()
 
 EXPLICIT_RT_MARKERS: tuple[str, ...] = ("ראשי תיבות", 'ר"ת', "ר״ת")
 QUOTE_CHARS: tuple[str, ...] = ('"', "'", "״", "׳")
@@ -69,7 +47,7 @@ strip_nikud = ht.strip_diacritics
 def _norm_words(text: str) -> list[str]:
     clean = PAREN_STRIP_RE.sub(" ", strip_nikud(text))
     clean = NON_HEB_RE.sub(" ", clean)
-    return [w for w in clean.split() if len(w) >= 2 and w not in STOP_WORDS]
+    return [w for w in clean.split() if len(w) >= 2 and w not in _get_gloss_stop_words()]
 
 
 def _strip_proclitic(word: str) -> str:
@@ -94,7 +72,9 @@ def _rt_expansion_variants(expanded_he: str) -> list[list[str]]:
             variants.append(outer_all)
     for inner_raw in PAREN_CONTENT_RE.findall(expanded_he or ""):
         inner_clean = NON_HEB_RE.sub(" ", strip_nikud(inner_raw))
-        inner_words = [_strip_proclitic(w) for w in inner_clean.split() if len(w) >= 2 and w not in STOP_WORDS]
+        inner_words = [
+            _strip_proclitic(w) for w in inner_clean.split() if len(w) >= 2 and w not in _get_gloss_stop_words()
+        ]
         if inner_words and not (len(inner_words) == 1 and len(inner_words[0]) < 4):
             variants.append(inner_words)
         else:

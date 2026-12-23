@@ -26,6 +26,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 import gloss_filter as gf
 import nikud_aligner as na
 import rashei_tevos_resolver as rtr
+from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
+from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.blind import try_parse_verdict
 from smlib.catalog import VALID_RELS, VALID_ROLES
 from smlib.hebrew_norm import norm_search_text
@@ -88,7 +90,7 @@ def _load_json_list(path: Path, wrapper_key: str | None = None) -> tuple[list[An
         return None, f"File does not exist: {path}"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         return None, f"Invalid JSON in {path}: {exc}"
     if isinstance(data, list):
         return data, None
@@ -1000,14 +1002,7 @@ def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, lis
 def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
-    corrupt_substrings = (
-        "האמר רבי",
-        "לבעולם",
-        "הרבי משה",
-        "ברבי שלמה",
-        "המורנו הרב",
-        "במורנו הרב",
-    )
+    corrupt_substrings = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
     exp_by_id = {str(it["item_id"]): it for it in in_items if isinstance(it, dict) and it.get("item_id")}
     out_by_id = _check_id_parity(
         list(exp_by_id.keys()),
@@ -1035,6 +1030,9 @@ def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, li
         allowed = [str(x).strip() for x in (src.get("allowed_options") or []) if str(x).strip()]
         if allowed and exp not in allowed and "דפוס:" not in exp:
             errors.append(f"[{iid}] expanded_he {exp!r} not in allowed_options {allowed!r}")
+        src_abbr = str(src.get("abbr") or "").strip()
+        if src_abbr and not is_plausible_rt_expansion(src_abbr, exp):
+            errors.append(f"[{iid}] Implausible acronym expansion for {src_abbr!r}: {exp!r}")
 
     return len(exp_by_id), errors, warnings
 

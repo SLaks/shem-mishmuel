@@ -449,6 +449,8 @@ def _parse_hebrew_numeral_words(e_words_unfolded: Sequence[str], e_words_folded:
         val = _HEB_NUMERAL_VALUES_FOLDED.get(wf)
         if val is None and len(wu) >= 3 and is_valid_proclitic_prefix(wu[0]):
             val = _HEB_NUMERAL_VALUES_FOLDED.get(wu[1:].translate(_FINAL_FOLD_TRANS))
+        if val is None and len(wu) >= 4 and is_valid_proclitic_prefix(wu[:2]):
+            val = _HEB_NUMERAL_VALUES_FOLDED.get(wu[2:].translate(_FINAL_FOLD_TRANS))
         if val is None:
             return None
         if val in (100, 1000) and prev in range(1, 10):
@@ -477,7 +479,13 @@ def _is_subseq_with_skips(needle: str, haystack: str, max_skips: int = 0) -> boo
     return True
 
 
-def is_plausible_rt_expansion(abbr: str, expanded_he: str) -> bool:
+def is_plausible_rt_expansion(
+    abbr: str,
+    expanded_he: str,
+    *,
+    learning_path: Path | None = None,
+    active_rt_idioms: frozenset[str] | None = None,
+) -> bool:
     """Reject clearly poisoned Rashei Tevos expansions (wrong acronym initials or unrelated phrases).
 
     Allows:
@@ -499,11 +507,15 @@ def is_plausible_rt_expansion(abbr: str, expanded_he: str) -> bool:
     e_ints = {int(tok) for tok in re.findall(r"\d+", e_raw)}
     if not a_cons or (not e_words and not e_ints):
         return False
-    # Classical idiom seed allowlist (`<abbr>=><expanded_he>`, quote-normalized)
+    # Classical idiom allowlist (`<abbr>=><expanded_he>`, quote-normalized, overlaying pattern_registry)
     pair_key = f"{norm_quotes(a_raw)}=>{norm_quotes(e_raw)}"
-    from .adaptive_patterns import get_seed_pattern_set
+    if active_rt_idioms is not None:
+        eff_idioms = active_rt_idioms
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk
 
-    if pair_key in get_seed_pattern_set("classical_rt_idioms"):
+        eff_idioms = load_effective_pattern_set_from_disk("classical_rt_idioms", learning_path=learning_path)
+    if pair_key in eff_idioms:
         return True
     # Explicit print-typo annotations; bare `(abbr)` requires exact anagram of expansion word initials
     if f"דפוס: {a_raw}" in e_raw or f"בכתיב: {a_raw}" in e_raw:
@@ -526,6 +538,10 @@ def is_plausible_rt_expansion(abbr: str, expanded_he: str) -> bool:
             g_strip_canon = parse_canonical_hebrew_gematria(a_cons[1:])
             if g_strip_canon is not None and g_strip_canon > 0:
                 a_gem_cands.add(g_strip_canon)
+        if len(a_cons) >= 4 and is_valid_proclitic_prefix(a_cons[:2]) and e_words and e_words[0].startswith(a_cons[:2]):
+            g_strip2_canon = parse_canonical_hebrew_gematria(a_cons[2:])
+            if g_strip2_canon is not None and g_strip2_canon > 0:
+                a_gem_cands.add(g_strip2_canon)
         if num_val is not None:
             return num_val in a_gem_cands
         # Whole-token integer match using canonical gematria only (rejects `וכמ"ש -> שקר 360`, `כ"ה -> דף 15`)
@@ -600,7 +616,10 @@ def _recompute_status(entry: dict[str, Any], policy: RulePolicy, *, protected: b
 
     target_cnt = rej if policy.mode == "reject" else acc
     rate = target_cnt / total
-    if target_cnt >= policy.min_count and src_cnt >= policy.min_distinct_sources and rate >= policy.min_rate:
+    eff_min_rate = (
+        max(0.0, policy.min_rate - 0.04) if (prev == "promoted" and policy.min_rate < 1.0) else policy.min_rate
+    )
+    if target_cnt >= policy.min_count and src_cnt >= policy.min_distinct_sources and rate >= eff_min_rate:
         new_st = "promoted"
     else:
         new_st = "observing"
@@ -664,8 +683,11 @@ class AdaptiveLearningStore:
                 return cls(target, raw, degraded=False)
             raise ValueError(f"Expected JSON object in {target}, got {type(raw).__name__}")
         except (json.JSONDecodeError, ValueError) as exc:
-            ts_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-            bak = target.with_name(f"{target.stem}.corrupt.{ts_tag}.bak")
+            import os as _os
+            import uuid as _uuid
+
+            ts_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+            bak = target.with_name(f"{target.stem}.corrupt.{ts_tag}.p{_os.getpid()}.{_uuid.uuid4().hex[:6]}.bak")
             try:
                 shutil.copy2(target, bak)
             except OSError:
@@ -737,20 +759,12 @@ class AdaptiveLearningStore:
                     run_id=run_id,
                     example=trim_word_boundary(anchor, 120),
                 )
-                from .hebrew_norm import fold_final_letters, norm_search_text, strip_proclitics
-
-                cleaned_anc = norm_search_text(strip_diacritics(anchor))
-                stems = [
-                    fold_final_letters(strip_proclitics(w, max_strip=2, min_stem_len=3))
-                    for w in cleaned_anc.split()
-                    if len(w) >= 2 and w not in STOPWORDS_HE
-                ]
-                stems = [s for s in stems if len(s) >= 2][:5]
+                qw_key, stems = make_quote_witness_key(anchor, sref)
                 if len(stems) >= 3 and any("\u05d0" <= ch <= "\u05ea" for ch in anchor):
                     self.record_observation(
                         "core_citation",
                         "learned_quote_witnesses",
-                        f"{' '.join(stems)}=>{sref}",
+                        qw_key,
                         outcome="accept",
                         source_id=mid,
                         run_id=run_id,
@@ -1553,6 +1567,9 @@ class AdaptiveLearningStore:
         recorded = 0
         promoted = 0
         geresh_bucket = self.doc["pipelines"]["rashei_tevos"]["learned_geresh_exceptions"]
+        from smlib.adaptive_patterns import get_effective_pattern_tokens
+
+        eff_rt_idioms = get_effective_pattern_tokens("classical_rt_idioms", self)
         for raw in outcomes:
             fb = raw if isinstance(raw, RTContextFeedback) else RTContextFeedback.model_validate(raw)
             abbr_norm = norm_quotes(strip_diacritics(fb.abbr)).strip()
@@ -1581,7 +1598,7 @@ class AdaptiveLearningStore:
 
             if not exp_clean:
                 continue
-            if fb.accepted and not is_plausible_rt_expansion(abbr_norm, exp_clean):
+            if fb.accepted and not is_plausible_rt_expansion(abbr_norm, exp_clean, active_rt_idioms=eff_rt_idioms):
                 log.debug("Rejected implausible RT expansion %r -> %r (%s)", abbr_norm, exp_clean, fb.maamar_id)
                 continue
 
@@ -2325,6 +2342,9 @@ def sync_rt_overrides_to_learning(
         except (OSError, ValueError) as exc:
             log.debug("Failed reading shard %s during RT learning sync: %s", sp, exc)
 
+    from .adaptive_patterns import get_effective_pattern_tokens
+
+    sync_rt_idioms = get_effective_pattern_tokens("classical_rt_idioms", store)
     feedback_items: list[RTContextFeedback] = []
     for mid, items in sorted(by_mid.items()):
         doc = shards_by_mid.get(mid)
@@ -2338,7 +2358,7 @@ def sync_rt_overrides_to_learning(
             if raw[cpos : cpos + len(abbr)] != abbr:
                 log.debug("Skipping offset-mismatched RT override %s:%d:%d:%s", mid, si, cpos, abbr)
                 continue
-            if not is_plausible_rt_expansion(abbr, expanded):
+            if not is_plausible_rt_expansion(abbr, expanded, active_rt_idioms=sync_rt_idioms):
                 log.debug("Skipping implausible RT override %s:%d:%d:%s -> %s", mid, si, cpos, abbr, expanded)
                 continue
             left_toks = re.findall(r"\S+", raw[:cpos])

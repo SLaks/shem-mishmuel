@@ -429,17 +429,68 @@ def build_corpus_quote_memory(
 
 
 def load_corpus_quote_memory(memory_path: Path | None = None) -> dict[str, Any]:
-    """Load `corpus_quote_memory.json` cleanly, returning an empty structure if missing."""
-    eff_mem = DEFAULT_MEMORY_PATH if memory_path is None else memory_path
-    if not Path(eff_mem).exists():
+    """Load `corpus_quote_memory.json` cleanly, returning a degraded-flagged shell if corrupt."""
+    eff_mem = Path(DEFAULT_MEMORY_PATH if memory_path is None else memory_path)
+    if not eff_mem.exists():
         return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "witness_canonical_map": {}, "entries": []}
     try:
-        doc = json.loads(Path(eff_mem).read_text(encoding="utf-8"))
+        from .io import fast_loads
+
+        doc = fast_loads(eff_mem.read_bytes())
         if isinstance(doc, dict) and isinstance(doc.get("entries"), list):
             return doc
-    except Exception as exc:
+        log.warning("Invalid corpus quote memory shape at %s; marking degraded.", eff_mem)
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
         log.warning("Failed reading corpus quote memory %s: %s", eff_mem, exc)
-    return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "witness_canonical_map": {}, "entries": []}
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "entry_count": 0,
+        "witness_canonical_map": {},
+        "entries": [],
+        "_degraded": True,
+    }
+
+
+_QUOTE_INDEX_CACHE: dict[
+    int,
+    tuple[
+        int, int, dict[str, tuple[dict[str, Any], ...]], dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]]
+    ],
+] = {}
+_QUOTE_INDEX_MAX = 8
+
+
+def _get_compiled_quote_memory_index(
+    memory_doc: dict[str, Any],
+) -> tuple[dict[str, tuple[dict[str, Any], ...]], dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]]]:
+    entries = memory_doc.get("entries") or []
+    core_entries = memory_doc.get("core_stem_entries") or []
+    doc_id = id(memory_doc)
+    sig = (len(entries), len(core_entries))
+    cached = _QUOTE_INDEX_CACHE.get(doc_id)
+    if cached is not None and (cached[0], cached[1]) == sig:
+        return cached[2], cached[3]
+
+    by_anchor_tmp: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ent in entries:
+        stems = ent.get("stems") or []
+        if len(stems) >= 2:
+            by_anchor_tmp[stems[1]].append(ent)
+    by_anchor_stem = {k: tuple(v) for k, v in by_anchor_tmp.items()}
+
+    by_core_tmp: dict[str, list[tuple[dict[str, Any], frozenset[str]]]] = defaultdict(list)
+    for ce_ent in core_entries:
+        c_list = ce_ent.get("core_stems") or []
+        if len(c_list) >= 3:
+            req_set = frozenset(c_list)
+            for cst in c_list:
+                by_core_tmp[cst].append((ce_ent, req_set))
+    by_rare_core = {k: tuple(v) for k, v in by_core_tmp.items()}
+
+    if len(_QUOTE_INDEX_CACHE) >= _QUOTE_INDEX_MAX:
+        _QUOTE_INDEX_CACHE.clear()
+    _QUOTE_INDEX_CACHE[doc_id] = (sig[0], sig[1], by_anchor_stem, by_rare_core)
+    return by_anchor_stem, by_rare_core
 
 
 def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list[tuple[int, int, str, str]]:
@@ -457,12 +508,7 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     if len(content_toks) < 2:
         return []
 
-    # Index by second content stem too, because inflection/prefixes most commonly alter the opening verb (`תבעל`/`להיבעל`)
-    by_anchor_stem: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for ent in entries:
-        stems = ent.get("stems") or []
-        if len(stems) >= 2:
-            by_anchor_stem[stems[1]].append(ent)
+    by_anchor_stem, by_rare_core = _get_compiled_quote_memory_index(memory_doc)
 
     hits: list[tuple[int, int, str, str]] = []
     for c_pos, (_ti, _cs, _ce, _raw, st1) in enumerate(content_toks):
@@ -496,19 +542,12 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
             (i, cs, ce, raw, cst) for i, (cs, ce, raw, _st) in enumerate(toks) if (cst := _core_stem_for_tok(raw))
         ]
         if len(core_toks) >= 3:
-            by_rare_core: dict[str, list[dict[str, Any]]] = defaultdict(list)
-            for ce_ent in core_entries:
-                c_list = ce_ent.get("core_stems") or []
-                if len(c_list) >= 3:
-                    for cst in c_list:
-                        by_rare_core[cst].append(ce_ent)
             seen_core_hits: set[tuple[int, int, str]] = set()
             for idx_ct, (ti, _cs_i, _ce_i, _raw_i, cst) in enumerate(core_toks):
                 cand_ents = by_rare_core.get(cst)
                 if not cand_ents:
                     continue
-                for ce_ent in cand_ents:
-                    req_set = set(ce_ent["core_stems"])
+                for ce_ent, req_set in cand_ents:
                     win_end = min(len(core_toks), idx_ct + len(req_set) + 3)
                     matched_toks = [
                         ct for ct in core_toks[idx_ct:win_end] if ct[4] in req_set and (ct[0] - ti) <= len(req_set) + 4

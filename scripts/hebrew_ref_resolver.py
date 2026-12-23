@@ -62,6 +62,7 @@ from smlib.hebrew_ref_data import (
     TANACH_BOOKS_HE as TANACH_BOOKS_HE,
 )
 from smlib.hebrew_norm import (
+    parse_hebrew_gematria,
     int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria,
     norm_quotes,
     parse_canonical_hebrew_gematria as _smlib_parse_canonical_hebrew_gematria,
@@ -932,36 +933,7 @@ _EXCESS_TAV_GEMATRIA_RE = re.compile(r'\(קטע\s+(ת{3,}[א-ת״׳"]+)\)')
 
 
 def _parse_simple_gematria(gem: str) -> int:
-    vals = {
-        "א": 1,
-        "ב": 2,
-        "ג": 3,
-        "ד": 4,
-        "ה": 5,
-        "ו": 6,
-        "ז": 7,
-        "ח": 8,
-        "ט": 9,
-        "י": 10,
-        "כ": 20,
-        "ך": 20,
-        "ל": 30,
-        "מ": 40,
-        "ם": 40,
-        "נ": 50,
-        "ן": 50,
-        "ס": 60,
-        "ע": 70,
-        "פ": 80,
-        "ף": 80,
-        "צ": 90,
-        "ץ": 90,
-        "ק": 100,
-        "ר": 200,
-        "ש": 300,
-        "ת": 400,
-    }
-    return sum(vals.get(ch, 0) for ch in gem)
+    return parse_hebrew_gematria(gem, max_val=9999) or 0
 
 
 def _clean_external_display_he(ext_body: str, fallback_he: str) -> str:

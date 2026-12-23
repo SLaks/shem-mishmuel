@@ -69,7 +69,13 @@ from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
-from smlib.schemas import BlindCitationVerdict, load_scoped_shards, resolve_citation_mode_and_status, resolve_run_scope
+from smlib.schemas import (
+    load_range_plan,
+    BlindCitationVerdict,
+    load_scoped_shards,
+    resolve_citation_mode_and_status,
+    resolve_run_scope,
+)
 from smlib.works_registry import (
     SHORT_CHRONOLOGY_ONLY_PREFIXES,
     get_works_registry,
@@ -153,11 +159,28 @@ def match_authority_alias(
     return None
 
 
-_FRAMING_CUES_HE: tuple[str, ...] = load_effective_pattern_tuple_from_disk("authority_framing_cues_he")
-_SYNTACTIC_DISCOVERY_RE = re.compile(
-    r'(?:[ושדכבלמה]{0,2})(?:כמ["״]ש|כתב|דברי|שם|איתא\s+ב|מפורש\s+ב|מבואר\s+ב|הובא\s+ב)\s*'
-    r'([א-ת]["״\'׳]?[א-ת"\'\u05F3\u05F4]{1,14}(?:\s+[א-ת"\'\u05F3\u05F4]{2,12})?)'
-)
+def _get_framing_cues_he(learning_path: Path | None = None) -> tuple[str, ...]:
+    return load_effective_pattern_tuple_from_disk("authority_framing_cues_he", learning_path=learning_path)
+
+
+def _get_syntactic_discovery_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    cues = _get_framing_cues_he(learning_path=learning_path)
+    parts: list[str] = []
+    for cue in sorted(cues, key=lambda x: (-len(x), x)):
+        esc = re.escape(cue).replace(r"\"", '["״]').replace(r"\'", "['׳]")
+        if cue in ("איתא", "מפורש", "מבואר", "הובא"):
+            parts.append(rf"{esc}\s+ב")
+        else:
+            parts.append(esc)
+    alt = "|".join(parts) if parts else "(?!x)x"
+    return re.compile(
+        rf"(?:[ושדכבלמה]{{0,2}})(?:{alt})\s*"
+        r'([א-ת]["״\'׳]?[א-ת"\'\u05F3\u05F4]{1,14}(?:\s+[א-ת"\'\u05F3\u05F4]{2,12})?)'
+    )
+
+
+_FRAMING_CUES_HE: tuple[str, ...] = _get_framing_cues_he()
+_SYNTACTIC_DISCOVERY_RE = _get_syntactic_discovery_re()
 
 
 def _strip_proclitic(w: str) -> str:
@@ -422,7 +445,7 @@ def bootstrap_registry() -> dict[str, Any]:
         # Syntactic discovery for unseen candidate authorities
         for seg in doc.get("segments", []):
             sr = seg.get("source_raw", "")
-            for m in _SYNTACTIC_DISCOVERY_RE.finditer(sr):
+            for m in _get_syntactic_discovery_re().finditer(sr):
                 cand = _norm_cue(m.group(1).split()[0])
                 if (
                     len(cand) >= 4
@@ -907,8 +930,8 @@ def scan_uncovered_cues(
         if scoped_mids:
             shards = {mid: pair for mid, pair in shards.items() if mid in scoped_mids}
         elif (run_dir / "range_plan.json").exists():
-            plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
-            secs = {str(t.get("section_id") or "").lower() for t in (plan.get("targets") or []) if t.get("section_id")}
+            rplan = load_range_plan(run_dir)
+            secs = {t.section_id.lower() for t in rplan.targets if t.section_id}
             if secs:
                 shards = {
                     mid: (sp, d) for mid, (sp, d) in shards.items() if str(d.get("section_id") or "").lower() in secs

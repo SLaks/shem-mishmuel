@@ -32,6 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from smlib import citation_graph as cg
+from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json, open_sqlite
 from smlib.topic_matcher import match_mashal_motifs
@@ -45,10 +46,17 @@ DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 _NIKUD_RE = DIACRITICS_RE
 
-_MASHAL_TRIGGER_RE = re.compile(
-    r"(?:כ?משל\s+ל(?:מה\s+הדבר\s+דומה|אדם|מלך|בן\s+מלך)?|למה[\"״]ד|למשל|ממשילים|המשיל|הדיוט\s+אומר|דרך\s+משל|והנמשל\s+מובן|כמו\s+בן\s+מלך)"
-)
-_LITURGICAL_NON_MASHAL_RE = re.compile(r"(?:בריך\s+שמיה|מלך\s+מלכי\s+המלכים\s+הקב)")
+
+def _get_mashal_trigger_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("mashal_trigger_cues", learning_path=learning_path)
+
+
+def _get_liturgical_non_mashal_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("liturgical_non_mashal_cues", learning_path=learning_path)
+
+
+_MASHAL_TRIGGER_RE = _get_mashal_trigger_re()
+_LITURGICAL_NON_MASHAL_RE = _get_liturgical_non_mashal_re()
 
 _HALACHA_REF_PREFIXES = (
     "Mishneh Torah,",
@@ -287,9 +295,9 @@ def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str,
             s_idx = int(seg["seg_index"])
             raw = seg.get("source_raw", "")
             plain = _NIKUD_RE.sub("", raw)
-            for m in _MASHAL_TRIGGER_RE.finditer(plain):
+            for m in _get_mashal_trigger_re().finditer(plain):
                 win = plain[max(0, m.start() - 30) : min(len(plain), m.end() + 180)]
-                if _LITURGICAL_NON_MASHAL_RE.search(win):
+                if _get_liturgical_non_mashal_re().search(win):
                     continue
                 m_key, m_title, kws = _classify_mashal_motif(win)
                 if (m_key, mid, s_idx) in seen_occ:

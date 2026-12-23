@@ -603,8 +603,12 @@ class CitationCorpusContext:
                         if isinstance(z_map, dict):
                             zohar_max = {str(k): int(v) for k, v in z_map.items()}
                             loaded_zohar = True
-                except Exception as exc:
-                    log.debug("Could not load IDF cache %s: %s", effective_idf_cache_path, exc)
+                except FileNotFoundError:
+                    pass
+                except (OSError, ValueError, TypeError) as exc:
+                    log.warning(
+                        "Could not load IDF cache %s (%s); recomputing from SQLite.", effective_idf_cache_path, exc
+                    )
 
             if not loaded_zohar:
                 for (zref,) in conn.execute("SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Zohar, %'"):

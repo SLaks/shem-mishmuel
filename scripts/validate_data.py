@@ -40,6 +40,7 @@ from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import STOPWORDS_HE
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.schemas import (
@@ -1154,12 +1155,17 @@ def main(argv: list[str] | None = None) -> int:
                                     f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
                                     f"Unresolved dual-meaning slash in expanded_he: '{exp_he}'",
                                 )
-                            for bad_pf in CORRUPT_RT_PREFIXES:
+                            for bad_pf in load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes"):
                                 if bad_pf in exp_he:
                                     errs.add(
                                         f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
                                         f"Corrupt prefix expansion '{bad_pf}' in '{exp_he}'",
                                     )
+                            if exp_he and not is_plausible_rt_expansion(rt["abbr"], exp_he):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                    f"Implausible/offset-shifted rashei_tevos expansion '{rt['abbr']}' -> '{exp_he}'",
+                                )
                             ntok_rt = rtr.normalize_tok(rt["abbr"])
                             if '"' in ntok_rt:
                                 ex_flag, ex_reason = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)

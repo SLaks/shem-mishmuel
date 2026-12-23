@@ -67,6 +67,7 @@ from smlib.hebrew_norm import (
     skeleton_vav_yod,
     strip_proclitics,
 )
+from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from smlib.hebrew_text import clean_he, strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
@@ -140,8 +141,18 @@ ALLUSION_CANONICAL_STRATA: tuple[tuple[str, str, str], ...] = (
 )
 
 _HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]+(?:['׳״\"][\u05D0-\u05EA]+)*")
-_MASHAL_CUE_RE = re.compile(r"(?:כ?משל\s+ל|למשל|דרך\s+משל|הדיוט\s+אומר)")
-_NIMSHAL_CUE_RE = re.compile(r"(?:והנמשל|כך\s+בעניננו|ובנמשל|וכן\s+הוא\s+בענין)")
+
+
+def _get_mashal_cue_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("mashal_trigger_cues", learning_path=learning_path)
+
+
+def _get_nimshal_cue_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("nimshal_trigger_cues", learning_path=learning_path)
+
+
+_MASHAL_CUE_RE = _get_mashal_cue_re()
+_NIMSHAL_CUE_RE = _get_nimshal_cue_re()
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -799,13 +810,13 @@ def mine_correspondence_candidates(shard_docs: Mapping[str, Mapping[str, Any]]) 
             mashal_pairs: list[CorrespondencePair] = []
             for idx_s, seg in enumerate(segs):
                 raw_s = str(seg.get("source_raw") or "").strip()
-                is_mashal = seg.get("discourse_role") == "mashal" or bool(_MASHAL_CUE_RE.search(raw_s))
+                is_mashal = seg.get("discourse_role") == "mashal" or bool(_get_mashal_cue_re().search(raw_s))
                 if not is_mashal or not raw_s:
                     continue
                 seg_i = max(1, int(seg.get("seg_index") or 1))
                 # Pair with following yesod/tirutz/development segment or intra-segment nimshal cue
                 nimshal_text = ""
-                m_nim = _NIMSHAL_CUE_RE.search(raw_s)
+                m_nim = _get_nimshal_cue_re().search(raw_s)
                 if m_nim:
                     nimshal_text = raw_s[m_nim.start() :].strip()
                 elif idx_s + 1 < len(segs):
