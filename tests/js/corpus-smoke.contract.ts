@@ -8,13 +8,21 @@
  * Rules: assert ONLY structural invariants (zero corruption, valid parse,
  * bounded scores, accurate chronology tiers) — NEVER exact counts or floors
  * like `kushyaTethers.length === 2` or `primaryQuoted >= 1700`.
+ *
+ * NOTE: In CI `web-checks`, no Python `.venv` or `uv` environment is installed
+ * (only bare system `python3` stdlib), so `runStdlibPython` snippets MUST import
+ * only stdlib-only modules (never `smlib.schemas` / `pydantic` / `orjson`).
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { buildDevAssetManifest } from "../../scripts/build-corpus-static.ts";
+import {
+  DIST_ASSETS_HARD_LIMIT_BYTES,
+  DIST_DATA_HARD_LIMIT_BYTES,
+  buildDevAssetManifest,
+} from "../../scripts/build-corpus-static.ts";
 import { tokenizeClientQuery } from "../../web/search-matcher.ts";
 
 import {
@@ -73,13 +81,13 @@ function runStdlibPython(
   ];
   for (const bin of venvCandidates) {
     if (fs.existsSync(bin)) {
-      return execFileSync(bin, ["-c", pyScript, ...args], { cwd: repoRoot, env, encoding: "utf8" });
+      return execFileSync(bin, ["-S", "-c", pyScript, ...args], { cwd: repoRoot, env, encoding: "utf8" });
     }
   }
   const candidates: [string, string[]][] = [
-    ["uv", ["run", "--no-sync", "python", "-c", pyScript, ...args]],
-    ["python3", ["-c", pyScript, ...args]],
-    ["python", ["-c", pyScript, ...args]],
+    ["uv", ["run", "--no-sync", "python", "-S", "-c", pyScript, ...args]],
+    ["python3", ["-S", "-c", pyScript, ...args]],
+    ["python", ["-S", "-c", pyScript, ...args]],
   ];
   let lastError: unknown = null;
   for (const [cmd, cmdArgs] of candidates) {
@@ -220,7 +228,7 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
     assert.deepEqual(jsParsed, pyParsed);
   });
 
-  it("synthesizes dev asset_manifest excluding monolithic sources.json, routes live source refs to shards, and passes Python scale_budgets", () => {
+  it("synthesizes dev asset_manifest excluding monolithic sources.json, routes live source refs to shards, and syncs TS/Python scale ceilings via stdlib AST", () => {
     const devManifest = buildDevAssetManifest(DATA_DIR);
     assert.equal(devManifest.schema_version, "1.0.0");
     assert.ok(devManifest.total_files > 0);
@@ -252,26 +260,35 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       const sampleRef = shardDoc.corpora[0]?.books[0]?.loci[0]?.sefaria_ref;
       if (sampleRef !== undefined && sampleRef.length > 0) {
         const resolved = resolveSourceShardForRef(sourcesManifest, sampleRef);
-        // If a book_slug is shared across multiple categories, resolveSourceShardForRef returns null
-        // intentionally to trigger multi-shard fallback; otherwise it must match corpusId.
         if (resolved !== null) {
           assert.equal(resolved.corpusId, corpusId);
         }
       }
     }
 
+    // Pure Python stdlib AST extraction (no pydantic/.venv required in CI web-checks!)
     const repoRoot = path.resolve(import.meta.dirname, "../..");
-    const pyBudgetScript = [
-      "import json",
+    const pyAstScript = [
+      "import ast, json",
       "from pathlib import Path",
-      "from smlib.scale_budgets import evaluate_scale_budgets",
-      "rep = evaluate_scale_budgets(repo_root=Path.cwd(), include_build_outputs=False)",
-      "print(json.dumps({'rules_checked': len(rep.results), 'exceeded_count': len(rep.exceeded)}))",
-    ].join("; ");
-    const pyBudgetOut = JSON.parse(
-      runStdlibPython(repoRoot, pyBudgetScript, []).trim(),
-    ) as { readonly rules_checked: number; readonly exceeded_count: number };
-    assert.ok(pyBudgetOut.rules_checked >= 8);
-    assert.equal(pyBudgetOut.exceeded_count, 0);
+      "def _ev(n):",
+      "  if isinstance(n, ast.Constant): return n.value",
+      "  if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mult): return _ev(n.left) * _ev(n.right)",
+      "  return ast.literal_eval(n)",
+      "tree = ast.parse(Path('scripts/smlib/scale_budgets.py').read_text(encoding='utf-8'))",
+      "limits = {}",
+      "for node in ast.walk(tree):",
+      "  if isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'ScaleBudgetRule':",
+      "    kw = {k.arg: _ev(k.value) for k in node.keywords if k.arg in ('budget_id', 'hard_limit')}",
+      "    if 'budget_id' in kw and 'hard_limit' in kw:",
+      "      limits[kw['budget_id']] = kw['hard_limit']",
+      "print(json.dumps(limits))",
+    ].join("\n");
+    const pyLimits = JSON.parse(
+      runStdlibPython(repoRoot, pyAstScript, []).trim(),
+    ) as Readonly<Record<string, number>>;
+    assert.ok(Object.keys(pyLimits).length >= 10);
+    assert.equal(pyLimits["dist_assets_bundle_ceiling"], DIST_ASSETS_HARD_LIMIT_BYTES);
+    assert.equal(pyLimits["deployed_static_data_total_ceiling"], DIST_DATA_HARD_LIMIT_BYTES);
   });
 });
