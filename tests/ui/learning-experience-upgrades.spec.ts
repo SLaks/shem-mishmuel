@@ -1,11 +1,11 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
 
-function stripNikudAndPunct(s) {
-  return String(s || "").replace(/[\u0591-\u05C7]/g, "");
+function stripNikudAndPunct(s: string | null | undefined): string {
+  return (s || "").replace(/[\u0591-\u05C7]/g, "");
 }
 
 test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
@@ -17,12 +17,13 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
 
     const article = page.getByRole("main").getByRole("article");
     const seg2 = article.getByRole("region", { name: "אות ב׳" });
-    const seg2Step = richMaamar.segments[1].step_he;
+    const seg2Step = assertDefined(richMaamar.segments[1]?.step_he, "richMaamar.segments[1].step_he");
 
     // Default lens 3 (Beit Midrash): centered inline step_he subheading ON by default
-    await expect(
-      page.getByRole("link", { name: /3\s*בית מדרש|בית מדרש/ }),
-    ).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("link", { name: /3\s*בית מדרש|בית מדרש/ })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     const inlineSub = seg2.locator(".inline-step-subheading").first();
     await expect(inlineSub).toBeVisible();
     await expect(inlineSub).toContainText(seg2Step);
@@ -47,9 +48,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await page.getByRole("link", { name: /1\s*ביאור|^ביאור$/ }).click();
     await expect(page).toHaveURL(/lens=1/);
     await expect(seg2.locator(".inline-step-subheading").first()).toBeVisible();
-    await expect(
-      article.getByRole("region", { name: /ביאורי שם משמואל/ }),
-    ).toBeVisible();
+    await expect(article.getByRole("region", { name: /ביאורי שם משמואל/ })).toBeVisible();
     await expect(
       article.getByRole("region", { name: "הערות ומראי מקומות" }),
     ).toHaveCount(0);
@@ -60,9 +59,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(
       article.getByRole("region", { name: "מבוא למאמר ומפת המהלך" }),
     ).toBeVisible();
-    await expect(
-      article.getByRole("region", { name: "הערות ומראי מקומות" }),
-    ).toBeVisible();
+    await expect(article.getByRole("region", { name: "הערות ומראי מקומות" })).toBeVisible();
     await expect(
       article.getByRole("region", {
         name: "עיונים והשוואות בספרי החסידות, המפרשים והלמדנות",
@@ -135,12 +132,13 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
       .locator('[data-diyuk-side="quote"][data-diyuk-partner]')
       .first();
     await expect(sharedQuoteTok).toBeVisible();
-    const partnerIdx = await sharedQuoteTok.getAttribute("data-diyuk-partner");
+    const partnerIdx = assertDefined(
+      await sharedQuoteTok.getAttribute("data-diyuk-partner"),
+      "partnerIdx",
+    );
     await sharedQuoteTok.hover();
     await expect(
-      diffPanel.locator(
-        `[data-diyuk-side="source"][data-diyuk-idx="${partnerIdx}"]`,
-      ),
+      diffPanel.locator(`[data-diyuk-side="source"][data-diyuk-idx="${partnerIdx}"]`),
     ).toHaveClass(/is-tethered/);
     await diyukBtn.click();
     await expect(diyukBtn).toHaveAttribute("aria-expanded", "false");
@@ -192,8 +190,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
             content: {
               senses: [
                 {
-                  definition:
-                    "<b>darkness</b>, obscurity <script>window.__xss=1</script>",
+                  definition: "<b>darkness</b>, obscurity <script>window.__xss=1</script>",
                 },
               ],
             },
@@ -230,9 +227,10 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
 
     const wordDialog = page.locator("#word-lookup-popover");
     await expect(wordDialog).toBeVisible();
-    await expect(
-      wordDialog.getByRole("tab", { name: /בשם משמואל/ }),
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(wordDialog.getByRole("tab", { name: /בשם משמואל/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
     // Switch to Sefaria Lexicon tab -> verifies sanitized plain-text definition & zero script injection
     await wordDialog.getByRole("tab", { name: /מילון ספריא/ }).click();
@@ -247,7 +245,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
   test("4-Quadrant Compass Ego-Graph, zero-flood /topics/questions, /topics/graph Explorer + Trail Bar, Print QR, #layer share, and :dir(rtl) isolation", async ({
     page,
   }) => {
-    const requestedMaamarShards = [];
+    const requestedMaamarShards: string[] = [];
     page.on("request", (req) => {
       if (req.url().includes("/data/maamarim/")) {
         requestedMaamarShards.push(req.url());
@@ -266,27 +264,26 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await expect(page).toHaveURL(/\/topics\/river$/);
     await page.getByRole("link", { name: "סייר הגרף והשרשראות" }).click();
     await expect(page).toHaveURL(/\/topics\/graph$/);
-    await expect(
-      page.getByRole("tab", { name: "ניתוח כוונת ציטוט (Scite)" }),
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "ניתוח כוונת ציטוט (Scite)" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
-    await page
-      .getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" })
-      .click();
+    await page.getByRole("tab", { name: "עץ שלשלת המקורות (שכבות 1–7)" }).click();
     const genRegion = page.getByRole("region", { name: "עץ שלשלת המקורות (שכבות 1–7)" });
     await expect(genRegion).toBeVisible();
     await expect(genRegion.getByRole("tree").first()).toBeVisible();
     // Author & work/source popups inside Citation Genealogy Tree
-    const genAuthorBtn = genRegion.locator("button.master-name-link, button.author-profile-link").first();
+    const genAuthorBtn = genRegion
+      .locator("button.master-name-link, button.author-profile-link")
+      .first();
     await expect(genAuthorBtn).toBeVisible();
     await genAuthorBtn.click();
     await expect(page.locator("#dynasty-master-popup, #author-work-popup").first()).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("#dynasty-master-popup, #author-work-popup")).toHaveCount(0);
 
-    await page
-      .getByRole("tab", { name: "גשר קצר ביותר בין מאמרים (k=3)" })
-      .click();
+    await page.getByRole("tab", { name: "גשר קצר ביותר בין מאמרים (k=3)" }).click();
     // Zero underscores in Shortest-Path Bridge hop labels / edge labels
     const bridgeBox = page.locator(".bridge-hops-flow").first();
     await expect(bridgeBox).toBeVisible();
@@ -354,7 +351,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     // Clicking a left/right Maamar node opens a popup with loaded fragment; centering keeps compass in view & animates
     const initialCenterId = await compass.getAttribute("data-center-maamar-id");
     const maamarChip = compass
-      .locator('.compass-quad-left button[role="treeitem"], .compass-quad-right button[role="treeitem"]')
+      .locator(
+        '.compass-quad-left button[role="treeitem"], .compass-quad-right button[role="treeitem"]',
+      )
       .filter({ hasText: /תע?ר/ })
       .first();
     await expect(maamarChip).toBeVisible();
@@ -390,7 +389,10 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     const firstGraphNode = constellation.locator(".constellation-node").first();
     await expect(firstGraphNode).toBeVisible();
     await expect(firstGraphNode).toHaveAttribute("data-node-id", /.+/);
-    const hoveredId = await firstGraphNode.getAttribute("data-node-id");
+    const hoveredId = assertDefined(
+      await firstGraphNode.getAttribute("data-node-id"),
+      "hoveredId",
+    );
     const matchingCard = page.locator(
       `.constellation-cards .graph-node-related-chip[data-node-id="${hoveredId}"]`,
     );
@@ -409,7 +411,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
 
     // Clicking a Classical Source ref chip on /topics/node opens the shared snippet popup
     const nodeSourceChip = page
-      .locator('.graph-node-chip-grid.is-sources button[data-sefaria-ref]:not([data-sefaria-ref^="External:"])')
+      .locator(
+        '.graph-node-chip-grid.is-sources button[data-sefaria-ref]:not([data-sefaria-ref^="External:"])',
+      )
       .first();
     await expect(nodeSourceChip).toBeVisible();
     await nodeSourceChip.click();
@@ -427,7 +431,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await firstExtExpounder.click();
     await expect(nodeSrcPopup).toBeVisible();
     await expect(
-      nodeSrcPopup.locator(".compass-popup-excerpt, .compass-popup-note, .compass-popup-empty").first(),
+      nodeSrcPopup
+        .locator(".compass-popup-excerpt, .compass-popup-note, .compass-popup-empty")
+        .first(),
     ).toBeVisible({ timeout: 15_000 });
     await page.keyboard.press("Escape");
     await expect(nodeSrcPopup).toHaveCount(0);
@@ -450,15 +456,11 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
       .click();
     const dirIcon = page.locator(".blueprint-connector.icon-directional").first();
     await expect(dirIcon).toBeVisible();
-    const heTransform = await dirIcon.evaluate(
-      (el) => getComputedStyle(el).transform,
-    );
+    const heTransform = await dirIcon.evaluate((el) => getComputedStyle(el).transform);
     expect(heTransform).toContain("-1");
 
     await page.keyboard.press("l");
-    const enTransform = await dirIcon.evaluate(
-      (el) => getComputedStyle(el).transform,
-    );
+    const enTransform = await dirIcon.evaluate((el) => getComputedStyle(el).transform);
     expect(enTransform).toBe("none");
     await page.keyboard.press("l");
 
@@ -468,9 +470,7 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     const printDialog = page.getByRole("dialog", {
       name: "אפשרויות הדפסת דף לימוד",
     });
-    await expect(
-      printDialog.getByRole("button", { name: /5 דק׳/ }),
-    ).toBeVisible();
+    await expect(printDialog.getByRole("button", { name: /5 דק׳/ })).toBeVisible();
     await printDialog.getByRole("button", { name: /1 דק׳/ }).click();
     await expect(printDialog.locator("#popt-hearot")).not.toBeChecked();
     await page.keyboard.press("Escape");
@@ -491,9 +491,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     const sharedUrl = await page.evaluate(() => window.location.href);
     await page.evaluate(() => {
       const raw = localStorage.getItem("sm_notes_v1") ?? "{}";
-      const notes = JSON.parse(raw);
-      for (const k of Object.keys(notes)) {
-        notes[k].text = "הערה פרטית שלי";
+      const notes = JSON.parse(raw) as Record<string, { text: string }>;
+      for (const entry of Object.values(notes)) {
+        entry.text = "הערה פרטית שלי";
       }
       localStorage.setItem("sm_notes_v1", JSON.stringify(notes));
     });
@@ -505,8 +505,13 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     await banner.getByRole("button", { name: "שמור להערות שלי" }).click();
     await expect(banner).toHaveCount(0);
     const mergedText = await page.evaluate(() => {
-      const notes = JSON.parse(localStorage.getItem("sm_notes_v1") ?? "{}");
-      return Object.values(notes).map((n) => n.text).join("|");
+      const notes = JSON.parse(localStorage.getItem("sm_notes_v1") ?? "{}") as Record<
+        string,
+        { text: string }
+      >;
+      return Object.values(notes)
+        .map((n) => n.text)
+        .join("|");
     });
     expect(mergedText).toContain("הערה פרטית שלי");
     expect(mergedText).toContain("חידוש חברותא לבדיקה");
@@ -522,23 +527,23 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     // 1. Focus mode collapses ToC and expands #view-reader across the viewport (not trapped in 350px column)
     await page.locator("#btn-focus-mode").click();
     await expect(page.locator("html")).toHaveAttribute("data-focus-mode", "true");
-    const readerBox = await page.locator("#view-reader").boundingBox();
-    expect(readerBox).not.toBeNull();
+    const readerBox = assertDefined(await page.locator("#view-reader").boundingBox(), "readerBox");
     expect(readerBox.width).toBeGreaterThan(1500);
     await page.locator("#btn-focus-mode").click();
     await expect(page.locator("html")).not.toHaveAttribute("data-focus-mode");
 
     // 2. Open citation 6, pin to Study Desk at 1920px, and verify #sefer-sheet stays wide (>= 850px)
-    const citId = firstMaamar.citations[5].citation_id;
-    const anchor = page.locator(`.cit-phrase[data-cit-id="${citId}"], .cit-sup[data-cit-id="${citId}"]`).first();
+    const citId = assertDefined(firstMaamar.citations?.[5]?.citation_id, "citations[5].citation_id");
+    const anchor = page
+      .locator(`.cit-phrase[data-cit-id="${citId}"], .cit-sup[data-cit-id="${citId}"]`)
+      .first();
     await anchor.click();
     const slip = page.locator("#citation-slip").getByRole("dialog").first();
     await expect(slip).toBeVisible();
     const deskBtn = slip.getByRole("button", { name: "שולחן לימוד" });
     await deskBtn.click();
     await expect(page.getByRole("complementary", { name: /שולחן הלימוד/ })).toBeVisible();
-    const sheetBox = await page.locator("#sefer-sheet").boundingBox();
-    expect(sheetBox).not.toBeNull();
+    const sheetBox = assertDefined(await page.locator("#sefer-sheet").boundingBox(), "sheetBox");
     expect(sheetBox.width).toBeGreaterThan(850);
     await deskBtn.click();
     await expect(page.getByRole("complementary", { name: /שולחן הלימוד/ })).toBeHidden();
@@ -549,7 +554,9 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
       .poll(() =>
         page.evaluate(() => {
           const card = document.querySelector('#citation-slip aside[data-slip-role="active"]');
-          return card ? card.getAnimations().length > 0 || card.getAttribute("data-slip-pulse") === "true" : false;
+          return card
+            ? card.getAnimations().length > 0 || card.getAttribute("data-slip-pulse") === "true"
+            : false;
         }),
       )
       .toBe(true);

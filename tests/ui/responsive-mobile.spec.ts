@@ -1,10 +1,10 @@
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 import {
-  test,
   expect,
-  waitForReaderReady,
   swipeDownFromLocator,
-} from "./fixtures.js";
-import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+  test,
+  waitForReaderReady,
+} from "./fixtures.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
@@ -69,12 +69,17 @@ test.describe("Responsive Mobile & Tablet Layout + Touch Gestures", () => {
       page.getByRole("heading", {
         level: 2,
         name: "מפתח נושאים, מושגי החסידות ומפתח הקושיות",
-      })
+      }),
     ).toBeVisible();
     await tocBtn.click();
     await expect(tocDialog).toBeVisible();
     await tocDialog.getByRole("button", { name: /פרשת וישב/ }).click();
-    await tocDialog.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
+    await tocDialog
+      .locator(".toc-section-block")
+      .first()
+      .locator(".toc-year-toggle")
+      .first()
+      .click();
     await tocDialog
       .getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
       .click();

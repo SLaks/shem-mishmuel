@@ -1,5 +1,5 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, flatToc, loadMaamar } from "./corpus.js";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, flatToc, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
@@ -7,11 +7,17 @@ const vayigashMashal = loadMaamar("vayigash-5672-01");
 const liturgyMaamar = loadMaamar("vayeshev-5671-02");
 const contrastMaamar = loadMaamar("chanukah-5671-06");
 
-function findExpounderFixture() {
+interface ExpounderFixture {
+  readonly maamarId: string;
+  readonly footnote: number;
+  readonly headerHe: string;
+}
+
+function findExpounderFixture(): ExpounderFixture {
   for (const entry of flatToc) {
     const doc = loadMaamar(entry.maamar_id);
-    const idx = (doc.citations || []).findIndex(
-      (c) => Array.isArray(c.expounding_sources) && c.expounding_sources.some((e) => Boolean(e?.stance)),
+    const idx = (doc.citations ?? []).findIndex(
+      (c) => (c.expounding_sources ?? []).some((e) => Boolean(e.stance)),
     );
     if (idx !== -1) {
       return { maamarId: entry.maamar_id, footnote: idx + 1, headerHe: doc.title.header_he };
@@ -26,7 +32,7 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
   test("1. Cross-Year River & Comparative Matrix lazy load, mode switcher, mobile year-pill switcher, and SeferReader header badge", async ({
     page,
   }) => {
-    const requestedMaamarShards = [];
+    const requestedMaamarShards: string[] = [];
     page.on("request", (req) => {
       if (req.url().includes("/data/maamarim/")) {
         requestedMaamarShards.push(req.url());
@@ -48,19 +54,28 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(riverView.locator("h3")).toHaveCount(0);
     await expect(riverView.locator(".river-axis-tick", { hasText: "עת״ר" })).toBeVisible();
     await expect(riverView.locator(".river-axis-tick", { hasText: "עטר״ת" })).toBeVisible();
-    const svgBox = await riverView.locator(".river-timeline-svg").boundingBox();
-    const railBox = await riverView.locator(".river-cards-rail").boundingBox();
-    expect(svgBox).not.toBeNull();
-    expect(railBox).not.toBeNull();
+    const svgBox = assertDefined(
+      await riverView.locator(".river-timeline-svg").boundingBox(),
+      "svgBox",
+    );
+    const railBox = assertDefined(
+      await riverView.locator(".river-cards-rail").boundingBox(),
+      "railBox",
+    );
     expect(svgBox.height).toBeGreaterThan(svgBox.width);
     expect(Math.abs(svgBox.y - railBox.y)).toBeLessThan(40);
     // Verify all SVG text labels stay strictly inside the SVG bounding box (no RTL text-anchor clipping)
     const clippedLabels = await riverView.locator(".river-timeline-svg").evaluate((svg) => {
       const sBox = svg.getBoundingClientRect();
-      const bad = [];
+      const bad: (string | null)[] = [];
       svg.querySelectorAll("text").forEach((t) => {
         const b = t.getBoundingClientRect();
-        if (b.left < sBox.left - 1 || b.right > sBox.right + 1 || b.top < sBox.top - 1 || b.bottom > sBox.bottom + 1) {
+        if (
+          b.left < sBox.left - 1 ||
+          b.right > sBox.right + 1 ||
+          b.top < sBox.top - 1 ||
+          b.bottom > sBox.bottom + 1
+        ) {
           bad.push(t.textContent);
         }
       });
@@ -68,7 +83,10 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     });
     expect(clippedLabels).toEqual([]);
     const firstNode = riverView.locator("[data-river-node]").first();
-    const firstNodeId = await firstNode.getAttribute("data-river-node");
+    const firstNodeId = assertDefined(
+      await firstNode.getAttribute("data-river-node"),
+      "firstNodeId",
+    );
     await firstNode.scrollIntoViewIfNeeded();
     const scrollBeforeHover = await page.evaluate(() => window.scrollY);
     await firstNode.hover();
@@ -85,8 +103,12 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(matrixPanel).toBeVisible();
     const cols = matrixPanel.locator(".matrix-desktop-scroll [data-matrix-col]");
     expect(await cols.count()).toBeGreaterThanOrEqual(2);
-    await expect(matrixPanel.locator(".matrix-desktop-scroll").getByText("מקור הפתיחה").first()).toBeVisible();
-    await expect(matrixPanel.locator(".matrix-desktop-scroll").getByText("היסוד המרכזי").first()).toBeVisible();
+    await expect(
+      matrixPanel.locator(".matrix-desktop-scroll").getByText("מקור הפתיחה").first(),
+    ).toBeVisible();
+    await expect(
+      matrixPanel.locator(".matrix-desktop-scroll").getByText("היסוד המרכזי").first(),
+    ).toBeVisible();
 
     // Mobile (< 768px) degrades cleanly to year-pill switcher
     await page.setViewportSize({ width: 390, height: 844 });
@@ -104,22 +126,30 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     const trailBar = page.locator("#graph-trail-bar");
     await expect(trailBar).toBeVisible();
     // Graph Trail slides away with the main header when scrolling down and returns on scroll up
-    await page.evaluate(() => { window.scrollTo(0, 500); });
+    await page.evaluate(() => {
+      window.scrollTo(0, 500);
+    });
     await expect(page.locator("header.top-bar")).toHaveAttribute("data-scroll-hidden", "true");
     await expect
       .poll(() => trailBar.evaluate((el) => el.getBoundingClientRect().bottom))
       .toBeLessThanOrEqual(2);
-    await page.evaluate(() => { window.scrollTo(0, 350); });
+    await page.evaluate(() => {
+      window.scrollTo(0, 350);
+    });
     await expect(page.locator("header.top-bar")).not.toHaveAttribute("data-scroll-hidden", "true");
     await expect
       .poll(() => trailBar.evaluate((el) => el.getBoundingClientRect().top))
       .toBeGreaterThanOrEqual(40);
-    await page.evaluate(() => { window.scrollTo(0, 0); });
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+    });
     await trailBar.getByRole("button", { name: "סיום מסלול" }).click();
 
     // GraphExplorerPanel does NOT duplicate the "נהר השנים" tab or the collapsible heading
     await page.goto("/topics/graph");
-    await expect(page.locator('.graph-explorer-panel [role="tab"]', { hasText: "נהר השנים" })).toHaveCount(0);
+    await expect(
+      page.locator('.graph-explorer-panel [role="tab"]', { hasText: "נהר השנים" }),
+    ).toHaveCount(0);
     await expect(page.locator(".graph-explorer-panel > h3.graph-section-heading")).toHaveCount(0);
 
     // SeferReader surfaces subtle header badge "עוד שנים על מקור זה (N)" jumping to focused cross-year group
@@ -162,14 +192,18 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await expect(chassidicRootNode).toBeVisible();
     await expect(chassidicRootNode.locator(".genealogy-tier-tag")).toContainText("T6");
     await expect(chassidicRootNode.locator(".genealogy-tier-tag")).not.toContainText("T3");
-    await expect(treeRegion.locator(".genealogy-node-box").filter({ hasText: "שפת אמת" })).toHaveCount(0);
+    await expect(
+      treeRegion.locator(".genealogy-node-box").filter({ hasText: "שפת אמת" }),
+    ).toHaveCount(0);
   });
 
   test("3. Expounders 2.0 stance chips, supercommentary tags, and 2-column Disputation view (CitationSlip & Iyun)", async ({
     page,
   }) => {
     // Part A: CitationSlip Expounders tab on a live citation with stance-tagged expounders
-    await page.goto(`/maamar/${expounderFixture.maamarId}?footnote=${expounderFixture.footnote}`);
+    await page.goto(
+      `/maamar/${expounderFixture.maamarId}?footnote=${String(expounderFixture.footnote)}`,
+    );
     await waitForReaderReady(page, expounderFixture.headerHe);
 
     const slip = page.locator("#citation-slip").getByRole("dialog").first();
@@ -256,7 +290,10 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await firstSrcClause.hover();
     await expect(firstTgtClause).toHaveClass(/is-linked/);
 
-    const targetSeg = await firstSrcClause.getAttribute("data-corr-seg");
+    const targetSeg = assertDefined(
+      await firstSrcClause.getAttribute("data-corr-seg"),
+      "targetSeg",
+    );
     await firstSrcClause.click();
     await expect(page.locator(`#seg-${targetSeg}`)).toHaveClass(/correspondence-seg-pulse/);
 
@@ -288,9 +325,7 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     // Check CitationSlip & Hearot liturgy badge on vayeshev-5671-02 (contains liturgy ref)
     await page.goto("/maamar/vayeshev-5671-02");
     await waitForReaderReady(page, liturgyMaamar.title.header_he);
-    await expect(
-      page.locator(".hearot-section .category-badge-liturgy").first(),
-    ).toBeVisible();
+    await expect(page.locator(".hearot-section .category-badge-liturgy").first()).toBeVisible();
 
     // Check Implicit-Allusion Tier-2 polish on vayeshev-5671-01 (visible at lens >= 3, quiet at lens 2)
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
@@ -358,10 +393,15 @@ test.describe("Phase 2 Enhancements: Cross-Year Matrix, Liturgy, Expounders 2.0,
     await page.goto("/topics");
     const conceptsBar = page.locator('[data-topics-filter-bar="concepts"]');
     await expect(conceptsBar).toBeVisible();
-    const allSectionCount = await page.locator("#topics-content [data-topics-section^='facet-']").count();
+    const allSectionCount = await page
+      .locator("#topics-content [data-topics-section^='facet-']")
+      .count();
     expect(allSectionCount).toBeGreaterThan(1);
     const secondFacetPill = conceptsBar.locator("[data-topics-filter-pill]").nth(1);
-    const secondFacetId = await secondFacetPill.getAttribute("data-topics-filter-pill");
+    const secondFacetId = assertDefined(
+      await secondFacetPill.getAttribute("data-topics-filter-pill"),
+      "secondFacetId",
+    );
     await secondFacetPill.click();
     await expect(secondFacetPill).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/[?&]cat=/);

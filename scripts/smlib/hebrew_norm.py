@@ -378,7 +378,7 @@ def norm_client_query(text: str | None) -> list[dict[str, Any]]:
     """Tokenize a client search query preserving acronym identity (`רש\"י`) alongside expanded forms.
 
     Never mutates `norm_search_text()` defaults; provides explicit cross-runtime parity with
-    `web/search-matcher.js` (`tokenizeClientQuery`).
+    `web/search-matcher.ts` (`tokenizeClientQuery`).
     """
     if not text:
         return []

@@ -20,8 +20,8 @@ Run these four read-only telemetry passes in parallel on Turn 1:
 1. **Live Coverage Measurement**:
    `uv run pytest -n auto --cov=scripts --cov=.agents/skills/shem-mishmuel-pipeline/scripts --cov-report=term-missing:skip-covered --cov-report=json:<scratch>/coverage.json -q`
    Capture overall statement coverage, any live test failures on `HEAD`, the 0%–25% coverage desert, and the top 25 files by missed statements.
-2. **Static Toolchain Baseline**:
-   `uv run ruff check --statistics` and `uv run ty check`.
+2. **Static Toolchain & Zero-JS Baseline**:
+   `uv run ruff check --statistics`, `uv run ty check`, and `npm run check` (`check:no-js` + 4-project `tsc` + `eslint --max-warnings=0` + `test:unit`).
 3. **AST & Pattern Census Script (`<scratch>/census.py`)**:
    Scan all active Python files (`scripts/`, `.agents/skills/*/scripts/`, excluding `legacy/` and `__pycache__`) for:
    - Total files, total LOC, top 20 monoliths, longest functions (`>= 120` lines).
@@ -49,7 +49,7 @@ Dispatch 4 read-only `research` subagents in parallel (pointing each to `<scratc
    - Check every blind merger for missing-verdict Canary bypasses and trivially detectable decoys; check HTTP `POST` retry policy (`retry_non_idempotent`); check `--dry-run` side-effect leaks; check pre-commit `corpus_epoch` bumps, lock/heartbeat races, and unsorted `.glob()` non-determinism.
    - Model 12x scale (~3,500 shards, ~70K citations): find O(N^2) loops, multi-GB RAM slurps, full SQLite table scans, unbatched per-row commits, and redundant full-corpus shard reloads.
 4. **Test Coverage, Guardrails & Creative Engineering Auditor**:
-   - Map real `coverage.json` holes and mock-only tests; check `tests/python/_isolation.py`, `test_watchdog_and_codebase_guards.py`, `schema/*.schema.json <-> web/src/types/corpus.ts` parity, `run_affected_checks.py`, `verify_docs.py`, `pyproject.toml`, and `.github/workflows/ci.yml`.
+   - Map real `coverage.json` holes and mock-only tests; check `tests/python/_isolation.py`, `test_watchdog_and_codebase_guards.py` (including Zero-JavaScript & strict `tsconfig*.json` enforcement via `scripts/check-no-js.ts` and `eslint.config.ts`), `schema/*.schema.json <-> web/src/types/corpus.ts` parity, `run_affected_checks.py`, `verify_docs.py`, `pyproject.toml`, and `.github/workflows/ci.yml`.
    - Propose 5–8 creative, high-leverage engineering upgrades (zero-token E2E replay, golden scholarly replay ratchets, declarative manifests, dynamic isolation, etc.).
 
 ---

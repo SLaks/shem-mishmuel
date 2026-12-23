@@ -19,8 +19,8 @@ import {
   setLastRead,
   toggleMaamarLearned,
   toggleSegmentBookmark,
-} from "../../web/study-store.js";
-import type { StudyExport } from "../../web/study-store.js";
+} from "../../web/study-store.ts";
+import type { StudyExport } from "../../web/study-store.ts";
 
 const KEYS = {
   learned: "sm_learned_v1",

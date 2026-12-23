@@ -1,11 +1,11 @@
 ---
 name: shem-mishmuel-web-review
-description: Lightweight fresh-subagent code reviewer for frontend changes under `web/`, `index.html`, `tests/js/`, and `tests/ui/`. Audits diffs for TanStack Query self-deadlocks, BiDi/RTL CSS descendant-selector mirroring bugs, partial multi-slice citation highlighting, stacked nested slip regressions, selection-stability breaks, React 19 hook/render hygiene, XSS/URL safety, lazy-loading UX, and Playwright test strength. Invoke in a fresh read-only `research` subagent after any non-trivial frontend edit.
+description: Lightweight fresh-subagent code reviewer for frontend and TypeScript changes under `web/`, `index.html`, `scripts/*.ts`, `tests/js/`, `tests/ui/`, and root TypeScript/build configs. Audits diffs for Zero-JavaScript policy violations, strict TypeScript hygiene, TanStack Query self-deadlocks, BiDi/RTL CSS descendant-selector mirroring bugs, partial multi-slice citation highlighting, stacked nested slip regressions, selection-stability breaks, React 19 hook/render hygiene, XSS/URL safety, lazy-loading UX, and Playwright test strength. Invoke in a fresh read-only `research` subagent after any non-trivial frontend edit.
 ---
 
 # Shem MiShmuel Web Code Review Checklist
 
-Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`) after every non-trivial edit under `web/`, `index.html`, `tests/js/`, or `tests/ui/` before final verification and commit. Inspect the actual diff (`git --no-pager diff <base>..HEAD` or unstaged `git --no-pager diff` plus newly added files).
+Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`) after every non-trivial edit under `web/`, `index.html`, `scripts/*.ts`, `tests/js/`, `tests/ui/`, or root TS/Vite/ESLint/Playwright configs before final verification and commit. Inspect the actual diff (`git --no-pager diff <base>..HEAD` or unstaged `git --no-pager diff` plus newly added files).
 
 ## Invocation & Anti-Hang Protocol
 
@@ -16,6 +16,11 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - Never spawn nested subagents or background commands; complete directly and send the review via `send_message`.
 
 ## Review Rubric (Check Every Applicable Item)
+
+0. **Zero-JavaScript & Strict TypeScript Policy (BLOCKING)**
+   - **BLOCK** any new or reintroduced `.js`, `.mjs`, `.cjs`, or `.jsx` file anywhere in the repository (`web/`, `public/`, `tests/js/`, `tests/ui/`, `scripts/`, or root configs). Every browser module, Service Worker (`web/sw/sw.ts`), prototype demo (`web/demos/**/*.ts`), Node script (`scripts/*.ts`), unit/contract test (`tests/js/**/*.ts`), Playwright E2E spec/fixture (`tests/ui/**/*.ts`, `playwright.config.ts`), and build/lint config (`vite.config.ts`, `eslint.config.ts`) MUST be strict TypeScript (`.ts` or `.tsx`).
+   - **BLOCK** enabling `allowJs: true`, `checkJs: true`, or `noEmit: false` in any `tsconfig*.json` (`tsconfig.json`, `tsconfig.node.json`, `tsconfig.web.json`, `tsconfig.sw.json`), or weakening `scripts/check-no-js.ts`, `shem-mishmuel/ban-javascript-files` in `eslint.config.ts`, `.github/workflows/ci.yml` (`npm run check:no-js`), or `test_zero_javascript_files_and_strict_tsconfig_no_emit` in `tests/python/test_watchdog_and_codebase_guards.py`.
+   - **BLOCK** `@ts-ignore`, `@ts-nocheck`, unjustified `@ts-expect-error`, untyped `any` escape hatches, or non-erasable TypeScript constructs (`enum`, `namespace`, parameter properties) that break `erasableSyntaxOnly: true` and Node native type stripping.
 
 1. **TanStack Query & Async Loading Safety (BLOCKING)**
    - BLOCK any `useQuery({ queryKey: X, queryFn })` that calls `fetchMaamar(...)` or any wrapper invoking `queryClient.query({ queryKey: X, ... })` with the same `queryKey` (causes permanent self-deadlock stuck in loading state). Require raw `loadData<T>(path)` inside `queryFn`.
@@ -54,17 +59,17 @@ Run this review in a **fresh read-only `research` subagent** (`invoke_subagent`)
    - No `setState` synchronously inside `useEffect` and no ref reads/writes during render.
    - No hover/preview/popover/selection state lifted into `SeferReader`, `SegmentCard`, or `SegmentMakor` (must stay in `popoverStore.ts`).
    - Verify `useSyncExternalStore` `subscribe`/`getSnapshot` references are stable (module-scoped or memoized), and any `useEffectEvent` is never passed to children or called during render.
-   - Zero `innerHTML` / `dangerouslySetInnerHTML`, and every external URL passes through `safeHttpUrl()`.
+   - Zero `innerHTML` / `outerHTML` / `dangerouslySetInnerHTML` across `web/`, and every external URL passes through `safeHttpUrl()`.
    - CSS changes use semantic Two-Ink tokens (`--paper-*`, `--ink-*`, `--rule-*`, `--slate`, `--rubric`, `--seal`, `--btn-*`) with readable contrast across Light, Sepia, and Dark themes.
 
 7. **Tests, Docs & Commit Hygiene**
-   - Pure helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
+   - Pure helpers in `web/*.ts`, `web/src/reader/*.ts`, or `web/src/utils/*.ts` have offline `node --test` coverage in `tests/js/*.test.ts`.
    - BLOCK any `node:fs` / `fs` import or live `data/` read inside `tests/js/**/*.test.ts` (enforced by ESLint), and flag exact live-corpus counts or floors (`kushyaTethers.length === 2`, `>= 1700`) even inside `tests/js/*.contract.ts` (contract tests may assert structural invariants only).
    - Flag changes to `web/src/types/corpus.ts`, `web/src/lib/`, or `web/src/reader/makorSegments.ts` that introduce new schema fields, annotation layers, or corpus features without updating `tests/js/fixtures/sampleMaamar.ts` (using `spanOf()` for all offsets, never manual codepoint counts) and adding any corresponding structural invariant to `tests/js/corpus-smoke.contract.ts`.
-   - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.js` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
-   - **Full E2E Before Commit (BLOCKING on UI/label/layout changes)**: Whenever a diff modifies `web/`, `index.html`, `public/`, `vite.config.js`, or shared `tests/ui/` helpers (especially `TopBar.tsx`, `strings.ts`, `styles.css`, number/label formatting, or collapsed/expanded defaults), search `tests/ui/*.spec.js` for affected accessible names/selectors (e.g. `toLocaleString("en-US")` changes breaking regexes) and confirm the author ran the **full** `npx playwright test` suite—not only the spec they edited.
+   - Non-trivial UI fixes/features have live-UI Playwright assertions in `tests/ui/*.spec.ts` covering both happy path and edge cases (EN mode, multi-slice spans, nested stacking, async resolution).
+   - **Full E2E Before Commit (BLOCKING on UI/label/layout changes)**: Whenever a diff modifies `web/`, `index.html`, `public/`, `vite.config.ts`, `playwright.config.ts`, or shared `tests/ui/` helpers (especially `TopBar.tsx`, `strings.ts`, `styles.css`, number/label formatting, or collapsed/expanded defaults), search `tests/ui/*.spec.ts` for affected accessible names/selectors (e.g. `toLocaleString("en-US")` changes breaking regexes) and confirm the author ran the **full** `npx playwright test` suite—not only the spec they edited.
    - Flag brittle CSS/XPath Playwright locators where `getByRole`/`getByLabel` applies, and block hardcoded `page.waitForTimeout()` calls.
-   - **BLOCK** hardcoded `?footnote=N` indices, `citation_id` strings, or Hebrew `display_ref_he` / `display_he` labels in new or edited `tests/ui/*.spec.js` assertions when they can be derived dynamically from `loadMaamar(...)` (prevents breakage when corpus imports re-order or add citations).
+   - **BLOCK** hardcoded `?footnote=N` indices, `citation_id` strings, or Hebrew `display_ref_he` / `display_he` labels in new or edited `tests/ui/*.spec.ts` assertions when they can be derived dynamically from `loadMaamar(...)` (prevents breakage when corpus imports re-order or add citations).
    - `docs/engineering-fixes/` updated when adding/extending a subsystem, `uv run python scripts/verify_docs.py` passes, and code/docs commits contain zero `data/` diffs.
 
 ## Required Output Format

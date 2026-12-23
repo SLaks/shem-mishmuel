@@ -1467,6 +1467,71 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             msg=f"AdaptiveLearningStore pipelines with zero active callers: {dead}",
         )
 
+    def test_zero_javascript_files_and_strict_tsconfig_no_emit(self) -> None:
+        """Enforce the repository-wide Zero-JavaScript & strict 4-project TypeScript policy."""
+        ignored_dirs = {
+            ".git",
+            ".githooks",
+            "node_modules",
+            "dist",
+            "playwright-report",
+            "test-results",
+            ".venv",
+            "data",
+            "local_db",
+            "__pycache__",
+            ".pytest_cache",
+            ".ruff_cache",
+            ".mypy_cache",
+            ".hypothesis",
+        }
+        forbidden_exts = (".js", ".mjs", ".cjs", ".jsx")
+
+        def _walk(curr: Path, hits: list[str]) -> None:
+            for entry in sorted(curr.iterdir(), key=lambda p: p.name):
+                if entry.name in ignored_dirs:
+                    continue
+                if entry.is_dir():
+                    _walk(entry, hits)
+                elif entry.is_file() and entry.name.lower().endswith(forbidden_exts):
+                    hits.append(entry.relative_to(ROOT).as_posix())
+
+        js_files: list[str] = []
+        _walk(ROOT, js_files)
+        self.assertEqual(
+            js_files,
+            [],
+            msg=f"JavaScript files (.js/.mjs/.cjs/.jsx) are banned; migrate to strict .ts/.tsx: {js_files}",
+        )
+
+        tsconfig_paths = sorted(ROOT.glob("tsconfig*.json"))
+        self.assertGreaterEqual(len(tsconfig_paths), 4)
+        for cfg_path in tsconfig_paths:
+            raw_no_comments = re.sub(r"^\s*//.*$", "", cfg_path.read_text(encoding="utf-8"), flags=re.MULTILINE)
+            parsed = json.loads(raw_no_comments)
+            opts = parsed.get("compilerOptions", {})
+            self.assertNotEqual(opts.get("allowJs"), True, msg=f"{cfg_path.name} must not enable allowJs")
+            self.assertNotEqual(opts.get("checkJs"), True, msg=f"{cfg_path.name} must not enable checkJs")
+            self.assertNotEqual(opts.get("noEmit"), False, msg=f"{cfg_path.name} must not disable noEmit")
+            self.assertNotEqual(opts.get("strict"), False, msg=f"{cfg_path.name} must not disable strict")
+            if "extends" not in parsed:
+                self.assertIs(opts.get("noEmit"), True, msg=f"{cfg_path.name} must set noEmit: true")
+                self.assertIs(opts.get("strict"), True, msg=f"{cfg_path.name} must set strict: true")
+
+        check_script = ROOT / "scripts" / "check-no-js.ts"
+        self.assertTrue(check_script.is_file(), msg="Missing scripts/check-no-js.ts")
+
+        pkg_doc = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        pkg_scripts = pkg_doc.get("scripts", {})
+        self.assertIn("check:no-js", pkg_scripts)
+        self.assertIn("check:no-js", pkg_scripts.get("check", ""))
+
+        ci_yml = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("npm run check:no-js", ci_yml)
+
+        eslint_cfg = (ROOT / "eslint.config.ts").read_text(encoding="utf-8")
+        self.assertIn("shem-mishmuel/ban-javascript-files", eslint_cfg)
+
 
 if __name__ == "__main__":
     unittest.main()

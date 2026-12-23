@@ -1,12 +1,12 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
 import {
+  EXT_PROVIDER_MAAMAR_ID,
   FIRST_MAAMAR_ID,
   RICH_MAAMAR_ID,
-  EXT_PROVIDER_MAAMAR_ID,
   VAGUE_ATTR_MAAMAR_ID,
   flatToc,
   loadMaamar,
-} from "./corpus.js";
+} from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
@@ -28,25 +28,25 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית ב׳:א׳/ });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
+    const firstCitExcerpt = assertDefined(
+      firstMaamar.citations?.[0]?.canonical_excerpt_he,
+      "firstMaamar.citations[0].canonical_excerpt_he",
+    );
+    await expect(drawer.getByText(firstCitExcerpt)).toBeVisible();
     await expect(
-      drawer.getByText(firstMaamar.citations[0].canonical_excerpt_he)
-    ).toBeVisible();
-    await expect(
-      drawer.getByRole("link", { name: "פתח את הפרק המלא בספריא" })
+      drawer.getByRole("link", { name: "פתח את הפרק המלא בספריא" }),
     ).toHaveAttribute("target", "_blank");
-    const supBox = await supLink.boundingBox();
-    const slipBox = await drawer.boundingBox();
-    expect(supBox).not.toBeNull();
-    expect(slipBox).not.toBeNull();
+    const supBox = assertDefined(await supLink.boundingBox(), "supBox");
+    const slipBox = assertDefined(await drawer.boundingBox(), "slipBox");
     expect(slipBox.y).toBeGreaterThanOrEqual(supBox.y + supBox.height - 8);
 
     // Resize handle and bottom edge sit in their own rail with zero overlap over any slip button
     const overlapCount = await drawer.evaluate((el) => {
       const handles = Array.from(
-        el.querySelectorAll('[data-slip-resize="1"], [data-slip-resize-y="1"]')
+        el.querySelectorAll('[data-slip-resize="1"], [data-slip-resize-y="1"]'),
       );
       const btns = Array.from(el.querySelectorAll("button, a")).filter(
-        (b) => !handles.includes(b) && b.getBoundingClientRect().width > 0
+        (b) => !handles.includes(b) && b.getBoundingClientRect().width > 0,
       );
       let overlaps = 0;
       for (const h of handles) {
@@ -65,16 +65,10 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     // Layer 2: Verification & Attribution metadata lives inside tabs, keeping Layer 1 pure
     await expect(drawer.getByText(/לשון הציטוט בשם משמואל/)).toBeHidden();
     await drawer.getByRole("tab", { name: "אימות" }).click();
-    await expect(
-      drawer.getByText(/לשון הציטוט בשם משמואל/)
-    ).toBeVisible();
-    await expect(
-      drawer.getByText(/דיוק מילולי: ”ויכלו מלשון התכללות“/)
-    ).toBeVisible();
+    await expect(drawer.getByText(/לשון הציטוט בשם משמואל/)).toBeVisible();
+    await expect(drawer.getByText(/דיוק מילולי: ”ויכלו מלשון התכללות“/)).toBeVisible();
     await expect(drawer.getByText("מקור ורישיון:")).toBeVisible();
-    await expect(
-      drawer.getByText(/אומת בהשוואה מילולית|אומת ע״י בודק עיוור/)
-    ).toBeVisible();
+    await expect(drawer.getByText(/אומת בהשוואה מילולית|אומת ע״י בודק עיוור/)).toBeVisible();
 
     const activeDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
 
@@ -110,19 +104,19 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(page).not.toHaveURL(/footnote=/);
   });
 
-  test("renders non-Sefaria Otzaria citation attribution and link", async ({
-    page,
-  }) => {
+  test("renders non-Sefaria Otzaria citation attribution and link", async ({ page }) => {
+    const extCits = extMaamar.citations ?? [];
     const otzariaIdx =
-      extMaamar.citations.findIndex(
+      extCits.findIndex(
         (c) =>
           c.source_provider === "otzaria" &&
           Boolean(c.source_url) &&
-          Boolean((c.source_license || "").trim() || (c.source_version_title || "").trim())
+          Boolean((c.source_license || "").trim() || (c.source_version_title || "").trim()),
       ) + 1;
     expect(otzariaIdx).toBeGreaterThan(0);
-    const otzariaCit = extMaamar.citations[otzariaIdx - 1];
-    const escapedRef = otzariaCit.display_ref_he.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const otzariaCit = assertDefined(extCits[otzariaIdx - 1], "otzariaCit");
+    const otzariaRef = assertDefined(otzariaCit.display_ref_he, "otzariaCit.display_ref_he");
+    const escapedRef = otzariaRef.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
     await page.goto(`/maamar/${EXT_PROVIDER_MAAMAR_ID}`);
     await waitForReaderReady(page, extMaamar.title.header_he);
@@ -132,9 +126,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
-    await expect(
-      drawer.getByRole("link", { name: "פתח את המקור ב-אוצריא" })
-    ).toBeVisible();
+    await expect(drawer.getByRole("link", { name: "פתח את המקור ב-אוצריא" })).toBeVisible();
     await drawer.getByRole("tab", { name: "אימות" }).click();
     await expect(drawer.getByText("אוצריא").first()).toBeVisible();
     await expect(drawer.getByText("מקור ורישיון:")).toBeVisible();
@@ -149,98 +141,96 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const hearot = page.getByRole("region", { name: "הערות ומראי מקומות" });
     await expect(hearot.getByText("טקסט אינו זמין").first()).toBeVisible();
 
+    const firstCits = firstMaamar.citations ?? [];
     const maharalIdx =
-      firstMaamar.citations.findIndex(
-        (c) => c.source_text_available === false && c.display_ref_he.includes('מהר"ל')
+      firstCits.findIndex(
+        (c) => c.source_text_available === false && Boolean(c.display_ref_he?.includes('מהר"ל')),
       ) + 1;
     expect(maharalIdx).toBeGreaterThan(0);
 
-    await hearot.getByRole("link", { name: new RegExp(`${maharalIdx}\\..*מהר"ל מפראג`) }).click();
-    await expect(page).toHaveURL(new RegExp(`footnote=${maharalIdx}`));
+    await hearot
+      .getByRole("link", { name: new RegExp(`${String(maharalIdx)}\\..*מהר"ל מפראג`) })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`footnote=${String(maharalIdx)}`));
 
     const drawer = page.getByRole("dialog", {
       name: /מקור חסר טקסט מלא: מהר"ל מפראג/,
     });
     await expect(drawer).toBeVisible({ timeout: 15_000 });
-    await expect(
-      drawer.getByText("טקסט המקור אינו זמין במהדורה דיגיטלית.")
-    ).toBeVisible();
+    await expect(drawer.getByText("טקסט המקור אינו זמין במהדורה דיגיטלית.")).toBeVisible();
     await drawer.getByRole("tab", { name: "חיפוש" }).click();
     await expect(drawer.getByText("מזהה לתיקון (Catalog ID):")).toBeVisible();
     await expect(drawer.getByText("מאגרים שנבדקו אוטומטית:")).toBeVisible();
-    await expect(
-      drawer.getByRole("link", { name: /חפש בספריא/ })
-    ).toBeVisible();
-    await expect(
-      drawer.getByRole("link", { name: /חפש בוויקיטקסט/ })
-    ).toBeVisible();
-    await expect(
-      drawer.getByRole("link", { name: /חפש בהיברובוקס/ })
-    ).toBeVisible();
+    await expect(drawer.getByRole("link", { name: /חפש בספריא/ })).toBeVisible();
+    await expect(drawer.getByRole("link", { name: /חפש בוויקיטקסט/ })).toBeVisible();
+    await expect(drawer.getByRole("link", { name: /חפש בהיברובוקס/ })).toBeVisible();
   });
 
   test("navigates multi-hop citation chains inside drawer and displays vague attribution notes", async ({
     page,
   }) => {
+    const richCits = richMaamar.citations ?? [];
     const childIdx =
-      richMaamar.citations.findIndex(
+      richCits.findIndex(
         (c) =>
-          Array.isArray(c.cited_via) &&
-          c.cited_via.some((v) =>
-            richMaamar.citations.some((p) => p.citation_id === v.citation_id)
-          )
+          (c.cited_via ?? []).some((v) =>
+            richCits.some((p) => p.citation_id === v.citation_id),
+          ),
       ) + 1;
     expect(childIdx).toBeGreaterThan(0);
-    const childCit = richMaamar.citations[childIdx - 1];
-    const viaEntry = childCit.cited_via.find((v) =>
-      richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+    const childCit = assertDefined(richCits[childIdx - 1], "childCit");
+    const childRefHe = assertDefined(childCit.display_ref_he, "childCit.display_ref_he");
+    const viaEntry = assertDefined(
+      (childCit.cited_via ?? []).find((v) =>
+        richCits.some((p) => p.citation_id === v.citation_id),
+      ),
+      "viaEntry",
     );
-    const parentIdx =
-      richMaamar.citations.findIndex((c) => c.citation_id === viaEntry.citation_id) + 1;
+    const viaDisplayHe = assertDefined(viaEntry.display_he, "viaEntry.display_he");
+    const parentIdx = richCits.findIndex((c) => c.citation_id === viaEntry.citation_id) + 1;
     expect(parentIdx).toBeGreaterThan(0);
-    const parentCit = richMaamar.citations[parentIdx - 1];
+    const parentCit = assertDefined(richCits[parentIdx - 1], "parentCit");
+    const parentRefHe = assertDefined(parentCit.display_ref_he, "parentCit.display_ref_he");
 
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${childIdx}`);
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${String(childIdx)}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
     const childDrawer = page.getByRole("dialog", {
-      name: new RegExp(`עיין בפנים: ${childCit.display_ref_he}`),
+      name: new RegExp(`עיין בפנים: ${childRefHe}`),
     });
     await expect(childDrawer).toBeVisible();
     await childDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(childDrawer.getByRole("tabpanel")).not.toContainText("מובא דרך:");
 
     // Click interactive header chainCrumb link -> jumps to intermediary citation footnote
-    await childDrawer
-      .getByRole("link", { name: `(${viaEntry.display_he})`, exact: true })
-      .click();
-    await expect(page).toHaveURL(new RegExp(`footnote=${parentIdx}`));
+    await childDrawer.getByRole("link", { name: `(${viaDisplayHe})`, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`footnote=${String(parentIdx)}`));
 
     const parentDrawer = page.getByRole("dialog", {
-      name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
+      name: new RegExp(`עיין בפנים: ${parentRefHe}`),
     });
     await expect(parentDrawer).toBeVisible();
     await parentDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(parentDrawer.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
     await expect(
-      parentDrawer.getByRole("link", { name: childCit.display_ref_he, exact: true })
+      parentDrawer.getByRole("link", { name: childRefHe, exact: true }),
     ).toBeVisible();
 
     // Vague attribution note on VAGUE_ATTR_MAAMAR_ID
+    const vagueCits = vagueMaamar.citations ?? [];
     const vagueIdx =
-      vagueMaamar.citations.findIndex((c) => Boolean((c.attribution_note_he || "").trim())) + 1;
+      vagueCits.findIndex((c) => Boolean((c.attribution_note_he || "").trim())) + 1;
     expect(vagueIdx).toBeGreaterThan(0);
-    const vagueCit = vagueMaamar.citations[vagueIdx - 1];
+    const vagueCit = assertDefined(vagueCits[vagueIdx - 1], "vagueCit");
+    const vagueAttrNote = assertDefined(vagueCit.attribution_note_he, "attribution_note_he");
 
-    await page.goto(`/maamar/${VAGUE_ATTR_MAAMAR_ID}?footnote=${vagueIdx}`);
+    await page.goto(`/maamar/${VAGUE_ATTR_MAAMAR_ID}?footnote=${String(vagueIdx)}`);
     await waitForReaderReady(page, vagueMaamar.title.header_he);
     const vagueDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(vagueDrawer).toBeVisible();
     await vagueDrawer.getByRole("tab", { name: "אימות" }).click();
     await expect(vagueDrawer.getByText("זיהוי המקור:")).toBeVisible();
-    await expect(
-      vagueDrawer.getByText(vagueCit.attribution_note_he)
-    ).toBeVisible();
+    await expect(vagueDrawer.getByText(vagueAttrNote)).toBeVisible();
   });
 
   test("filters Tier 1 Iyunim by stream, opens Audit & Tier 2 Ayen Od drawers without citation arrows, and supports side-by-side docking", async ({
@@ -253,7 +243,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       name: "עיונים והשוואות בספרי החסידות, המפרשים והלמדנות",
     });
     await expect(
-      iyunim.getByText("שלשלת המסירה (שורש ← אבני נזר ← שם משמואל)")
+      iyunim.getByText("שלשלת המסירה (שורש ← אבני נזר ← שם משמואל)"),
     ).toBeVisible();
 
     // Stream filtering
@@ -284,12 +274,8 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(auditDrawer).toBeVisible();
     await expect(page).toHaveURL(/audit=/);
-    await expect(
-      auditDrawer.getByRole("button", { name: "מראה מקום הבא" })
-    ).toBeHidden();
-    await expect(
-      auditDrawer.getByRole("button", { name: "מראה מקום קודם" })
-    ).toBeHidden();
+    await expect(auditDrawer.getByRole("button", { name: "מראה מקום הבא" })).toBeHidden();
+    await expect(auditDrawer.getByRole("button", { name: "מראה מקום קודם" })).toBeHidden();
     await expect(auditDrawer.getByText("ניקוד המשגיח העיוור:")).toBeVisible();
 
     const dockBtn = auditDrawer.getByRole("button", { name: "הצמד חלונית לצד הדף" });
@@ -317,15 +303,13 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     });
     await expect(parDrawer).toBeVisible();
     await expect(page).toHaveURL(/parallel=/);
-    await expect(
-      parDrawer.getByRole("button", { name: "מראה מקום הבא" })
-    ).toBeHidden();
+    await expect(parDrawer.getByRole("button", { name: "מראה מקום הבא" })).toBeHidden();
     await parDrawer.getByRole("button", { name: "סגור" }).click();
 
     // Open verified citation slip in אות ב׳
     const seg2VerifiedIdx =
-      richMaamar.citations.findIndex(
-        (c) => c.seg_index === 2 && c.source_text_available !== false
+      (richMaamar.citations ?? []).findIndex(
+        (c) => c.seg_index === 2 && c.source_text_available !== false,
       ) + 1;
     expect(seg2VerifiedIdx).toBeGreaterThan(0);
 
@@ -339,9 +323,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     // Internal cross-sefer navigation inside Iyunim
     await citDrawer.getByRole("button", { name: "סגור" }).click();
-    await iyunim
-      .getByRole("link", { name: "פתח מאמר זה בשם משמואל ←" })
-      .click();
+    await iyunim.getByRole("link", { name: "פתח מאמר זה בשם משמואל ←" }).click();
     await expect(page).toHaveURL(/\/maamar\/vayeshev-5681-01$/);
   });
 
@@ -357,21 +339,28 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     expect(mainText).not.toMatch(/לכלא פשע ולהתם חטאת1\d{3}/);
 
     // Per-anchor excerpt on extra_anchors (Bereshit Rabbah 44:21 -> ר' יודן / רב הונא)
-    const stripNk = (s) => String(s || "").replace(/[\u0591-\u05C7]/g, "");
+    const stripNk = (s: string | null | undefined): string =>
+      (s || "").replace(/[\u0591-\u05C7]/g, "");
+    const m5673Cits = m5673.citations ?? [];
     const br44Idx =
-      m5673.citations.findIndex(
+      m5673Cits.findIndex(
         (c) =>
           c.sefaria_ref === "Bereshit Rabbah 44:21" &&
-          Array.isArray(c.extra_anchors) &&
-          c.extra_anchors.some((ea) => ea.excerpt_he && stripNk(ea.excerpt_he).includes("רב הונא"))
+          (c.extra_anchors ?? []).some(
+            (ea) => Boolean(ea.excerpt_he) && stripNk(ea.excerpt_he).includes("רב הונא"),
+          ),
       ) + 1;
     // Optional fixture guard: vayeshev-5673-04 may omit this extra_anchor depending on corpus state.
     // eslint-disable-next-line playwright/no-conditional-in-test
     if (br44Idx > 0) {
-      const brCit = m5673.citations[br44Idx - 1];
+      const brCit = assertDefined(m5673Cits[br44Idx - 1], "brCit");
       const aIdx =
-        brCit.extra_anchors.findIndex((ea) => ea.excerpt_he && stripNk(ea.excerpt_he).includes("רב הונא")) + 1;
-      await page.goto(`/maamar/vayeshev-5673-04?footnote=${br44Idx}&anchor=${aIdx}`);
+        (brCit.extra_anchors ?? []).findIndex(
+          (ea) => Boolean(ea.excerpt_he) && stripNk(ea.excerpt_he).includes("רב הונא"),
+        ) + 1;
+      await page.goto(
+        `/maamar/vayeshev-5673-04?footnote=${String(br44Idx)}&anchor=${String(aIdx)}`,
+      );
       const brDrawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית רבה/ });
       // eslint-disable-next-line playwright/no-conditional-expect
       await expect(brDrawer).toBeVisible();
@@ -381,9 +370,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     // No bogus Textual Variant on Rashi Gen 37:14:1
     const rashiIdx =
-      m5673.citations.findIndex((c) => c.sefaria_ref === "Rashi on Genesis 37:14:1") + 1;
+      m5673Cits.findIndex((c) => c.sefaria_ref === "Rashi on Genesis 37:14:1") + 1;
     expect(rashiIdx).toBeGreaterThan(0);
-    await page.goto(`/maamar/vayeshev-5673-04?footnote=${rashiIdx}`);
+    await page.goto(`/maamar/vayeshev-5673-04?footnote=${String(rashiIdx)}`);
     const rashiDrawer = page.getByRole("dialog", { name: /עיין בפנים: רש["״]י/ });
     await expect(rashiDrawer).toBeVisible();
     await expect(rashiDrawer.getByText("הערת נוסח ודיוק:")).toBeHidden();
@@ -400,73 +389,116 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     // Inline author self-reference link (כבר ביארנו / כבר דברנו / במק"א):
     // All self-ref links open the summary popup/drawer consistently; assembled targets
     // show their title + summary and link to the relevant paragraph.
-    const allWithSelfRefs = flatToc.map((e) => loadMaamar(e.maamar_id)).filter((m) => (m.self_refs || []).length > 0);
-    const assembledSrMaamar = allWithSelfRefs.find((m) =>
-      (m.self_refs || []).some((sr) => sr.target_maamar_id && flatToc.some((e) => e.maamar_id === sr.target_maamar_id))
+    const allWithSelfRefs = flatToc
+      .map((e) => loadMaamar(e.maamar_id))
+      .filter((m) => (m.self_refs ?? []).length > 0);
+    const assembledSrMaamar = assertDefined(
+      allWithSelfRefs.find((m) =>
+        (m.self_refs ?? []).some(
+          (sr) =>
+            Boolean(sr.target_maamar_id) &&
+            flatToc.some((e) => e.maamar_id === sr.target_maamar_id),
+        ),
+      ),
+      "assembledSrMaamar",
     );
-    expect(assembledSrMaamar).toBeTruthy();
-    const srAssembled = assembledSrMaamar.self_refs.find(
-      (x) => x.target_maamar_id && flatToc.some((e) => e.maamar_id === x.target_maamar_id)
+    const srAssembled = assertDefined(
+      (assembledSrMaamar.self_refs ?? []).find(
+        (x) =>
+          Boolean(x.target_maamar_id) &&
+          flatToc.some((e) => e.maamar_id === x.target_maamar_id),
+      ),
+      "srAssembled",
     );
-    const targetDoc = loadMaamar(srAssembled.target_maamar_id);
+    const targetMaamarId = assertDefined(srAssembled.target_maamar_id, "target_maamar_id");
+    const targetDoc = loadMaamar(targetMaamarId);
+    const targetMavoSummary = assertDefined(targetDoc.mavo?.summary_he, "targetDoc.mavo.summary_he");
     await page.goto(`/maamar/${assembledSrMaamar.maamar_id}`);
     await waitForReaderReady(page, assembledSrMaamar.title.header_he);
-    const srAssembledLink = page.locator(`a.self-ref-link[data-selfref-id="${srAssembled.self_ref_id}"]`).first();
+    const srAssembledLink = page
+      .locator(`a.self-ref-link[data-selfref-id="${srAssembled.self_ref_id}"]`)
+      .first();
     await srAssembledLink.click();
     await expect(page).toHaveURL(
-      new RegExp(`/maamar/${assembledSrMaamar.maamar_id}(?:/\\d+)?\\?.*selfref=${srAssembled.self_ref_id}`)
+      new RegExp(
+        `/maamar/${assembledSrMaamar.maamar_id}(?:/\\d+)?\\?.*selfref=${srAssembled.self_ref_id}`,
+      ),
     );
     const srAssembledDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
     await expect(srAssembledDrawer).toBeVisible();
     await expect(srAssembledDrawer.getByText(targetDoc.title.header_he)).toBeVisible();
-    await expect(srAssembledDrawer.getByText(targetDoc.mavo.summary_he.slice(0, 40))).toBeVisible();
-    const targetSeg = srAssembled.target_seg_index || 1;
-    const paraLink = srAssembledDrawer.getByRole("link", { name: /עבור לפסקה הרלוונטית במאמר/ });
+    await expect(srAssembledDrawer.getByText(targetMavoSummary.slice(0, 40))).toBeVisible();
+    const targetSeg = srAssembled.target_seg_index ?? 1;
+    const paraLink = srAssembledDrawer.getByRole("link", {
+      name: /עבור לפסקה הרלוונטית במאמר/,
+    });
     await expect(paraLink).toBeVisible();
     await paraLink.click();
     await expect(page).toHaveURL(
-      new RegExp(`/maamar/${srAssembled.target_maamar_id}(?:/${targetSeg}\\b|\\?.*seg=${targetSeg}\\b)`)
+      new RegExp(
+        `/maamar/${targetMaamarId}(?:/${String(targetSeg)}\\b|\\?.*seg=${String(targetSeg)}\\b)`,
+      ),
     );
 
-    const unassembledSrMaamar = allWithSelfRefs.find((m) =>
-      (m.self_refs || []).some((sr) => !sr.target_maamar_id || !flatToc.some((e) => e.maamar_id === sr.target_maamar_id))
+    const unassembledSrMaamar = assertDefined(
+      allWithSelfRefs.find((m) =>
+        (m.self_refs ?? []).some(
+          (sr) =>
+            !sr.target_maamar_id || !flatToc.some((e) => e.maamar_id === sr.target_maamar_id),
+        ),
+      ),
+      "unassembledSrMaamar",
     );
-    expect(unassembledSrMaamar).toBeTruthy();
-    const srUnassembled = unassembledSrMaamar.self_refs.find(
-      (x) => !x.target_maamar_id || !flatToc.some((e) => e.maamar_id === x.target_maamar_id)
+    const srUnassembled = assertDefined(
+      (unassembledSrMaamar.self_refs ?? []).find(
+        (x) =>
+          !x.target_maamar_id || !flatToc.some((e) => e.maamar_id === x.target_maamar_id),
+      ),
+      "srUnassembled",
+    );
+    const unassembledExcerpt = assertDefined(
+      srUnassembled.target_excerpt_he,
+      "srUnassembled.target_excerpt_he",
     );
     await page.goto(`/maamar/${unassembledSrMaamar.maamar_id}`);
     await waitForReaderReady(page, unassembledSrMaamar.title.header_he);
-    const srUnassembledLink = page.locator(`a.self-ref-link[data-selfref-id="${srUnassembled.self_ref_id}"]`).first();
+    const srUnassembledLink = page
+      .locator(`a.self-ref-link[data-selfref-id="${srUnassembled.self_ref_id}"]`)
+      .first();
     await srUnassembledLink.click();
     const srUnassembledDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
     await expect(srUnassembledDrawer).toBeVisible();
-    await expect(srUnassembledDrawer.getByText(srUnassembled.target_excerpt_he.trim().slice(0, 36))).toBeVisible();
+    await expect(
+      srUnassembledDrawer.getByText(unassembledExcerpt.trim().slice(0, 36)),
+    ).toBeVisible();
   });
 
   test("highlights quoted phrase in longer citations and composes quote + diyuk marks without breaking text", async ({
     page,
   }) => {
-    const stripNk = (s) =>
-      String(s || "")
+    const stripNk = (s: string | null | undefined): string =>
+      (s || "")
         .replace(/[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C7]/g, "")
         .replace(/\u05BE/g, " ");
 
     // Longer citation without diyuk: vayeshev-5680-01 footnote=3 (Bereshit Rabbah 84:18)
-    const brCitIdx = richMaamar.citations.findIndex(
-      (c) => c.citation_id === "cit-vayeshev-5680-01-s02-02"
+    const richCits = richMaamar.citations ?? [];
+    const brCitIdx = richCits.findIndex(
+      (c) => c.citation_id === "cit-vayeshev-5680-01-s02-02",
     );
     expect(brCitIdx).toBeGreaterThanOrEqual(0);
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${brCitIdx + 1}`);
+    const brExcerpt = assertDefined(
+      richCits[brCitIdx]?.canonical_excerpt_he,
+      "richCits[brCitIdx].canonical_excerpt_he",
+    );
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${String(brCitIdx + 1)}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
     const richDrawer = page.getByRole("dialog", {
       name: /עיין בפנים: בראשית רבה פ״ד:י״ח/,
     });
     await expect(richDrawer).toBeVisible({ timeout: 15_000 });
-    await expect(
-      richDrawer.getByText(richMaamar.citations[brCitIdx].canonical_excerpt_he)
-    ).toBeVisible();
+    await expect(richDrawer.getByText(brExcerpt)).toBeVisible();
 
     const quoteMarks = richDrawer.locator("mark");
     await expect(quoteMarks).toHaveCount(1);
@@ -484,9 +516,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       name: /עיין בפנים: סידור אשכנז ז׳/,
     });
     await expect(alDrawer).toBeVisible({ timeout: 15_000 });
-    await expect(
-      alDrawer.getByText(c5673.citations[0].canonical_excerpt_he)
-    ).toBeVisible();
+    const alExcerpt = assertDefined(
+      c5673.citations?.[0]?.canonical_excerpt_he,
+      "c5673.citations[0].canonical_excerpt_he",
+    );
+    await expect(alDrawer.getByText(alExcerpt)).toBeVisible();
 
     const composedMarks = alDrawer.locator("mark");
     expect(await composedMarks.count()).toBeGreaterThanOrEqual(2);
@@ -505,9 +539,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       name: /עיין בפנים: רש["״]י על בראשית ל״ז:י״ד:א׳/,
     });
     await expect(rashiDrawer).toBeVisible({ timeout: 15_000 });
-    await expect(
-      rashiDrawer.getByText(v5673.citations[1].canonical_excerpt_he)
-    ).toBeVisible();
+    const rashiExcerpt = assertDefined(
+      v5673.citations?.[1]?.canonical_excerpt_he,
+      "v5673.citations[1].canonical_excerpt_he",
+    );
+    await expect(rashiDrawer.getByText(rashiExcerpt)).toBeVisible();
 
     const rashiMarks = rashiDrawer.locator("mark");
     expect(await rashiMarks.count()).toBeGreaterThanOrEqual(2);
@@ -520,9 +556,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     // Semantic paraphrase precomputed via 1-wave flash pass: Yerushalmi Megillah 1:5:4
     const ch5672 = loadMaamar("chanukah-5672-04");
     const yerIdx =
-      ch5672.citations.findIndex((c) => c.citation_id === "cit-chanukah-5672-04-s02-16") + 1;
+      (ch5672.citations ?? []).findIndex(
+        (c) => c.citation_id === "cit-chanukah-5672-04-s02-16",
+      ) + 1;
     expect(yerIdx).toBeGreaterThan(0);
-    await page.goto(`/maamar/chanukah-5672-04?footnote=${yerIdx}`);
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${String(yerIdx)}`);
     await waitForReaderReady(page, ch5672.title.header_he);
 
     const yerDrawer = page.getByRole("dialog", {
@@ -539,11 +577,12 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     page,
   }) => {
     const ch5672 = loadMaamar("chanukah-5672-04");
+    const ch5672Cits = ch5672.citations ?? [];
     const colIdx =
-      ch5672.citations.findIndex((c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006") + 1;
+      ch5672Cits.findIndex((c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006") + 1;
     expect(colIdx).toBeGreaterThan(0);
 
-    await page.goto(`/maamar/chanukah-5672-04?footnote=${colIdx}`);
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${String(colIdx)}`);
     await waitForReaderReady(page, ch5672.title.header_he);
 
     const drawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
@@ -559,7 +598,11 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await page.keyboard.press("l");
     const enDialog = page.getByRole("dialog");
     await expect(enDialog.getByRole("tab", { name: /Witnesses \(\d+\)/ })).toBeVisible();
-    const heRefEl = enDialog.getByText(ch5672.citations[colIdx - 1].collective_witnesses[0].display_ref_he).first();
+    const witnessRefHe = assertDefined(
+      ch5672Cits[colIdx - 1]?.collective_witnesses?.[0]?.display_ref_he,
+      "witness.display_ref_he",
+    );
+    const heRefEl = enDialog.getByText(witnessRefHe).first();
     await expect(heRefEl).toHaveAttribute("dir", "rtl");
 
     // Switch back to Hebrew and test In Shem MiShmuel cross-year motif link -> chanukah-5673-04
@@ -591,11 +634,21 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const enSlip = page.getByRole("dialog");
     const enPrevSvg = enSlip.getByRole("button", { name: "Previous Citation" }).locator("svg");
     const enNextSvg = enSlip.getByRole("button", { name: "Next Citation" }).locator("svg");
-    await expect.poll(() => enPrevSvg.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
-    await expect.poll(() => enNextSvg.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
-    const enPrevBox = await enSlip.getByRole("button", { name: "Previous Citation" }).boundingBox();
-    const enNextBox = await enSlip.getByRole("button", { name: "Next Citation" }).boundingBox();
-    expect(enPrevBox && enNextBox && enPrevBox.x < enNextBox.x).toBe(true);
+    await expect
+      .poll(() => enPrevSvg.evaluate((el) => getComputedStyle(el).transform))
+      .toBe("none");
+    await expect
+      .poll(() => enNextSvg.evaluate((el) => getComputedStyle(el).transform))
+      .toBe("none");
+    const enPrevBox = assertDefined(
+      await enSlip.getByRole("button", { name: "Previous Citation" }).boundingBox(),
+      "enPrevBox",
+    );
+    const enNextBox = assertDefined(
+      await enSlip.getByRole("button", { name: "Next Citation" }).boundingBox(),
+      "enNextBox",
+    );
+    expect(enPrevBox.x < enNextBox.x).toBe(true);
 
     // Switch back to Hebrew
     await page.keyboard.press("l");
@@ -603,63 +656,74 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     // 2. Highlight entire source span across nested/split .cit-phrase slices
     await page.goto(`/maamar/${RICH_MAAMAR_ID}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
-    const multiSliceInfo = await page.evaluate(() => {
-      const counts = new Map();
-      for (const el of document.querySelectorAll(".cit-phrase")) {
-        const ids = (el.getAttribute("data-cit-ids") || "").split(" ").filter(Boolean);
-        for (const id of ids) {
-          counts.set(id, (counts.get(id) || 0) + 1);
+    const multiSliceInfo = assertDefined(
+      await page.evaluate(() => {
+        const counts = new Map<string, number>();
+        for (const el of document.querySelectorAll(".cit-phrase")) {
+          const ids = (el.getAttribute("data-cit-ids") || "").split(" ").filter(Boolean);
+          for (const id of ids) {
+            counts.set(id, (counts.get(id) ?? 0) + 1);
+          }
         }
-      }
-      for (const [id, count] of counts.entries()) {
-        if (count >= 2) return { id, count };
-      }
-      return null;
-    });
-    expect(multiSliceInfo).not.toBeNull();
+        for (const [id, count] of counts.entries()) {
+          if (count >= 2) return { id, count };
+        }
+        return null;
+      }),
+      "multiSliceInfo",
+    );
     const targetCitId = multiSliceInfo.id;
     const firstSlice = page.locator(`.cit-phrase[data-cit-ids~="${targetCitId}"]`).first();
     await firstSlice.scrollIntoViewIfNeeded();
     await firstSlice.click();
     await expect(page.getByRole("dialog", { name: /עיין בפנים:/ })).toBeVisible();
     await expect(
-      page.locator(`.cit-phrase[data-cit-ids~="${targetCitId}"].cit-active`)
+      page.locator(`.cit-phrase[data-cit-ids~="${targetCitId}"].cit-active`),
     ).toHaveCount(multiSliceInfo.count);
 
     // 3. Nested footnotes stack ABOVE previous one to preserve context
+    const richCits = richMaamar.citations ?? [];
     const childIdx =
-      richMaamar.citations.findIndex(
+      richCits.findIndex(
         (c) =>
-          Array.isArray(c.cited_via) &&
-          c.cited_via.some((v) =>
-            richMaamar.citations.some((p) => p.citation_id === v.citation_id)
-          )
+          (c.cited_via ?? []).some((v) =>
+            richCits.some((p) => p.citation_id === v.citation_id),
+          ),
       ) + 1;
     expect(childIdx).toBeGreaterThan(0);
-    const childCit = richMaamar.citations[childIdx - 1];
-    const viaEntry = childCit.cited_via.find((v) =>
-      richMaamar.citations.some((p) => p.citation_id === v.citation_id)
+    const childCit = assertDefined(richCits[childIdx - 1], "childCit");
+    const childRefHe = assertDefined(childCit.display_ref_he, "childCit.display_ref_he");
+    const viaEntry = assertDefined(
+      (childCit.cited_via ?? []).find((v) =>
+        richCits.some((p) => p.citation_id === v.citation_id),
+      ),
+      "viaEntry",
     );
-    const parentCit = richMaamar.citations.find((c) => c.citation_id === viaEntry.citation_id);
+    const viaDisplayHe = assertDefined(viaEntry.display_he, "viaEntry.display_he");
+    const parentCit = assertDefined(
+      richCits.find((c) => c.citation_id === viaEntry.citation_id),
+      "parentCit",
+    );
+    const parentRefHe = assertDefined(parentCit.display_ref_he, "parentCit.display_ref_he");
 
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${childIdx}`);
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${String(childIdx)}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
     const childSlip = page.getByRole("dialog", {
-      name: new RegExp(`עיין בפנים: ${childCit.display_ref_he}`),
+      name: new RegExp(`עיין בפנים: ${childRefHe}`),
     });
     await expect(childSlip).toBeVisible();
     await childSlip.getByRole("tab", { name: "אימות" }).click();
     await expect(childSlip.getByRole("tabpanel")).not.toContainText("מובא דרך:");
-    await childSlip.getByRole("link", { name: `(${viaEntry.display_he})`, exact: true }).click();
+    await childSlip.getByRole("link", { name: `(${viaDisplayHe})`, exact: true }).click();
 
     const parentSlip = page.getByRole("dialog", {
-      name: new RegExp(`עיין בפנים: ${parentCit.display_ref_he}`),
+      name: new RegExp(`עיין בפנים: ${parentRefHe}`),
     });
     await expect(parentSlip).toBeVisible();
     await expect(childSlip).toBeVisible();
-    const parentBox = await parentSlip.boundingBox();
-    const childBox = await childSlip.boundingBox();
-    expect(parentBox && childBox && parentBox.y < childBox.y).toBe(true);
+    const parentBox = assertDefined(await parentSlip.boundingBox(), "parentBox");
+    const childBox = assertDefined(await childSlip.boundingBox(), "childBox");
+    expect(parentBox.y < childBox.y).toBe(true);
 
     // Escape pops the top nested slip back to the previous context slip first
     await page.keyboard.press("Escape");
@@ -669,8 +733,10 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     // 4. In Sefer results show an expandable snippet of the relevant part
     const ch5672 = loadMaamar("chanukah-5672-04");
     const colIdx =
-      ch5672.citations.findIndex((c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006") + 1;
-    await page.goto(`/maamar/chanukah-5672-04?footnote=${colIdx}`);
+      (ch5672.citations ?? []).findIndex(
+        (c) => c.citation_id === "cit-vag-chanukah-5672-04-02-006",
+      ) + 1;
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${String(colIdx)}`);
     await waitForReaderReady(page, ch5672.title.header_he);
     const colSlip = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(colSlip).toBeVisible();
@@ -686,28 +752,26 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     page,
   }) => {
     const miketz = loadMaamar("miketz-5675-01");
-    const innerIdx = miketz.citations.findIndex(
-      (c) => Array.isArray(c.cited_via) && c.cited_via.length > 0,
-    );
+    const miketzCits = miketz.citations ?? [];
+    const innerIdx = miketzCits.findIndex((c) => (c.cited_via ?? []).length > 0);
     expect(innerIdx).toBeGreaterThanOrEqual(0);
-    const innerCit = miketz.citations[innerIdx];
-    const viaEntry = innerCit.cited_via[0];
-    const outerIdx = miketz.citations.findIndex(
-      (c) => c.citation_id === viaEntry.citation_id,
-    );
+    const innerCit = assertDefined(miketzCits[innerIdx], "innerCit");
+    const innerRefHe = assertDefined(innerCit.display_ref_he, "innerCit.display_ref_he");
+    const viaEntry = assertDefined(innerCit.cited_via?.[0], "viaEntry");
+    const viaDisplayHe = assertDefined(viaEntry.display_he, "viaEntry.display_he");
+    const outerIdx = miketzCits.findIndex((c) => c.citation_id === viaEntry.citation_id);
     expect(outerIdx).toBeGreaterThanOrEqual(0);
-    const outerCit = miketz.citations[outerIdx];
+    const outerCit = assertDefined(miketzCits[outerIdx], "outerCit");
     const innerFn = innerIdx + 1;
     const outerFn = outerIdx + 1;
-    const unrelatedIdx = miketz.citations.findIndex(
+    const unrelatedIdx = miketzCits.findIndex(
       (c) =>
-        c.citation_id !== innerCit.citation_id &&
-        c.citation_id !== outerCit.citation_id,
+        c.citation_id !== innerCit.citation_id && c.citation_id !== outerCit.citation_id,
     );
     expect(unrelatedIdx).toBeGreaterThanOrEqual(0);
     const unrelatedFn = unrelatedIdx + 1;
 
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(innerFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
 
     // Inner source opens alone
@@ -715,18 +779,15 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(1);
 
     // Click outer source link inside the inner source's card header
-    const outerLink = dialogs
-      .first()
-      .locator("a", { hasText: viaEntry.display_he })
-      .first();
+    const outerLink = dialogs.first().locator("a", { hasText: viaDisplayHe }).first();
     await expect(outerLink).toBeVisible();
     await outerLink.click();
 
     // Now both cards are stacked (outer above inner)
     await expect(dialogs).toHaveCount(2);
-    const topBox = await dialogs.nth(0).boundingBox();
-    const ctxBox = await dialogs.nth(1).boundingBox();
-    expect(topBox && ctxBox && topBox.y < ctxBox.y).toBe(true);
+    const topBox = assertDefined(await dialogs.nth(0).boundingBox(), "topBox");
+    const ctxBox = assertDefined(await dialogs.nth(1).boundingBox(), "ctxBox");
+    expect(topBox.y < ctxBox.y).toBe(true);
 
     // Close both using Escape (pops top card first, then closes remaining card)
     await page.keyboard.press("Escape");
@@ -735,24 +796,18 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
 
     // Reopening the outer source directly MUST open only 1 popup (never resurrecting the old inner card)
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${outerFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(outerFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
     // Parent opened directly must still show its child citations inline
     await expect(dialogs.first()).toContainText("מביא:");
-    await expect(
-      dialogs.first().locator("a", { hasText: innerCit.display_ref_he }).first(),
-    ).toBeVisible();
+    await expect(dialogs.first().locator("a", { hasText: innerRefHe }).first()).toBeVisible();
 
     // Same regression check via outside-click close after stacking
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(innerFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
-    await dialogs
-      .first()
-      .locator("a", { hasText: viaEntry.display_he })
-      .first()
-      .click();
+    await dialogs.first().locator("a", { hasText: viaDisplayHe }).first().click();
     await expect(dialogs).toHaveCount(2);
 
     // Click outside on the maamar heading to close both at once
@@ -760,26 +815,20 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
 
     // Re-click the outer source directly in the text -> MUST open only 1 popup
-    const outerSup = page
-      .locator(`.cit-sup[data-cit-id="${outerCit.citation_id}"]`)
-      .first();
+    const outerSup = page.locator(`.cit-sup[data-cit-id="${outerCit.citation_id}"]`).first();
     await outerSup.scrollIntoViewIfNeeded();
     await outerSup.click();
     await expect(dialogs).toHaveCount(1);
 
     // Switch directly from stacked pair to an unrelated citation -> stack resets
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${innerFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(innerFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
-    await dialogs
-      .first()
-      .locator("a", { hasText: viaEntry.display_he })
-      .first()
-      .click();
+    await dialogs.first().locator("a", { hasText: viaDisplayHe }).first().click();
     await expect(dialogs).toHaveCount(2);
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${unrelatedFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(unrelatedFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
-    await page.goto(`/maamar/miketz-5675-01/2?footnote=${outerFn}`);
+    await page.goto(`/maamar/miketz-5675-01/2?footnote=${String(outerFn)}`);
     await waitForReaderReady(page, miketz.title.header_he);
     await expect(dialogs).toHaveCount(1);
 
@@ -788,13 +837,17 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(dialogs).toHaveCount(0);
     await page.keyboard.press("l"); // EN mode
     const outerPhrase = page
-      .locator(`.cit-phrase[data-cit-ids~="${outerCit.citation_id}"], .cit-phrase[data-cit-ids~="${innerCit.citation_id}"]`)
+      .locator(
+        `.cit-phrase[data-cit-ids~="${outerCit.citation_id}"], .cit-phrase[data-cit-ids~="${innerCit.citation_id}"]`,
+      )
       .first();
     await outerPhrase.scrollIntoViewIfNeeded();
     await outerPhrase.click();
     await expect(dialogs).toHaveCount(1);
     const activeSlip = dialogs.first();
-    await expect(activeSlip.getByRole("button", { name: /Previous overlap|Next overlap/i })).toHaveCount(0);
+    await expect(
+      activeSlip.getByRole("button", { name: /Previous overlap|Next overlap/i }),
+    ).toHaveCount(0);
     await expect(activeSlip).toContainText(/Cited via:|Cites:/);
     // Verification tab must NOT show "Cited via:"
     await activeSlip.getByRole("tab", { name: "Verification" }).click();

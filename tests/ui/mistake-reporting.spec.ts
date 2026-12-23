@@ -1,12 +1,13 @@
-import {
-  test,
-  expect,
-  waitForReaderReady,
-  selectSubstringInLocator,
-} from "./fixtures.js";
-import { FIRST_MAAMAR_ID, loadMaamar } from "./corpus.js";
 import fs from "node:fs";
 import path from "node:path";
+import type { MistakesExport } from "../../web/mistake-store.ts";
+import { FIRST_MAAMAR_ID, loadMaamar } from "./corpus.ts";
+import {
+  expect,
+  selectSubstringInLocator,
+  test,
+  waitForReaderReady,
+} from "./fixtures.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 
@@ -31,15 +32,14 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await expect(modal).toBeVisible();
 
     await modal.getByText("פיסוק / חלוקה", { exact: true }).click();
-    await expect(
-      modal.getByRole("radio", { name: "פיסוק / חלוקה" })
-    ).toBeChecked();
+    await expect(modal.getByRole("radio", { name: "פיסוק / חלוקה" })).toBeChecked();
     await modal.getByRole("button", { name: "שמור לרשימה" }).click();
 
     await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 1)");
-    await expect(
-      modal.getByRole("tab", { name: "רשימת שגיאות (1)" })
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(modal.getByRole("tab", { name: "רשימת שגיאות (1)" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     await expect(openMistakesBtn).toContainText("1");
 
     // Close modal, reload, and verify persistence
@@ -53,14 +53,16 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     // Open queue, edit item to add context, then delete it
     await openMistakesBtn.click();
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByRole("tab", { name: "רשימת שגיאות (1)" })
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(modal.getByRole("tab", { name: "רשימת שגיאות (1)" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
     await modal.getByRole("button", { name: "ערוך" }).click();
-    await expect(
-      modal.getByRole("tab", { name: "עריכת דיווח" })
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(modal.getByRole("tab", { name: "עריכת דיווח" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
     await modal
       .getByLabel("הסבר / הקשר נוסף (אופציונלי)")
@@ -96,18 +98,12 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await selToolbar.getByRole("button", { name: /דווח שגיאה/ }).click();
 
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
-    ).toHaveValue(snippet);
+    await expect(modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")).toHaveValue(snippet);
 
     // Switch UI language to English while modal is open and verify draft preservation
     await page.keyboard.press("l");
-    await expect(
-      modal.getByLabel("Quoted / Selected Text (optional)")
-    ).toHaveValue(snippet);
-    await modal
-      .getByLabel("Optional Context")
-      .fill("Check nikud on סומא");
+    await expect(modal.getByLabel("Quoted / Selected Text (optional)")).toHaveValue(snippet);
+    await modal.getByLabel("Optional Context").fill("Check nikud on סומא");
     await modal.getByRole("button", { name: "Save to Collection" }).click();
     await expect(page.getByRole("status")).toContainText("Mistake saved (1 total)");
 
@@ -124,9 +120,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await tooltip.getByRole("button", { name: /דווח על שגיאה/ }).click();
 
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByRole("radio", { name: "ראשי תיבות" })
-    ).toBeChecked();
+    await expect(modal.getByRole("radio", { name: "ראשי תיבות" })).toBeChecked();
     await modal.getByRole("button", { name: "שמור לרשימה" }).click();
     await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 2)");
     await modal.getByRole("button", { name: "סגור" }).click();
@@ -138,16 +132,11 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await drawer.getByRole("button", { name: /דווח על שגיאה/ }).click();
 
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByRole("radio", { name: "מראה מקום / ציטוט" })
-    ).toBeChecked();
-    await modal
-      .getByLabel("הסבר / הקשר נוסף (אופציונלי)")
-      .fill("ציטוט לא מדויק");
+    await expect(modal.getByRole("radio", { name: "מראה מקום / ציטוט" })).toBeChecked();
+    await modal.getByLabel("הסבר / הקשר נוסף (אופציונלי)").fill("ציטוט לא מדויק");
     await modal.getByRole("button", { name: "שמור לרשימה" }).click();
     await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 3)");
 
-    // Close drawer behind modal (Escape or close button)
     // Filter by category in queue
     await modal.getByRole("button", { name: "ניקוד (1)" }).click();
     await expect(modal.getByText("Check nikud on סומא")).toBeVisible();
@@ -159,7 +148,9 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await modal.getByRole("button", { name: /העתק לפרומפט \(3\)/ }).click();
     await expect(page.getByRole("status")).toContainText("הועתקו 3 דיווחים");
     const promptText = await page.evaluate(() => navigator.clipboard.readText());
-    expect(promptText).toContain("Please fix the following reported mistakes in Shem MiShmuel (3 items):");
+    expect(promptText).toContain(
+      "Please fix the following reported mistakes in Shem MiShmuel (3 items):",
+    );
     expect(promptText).toContain("**[citation]**");
     expect(promptText).toContain("**[rashei_tevos]**");
     expect(promptText).toContain("**[nikud]**");
@@ -172,7 +163,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     const download = await downloadPromise;
     const exportPath = path.join(testInfo.outputDir, "mistakes-export.json");
     await download.saveAs(exportPath);
-    const exported = JSON.parse(fs.readFileSync(exportPath, "utf-8"));
+    const exported = JSON.parse(fs.readFileSync(exportPath, "utf-8")) as MistakesExport;
     expect(exported.version).toBe(1);
     expect(exported.count).toBe(3);
 
@@ -190,9 +181,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     // Import into clean browser context + test invalid JSON error
     const cleanContext = await browser.newContext();
     const cleanPage = await cleanContext.newPage();
-    await cleanPage.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) =>
-      r.abort()
-    );
+    await cleanPage.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
     await cleanPage.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(cleanPage, firstMaamar.title.header_he);
 
@@ -206,9 +195,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
 
     await cleanModal.getByLabel("ייבוא JSON").setInputFiles(exportPath);
     await expect(cleanPage.getByRole("status")).toContainText("יובאו 3 דיווחים");
-    await expect(
-      cleanModal.getByRole("tab", { name: "רשימת שגיאות (3)" })
-    ).toBeVisible();
+    await expect(cleanModal.getByRole("tab", { name: "רשימת שגיאות (3)" })).toBeVisible();
 
     const badPath = path.join(testInfo.outputDir, "bad-mistakes.json");
     fs.writeFileSync(badPath, "{invalid-json", "utf-8");
@@ -245,12 +232,11 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await openMistakesBtn.click();
 
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByRole("tab", { name: "דיווח חדש" })
-    ).toHaveAttribute("aria-selected", "true");
-    await expect(
-      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
-    ).toHaveValue(phrase1);
+    await expect(modal.getByRole("tab", { name: "דיווח חדש" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")).toHaveValue(phrase1);
     await expect(modal.getByText(/offset \d+–\d+/)).toBeVisible();
     await expect(modal.getByText(/raw \d+–\d+/)).toBeVisible();
     await modal.getByRole("button", { name: "שמור לרשימה" }).click();
@@ -268,9 +254,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await seg2.getByRole("button", { name: /דווח שגיאה בקטע/ }).click();
 
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
-    ).toHaveValue(phrase2);
+    await expect(modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")).toHaveValue(phrase2);
     await expect(modal.getByText(/raw \d+–\d+/)).toBeVisible();
     await modal.getByRole("button", { name: "סגור" }).click();
 
@@ -278,9 +262,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await selectSubstringInLocator(page, seg2.locator("p").first(), phrase1);
     await page.keyboard.press("r");
     await expect(modal).toBeVisible();
-    await expect(
-      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
-    ).toHaveValue(phrase1);
+    await expect(modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")).toHaveValue(phrase1);
     await expect(modal.getByText(/offset \d+–\d+/)).toBeVisible();
   });
 });

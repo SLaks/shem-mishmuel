@@ -1,17 +1,44 @@
+import type { Locator, Page } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
+
+declare global {
+  interface Window {
+    __xss?: number;
+    __printCount?: number;
+    __makorSelAnchor?: {
+      startNode: Node;
+      endNode: Node;
+      startOffset: number;
+      endOffset: number;
+      selectedText: string;
+    };
+  }
+}
+
+export interface SelectionRect {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+}
 
 export const HAS_NIKUD_RE = /[\u0591-\u05C7]/;
 
+export function assertDefined<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 export const test = base.extend({
   page: async ({ page }, use) => {
-    const pageErrors = [];
-    page.on("pageerror", (err) => {
-      pageErrors.push(err?.message || String(err));
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err: Error) => {
+      pageErrors.push(err.message || String(err));
     });
 
-    await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) =>
-      route.abort()
-    );
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
 
     await use(page);
     expect(pageErrors, "Expected zero uncaught page errors").toEqual([]);
@@ -20,7 +47,10 @@ export const test = base.extend({
 
 export { expect };
 
-export async function waitForReaderReady(page, expectedTitlePart) {
+export async function waitForReaderReady(
+  page: Page,
+  expectedTitlePart?: string,
+): Promise<Locator> {
   const heading = page
     .getByRole("main")
     .getByRole("article")
@@ -32,31 +62,39 @@ export async function waitForReaderReady(page, expectedTitlePart) {
   return heading;
 }
 
-export async function selectSubstringInLocator(page, locator, substring) {
+export async function selectSubstringInLocator(
+  _page: Page,
+  locator: Locator,
+  substring: string,
+): Promise<SelectionRect> {
   await locator.scrollIntoViewIfNeeded();
-  const rect = await locator.evaluate((el, text) => {
+  const rect = await locator.evaluate((el: Element, text: string): SelectionRect | null => {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const idx = node.nodeValue.indexOf(text);
+    let current = walker.nextNode();
+    while (current !== null) {
+      const textVal = current.nodeValue ?? "";
+      const idx = textVal.indexOf(text);
       if (idx >= 0) {
         const range = document.createRange();
-        range.setStart(node, idx);
-        range.setEnd(node, idx + text.length);
+        range.setStart(current, idx);
+        range.setEnd(current, idx + text.length);
         const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
         const r = range.getBoundingClientRect();
-        const evtOpts = {
+        const evtOpts: MouseEventInit = {
           bubbles: true,
           cancelable: true,
           clientX: r.left + r.width / 2,
           clientY: r.top + r.height / 2,
         };
-        const targetEl = node.parentElement || el;
+        const targetEl = current.parentElement ?? el;
         targetEl.dispatchEvent(new MouseEvent("mouseup", evtOpts));
         return { left: r.left, top: r.top, width: r.width, height: r.height };
       }
+      current = walker.nextNode();
     }
     return null;
   }, substring);
@@ -67,7 +105,11 @@ export async function selectSubstringInLocator(page, locator, substring) {
   return rect;
 }
 
-export async function swipeDownFromLocator(page, locator, distancePx = 220) {
+export async function swipeDownFromLocator(
+  page: Page,
+  locator: Locator,
+  distancePx = 220,
+): Promise<void> {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) {

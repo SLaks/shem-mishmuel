@@ -19,17 +19,17 @@ npm run dev
 
 Then open **http://localhost:5173** in your browser. To build and preview the production static bundle locally, run `npm run build` followed by `npm run preview`.
 
-To run the framework-agnostic Playwright live-UI test suite (`68+` tests in `tests/ui/` driving the live Vite app via accessible roles, labels, visible text, URLs, and touch swipes):
+To run the framework-agnostic Playwright live-UI test suite (`68` strict TypeScript tests in `tests/ui/*.spec.ts` driving the live Vite app via accessible roles, labels, visible text, URLs, and touch swipes):
 
 ```powershell
 npx playwright install chromium   # one-time browser install
 npm test                          # headless Chromium suite (or npm run test:ui / npm run test:headed)
 ```
 
-The zero-DOM module unit tests in `tests/js/` are strict TypeScript executed directly by Node's native type stripping (Node `>= 22.18`; `.node-version` pins `24`). Type-check, lint (ESLint + `typescript-eslint` `strictTypeChecked`), and run them with:
+All browser modules (`web/`), the offline Service Worker (`web/sw/sw.ts`), design prototypes (`web/demos/`), unit/contract tests (`tests/js/`), Playwright E2E specs (`tests/ui/`), and root tool configs (`vite.config.ts`, `eslint.config.ts`, `playwright.config.ts`) are 100% strict TypeScript with **zero JavaScript files** anywhere in the repository, executed directly under Node's native type stripping (Node `>= 22.18`; `.node-version` pins `24`). Enforce the Zero-JS policy, type-check all 4 `tsconfig*.json` projects, lint (ESLint + `typescript-eslint` `strictTypeChecked`), and run the unit tests with:
 
 ```powershell
-npm run check                     # = npm run typecheck && npm run lint && npm run test:unit
+npm run check                     # = npm run check:no-js && npm run typecheck && npm run lint && npm run test:unit
 ```
 
 ### 2. Validate Schemas & Domain Invariants
@@ -42,9 +42,9 @@ Validates all 18 Draft 2020-12 JSON Schemas (including `schema/unresolved-source
 
 ### 3. Static Deployment (GitHub Pages)
 
-The interactive web edition is a pure static Vite application with **no runtime backend**. On every push to `main` (and manual dispatch, with all CI checks also running on pull requests), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs unified Python quality/tests, JS checks, sharded Playwright E2E tests, and `npm run build` (`vite build`), bundling `web/` modules/styles and all `data/` JSON shards (via lazy `import()`) into content-hashed chunks alongside `public/` static assets (`CNAME` for `shem-mishmuel.slaks.net`, `.nojekyll`, icons, fonts, manifest, and service worker) and the `404.html` SPA fallback, then deploys `dist/` via a separate `deploy` job on GitHub Pages.
+The interactive web edition is a pure static Vite application with **no runtime backend**. On every push to `dev` (and manual dispatch, with all CI checks also running on pull requests), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs unified Python quality/tests, Zero-JS + strict TypeScript checks, sharded Playwright E2E tests, and `npm run build` (`vite build`), bundling `web/` modules/styles and all `data/` JSON shards (via lazy `import()`) into content-hashed chunks alongside `public/` static assets (`CNAME` for `shem-mishmuel.slaks.net`, `.nojekyll`, icons, fonts, manifest), compiled `/sw.js` (`web/sw/sw.ts`), and the `404.html` SPA fallback, then deploys `dist/` via a separate `deploy` job on GitHub Pages.
 
-The static web app uses root-absolute `/` asset paths, pairs a `web/router.js` client router powered by the native Navigation API (`window.navigation`) and `URLPattern` (with History API fallback) with a GitHub Pages `404.html` SPA fallback so path-based deep links (`/maamar/...`, `/topics/...`, `/sources/...`, `/themes/...`) and full reading/drawer/filter state survive page refreshes, includes vector SVG/ICO favicons and PWA icons (`public/favicon.svg`, `public/favicon.ico`, `public/site.webmanifest`, `public/icons/`), adapts the browser `theme-color` dynamically between warm parchment (`#f6f1e7`) and dark mode (`#1b1916`), persists display preferences in `localStorage`, and provides mobile-friendly navigation and tap popovers for *rashei tevos*.
+The static web app uses root-absolute `/` asset paths, pairs a `web/router.ts` client router powered by the native Navigation API (`window.navigation`) and `URLPattern` (with History API fallback) with a GitHub Pages `404.html` SPA fallback so path-based deep links (`/maamar/...`, `/topics/...`, `/sources/...`, `/themes/...`) and full reading/drawer/filter state survive page refreshes, includes vector SVG/ICO favicons and PWA icons (`public/favicon.svg`, `public/favicon.ico`, `public/site.webmanifest`, `public/icons/`), adapts the browser `theme-color` dynamically between warm parchment (`#f6f1e7`) and dark mode (`#1b1916`), persists display preferences in `localStorage`, and provides mobile-friendly navigation and tap popovers for *rashei tevos*.
 
 ---
 

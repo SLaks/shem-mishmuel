@@ -6,8 +6,8 @@ import {
   buildExcerptHighlightRuns,
   normalizeDiyukSpan,
   normalizeExcerptSpans,
-} from "../../web/citation-highlight.js";
-import type { ExcerptHighlightRun } from "../../web/citation-highlight.js";
+} from "../../web/citation-highlight.ts";
+import type { ExcerptHighlightRun } from "../../web/citation-highlight.ts";
 import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 function joinRuns(runs: readonly ExcerptHighlightRun[]): string {

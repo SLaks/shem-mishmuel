@@ -1,5 +1,5 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { FIRST_MAAMAR_ID, loadMaamar } from "./corpus.js";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { FIRST_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 
@@ -17,7 +17,14 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     const abbrEl = seg2.getByText(/^כמ"ש/).first();
     await abbrEl.scrollIntoViewIfNeeded();
     await page.evaluate(
-      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      () =>
+        new Promise<void>((r) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              r();
+            });
+          });
+        }),
     );
     await abbrEl.hover();
     await expect(tooltip).toBeVisible();
@@ -49,7 +56,10 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     await expect(tooltip).toBeHidden();
 
     // Term gloss inline click & chip sync ("שֶׁאֵין סוּמָא מוֹלִיד סוּמָא")
-    const glossText = firstMaamar.segments[1].glosses_he[0].gloss_he;
+    const glossText = assertDefined(
+      firstMaamar.segments[1]?.glosses_he?.[0]?.gloss_he,
+      "firstMaamar.segments[1].glosses_he[0].gloss_he",
+    );
     const inlineGloss = seg2.getByText(/סוּמָא מוֹלִיד סוּמָא/).first();
     await inlineGloss.click();
     await expect(tooltip).toBeVisible();
@@ -101,7 +111,8 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
   test("hovering a longer citation highlights the quoted phrase inside a centered preview tooltip", async ({
     page,
   }) => {
-    const stripNk = (s) => String(s || "").replace(/[\u0591-\u05C7]/g, "");
+    const stripNk = (s: string | null | undefined): string =>
+      (s || "").replace(/[\u0591-\u05C7]/g, "");
 
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(page, firstMaamar.title.header_he);
@@ -110,7 +121,14 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     const sixthSup = seg2.getByRole("link", { name: "6", exact: true }).first();
     await sixthSup.scrollIntoViewIfNeeded();
     await page.evaluate(
-      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      () =>
+        new Promise<void>((r) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              r();
+            });
+          });
+        }),
     );
     await sixthSup.hover();
 
@@ -123,7 +141,9 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     expect(stripNk(await previewMark.innerText())).toContain("בואו ונפזר עצמנו");
   });
 
-  test("diplomatic print typos underline, combine in popover, support inline [צ״ל], nikud, quiet markup, and cite nesting", async ({ page }) => {
+  test("diplomatic print typos underline, combine in popover, support inline [צ״ל], nikud, quiet markup, and cite nesting", async ({
+    page,
+  }) => {
     await page.goto("/maamar/chanukah-5675-02");
     const seg3 = page.getByRole("region", { name: "אות ג׳" });
     await expect(seg3).toBeVisible();
@@ -141,7 +161,14 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     await expect(typoEl).toBeVisible();
     await typoEl.scrollIntoViewIfNeeded();
     await page.evaluate(
-      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      () =>
+        new Promise<void>((r) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              r();
+            });
+          });
+        }),
     );
 
     // Rubric degree indicator (::after "°") renders cleanly at rest (without cutting underlines)
@@ -200,9 +227,7 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
 
     const quietEl = seg3Reloaded.getByText(/^חוּצּוּנִים/);
     await expect
-      .poll(() =>
-        quietEl.evaluate((el) => getComputedStyle(el, "::after").display)
-      )
+      .poll(() => quietEl.evaluate((el) => getComputedStyle(el, "::after").display))
       .toBe("none");
 
     // Nested typo inside an explicit citation link opens typo tooltip instead of footnote drawer

@@ -1,5 +1,4 @@
-// @ts-check
-import { expect, test } from "@playwright/test";
+import { assertDefined, expect, test } from "./fixtures.ts";
 
 test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chazarah & Study Table", () => {
   test("Era Context Card opens from maamar header pill with milestone & pre-1932 oral tradition", async ({
@@ -38,8 +37,8 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     const firstPrimerBtn = musagSection.locator(".musag-card-toggle").first();
     await expect(firstPrimerBtn).toBeVisible();
     // Collapsed primer toggle fills the entire enclosing card so hover covers the whole card
-    const collapsedMetrics = await musagSection.locator(".musag-card").evaluateAll((cards) => {
-      return cards.slice(0, 8).map((card) => {
+    const collapsedMetrics = await musagSection.locator(".musag-card").evaluateAll((cards) =>
+      cards.slice(0, 8).map((card) => {
         const btn = card.querySelector(".musag-card-toggle");
         if (!btn) return null;
         const c = card.getBoundingClientRect();
@@ -49,14 +48,14 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
           ch: c.height,
           bw: b.width,
           bh: b.height,
-          cardBorder: getComputedStyle(card).borderTopWidth,
+          borderPx: Number.parseFloat(getComputedStyle(card).borderTopWidth) * 2,
         };
-      });
-    });
+      }),
+    );
     expect(collapsedMetrics.length).toBeGreaterThan(0);
-    for (const m of collapsedMetrics) {
-      expect(m).not.toBeNull();
-      const borderPx = parseFloat(m.cardBorder) * 2 || 0;
+    for (const rawMetric of collapsedMetrics) {
+      const m = assertDefined(rawMetric, "collapsedMetric");
+      const borderPx = m.borderPx;
       expect(Math.abs(m.bw - (m.cw - borderPx))).toBeLessThanOrEqual(2);
       expect(Math.abs(m.bh - (m.ch - borderPx))).toBeLessThanOrEqual(2);
     }
@@ -65,7 +64,9 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
 
     await page.goto("/topics/lineage");
     // Non-dynasty authors on /topics/lineage open AuthorWorkPopup with real corpus links
-    const nonDynastyAuthor = page.locator("button.author-profile-link[data-author-popup='1']").first();
+    const nonDynastyAuthor = page
+      .locator("button.author-profile-link[data-author-popup='1']")
+      .first();
     await expect(nonDynastyAuthor).toBeVisible();
     await nonDynastyAuthor.click();
     const authorPopup = page.locator("#author-work-popup");
@@ -147,7 +148,9 @@ test.describe("Phase 3: Biurei Musagim, Era Context Card, Dynastic Lineage, Chaz
     // Switch to Quiet Chazarah tab, add current maamar, reveal & rate
     const chazarahTab = page.getByRole("tab", { name: /חזרה|Chazarah/ });
     await chazarahTab.click();
-    const addCurrentBtn = page.getByRole("button", { name: /הוסף מאמר נוכחי|Add current maamar/ });
+    const addCurrentBtn = page.getByRole("button", {
+      name: /הוסף מאמר נוכחי|Add current maamar/,
+    });
     await addCurrentBtn.click();
 
     const showAllBtn = page.getByRole("button", { name: /הצג הכל|Show all/ });

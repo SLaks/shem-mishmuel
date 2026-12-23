@@ -15,8 +15,8 @@ import {
   MISTAKE_CATEGORIES,
   removeMistake,
   updateMistake,
-} from "../../web/mistake-store.js";
-import type { MistakesExport, MistakeStorage } from "../../web/mistake-store.js";
+} from "../../web/mistake-store.ts";
+import type { MistakesExport, MistakeStorage } from "../../web/mistake-store.ts";
 
 /** In-memory `localStorage` stand-in so the store can be exercised without a DOM. */
 class MemoryStorage implements MistakeStorage {

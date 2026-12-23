@@ -2,10 +2,11 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "noEmit": true,
     // Upstream `vite` v6 `Plugin` interface extends `rollup` `Plugin` with `{ ssr?: boolean }`
     // instead of `{ ssr?: boolean | undefined }`; keep strict checks on our own config files.
     "skipLibCheck": true
   },
-  "include": ["eslint.config.ts", "vite.config.ts"],
+  "include": ["eslint.config.ts", "vite.config.ts", "playwright.config.ts"],
   "exclude": []
 }

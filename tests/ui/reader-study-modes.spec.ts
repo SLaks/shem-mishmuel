@@ -1,10 +1,5 @@
-import { test, expect, waitForReaderReady, HAS_NIKUD_RE } from "./fixtures.js";
-import {
-  FIRST_MAAMAR_ID,
-  SECOND_MAAMAR_ID,
-  RICH_MAAMAR_ID,
-  loadMaamar,
-} from "./corpus.js";
+import { HAS_NIKUD_RE, assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, SECOND_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const secondMaamar = loadMaamar(SECOND_MAAMAR_ID);
@@ -19,25 +14,26 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
 
     const mavo = page.getByRole("region", { name: "מבוא למאמר ומפת המהלך" });
     await expect(mavo).toBeVisible();
-    await expect(mavo.getByText(richMaamar.mavo.summary_he)).toBeVisible();
-    await expect(
-      mavo.getByText(richMaamar.mavo.core_yesod.statement_he)
-    ).toBeVisible();
-    await expect(
-      mavo.getByText(
-        richMaamar.mavo.core_yesod.halacha_to_chassidus_bridge.halachic_topic_he
-      )
-    ).toBeVisible();
-    await expect(
-      mavo.getByText(richMaamar.mavo.avodah_takeaway_he)
-    ).toBeVisible();
+    const richMavo = assertDefined(richMaamar.mavo, "richMaamar.mavo");
+    const coreYesod = assertDefined(richMavo.core_yesod, "richMavo.core_yesod");
+    const bridgeTopicHe = assertDefined(
+      coreYesod.halacha_to_chassidus_bridge?.halachic_topic_he,
+      "halacha_to_chassidus_bridge.halachic_topic_he",
+    );
+    const avodahHe = assertDefined(richMavo.avodah_takeaway_he, "richMavo.avodah_takeaway_he");
+    const openingUrl = assertDefined(
+      richMavo.opening_anchor?.sefaria_url,
+      "richMavo.opening_anchor.sefaria_url",
+    );
+
+    await expect(mavo.getByText(richMavo.summary_he)).toBeVisible();
+    await expect(mavo.getByText(coreYesod.statement_he)).toBeVisible();
+    await expect(mavo.getByText(bridgeTopicHe)).toBeVisible();
+    await expect(mavo.getByText(avodahHe)).toBeVisible();
 
     const openingLink = mavo.getByRole("link", { name: /מקור הפתיחה:/ });
     await expect(openingLink).toHaveAttribute("target", "_blank");
-    await expect(openingLink).toHaveAttribute(
-      "href",
-      richMaamar.mavo.opening_anchor.sefaria_url
-    );
+    await expect(openingLink).toHaveAttribute("href", openingUrl);
 
     const k1Card = mavo.getByRole("link", { name: /קושיא א׳/ });
     await k1Card.click();
@@ -70,10 +66,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     // Nikud OFF (via button)
     await nikudBtn.click();
     await expect(nikudBtn).toHaveAttribute("aria-pressed", "false");
-    const sub1TextNoNikud = await seg2
-      .locator("p")
-      .first()
-      .innerText();
+    const sub1TextNoNikud = await seg2.locator("p").first().innerText();
     expect(HAS_NIKUD_RE.test(sub1TextNoNikud)).toBe(false);
 
     // Punctuation OFF (via button): sub-segments merge into single paragraph
@@ -113,8 +106,16 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     const article = page.getByRole("main").getByRole("article");
     const seg2 = article.getByRole("region", { name: "אות ב׳" });
     const seg3 = article.getByRole("region", { name: "אות ג׳" });
-    const seg2Step = richMaamar.segments[1].step_he;
-    const seg3Step = richMaamar.segments[2].editorial.sub_segments[0].step_he;
+    const seg2Step = assertDefined(richMaamar.segments[1]?.step_he, "seg2Step");
+    const seg3Step = assertDefined(
+      richMaamar.segments[2]?.editorial?.sub_segments?.[0]?.step_he,
+      "seg3Step",
+    );
+    const richMavoSummary = assertDefined(richMaamar.mavo?.summary_he, "richMavoSummary");
+    const seg2KinyanPrompt = assertDefined(
+      richMaamar.segments[1]?.kinyan_prompt_he,
+      "seg2KinyanPrompt",
+    );
 
     // Default Beit Midrash lens (3): inline step_he subheadings & inline term-gloss spans visible
     await expect(seg2.getByText(seg2Step)).toBeVisible();
@@ -126,9 +127,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await expect(seg2.getByText(seg2Step)).toBeHidden();
 
     // Reveal step subheading on segment 2
-    await seg2
-      .getByRole("button", { name: "הצג כותרת צד וביאור מונחים" })
-      .click();
+    await seg2.getByRole("button", { name: "הצג כותרת צד וביאור מונחים" }).click();
     await expect(page).toHaveURL(/revealed=2/);
     await expect(seg2.getByText(seg2Step)).toBeVisible();
 
@@ -146,18 +145,14 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await page.getByRole("link", { name: "מצב קנין (יגיעה)" }).click();
     await expect(page).toHaveURL(/mode=kinyan/);
     await expect(article.getByText("מצב קנין פעיל:")).toBeVisible();
-    await expect(article.getByText(richMaamar.mavo.summary_he)).toBeHidden();
-    await expect(
-      seg2.getByText(richMaamar.segments[1].kinyan_prompt_he)
-    ).toBeVisible();
+    await expect(article.getByText(richMavoSummary)).toBeHidden();
+    await expect(seg2.getByText(seg2KinyanPrompt)).toBeVisible();
     await expect(seg2.getByText(seg2Step)).toBeHidden();
 
     // Reveal Mavo
-    await article
-      .getByRole("button", { name: "גלה את מפת הקושיות והיסוד" })
-      .click();
+    await article.getByRole("button", { name: "גלה את מפת הקושיות והיסוד" }).click();
     await expect(page).toHaveURL(/revealed=mavo/);
-    await expect(article.getByText(richMaamar.mavo.summary_he)).toBeVisible();
+    await expect(article.getByText(richMavoSummary)).toBeVisible();
 
     // Reveal segment 2 via button
     await seg2.getByRole("button", { name: "חשוף הדרכת הצד" }).click();
@@ -170,10 +165,11 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
 
     // Reveal All & Reset toolbar buttons
     await article.getByRole("button", { name: "חשוף הכל" }).click();
-    const lastSeg = richMaamar.segments[richMaamar.segments.length - 1];
-    await expect(
-      article.getByText(lastSeg.step_he)
-    ).toBeVisible();
+    const lastSegStep = assertDefined(
+      richMaamar.segments[richMaamar.segments.length - 1]?.step_he,
+      "lastSegStep",
+    );
+    await expect(article.getByText(lastSegStep)).toBeVisible();
 
     await article.getByRole("button", { name: "אפס" }).click();
     await expect(page).not.toHaveURL(/revealed=/);
@@ -192,15 +188,16 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
 
     // Chapter sibling badge
     await expect(
-      page.getByRole("main").getByRole("article").getByText(/מאמר א׳ מתוך ח׳ בפרק/)
+      page.getByRole("main").getByRole("article").getByText(/מאמר א׳ מתוך ח׳ בפרק/),
     ).toBeVisible();
 
     // Mark as learned, verify ToC badge and reload persistence
     const learnedBtn = miniOutline.getByRole("button", { name: "סמן כנלמד" });
     await learnedBtn.click();
-    await expect(
-      miniOutline.getByRole("button", { name: "נלמד" })
-    ).toHaveAttribute("aria-pressed", "true");
+    await expect(miniOutline.getByRole("button", { name: "נלמד" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
     await toc.getByRole("button", { name: /פרשת וישב/ }).click();
     await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
@@ -209,9 +206,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await page.reload();
     await waitForReaderReady(page, firstMaamar.title.header_he);
     await expect(
-      page
-        .getByRole("navigation", { name: "ניווט במאמר" })
-        .getByRole("button", { name: "נלמד" })
+      page.getByRole("navigation", { name: "ניווט במאמר" }).getByRole("button", { name: "נלמד" }),
     ).toHaveAttribute("aria-pressed", "true");
 
     // Mini-outline pills scroll/click cleanly
@@ -241,7 +236,10 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     // Navigate back to first and click Related Theme chip -> Themes view
     await page.keyboard.press("Shift+ArrowRight");
     await waitForReaderReady(page, firstMaamar.title.header_he);
-    const firstThemeId = firstMaamar.theme_memberships[0].theme_id;
+    const firstThemeId = assertDefined(
+      firstMaamar.theme_memberships?.[0]?.theme_id,
+      "firstMaamar.theme_memberships[0].theme_id",
+    );
     await page
       .getByRole("main")
       .getByRole("article")

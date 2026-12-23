@@ -11,8 +11,8 @@ import {
   VALID_READING_LENSES,
   VALID_TOC_AXES,
   VALID_TOPIC_SUBTABS,
-} from "../../web/router.js";
-import type { ParsedRoute, RouteContext, RouteInput, Router } from "../../web/router.js";
+} from "../../web/router.ts";
+import type { ParsedRoute, RouteContext, RouteInput, Router } from "../../web/router.ts";
 
 const ORIGIN = "https://shem-mishmuel.slaks.net";
 

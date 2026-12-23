@@ -1,5 +1,5 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+import { RICH_MAAMAR_ID, loadMaamar } from "./corpus.ts";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
 
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
 
@@ -15,49 +15,57 @@ test.describe("Makor Selection Survival Invariant", () => {
       .first();
     await expect(firstPassage).toBeVisible();
 
-    const selectedInfo = await firstPassage.evaluate((pEl) => {
-      const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
-      let chosen = null;
-      let node;
-      while ((node = walker.nextNode())) {
-        if (node.parentElement?.closest?.(".cit-sup, .rt-inline-exp, .typo-inline-corr, [aria-hidden='true']")) {
-          continue;
+    const selectedInfo = assertDefined(
+      await firstPassage.evaluate((pEl) => {
+        const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
+        let chosen: Node | null = null;
+        let node = walker.nextNode();
+        while (node !== null) {
+          if (
+            node.parentElement?.closest(
+              ".cit-sup, .rt-inline-exp, .typo-inline-corr, [aria-hidden='true']",
+            )
+          ) {
+            node = walker.nextNode();
+            continue;
+          }
+          const txt = node.nodeValue || "";
+          if (txt.trim().length >= 8) {
+            chosen = node;
+            break;
+          }
+          node = walker.nextNode();
         }
-        const txt = node.nodeValue || "";
-        if (txt.trim().length >= 8) {
-          chosen = node;
-          break;
-        }
-      }
-      if (!chosen) return null;
+        if (!chosen) return null;
 
-      const txt = chosen.nodeValue || "";
-      const startOffset = txt.search(/\S/);
-      const endOffset = Math.min(txt.length, startOffset + 6);
-      const range = document.createRange();
-      range.setStart(chosen, startOffset);
-      range.setEnd(chosen, endOffset);
+        const txt = chosen.nodeValue || "";
+        const startOffset = txt.search(/\S/);
+        const endOffset = Math.min(txt.length, startOffset + 6);
+        const range = document.createRange();
+        range.setStart(chosen, startOffset);
+        range.setEnd(chosen, endOffset);
 
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
+        const sel = window.getSelection();
+        if (!sel) return null;
+        sel.removeAllRanges();
+        sel.addRange(range);
 
-      window.__makorSelAnchor = {
-        startNode: chosen,
-        endNode: chosen,
-        startOffset,
-        endOffset,
-        selectedText: sel.toString(),
-      };
-      return {
-        selectedText: window.__makorSelAnchor.selectedText,
-      };
-    });
+        const selectedText = sel.toString();
+        window.__makorSelAnchor = {
+          startNode: chosen,
+          endNode: chosen,
+          startOffset,
+          endOffset,
+          selectedText,
+        };
+        return { selectedText };
+      }),
+      "selectedInfo",
+    );
 
-    expect(selectedInfo).not.toBeNull();
     expect(selectedInfo.selectedText.length).toBeGreaterThanOrEqual(4);
 
-    const assertSelectionIntact = async (stepLabel) => {
+    const assertSelectionIntact = async (stepLabel: string): Promise<void> => {
       const check = await page.evaluate(() => {
         const anchor = window.__makorSelAnchor;
         const sel = window.getSelection();
@@ -65,7 +73,7 @@ test.describe("Makor Selection Survival Invariant", () => {
           return {
             ok: false,
             reason: "Selection missing or collapsed",
-            startConnected: Boolean(anchor?.startNode?.isConnected),
+            startConnected: Boolean(anchor?.startNode.isConnected),
           };
         }
         const r = sel.getRangeAt(0);
@@ -95,9 +103,7 @@ test.describe("Makor Selection Survival Invariant", () => {
     };
 
     // 1. Hover an inline annotation (rashei tevos / term gloss) & move away
-    const inlineTrigger = page
-      .locator("#sefer-sheet .rt-abbr, #sefer-sheet .term-gloss")
-      .first();
+    const inlineTrigger = page.locator("#sefer-sheet .rt-abbr, #sefer-sheet .term-gloss").first();
     await expect(inlineTrigger).toBeVisible();
     await inlineTrigger.hover();
     await expect(page.locator("#rt-popover")).toBeVisible();

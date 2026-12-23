@@ -24,4 +24,4 @@ Phase 3 delivers the curated scholarship and active-study studio layer atop the 
 ### Automated Verification
 
 - **Python**: [tests/python/test_phase3_indexes.py](../../tests/python/test_phase3_indexes.py) (proclitic matching, SQLite root-source verification, live era/master counts, strict 1932 cutoff rejection, JSON Schema conformance), `ruff`, `ty`, `pytest`, `python -O -m unittest`, `validate_data.py`, and `verify_docs.py`.
-- **Frontend**: [tests/js/phase3-engines.test.ts](../../tests/js/phase3-engines.test.ts) (`node --test` hermetic tests) and [tests/ui/phase3-enhancements.spec.js](../../tests/ui/phase3-enhancements.spec.js) (live-UI Playwright E2E).
+- **Frontend**: [tests/js/phase3-engines.test.ts](../../tests/js/phase3-engines.test.ts) (`node --test` hermetic tests) and [tests/ui/phase3-enhancements.spec.js](../../tests/ui/phase3-enhancements.spec.ts) (live-UI Playwright E2E).

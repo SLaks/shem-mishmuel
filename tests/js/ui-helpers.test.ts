@@ -14,7 +14,7 @@ import {
   resolveCitationParam,
   safeHttpUrl,
   stripExtPrefix,
-} from "../../web/ui-helpers.js";
+} from "../../web/ui-helpers.ts";
 import { cssEscapeId, stripNikudStr } from "../../web/src/utils/format.ts";
 
 describe("intToGematria", () => {

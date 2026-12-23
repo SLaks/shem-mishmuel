@@ -14,12 +14,13 @@
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
-    "test:unit": "node --import ./scripts/node-ts-resolver.ts --test \"tests/js/**/*.test.ts\"",
-    "test:contract": "node --import ./scripts/node-ts-resolver.ts --test \"tests/js/**/*.contract.ts\"",
+    "test:unit": "node --test \"tests/js/**/*.test.ts\"",
+    "test:contract": "node --test \"tests/js/**/*.contract.ts\"",
+    "check:no-js": "node ./scripts/check-no-js.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && tsc -p tsconfig.sw.json",
     "lint": "eslint --flag unstable_native_nodejs_ts_config --max-warnings=0 .",
     "lint:fix": "eslint --flag unstable_native_nodejs_ts_config --fix .",
-    "check": "npm run typecheck && npm run lint && npm run test:unit"
+    "check": "npm run check:no-js && npm run typecheck && npm run lint && npm run test:unit"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",

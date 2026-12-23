@@ -109,7 +109,7 @@ To eliminate confirmation bias and LLM sycophancy, verification is strictly isol
 
 ## 5. Interactive Web Application (`index.html`, `public/` & `web/`)
 
-The frontend is engineered as a fast, RTL-native ES-module web application ([index.html](../index.html), [styles.css](../web/styles.css), [app.js](../web/app.js)) built and served with Vite ([vite.config.js](../vite.config.js)):
+The frontend is engineered as a fast, RTL-native ES-module web application ([index.html](../index.html), [styles.css](../web/styles.css), [app.js](../web/app.js)) built and served with Vite ([vite.config.js](../vite.config.ts)):
 
 - **Traditional Sefer Visual Aesthetics**: Warm rag-paper sheet (`--paper-sheet`), classic serif Hebrew book typography (`Frank Ruhl Libre` for *Makor*, `Heebo` for *Biur*, `David Libre` for commentary accents), running folio headers, ornamental dividers, and full dark/night study theme (`T` shortcut).
 - **Hebrew / English UI Label Setting (`עב | EN`, Shortcut `L`)**: Persists the user's preferred UI language in `localStorage` (`sm_ui_lang`), switching 135+ static and dynamic UI labels, tooltips, ToC bucket headers, discourse/relationship role badges, stream pills, corpus filters, drawers, and provenance modals between Hebrew and English without disturbing the RTL *sefer* layout.

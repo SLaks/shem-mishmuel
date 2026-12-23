@@ -59,6 +59,17 @@ class TestRunAffectedChecks(unittest.TestCase):
         argvs = [c.argv for c in plan.checks]
         self.assertEqual(argvs, [("npm", "run", "check")])
 
+    def test_ts_script_triggers_web_check_without_python_suite(self) -> None:
+        plan = rac.build_check_plan(["scripts/check-no-js.ts"])
+        self.assertEqual(plan.categories, ("web",))
+        self.assertEqual([c.argv for c in plan.checks], [("npm", "run", "check")])
+
+    def test_stray_javascript_file_escalates_to_web_check_no_js(self) -> None:
+        for bad_js in ("web/new-helper.js", "tests/ui/new.spec.js", "tools/helper.mjs", "old.cjs", "Comp.jsx"):
+            plan = rac.build_check_plan([bad_js])
+            self.assertIn("web", plan.categories, msg=bad_js)
+            self.assertIn(("npm", "run", "check"), [c.argv for c in plan.checks], msg=bad_js)
+
     def test_agents_dot_dir_is_preserved_and_classified(self) -> None:
         skill_plan = rac.build_check_plan([".agents/skills/shem-mishmuel-web-dev/SKILL.md"])
         self.assertEqual(skill_plan.categories, ("docs",))
@@ -76,15 +87,20 @@ class TestRunAffectedChecks(unittest.TestCase):
         self.assertEqual([c.argv for c in plan.checks], [("uv", "run", "python", "scripts/verify_docs.py")])
 
     def test_ui_spec_and_helper_use_resolved_npx(self) -> None:
-        spec_plan = rac.build_check_plan(["tests/ui/toc.spec.js"], npx_exe="/custom/npx")
+        spec_plan = rac.build_check_plan(["tests/ui/toc.spec.ts"], npx_exe="/custom/npx")
         self.assertEqual(spec_plan.categories, ("ui_e2e",))
         self.assertEqual(
-            [c.argv for c in spec_plan.checks], [("/custom/npx", "playwright", "test", "tests/ui/toc.spec.js")]
+            [c.argv for c in spec_plan.checks], [("/custom/npx", "playwright", "test", "tests/ui/toc.spec.ts")]
         )
 
-        helper_plan = rac.build_check_plan(["tests/ui/fixtures.js"], npx_exe="/custom/npx")
+        helper_plan = rac.build_check_plan(["tests/ui/fixtures.ts"], npx_exe="/custom/npx")
         self.assertEqual(helper_plan.categories, ("ui_e2e",))
         self.assertEqual([c.argv for c in helper_plan.checks], [("/custom/npx", "playwright", "test")])
+
+        cfg_plan = rac.build_check_plan(["playwright.config.ts"], npx_exe="/custom/npx")
+        self.assertEqual(cfg_plan.categories, ("web", "ui_e2e"))
+        self.assertIn(("npm", "run", "check"), [c.argv for c in cfg_plan.checks])
+        self.assertIn(("/custom/npx", "playwright", "test"), [c.argv for c in cfg_plan.checks])
 
     def test_mixed_data_and_python_omits_data_only_note(self) -> None:
         plan = rac.build_check_plan(["data/maamarim/vayeshev/vayeshev-5671-01.json", "scripts/validate_data.py"])

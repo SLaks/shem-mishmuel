@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
 
-import { attachBottomSheetSwipe } from "../../web/bottom-sheet.js";
+import { attachBottomSheetSwipe } from "../../web/bottom-sheet.ts";
 import type {
   BottomSheetOptions,
   GestureEventTarget,
   GestureLike,
   SheetElement,
   SheetStyle,
-} from "../../web/bottom-sheet.js";
+} from "../../web/bottom-sheet.ts";
 
 type PanStartListener = (event: { target?: GestureEventTarget | null }) => void;
 

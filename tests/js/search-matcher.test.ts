@@ -10,7 +10,7 @@ import {
   skeletonVavYod,
   stripDiacriticsOnly,
   tokenizeClientQuery,
-} from "../../web/search-matcher.js";
+} from "../../web/search-matcher.ts";
 
 describe("web/search-matcher unified Sefer, Topic, and Citation matching", () => {
   it("strips nikud while preserving maqaf for display and converting maqaf to spaces for search", () => {

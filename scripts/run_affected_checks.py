@@ -3,7 +3,9 @@
 
 Prevents running the full TS unit suite on routine `data/` or `local_db/` fixes,
 while automatically escalating to cross-language contract checks (`npm run test:contract`)
-whenever `schema/` or pure TS corpus parsers change.
+whenever `schema/` or pure TS corpus parsers change, and running `npm run check`
+(`check:no-js` + strict 4-project `tsc` + `eslint` + unit tests) whenever any
+web, TS config, or forbidden JavaScript file path appears.
 """
 
 from __future__ import annotations
@@ -23,6 +25,8 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from smlib.io import ensure_utf8_stdio
+
+FORBIDDEN_JS_EXTENSIONS = (".js", ".mjs", ".cjs", ".jsx")
 
 
 @dataclass(frozen=True)
@@ -65,12 +69,16 @@ def _is_data_file(rel: str) -> bool:
     return rel.startswith("data/") or (rel.startswith("local_db/") and rel.endswith((".json", ".jsonl")))
 
 
+def _is_forbidden_js_file(rel: str) -> bool:
+    return not _is_data_file(rel) and rel.lower().endswith(FORBIDDEN_JS_EXTENSIONS)
+
+
 def _is_python_file(rel: str) -> bool:
     return (
         rel.startswith(("scripts/", "tests/python/"))
         or (rel.startswith(".agents/skills/") and "/scripts/" in rel and rel.endswith(".py"))
         or rel in ("pyproject.toml", "uv.lock")
-    )
+    ) and not rel.endswith(".ts")
 
 
 def _is_docs_file(rel: str) -> bool:
@@ -78,14 +86,23 @@ def _is_docs_file(rel: str) -> bool:
 
 
 def _is_web_file(rel: str) -> bool:
-    return rel.startswith(("web/", "tests/js/", "public/")) or rel in (
-        "index.html",
-        "vite.config.js",
-        "eslint.config.js",
-        "tsconfig.json",
-        "tsconfig.web.json",
-        "package.json",
-        "package-lock.json",
+    return (
+        _is_forbidden_js_file(rel)
+        or rel.startswith(("web/", "tests/js/", "public/"))
+        or (rel.startswith("scripts/") and rel.endswith(".ts"))
+        or rel
+        in (
+            "index.html",
+            "vite.config.ts",
+            "eslint.config.ts",
+            "playwright.config.ts",
+            "tsconfig.json",
+            "tsconfig.node.json",
+            "tsconfig.web.json",
+            "tsconfig.sw.json",
+            "package.json",
+            "package-lock.json",
+        )
     )
 
 
@@ -93,7 +110,8 @@ def _is_contract_trigger(rel: str) -> bool:
     return rel.startswith(("schema/", "web/src/lib/")) or rel in (
         "web/src/reader/makorSegments.ts",
         "web/src/types/corpus.ts",
-        "web/citation-highlight.js",
+        "web/citation-highlight.ts",
+        "web/search-matcher.ts",
         "tests/js/corpus-smoke.contract.ts",
         "scripts/smlib/schemas.py",
         "scripts/smlib/corpus_commit.py",
@@ -114,13 +132,17 @@ def build_check_plan(
     has_python = any(_is_python_file(f) for f in norm_files)
     has_web = any(_is_web_file(f) for f in norm_files)
     has_build_web = any(
-        f.startswith(("web/", "public/")) or f in ("index.html", "vite.config.js", "package.json", "package-lock.json")
+        f.startswith(("web/", "public/")) or f in ("index.html", "vite.config.ts", "package.json", "package-lock.json")
         for f in norm_files
     )
     has_contract = any(_is_contract_trigger(f) for f in norm_files)
     has_docs = any(_is_docs_file(f) for f in norm_files)
-    ui_specs = [f for f in norm_files if f.startswith("tests/ui/") and f.endswith(".spec.js")]
-    ui_helpers = [f for f in norm_files if f.startswith("tests/ui/") and not f.endswith(".spec.js")]
+    ui_specs = [f for f in norm_files if f.startswith("tests/ui/") and f.endswith(".spec.ts")]
+    ui_helpers = [
+        f
+        for f in norm_files
+        if (f.startswith("tests/ui/") and not f.endswith(".spec.ts")) or f == "playwright.config.ts"
+    ]
 
     categories: list[str] = []
     checks: list[CheckCommand] = []
@@ -187,7 +209,11 @@ def build_check_plan(
     if has_web:
         categories.append("web")
         checks.append(
-            CheckCommand(label="Web check (tsc + eslint + unit)", argv=(npm_exe, "run", "check"), category="web")
+            CheckCommand(
+                label="Web check (no-js + tsc + eslint + unit)",
+                argv=(npm_exe, "run", "check"),
+                category="web",
+            )
         )
         if has_build_web:
             checks.append(CheckCommand(label="Web build", argv=(npm_exe, "run", "build"), category="web"))

@@ -1,5 +1,5 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.js";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.ts";
+import { expect, test, waitForReaderReady } from "./fixtures.ts";
 
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
 const crossYearMaamar = loadMaamar("chanukah-5672-01");

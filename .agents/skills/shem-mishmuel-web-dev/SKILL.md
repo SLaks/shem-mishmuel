@@ -1,13 +1,22 @@
 ---
 name: shem-mishmuel-web-dev
-description: Frontend architecture, TanStack Query self-deadlock prevention, BiDi/RTL CSS directionality (`:dir(rtl)`), multi-slice citation span highlighting, stacked nested citation slips, selection survival, pure `node --test` helpers, and Playwright E2E verification patterns for the React 19 + TypeScript UI under `web/`, `tests/js/`, and `tests/ui/`. Activate whenever adding, refactoring, debugging, or reviewing frontend code, styles, i18n, or UI tests in the Shem MiShmuel repository.
+description: Frontend architecture, Zero-JavaScript / 4-project strict TypeScript rules, TanStack Query self-deadlock prevention, BiDi/RTL CSS directionality (`:dir(rtl)`), multi-slice citation span highlighting, stacked nested citation slips, selection survival, pure `node --test` helpers, and Playwright E2E verification patterns for the React 19 + TypeScript UI under `web/`, `tests/js/`, and `tests/ui/`. Activate whenever adding, refactoring, debugging, or reviewing frontend code, styles, i18n, or UI tests in the Shem MiShmuel repository.
 ---
 
 # Shem MiShmuel Web Development Guide
 
-The interactive reader under `web/` is a **React 19 + strict TypeScript** application (`tsconfig.web.json`, ESLint zero-warning and zero-`innerHTML` rules, CSS Modules + `web/styles.css`) backed by `@tanstack/react-query` (`web/src/data/queries.ts`), `useSyncExternalStore` externalized stores (`web/src/state/appBridge.ts`, `web/src/reader/popoverStore.ts`), `node --test` unit tests (`tests/js/`), and framework-agnostic live-UI Playwright E2E tests (`tests/ui/`).
+The interactive reader under `web/` is a **100% strict TypeScript (Zero-JavaScript) React 19** application (`tsconfig.json`, `tsconfig.node.json`, `tsconfig.web.json`, `tsconfig.sw.json`, `scripts/check-no-js.ts`, ESLint `strictTypeChecked` + `stylisticTypeChecked` + zero-warning + zero-`innerHTML` rules, CSS Modules + `web/styles.css`) backed by `@tanstack/react-query` (`web/src/data/queries.ts`), `useSyncExternalStore` externalized stores (`web/src/state/appBridge.ts`, `web/src/reader/popoverStore.ts`), `node --test` unit tests (`tests/js/*.test.ts`), and framework-agnostic live-UI Playwright E2E tests (`tests/ui/*.spec.ts`).
 
 ## Non-Negotiable Frontend Rules
+
+0. **Zero-JavaScript & 4-Project Strict TypeScript Architecture**
+   - **Zero `.js` / `.mjs` / `.cjs` / `.jsx` files anywhere in the repository**: Every browser module (`web/*.ts`, `web/src/**/*.{ts,tsx}`), Service Worker (`web/sw/sw.ts` compiled to `/sw.js` in dev and `dist/sw.js` in build by `serviceWorkerTsPlugin()` in `vite.config.ts`), prototype demo (`web/demos/**/*.ts`), Node check script (`scripts/*.ts`), unit/contract suite (`tests/js/**/*.ts`), Playwright E2E spec/helper (`tests/ui/**/*.ts`, `playwright.config.ts`), and tool config (`vite.config.ts`, `eslint.config.ts`) MUST be authored in strict TypeScript (`.ts` or `.tsx`).
+   - **Four Non-Overlapping Strict TypeScript Projects (`npm run typecheck`)**:
+     - `tsconfig.json`: Node native type-stripping environment (`module: "nodenext"`, `erasableSyntaxOnly: true`, `exactOptionalPropertyTypes: true`, `noUncheckedIndexedAccess: true`, `noPropertyAccessFromIndexSignature: true`) covering `tests/js/**/*.ts`, `tests/ui/**/*.ts`, `web/*.ts`, and `scripts/*.ts` (excluding `web/sw/**/*.ts`).
+     - `tsconfig.node.json`: root Node tool configs (`eslint.config.ts`, `vite.config.ts`, `playwright.config.ts`).
+     - `tsconfig.web.json`: browser + React 19 bundler environment (`web/src/**/*.{ts,tsx}`, `web/*.ts`, `web/demos/**/*.ts`, excluding `web/sw/**/*.ts`).
+     - `tsconfig.sw.json`: isolated `WebWorker` global environment (`lib: ["es2024", "webworker"]`, zero DOM leakage) for `web/sw/**/*.ts`.
+   - **Never** enable `allowJs`, `checkJs`, or `noEmit: false`, never add `.d.ts` sidecars for first-party runtime modules (write `.ts` directly; `web/eslint-plugins.d.ts` is strictly for untyped third-party ESLint plugins), and never use `@ts-ignore`, `@ts-nocheck`, `any`, or non-erasable TypeScript syntax (`enum`, `namespace`, parameter properties). `npm run check:no-js` (`scripts/check-no-js.ts`), `shem-mishmuel/ban-javascript-files` in `eslint.config.ts`, `tests/python/test_watchdog_and_codebase_guards.py`, and CI `web-checks` enforce this policy automatically.
 
 1. **TanStack Query Cache Safety (Zero Self-Deadlocks)**
    - In `web/src/data/queries.ts`, helpers like `fetchMaamar(id, path)` wrap `queryClient.query({ queryKey: X, queryFn })`.
@@ -61,25 +70,25 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
 6. **React 19, TypeScript Strictness & Text-Selection Survival**
    - Never call `setState` synchronously in `useEffect` or read/write refs during render; derive keyed tab and stack views directly during render (matching `tabStates` and `stackState` in `CitationSlip.tsx`).
    - Isolate hover, preview, popover, and selection-toolbar state inside `web/src/reader/popoverStore.ts` (`useSyncExternalStore`) so `SeferReader`, `SegmentCard`, and `SegmentMakor` never re-render on pointer hover, drawer transitions, or selection changes.
-   - Zero `innerHTML` / `dangerouslySetInnerHTML` in React components (enforced by ESLint).
-   - Keep pure, framework-free extraction/formatting helpers in `web/src/reader/*.ts` or `web/src/utils/*.ts` and snap Hebrew snippet windows to word boundaries (`slipHelpers.ts`).
+   - Zero `innerHTML` / `outerHTML` / `dangerouslySetInnerHTML` across `web/` (enforced by ESLint `shem-mishmuel/dom-safety` and `shem-mishmuel/react-web`).
+   - Keep pure, framework-free extraction/formatting helpers in `web/*.ts`, `web/src/reader/*.ts`, or `web/src/utils/*.ts` and snap Hebrew snippet windows to word boundaries (`slipHelpers.ts`).
    - Keep `subscribe` and `getSnapshot` callbacks passed to `useSyncExternalStore` module-scoped or memoized to avoid re-subscription loops.
    - Use `useEffectEvent` (React 19.2+) for non-reactive callbacks read inside Effects instead of ref workarounds, and never pass Effect Events to child components or call them during render. Consider `<Activity mode="visible" | "hidden">` when hiding tabs/drawers that should preserve state/scroll while pausing effects.
 
 7. **Verification, Testing & Pre-Commit Workflow**
-   - Add unit tests under `tests/js/*.test.ts` (run with `node --test`) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts` (reusing `tests/js/fixtures/sampleMaamar.ts` where appropriate).
-   - **Hermetic TS Unit Tests (Zero Live `data/` Reads, ESLint-Enforced)**: Never import `node:fs` / `fs` or read `data/maamarim/**` / `data/indexes/**` from `tests/js/**/*.test.ts`, and never assert exact counts or coverage floors against live corpus shards (such as `kushyaTethers.length === 2` or `primaryQuoted >= 1700`). Put cross-language structural smoke checks against live `data/` exclusively in `tests/js/*.contract.ts` (run via `npm run test:contract` only when `schema/`, `web/src/lib/`, `web/src/reader/makorSegments.ts`, `web/src/types/corpus.ts`, or `web/citation-highlight.js` changes, and in CI `web-checks`), and rely on `scripts/validate_data.py` for data-only fixes.
+   - Add unit tests under `tests/js/*.test.ts` (run directly with `node --test` via Node 24 native type stripping, importing `../../web/<module>.ts` directly) for pure helpers, providing complete typed fixtures matching `web/src/types/corpus.ts` (reusing `tests/js/fixtures/sampleMaamar.ts` where appropriate).
+   - **Hermetic TS Unit Tests (Zero Live `data/` Reads, ESLint-Enforced)**: Never import `node:fs` / `fs` or read `data/maamarim/**` / `data/indexes/**` from `tests/js/**/*.test.ts`, and never assert exact counts or coverage floors against live corpus shards (such as `kushyaTethers.length === 2` or `primaryQuoted >= 1700`). Put cross-language structural smoke checks against live `data/` exclusively in `tests/js/*.contract.ts` (run via `npm run test:contract` only when `schema/`, `web/src/lib/`, `web/src/reader/makorSegments.ts`, `web/src/types/corpus.ts`, `web/citation-highlight.ts`, or `web/search-matcher.ts` changes, and in CI `web-checks`), and rely on `scripts/validate_data.py` for data-only fixes.
    - **Keep `sampleMaamar.ts` & `corpus-smoke.contract.ts` Evolving With the Schema**: Whenever you add or modify fields in `web/src/types/corpus.ts` or `schema/*.schema.json`, introduce a new inline annotation layer (such as a new `Segment` field or `makorSegments.ts` node kind), or add a new corpus-processing feature in `web/src/lib/`, update `tests/js/fixtures/sampleMaamar.ts` (`SAMPLE_MAAMAR` / `SAMPLE_GRAPH`) with representative sample data in the same commit—always computing character offsets via `spanOf()` (never manually counting Unicode nikud codepoints)—and add a matching structural-only invariant (no exact counts/floors) to `tests/js/corpus-smoke.contract.ts`.
-   - Add live-UI Playwright coverage under `tests/ui/*.spec.js` using user-facing ARIA roles, labels, visible text, URLs, and computed styles:
+   - Add live-UI Playwright coverage under `tests/ui/*.spec.ts` using user-facing ARIA roles, labels, visible text, URLs, and computed styles:
      - Prefer semantic Playwright locators (`getByRole`, `getByLabel`, visible text) and web-first auto-retrying assertions; never use `page.waitForTimeout()`.
-     - **Derive corpus-dependent selectors dynamically**: never hardcode `?footnote=N` indices, `citation_id` strings, or Hebrew `display_ref_he` / `display_he` labels in `tests/ui/*.spec.js`. Look them up from `loadMaamar(...)` at runtime (e.g. `findIndex((c) => c.cited_via?.length > 0)`, `viaEntry.display_he`, `outerCit.citation_id`) so corpus imports or citation re-ordering cannot break E2E tests.
+     - **Derive corpus-dependent selectors dynamically**: never hardcode `?footnote=N` indices, `citation_id` strings, or Hebrew `display_ref_he` / `display_he` labels in `tests/ui/*.spec.ts`. Look them up from `loadMaamar(...)` (`tests/ui/corpus.ts`) at runtime (e.g. `findIndex((c) => (c.cited_via?.length ?? 0) > 0)`, `viaEntry.display_he`, `outerCit.citation_id`) so corpus imports or citation re-ordering cannot break E2E tests.
      - Assert **resolved** async UI states (for example `<details open>` actually displaying loaded snippet text / `<mark>`, never stopping after checking the `<details>` is open or seeing `"Loading..."`).
      - Test both Hebrew (`he`) and English (`en`) modes when changing directional icons, labels, or layout, including verifying computed CSS `transform` on directional SVGs inside `dir="ltr"` containers.
      - Test multi-slice spans (count of `.cit-active` matches total slice count) and nested slip stacking (`newBox.y < prevBox.y` plus `Escape` popping one level).
-   - After any non-trivial `web/` edit, run a fresh read-only `research` subagent review using [shem-mishmuel-web-review](../shem-mishmuel-web-review/SKILL.md) paired with a `180s` conditional `schedule(..., TimerCondition=<id>)` watchdog.
-   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and run the full verification mirroring CI (or run `uv run python scripts/run_affected_checks.py` to select all affected suites automatically). **Never** skip unrelated Playwright specs after `web/`, `index.html`, `public/`, or shared `tests/ui/` helper edits—header, layout, i18n, and ToC changes routinely break other specs (for example `navigation-routing.spec.js`):
+   - After any non-trivial `web/` or `tests/ui/` edit, run a fresh read-only `research` subagent review using [shem-mishmuel-web-review](../shem-mishmuel-web-review/SKILL.md) paired with a `180s` conditional `schedule(..., TimerCondition=<id>)` watchdog.
+   - Before every frontend/docs commit (kept separate from `data/` commits per `AGENTS.md` Rule 2), update the relevant note in `docs/engineering-fixes/` and run the full verification mirroring CI (or run `uv run python scripts/run_affected_checks.py` to select all affected suites automatically). **Never** skip unrelated Playwright specs after `web/`, `index.html`, `public/`, or shared `tests/ui/` helper edits—header, layout, i18n, and ToC changes routinely break other specs (for example `navigation-routing.spec.ts`):
      ```powershell
-     npm run check
+     npm run check           # check:no-js && 4-project tsc && eslint --max-warnings=0 && node --test
      npm run test:contract   # only when schema/ or TS corpus parsers change
      npm run build
      npx playwright test     # full E2E suite matching CI web-e2e (never only edited specs)
@@ -89,6 +98,7 @@ The interactive reader under `web/` is a **React 19 + strict TypeScript** applic
 
 ## Further Reference
 
+- Complete TypeScript migration & Zero-JavaScript guardrails: [Note 84](../../../docs/engineering-fixes/84-complete-typescript-migration-and-zero-javascript-guardrails.md)
 - Two-Ink Design Language & Citation Slip architecture: [Note 64](../../../docs/engineering-fixes/64-two-ink-design-language-citation-slip-and-d1-d3-demos.md)
 - React 19 migration & selection survival: [Note 44](../../../docs/engineering-fixes/44-react-typescript-migration-and-query-layer.md)
 - Navigation speedups & render isolation: [Note 45](../../../docs/engineering-fixes/45-client-navigation-and-render-optimization.md)

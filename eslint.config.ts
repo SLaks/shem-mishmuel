@@ -48,15 +48,28 @@ const noDescendantDirSelectorRule: Rule.RuleModule = {
 
 export default defineConfig(
   globalIgnores([
+    ".githooks/**",
     "dist/**",
     "playwright-report/**",
     "test-results/**",
     ".venv/**",
     "data/**",
     "local_db/**",
-    "public/**",
-    "playwright.config.js",
   ]),
+  {
+    name: "shem-mishmuel/ban-javascript-files",
+    files: ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.jsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program",
+          message:
+            "JavaScript files (.js/.mjs/.cjs/.jsx) are banned in this repository. Author strict TypeScript (.ts/.tsx) instead.",
+        },
+      ],
+    },
+  },
   {
     name: "shem-mishmuel/typescript",
     files: ["**/*.ts", "**/*.tsx"],
@@ -202,7 +215,7 @@ export default defineConfig(
   },
   {
     name: "shem-mishmuel/playwright-ui",
-    files: ["tests/ui/**/*.js"],
+    files: ["tests/ui/**/*.ts"],
     extends: [playwright.configs["flat/recommended"]],
   },
   {

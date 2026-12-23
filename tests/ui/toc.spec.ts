@@ -1,10 +1,5 @@
-import { test, expect, waitForReaderReady } from "./fixtures.js";
-import {
-  FIRST_MAAMAR_ID,
-  SECOND_MAAMAR_ID,
-  RICH_MAAMAR_ID,
-  loadMaamar,
-} from "./corpus.js";
+import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, SECOND_MAAMAR_ID, loadMaamar } from "./corpus.ts";
+import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const secondMaamar = loadMaamar(SECOND_MAAMAR_ID);
@@ -31,7 +26,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await yearTab.click();
     await expect(page).toHaveURL(/axis=year/);
     await expect(yearTab).toHaveAttribute("aria-current", "true");
-    await expect(toc.getByText("שנת תער\"א").first()).toBeVisible();
+    await expect(toc.getByText('שנת תער"א').first()).toBeVisible();
 
     await occasionsTab.click();
     await expect(page).toHaveURL(/axis=occasions/);
@@ -56,20 +51,20 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     // Filter by Hebrew keyword
     await searchBox.fill("פורענות שכם");
     await expect(
-      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) }),
     ).toBeVisible();
     await expect(
-      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) }),
     ).toBeHidden();
     await expect(page).toHaveURL(/[?&]q=/);
 
     // Filter by numeric year
     await searchBox.fill("5680");
     await expect(
-      toc.getByRole("link", { name: new RegExp(richMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(richMaamar.title.header_he) }),
     ).toBeVisible();
     await expect(
-      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) }),
     ).toBeHidden();
 
     // Filter by English section name
@@ -78,16 +73,14 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
 
     // Empty state on non-matching query
     await searchBox.fill("קישקוש_שאינו_קיים_בספר_12345");
-    await expect(
-      toc.getByText("לא נמצאו מאמרים התואמים לחיפוש.")
-    ).toBeVisible();
+    await expect(toc.getByText("לא נמצאו מאמרים התואמים לחיפוש.")).toBeVisible();
 
     // Clear restores list (expand first section/year since ToC defaults to collapsed)
     await searchBox.fill("");
     await toc.locator(".toc-section-header").first().click();
     await toc.locator(".toc-section-block").first().locator(".toc-year-toggle").first().click();
     await expect(
-      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) }),
     ).toBeVisible();
   });
 
@@ -102,7 +95,11 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     const richSectionHeader = toc.locator(".toc-section-header").first();
     await expect(richSectionHeader).toHaveAttribute("aria-expanded", "true");
     // Expand the year group containing richMaamar (vayeshev-5680-01 -> year 5680 / תר״פ)
-    await toc.locator(".toc-section-block").first().getByRole("button", { name: /תר״פ|תר"פ/ }).click();
+    await toc
+      .locator(".toc-section-block")
+      .first()
+      .getByRole("button", { name: /תר״פ|תר"פ/ })
+      .click();
     const richLink = toc.getByRole("link", {
       name: new RegExp(`מקורות.*${richMaamar.title.header_he}`),
     });
@@ -133,9 +130,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await expect(trailLink).toBeHidden();
   });
 
-  test("displays Continue Reading banner in ToC for prior reading position", async ({
-    page,
-  }) => {
+  test("displays Continue Reading banner in ToC for prior reading position", async ({ page }) => {
     await page.goto(`/maamar/${RICH_MAAMAR_ID}/5`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
@@ -194,7 +189,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     const searchBox = toc.getByPlaceholder(/חיפוש בכותרת/);
     await searchBox.fill(firstMaamar.title.header_he);
     await expect(
-      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) }),
     ).toBeVisible();
 
     // Clearing search restores the collapsed state
@@ -216,9 +211,7 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await expect(firstYearItem).toBeVisible();
   });
 
-  test("sticky-scrolls ToC section and year headers inside #toc-tree", async ({
-    page,
-  }) => {
+  test("sticky-scrolls ToC section and year headers inside #toc-tree", async ({ page }) => {
     await page.goto("/");
     await waitForReaderReady(page, firstMaamar.title.header_he);
 
@@ -229,31 +222,33 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await firstSectionHeader.click();
     await firstYearToggle.click();
 
-    const scrollMetrics = await tocTree.evaluate((tree) => {
-      const block = tree.querySelector(".toc-section-block");
-      const secHeader = block?.querySelector(":scope > .toc-section-header");
-      const yearToggle = block?.querySelector(".toc-year-toggle");
-      if (!block || !secHeader || !yearToggle) return null;
+    const scrollMetrics = assertDefined(
+      await tocTree.evaluate((tree) => {
+        const block = tree.querySelector<HTMLElement>(".toc-section-block");
+        const secHeader = block?.querySelector(":scope > .toc-section-header");
+        const yearToggle = block?.querySelector(".toc-year-toggle");
+        if (!block || !secHeader || !yearToggle) return null;
 
-      // Scroll slightly into the first section so both headers stick
-      const scrollTarget = Math.min(180, Math.max(40, block.offsetHeight - 120));
-      tree.scrollTop = scrollTarget;
+        // Scroll slightly into the first section so both headers stick
+        const scrollTarget = Math.min(180, Math.max(40, block.offsetHeight - 120));
+        tree.scrollTop = scrollTarget;
 
-      const treeRect = tree.getBoundingClientRect();
-      const secRect = secHeader.getBoundingClientRect();
-      const yearRect = yearToggle.getBoundingClientRect();
-      return {
-        scrollTop: tree.scrollTop,
-        secComputedPosition: getComputedStyle(secHeader).position,
-        yearComputedPosition: getComputedStyle(yearToggle).position,
-        treeTop: treeRect.top,
-        secTop: secRect.top,
-        secBottom: secRect.bottom,
-        yearTop: yearRect.top,
-      };
-    });
+        const treeRect = tree.getBoundingClientRect();
+        const secRect = secHeader.getBoundingClientRect();
+        const yearRect = yearToggle.getBoundingClientRect();
+        return {
+          scrollTop: tree.scrollTop,
+          secComputedPosition: getComputedStyle(secHeader).position,
+          yearComputedPosition: getComputedStyle(yearToggle).position,
+          treeTop: treeRect.top,
+          secTop: secRect.top,
+          secBottom: secRect.bottom,
+          yearTop: yearRect.top,
+        };
+      }),
+      "scrollMetrics",
+    );
 
-    expect(scrollMetrics).not.toBeNull();
     expect(scrollMetrics.scrollTop).toBeGreaterThan(0);
     expect(scrollMetrics.secComputedPosition).toBe("sticky");
     expect(scrollMetrics.yearComputedPosition).toBe("sticky");

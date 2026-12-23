@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    // Type-check only: Node runs the tests directly via native type stripping.
+    // Type-check only: Node runs TypeScript directly via native type stripping.
     "noEmit": true,
     "target": "es2024",
     "lib": ["es2024", "dom", "dom.iterable"],
@@ -44,9 +44,10 @@
   },
   "include": [
     "tests/js/**/*.ts",
+    "tests/ui/**/*.ts",
     "web/*.ts",
     "web/eslint-plugins.d.ts",
-    "scripts/node-ts-resolver.ts"
+    "scripts/*.ts"
   ],
   "exclude": ["web/sw/**/*.ts"]
 }

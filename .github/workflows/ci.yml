@@ -64,11 +64,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-node-deps
+      - name: Enforce zero JavaScript files (TypeScript-only policy)
+        run: npm run check:no-js
       - name: Type-check (tsc, strict)
         run: npm run typecheck
       - name: Lint (ESLint + typescript-eslint strictTypeChecked)
         run: npm run lint
-      - name: Run JS unit tests (node --test)
+      - name: Run TS unit tests (node --test)
         run: npm run test:unit
       - name: Run live-corpus TS contract smoke tests
         run: npm run test:contract

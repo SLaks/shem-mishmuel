@@ -14,12 +14,12 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { tokenizeClientQuery } from "../../web/search-matcher.js";
+import { tokenizeClientQuery } from "../../web/search-matcher.ts";
 
 import {
   buildExcerptHighlightRuns,
   type ExcerptHighlightRun,
-} from "../../web/citation-highlight.js";
+} from "../../web/citation-highlight.ts";
 import { buildCrossYearMatrixFromMaamarim } from "../../web/src/lib/crossYearMatrix.ts";
 import {
   buildLineageTriadGenealogyRoots,
