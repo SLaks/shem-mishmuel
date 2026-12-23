@@ -378,3 +378,27 @@ If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote
 
 - **Cue Author (`Model: "inherit"`, `cabatch_*.json` -> `cue_authored/caauthored_*.json`, `--kind cue_author`)**: Emit ONE JSON object per `cue_id` (`resolution`: `"sefaria_match"|"external_print"|"non_citational"`, `w_start`/`w_end`, `selected_sefaria_ref` strictly from `candidates[]`, `external_title_he`, `citation_mode`, `reason_he`). Validate via `uv run python scripts/validate_batch.py --kind cue_author --in <IN_FILE> --out <OUT_FILE>`.
 - **Cue Blind Judge (`Model: "inherit"`, `cbbatch_*.json` -> `cue_blind_verdicts/cbverdict_*.json`, `--kind cue_blind`)**: Read ONLY `<IN_FILE>`. Emit ONE JSON object per `blind_id` (`src_claim_he`, `tgt_claim_he`, `verdict`: `"accepted"|"accepted_with_girsa_note"|"marked_unconfirmed"|"rejected"`, optional `notes`). Validate via `uv run python scripts/validate_batch.py --kind cue_blind --in <IN_FILE> --out <OUT_FILE>`.
+
+---
+
+## 13. Contextual Rashei Tevos Disambiguator (`Model: "flash"`, `--kind rtbatch`)
+
+```text
+Disambiguate each polysemous Hebrew abbreviation (`rashei_tevos`) item in `<IN_FILE>` from its surrounding discourse sentence and write the JSON array directly to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Read `<IN_FILE>` once (supports `{"items": [...]}` envelope or flat array). Each item has `item_id`, `abbr`, `allowed_options`, `raw_context`, and optional `context_hint`.
+- Emit ONE JSON object per `item_id` matching the EXACT `item_id` of that input entry (NEVER shift `expanded_he` across adjacent `item_id`s!).
+- `expanded_he` MUST be chosen verbatim from that specific item's `allowed_options` list and MUST match `abbr`'s acronym initials, classical idiom, or 1-/2-letter proclitic + gematria value in context (enforced by `is_plausible_rt_expansion` and `corrupt_rt_prefixes` in `validate_batch.py`, `repair_rashei_tevos.py`, and `validate_data.py`). Never concatenate slash alternatives (`"A / B"`) or double-prefix proclitics (`האמר רבי יוחנן` for `האר"י`).
+
+Golden 2-item output format:
+[
+  {"item_id": "rt_0001", "expanded_he": "כמו שכתוב"},
+  {"item_id": "rt_0002", "expanded_he": "דרב הונא"}
+]
+
+After `write_file` to `<OUT_FILE>`, run ONLY:
+  uv run python scripts/validate_batch.py --kind rtbatch --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```

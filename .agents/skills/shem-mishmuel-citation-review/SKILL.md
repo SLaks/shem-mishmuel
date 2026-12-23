@@ -27,6 +27,7 @@ Before sampling for LLM reading, run both zero-LLM corpus scanners:
 ```powershell
 uv run python scripts/ingest_user_report.py --audit-process
 uv run python scripts/prepare_citation_review_packets.py --audit-all
+uv run python scripts/validate_data.py
 ```
 
 These report exact corpus-wide counts for deterministic defects (`mid_word_anchor_slice`, `unbalanced_bracket_span`, `non_laminar_crossing`, `raw_otzaria_chunk_ref`, `chapter_index_year_work_ref`, `post_1926_anachronism`, `paraphrase_verified_girsa`, `editorial_parity_issue`, `quote_only_parallel`, `garbled_angle_label`, `tier5plus_cited_via`, `duplicate_same_seg_ref`, `duplicate_paragraph_concept`, `missing_long_quote_spans`, `overwide_quote_spans`, `anaphoric_zohar_no_referent`, `intra_maamar_work_split`, `gloss_rt_overlap`, `scorer_escalate_or_flags`).
@@ -111,7 +112,7 @@ Every complaint class raised across past *Shem MiShmuel* review threads is mappe
 - **`B13` Inside-Excerpt `quote_spans` & `diyuk_span` Highlight Bugs**: Wrong clause highlighted in `«...»`, missing `quote_spans` on a long (`>= 12`-word) excerpt, over-highlighting (`> 82%`), missing/misaligned `diyuk_span` (`⟪...⟫`), or false `verified_girsa_variant` boilerplate on paraphrase/allusion.
 - **`B14` Editorial Punctuation & Curly-Quote Misalignment**: Orphan/unbalanced `”`/`“`, curly quotes wrapping introducers/meta-tokens/paraphrases/`implicit_allusion`, mid-word quote (`ש”תבעל`), `¶` sub-segment split severing a quote introducer (`שאמרו\n\n”יפה שעה`), or stray indirect-question `?`.
 - **`B15` Broken Citation Chains & Garbled Angle Labels**: `cited_via` pointing to Tier 5+ Acharonim, backward commentary inversion, cross-block stealing, or folded/truncated `angle_label_he` (e.g., `תירוצימ`).
-- **`B16` Term Gloss (`glosses_he`) Redundancies**: Mirroring or overlapping `rashei_tevos` abbreviations, explaining plain/obvious Hebrew, repeating a gloss within the same maamar, or naming a source inside a gloss without linking it.
+- **`B16` Term Gloss (`glosses_he`) & `rashei_tevos` Plausibility Defects**: Glosses mirroring or overlapping `rashei_tevos` abbreviations, explaining plain/obvious Hebrew, repeating a gloss within the same maamar, naming a source inside a gloss without linking it, or offset-shifted/implausible `segments[].rashei_tevos` expansions whose initials or 1-/2-letter proclitic gematria contradict `abbr` (`is_plausible_rt_expansion`).
 
 ### C. Parallels & Expounders Insightfulness & New Angles (`C17–C22`)
 - **`C17` Quote-Only / Non-Additive Parallel**: Merely re-quotes an already-cited Midrash, Gemara, or verse without adding original reasoning, mechanism, or application.

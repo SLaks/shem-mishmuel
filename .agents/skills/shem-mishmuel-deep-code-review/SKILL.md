@@ -18,7 +18,7 @@ Use this skill whenever the user asks for an in-depth, creative, end-to-end revi
 
 Run these four read-only telemetry passes in parallel on Turn 1:
 1. **Live Coverage Measurement**:
-   `uv run pytest -n auto --cov=scripts --cov=.agents/skills/shem-mishmuel-pipeline/scripts --cov-report=term-missing:skip-covered --cov-report=json:<scratch>/coverage.json -q`
+   `uv run pytest -n auto --cov=scripts --cov=.agents/skills/shem-mishmuel-pipeline/scripts --cov-branch --cov-report=term-missing:skip-covered --cov-report=json:<scratch>/coverage.json -q`
    Capture overall statement coverage, any live test failures on `HEAD`, the 0%–25% coverage desert, and the top 25 files by missed statements.
 2. **Static Toolchain & Zero-JS Baseline**:
    `uv run ruff check --statistics`, `uv run ty check`, and `npm run check` (`check:no-js` + 4-project `tsc` + `eslint --max-warnings=0` + `test:unit`).
@@ -27,7 +27,8 @@ Run these four read-only telemetry passes in parallel on Turn 1:
    - Total files, total LOC, top 20 monoliths, longest functions (`>= 120` lines).
    - Duplicate function names, duplicate module-level constants, duplicate regex literals across files.
    - Broad short `except Exception` handlers, direct stdlib `json.loads`/`json.load` counts, raw `open(..., "w")` writes, and `dict[str, Any]` return density.
-   - `AdaptiveLearningStore` call graph (which `record_*` / `get_*` / `lookup_*` / `locked_update` methods have production writers vs. readers).
+   - `AdaptiveLearningStore` & `smlib.adaptive_patterns` call graph (verifying every `PIPELINE_POLICIES` bucket and `adaptive_patterns_seed.json` group has both active dynamic readers and post-Canary writers, flagging any `import`-time frozen snapshots or seed-only `get_seed_pattern_*` validator bypasses, and classifying remaining hardcoded regexes/sets into true Unicode/phonological invariants vs. domain heuristics).
+   - Validator parity & un-replayed override drift: compare `validate_batch.py` / `repair_*.py` checks against `validate_data.py` and scan live `data/maamarim/**/*.json` (`segments[].rashei_tevos`, `glosses_he`, `citations`, `editorial`) for stale artifacts left behind by earlier `local_db/*_overrides.json` cleanups.
 4. **Live Data & DB Telemetry (Read-Only)**:
    - Inspect `local_db/pipeline_learning.json` for `promoted`/`pinned` anomalies (poisoned authority cues, corrupted work priors, key-format mismatches, 0-entry canary pools, `< 15%` channel precision collapses).
    - Run `EXPLAIN QUERY PLAN` on hot queries in `local_db/sefaria.sqlite` and `local_db/citation_graph.sqlite` to spot full table scans (`SCAN ...`).
@@ -44,7 +45,7 @@ Dispatch 4 read-only `research` subagents in parallel (pointing each to `<scratc
    - Separate genuine divergent duplicate functions/regexes from thin backward-compat shims; audit Option-C vs. Standalone sibling parity and raw untyped contract reads.
 2. **Accuracy, Adaptive Learning & 68-Volume Generalizability Auditor**:
    - Audit every pipeline and rule list in `AdaptiveLearningStore.PIPELINE_POLICIES` for closed-loop parity (writer exists? reader exists? exact key/payload codec match? survivorship bias or global over-banning? `run_id` collisions? unsaved in-memory mutations?).
-   - Hunt for first-5-section assumptions that break across all 68 volumes (Chumash Bereishis–Devarim, Moedim, Arba Parshiyos, Yerushalmi, Halacha/Rambam/Shulchan Aruch, two-word Zohar Parshiyot, alphabetical starvation in Phase 3 indexes).
+   - Hunt for early-section assumptions that break across all 68 volumes (pilot-section verse literals in splitters/matchers, 1-letter-only proclitic stripping that misses 2-letter compound proclitics like `שבי"ז -> שבשבע עשרה`, 2-letter preposition proclitic collisions like `מן`/`על`/`אל`/`של` vs. `שמן`/`בעל`/`מלא`, Chumash Bereishis–Devarim, Moedim, Arba Parshiyos, Yerushalmi, Halacha/Rambam/Shulchan Aruch, two-word Zohar Parshiyot, alphabetical starvation in Phase 3 indexes).
 3. **Reliability, Robustness, Performance & 68-Volume Scalability Auditor**:
    - Check every blind merger for missing-verdict Canary bypasses and trivially detectable decoys; check HTTP `POST` retry policy (`retry_non_idempotent`); check `--dry-run` side-effect leaks; check pre-commit `corpus_epoch` bumps, lock/heartbeat races, and unsorted `.glob()` non-determinism.
    - Model 12x scale (~3,500 shards, ~70K citations): find O(N^2) loops, multi-GB RAM slurps, full SQLite table scans, unbatched per-row commits, and redundant full-corpus shard reloads.

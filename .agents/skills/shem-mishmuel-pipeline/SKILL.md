@@ -38,6 +38,7 @@ All corpus shards use `schema_version: "2.0.0"` under the Option C editorial mod
 | Self-Ref Author / Blind (Step 6E) | `selfref_author_batches/srabatch_*.json` / `selfref_blind_batches/srbbatch_*.json` (`<= 42 KB`) | `flash` / `inherit` | `10–15` | `selfref_author` / `selfref_blind` |
 | Typo Triage (Step 6D) | `typo_triage_batches/tbatch_*.json` (`<= 36 KB`, tail-merged `<= 44 KB`) | `flash` | `10–15` | `typo_triage` |
 | Typo Blind Judge (Step 6D) | `typo_blind_batches/tbbatch_*.json` (`<= 44 KB`, `<= 26` items) | `inherit` | `10–15` | `typo_blind` |
+| Contextual RT Disambiguator (Step 6F) | `local_db/rt_disambig_batches/rtbatch_[0-9]*.json` (`<= 40 KB`) | `flash` | `10–15` | `rtbatch` |
 
 ---
 
@@ -199,11 +200,15 @@ uv run python scripts/temporal_selfref_resolver.py --merge --run-dir local_db/ru
 *(Note: Run `verify_stage_outputs.py --stage post-merge` in **Step 7** AFTER Step 6F `--fetch-dicta`, Phase 2 apparatus, cross-year evolution, and `enrich_corpus_post_import.py` so `missing_dicta_cache` and Step 7B `P0 == 0` audit gates verify the final post-mutation shards.)*
 *(Both `temporal_selfref_resolver.py --prepare-candidates`/`--merge` and `parallel_retriever.py --retrieve` auto-scope to `<run_dir>/range_plan.json` whenever present; after importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 
-### Self-Healing Adaptive Learning Across All 9 Verification Pipelines
-All `9` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `nikud`, and `citation_zone`) automatically read learned allowlists/denylists/priors/bigrams during candidate generation & overlay repair, refresh auto-mined `local_db/corpus_quote_memory.json` on every corpus commit (`smlib.corpus_commit` + `smlib.corpus_quote_memory`), use SQLite `chronology_tier` (`smlib.chronology`) + `comparative_witness_ab` blind escalation for competing classical witnesses, and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (outside-repo temp test directories are automatically isolated via `resolve_learning_path`). Inspect learned state, channel drift alerts, sync recurring contextual nikud overrides into transferable bigram rules, or apply human overrides with:
+### Self-Healing Adaptive Learning Across All 16 Pipelines & 26 Pattern Groups
+All `16` `AdaptiveLearningStore` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `span_alignment`, `nikud`, `obligation_ledger`, `citation_actions`, `detector_recall`, `citation_zone`, `rashei_tevos`, `external_sources`, `expounder`, plus `pattern_registry` overlaying all `26` declarative word-list/cue/regex groups in `scripts/smlib/adaptive_patterns_seed.json`) dynamically read `mtime_ns`-cached overlays (`FileBackedCache`, zero import-time snapshots) with `0.04` demotion hysteresis, refresh auto-mined `local_db/corpus_quote_memory.json` (`_QUOTE_INDEX_CACHE` `O(S)` lookup) on every corpus commit (`smlib.corpus_commit` + `smlib.corpus_quote_memory`), use SQLite `chronology_tier` (`smlib.chronology`) + `comparative_witness_ab` blind escalation for competing classical witnesses, and update `local_db/pipeline_learning.json` via `AdaptiveLearningStore.locked_update` **strictly after Canary decoy gates pass (`< 3%` false-accepts)**. Inspect learned state, check red-flag precision collapse, sync nikud/RT overrides, record pattern feedback, compact singletons, or apply human overrides with:
 ```powershell
 uv run python scripts/pipeline_learning_cli.py --report
+uv run python scripts/pipeline_learning_cli.py --check-red-flags
+uv run python scripts/pipeline_learning_cli.py --sync-rt-overrides
 uv run python scripts/smlib/adaptive_learning.py --sync-nikud-overrides
+uv run python scripts/pipeline_learning_cli.py --record-pattern <pattern_id> <add|suppress> "<token>" --source-id <src>
+uv run python scripts/pipeline_learning_cli.py --compact
 uv run python scripts/smlib/corpus_quote_memory.py --build
 uv run python scripts/pipeline_learning_cli.py --pin <pipeline> <list_name> <key> --note "reason"
 uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <key> --note "reason"
@@ -218,6 +223,7 @@ uv run python scripts/repair_nikud_and_homographs.py --apply --run-dir local_db/
 uv run python scripts/repair_rashei_tevos.py --prepare-batches
 # Run shem-author (Model: flash, --kind rtbatch) -> local_db/rt_disambig_authored/rtauthored_*.json
 uv run python scripts/repair_rashei_tevos.py --apply
+uv run python scripts/apply_external_source_fixes.py --index --repair
 uv run python scripts/backfill_discovered_citations.py --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --stage0 --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --prepare-s1 --run-dir local_db/runs/<run_id>
@@ -256,5 +262,5 @@ uv run python scripts/verify_docs.py
 
 ## Engineering Fixes Knowledge Base, Sefaria Report & Python Development Standards
 - **Upstream Sefaria Report Discipline**: Whenever any pipeline run, SQLite repair, or user-report audit discovers a new Sefaria export/API/taxonomy/Linker/NLP gap (missing classical works, unsplit mega-blobs, wrong category tags, homonymous collisions, or Rabbinic orthography/nikud traps), append the concise evidence and fix reference to [docs/reports/sefaria-improvement-opportunities.md](../../../../docs/reports/sefaria-improvement-opportunities.md) in the corresponding code/docs commit.
-- Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), parse blind/decision/zone contracts through `smlib.schemas`, pass all runtime dependency parameters explicitly (no optional `=None` dependencies), use `scripts/smlib/` primitives (`open_sqlite`, `bump_sqlite_corpus_epoch`, `SkipCounter`, `gate`), pass explicit `--run-dir` on all run-scoped CLIs, run a fresh `research` subagent review using `.agents/skills/shem-mishmuel-python-review/SKILL.md` after non-trivial Python changes, and run `uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, and both `unittest` + `python -O -m unittest discover -s tests/python`.
+- Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), parse blind/decision/zone contracts through `smlib.schemas`, pass all runtime dependency parameters explicitly (no optional `=None` dependencies), use `scripts/smlib/` primitives (`open_sqlite`, `bump_sqlite_corpus_epoch`, `SkipCounter`, `gate`), pass explicit `--run-dir` on all run-scoped CLIs, run a fresh `research` subagent review using `.agents/skills/shem-mishmuel-python-review/SKILL.md` after non-trivial Python changes, and run `uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, and both `uv run python -O -m pytest -n auto` and `uv run python -O -m unittest discover -s tests/python -t tests` (`-t tests` ensures `tests/python/__init__.py` activates `_isolation.py`).
 - Consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.
