@@ -131,19 +131,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:1-8:7",
-        "candidate_sefaria_ref": "External:כתבי האר\"י",
+        "candidate_sefaria_ref": "Nedarim 22b:3",
         "input_payload_sha256": "ccc82fd8f5c814d765a2712fd8a658bef5bbebf42afc1f6825caebd04a1bd111"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5672-02-s01-099",
@@ -895,7 +895,7 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
+        "target_text_fetched_from_local_db": false
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:21-22:1",
@@ -1380,7 +1380,7 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
+        "target_text_fetched_from_local_db": false
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:6",
@@ -1597,17 +1597,17 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:8-11:3",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "External:אור החמה על הזוהר ג׳:ס״א:ו׳",
         "input_payload_sha256": "8b4be7c7d8f88dad353060551c505f627e6f5a0966d6dd716e0796990f489af2"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 1.0
       },
       "verdict": "marked_unconfirmed"
     },
@@ -2668,6 +2668,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5674-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:2",
+        "candidate_sefaria_ref": "Sotah 36b:10",
+        "input_payload_sha256": "1f4a85b3079a6c74e98b68d77009815069a00bac89de4cfac4c00521982a3420"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5674-01-s07-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5674-01-s07-01",
@@ -2681,6 +2703,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:7",
         "candidate_sefaria_ref": "Bereshit Rabbah 79:1",
         "input_payload_sha256": "be9f14d108c0f87c17097f3b981a7cd8129827978f4c76dd0419ca2653cd6c1b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:10",
+        "candidate_sefaria_ref": "Bereshit Rabbah 97:1",
+        "input_payload_sha256": "971a7af19724cd9ba91502709e1686f335b2b360e68e0b22294db56d8b8e0017"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-03-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-03-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:13:1",
+        "candidate_sefaria_ref": "Exodus 20:11",
+        "input_payload_sha256": "962906b34188a0311cd5d3da69da2b4ea45810769794c19f88da3398727dd9d9"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2725,6 +2791,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:1-10:7",
         "candidate_sefaria_ref": "Rashi on Genesis 37:2:1",
         "input_payload_sha256": "07b4fd64371e2cb3ab6ac272597c34f2badaa5feb58d4dea2d6ea6dc974c1106"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:3",
+        "candidate_sefaria_ref": "Rashi on Judges 6:13:2",
+        "input_payload_sha256": "202fd379954007276678a1a7ef78cbef836196fc588f4cac784d1480b176e67d"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2800,6 +2888,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s06-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s06-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:6",
+        "candidate_sefaria_ref": "Sukkah 52b:11",
+        "input_payload_sha256": "1d8c71ee3b53c4d3aa887129e921678f3097bc94e279a092429390e2db56044b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5677-01-s06-04",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5677-01-s06-04",
@@ -2813,6 +2923,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:6",
         "candidate_sefaria_ref": "Midrash Mishlei 1:9",
         "input_payload_sha256": "4b14ac172b300d4cc56b5e9405c2d6256da1f74c97345cea47116e0efd0855e1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s12-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s12-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:12",
+        "candidate_sefaria_ref": "Sukkah 52b:11",
+        "input_payload_sha256": "e8b123293fce2ad21c4d6882d6ef3aa47a3aed362ede75a5988c28b22b2c34a7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s14-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s14-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:14",
+        "candidate_sefaria_ref": "Sukkah 52b:11",
+        "input_payload_sha256": "1dfcfc8780264b27297a3e8afd05910fc40878a75c263b61a71e0b9b1db51d24"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2888,6 +3042,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5678-01-s18-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-01-s18-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:18",
+        "candidate_sefaria_ref": "Bereshit Rabbah 98:2",
+        "input_payload_sha256": "9cd06d5e7b93dce4408bf017cf98280a64df4ff303839665e2d5ded86ebd2892"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5678-02-s05-01",
@@ -2901,6 +3077,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:20-24:5",
         "candidate_sefaria_ref": "Siddur Sefard, Shabbat Eve Maariv, Vayechulu 2",
         "input_payload_sha256": "748a35c0ef411267ad6111c609c5e4ccdf58e838c93628a992485375e232e914"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-02-s05-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:20-24:5",
+        "candidate_sefaria_ref": "Genesis 37:23",
+        "input_payload_sha256": "c94c611361f2b2766521b6622a4d0f93f94c528f4830b1724e4636228c233457"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2989,6 +3187,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:25-27:3",
         "candidate_sefaria_ref": "Bereshit Rabbah 84:14",
         "input_payload_sha256": "9376709530cb7126b9ddfdb0a924f30a2e8e9f2054e740797d800b3729edf8e4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5679-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5679-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:10",
+        "candidate_sefaria_ref": "Shemot Rabbah 21:5",
+        "input_payload_sha256": "af52bbc38ee31f83793f7d983451ca2e98b93ffa6f32a954ad13552e9075aa81"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3130,6 +3350,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5680-01-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5680-01-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:9",
+        "candidate_sefaria_ref": "Bereshit Rabbah 93:12",
+        "input_payload_sha256": "01e6154077fda7936d0625f7ffd13910c3e0149f409354fcca13168d6392f50f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5680-01-s10-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5680-01-s10-02",
@@ -3253,6 +3495,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:3",
         "candidate_sefaria_ref": "Rashi on Genesis 37:2:1",
         "input_payload_sha256": "5496d3ccb5ac8c6142249341fc6c505b1388c7df1a72ffc02c875af8820efb1d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5683-01-s03-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5683-01-s03-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:3",
+        "candidate_sefaria_ref": "Horayot 10b:5",
+        "input_payload_sha256": "f026725668eafe70669e35f7a0ccb5393ee07591ca53f72ac5fdbb30cb1a9427"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3391,7 +3655,7 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
+        "target_text_fetched_from_local_db": false
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:10",
@@ -3399,9 +3663,9 @@
         "input_payload_sha256": "6cdffd909fe68338d7343d457e47a9a0605a59aedc08bc7188453c0429979087"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
+        "ref_exists_in_local_sefaria_db": false,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.143
+        "ngram_jaccard_overlap": 0.0
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
@@ -37078,6 +37342,116 @@
           "total": 7
         },
         "notes": "שני הקטעים מפרשים את פרשת שם חם ויפת בכיסוי ערוות נח ואת ההשלכה לתולדותיהם, והמקור מאיר מדוע זכות יפת הולידה ממשלה חיצונית בעולם בלבד לעומת קדושת ישראל."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5672-06-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5672-06-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:15:1",
+        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "input_payload_sha256": "981c132fda0474a804138f39be8af234b218f5c9ab28959b92f49733999a63fe"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-01-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-01-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:4",
+        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "input_payload_sha256": "32ed2ab3492bb1d03b9c5cf84214023713234c5f1bd8ead5b69fe48fb1d52179"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5677-01-s06-03",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5677-01-s06-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:1-14:6",
+        "candidate_sefaria_ref": "Pirkei Avot 4:2",
+        "input_payload_sha256": "b0d77492f1dba7d7e05d8b14ec969a75afcead2a5f62bc3828f52c935d102246"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5679-01-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5679-01-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:5",
+        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "input_payload_sha256": "3f18d318567382f90c4169c6ae792ee374bd75b97e5755543053216bacb10ffa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5682-01-s02-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5682-01-s02-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 14:2",
+        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "input_payload_sha256": "67a2a0ebf3b6a267740cd3f784a84f6d1ff1b71669cb24162f90515333c8db88"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
     }

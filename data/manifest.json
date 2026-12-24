@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-24T11:56:12.208176+00:00",
+  "generated_at": "2026-12-24T16:31:07.574742+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,9 +24,10 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 5672,
+        "item_count": 5800,
         "license_breakdown": {
-          "See Sefaria Source Edition": 5672
+          "CC-BY-SA": 2032,
+          "See Sefaria Source Edition": 3768
         }
       },
       {
@@ -37,9 +38,9 @@
         "license_summary_en": "Classical source texts are in the Public Domain; community transcriptions, formatting, and templates on Hebrew Wikisource are licensed under CC BY-SA 4.0.",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "attribution_url": "https://he.wikisource.org/",
-        "item_count": 8,
+        "item_count": 10,
         "license_breakdown": {
-          "CC BY-SA 4.0 / Public Domain": 8
+          "CC BY-SA 4.0 / Public Domain": 10
         }
       },
       {
@@ -76,10 +77,10 @@
         "license_summary_en": "Texts sourced via Otzaria preserve their upstream origin license (Dicta CC BY-SA 4.0, National Library of Israel Public Domain, Wikisource CC BY-SA 4.0, or CC BY-NC-SA 4.0).",
         "license_url": "https://github.com/Otzaria/otzaria-library",
         "attribution_url": "https://github.com/Otzaria/otzaria-library",
-        "item_count": 72,
+        "item_count": 70,
         "license_breakdown": {
           "CC BY-SA 4.0": 8,
-          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 60,
+          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 58,
           "Public Domain (Project Ben-Yehuda)": 1,
           "See Source Edition": 3
         }
@@ -90,10 +91,10 @@
     "total_sections": 6,
     "total_maamarim": 331,
     "total_segments": 1443,
-    "local_db_indexed_segments": 3624,
-    "citations_verified_deterministic": 2334,
+    "local_db_indexed_segments": 1051246,
+    "citations_verified_deterministic": 2462,
     "citations_verified_blind_agent": 2474,
-    "citations_unconfirmed_marked": 449,
+    "citations_unconfirmed_marked": 433,
     "parallels_verified_blind_agent": 952,
     "parallels_tier1_iyun": 558,
     "parallels_tier2_ayen_od": 394,

@@ -153,16 +153,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 90,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 107,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 134,
             "replace_len": 0,
             "text": "?"
@@ -191,16 +181,6 @@
             "raw_pos": 377,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 378,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 397,
-            "replace_len": 0,
-            "text": "“"
           },
           {
             "raw_pos": 494,
@@ -289,21 +269,23 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8894,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7352,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8173,
-            "relevance": 0.9357,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.7923,
+            "relevance": 0.9356,
+            "topic_alignment": 0.9746,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -363,7 +345,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
+          "composite_score": 0.9394,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -380,10 +362,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s08-01",
@@ -412,7 +394,7 @@
         "exact_text": "ויוסף הורד מצרימה"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית ל״ט:א׳",
       "sefaria_ref": "Genesis 39:1",
@@ -425,13 +407,13 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7659,
+          "composite_score": 0.7756,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -450,10 +432,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_39.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s08-01",
@@ -469,8 +451,8 @@
           30
         ]
       ],
-      "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "angle_id": "ang-dd3db62c",
+      "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
       "apparatus_tier": "makor"
     },
     {
@@ -542,7 +524,7 @@
         "exact_text": "וירא את המקום מרחוק"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית כ״ב:ד׳",
       "sefaria_ref": "Genesis 22:4",
@@ -552,20 +534,19 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "מרחוק כי ניטלו מדרגותיו",
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בשינוי כתיב מלא במילת מרחוק בלבד",
         "diyuk_span": [
           86,
           94
         ]
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7189,
+          "composite_score": 0.7372,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -585,10 +566,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_22.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s08-02",
@@ -599,9 +580,9 @@
           "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02"
         }
       ],
-      "angle_id": "ang-157f5dff",
+      "angle_id": "ang-37ec91da",
       "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

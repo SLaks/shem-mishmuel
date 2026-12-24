@@ -268,7 +268,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7659,
+          "composite_score": 0.7756,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -288,10 +288,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 189,
@@ -326,7 +326,7 @@
           111
         ]
       ],
-      "angle_id": "ang-63861c63",
+      "angle_id": "ang-d123a7fc",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -357,13 +357,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.292,
+          "composite_score": 0.364,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1172,
-            "topic_alignment": 0.0271,
+            "relevance": 0.1165,
+            "topic_alignment": 0.0263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -416,7 +416,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -438,7 +438,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_14",
-      "angle_id": "ang-b8d43fe9",
+      "angle_id": "ang-cec8f190",
       "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
       "apparatus_tier": "makor"
     },
@@ -469,7 +469,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8898,
+          "composite_score": 0.9022,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {

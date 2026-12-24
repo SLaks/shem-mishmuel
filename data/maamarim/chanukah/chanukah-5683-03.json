@@ -448,7 +448,7 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7259,
+          "composite_score": 0.7452,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -511,13 +511,13 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6575,
+          "composite_score": 0.6866,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.6939,
-            "topic_alignment": 0.6651,
+            "relevance": 0.6918,
+            "topic_alignment": 0.6306,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -576,7 +576,7 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9174,
+          "composite_score": 0.9275,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -594,80 +594,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_20.27",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d0f827bb",
       "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה",
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5683-03-s02-083",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 228,
-        "char_end": 308,
-        "exact_text": "צמאה לך נפשי כמה לך בשרי, ובמדרש כשם שנפשי צמאה לך כך רמ\"ח אברים שיש בי צמאים לך"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ס״ט:א׳",
-      "sefaria_ref": "Bereshit Rabbah 69:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_69.1",
-      "canonical_excerpt_he": "...יג), רַבִּי יוֹסֵי בַּר זִמְרָא פָּתַח (תהלים סג, ב): כָּמַהּ לְךָ בְּשָׂרִי בְּאֶרֶץ צִיָּה וְעָיֵף בְּלִי מָיִם, רַבִּי אֶלְעָזָר בְּשֵׁם רַבִּי יוֹסֵי בַּר זִמְרָא (תהלים סג, ב): צָמְאָה לְךָ נַפְשִׁי כָּמַּהּ לְךָ, אָמַר רַבִּי אַיְּבוּ כַּכְּמֵהוֹת הַלָּלוּ שֶׁהֵן מְצַפִּין לְמַיִם. רַבָּנָן אָמְרֵי כְּשֵׁם שֶׁנַּפְשִׁי צָמְאָה לְךָ כֵּן רמ\"ח אֵבָרִים שֶׁיֵּשׁ בִּי צְמֵאִים לְךָ, הֵיכָן, בְּאֶרֶץ צִיָּה וְעָיֵף בְּלִי מָיִם. (תהלים סג, ב): [על] כֵּן בַּקֹּדֶשׁ חֲזִיתִךָ, עַל כֵּן בַּקְּדֻשָּׁה חֲזִיתִיךָ. (תהלים סג, ב): לִרְאוֹת עֻזְּךָ, זוֹ פַּמַּלְיָא שֶׁלְּךָ...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "דילוג על דברי הביניים וקישור הפסוק לדברי המדרש"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-chanukah-5683-03-s02-083",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9218,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.914,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_69.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5683-03-s02-06",
-          "sefaria_ref": "Psalms 63:2",
-          "display_he": "תהלים ס״ג:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          185,
-          389
-        ]
-      ],
-      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-06",
@@ -695,7 +628,7 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9341,
+          "composite_score": 0.9394,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -713,10 +646,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_63.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 265,
@@ -759,6 +692,73 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-chanukah-5683-03-s02-083",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 228,
+        "char_end": 308,
+        "exact_text": "צמאה לך נפשי כמה לך בשרי, ובמדרש כשם שנפשי צמאה לך כך רמ\"ח אברים שיש בי צמאים לך"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ס״ט:א׳",
+      "sefaria_ref": "Bereshit Rabbah 69:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_69.1",
+      "canonical_excerpt_he": "...יג), רַבִּי יוֹסֵי בַּר זִמְרָא פָּתַח (תהלים סג, ב): כָּמַהּ לְךָ בְּשָׂרִי בְּאֶרֶץ צִיָּה וְעָיֵף בְּלִי מָיִם, רַבִּי אֶלְעָזָר בְּשֵׁם רַבִּי יוֹסֵי בַּר זִמְרָא (תהלים סג, ב): צָמְאָה לְךָ נַפְשִׁי כָּמַּהּ לְךָ, אָמַר רַבִּי אַיְּבוּ כַּכְּמֵהוֹת הַלָּלוּ שֶׁהֵן מְצַפִּין לְמַיִם. רַבָּנָן אָמְרֵי כְּשֵׁם שֶׁנַּפְשִׁי צָמְאָה לְךָ כֵּן רמ\"ח אֵבָרִים שֶׁיֵּשׁ בִּי צְמֵאִים לְךָ, הֵיכָן, בְּאֶרֶץ צִיָּה וְעָיֵף בְּלִי מָיִם. (תהלים סג, ב): [על] כֵּן בַּקֹּדֶשׁ חֲזִיתִךָ, עַל כֵּן בַּקְּדֻשָּׁה חֲזִיתִיךָ. (תהלים סג, ב): לִרְאוֹת עֻזְּךָ, זוֹ פַּמַּלְיָא שֶׁלְּךָ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "דילוג על דברי הביניים וקישור הפסוק לדברי המדרש"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5683-03-s02-083",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9306,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.914,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_69.1",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5683-03-s02-06",
+          "sefaria_ref": "Psalms 63:2",
+          "display_he": "תהלים ס״ג:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          185,
+          389
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-chanukah-5683-03-s02-07",
       "seg_index": 2,
       "source_anchor": {
@@ -784,7 +784,7 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -802,10 +802,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_119.59",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-6f121ed3",
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
       "apparatus_tier": "makor"
@@ -837,7 +837,7 @@
         "audit_id": "aud-cit-chanukah-5683-03-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7791,
+          "composite_score": 0.8029,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -891,12 +891,12 @@
         "audit_id": "aud-cit-allusion-550daa3b",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6434,
+          "composite_score": 0.6803,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7669,
+            "relevance": 0.767,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -953,7 +953,7 @@
         "audit_id": "aud-cit-cue-chanukah-5683-03-s02-084",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6427,
+          "composite_score": 0.672,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -985,15 +985,15 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_23b.4",
-      "angle_id": "ang-c5eb41f5",
-      "angle_label_he": "יישוב דיוק המהרש\"א בהבדל בין הרגיל בנר להזהיר במזוזה",
+      "angle_id": "ang-b799a85f",
+      "angle_label_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           183,
           203
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [

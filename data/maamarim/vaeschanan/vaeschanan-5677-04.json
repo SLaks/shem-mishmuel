@@ -183,16 +183,6 @@
             "raw_pos": 403,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 525,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 538,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -292,12 +282,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7466,
+          "composite_score": 0.7738,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.8215,
+            "relevance": 0.8232,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -315,11 +305,11 @@
           55
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
-      "angle_id": "ang-0198f0aa",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-d6779c01",
       "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
       "apparatus_tier": "makor"
     },
@@ -452,12 +442,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8996,
+          "composite_score": 0.9112,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8687,
-            "relevance": 0.8996,
+            "relevance": 0.8991,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -475,11 +465,11 @@
           117
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_6.9",
-      "angle_id": "ang-d2e37272",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-7a2d2db4",
       "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
       "expounding_sources": [
         {
@@ -553,7 +543,7 @@
         "exact_text": "נחמו נחמו עמי"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ישעיהו מ׳:א׳",
       "sefaria_ref": "Isaiah 40:1",
@@ -566,13 +556,13 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7597,
+          "composite_score": 0.7665,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -591,11 +581,11 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.1",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -676,7 +666,7 @@
       "shared_anchors": [
         "Isaiah 40:2"
       ],
-      "one_line_note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן"
+      "one_line_note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע."
     }
   ],
   "theme_memberships": []
