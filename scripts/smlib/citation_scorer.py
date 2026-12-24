@@ -73,6 +73,7 @@ __all__ = [
     "AccuracyThresholds",
     "DEFAULT_WEIGHTS",
     "DEFAULT_THRESHOLDS",
+    "load_calibrated_scoring_weights",
     "CitationCorpusContext",
     "score_citation",
     "score_maamar_citations",
@@ -1623,6 +1624,38 @@ def _cached_scorer_learning_store(path: Path | None = None) -> AdaptiveLearningS
     return get_cached_learning_store(DEFAULT_LEARNING_PATH if path is None else path)
 
 
+def load_calibrated_scoring_weights(learning_path: Path | None = None) -> ScoringWeights:
+    """Load promoted monotonic L2-calibrated `ScoringWeights` from `empirical_learners` when present."""
+    try:
+        store = _cached_scorer_learning_store(learning_path)
+        payloads = store.get_active_payloads("empirical_learners", "calibrated_scorer_weights")
+    except (OSError, ValueError):
+        return DEFAULT_WEIGHTS
+    pay = payloads.get("active_simplex_v1")
+    if not isinstance(pay, dict):
+        return DEFAULT_WEIGHTS
+    raw_vals: list[float] = []
+    for dim in DIMENSIONS:
+        v = pay.get(dim)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) < 0.02:
+            return DEFAULT_WEIGHTS
+        raw_vals.append(float(v))
+    tot = sum(raw_vals)
+    if tot <= 0.0:
+        return DEFAULT_WEIGHTS
+    normed = [round(v / tot, 6) for v in raw_vals]
+    return ScoringWeights(
+        lexical_fidelity=normed[0],
+        relevance=normed[1],
+        topic_alignment=normed[2],
+        surrounding_context=normed[3],
+        work_authority_match=normed[4],
+        span_boundary_integrity=normed[5],
+        chain_coherence=normed[6],
+        chronological_plausibility=normed[7],
+    )
+
+
 def score_citation(
     cit: dict[str, Any],
     seg_raw: str,
@@ -1690,15 +1723,16 @@ def score_citation(
         "chronological_plausibility": chr_s,
     }
 
+    eff_w = load_calibrated_scoring_weights() if weights == DEFAULT_WEIGHTS else weights
     w_mean = (
-        weights.lexical_fidelity * lex_s
-        + weights.relevance * rel_s
-        + weights.topic_alignment * top_s
-        + weights.surrounding_context * ctx_s
-        + weights.work_authority_match * wrk_s
-        + weights.span_boundary_integrity * spn_s
-        + weights.chain_coherence * chn_s
-        + weights.chronological_plausibility * chr_s
+        eff_w.lexical_fidelity * lex_s
+        + eff_w.relevance * rel_s
+        + eff_w.topic_alignment * top_s
+        + eff_w.surrounding_context * ctx_s
+        + eff_w.work_authority_match * wrk_s
+        + eff_w.span_boundary_integrity * spn_s
+        + eff_w.chain_coherence * chn_s
+        + eff_w.chronological_plausibility * chr_s
     )
     weakest_dim = min(DIMENSIONS, key=lambda d: (dims[d], d))
     min_dim = dims[weakest_dim]
@@ -1792,11 +1826,20 @@ def score_maamar_citations(
     for c in doc.get("citations") or []:
         by_seg[int(c.get("seg_index") or 0)].append(c)
 
+    maamar_weights = load_calibrated_scoring_weights()
     results: list[dict[str, Any]] = []
     for c in doc.get("citations") or []:
         si = int(c.get("seg_index") or 0)
         seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
-        sc = score_citation(c, seg_raw, doc, ctx, seg_cits=by_seg[si], sqlite_conn=sqlite_conn)
+        sc = score_citation(
+            c,
+            seg_raw,
+            doc,
+            ctx,
+            seg_cits=by_seg[si],
+            sqlite_conn=sqlite_conn,
+            weights=maamar_weights,
+        )
         if write_into_doc:
             ver = c.setdefault("verification", {})
             ver["accuracy_scores"] = sc

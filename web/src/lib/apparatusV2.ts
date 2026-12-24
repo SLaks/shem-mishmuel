@@ -1214,19 +1214,24 @@ export function extractMaamarCorrespondences(
    -------------------------------------------------------------------------- */
 
 /** Return true when a citation is an unattributed/implicit allusion (`citation_mode === "implicit_allusion"`). */
+export interface ImplicitTierTestable {
+  readonly citation_mode?: string | undefined;
+  readonly apparatus_tier?: "makor" | "remez" | undefined;
+}
+
 export function isImplicitAllusionCitation(
-  cit: Pick<Citation, "citation_mode">,
+  cit: ImplicitTierTestable,
 ): boolean {
-  return cit.citation_mode === "implicit_allusion";
+  return cit.citation_mode === "implicit_allusion" || cit.apparatus_tier === "remez";
 }
 
 /**
  * Determine whether a citation should be highlighted/surfaced at the active
  * 5-Level Reading Lens: explicit citations appear from Lens `2` (`Makor + Tziyun`),
- * whereas `implicit_allusion` Tier-2 allusions surface cleanly at Lens `>= 3` (`Beit Midrash`).
+ * whereas `implicit_allusion` / `remez` Tier-2 allusions surface cleanly at Lens `>= 3` (`Beit Midrash`).
  */
 export function shouldDisplayCitationAtLens(
-  cit: Pick<Citation, "citation_mode">,
+  cit: ImplicitTierTestable,
   lensLevel: ReadingLensLevel,
   options?: { readonly includeImplicitAllusions?: boolean | undefined },
 ): boolean {
@@ -1236,14 +1241,14 @@ export function shouldDisplayCitationAtLens(
   return lensLevel >= 3;
 }
 
-export interface PartitionedCitations<T extends Pick<Citation, "citation_mode">> {
+export interface PartitionedCitations<T extends ImplicitTierTestable> {
   readonly primaryCitations: readonly T[];
   readonly implicitAllusions: readonly T[];
   readonly visibleCitations: readonly T[];
 }
 
-/** Partition citations into explicit Tier-1 citations and Tier-2 `implicit_allusion` citations for a given lens. */
-export function partitionCitationsByImplicitTier<T extends Pick<Citation, "citation_mode">>(
+/** Partition citations into explicit Tier-1 citations and Tier-2 `implicit_allusion` / `remez` citations for a given lens. */
+export function partitionCitationsByImplicitTier<T extends ImplicitTierTestable>(
   citations: readonly T[],
   lensLevel: ReadingLensLevel,
   options?: { readonly includeImplicitAllusions?: boolean | undefined },

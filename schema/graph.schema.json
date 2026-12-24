@@ -36,7 +36,8 @@
         "rare_pair_bridges_count": { "type": "integer", "minimum": 0 },
         "halacha_bridges_count": { "type": "integer", "minimum": 0 },
         "beit_abba_echoes_count": { "type": "integer", "minimum": 0 },
-        "citation_expounder_graph_count": { "type": "integer", "minimum": 0 }
+        "citation_expounder_graph_count": { "type": "integer", "minimum": 0 },
+        "longitudinal_chains_count": { "type": "integer", "minimum": 0 }
       }
     },
     "kushya_matrix": {
@@ -182,6 +183,7 @@
           "ref_b": { "type": "string", "minLength": 1 },
           "display_b_he": { "type": "string", "minLength": 1 },
           "pair_idf_score": { "type": "number", "minimum": 0 },
+          "parashah_pmi_surprise": { "type": "number", "minimum": 0 },
           "maamar_occurrences": {
             "type": "array",
             "minItems": 1,
@@ -363,6 +365,55 @@
               }
             }
           }
+        }
+      }
+    },
+    "longitudinal_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chain_id",
+          "from_maamar_id",
+          "to_maamar_id",
+          "section_id",
+          "from_year_he",
+          "to_year_he",
+          "from_year_num",
+          "to_year_num",
+          "shared_witnesses",
+          "added_witnesses",
+          "dropped_witnesses",
+          "added_operators",
+          "similarity_score"
+        ],
+        "properties": {
+          "chain_id": { "type": "string", "pattern": "^evo-[a-z0-9-]+$" },
+          "from_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "to_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "from_year_he": { "type": "string" },
+          "to_year_he": { "type": "string" },
+          "from_year_num": { "type": "integer", "minimum": 0 },
+          "to_year_num": { "type": "integer", "minimum": 0 },
+          "shared_witnesses": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "added_witnesses": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "dropped_witnesses": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "added_operators": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "similarity_score": { "type": "number", "minimum": 0 }
         }
       }
     }

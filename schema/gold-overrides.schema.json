@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.slaks.net/schema/gold-overrides.schema.json",
+  "title": "Shem MiShmuel Read-Only Gold Overrides Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "entries"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/GoldOverrideEntry"
+      }
+    }
+  },
+  "$defs": {
+    "GoldOverrideEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "category", "pipeline", "list_name", "action"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "rashei_tevos",
+            "homograph_nikud",
+            "dynastic_honorific",
+            "works_registry_pin",
+            "boundary_zone_anchor",
+            "pinned_theme",
+            "curated_ledger_rule"
+          ]
+        },
+        "pipeline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "list_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": ["pin", "revoke"]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "note": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

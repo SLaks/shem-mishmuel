@@ -2565,7 +2565,9 @@ def scan_corpus_candidates(
         learned_geresh = _lstore.get_active_set("typo", "known_good_geresh")
         learned_redups = _lstore.get_active_set("typo", "known_good_reduplications")
         learned_supp_homo = _lstore.get_active_set("typo", "suppressed_homograph_rules")
-        learned_ocr_pairs = _lstore.get_active_payloads("typo", "learned_ocr_pairs")
+        learned_ocr_pairs = dict(_lstore.get_active_payloads("typo", "learned_ocr_pairs"))
+        for k_ocr, pay_ocr in _lstore.get_active_payloads("empirical_learners", "ocr_confusion_loglikelihoods").items():
+            learned_ocr_pairs.setdefault(k_ocr, pay_ocr)
     else:
         learned_known_good = set()
         learned_geresh = set()

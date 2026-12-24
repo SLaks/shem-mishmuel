@@ -1000,6 +1000,11 @@ export function App(): ReactNode {
           const byId: Record<string, ThemeItem> = {};
           for (const t of themesDoc.themes) {
             byId[t.theme_id] = t;
+            for (const legId of t.legacy_theme_ids ?? []) {
+              if (legId !== "" && byId[legId] === undefined) {
+                byId[legId] = t;
+              }
+            }
           }
           st.themesById = byId;
           st.themesLoaded = true;

@@ -275,7 +275,7 @@ describe("resolveAllMasterIdsForText & authorWorkLookup", () => {
     assert.equal(root.children[0]?.authorHe, "אבני נזר");
   });
 
-  it("formats all 25 topology edge kinds and node kinds with zero underscores", () => {
+  it("formats all 33 topology edge kinds and node kinds with zero underscores", () => {
     const edgeKinds = [
       "cross_year_evolution",
       "reinterprets_or_supports",
@@ -302,6 +302,14 @@ describe("resolveAllMasterIdsForText & authorWorkLookup", () => {
       "angle_on_source",
       "kushya_anchors_source",
       "motif_witness",
+      "resolves_tension",
+      "builds_on_avnei_nezer",
+      "extends_maharal",
+      "transfers_halachic_operator",
+      "reinterprets_pasuk_via",
+      "contrasts_with",
+      "co_develops",
+      "evolves_into",
     ];
     for (const lang of ["he", "en"] as const) {
       const dict = getUiStrings(lang);

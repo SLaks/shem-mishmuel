@@ -40,6 +40,7 @@ if __package__ in (None, ""):
     from smlib.hebrew_text import trim_word_boundary
     from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite
     from smlib.logging_utils import get_logger
+    from smlib.hybrid_witness import build_pruned_skipgram_postings, extract_skipgram_hashes
     from smlib.quote_worthiness import compute_prose_log_odds
 else:
     from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
@@ -57,6 +58,7 @@ else:
     from .hebrew_text import trim_word_boundary
     from .io import atomic_write_json, open_readonly_or_empty_sqlite
     from .logging_utils import get_logger
+    from .hybrid_witness import build_pruned_skipgram_postings, consonantal_skeleton_token, extract_skipgram_hashes
     from .quote_worthiness import compute_prose_log_odds
 
 __all__ = [
@@ -414,14 +416,31 @@ def build_corpus_quote_memory(
     }
     entries.sort(key=lambda e: (-len(e["stems"]), -e["distinct_maamarim"], e["sefaria_ref"], e["stems"]))
     core_stem_entries.sort(key=lambda e: (-len(e["core_stems"]), -e["distinct_maamarim"], e["sefaria_ref"]))
+    witness_for_skip: dict[str, tuple[str, str]] = {}
+    for ent_s in entries:
+        s_ref = str(ent_s["sefaria_ref"])
+        samp = str(ent_s.get("sample_he") or "")
+        if s_ref and samp and s_ref not in witness_for_skip:
+            w_ent = get_works_registry().lookup_any("segments", s_ref)
+            tier_num, _yr = classify_witness_chronology(s_ref, "")
+            stratum_cat = (w_ent.category if w_ent is not None else "") or f"tier_{tier_num}"
+            witness_for_skip[s_ref] = (stratum_cat, samp)
+    skipgram_postings = {
+        h128: list(refs)
+        for h128, refs in build_pruned_skipgram_postings(
+            witness_for_skip, max_hits_per_stratum=5, min_idf_floor=1.8
+        ).items()
+    }
     mem_doc = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "entry_count": len(entries),
         "core_stem_entry_count": len(core_stem_entries),
+        "skipgram_entry_count": len(skipgram_postings),
         "witness_canonical_map": witness_canonical_map,
         "entries": entries,
         "core_stem_entries": core_stem_entries,
+        "skipgram_postings": skipgram_postings,
     }
     if write and eff_out is not None:
         atomic_write_json(eff_out, mem_doc, indent=2)
@@ -454,7 +473,12 @@ def load_corpus_quote_memory(memory_path: Path | None = None) -> dict[str, Any]:
 _QUOTE_INDEX_CACHE: dict[
     int,
     tuple[
-        int, int, dict[str, tuple[dict[str, Any], ...]], dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]]
+        int,
+        int,
+        int,
+        dict[str, tuple[dict[str, Any], ...]],
+        dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]],
+        dict[str, tuple[str, ...]],
     ],
 ] = {}
 _QUOTE_INDEX_MAX = 8
@@ -462,14 +486,19 @@ _QUOTE_INDEX_MAX = 8
 
 def _get_compiled_quote_memory_index(
     memory_doc: dict[str, Any],
-) -> tuple[dict[str, tuple[dict[str, Any], ...]], dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]]]:
+) -> tuple[
+    dict[str, tuple[dict[str, Any], ...]],
+    dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]],
+    dict[str, tuple[str, ...]],
+]:
     entries = memory_doc.get("entries") or []
     core_entries = memory_doc.get("core_stem_entries") or []
+    raw_skip = memory_doc.get("skipgram_postings") or {}
     doc_id = id(memory_doc)
-    sig = (len(entries), len(core_entries))
+    sig = (len(entries), len(core_entries), len(raw_skip))
     cached = _QUOTE_INDEX_CACHE.get(doc_id)
-    if cached is not None and (cached[0], cached[1]) == sig:
-        return cached[2], cached[3]
+    if cached is not None and (cached[0], cached[1], cached[2]) == sig:
+        return cached[3], cached[4], cached[5]
 
     by_anchor_tmp: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ent in entries:
@@ -487,10 +516,13 @@ def _get_compiled_quote_memory_index(
                 by_core_tmp[cst].append((ce_ent, req_set))
     by_rare_core = {k: tuple(v) for k, v in by_core_tmp.items()}
 
+    by_skipgram: dict[str, tuple[str, ...]] = {
+        str(hk): tuple(str(r) for r in rv) for hk, rv in raw_skip.items() if isinstance(rv, (list, tuple)) and rv
+    }
     if len(_QUOTE_INDEX_CACHE) >= _QUOTE_INDEX_MAX:
         _QUOTE_INDEX_CACHE.clear()
-    _QUOTE_INDEX_CACHE[doc_id] = (sig[0], sig[1], by_anchor_stem, by_rare_core)
-    return by_anchor_stem, by_rare_core
+    _QUOTE_INDEX_CACHE[doc_id] = (sig[0], sig[1], sig[2], by_anchor_stem, by_rare_core, by_skipgram)
+    return by_anchor_stem, by_rare_core, by_skipgram
 
 
 def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list[tuple[int, int, str, str]]:
@@ -500,7 +532,8 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     """
     entries = memory_doc.get("entries") or []
     core_entries = memory_doc.get("core_stem_entries") or []
-    if not raw_text or (not entries and not core_entries):
+    skip_entries = memory_doc.get("skipgram_postings") or {}
+    if not raw_text or (not entries and not core_entries and not skip_entries):
         return []
 
     toks = _tokenize_with_spans(raw_text)
@@ -508,7 +541,7 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     if len(content_toks) < 2:
         return []
 
-    by_anchor_stem, by_rare_core = _get_compiled_quote_memory_index(memory_doc)
+    by_anchor_stem, by_rare_core, by_skipgram = _get_compiled_quote_memory_index(memory_doc)
 
     hits: list[tuple[int, int, str, str]] = []
     for c_pos, (_ti, _cs, _ce, _raw, st1) in enumerate(content_toks):
@@ -566,6 +599,29 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
                             hits.append(
                                 (cs_span, ce_span, ce_ent["sefaria_ref"], ce_ent.get("default_role", "proof_text"))
                             )
+
+    # 128-bit 3-of-4 consonantal skeleton skip-gram lookup using identical consonantal_skeleton_token parity
+    if by_skipgram:
+        skip_toks: list[tuple[int, int, int, str]] = [
+            (word_ord, m_w.start(), m_w.end(), sk_stem)
+            for word_ord, m_w in enumerate(re.finditer(r"\S+", raw_text))
+            for sk_stem in consonantal_skeleton_token(m_w.group(0))
+        ]
+        if len(skip_toks) >= 3:
+            stems_only = [st[3] for st in skip_toks]
+            for h128, kind, idx_a, idx_b in extract_skipgram_hashes(stems_only):
+                if kind != "3of4":
+                    continue
+                cand_refs = by_skipgram.get(h128)
+                if cand_refs and len(cand_refs) == 1 and (skip_toks[idx_b][0] - skip_toks[idx_a][0] <= 6):
+                    cs_sp = skip_toks[idx_a][1]
+                    ce_sp = skip_toks[idx_b][2]
+                    while cs_sp < ce_sp and raw_text[cs_sp] in '(["״”’':
+                        cs_sp += 1
+                    while ce_sp > cs_sp and raw_text[ce_sp - 1] in '.,;:?!)]"״“‘':
+                        ce_sp -= 1
+                    if ce_sp > cs_sp:
+                        hits.append((cs_sp, ce_sp, cand_refs[0], "proof_text"))
 
     # Deduplicate overlapping hits preferring longer spans
     hits.sort(key=lambda h: (-(h[1] - h[0]), h[0]))

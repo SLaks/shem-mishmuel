@@ -31,6 +31,8 @@ import source_license_resolver as slr
 from smlib.citation_scorer import SCORER_VERSION, CitationCorpusContext, score_maamar_citations
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_raw_chunk_suffix
+from smlib.hybrid_witness import slice_quote_affine_smith_waterman
+from smlib.structural_crf import annotate_shard_blueprint_moves
 
 
 _SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
@@ -45,7 +47,11 @@ _SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
 def enforce_severe_escalate_downgrades(doc: dict[str, Any]) -> bool:
     """Downgrade deterministic `verified_exact` citations that hit severe `escalate` mismatch flags."""
     changed = False
-    for cit in doc.get("citations") or []:
+    raw_cits = doc.get("citations")
+    cits_list = raw_cits if isinstance(raw_cits, list) else []
+    for cit in cits_list:
+        if not isinstance(cit, dict):
+            continue
         ver = cit.get("verification") or {}
         if ver.get("status") != "verified_exact" or ver.get("method") == "blind_llm_two_stage":
             continue
@@ -96,6 +102,77 @@ def reconcile_girsa_notes_with_typos(doc: dict[str, Any]) -> bool:
                 changed = True
                 break
     return changed
+
+
+def assign_two_tier_makor_remez(doc: dict[str, object]) -> tuple[bool, bool]:
+    """Assign `apparatus_tier` (`makor` vs `remez`) and split inline authorial glosses (`פירוש...`, `דהיינו...`, `כלומר...`)."""
+    raw_segs = doc.get("segments")
+    segs_list = raw_segs if isinstance(raw_segs, list) else []
+    segs_by_idx = {
+        int(s["seg_index"]): str(s.get("source_raw") or "")
+        for s in segs_list
+        if isinstance(s, dict) and "seg_index" in s
+    }
+    changed = False
+    anchors_split = False
+    raw_cits = doc.get("citations")
+    cits_list = raw_cits if isinstance(raw_cits, list) else []
+    for cit in cits_list:
+        if not isinstance(cit, dict):
+            continue
+        mode = str(cit.get("citation_mode") or "")
+        ver = cit.get("verification") or {}
+        v_status = str(ver.get("status") or "")
+        anc = cit.get("source_anchor") or {}
+        ex_he = str(cit.get("canonical_excerpt_he") or "")
+        seg_raw = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
+        cs = int(anc.get("char_start") or 0)
+        ce = int(anc.get("char_end") or 0)
+        exact = str(anc.get("exact_text") or "")
+
+        # Route span-less semantic paraphrases / implicit_allusion without quote_spans to Remez drawer
+        has_qspans = bool(cit.get("quote_spans"))
+        if mode == "implicit_allusion" or (
+            mode == "paraphrase" and not has_qspans and v_status == "verified_paraphrase"
+        ):
+            target_tier = "remez"
+        else:
+            target_tier = "makor"
+
+        # Run affine-gap Smith-Waterman to split inline authorial glosses (`פירוש`, `דהיינו`, `כלומר`) cleanly
+        if (
+            target_tier == "makor"
+            and ex_he
+            and exact
+            and seg_raw
+            and 0 <= cs < ce <= len(seg_raw)
+            and seg_raw[cs:ce] == exact
+            and not cit.get("extra_anchors")
+            and any(m in exact for m in ("פירוש ", "דהיינו ", "כלומר ", 'ר"ל '))
+        ):
+            sw = slice_quote_affine_smith_waterman(
+                exact,
+                ex_he,
+                anchor_base_offset=cs,
+                citation_mode=mode,
+            )
+            if len(sw.anchor_spans) >= 2 and all(
+                0 <= s_cs < s_ce <= len(seg_raw) and seg_raw[s_cs:s_ce] == s_txt
+                for s_cs, s_ce, s_txt in sw.anchor_spans
+            ):
+                p_cs, p_ce, p_txt = sw.anchor_spans[0]
+                cit["source_anchor"] = {"char_start": p_cs, "char_end": p_ce, "exact_text": p_txt}
+                cit["extra_anchors"] = [
+                    {"char_start": e_cs, "char_end": e_ce, "exact_text": e_txt}
+                    for e_cs, e_ce, e_txt in sw.anchor_spans[1:]
+                ]
+                changed = True
+                anchors_split = True
+
+        if cit.get("apparatus_tier") != target_tier:
+            cit["apparatus_tier"] = target_tier
+            changed = True
+    return changed, anchors_split
 
 
 def scrub_collective_witness_chunks(doc: dict[str, Any]) -> bool:
@@ -160,12 +237,35 @@ def finalize_shard(
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc)
+    ch_tier, ch_split = assign_two_tier_makor_remez(doc)
+    if ch_split:
+        if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
+            ch_ed = True
+        ch.annotate_shard_citations(doc)
+    sec_slug = str(doc.get("section_id") or "")
+    is_moed_sec = sec_slug in {
+        "chanukah",
+        "purim",
+        "pesach",
+        "shavuot",
+        "rosh-hashanah",
+        "erev-rosh-hashanah",
+        "shabbat-shuvah",
+        "yom-kippur",
+        "sukkot",
+        "shabbat-chol-hamoed-sukkot",
+        "hoshana-rabbah",
+        "shemini-atzeret",
+    }
+    ch_bp = annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec)
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {
-        "chains_changed": bool(ch_chain or ch_cw or ch_down),
+        "chains_changed": bool(ch_chain or ch_cw or ch_down or ch_split),
         "expounders_changed": bool(ch_exp),
-        "editorial_changed": bool(ch_ed or ch_typg),
+        "editorial_changed": bool(ch_ed or ch_typg or ch_bp),
         "rescored": did_score,
         "licenses_changed": bool(ch_lic),
-        "changed": bool(ch_chain or ch_cw or ch_typg or ch_down or ch_exp or ch_ed or did_score or ch_lic),
+        "changed": bool(
+            ch_chain or ch_cw or ch_typg or ch_down or ch_exp or ch_ed or did_score or ch_lic or ch_tier or ch_bp
+        ),
     }

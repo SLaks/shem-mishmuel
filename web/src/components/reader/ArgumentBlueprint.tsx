@@ -1,22 +1,32 @@
-import { memo, type ReactNode } from "react";
+import { memo, useState, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import {
+  scrollBlueprintMoveIntoView,
+  type BlueprintMoveSpec,
+} from "../../reader/blueprintDomMapper.ts";
+import {
+  setActiveBlueprintStep,
+  setHoveredBlueprintStep,
+  toggleBlueprintSpineSkim,
+  useBlueprintUiState,
+} from "../../reader/blueprintStore.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
-import type { Maamar, UiLang } from "../../types/corpus.ts";
+import type { BlueprintStageKind, Maamar, UiLang } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
 
-export type BlueprintStageKind =
-  | "opening"
-  | "kushya"
-  | "mashal"
-  | "yesod"
-  | "tirutz"
-  | "avodah";
+export type { BlueprintStageKind };
 
 export interface BlueprintStageNode {
   readonly id: string;
+  readonly stepId?: string;
+  readonly moveIndex?: number;
+  readonly subLabelHe?: string;
   readonly stage: BlueprintStageKind;
   readonly segIndex: number;
   readonly summaryHe: string;
+  readonly snippetHe?: string;
+  readonly resolvesStepId?: string;
+  readonly moveSpec?: BlueprintMoveSpec;
   readonly kushyaId?: string;
   readonly targetSegs?: readonly number[];
 }
@@ -32,6 +42,22 @@ export interface ArgumentBlueprintProps {
   readonly onJumpSeg: (segIndex: number, kushyaId?: string | null) => void;
 }
 
+function updateUrlHashQuietly(stepId: string): void {
+  if (typeof window === "undefined") return;
+  const nextUrl = `${window.location.pathname}${window.location.search}#${stepId}`;
+  window.history.replaceState(window.history.state, "", nextUrl);
+}
+
+function isSegmentOffscreen(segIndex: number): boolean {
+  if (typeof document === "undefined" || typeof window === "undefined") {
+    return false;
+  }
+  const el = document.getElementById(`seg-${String(segIndex)}`);
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.bottom < 48 || rect.top > window.innerHeight - 48;
+}
+
 export const ArgumentBlueprint = memo(function ArgumentBlueprint({
   maamar,
   nodes,
@@ -45,6 +71,12 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
+  const bpState = useBlueprintUiState();
+  const [offscreenPreview, setOffscreenPreview] = useState<{
+    readonly stepId: string;
+    readonly label: string;
+    readonly snippetHe: string;
+  } | null>(null);
 
   const stageLabel = (kind: BlueprintStageKind): string => {
     switch (kind) {
@@ -67,14 +99,78 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
 
   const kushyos = maamar.mavo?.kushyos ?? [];
 
+  // Active move index for reverse scroll-spy & docked mobile Argument Stepper pill
+  const resolvedActiveIdx = (() => {
+    if (bpState.activeStepId !== null) {
+      const idx = nodes.findIndex(
+        (n) => (n.stepId ?? n.id) === bpState.activeStepId,
+      );
+      if (idx >= 0) return idx;
+    }
+    if (currentSegIndex !== null) {
+      const segIdx = nodes.findIndex((n) => n.segIndex === currentSegIndex);
+      if (segIdx >= 0) return segIdx;
+    }
+    return 0;
+  })();
+
+  const currentStepperNode = nodes[resolvedActiveIdx] ?? nodes[0];
+
+  const activateNode = (node: BlueprintStageNode): void => {
+    const isResolutionStage = node.stage === "yesod" || node.stage === "tirutz";
+    const isVeiled =
+      isKinyan &&
+      isResolutionStage &&
+      !kinyanRevealed.has("mavo") &&
+      !kinyanRevealed.has(`seg-${String(node.segIndex)}`);
+    if (isVeiled) {
+      actions.revealKinyanKey?.(`seg-${String(node.segIndex)}`);
+      return;
+    }
+    const stepId = node.stepId ?? node.id;
+    setActiveBlueprintStep(stepId);
+    if (/^p[1-9]\d*-m[1-9]\d*$/.test(stepId)) {
+      updateUrlHashQuietly(stepId);
+    }
+    if (node.moveSpec !== undefined && typeof document !== "undefined") {
+      if (scrollBlueprintMoveIntoView(document, node.moveSpec)) {
+        return;
+      }
+    }
+    const nextKushya =
+      node.kushyaId !== undefined && node.kushyaId !== ""
+        ? node.kushyaId === highlightedKushyaId
+          ? null
+          : node.kushyaId
+        : undefined;
+    onJumpSeg(node.segIndex, nextKushya);
+  };
+
   return (
     <section
       className="argument-blueprint no-print"
       aria-label={dict.blueprintAria}
       dir={dir}
     >
+      <div className="blueprint-toolbar" dir={dir}>
+        <span className="blueprint-toolbar-title">{dict.blueprintAria}</span>
+        <button
+          type="button"
+          className={`mini-pill blueprint-skim-toggle${bpState.spineSkimActive ? " active" : ""}`}
+          data-blueprint-spine-skim="1"
+          aria-pressed={bpState.spineSkimActive}
+          title={dict.blueprintSpineSkimTitle}
+          onClick={() => {
+            toggleBlueprintSpineSkim();
+          }}
+        >
+          {dict.blueprintSpineSkimBtn}
+        </button>
+      </div>
+
       <div className="blueprint-flow-grid" dir={dir}>
         {nodes.map((node, idx) => {
+          const stepId = node.stepId ?? node.id;
           const isResolutionStage =
             node.stage === "yesod" || node.stage === "tirutz";
           const isVeiled =
@@ -86,14 +182,41 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
             node.kushyaId !== undefined &&
             node.kushyaId !== "" &&
             node.kushyaId === highlightedKushyaId;
-          const isActiveSeg = currentSegIndex === node.segIndex;
+          const isFocusedStep =
+            bpState.activeStepId === stepId || bpState.hoveredStepId === stepId;
+          const isActiveSeg =
+            bpState.activeStepId === null && currentSegIndex === node.segIndex;
+          const subLbl =
+            node.subLabelHe !== undefined && node.subLabelHe !== ""
+              ? node.subLabelHe
+              : intToGematria(node.segIndex);
           const segLbl =
             uiLang === "en"
-              ? `Seg. ${String(node.segIndex)}`
-              : `אות ${intToGematria(node.segIndex)}`;
+              ? `Seg. ${String(node.segIndex)}${node.moveIndex !== undefined && node.moveIndex > 1 ? `.${String(node.moveIndex)}` : ""}`
+              : `אות ${subLbl}`;
+
+          const handleHoverEnter = (): void => {
+            setHoveredBlueprintStep(stepId);
+            if (!isVeiled && isSegmentOffscreen(node.segIndex)) {
+              setOffscreenPreview({
+                stepId,
+                label: `${stageLabel(node.stage)} (${segLbl})`,
+                snippetHe: node.snippetHe ?? node.summaryHe,
+              });
+            } else {
+              setOffscreenPreview(null);
+            }
+          };
+
+          const handleHoverLeave = (): void => {
+            setHoveredBlueprintStep(null);
+            setOffscreenPreview((prev) =>
+              prev?.stepId === stepId ? null : prev,
+            );
+          };
 
           return (
-            <div key={node.id} className="blueprint-step-cell">
+            <div key={stepId} className="blueprint-step-cell">
               {idx > 0 && (
                 <svg
                   className="blueprint-connector icon-directional"
@@ -121,28 +244,28 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
 
               <button
                 type="button"
-                className={`blueprint-node stage-${node.stage}${isActiveSeg || isActiveKushya ? " is-active" : ""}${isVeiled ? " is-veiled" : ""}`}
+                className={`blueprint-node stage-${node.stage}${isFocusedStep || isActiveSeg || isActiveKushya ? " is-active" : ""}${isVeiled ? " is-veiled" : ""}`}
                 data-blueprint-stage={node.stage}
                 data-blueprint-seg={node.segIndex}
+                data-blueprint-step={stepId}
+                onMouseEnter={handleHoverEnter}
+                onMouseLeave={handleHoverLeave}
+                onFocus={handleHoverEnter}
+                onBlur={handleHoverLeave}
                 onClick={() => {
-                  if (isVeiled) {
-                    actions.revealKinyanKey?.(`seg-${String(node.segIndex)}`);
-                    return;
-                  }
-                  const nextKushya =
-                    node.kushyaId !== undefined && node.kushyaId !== ""
-                      ? node.kushyaId === highlightedKushyaId
-                        ? null
-                        : node.kushyaId
-                      : undefined;
-                  onJumpSeg(node.segIndex, nextKushya);
+                  activateNode(node);
                 }}
               >
                 <div className="blueprint-node-head" dir={dir}>
-                  <span className="blueprint-stage-tag">{stageLabel(node.stage)}</span>
+                  <span className="blueprint-stage-tag">
+                    {stageLabel(node.stage)}
+                  </span>
                   <span className="blueprint-seg-ref">{segLbl}</span>
                 </div>
-                <div className="blueprint-node-body" dir={isVeiled ? dir : "rtl"}>
+                <div
+                  className="blueprint-node-body"
+                  dir={isVeiled ? dir : "rtl"}
+                >
                   {isVeiled ? dict.blueprintVeiledLabel : node.summaryHe}
                 </div>
               </button>
@@ -150,6 +273,21 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
           );
         })}
       </div>
+
+      {offscreenPreview !== null && (
+        <div
+          className="blueprint-preview-banner"
+          data-blueprint-preview="1"
+          dir={dir}
+        >
+          <span className="blueprint-preview-label">
+            {dict.blueprintOffscreenPreviewLabel} {offscreenPreview.label}
+          </span>
+          <span className="blueprint-preview-snippet" dir="rtl">
+            “{offscreenPreview.snippetHe}”
+          </span>
+        </div>
+      )}
 
       {kushyos.length > 0 && (
         <div className="blueprint-tether-strip" dir={dir}>
@@ -205,6 +343,64 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {currentStepperNode !== undefined && (
+        <div
+          className="blueprint-mobile-stepper no-print"
+          data-blueprint-stepper="1"
+          dir={dir}
+        >
+          <button
+            type="button"
+            className="blueprint-stepper-nav"
+            data-blueprint-stepper-prev="1"
+            disabled={resolvedActiveIdx <= 0}
+            aria-label={dict.blueprintPrevMove}
+            title={dict.blueprintPrevMove}
+            onClick={() => {
+              const prevNode = nodes[resolvedActiveIdx - 1];
+              if (prevNode !== undefined) activateNode(prevNode);
+            }}
+          >
+            {uiLang === "en" ? "◀" : "▶"}
+          </button>
+          <button
+            type="button"
+            className="blueprint-stepper-center"
+            data-blueprint-stepper-current={
+              currentStepperNode.stepId ?? currentStepperNode.id
+            }
+            onClick={() => {
+              activateNode(currentStepperNode);
+            }}
+          >
+            <span className="blueprint-stepper-badge">
+              {currentStepperNode.subLabelHe ??
+                intToGematria(currentStepperNode.segIndex)}
+            </span>
+            <span className="blueprint-stepper-stage">
+              {stageLabel(currentStepperNode.stage)}
+            </span>
+            <span className="blueprint-stepper-summary" dir="rtl">
+              {currentStepperNode.summaryHe}
+            </span>
+          </button>
+          <button
+            type="button"
+            className="blueprint-stepper-nav"
+            data-blueprint-stepper-next="1"
+            disabled={resolvedActiveIdx >= nodes.length - 1}
+            aria-label={dict.blueprintNextMove}
+            title={dict.blueprintNextMove}
+            onClick={() => {
+              const nextNode = nodes[resolvedActiveIdx + 1];
+              if (nextNode !== undefined) activateNode(nextNode);
+            }}
+          >
+            {uiLang === "en" ? "▶" : "◀"}
+          </button>
         </div>
       )}
     </section>

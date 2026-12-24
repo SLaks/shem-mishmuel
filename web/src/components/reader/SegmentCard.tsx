@@ -1,4 +1,4 @@
-import { memo, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Highlight, SegmentNote } from "../../../study-store.ts";
 import { formatRefUi } from "../../../ui-helpers.ts";
 import {
@@ -7,6 +7,17 @@ import {
   getUiStrings,
   streamLabelUi,
 } from "../../i18n/strings.ts";
+import {
+  measureSegmentMarginRailBars,
+  scrollBlueprintMoveIntoView,
+  type BlueprintMoveSpec,
+  type MarginZoneRailBar,
+} from "../../reader/blueprintDomMapper.ts";
+import {
+  setActiveBlueprintStep,
+  setHoveredBlueprintStep,
+  useBlueprintUiState,
+} from "../../reader/blueprintStore.ts";
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
 import type {
   Parallel,
@@ -32,6 +43,9 @@ import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SegmentMakor } from "./SegmentMakor.tsx";
 import { SegmentNotes } from "./SegmentNotes.tsx";
 
+const EMPTY_BLUEPRINT_MOVES: readonly BlueprintMoveSpec[] = [];
+const EMPTY_RAIL_BARS: readonly MarginZoneRailBar[] = [];
+
 export interface SegmentCardProps {
   readonly maamarId: string;
   readonly segment: Segment;
@@ -44,6 +58,9 @@ export interface SegmentCardProps {
   readonly readingLens: ReadingLensLevel;
   readonly showInlineSubheadings: boolean;
   readonly pivotRanges?: readonly { readonly start: number; readonly end: number }[];
+  readonly blueprintMoves?: readonly BlueprintMoveSpec[];
+  readonly showBlueprintRail?: boolean;
+  readonly kinyanRevealed?: ReadonlySet<string>;
   readonly inlinePopins?: readonly PinnedStudyPane[];
   readonly sharedAnnotations?: readonly SharedStandoffAnnotation[];
   readonly showNikud: boolean;
@@ -87,6 +104,9 @@ export const SegmentCard = memo(function SegmentCard({
   readingLens,
   showInlineSubheadings,
   pivotRanges,
+  blueprintMoves,
+  showBlueprintRail,
+  kinyanRevealed,
   inlinePopins,
   sharedAnnotations,
   showNikud,
@@ -226,12 +246,52 @@ export const SegmentCard = memo(function SegmentCard({
       </div>
     );
 
+  const segBlockRef = useRef<HTMLDivElement | null>(null);
+  const bpUi = useBlueprintUiState();
+  const [measuredRailBars, setMeasuredRailBars] =
+    useState<readonly MarginZoneRailBar[]>(EMPTY_RAIL_BARS);
+  const activeMoves = blueprintMoves ?? EMPTY_BLUEPRINT_MOVES;
+  const railEnabled =
+    !isYearHdr &&
+    showBlueprintRail === true &&
+    activeMoves.length > 0;
+  const railBars = railEnabled ? measuredRailBars : EMPTY_RAIL_BARS;
+
+  useEffect(() => {
+    const el = segBlockRef.current;
+    if (!railEnabled || el === null) {
+      return;
+    }
+    const revSet = kinyanRevealed ?? new Set<string>();
+    const recompute = (): void => {
+      setMeasuredRailBars(
+        measureSegmentMarginRailBars(
+          el,
+          activeMoves,
+          studyMode === "kinyan",
+          revSet,
+        ),
+      );
+    };
+    let rafId = requestAnimationFrame(recompute);
+    const obs = new ResizeObserver(() => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(recompute);
+    });
+    obs.observe(el);
+    return () => {
+      cancelAnimationFrame(rafId);
+      obs.disconnect();
+    };
+  }, [railEnabled, activeMoves, studyMode, kinyanRevealed, showNikud, showPunct]);
+
   const segBlockActive = isActiveSeg && activeSubSegIndex === null;
   const hasSharedLayer = (sharedAnnotations?.length ?? 0) > 0;
   const sefariaSegUrl = toSefariaUrl(segment.sefaria_segment_ref);
 
   return (
     <div
+      ref={segBlockRef}
       id={`seg-${String(sIdx)}`}
       data-seg={sIdx}
       className={`segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${segBlockActive ? " is-active-seg" : ""}${hasSharedLayer ? " has-shared-layer" : ""}`}
@@ -244,6 +304,56 @@ export const SegmentCard = memo(function SegmentCard({
             : `אות ${segGematriaDisplay}`
       }
     >
+      {railEnabled && railBars.length > 0 && (
+        <div
+          className="bp-margin-zone-rail no-print"
+          data-bp-margin-rail="1"
+          aria-hidden="false"
+        >
+          {railBars.map((bar) => {
+            const isBarActive =
+              bpUi.activeStepId === bar.stepId ||
+              bpUi.hoveredStepId === bar.stepId;
+            return (
+              <button
+                key={bar.stepId}
+                type="button"
+                className={`bp-margin-zone-bar stage-${bar.stage}${isBarActive ? " is-active" : ""}${bar.isVeiled ? " is-veiled" : ""}`}
+                style={{
+                  top: `${String(bar.topPx)}px`,
+                  height: `${String(bar.heightPx)}px`,
+                }}
+                data-bp-rail-step={bar.stepId}
+                title={bar.isVeiled ? dict.blueprintVeiledLabel : `${bar.subLabelHe}: ${bar.summaryHe}`}
+                onMouseEnter={() => {
+                  setHoveredBlueprintStep(bar.stepId);
+                }}
+                onMouseLeave={() => {
+                  setHoveredBlueprintStep(null);
+                }}
+                onClick={() => {
+                  if (bar.isVeiled) {
+                    onRevealSeg(sIdx);
+                    return;
+                  }
+                  setActiveBlueprintStep(bar.stepId);
+                  if (typeof window !== "undefined") {
+                    const nextUrl = `${window.location.pathname}${window.location.search}#${bar.stepId}`;
+                    window.history.replaceState(window.history.state, "", nextUrl);
+                  }
+                  const mv = activeMoves.find((m) => m.step_id === bar.stepId);
+                  if (mv !== undefined && typeof document !== "undefined") {
+                    scrollBlueprintMoveIntoView(document, mv);
+                  }
+                }}
+              >
+                <span className="bp-margin-zone-lbl">{bar.subLabelHe}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {!isYearHdr && (
         <div className="segment-gutter" dir={dir}>
           <a
@@ -363,6 +473,53 @@ export const SegmentCard = memo(function SegmentCard({
           </button>
         </div>
       )}
+
+      {!isYearHdr &&
+        readingLens >= 3 &&
+        citations.some(
+          (c) => c.apparatus_tier === "remez" || c.citation_mode === "implicit_allusion",
+        ) && (
+          <div
+            className="ayen-od-strip remez-apparatus-strip no-print"
+            data-remez-drawer="1"
+            dir={dir}
+          >
+            <span className="ayen-od-label" dir={dir}>
+              {dict.remezDrawerLabel}
+            </span>
+            <div className="ayen-od-links">
+              {citations
+                .filter(
+                  (c) =>
+                    c.apparatus_tier === "remez" ||
+                    c.citation_mode === "implicit_allusion",
+                )
+                .map((c, idx) => {
+                  const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
+                  return (
+                    <span key={c.citation_id} className="ayen-od-entry">
+                      {idx > 0 && (
+                        <span className="ayen-od-sep" aria-hidden="true">
+                          {" · "}
+                        </span>
+                      )}
+                      <a
+                        className="ayen-od-link"
+                        href={buildCitHref(c, 0)}
+                        data-remez-cit-id={c.citation_id}
+                        title={c.biur_note_he ?? refUi}
+                        dir={dir}
+                      >
+                        <bdi dir="rtl">
+                          [{String(c._num)}] {refUi}
+                        </bdi>
+                      </a>
+                    </span>
+                  );
+                })}
+            </div>
+          </div>
+        )}
 
       {!isYearHdr && readingLens >= 3 && tier2Pars.length > 0 && (
         <div className="ayen-od-strip no-print" dir={dir}>

@@ -1,5 +1,7 @@
 import type { NumberedCitation } from "./makorSegments.ts";
 import type { BlueprintStageKind, BlueprintStageNode } from "../components/reader/ArgumentBlueprint.tsx";
+import { intToGematria } from "../utils/format.ts";
+import { compute3ConsChecksum, resolveWordSpanInText, type BlueprintMoveSpec } from "./blueprintDomMapper.ts";
 import type { ConnectedBacklinkItem } from "../components/reader/BacklinksFooter.tsx";
 import type { CompassNodeItem, CompassQuadrantsData } from "../components/reader/CompassEgoGraph.tsx";
 import type { DiyukAlignmentView } from "../components/reader/DiyukWordDiff.tsx";
@@ -216,19 +218,169 @@ export function buildDiyukWordAlignment(
   return { quoteTokens, sourceTokens };
 }
 
+export function collectMaamarBlueprintMoves(
+  maamar: Maamar,
+): readonly BlueprintMoveSpec[] {
+  const bp = buildMaamarArgumentBlueprint(maamar);
+  const stageBySeg = new Map<number, BlueprintStageKind>();
+  const summaryBySeg = new Map<number, string>();
+  for (const node of bp.nodes) {
+    const st: BlueprintStageKind =
+      node.stage === "mashal_makor" ? "mashal" : node.stage;
+    stageBySeg.set(node.segIndex, st);
+    summaryBySeg.set(node.segIndex, node.summaryHe);
+  }
+
+  const out: BlueprintMoveSpec[] = [];
+  let lastKushyaStepId: string | undefined;
+
+  for (const seg of maamar.segments) {
+    if (seg.discourse_role === "year_header" && seg.source_raw.length < 40) {
+      continue;
+    }
+    if (seg.blueprint_moves !== undefined && seg.blueprint_moves.length > 0) {
+      for (const mv of seg.blueprint_moves) {
+        if (mv.stage === "kushya") {
+          lastKushyaStepId = mv.step_id;
+        }
+        out.push(mv);
+      }
+      continue;
+    }
+
+    const wordMatches: { readonly start: number; readonly end: number; readonly word: string }[] = [];
+    const re = /\S+/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(seg.source_raw)) !== null) {
+      wordMatches.push({ start: m.index, end: m.index + m[0].length, word: m[0] });
+    }
+    if (wordMatches.length === 0) continue;
+
+    const subs = seg.editorial?.sub_segments;
+    const baseStage = stageBySeg.get(seg.seg_index) ?? "yesod";
+    const gSeg = intToGematria(seg.seg_index);
+
+    if (subs !== undefined && subs.length >= 2) {
+      let mIdx = 0;
+      for (const sub of subs) {
+        const subIdxs: number[] = [];
+        for (let wi = 0; wi < wordMatches.length; wi++) {
+          const wt = wordMatches[wi];
+          if (wt && wt.start >= sub.raw_start && wt.end <= sub.raw_end) {
+            subIdxs.push(wi);
+          }
+        }
+        const firstWi = subIdxs[0];
+        const lastWi = subIdxs[subIdxs.length - 1];
+        if (firstWi === undefined || lastWi === undefined) continue;
+        mIdx++;
+        const w0 = firstWi;
+        const w1 = lastWi + 1;
+        const pEnd = Math.min(w1, w0 + 14);
+        const stepId = `p${String(seg.seg_index)}-m${String(mIdx)}`;
+        const subStage: BlueprintStageKind =
+          mIdx === 1 && baseStage === "kushya"
+            ? "kushya"
+            : mIdx >= 2 && baseStage === "kushya"
+              ? "yesod"
+              : baseStage;
+        if (subStage === "kushya") lastKushyaStepId = stepId;
+        const phraseWords = wordMatches.slice(w0, pEnd).map((x) => x.word);
+        const extentWords = wordMatches.slice(w0, w1).map((x) => x.word);
+        out.push({
+          step_id: stepId,
+          seg_index: seg.seg_index,
+          move_index: mIdx,
+          sub_label_he: `${gSeg}.${String(mIdx)}`,
+          stage: subStage,
+          summary_he: sub.step_he ?? summaryBySeg.get(seg.seg_index) ?? phraseWords.slice(0, 8).join(" "),
+          phrase_span: {
+            word_range: [w0, pEnd],
+            checksum_3cons: compute3ConsChecksum(phraseWords),
+          },
+          extent_span: {
+            word_range: [w0, w1],
+            checksum_3cons: compute3ConsChecksum(extentWords),
+          },
+          ...((subStage === "yesod" || subStage === "tirutz") && lastKushyaStepId !== undefined
+            ? { resolves_step_id: lastKushyaStepId }
+            : {}),
+        });
+      }
+      if (mIdx > 0) continue;
+    }
+
+    const stepId = `p${String(seg.seg_index)}-m1`;
+    if (baseStage === "kushya") lastKushyaStepId = stepId;
+    const pEnd = Math.min(wordMatches.length, 14);
+    const phraseWords = wordMatches.slice(0, pEnd).map((x) => x.word);
+    const allWords = wordMatches.map((x) => x.word);
+    out.push({
+      step_id: stepId,
+      seg_index: seg.seg_index,
+      move_index: 1,
+      sub_label_he: gSeg,
+      stage: baseStage,
+      summary_he: summaryBySeg.get(seg.seg_index) ?? seg.step_he ?? phraseWords.slice(0, 8).join(" "),
+      phrase_span: {
+        word_range: [0, pEnd],
+        checksum_3cons: compute3ConsChecksum(phraseWords),
+      },
+      extent_span: {
+        word_range: [0, wordMatches.length],
+        checksum_3cons: compute3ConsChecksum(allWords),
+      },
+      ...((baseStage === "yesod" || baseStage === "tirutz") && lastKushyaStepId !== undefined
+        ? { resolves_step_id: lastKushyaStepId }
+        : {}),
+    });
+  }
+  return out;
+}
+
 export function buildMaamarBlueprintNodes(
   maamar: Maamar,
 ): readonly BlueprintStageNode[] {
   const bp = buildMaamarArgumentBlueprint(maamar);
-  return bp.nodes.slice(0, 10).map((node) => {
-    const stage: BlueprintStageKind =
-      node.stage === "mashal_makor" ? "mashal" : node.stage;
-    const primaryKushya = node.raisedKushyaIds[0] ?? node.resolvesKushyaIds[0];
+  const kushyaBySeg = new Map<number, string>();
+  for (const node of bp.nodes) {
+    const pk = node.raisedKushyaIds[0] ?? node.resolvesKushyaIds[0];
+    if (pk !== undefined) kushyaBySeg.set(node.segIndex, pk);
+  }
+  const segByIdx = new Map(maamar.segments.map((s) => [s.seg_index, s]));
+  const moves = collectMaamarBlueprintMoves(maamar);
+
+  return moves.slice(0, 14).map((mv) => {
+    const stage = ((): BlueprintStageKind => {
+      switch (mv.stage) {
+        case "opening":
+        case "kushya":
+        case "mashal":
+        case "yesod":
+        case "tirutz":
+        case "avodah":
+          return mv.stage;
+        default:
+          return "yesod";
+      }
+    })();
+    const seg = segByIdx.get(mv.seg_index);
+    const resolvedSlice =
+      seg !== undefined
+        ? resolveWordSpanInText(seg.source_nikud ?? seg.source_raw, mv.phrase_span)
+        : null;
+    const primaryKushya = kushyaBySeg.get(mv.seg_index);
     return {
-      id: node.id,
+      id: mv.step_id,
+      stepId: mv.step_id,
+      moveIndex: mv.move_index,
+      subLabelHe: mv.sub_label_he,
       stage,
-      segIndex: node.segIndex,
-      summaryHe: node.summaryHe,
+      segIndex: mv.seg_index,
+      summaryHe: mv.summary_he,
+      snippetHe: resolvedSlice?.textSlice ?? mv.summary_he,
+      moveSpec: mv,
+      ...(mv.resolves_step_id !== undefined ? { resolvesStepId: mv.resolves_step_id } : {}),
       ...(primaryKushya !== undefined ? { kushyaId: primaryKushya } : {}),
     };
   });

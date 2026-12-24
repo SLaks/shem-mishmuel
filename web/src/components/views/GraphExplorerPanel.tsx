@@ -140,6 +140,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
   const [sciteLiturgyOnly, setSciteLiturgyOnly] = useState(false);
   const sciteParams = useTopicsViewParams("tier", ["tier", "book", "multi_intent"], "s_");
   const genParams = useTopicsViewParams("tier", ["tier"], "g_");
+  const [bridgePredicateFilter, setBridgePredicateFilter] = useState<string>("all");
   const [hoveredBridgeNodeId, setHoveredBridgeNodeId] = useState<string | null>(null);
   const [hoveredBridgeEdge, setHoveredBridgeEdge] = useState<{
     readonly routeId: string;
@@ -343,9 +344,39 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
     [computeShortestBridges, effectiveFrom, effectiveTo, mode],
   );
 
+  const availableBridgePredicates = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const route of bridgeRoutes) {
+      const seenInRoute = new Set<string>();
+      for (const hop of route.hops) {
+        if (hop.edgeKindName !== undefined && !seenInRoute.has(hop.edgeKindName)) {
+          seenInRoute.add(hop.edgeKindName);
+          counts.set(hop.edgeKindName, (counts.get(hop.edgeKindName) ?? 0) + 1);
+        }
+      }
+    }
+    return Array.from(counts.entries()).map(([kind, count]) => ({ kind, count }));
+  }, [bridgeRoutes]);
+
+  const activeBridgePredicateFilter = useMemo(
+    () =>
+      bridgePredicateFilter !== "all" &&
+      availableBridgePredicates.some((p) => p.kind === bridgePredicateFilter)
+        ? bridgePredicateFilter
+        : "all",
+    [availableBridgePredicates, bridgePredicateFilter],
+  );
+
+  const filteredBridgeRoutes = useMemo(() => {
+    if (activeBridgePredicateFilter === "all") return bridgeRoutes;
+    return bridgeRoutes.filter((route) =>
+      route.hops.some((hop) => hop.edgeKindName === activeBridgePredicateFilter),
+    );
+  }, [activeBridgePredicateFilter, bridgeRoutes]);
+
   const bridgeSectionIds = useMemo(
-    () => bridgeRoutes.map((r) => `bridge-route-${r.pathId}`),
-    [bridgeRoutes],
+    () => filteredBridgeRoutes.map((r) => `bridge-route-${r.pathId}`),
+    [filteredBridgeRoutes],
   );
   const bridgeCollapse = useCollapsibleCategories(
     bridgeSectionIds,
@@ -846,6 +877,45 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             </label>
           </div>
 
+          {availableBridgePredicates.length > 1 && (
+            <div
+              className="bridge-predicate-filters"
+              role="group"
+              aria-label={dict.graphPredicateFilterAll}
+              dir={dir}
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.4rem",
+                marginTop: "0.65rem",
+              }}
+            >
+              <button
+                type="button"
+                className={`pill-filter${activeBridgePredicateFilter === "all" ? " active" : ""}`}
+                aria-pressed={activeBridgePredicateFilter === "all"}
+                onClick={() => {
+                  setBridgePredicateFilter("all");
+                }}
+              >
+                {dict.graphPredicateFilterAll} ({String(bridgeRoutes.length)})
+              </button>
+              {availableBridgePredicates.map((pred) => (
+                <button
+                  key={pred.kind}
+                  type="button"
+                  className={`pill-filter${activeBridgePredicateFilter === pred.kind ? " active" : ""}`}
+                  aria-pressed={activeBridgePredicateFilter === pred.kind}
+                  onClick={() => {
+                    setBridgePredicateFilter(pred.kind);
+                  }}
+                >
+                  {dict.compassPopupEdgeLabel(pred.kind)} ({String(pred.count)})
+                </button>
+              ))}
+            </div>
+          )}
+
           {bridgeCollapse.showCollapseAll && (
             <div style={{ marginTop: "0.65rem", display: "flex", justifyContent: "flex-end" }}>
               <button
@@ -863,12 +933,12 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
             </div>
           )}
 
-          {bridgeRoutes.length === 0 ? (
+          {filteredBridgeRoutes.length === 0 ? (
             <p dir={dir} style={{ color: "var(--ink-muted)", marginTop: "0.85rem" }}>
               {dict.graphBridgeNoPath}
             </p>
           ) : (
-            bridgeRoutes.map((route, rIdx) => {
+            filteredBridgeRoutes.map((route, rIdx) => {
               const secId = `bridge-route-${route.pathId}`;
               const maamarStops = route.hops
                 .filter(

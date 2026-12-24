@@ -1695,6 +1695,49 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             msg=f"ScaleBudgetRule IDs missing from .agents/skills/**/SKILL.md: {missing_in_skills}",
         )
 
+    def test_pipeline_stages_never_mutate_gold_overrides(self) -> None:
+        """PIPELINE_STAGES entrypoints must treat data/gold_overrides.json as strictly read-only."""
+        from smlib.pipeline_manifest import PIPELINE_STAGES
+
+        offenders: list[str] = []
+        seen_eps: set[str] = set()
+        for st in PIPELINE_STAGES:
+            if st.entrypoint in seen_eps:
+                continue
+            seen_eps.add(st.entrypoint)
+            ep_path = ROOT / st.entrypoint
+            if not ep_path.is_file():
+                continue
+            src = ep_path.read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=st.entrypoint)
+            aliased_writers: set[str] = {"write_gold_overrides_manual"}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and (node.module or "").endswith("gold_overrides"):
+                    for alias in node.names:
+                        if alias.name == "write_gold_overrides_manual":
+                            aliased_writers.add(alias.asname or alias.name)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    fn_txt = ast.unparse(node.func)
+                    if any(aw in fn_txt for aw in aliased_writers):
+                        offenders.append(f"{st.entrypoint}:{node.lineno} calls {fn_txt}")
+                    elif any(
+                        w in fn_txt
+                        for w in ("atomic_write_json", "atomic_write_text", "write_text", "write_bytes", "open")
+                    ):
+                        call_args_txt = " ".join(
+                            [*(ast.unparse(a) for a in node.args), *(ast.unparse(kw) for kw in node.keywords)]
+                        )
+                        if ("gold_overrides" in call_args_txt or "GOLD_OVERRIDES_PATH" in call_args_txt) and not (
+                            fn_txt == "open" and "'w'" not in call_args_txt and '"w"' not in call_args_txt
+                        ):
+                            offenders.append(f"{st.entrypoint}:{node.lineno} writes gold_overrides via {fn_txt}")
+        self.assertEqual(
+            offenders,
+            [],
+            msg=f"PIPELINE_STAGES are forbidden from mutating data/gold_overrides.json: {offenders}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,7 @@ export interface BuiltAssetManifest {
 export const EXCLUDED_WEB_DATA_PATHS: ReadonlySet<string> = new Set([
   "/data/indexes/sources.json",
   "/data/asset_manifest.json",
+  "/data/gold_overrides.json",
 ]);
 
 export const DIST_ASSETS_HARD_LIMIT_BYTES = 5_000_000;

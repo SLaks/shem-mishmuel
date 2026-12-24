@@ -14,6 +14,7 @@ import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 export const ThemesView = memo(function ThemesView(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const themes = useAppSelector((s) => s.themes);
+  const themesById = useAppSelector((s) => s.themesById);
   const tocById = useAppSelector((s) => s.tocById);
   const focusedThemeId = useAppSelector((s) => s.focusedThemeId);
 
@@ -34,7 +35,10 @@ export const ThemesView = memo(function ThemesView(): ReactNode {
           </div>
         ) : (
           themes.themes.map((thm) => {
-          const isFocused = focusedThemeId === thm.theme_id;
+          const isFocused =
+            focusedThemeId !== null &&
+            (focusedThemeId === thm.theme_id ||
+              (thm.legacy_theme_ids?.includes(focusedThemeId) ?? false));
           const coherenceScore = thm.verification?.coherence_score;
           const chronoNote = formatHebrewYearDisplay(thm.chronological_evolution_note_he ?? "");
 
@@ -101,6 +105,71 @@ export const ThemesView = memo(function ThemesView(): ReactNode {
                   {chronoNote}
                 </LabeledHebrewCard>
               )}
+
+              {(thm.exemplars?.length ?? 0) > 0 && (
+                <div
+                  className="theme-exemplars-row"
+                  dir={dir}
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: "0.4rem",
+                    marginTop: "0.6rem",
+                  }}
+                >
+                  <span className="card-inline-label" style={{ marginBottom: 0 }}>
+                    {dict.themeExemplarsLead}
+                  </span>
+                  {(thm.exemplars ?? []).map((ex) => (
+                    <span
+                      key={`${thm.theme_id}-ex-${ex.section_id}`}
+                      className="occ-chip"
+                      dir="rtl"
+                    >
+                      {sectionTitleUi(uiLang, ex.section_id, ex.section_title_he)} ({String(ex.maamar_ids.length)})
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {(() => {
+                const resolvedTwins = (thm.contrasts_with ?? [])
+                  .map((twinId) => themesById[twinId])
+                  .filter((t): t is NonNullable<typeof t> => t !== undefined);
+                if (resolvedTwins.length === 0) return null;
+                return (
+                  <div
+                    className="theme-contrasts-row"
+                    dir={dir}
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: "0.4rem",
+                      marginTop: "0.55rem",
+                    }}
+                  >
+                    <span className="card-inline-label" style={{ marginBottom: 0 }}>
+                      {dict.themeContrastiveLead}
+                    </span>
+                    {resolvedTwins.map((twin) => {
+                      const twinHref =
+                        actions.buildThemesUrl?.(twin.theme_id) ?? `/themes/${twin.theme_id}`;
+                      return (
+                        <a
+                          key={`${thm.theme_id}-contrast-${twin.theme_id}`}
+                          className="pill-filter"
+                          href={twinHref}
+                          dir="rtl"
+                        >
+                          {twin.title_he}
+                        </a>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
               {thm.study_pathway.length > 0 && (() => {
                 const firstStep = thm.study_pathway[0];

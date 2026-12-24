@@ -9381,3 +9381,171 @@ button.graph-node-related-chip {
     display: none;
   }
 }
+
+/* WP3 Intra-Paragraph Phrase-Level Argument Blueprint & CSS Custom Highlights */
+::highlight(bp-keystone) {
+  background-color: color-mix(in srgb, var(--gold, #b8892a) 28%, transparent);
+  color: var(--ink-1);
+}
+
+::highlight(bp-echo) {
+  background-color: color-mix(in srgb, var(--slate, #3c5a78) 22%, transparent);
+  color: var(--ink-1);
+}
+
+.segments-stream.is-spine-skim .makor-passage {
+  color: color-mix(in srgb, var(--ink-1) 42%, var(--paper-0));
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.blueprint-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.blueprint-toolbar-title {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.blueprint-preview-banner {
+  margin-top: var(--s2);
+  padding: 6px 10px;
+  border-radius: var(--r1);
+  border: 1px solid var(--rule-2);
+  background: var(--paper-0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.blueprint-preview-label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.blueprint-preview-snippet {
+  font-family: var(--font-sefer);
+  color: var(--ink-1);
+}
+
+.segment-block {
+  position: relative;
+}
+
+.bp-margin-zone-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -14px;
+  width: 10px;
+  pointer-events: none;
+}
+
+.bp-margin-zone-bar {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--slate) 45%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: width var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+
+.bp-margin-zone-bar.stage-kushya {
+  background: color-mix(in srgb, var(--rubric, var(--slate)) 58%, transparent);
+}
+
+.bp-margin-zone-bar.stage-yesod {
+  background: color-mix(in srgb, var(--gold, var(--slate)) 65%, transparent);
+}
+
+.bp-margin-zone-bar.stage-tirutz {
+  background: color-mix(in srgb, var(--sage, var(--slate)) 62%, transparent);
+}
+
+.bp-margin-zone-bar:hover,
+.bp-margin-zone-bar.is-active {
+  width: 9px;
+  background: var(--slate);
+}
+
+.bp-margin-zone-lbl {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blueprint-mobile-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: var(--s2);
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  background: var(--paper-0);
+}
+
+.blueprint-stepper-nav {
+  border: none;
+  background: transparent;
+  color: var(--ink-1);
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.blueprint-stepper-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.blueprint-stepper-center {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: start;
+  overflow: hidden;
+}
+
+.blueprint-stepper-badge {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.blueprint-stepper-stage {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.blueprint-stepper-summary {
+  font-family: var(--font-biur);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

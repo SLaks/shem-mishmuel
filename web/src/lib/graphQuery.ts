@@ -106,8 +106,30 @@ export const SCITE_INTENT_LABELS: Readonly<
   },
 };
 
+export type TypedScholarlyPredicate =
+  | "resolves_tension"
+  | "builds_on_avnei_nezer"
+  | "extends_maharal"
+  | "transfers_halachic_operator"
+  | "reinterprets_pasuk_via"
+  | "contrasts_with"
+  | "co_develops"
+  | "evolves_into";
+
+export const TYPED_SCHOLARLY_PREDICATES: readonly TypedScholarlyPredicate[] = [
+  "resolves_tension",
+  "builds_on_avnei_nezer",
+  "extends_maharal",
+  "transfers_halachic_operator",
+  "reinterprets_pasuk_via",
+  "contrasts_with",
+  "co_develops",
+  "evolves_into",
+];
+
 export type GraphEdgeKind =
   | SciteCitationIntent
+  | TypedScholarlyPredicate
   | "parallel_iyun"
   | "parallel_ayen_od"
   | "self_ref"
@@ -116,6 +138,11 @@ export type GraphEdgeKind =
   | "work_lineage"
   | "author_of"
   | "court_member"
+  | "interprets_via_angle"
+  | "angle_on_source"
+  | "expounds_angle"
+  | "kushya_anchors_source"
+  | "motif_witness"
   | "shares_topic"
   | "raises_kushya"
   | "shares_motif"
@@ -599,6 +626,19 @@ const VALID_EDGE_KINDS: Readonly<Record<string, GraphEdgeKind>> = {
   uses_mashal: "uses_mashal",
   mashal: "uses_mashal",
   halacha_bridge: "halacha_bridge",
+  interprets_via_angle: "interprets_via_angle",
+  angle_on_source: "angle_on_source",
+  expounds_angle: "expounds_angle",
+  kushya_anchors_source: "kushya_anchors_source",
+  motif_witness: "motif_witness",
+  resolves_tension: "resolves_tension",
+  builds_on_avnei_nezer: "builds_on_avnei_nezer",
+  extends_maharal: "extends_maharal",
+  transfers_halachic_operator: "transfers_halachic_operator",
+  reinterprets_pasuk_via: "reinterprets_pasuk_via",
+  contrasts_with: "contrasts_with",
+  co_develops: "co_develops",
+  evolves_into: "evolves_into",
 };
 
 function coerceEdgeKind(raw: unknown): GraphEdgeKind {
@@ -1123,9 +1163,10 @@ export function buildCompassEgoGraph(
       const target = index.nodes[e.targetIdx];
       if (target === undefined || target.id === centerNode.id) continue;
       const quadrant = classifyNeighborQuadrant(target, centerYear, centerSeq, true, e.kind);
+      const isTypedPred = (TYPED_SCHOLARLY_PREDICATES as readonly string[]).includes(e.kind);
       const spec =
         Math.log(1 + index.totalMaamarim / Math.max(1, target.df)) +
-        (e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
+        (isTypedPred ? 0.72 : e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
       addCandidate({
         nodeId: target.id,
         labelHe: target.labelHe,
@@ -1146,9 +1187,10 @@ export function buildCompassEgoGraph(
       const source = index.nodes[e.sourceIdx];
       if (source === undefined || source.id === centerNode.id) continue;
       const quadrant = classifyNeighborQuadrant(source, centerYear, centerSeq, false, e.kind);
+      const isTypedPredIn = (TYPED_SCHOLARLY_PREDICATES as readonly string[]).includes(e.kind);
       const spec =
         Math.log(1 + index.totalMaamarim / Math.max(1, source.df)) +
-        (e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
+        (isTypedPredIn ? 0.72 : e.kind === "cross_year_evolution" || e.kind === "calendar_bridge" ? 0.65 : 0);
       addCandidate({
         nodeId: source.id,
         labelHe: source.labelHe,
@@ -1289,16 +1331,19 @@ function classifyNeighborQuadrant(
   }
   if (node.kind === "Maamar") {
     if (
-      edgeKind === "calendar_bridge" &&
-      (node.year === undefined || centerYear === undefined || node.year === centerYear)
+      edgeKind === "contrasts_with" ||
+      ((edgeKind === "calendar_bridge" || edgeKind === "co_develops") &&
+        (node.year === undefined || centerYear === undefined || node.year === centerYear))
     ) {
       return "bottom";
     }
+    const forwardEvolution =
+      edgeKind === "cross_year_evolution" || edgeKind === "evolves_into";
     return isEarlierMaamar(
       node,
       centerYear,
       centerSeq,
-      edgeKind === "cross_year_evolution" ? !isOutgoingFromCenter : isOutgoingFromCenter,
+      forwardEvolution ? !isOutgoingFromCenter : isOutgoingFromCenter,
     )
       ? "right"
       : "left";

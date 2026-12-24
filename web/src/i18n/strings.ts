@@ -109,6 +109,7 @@ export interface UiStrings {
   readonly popoverAbbrTag: string;
   readonly popoverTypoTag: string;
   readonly ayenOdLabel: string;
+  readonly remezDrawerLabel: string;
   readonly iyunFilterAll: string;
   readonly iyunCourtAll: string;
   readonly oralTraditionBadge: string;
@@ -266,6 +267,9 @@ export interface UiStrings {
   readonly themePathwayHeading: string;
   readonly themeStartPathwayBtn: string;
   readonly themeStepLabel: (stepNum: number, stepG: string, roleLbl: string) => string;
+  readonly themeContrastiveLead: string;
+  readonly themeExemplarsLead: string;
+  readonly graphPredicateFilterAll: string;
 
   readonly modalHeading: string;
   readonly modalSourceLicense: string;
@@ -518,6 +522,11 @@ export interface UiStrings {
   readonly blueprintStageTirutz: string;
   readonly blueprintStageAvodah: string;
   readonly blueprintVeiledLabel: string;
+  readonly blueprintSpineSkimBtn: string;
+  readonly blueprintSpineSkimTitle: string;
+  readonly blueprintPrevMove: string;
+  readonly blueprintNextMove: string;
+  readonly blueprintOffscreenPreviewLabel: string;
   readonly tocTimeBucket: (bucket: string) => string;
   readonly biurimBandHeading: string;
   readonly tziyunimBandHeading: string;
@@ -786,6 +795,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     popoverAbbrTag: "ר״ת:",
     popoverTypoTag: "טעות דפוס · צ״ל:",
     ayenOdLabel: "עיין עוד:",
+    remezDrawerLabel: "רמזים ומקבילות:",
     iyunFilterAll: "הכל",
     iyunCourtAll: "כל החצרות",
     oralTraditionBadge: "מסורת בע״פ",
@@ -968,6 +978,9 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     themePathwayHeading: "מסלול לימוד מומלץ בחבורה:",
     themeStartPathwayBtn: "צא למסלול לימוד מודרך ←",
     themeStepLabel: (_stepNum, stepG, roleLbl) => `שלב ${stepG} · ${roleLbl}`,
+    themeContrastiveLead: "קוטב הלכתי ורעיוני מקביל:",
+    themeExemplarsLead: "מופעי יסוד בפרשיות ומועדים:",
+    graphPredicateFilterAll: "כל סוגי הקשרים",
 
     modalHeading: "על המהדורה ומנגנון האימות העיוור",
     modalSourceLicense: "מקור הטקסט והרישיון:",
@@ -1215,6 +1228,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         raises_kushya: "קושיא משותפת",
         uses_mashal: "משל משותף",
         shares_motif: "מוטיב משותף",
+        resolves_tension: "יישוב קושיא וסתירה",
+        builds_on_avnei_nezer: "מבוסס על אבני נזר",
+        extends_maharal: "מרחיב יסוד המהר״ל",
+        transfers_halachic_operator: "העתקת גדר הלכתי",
+        reinterprets_pasuk_via: "הארת פסוק בחסידות",
+        contrasts_with: "ניגוד הלכתי ורעיוני",
+        co_develops: "פיתוח מקביל באותה שנה",
+        evolves_into: "מתפתח למאמר מאוחר",
         verified: "קשר מאומת",
         inferred: "קשר משוער",
       };
@@ -1267,6 +1288,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     blueprintStageTirutz: "תירוץ",
     blueprintStageAvodah: "עבודה",
     blueprintVeiledLabel: "מוסתר (קנין) — לחץ לחשיפה",
+    blueprintSpineSkimBtn: "ראשי פרקים בפנים",
+    blueprintSpineSkimTitle: "עמעום הרקע והבלטת משפטי המפתח של המהלך בגוף המאמר",
+    blueprintPrevMove: "השלב הקודם במהלך",
+    blueprintNextMove: "השלב הבא במהלך",
+    blueprintOffscreenPreviewLabel: "תצוגה מקדימה בגוף המאמר:",
     tocTimeBucket: (bucket) =>
       bucket === "5m" ? "5 דק׳" : bucket === "15m" ? "15 דק׳" : "30+ דק׳",
     biurimBandHeading: "ביאורי שם משמואל — כותרות המהלך וביאור מונחים",
@@ -1657,6 +1683,7 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     popoverAbbrTag: "Abbr:",
     popoverTypoTag: "Print Typo · Read:",
     ayenOdLabel: "See Also:",
+    remezDrawerLabel: "Allusions & Parallels:",
     iyunFilterAll: "All",
     iyunCourtAll: "All Courts",
     oralTraditionBadge: "Oral Tradition",
@@ -1850,6 +1877,9 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     themeStartPathwayBtn: "Start Guided Study Pathway →",
     themeStepLabel: (stepNum, _stepG, roleLbl) =>
       `Step ${String(stepNum)} · ${roleLbl}`,
+    themeContrastiveLead: "Contrastive Polarity:",
+    themeExemplarsLead: "Cross-Section Exemplars:",
+    graphPredicateFilterAll: "All Predicates",
 
     modalHeading: "Edition Provenance & Blind Verification",
     modalSourceLicense: "Primary Source & License:",
@@ -2107,6 +2137,14 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
         raises_kushya: "Shared Kushya",
         uses_mashal: "Shared Mashal",
         shares_motif: "Shared Motif",
+        resolves_tension: "Resolves Tension",
+        builds_on_avnei_nezer: "Builds on Avnei Nezer",
+        extends_maharal: "Extends Maharal",
+        transfers_halachic_operator: "Transfers Halachic Operator",
+        reinterprets_pasuk_via: "Reinterprets Verse via Chassidus",
+        contrasts_with: "Contrasts Polarity",
+        co_develops: "Co-Develops in Same Year",
+        evolves_into: "Evolves Into Later Discourse",
         verified: "Verified Connection",
         inferred: "Inferred Connection",
       };
@@ -2159,6 +2197,11 @@ export const UI_STRINGS: Readonly<Record<UiLang, UiStrings>> = {
     blueprintStageTirutz: "Tirutz",
     blueprintStageAvodah: "Avodah",
     blueprintVeiledLabel: "Veiled (Kinyan) — click to reveal",
+    blueprintSpineSkimBtn: "Spine Skim",
+    blueprintSpineSkimTitle: "Dim surrounding prose to skim keystone argument phrases in context",
+    blueprintPrevMove: "Previous argument step",
+    blueprintNextMove: "Next argument step",
+    blueprintOffscreenPreviewLabel: "In-text phrase preview:",
     tocTimeBucket: (bucket) =>
       bucket === "5m" ? "5 min" : bucket === "15m" ? "15 min" : "30+ min",
     biurimBandHeading: "Biurei Shem MiShmuel — Flow Steps & Lexical Glosses",

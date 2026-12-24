@@ -283,6 +283,34 @@ export interface CorrespondenceItem {
   readonly pairs: readonly CorrespondencePair[];
 }
 
+export interface BlueprintWordSpan {
+  readonly word_range: readonly [number, number];
+  readonly checksum_3cons: string;
+}
+
+export type BlueprintStageKind =
+  | "opening"
+  | "kushya"
+  | "mashal"
+  | "yesod"
+  | "tirutz"
+  | "avodah";
+
+export interface BlueprintMove {
+  readonly step_id: string;
+  readonly seg_index: number;
+  readonly move_index: number;
+  readonly sub_label_he: string;
+  readonly stage: BlueprintStageKind;
+  readonly summary_he: string;
+  readonly boundary_hash?: string;
+  readonly hinge_span?: BlueprintWordSpan;
+  readonly phrase_span: BlueprintWordSpan;
+  readonly extent_span: BlueprintWordSpan;
+  readonly resolves_step_id?: string;
+  readonly role_marginals?: Readonly<Record<string, number>>;
+}
+
 export interface Segment {
   readonly seg_index: number;
   readonly sefaria_segment_ref?: string;
@@ -297,6 +325,7 @@ export interface Segment {
   readonly kinyan_prompt_he?: string;
   readonly glosses_he?: readonly TermGloss[];
   readonly correspondences?: readonly CorrespondenceItem[];
+  readonly blueprint_moves?: readonly BlueprintMove[];
 }
 
 export interface Kushya {
@@ -400,6 +429,7 @@ export interface Citation {
   readonly extra_anchors?: readonly SourceAnchor[];
   readonly category?: string;
   readonly citation_mode?: string;
+  readonly apparatus_tier?: "makor" | "remez";
   readonly usage_role?: string;
   readonly display_ref_he?: string;
   readonly sefaria_ref?: string;
@@ -648,8 +678,20 @@ export interface ThemePathwayStep {
   readonly distinctive_angle_he: string;
 }
 
+export interface ThemeExemplar {
+  readonly section_id: string;
+  readonly section_title_he: string;
+  readonly maamar_ids: readonly string[];
+}
+
 export interface ThemeItem {
   readonly theme_id: string;
+  readonly legacy_theme_ids?: readonly string[];
+  readonly contrasts_with?: readonly string[];
+  readonly search_aliases_he?: readonly string[];
+  readonly scope_generalized?: boolean;
+  readonly home_section_id?: string;
+  readonly exemplars?: readonly ThemeExemplar[];
   readonly title_he: string;
   readonly core_question_he: string;
   readonly executive_synthesis_he: string;
@@ -873,6 +915,7 @@ export interface RarePairBridgeItem {
   readonly ref_b?: string;
   readonly display_b_he?: string;
   readonly pair_idf_score?: number;
+  readonly parashah_pmi_surprise?: number;
   readonly maamar_occurrences: readonly RarePairOccurrence[];
   readonly external_bridges?: readonly string[];
 }
@@ -946,6 +989,22 @@ export interface CitationExpounderGraphItem {
   readonly angles: readonly CitationExpounderAngleGroup[];
 }
 
+export interface LongitudinalEvolutionChain {
+  readonly chain_id: string;
+  readonly from_maamar_id: string;
+  readonly to_maamar_id: string;
+  readonly section_id: string;
+  readonly from_year_he: string;
+  readonly to_year_he: string;
+  readonly from_year_num: number;
+  readonly to_year_num: number;
+  readonly shared_witnesses: readonly string[];
+  readonly added_witnesses: readonly string[];
+  readonly dropped_witnesses: readonly string[];
+  readonly added_operators: readonly string[];
+  readonly similarity_score: number;
+}
+
 export interface GraphDocument {
   readonly schema_version?: string;
   readonly generated_at?: string;
@@ -955,6 +1014,7 @@ export interface GraphDocument {
   readonly mashal_index?: readonly MashalIndexItem[];
   readonly lineage_triads?: readonly LineageTriadItem[];
   readonly citation_expounder_graph?: readonly CitationExpounderGraphItem[];
+  readonly longitudinal_chains?: readonly LongitudinalEvolutionChain[];
 }
 
 export interface GraphTrailStop {

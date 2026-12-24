@@ -977,8 +977,12 @@ def _score_candidate_pool_for_cue(
             continue
         row = unit_by_ref[u_ref]
         t_sec, t_yr = row[1], int(row[7] or 0)
+        if cue.kind == "prev_year" and yr_num > 0 and t_yr > 0 and t_yr > yr_num - 1:
+            continue
         struct_b = 0.0
-        if cue.kind == "prior_maamar" and t_sec == sec_id:
+        if cue.kind == "prev_year" and yr_num > 0 and t_yr == yr_num - 1:
+            struct_b = 0.26 if t_sec == sec_id else 0.18
+        elif cue.kind == "prior_maamar" and t_sec == sec_id:
             struct_b = 0.25
         elif cue.kind == "prev_parsha" and t_sec in _predecessor_sections(sec_id):
             struct_b = 0.22

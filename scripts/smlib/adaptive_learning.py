@@ -55,6 +55,7 @@ if __package__ in (None, ""):
         CoreCitationOutcome,
         ExpounderFeedback,
         ExternalResolutionFeedback,
+        GoldOverridesDocument,
         HardNegativeCanaryRecord,
         LearnedExternalResolution,
         LearnedGereshException,
@@ -93,6 +94,7 @@ else:
         CoreCitationOutcome,
         ExpounderFeedback,
         ExternalResolutionFeedback,
+        GoldOverridesDocument,
         HardNegativeCanaryRecord,
         LearnedExternalResolution,
         LearnedGereshException,
@@ -366,6 +368,20 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "learned_pattern_additions": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
         "suppressed_pattern_tokens": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.92),
     },
+    "empirical_learners": {
+        "cocitation_priors": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.82),
+        "halachic_operators": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "typological_entity_priors": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.80),
+        "crf_boundary_cues": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.86),
+        "dialectical_dyad_counts": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.84),
+        "ocr_confusion_loglikelihoods": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
+        "homograph_collocations": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
+        "contextual_rt_expansions": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
+        "year_genre_profiles": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.80),
+        "theme_generalization_hysteresis": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.75),
+        "calibrated_scorer_weights": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "boundary_pmi_delimiters": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.88),
+    },
 }
 
 _EXCESS_TAV_GEMATRIA_RE = re.compile(r"ת{5,}")
@@ -630,10 +646,18 @@ def _recompute_status(entry: dict[str, Any], policy: RulePolicy, *, protected: b
 class AdaptiveLearningStore:
     """In-memory and atomic JSON store for cross-run self-healing pipeline feedback."""
 
-    def __init__(self, path: Path, doc: dict[str, Any], *, degraded: bool = False) -> None:
+    def __init__(
+        self,
+        path: Path,
+        doc: dict[str, Any],
+        *,
+        degraded: bool = False,
+        gold_doc_override: GoldOverridesDocument | None = None,
+    ) -> None:
         self.path = Path(path)
         self.doc = doc
         self._degraded = bool(degraded)
+        self._gold_doc_override = gold_doc_override
         self._ensure_structure()
 
     @property
@@ -909,23 +933,59 @@ class AdaptiveLearningStore:
             p_metrics[channel] = rec
         rec[outcome] = int(rec.get(outcome, 0)) + 1
 
+    def resolve_gold_doc(self) -> GoldOverridesDocument:
+        if self._gold_doc_override is not None:
+            return self._gold_doc_override
+        from .gold_overrides import load_gold_overrides
+
+        return load_gold_overrides(learning_path=self.path)
+
     def get_active_set(self, pipeline: str, list_name: str) -> set[str]:
+        from .gold_overrides import overlay_gold_active_set
+
         bucket = self.doc.get("pipelines", {}).get(pipeline, {}).get(list_name, {})
-        if not isinstance(bucket, dict):
-            return set()
-        return {k for k, ent in bucket.items() if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned")}
+        emp = (
+            {k for k, ent in bucket.items() if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned")}
+            if isinstance(bucket, dict)
+            else set()
+        )
+        return overlay_gold_active_set(pipeline, list_name, emp, gold_doc=self.resolve_gold_doc())
 
     def get_active_payloads(self, pipeline: str, list_name: str) -> dict[str, dict[str, Any]]:
+        from .gold_overrides import overlay_gold_active_payloads
+
         bucket = self.doc.get("pipelines", {}).get(pipeline, {}).get(list_name, {})
-        if not isinstance(bucket, dict):
-            return {}
-        out: dict[str, dict[str, Any]] = {}
-        for k, ent in bucket.items():
-            if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned"):
-                pay = ent.get("payload")
-                if isinstance(pay, dict):
-                    out[k] = dict(pay)
-        return out
+        emp: dict[str, dict[str, Any]] = {}
+        if isinstance(bucket, dict):
+            for k, ent in bucket.items():
+                if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned"):
+                    pay = ent.get("payload")
+                    if isinstance(pay, dict):
+                        emp[k] = dict(pay)
+        return overlay_gold_active_payloads(pipeline, list_name, emp, gold_doc=self.resolve_gold_doc())
+
+    def record_empirical_learner_observation(
+        self,
+        list_name: str,
+        key: str,
+        *,
+        outcome: str = "accept",
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+        payload: dict[str, Any] | None = None,
+    ) -> tuple[str, str]:
+        """Record an empirical corpus observation into the `empirical_learners` pipeline."""
+        return self.record_observation(
+            "empirical_learners",
+            list_name,
+            key,
+            outcome=outcome,
+            source_id=source_id,
+            run_id=run_id,
+            example=example,
+            payload=payload,
+        )
 
     def pin(
         self,
@@ -1758,8 +1818,13 @@ class AdaptiveLearningStore:
         return tok in self.get_active_set("rashei_tevos", "suppressed_geresh_tokens")
 
     def is_revoked_suppressed_geresh_token(self, norm_tok: str) -> bool:
-        """Return True if a human explicitly revoked suppression of `norm_tok`."""
+        """Return True if a human or gold_overrides explicitly revoked suppression of `norm_tok`."""
+        from .gold_overrides import lookup_gold_entry
+
         tok = norm_quotes(strip_diacritics(norm_tok or "")).strip()
+        g_ent = lookup_gold_entry("rashei_tevos", "suppressed_geresh_tokens", tok, gold_doc=self.resolve_gold_doc())
+        if g_ent is not None:
+            return g_ent.action == "revoke"
         ent = self.doc.get("pipelines", {}).get("rashei_tevos", {}).get("suppressed_geresh_tokens", {}).get(tok)
         return isinstance(ent, Mapping) and str(ent.get("status") or "") == "revoked"
 
@@ -1779,6 +1844,22 @@ class AdaptiveLearningStore:
         prev_c = _strip_edge_punct(prev_tok)
         next_c = _strip_edge_punct(next_tok)
         allowed = set(allowed_options) if allowed_options else None
+        emp_rt = self.get_active_payloads("empirical_learners", "contextual_rt_expansions")
+        if emp_rt:
+            for _k, pay in sorted(emp_rt.items()):
+                if str(pay.get("abbr") or "") != abbr_norm:
+                    continue
+                p_prev = str(pay.get("prev") or "")
+                p_next = str(pay.get("next") or "")
+                exp_emp = str(pay.get("expanded_he") or "").strip()
+                if (
+                    exp_emp
+                    and ((prev_c and p_prev == prev_c) or (next_c and p_next == next_c))
+                    and is_plausible_rt_expansion(abbr_norm, exp_emp)
+                    and (allowed is None or exp_emp in allowed)
+                ):
+                    return exp_emp
+
         payloads = self.get_active_payloads("rashei_tevos", "learned_rt_context_priors")
         if not payloads:
             return None

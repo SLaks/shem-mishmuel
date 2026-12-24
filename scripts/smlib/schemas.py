@@ -181,6 +181,16 @@ __all__ = [
     "ScaleBudgetCheckResult",
     "ScaleBudgetReport",
     "OtzariaTargetPreflightReport",
+    "GoldOverrideEntry",
+    "GoldOverridesDocument",
+    "LearningQuarantineEntry",
+    "LearningQuarantineDocument",
+    "SplitLedgerParityReport",
+    "OfflineAdjudicationRecord",
+    "OfflineAdjudicationCacheDoc",
+    "BlueprintTokenSpan",
+    "BlueprintMoveEntry",
+    "ThemeExemplarEntry",
 ]
 
 
@@ -1367,6 +1377,14 @@ GraphEdgeKind = Literal[
     "court_member",
     "cross_year_evolution",
     "calendar_bridge",
+    "resolves_tension",
+    "builds_on_avnei_nezer",
+    "extends_maharal",
+    "transfers_halachic_operator",
+    "reinterprets_pasuk_via",
+    "contrasts_with",
+    "co_develops",
+    "evolves_into",
 ]
 
 GRAPH_EDGE_KINDS: tuple[GraphEdgeKind, ...] = (
@@ -1395,6 +1413,14 @@ GRAPH_EDGE_KINDS: tuple[GraphEdgeKind, ...] = (
     "court_member",
     "cross_year_evolution",
     "calendar_bridge",
+    "resolves_tension",
+    "builds_on_avnei_nezer",
+    "extends_maharal",
+    "transfers_halachic_operator",
+    "reinterprets_pasuk_via",
+    "contrasts_with",
+    "co_develops",
+    "evolves_into",
 )
 
 
@@ -2643,3 +2669,131 @@ class OtzariaTargetPreflightReport(_StrictSchemaModel):
     indexed_in_sqlite: StrictInt = Field(ge=0)
     auto_indexed_segments: StrictInt = Field(ge=0)
     missing_uncached_repo_paths: tuple[str, ...] = ()
+
+
+class GoldOverrideEntry(_StrictSchemaModel):
+    """Curated, non-decaying rule entry in read-only `data/gold_overrides.json`."""
+
+    key: str = Field(min_length=1)
+    category: Literal[
+        "rashei_tevos",
+        "homograph_nikud",
+        "dynastic_honorific",
+        "works_registry_pin",
+        "boundary_zone_anchor",
+        "pinned_theme",
+        "curated_ledger_rule",
+    ]
+    pipeline: str = Field(min_length=1)
+    list_name: str = Field(min_length=1)
+    action: Literal["pin", "revoke"] = "pin"
+    payload: dict[str, str | int | float | bool | list[str]] = Field(default_factory=dict)
+    note: str = ""
+    provenance: str = ""
+
+
+class GoldOverridesDocument(_StrictSchemaModel):
+    """Top-level schema for read-only curated `data/gold_overrides.json` overlay."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    updated_at: str = Field(min_length=1)
+    entries: dict[str, GoldOverrideEntry] = Field(default_factory=dict)
+
+
+class LearningQuarantineEntry(_StrictSchemaModel):
+    """Non-reproducible legacy learning entry isolated in `local_db/learning_quarantine.json`."""
+
+    pipeline: str = Field(min_length=1)
+    list_name: str = Field(min_length=1)
+    key: str = Field(min_length=1)
+    legacy_status: str = Field(min_length=1)
+    accepts: StrictInt = Field(default=0, ge=0)
+    rejects: StrictInt = Field(default=0, ge=0)
+    distinct_sources: tuple[str, ...] = ()
+    reason: str = Field(min_length=1)
+    payload: dict[str, str | int | float | bool | list[str]] = Field(default_factory=dict)
+
+
+class LearningQuarantineDocument(_StrictSchemaModel):
+    """Top-level schema for `local_db/learning_quarantine.json`."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    updated_at: str = Field(min_length=1)
+    quarantined_count: StrictInt = Field(default=0, ge=0)
+    entries: tuple[LearningQuarantineEntry, ...] = ()
+
+
+class SplitLedgerParityReport(_StrictSchemaModel):
+    """Pre/post citation & Rashei Tevos span parity diff report for split-ledger migration."""
+
+    checked_shards: StrictInt = Field(ge=0)
+    total_citations: StrictInt = Field(ge=0)
+    total_rt_spans: StrictInt = Field(ge=0)
+    gold_entries_count: StrictInt = Field(ge=0)
+    empirical_active_count: StrictInt = Field(ge=0)
+    quarantined_count: StrictInt = Field(ge=0)
+    promoted_for_parity_count: StrictInt = Field(ge=0)
+    citation_span_drifts: StrictInt = Field(ge=0)
+    rt_span_drifts: StrictInt = Field(ge=0)
+    before_bytes: StrictInt = Field(ge=0)
+    after_empirical_bytes: StrictInt = Field(ge=0)
+
+
+class OfflineAdjudicationRecord(_StrictSchemaModel):
+    """Single content-addressed scholarly adjudication decision cached offline."""
+
+    cache_key: str = Field(pattern=r"^[0-9a-f]{64}$")
+    task_kind: Literal["citation_gray_zone", "keystone_phrase_bounds", "theme_generalization"]
+    consonantal_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    candidate_ids: tuple[str, ...] = ()
+    prompt_schema_version: str = Field(min_length=1)
+    selected_id: str = ""
+    span_bounds: tuple[StrictInt, StrictInt] | None = None
+    generalized_title_he: str = ""
+    canonical_slug: str = ""
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    rationale: str = ""
+    created_at: str = Field(min_length=1)
+    metadata: dict[str, str] = Field(default_factory=dict)
+
+
+class OfflineAdjudicationCacheDoc(_StrictSchemaModel):
+    """Top-level append-only content-addressed adjudication cache (`local_db/offline_adjudication_cache.json`)."""
+
+    schema_version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    updated_at: str = Field(min_length=1)
+    entries: dict[str, OfflineAdjudicationRecord] = Field(default_factory=dict)
+
+
+class BlueprintTokenSpan(_StrictSchemaModel):
+    """Word-token `[start_word_idx, end_word_idx]` span (inclusive) with 3-consonant anchor checksum."""
+
+    word_range: tuple[StrictInt, StrictInt]
+    checksum_3cons: str = Field(pattern=r"^[א-ת]{0,3}$")
+
+
+class BlueprintMoveEntry(_StrictSchemaModel):
+    """Intra-paragraph rhetorical sub-move (`ב.1`, `ב.2`, `ב.3`) produced by the Teacher-Student Structural CRF."""
+
+    step_id: str = Field(pattern=r"^p\d+-m\d+$")
+    seg_index: StrictInt = Field(ge=1)
+    move_index: StrictInt = Field(ge=1)
+    sub_label_he: str = Field(min_length=1)
+    stage: Literal["opening", "kushya", "mashal", "yesod", "tirutz", "avodah"]
+    summary_he: str = Field(min_length=1)
+    boundary_hash: str | None = Field(default=None, pattern=r"^[0-9a-f]{8,16}$")
+    hinge_span: BlueprintTokenSpan | None = None
+    phrase_span: BlueprintTokenSpan
+    extent_span: BlueprintTokenSpan
+    resolves_step_id: str | None = Field(default=None, pattern=r"^p\d+-m\d+$")
+    role_marginals: dict[str, float] | None = None
+
+
+class ThemeExemplarEntry(_StrictSchemaModel):
+    """Occasion-specific exemplar preserved when a holiday-anchored theme generalizes across sections."""
+
+    section_id: str = Field(pattern=r"^[a-z0-9-]+$")
+    section_title_he: str = Field(min_length=1)
+    maamar_ids: tuple[str, ...] = ()
+    anchor_he: str = ""
+    note_he: str = ""

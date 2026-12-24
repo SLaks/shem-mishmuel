@@ -263,7 +263,10 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
       const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
       if (ce <= cs) continue;
-      normCits.push({ cs, ce, cit: c, anchorIdx: aIdx });
+      // Two-tier UI contract: `remez` citations omit inline phrase underline clutter while keeping footnote sup & Remez drawer
+      if (c.apparatus_tier !== "remez") {
+        normCits.push({ cs, ce, cit: c, anchorIdx: aIdx });
+      }
       let list = citEndMap.get(ce);
       if (!list) {
         list = [];
@@ -373,6 +376,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     boundSet.add(nc.cs);
     boundSet.add(nc.ce);
   }
+  for (const pos of citEndMap.keys()) boundSet.add(pos);
   for (const nsr of normSelfRefs) {
     boundSet.add(nsr.cs);
     boundSet.add(nsr.ce);
@@ -450,7 +454,9 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
         anchorIdx: aIdx,
         title: formatRefUi(c.sefaria_ref, c.display_ref_he),
         num: c._num,
-        ...(c.citation_mode === "implicit_allusion" ? { isImplicitAllusion: true } : {}),
+        ...(c.citation_mode === "implicit_allusion" || c.apparatus_tier === "remez"
+          ? { isImplicitAllusion: true }
+          : {}),
       });
     }
     if (supItems.length > 1) {

@@ -25,6 +25,37 @@
         ],
         "properties": {
           "theme_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "legacy_theme_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "contrasts_with": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "search_aliases_he": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "scope_generalized": { "type": "boolean" },
+          "home_section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "exemplars": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["section_id", "section_title_he", "maamar_ids"],
+              "properties": {
+                "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "section_title_he": { "type": "string", "minLength": 1 },
+                "maamar_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+                }
+              }
+            }
+          },
           "title_he": { "type": "string" },
           "core_question_he": { "type": "string" },
           "executive_synthesis_he": { "type": "string" },

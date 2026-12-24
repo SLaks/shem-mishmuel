@@ -18,12 +18,15 @@ INDEXES_DIR: Path = DATA_DIR / "indexes"
 AUDITS_DIR: Path = DATA_DIR / "audits"
 MANIFEST_PATH: Path = DATA_DIR / "manifest.json"
 UNRESOLVED_SOURCES_PATH: Path = DATA_DIR / "unresolved_sources.json"
+GOLD_OVERRIDES_PATH: Path = DATA_DIR / "gold_overrides.json"
 
 LOCAL_DB_DIR: Path = REPO_ROOT / "local_db"
 SEFARIA_SQLITE_PATH: Path = LOCAL_DB_DIR / "sefaria.sqlite"
 CITATION_GRAPH_SQLITE_PATH: Path = LOCAL_DB_DIR / "citation_graph.sqlite"
 EMBEDDINGS_CACHE_SQLITE_PATH: Path = LOCAL_DB_DIR / "query_embedding_cache.sqlite"
 PIPELINE_LEARNING_PATH: Path = LOCAL_DB_DIR / "pipeline_learning.json"
+LEARNING_QUARANTINE_PATH: Path = LOCAL_DB_DIR / "learning_quarantine.json"
+OFFLINE_ADJUDICATION_CACHE_PATH: Path = LOCAL_DB_DIR / "offline_adjudication_cache.json"
 RT_OVERRIDES_PATH: Path = LOCAL_DB_DIR / "rashei_tevos_contextual_overrides.json"
 NIKUD_CONTEXTUAL_OVERRIDES_PATH: Path = LOCAL_DB_DIR / "nikud_contextual_overrides.json"
 NIKUD_RULES_PATH: Path = LOCAL_DB_DIR / "rabbinic_nikud_rules.json"
@@ -48,11 +51,14 @@ __all__ = [
     "AUDITS_DIR",
     "MANIFEST_PATH",
     "UNRESOLVED_SOURCES_PATH",
+    "GOLD_OVERRIDES_PATH",
     "LOCAL_DB_DIR",
     "SEFARIA_SQLITE_PATH",
     "CITATION_GRAPH_SQLITE_PATH",
     "EMBEDDINGS_CACHE_SQLITE_PATH",
     "PIPELINE_LEARNING_PATH",
+    "LEARNING_QUARANTINE_PATH",
+    "OFFLINE_ADJUDICATION_CACHE_PATH",
     "RT_OVERRIDES_PATH",
     "NIKUD_CONTEXTUAL_OVERRIDES_PATH",
     "NIKUD_RULES_PATH",

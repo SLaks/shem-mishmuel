@@ -310,3 +310,52 @@ Seed-registry + `AdaptiveLearningStore` (`pattern_registry`) overlay loader for 
 
 ## `smlib/paths.py`
 Canonical repository, `data/`, `local_db/`, SQLite, registry, and seed path constants (`ROOT`, `DATA_DIR`, `SHARDS_DIR`, `INDEXES_DIR`, `LOCAL_DB_DIR`, `DEFAULT_SQLITE_PATH`, `DEFAULT_LEARNING_PATH`, `ADAPTIVE_PATTERNS_SEED_PATH`, etc.) eliminating duplicated path derivations across pipeline scripts.
+
+---
+
+## `smlib.gold_overrides`
+Read-only curated split-ledger overlay (`data/gold_overrides.json`) layered over empirical `local_db/pipeline_learning.json`:
+- `GOLD_SCHEMA_VERSION`, `DEFAULT_GOLD_OVERRIDES_PATH`
+- `resolve_gold_overrides_path(gold_path=None, *, learning_path=None) -> Path | None`
+- `load_gold_overrides(gold_path=None, *, learning_path=None) -> GoldOverridesDocument` (`FileBackedCache`)
+- `clear_gold_overrides_cache() -> None`, `make_gold_composite_id(pipeline, list_name, key) -> str`
+- `overlay_gold_active_set(pipeline, list_name, empirical_set, *, gold_doc) -> set[str]`
+- `overlay_gold_active_payloads(pipeline, list_name, empirical_payloads, *, gold_doc) -> dict[str, dict[str, object]]`
+- `lookup_gold_entry(pipeline, list_name, key, *, gold_doc) -> GoldOverrideEntry | None`
+- `write_gold_overrides_manual(entries, *, gold_path=None) -> Path` (restricted to `MANUAL_UTILITIES`)
+
+## `smlib.offline_adjudication_cache`
+Append-only content-addressed offline adjudication cache (`local_db/offline_adjudication_cache.json`):
+- `CACHE_SCHEMA_VERSION`, `DEFAULT_ADJUDICATION_CACHE_PATH`, `AdjudicationTaskKind`
+- `resolve_adjudication_cache_path(cache_path=None) -> Path` (honors `SM_ADJUDICATION_CACHE_PATH`)
+- `compute_consonantal_text_hash(text_he: str) -> str`
+- `compute_adjudication_key(text_he, candidate_ids, prompt_schema_version, *, task_kind=None) -> str`
+- `load_adjudication_cache(cache_path=None) -> OfflineAdjudicationCacheDoc`
+- `lookup_adjudication(*, task_kind, text_he, candidate_ids, prompt_schema_version, cache_path=None) -> OfflineAdjudicationRecord | None`
+- `append_adjudication_records(records, *, cache_path=None, dry_run=False) -> dict[str, int]`
+- `build_adjudication_record(...) -> OfflineAdjudicationRecord`
+
+## `smlib.hybrid_witness`
+WP2 hybrid witness retrieval, Sochatchov Bayesian priors, temporal-spiral self-refs, affine-gap Smith-Waterman quote slicing, and adaptive text learners:
+- `derive_proclitic_tiers_for_tokens`, `is_tiered_stopword`, `consonantal_skeleton_token`
+- `skipgram_hash128`, `extract_skipgram_hashes`, `build_pruned_skipgram_postings`
+- `should_trigger_clause_vector_search`, `EmbeddedClauseVectorIndex`, `EmbeddedClauseHit`
+- `score_sochatchov_bayesian_candidates`, `BayesianCandidateResolution`
+- `resolve_temporal_spiral_selfref`, `SpiralSelfRefCandidate`
+- `slice_quote_affine_smith_waterman`, `QuoteSliceResult`
+- `learn_witness_ocr_confusions`, `learn_contextual_homograph_vocalization_priors`, `learn_witness_aligned_rt_expansions`, `mine_boundary_pmi_delimiters`, `calibrate_monotonic_l2_scorer_weights`
+
+
+## `smlib.structural_crf`
+
+Teacher-Student Structural CRF (`Kushya`, `Yesod`, `Mashal`, `Tirutz`) with length-bucketed Viterbi & Forward-Backward marginals, ring-composition opening-*pasuk* echo, cyclic re-entry, intra-paragraph Three-Span (`hinge_span`, `phrase_span`, `extent_span`) word-index + 3-consonant checksum extraction, boundary-PMI opener mining, and distribution drift watchdogs.
+
+
+## `smlib.theme_generalizer`
+
+WP4 Parashah-conditioned witness PMI (`-log P(witness | parashah)`), 8 Sochatchov halachic-to-aggadic operator detectors, typological entity posterior masking (`[PERSON]`/`[PLACE]`/`[BASE_PASUK]`) & alpha-blending, 8 dialectical dyads, soft marginal CRF topic gating, contrastive-twin veto (`contrasts_with`), holiday theme generalization (`ExScopeShare` + `exemplars[]` + `search_aliases_he[]`), and deterministic 3-tier semantic slugger replacing `auto-theme-*` IDs.
+
+
+## `smlib.graph_predicates`
+
+WP5 typed scholarly predicates (`resolves_tension`, `builds_on_avnei_nezer`, `extends_maharal`, `transfers_halachic_operator`, `reinterprets_pasuk_via`, `contrasts_with`, `co_develops`), longitudinal `evolves_into` chains with witness/operator deltas, Serrano multiscale disparity backbone filter, and MMR diverse neighborhood selector.

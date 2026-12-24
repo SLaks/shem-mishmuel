@@ -1352,6 +1352,7 @@ def build_graph_topology(
     shard_docs: Mapping[str, Mapping[str, Any]],
     *,
     topics_doc: Mapping[str, Any] | None = None,
+    themes_doc: Mapping[str, Any] | None = None,
     collective_motifs_doc: Mapping[str, Any] | None = None,
     graph_doc: Mapping[str, Any] | None = None,
     cross_year_matrix: CrossYearMatrixDocument | None = None,
@@ -1876,6 +1877,25 @@ def build_graph_topology(
         if cy_src in node_meta and cy_dst in node_meta:
             raw_edges.append((cy_src, cy_dst, cast(GraphEdgeKind, cy_kind), None, None, cy_inf))
 
+    # 3c. WP5 Typed Scholarly Predicates & Longitudinal `evolves_into` Chains
+    from .graph_predicates import (
+        TYPED_SCHOLARLY_PREDICATES,
+        derive_maamar_typed_predicate_edges,
+        serrano_disparity_backbone_filter,
+    )
+
+    typed_pred_edges, _evo_links = derive_maamar_typed_predicate_edges(shard_docs, themes_doc=themes_doc)
+    for t_src, t_dst, t_kind, t_seg in typed_pred_edges:
+        if t_dst.startswith("source:") and t_dst not in node_meta:
+            raw_sref = t_dst.removeprefix("source:")
+            _ensure_source_node(raw_sref, raw_sref, available=not reg.is_external_ref(raw_sref))
+        if t_src in node_meta and t_dst in node_meta:
+            if t_src.startswith("maamar:"):
+                t_mid = t_src.removeprefix("maamar:")
+                if t_mid in known_mids:
+                    node_mids[t_dst].add(t_mid)
+            raw_edges.append((t_src, t_dst, cast(GraphEdgeKind, t_kind), t_seg, None, None))
+
     # 4. Propagate transitive maamar DF sets up `Work -> Author -> ChassidicCourt`
     for w in reg.works:
         w_nid = f"work:{w.work_id}"
@@ -1999,14 +2019,43 @@ def build_graph_topology(
             best_inf = None if (prev_inf is None or inf_val is None) else True
             dedup_edges[ekey] = (best_seg, best_ang, best_inf)
 
+    # Apply Serrano multiscale disparity backbone filter to high-degree topic/motif hub edges
+    # while protecting 100% of Scite intents, parallels, self-refs, lineage, and typed scholarly predicates.
+    protected_edge_kinds: frozenset[str] = (
+        frozenset(GRAPH_EDGE_KINDS) - frozenset({"shares_topic", "shares_motif"})
+    ) | frozenset(TYPED_SCHOLARLY_PREDICATES)
+    disparity_inputs: list[tuple[int, int, str, float]] = []
+    path_weights_by_key: dict[tuple[int, int, GraphEdgeKind], float] = {}
+    for s_i, d_i, ekind in sorted(dedup_edges, key=lambda k: (k[0], k[1], k[2])):
+        hub_df = min(n_denom, max(1, built_nodes[s_i].df, built_nodes[d_i].df))
+        pw = round(1.0 / math.log(1.0 + n_denom / hub_df), 3)
+        path_weights_by_key[(s_i, d_i, ekind)] = pw
+        importance = round(1.0 / max(0.05, pw), 4)
+        disparity_inputs.append((s_i, d_i, str(ekind), importance))
+
+    surviving_keys = (
+        {
+            (s_i, d_i, cast(GraphEdgeKind, ek))
+            for s_i, d_i, ek, _imp in serrano_disparity_backbone_filter(
+                disparity_inputs,
+                alpha=0.35,
+                min_edges_per_node=3,
+                protected_kinds=protected_edge_kinds,
+            )
+        }
+        if n_maamarim >= 10
+        else set(dedup_edges.keys())
+    )
+
     built_edges: list[GraphTopologyEdge] = []
     edge_counts: Counter[str] = Counter()
     for (s_i, d_i, ekind), (seg_val, ang_val, inf_val) in sorted(
         dedup_edges.items(),
         key=lambda item: (item[0][0], item[0][1], item[0][2]),
     ):
-        hub_df = min(n_denom, max(1, built_nodes[s_i].df, built_nodes[d_i].df))
-        path_weight = round(1.0 / math.log(1.0 + n_denom / hub_df), 3)
+        if (s_i, d_i, ekind) not in surviving_keys:
+            continue
+        path_weight = path_weights_by_key[(s_i, d_i, ekind)]
         edge_counts[ekind] += 1
         built_edges.append(
             GraphTopologyEdge(
@@ -2578,6 +2627,10 @@ def rebuild_and_commit_corpus_indexes(
             g_kwargs["out_path"] = None
         if "citation_graph_path" in g_params:
             g_kwargs["citation_graph_path"] = workspace_local_db / "citation_graph.sqlite"
+        if "themes_doc" in g_params:
+            eff_th_for_g = themes_doc or (fast_loads(themes_path.read_bytes()) if themes_path.is_file() else None)
+            if isinstance(eff_th_for_g, Mapping):
+                g_kwargs["themes_doc"] = eff_th_for_g
         graph_doc = build_graph_fn(shard_docs, **g_kwargs)
         if graph_doc is not None and "out_path" in g_params:
             index_writes.append((graph_path, graph_doc))
@@ -2676,9 +2729,16 @@ def rebuild_and_commit_corpus_indexes(
         curated_path=el_curated if el_curated.is_file() else DEFAULT_ERA_AND_LINEAGE_CURATED_PATH,
         generated_at=now_iso,
     )
+    eff_themes_doc: Mapping[str, Any] | None = themes_doc
+    if eff_themes_doc is None and themes_path.exists():
+        loaded_th = fast_loads(themes_path.read_bytes())
+        if isinstance(loaded_th, Mapping):
+            eff_themes_doc = loaded_th
+
     topology_model = build_graph_topology(
         shard_docs,
         topics_doc=eff_topics_doc,
+        themes_doc=eff_themes_doc,
         collective_motifs_doc=collective_motifs_doc,
         graph_doc=eff_graph_doc,
         cross_year_matrix=cross_year_model,

@@ -178,6 +178,54 @@
     }
   },
   "$defs": {
+    "BlueprintWordSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word_range", "checksum_3cons"],
+      "properties": {
+        "word_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "checksum_3cons": { "type": "string", "pattern": "^[א-ת]{0,3}$" }
+      }
+    },
+    "BlueprintMove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "seg_index",
+        "move_index",
+        "sub_label_he",
+        "stage",
+        "summary_he",
+        "phrase_span",
+        "extent_span"
+      ],
+      "properties": {
+        "step_id": { "type": "string", "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$" },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "move_index": { "type": "integer", "minimum": 1 },
+        "sub_label_he": { "type": "string", "minLength": 1 },
+        "stage": {
+          "type": "string",
+          "enum": ["opening", "kushya", "mashal", "yesod", "tirutz", "avodah"]
+        },
+        "summary_he": { "type": "string", "minLength": 1 },
+        "boundary_hash": { "type": "string" },
+        "hinge_span": { "$ref": "#/$defs/BlueprintWordSpan" },
+        "phrase_span": { "$ref": "#/$defs/BlueprintWordSpan" },
+        "extent_span": { "$ref": "#/$defs/BlueprintWordSpan" },
+        "resolves_step_id": { "type": "string", "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$" },
+        "role_marginals": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
     "MaamarSegment": {
       "type": "object",
       "additionalProperties": false,
@@ -261,6 +309,11 @@
           "type": "array",
           "description": "Segment-scoped Halacha<->Chassidus or Mashal<->Nimshal correspondence tables.",
           "items": { "$ref": "#/$defs/CorrespondenceCard" }
+        },
+        "blueprint_moves": {
+          "type": "array",
+          "description": "Intra-paragraph Three-Span argument blueprint sub-moves (hinge_span, phrase_span, extent_span) with 3-consonant checksums.",
+          "items": { "$ref": "#/$defs/BlueprintMove" }
         },
         "editorial": {
           "type": "object",
@@ -347,6 +400,11 @@
           "type": "string",
           "enum": ["direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"]
         },
+        "apparatus_tier": {
+          "type": "string",
+          "enum": ["makor", "remez"],
+          "description": "Two-tier UI routing: makor renders inline quote highlights; remez routes span-less paraphrases/allusions to the רמזים ומקבילות apparatus strip."
+        },
         "usage_role": {
           "type": "string",
           "enum": [
@@ -366,7 +424,7 @@
           "type": "array",
           "description": "Precomputed non-overlapping [start, end] spans into canonical_excerpt_he highlighting the quoted or closely referenced phrase(s) inside longer citations.",
           "minItems": 1,
-          "maxItems": 3,
+          "maxItems": 5,
           "items": { "$ref": "#/$defs/ExcerptSpan" }
         },
         "source_text_available": { "type": "boolean" },

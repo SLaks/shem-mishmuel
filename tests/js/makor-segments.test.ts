@@ -285,3 +285,40 @@ test("buildAnnotatedMakorNodes enforces half-open sub-segment ownership [rStart,
   assert.equal(b1, "”ציטוט ראשון“");
   assert.equal(b2, " המשך שני");
 });
+
+test("buildAnnotatedMakorNodes omits inline cit-phrase underline on apparatus_tier=remez while keeping footnote sup", () => {
+  const segment: Segment = {
+    seg_index: 2,
+    source_raw: "והנה ענין נר חנוכה הוא אור העליון המאיר בחשכת הגלות.",
+  };
+  const citations: readonly NumberedCitation[] = [
+    {
+      citation_id: "cit-remez-1",
+      _num: 1,
+      seg_index: 2,
+      citation_mode: "paraphrase",
+      apparatus_tier: "remez",
+      sefaria_ref: "Shabbat 21b:3",
+      display_ref_he: "שבת כ״א ע״ב",
+      source_anchor: {
+        char_start: 5,
+        char_end: 26,
+        exact_text: "ענין נר חנוכה הוא אור",
+      },
+    },
+  ];
+  const nodes = buildAnnotatedMakorNodes({
+    segment,
+    citations,
+    showNikud: false,
+    showPunct: true,
+  });
+  assert.equal(
+    nodes.some((n) => n.kind === "cit-phrase"),
+    false,
+    "Remez citation must not render an inline cit-phrase highlight underline",
+  );
+  const supNode = nodes.find((n) => n.kind === "cit-sup");
+  assert.ok(supNode);
+  assert.equal(supNode.isImplicitAllusion, true);
+});

@@ -32,6 +32,8 @@ PROTECTED_LOCAL_DB_FILES: tuple[str, ...] = (
     "never_forget_canaries.json",
     "nikud_contextual_overrides.json",
     "pipeline_learning.json",
+    "learning_quarantine.json",
+    "offline_adjudication_cache.json",
     "rabbinic_nikud_overrides.json",
     "rabbinic_nikud_rules.json",
     "rashei_tevos_contextual_overrides.json",
@@ -60,9 +62,10 @@ def _discover_tracked_guard_paths() -> tuple[str, ...]:
         return _TRACKED_GUARD_PATHS_CACHE
     found: set[str] = {f"local_db/{rel}" for rel in PROTECTED_LOCAL_DB_FILES}
     found.add("data/manifest.json")
+    found.add("data/gold_overrides.json")
     try:
         proc = subprocess.run(
-            ["git", "ls-files", "local_db/", "data/manifest.json"],
+            ["git", "ls-files", "local_db/", "data/manifest.json", "data/gold_overrides.json"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -96,6 +99,10 @@ def install_issues_log_isolation() -> Path:
     os.environ["SM_ISSUES_LOG_PATH"] = str(issues_path)
     if not os.environ.get("SM_HEALTH_REPORT_PATH", "").strip():
         os.environ["SM_HEALTH_REPORT_PATH"] = str(Path(_TEMP_ISSUES_DIR) / "corpus_health_report.json")
+    if not os.environ.get("SM_ADJUDICATION_CACHE_PATH", "").strip():
+        os.environ["SM_ADJUDICATION_CACHE_PATH"] = str(Path(_TEMP_ISSUES_DIR) / "offline_adjudication_cache.json")
+    if not os.environ.get("SM_PREFLIGHT_REPORT_PATH", "").strip():
+        os.environ["SM_PREFLIGHT_REPORT_PATH"] = str(Path(_TEMP_ISSUES_DIR) / "track_b_preflight.json")
 
     def _cleanup_temp_dir() -> None:
         if _TEMP_ISSUES_DIR:

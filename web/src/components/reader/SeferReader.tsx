@@ -47,12 +47,25 @@ import {
   seferTitleUi,
   streamLabelUi,
 } from "../../i18n/strings.ts";
+import {
+  clearBlueprintCssHighlights,
+  scrollBlueprintMoveIntoView,
+  syncBlueprintCssHighlights,
+  type BlueprintMoveSpec,
+} from "../../reader/blueprintDomMapper.ts";
+import {
+  parseBlueprintDeepLinkHash,
+  resetBlueprintUiState,
+  setActiveBlueprintStep,
+  useBlueprintUiState,
+} from "../../reader/blueprintStore.ts";
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
 import {
   buildBacklinksForMaamar,
   buildCompassQuadrants,
   buildCrossYearSiblingsForMaamar,
   buildMaamarCorrespondenceCards,
+  collectMaamarBlueprintMoves,
   buildQrSvgPathData,
   computeNoteToNotePointers,
   extractClickedHebrewWord,
@@ -1264,6 +1277,8 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
   const showPivotBold = useAppSelector((s) => s.showPivotBold);
   const wordLookupMode = useAppSelector((s) => s.wordLookupMode);
   const isCompassOpen = useAppSelector((s) => s.isCompassOpen);
+  const isBlueprintOpen = useAppSelector((s) => s.isBlueprintOpen);
+  const blueprintUi = useBlueprintUiState();
   const pinnedPanes = useAppSelector((s) => s.pinnedPanes);
   const inlinePopinSegs = useAppSelector((s) => s.inlinePopinSegs);
   const sharedLayer = useAppSelector((s) => s.sharedLayer);
@@ -1320,6 +1335,83 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     () => computeNoteToNotePointers(numberedCits),
     [numberedCits],
   );
+
+  const allBlueprintMoves = useMemo<readonly BlueprintMoveSpec[]>(
+    () => (currentMaamar !== null ? collectMaamarBlueprintMoves(currentMaamar) : []),
+    [currentMaamar],
+  );
+
+  const bpMovesBySeg = useMemo<Readonly<Record<number, readonly BlueprintMoveSpec[]>>>(() => {
+    const map: Record<number, BlueprintMoveSpec[]> = {};
+    for (const mv of allBlueprintMoves) {
+      let arr = map[mv.seg_index];
+      if (arr === undefined) {
+        arr = [];
+        map[mv.seg_index] = arr;
+      }
+      arr.push(mv);
+    }
+    return map;
+  }, [allBlueprintMoves]);
+
+  useEffect(() => {
+    resetBlueprintUiState();
+    return () => {
+      clearBlueprintCssHighlights();
+    };
+  }, [currentMaamar?.maamar_id]);
+
+  useEffect(() => {
+    if (typeof document === "undefined" || currentMaamar === null) return;
+    const focusStepId = blueprintUi.hoveredStepId ?? blueprintUi.activeStepId;
+    if (!isBlueprintOpen && focusStepId === null && !blueprintUi.spineSkimActive) {
+      clearBlueprintCssHighlights();
+      return;
+    }
+    syncBlueprintCssHighlights({
+      rootEl: document,
+      moves: allBlueprintMoves,
+      focusStepId,
+      spineSkimActive: blueprintUi.spineSkimActive,
+      isKinyan: studyMode === "kinyan",
+      kinyanRevealed,
+    });
+  }, [
+    currentMaamar,
+    allBlueprintMoves,
+    isBlueprintOpen,
+    blueprintUi.activeStepId,
+    blueprintUi.hoveredStepId,
+    blueprintUi.spineSkimActive,
+    studyMode,
+    kinyanRevealed,
+    showNikud,
+    showPunct,
+  ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || currentMaamar === null || allBlueprintMoves.length === 0) {
+      return;
+    }
+    const applyDeepHash = (): void => {
+      const parsed = parseBlueprintDeepLinkHash(window.location.hash);
+      if (parsed === null) return;
+      const targetMove = allBlueprintMoves.find((mv) => mv.step_id === parsed.stepId);
+      if (!targetMove) return;
+      if (!getAppBridgeSnapshot().isBlueprintOpen) {
+        actions.toggleBlueprint?.();
+      }
+      setActiveBlueprintStep(parsed.stepId);
+      requestAnimationFrame(() => {
+        scrollBlueprintMoveIntoView(document, targetMove);
+      });
+    };
+    applyDeepHash();
+    window.addEventListener("hashchange", applyDeepHash);
+    return () => {
+      window.removeEventListener("hashchange", applyDeepHash);
+    };
+  }, [currentMaamar, allBlueprintMoves, actions]);
 
   const pivotRangesBySeg = useMemo<
     Readonly<Record<number, readonly { readonly start: number; readonly end: number }[]>>
@@ -2616,7 +2708,7 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
           </div>
         )}
 
-        <div className="segments-stream">
+        <div className={`segments-stream${blueprintUi.spineSkimActive ? " is-spine-skim" : ""}`}>
           {m.segments.map((seg) => {
             const sIdx = seg.seg_index;
             const isYearHdr =
@@ -2670,6 +2762,15 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                 {...(pivotRangesBySeg[sIdx] !== undefined
                   ? { pivotRanges: pivotRangesBySeg[sIdx] }
                   : {})}
+                {...(bpMovesBySeg[sIdx] !== undefined
+                  ? { blueprintMoves: bpMovesBySeg[sIdx] }
+                  : {})}
+                showBlueprintRail={
+                  isBlueprintOpen ||
+                  blueprintUi.activeStepId !== null ||
+                  blueprintUi.spineSkimActive
+                }
+                kinyanRevealed={kinyanRevealed}
                 {...(inlinePopinSegs[sIdx] !== undefined
                   ? { inlinePopins: inlinePopinSegs[sIdx] }
                   : {})}

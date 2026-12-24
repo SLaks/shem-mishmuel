@@ -814,6 +814,7 @@ def main(argv: list[str] | None = None) -> int:
         ("cross_year_matrix", "cross-year-matrix.schema.json"),
         ("biurei_musagim", "biurei-musagim.schema.json"),
         ("era_and_lineage", "era-and-lineage.schema.json"),
+        ("gold_overrides", "gold-overrides.schema.json"),
     ):
         opt_p = SCHEMA_DIR / opt_filename
         if opt_p.exists():
@@ -838,6 +839,43 @@ def main(argv: list[str] | None = None) -> int:
             unresolved_doc, schemas["unresolved_sources"], schemas["unresolved_sources"], "unresolved_sources", errs
         )
 
+    gold_overrides_path = DATA_DIR / "gold_overrides.json"
+    if gold_overrides_path.is_file() and "gold_overrides" in schemas:
+        gold_doc = load_json(gold_overrides_path)
+        validate_against_schema(gold_doc, schemas["gold_overrides"], schemas["gold_overrides"], "gold_overrides", errs)
+        active_rt_idioms = set(load_effective_pattern_tuple_from_disk("classical_rt_idioms"))
+        for g_cid, g_ent in (gold_doc.get("entries") or {}).items():
+            if not isinstance(g_ent, dict):
+                continue
+            if g_ent.get("category") == "rashei_tevos" and g_ent.get("action") == "pin":
+                g_pay = g_ent.get("payload") or {}
+                abbr_g = str(g_pay.get("abbr") or "")
+                exp_g = str(g_pay.get("expanded_he") or "")
+                if (
+                    abbr_g
+                    and exp_g
+                    and not is_plausible_rt_expansion(abbr_g, exp_g, active_rt_idioms=frozenset(active_rt_idioms))
+                ):
+                    errs.add(f"gold_overrides({g_cid})", f"Implausible gold RT expansion {abbr_g!r} -> {exp_g!r}")
+    from smlib.pipeline_manifest import PIPELINE_STAGES as _DAG_STAGES
+
+    import ast as _ast
+
+    for _st_spec in _DAG_STAGES:
+        _ep_p = ROOT / _st_spec.entrypoint
+        if not _ep_p.is_file():
+            continue
+        _ep_tree = _ast.parse(_ep_p.read_text(encoding="utf-8"), filename=str(_ep_p))
+        _calls_gold_writer = any(
+            (isinstance(_n, _ast.Name) and _n.id == "write_gold_overrides_manual")
+            or (isinstance(_n, _ast.Attribute) and _n.attr == "write_gold_overrides_manual")
+            for _n in _ast.walk(_ep_tree)
+        )
+        if _calls_gold_writer:
+            errs.add(
+                f"gold_overrides_immutability({_st_spec.stage_id})",
+                f"PIPELINE_STAGES script {_st_spec.entrypoint} is forbidden from mutating gold_overrides.json",
+            )
     validate_against_schema(manifest, schemas["manifest"], schemas["manifest"], "manifest", errs)
     src_licenses = manifest.get("provenance", {}).get("source_licenses")
     if not isinstance(src_licenses, list) or not src_licenses:
@@ -2022,12 +2060,26 @@ def main(argv: list[str] | None = None) -> int:
             if occ["audit_id"] not in audits_by_id:
                 errs.add(f"topics.{top['topic_id']}", f"Missing audit_id {occ['audit_id']}")
 
+    from smlib.structural_crf import check_structural_crf_distribution_health
+    from smlib.theme_generalizer import AUTO_THEME_SLUG_RE
+
+    for crf_err in check_structural_crf_distribution_health(maamarim_by_id):
+        errs.add("structural_crf", crf_err)
+
+    enforce_sem_slugs = tuple(int(x) for x in str(themes.get("schema_version") or "1.0.0").split(".")[:2]) >= (1, 1)
+    theme_ids_set = {str(t.get("theme_id") or "") for t in themes.get("themes", [])}
     for thm in themes.get("themes", []):
+        tid_v = str(thm["theme_id"])
+        if enforce_sem_slugs and AUTO_THEME_SLUG_RE.match(tid_v):
+            errs.add(f"themes.{tid_v}", f"Forbidden auto-theme numeric slug '{tid_v}' in schema >= 1.1.0")
+        for cw_id in thm.get("contrasts_with") or []:
+            if cw_id not in theme_ids_set or cw_id == tid_v:
+                errs.add(f"themes.{tid_v}", f"Invalid contrasts_with theme_id '{cw_id}'")
         if thm["verification"]["audit_id"] not in audits_by_id:
-            errs.add(f"themes.{thm['theme_id']}", "Missing theme audit_id")
+            errs.add(f"themes.{tid_v}", "Missing theme audit_id")
         for step in thm["study_pathway"]:
             if step["maamar_id"] not in maamarim_by_id:
-                errs.add(f"themes.{thm['theme_id']}", f"maamar_id '{step['maamar_id']}' missing")
+                errs.add(f"themes.{tid_v}", f"maamar_id '{step['maamar_id']}' missing")
 
     if graph_doc is not None:
         validate_graph_integrity(graph_doc, maamarim_by_id, all_citations_by_id, all_parallels_by_id, errs)

@@ -95,20 +95,30 @@ def _extract_overlay_tokens(
     pattern_id: str,
     spec: AdaptivePatternSeedEntry,
 ) -> set[str]:
+    from .gold_overrides import overlay_gold_active_set
+
     prefix = f"{pattern_id}::"
     mode = "accept" if list_name == ADDITIONS_LIST_NAME else "reject"
     bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {}).get(list_name, {})
+    emp_keys: set[str] = set()
+    if isinstance(bucket, dict):
+        for key, ent in bucket.items():
+            if not isinstance(key, str) or not key.startswith(prefix) or not isinstance(ent, dict):
+                continue
+            if _entry_active_for_spec(ent, spec, mode=mode):
+                emp_keys.add(key)
+    effective_keys = overlay_gold_active_set(
+        PATTERN_PIPELINE_NAME,
+        list_name,
+        emp_keys,
+        gold_doc=store.resolve_gold_doc(),
+    )
     out: set[str] = set()
-    if not isinstance(bucket, dict):
-        return out
-    for key, ent in bucket.items():
-        if not isinstance(key, str) or not key.startswith(prefix) or not isinstance(ent, dict):
-            continue
-        if not _entry_active_for_spec(ent, spec, mode=mode):
-            continue
-        tok = _norm_pattern_token(key[len(prefix) :])
-        if tok:
-            out.add(tok)
+    for eff_key in effective_keys:
+        if eff_key.startswith(prefix):
+            tok = _norm_pattern_token(eff_key[len(prefix) :])
+            if tok:
+                out.add(tok)
     return out
 
 

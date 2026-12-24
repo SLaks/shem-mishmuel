@@ -35,6 +35,9 @@ from smlib import citation_graph as cg
 from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.io import atomic_write_json, open_sqlite
+from collections.abc import Mapping
+from smlib.graph_predicates import derive_maamar_typed_predicate_edges
+from smlib.theme_generalizer import compute_parashah_conditioned_witness_pmi
 from smlib.topic_matcher import match_mashal_motifs
 from smlib.work_matcher import canonical_work_key, ref_aliases
 from smlib.works_registry import get_works_registry
@@ -517,13 +520,24 @@ def _build_rare_pair_bridges(
                     }
                 )
 
-    rare_list: list[tuple[float, int, tuple[str, str], list[dict[str, Any]]]] = []
+    pmi_map = compute_parashah_conditioned_witness_pmi(shard_docs)
+    rare_list: list[tuple[float, float, int, tuple[str, str], list[dict[str, Any]]]] = []
     for (ra, rb), occs in pairs.items():
         if len(occs) < 2:
             continue
         idf_sc = math.log(1.0 + n_docs / anchor_df[ra]) + math.log(1.0 + n_docs / anchor_df[rb])
-        rare_list.append((idf_sc, len(occs), (ra, rb), occs))
-    rare_list.sort(key=lambda t: (-t[1], -t[0], t[2]))
+        pmi_vals = [
+            0.5
+            * (
+                pmi_map.get((str(oc.get("parsha_id") or ""), ra), 1.5)
+                + pmi_map.get((str(oc.get("parsha_id") or ""), rb), 1.5)
+            )
+            for oc in occs
+        ]
+        mean_pmi = (sum(pmi_vals) / len(pmi_vals)) if pmi_vals else 0.0
+        blended_rank_sc = idf_sc + 0.35 * mean_pmi
+        rare_list.append((blended_rank_sc, mean_pmi, len(occs), (ra, rb), occs))
+    rare_list.sort(key=lambda t: (-t[2], -t[0], t[3]))
     top_pairs = rare_list[:50]
 
     def _collect_with_conn(con: sqlite3.Connection | None) -> list[dict[str, Any]]:
@@ -532,7 +546,7 @@ def _build_rare_pair_bridges(
             and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
         )
         out: list[dict[str, Any]] = []
-        for idf_sc, _occ_n, (ra, rb), occs in top_pairs:
+        for idf_sc, mean_pmi, _occ_n, (ra, rb), occs in top_pairs:
             ext_bridges: list[dict[str, Any]] = []
             if con is not None:
                 for t_ref, bk_he, strm in con.execute(
@@ -583,6 +597,7 @@ def _build_rare_pair_bridges(
                     "ref_b": rb,
                     "display_b_he": disp_for_ref[rb],
                     "pair_idf_score": round(idf_sc, 3),
+                    "parashah_pmi_surprise": round(mean_pmi, 3),
                     "maamar_occurrences": occs,
                     "external_bridges": ext_bridges[:6],
                 }
@@ -1030,6 +1045,7 @@ def build_graph(
     db_path: Path | None = None,
     out_path: Path | None = None,
     citation_graph_path: Path | None = None,
+    themes_doc: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     eff_db_path = DB_PATH if db_path is None else db_path
     kushya_matrix = _build_kushya_matrix(shard_docs)
@@ -1039,6 +1055,8 @@ def build_graph(
     halacha_bridge_graph = _build_halacha_bridge_graph(shard_docs)
     beit_abba_echoes = _build_beit_abba_echoes(shard_docs, eff_db_path)
     citation_expounder_graph = _build_citation_expounder_graph(shard_docs, citation_graph_path)
+    _typed_edges, evo_links = derive_maamar_typed_predicate_edges(shard_docs, themes_doc=themes_doc)
+    longitudinal_chains = [lnk.to_dict() for lnk in evo_links]
 
     doc: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -1052,6 +1070,7 @@ def build_graph(
             "halacha_bridges_count": len(halacha_bridge_graph),
             "beit_abba_echoes_count": len(beit_abba_echoes),
             "citation_expounder_graph_count": len(citation_expounder_graph),
+            "longitudinal_chains_count": len(longitudinal_chains),
         },
         "kushya_matrix": kushya_matrix,
         "mashal_index": mashal_index,
@@ -1060,6 +1079,7 @@ def build_graph(
         "halacha_bridge_graph": halacha_bridge_graph,
         "beit_abba_echoes": beit_abba_echoes,
         "citation_expounder_graph": citation_expounder_graph,
+        "longitudinal_chains": longitudinal_chains,
     }
     if out_path is not None:
         atomic_write_json(out_path, doc)
@@ -1082,7 +1102,9 @@ def main() -> int:
         return 0
 
     shards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SHARDS_DIR.rglob("*.json"))}
-    graph_doc = build_graph(shards, out_path=None)
+    themes_p = DATA_DIR / "themes.json"
+    themes_raw = json.loads(themes_p.read_text(encoding="utf-8")) if themes_p.is_file() else None
+    graph_doc = build_graph(shards, out_path=None, themes_doc=themes_raw if isinstance(themes_raw, dict) else None)
     from smlib.corpus_commit import build_graph_section_details, build_graph_topology, build_kushya_index
     from smlib.io import fast_loads
     from smlib.schemas import TopicIndexDocument
@@ -1102,6 +1124,7 @@ def main() -> int:
     topo = build_graph_topology(
         shards,
         topics_doc=topics_doc if isinstance(topics_doc, dict) else None,
+        themes_doc=themes_raw if isinstance(themes_raw, dict) else None,
         collective_motifs_doc=cm_doc if isinstance(cm_doc, dict) else None,
         graph_doc=graph_doc,
         citation_graph_path=cg.DEFAULT_GRAPH_DB_PATH,

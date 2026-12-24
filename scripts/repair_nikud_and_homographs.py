@@ -1399,6 +1399,22 @@ def _load_learned_nikud_full(
         if pay.get("core_cons") and pay.get("target_pointed"):
             if strip_diacritics(str(pay["target_pointed"])) == str(pay["core_cons"]):
                 bigrams.append(pay)
+    for pay in store.get_active_payloads("empirical_learners", "homograph_collocations").values():
+        ctx_k = str(pay.get("context_key") or "")
+        tgt_p = canonicalize_pointed_hebrew_key(str(pay.get("pointed") or "").strip())
+        parts = ctx_k.split(":", 2)
+        if len(parts) == 3 and tgt_p:
+            dir_s, c_cons, nbr_cons = parts
+            if strip_diacritics(tgt_p) == c_cons:
+                bigrams.append(
+                    {
+                        "core_cons": c_cons,
+                        "target_pointed": tgt_p,
+                        "neighbor_cons": nbr_cons,
+                        "direction": "prev_win2" if dir_s == "left" else "next_win2",
+                        "match_proclitics": False,
+                    }
+                )
     malformed: dict[str, dict[str, Any]] = {}
     for pay in store.get_active_payloads("nikud", "learned_malformed_repairs").values():
         bad_p = canonicalize_pointed_hebrew_key(str(pay.get("bad_pointed") or "").strip())
@@ -1872,6 +1888,10 @@ def apply_collocation_guardrails(
                 elif direction == "prev" and i >= 1:
                     prv_norm = norm_quotes(stripped[i - 1])
                     hit_nbr = matches_with_proclitics(prv_norm, [nbr_c]) if use_proc else (prv_norm == nbr_c)
+                elif direction == "prev_win2":
+                    hit_nbr = any(norm_quotes(stripped[j]) == nbr_c for j in (i - 1, i - 2) if j >= 0)
+                elif direction == "next_win2":
+                    hit_nbr = any(norm_quotes(stripped[j]) == nbr_c for j in (i + 1, i + 2) if j < n)
                 else:
                     hit_nbr = False
                 if hit_nbr:

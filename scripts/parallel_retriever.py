@@ -85,6 +85,12 @@ from smlib.io import (
 from smlib.logging_utils import get_logger, record_pipeline_issue
 from smlib.schemas import ParallelBlindVerdict, load_range_plan
 from smlib.sefaria_client import join_jagged_text
+from smlib.theme_generalizer import (
+    HALACHIC_OPERATORS,
+    detect_dialectical_dyads,
+    detect_sochatchov_halachic_operators,
+    mask_typological_entities_and_blend,
+)
 from smlib.works_registry import get_works_registry
 
 log = get_logger("parallel_retriever")
@@ -693,6 +699,15 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
         for w in czm.norm_cons(f"{q_global} {full_raw_txt[:1800]}").split()
         if len(w) >= 3 and w not in STOPWORDS
     }
+    active_ops = tuple(detect_sochatchov_halachic_operators(f"{q_halacha} {full_raw_txt[:2400]}"))
+    active_dyads = tuple(detect_dialectical_dyads(f"{q_global} {full_raw_txt[:2400]}"))
+    masked_rep = mask_typological_entities_and_blend(q_global, section_id=sec_id)
+    op_cue_phrases = " ".join(
+        " ".join(HALACHIC_OPERATORS[op_id][1][:2]) for op_id in active_ops if op_id in HALACHIC_OPERATORS
+    )
+    eff_halacha_tokens = (he_stem_tokens(q_halacha) if q_halacha else set()) | (
+        he_stem_tokens(op_cue_phrases) if op_cue_phrases else set()
+    )
     return {
         "maamar_id": mid,
         "section_id": sec_id,
@@ -707,7 +722,11 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
         "global_tokens": he_stem_tokens(q_global),
         "full_tokens": he_stem_tokens(full_raw_txt) | he_stem_tokens(q_global),
         "kushya_tokens": he_stem_tokens(q_kushya or q_global),
-        "halacha_tokens": he_stem_tokens(q_halacha) if q_halacha else set(),
+        "halacha_tokens": eff_halacha_tokens,
+        "halachic_operators": active_ops,
+        "dialectical_dyads": active_dyads,
+        "masked_concept_text_he": masked_rep.masked_text_he,
+        "alpha_narrative_weight": masked_rep.alpha_narrative_weight,
         "aramaic_tokens": aramaic_tokens,
         "top_terms": top_terms,
         "seg_queries": seg_queries,
@@ -1204,16 +1223,18 @@ def _score_halacha_bridge_channel(
                LIMIT 25""",
             (fq,),
         ).fetchall()
+        prof_ops = set(prof.get("halachic_operators") or ())
         for r_i, (eref, he_txt) in enumerate(rows, 1):
             if eref in excluded_refs:
                 continue
             ov = jaccard_tokens(hal_ov_set, he_stem_tokens(he_txt))
-            if ov >= 0.02:
+            shared_ops = len(prof_ops & set(detect_sochatchov_halachic_operators(he_txt))) if prof_ops else 0
+            if ov >= 0.02 or shared_ops >= 1:
                 add_score(
                     "external_segments",
                     eref,
                     "halacha_bridge",
-                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 18.0 + ov * 12.0,
+                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 18.0 + ov * 12.0 + 0.65 * shared_ops,
                 )
     except sqlite3.OperationalError:
         pass
@@ -1230,16 +1251,18 @@ def _score_halacha_bridge_channel(
                LIMIT 25""",
             (fq,),
         ).fetchall()
+        prof_ops_s = set(prof.get("halachic_operators") or ())
         for r_i, (sref, he_txt) in enumerate(rows_s, 1):
             if sref in excluded_refs:
                 continue
             ov = jaccard_tokens(hal_ov_set, he_stem_tokens(he_txt))
-            if ov >= 0.02:
+            shared_ops_s = len(prof_ops_s & set(detect_sochatchov_halachic_operators(he_txt))) if prof_ops_s else 0
+            if ov >= 0.02 or shared_ops_s >= 1:
                 add_score(
                     "segments",
                     sref,
                     "halacha_bridge",
-                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 16.0 + ov * 12.0,
+                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 16.0 + ov * 12.0 + 0.65 * shared_ops_s,
                 )
     except sqlite3.OperationalError:
         pass

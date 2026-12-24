@@ -114,6 +114,7 @@ export const REGISTERED_DYNAMIC_URL_PATTERNS: readonly RegisteredUrlPatternRule[
  */
 export const BANNED_NON_BUNDLED_URLS: ReadonlySet<string> = new Set([
   "/data/indexes/sources.json",
+  "/data/gold_overrides.json",
 ]);
 
 /**
