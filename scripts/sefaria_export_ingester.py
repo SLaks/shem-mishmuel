@@ -782,6 +782,118 @@ def index_core_pillars(*, prefixes: tuple[str, ...] | None = None) -> dict[str, 
     return {"works_indexed": works_indexed, "new_segments": segs_added, "repair": rep}
 
 
+TANAKH_BASE_GCS_PREFIXES: tuple[str, ...] = (
+    "json/Tanakh/Torah/",
+    "json/Tanakh/Prophets/",
+    "json/Tanakh/Writings/",
+)
+SHEM_MISHMUEL_GCS_OBJECT = "json/Chasidut/Other Chasidut Works/Shem MiShmuel/Hebrew/merged.json"
+
+
+def hydrate_tanach_and_shem_mishmuel_from_gcs(*, max_workers: int = 6) -> dict[str, int]:
+    """Hydrate `local_db/sefaria_raw/tanach/*.json` (all 39 pointed Tanakh books) and
+    `local_db/sefaria_raw/shem_mishmuel_full/*.json` (all 68 Shem MiShmuel nodes) directly
+    from `gs://sefaria-export` so full indexing succeeds even when `www.sefaria.org/api` is blocked.
+    """
+    from smlib.catalog import NODE_CATALOG
+    import maamar_splitter as ms
+
+    limiter = smnet.HostRateLimiter(rate_per_sec=8.0, burst=16)
+    ftr.TANACH_DIR.mkdir(parents=True, exist_ok=True)
+    epc.SM_FULL_DIR.mkdir(parents=True, exist_ok=True)
+
+    wanted_books = set(ftr.TANACH_BOOKS)
+    tanach_objs: list[str] = []
+    seen_g: set[str] = set()
+    for pfx in TANAKH_BASE_GCS_PREFIXES:
+        for obj in list_gcs_objects(pfx, limiter=limiter):
+            gname = str(obj.get("name") or "")
+            if not gname.endswith("/Hebrew/merged.json") or gname in seen_g:
+                continue
+            parts = gname.split("/")
+            btitle = parts[-3] if len(parts) >= 3 else ""
+            if btitle in wanted_books:
+                seen_g.add(gname)
+                tanach_objs.append(gname)
+
+    def _dl_tanach(gname: str) -> str | None:
+        url = f"{GCS_PUBLIC_BASE}/{urllib.parse.quote(gname)}"
+        res = smnet.http_get_json(url, timeout=60.0, rate_limiter=limiter, max_retries=3)
+        if not res.ok or not isinstance(res.data, dict):
+            return None
+        book = str(res.data.get("title") or "").strip()
+        if book not in wanted_books:
+            return None
+        he_title = str(res.data.get("heTitle") or "").strip()
+        raw_chs = res.data.get("text")
+        if not isinstance(raw_chs, list) or not raw_chs:
+            return None
+        chapters: dict[str, list[str]] = {}
+        for c_idx, ch_verses in enumerate(raw_chs, 1):
+            if isinstance(ch_verses, str):
+                chapters[str(c_idx)] = [ch_verses]
+            elif isinstance(ch_verses, list):
+                chapters[str(c_idx)] = [
+                    v if isinstance(v, str) else " ".join(str(x) for x in (v or [])) for v in ch_verses
+                ]
+        payload = {
+            "book": book,
+            "heIndexTitle": he_title,
+            "n_chapters": len(chapters),
+            "chapters": chapters,
+        }
+        atomic_write_json(ftr.tanach_cache_path(book), payload, indent=None)
+        return book
+
+    tanach_ok = 0
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for res_b in pool.map(_dl_tanach, tanach_objs):
+            if res_b:
+                tanach_ok += 1
+
+    # Hydrate all 68 Shem MiShmuel nodes from single GCS merged.json
+    sm_nodes_ok = 0
+    sm_url = f"{GCS_PUBLIC_BASE}/{urllib.parse.quote(SHEM_MISHMUEL_GCS_OBJECT)}"
+    sm_res = smnet.http_get_json(sm_url, timeout=90.0, rate_limiter=limiter, max_retries=3)
+    if sm_res.ok and isinstance(sm_res.data, dict):
+        sm_text = sm_res.data.get("text")
+        if isinstance(sm_text, dict):
+            for node_name, (sec_id, _vol_id, _stype, _ord, title_he, _aliases) in NODE_CATALOG.items():
+                node_chs = sm_text.get(node_name)
+                if not isinstance(node_chs, list) or not node_chs:
+                    continue
+                sec_slug = ms.safe_slug(sec_id)
+                node_payload = {
+                    "ref": f"Shem MiShmuel, {node_name}",
+                    "heRef": f"שם משמואל, {title_he}",
+                    "indexTitle": "Shem MiShmuel",
+                    "heTitle": "שם משמואל",
+                    "he": node_chs,
+                }
+                atomic_write_json(epc.SM_FULL_DIR / f"{sec_slug}.json", node_payload, indent=None)
+                sm_nodes_ok += 1
+
+    print(
+        f"[GCS Tanach + Shem MiShmuel hydration] tanach_books={tanach_ok}/{len(wanted_books)}, "
+        f"shem_mishmuel_nodes={sm_nodes_ok}/{len(NODE_CATALOG)}",
+        flush=True,
+    )
+    return {"tanach_books": tanach_ok, "shem_mishmuel_nodes": sm_nodes_ok}
+
+
+def purge_raw_export_cache() -> int:
+    """Remove downloaded raw GCS `works/*.json` and `links/*.csv` caches after SQLite indexing to reclaim disk."""
+    removed = 0
+    for d in (WORKS_DIR, LINKS_DIR, MISC_DIR):
+        if d.is_dir():
+            for fp in d.iterdir():
+                if fp.is_file():
+                    fp.unlink(missing_ok=True)
+                    removed += 1
+    print(f"[purge_raw_export_cache] Removed {removed} raw export cache files.", flush=True)
+    return removed
+
+
 def write_coverage_report() -> dict[str, Any]:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
@@ -817,6 +929,16 @@ def main() -> int:
         default="",
         help="Optional comma-separated GCS prefix filter for --fetch-pillars / --index-pillars.",
     )
+    ap.add_argument(
+        "--hydrate-tanach-and-sm",
+        action="store_true",
+        help="Hydrate 39 Tanakh books and 68 Shem MiShmuel nodes directly from gs://sefaria-export",
+    )
+    ap.add_argument(
+        "--purge-raw-after-index",
+        action="store_true",
+        help="Remove raw local_db/sefaria_raw/export/{works,links,misc} files after SQLite indexing",
+    )
     ap.add_argument("--coverage-report", action="store_true", help="Compute and write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -830,10 +952,16 @@ def main() -> int:
         and not args.index_export
         and not args.fetch_pillars
         and not args.index_pillars
+        and not args.hydrate_tanach_and_sm
         and not args.coverage_report
     ):
-        ap.error("Specify --fetch-export, --index-export, --fetch-pillars, --index-pillars, and/or --coverage-report")
+        ap.error(
+            "Specify --fetch-export, --index-export, --fetch-pillars, --index-pillars, "
+            "--hydrate-tanach-and-sm, and/or --coverage-report"
+        )
 
+    if args.hydrate_tanach_and_sm and not args.dry_run:
+        hydrate_tanach_and_shem_mishmuel_from_gcs()
     if args.fetch_export:
         fetch_export_phase(dry_run=args.dry_run)
     if args.fetch_pillars and not args.dry_run:
@@ -844,6 +972,8 @@ def main() -> int:
     if args.index_pillars and not args.dry_run:
         res_ip = index_core_pillars(prefixes=pfx_tuple)
         log.info("Core pillars indexed: %s", res_ip)
+    if args.purge_raw_after_index and not args.dry_run:
+        purge_raw_export_cache()
     if args.coverage_report and not args.index_export and not args.index_pillars and not args.dry_run:
         write_coverage_report()
     return 0

@@ -17,6 +17,7 @@ from collections.abc import Collection
 import atexit
 import email.utils
 import json
+import os
 import random
 import threading
 import time
@@ -290,6 +291,9 @@ def http_request(
         raise ValueError(f"Unsupported parse mode: {parse!r}")
     allowed_set = frozenset(int(s) for s in allow_statuses)
     hdrs = {**DEFAULT_HEADERS, **(headers or {})}
+    env_ua = os.environ.get("SM_HTTP_USER_AGENT", "").strip()
+    if env_ua:
+        hdrs["User-Agent"] = env_ua
     if parse != "json" and "Accept" not in (headers or {}):
         hdrs["Accept"] = "*/*"
     jitter_rng = rng or random.Random()
