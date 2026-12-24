@@ -373,6 +373,16 @@
             "text": "”"
           },
           {
+            "raw_pos": 774,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 805,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
             "raw_pos": 885,
             "replace_len": 0,
             "text": "“"
@@ -503,7 +513,7 @@
         "audit_id": "aud-cit-miketz-5672-09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -564,13 +574,13 @@
         "audit_id": "aud-cit-vag-miketz-5672-09-01-042",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6831,
+          "composite_score": 0.6199,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.6894,
-            "topic_alignment": 0.785,
+            "lexical_fidelity": 0.375,
+            "relevance": 0.5222,
+            "topic_alignment": 0.394,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -630,23 +640,21 @@
         "audit_id": "aud-cit-mem-miketz-5672-09-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [
@@ -670,7 +678,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
+      "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
@@ -678,9 +686,9 @@
       "citation_id": "cit-cue-miketz-5672-09-s02-075",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 150,
+        "char_start": 155,
         "char_end": 168,
-        "exact_text": "שהי' בנימין במקומו"
+        "exact_text": "בנימין במקומו"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -703,13 +711,13 @@
         "audit_id": "aud-cit-cue-miketz-5672-09-s02-075",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5936,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.5208,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.8886,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.8025,
+            "topic_alignment": 0.1864,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -756,7 +764,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-09-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -783,7 +791,7 @@
           60
         ]
       ],
-      "angle_id": "ang-8a7517f9",
+      "angle_id": "ang-4c58c303",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
@@ -843,9 +851,20 @@
           163
         ]
       ],
-      "angle_id": "ang-3068146d",
-      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 774,
+          "char_end": 805,
+          "exact_text": "הידעת כי היום ה' לוקח את אדוניך",
+          "quote_spans": [
+            [
+              87,
+              146
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5672-09-s02-076",
@@ -876,12 +895,12 @@
         "audit_id": "aud-cit-cue-miketz-5672-09-s02-076",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7181,
+          "composite_score": 0.7174,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.9356,
+            "relevance": 0.9274,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -929,7 +948,7 @@
         "audit_id": "aud-cit-miketz-5672-09-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -956,8 +975,6 @@
           203
         ]
       ],
-      "angle_id": "ang-d0852cc6",
-      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם",
       "apparatus_tier": "makor"
     },
     {
@@ -988,7 +1005,7 @@
         "audit_id": "aud-cit-cue-miketz-5672-09-s02-077",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1016,8 +1033,8 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-1da9aa08",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים"
+      "angle_id": "ang-1fd11aca",
+      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם"
     },
     {
       "citation_id": "cit-mem-miketz-5672-09-s02-03",
@@ -1048,7 +1065,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-09-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1108,7 +1125,7 @@
         "audit_id": "aud-cit-miketz-5672-09-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

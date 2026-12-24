@@ -507,8 +507,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 6,
-        "char_end": 66,
-        "exact_text": "הלכה אדם מישראל שהי' קורא את שמע מהו שיהא מותר לו להמתין אחר"
+        "char_end": 134,
+        "exact_text": "הלכה אדם מישראל שהי' קורא את שמע מהו שיהא מותר לו להמתין אחר ק\"ש ואח\"כ יתפלל וכו' ואם קרא ק\"ש והתפלל מיד יהא מובטח שתפילתו נשמעת"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -530,49 +530,27 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8404,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.8441,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.6999,
+            "relevance": 0.9,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
-      "extra_anchors": [
-        {
-          "char_start": 88,
-          "char_end": 134,
-          "exact_text": "ואם קרא ק\"ש והתפלל מיד יהא מובטח שתפילתו נשמעת",
-          "quote_spans": [
-            [
-              28,
-              117
-            ]
-          ],
-          "excerpt_he": "...מְקַטְרֵג בִּסְעוּדָתוֹ. וְאִם קָרָא קְרִיאַת שְׁמַע וְנִתְפַּלֵּל מִיָּד, יְהֵא מֻבְטָח שֶׁתְּפִלָּתוֹ נִשְׁמַעַת. אָמַר רַבִּי יְהוּדָה בְּרַבִּי סִימוֹן אַתְּ מוֹצֵא עֲבוֹדַת כּוֹכָבִים קְרוֹבָה וּרְחוֹקָה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא רָחוֹק וְקָרוֹב. כֵּיצַד עֲבוֹדַת כּוֹכָבִים קְרוֹבָה, עוֹבֵד כּוֹכָבִים עוֹשֶׂה עֲבוֹדַת כּוֹכָבִים וּמַעֲמִידָהּ בְּתוֹךְ בֵּיתוֹ אֶצְלוֹ, הֲרֵי קָרוֹב. וּמִנַּיִן שֶׁהִיא רְחוֹקָה, שֶׁנֶּאֱמַר (ישעיה מו, ז):..."
-        }
-      ],
-      "quote_spans": [
-        [
-          41,
-          139
-        ]
-      ],
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Devarim Rabbah 2:10:2",
@@ -588,6 +566,71 @@
       ],
       "angle_id": "ang-f6d84353",
       "angle_label_he": "מדרש הלכה על הבטחת קבלת התפילה בסמוך לקריאת שמע",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          41,
+          181
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5675-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 22,
+        "char_end": 40,
+        "exact_text": "אשר אנכי מצוך היום"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ו׳:ו׳–ז׳",
+      "sefaria_ref": "Deuteronomy 6:6-7",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.6",
+      "canonical_excerpt_he": "וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ הַיּ֖וֹם עַל־לְבָבֶֽךָ׃ וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5675-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7774,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.6",
+      "quote_spans": [
+        [
+          32,
+          68
+        ]
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -619,12 +662,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8555,
+          "composite_score": 0.8611,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7768,
-            "relevance": 0.7897,
+            "relevance": 0.8277,
             "topic_alignment": 0.8459,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -732,12 +775,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s02-028",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.59,
+          "composite_score": 0.586,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8546,
+            "relevance": 0.8114,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
@@ -791,7 +834,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7481,
+          "composite_score": 0.7471,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -822,7 +865,7 @@
           "exact_text": "תפילתו קבע אין תפילתו תחנונים"
         }
       ],
-      "angle_id": "ang-2013472f",
+      "angle_id": "ang-87509eb8",
       "angle_label_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר",
       "expounding_sources": [
         {
@@ -866,12 +909,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-029",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8544,
+          "composite_score": 0.8553,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7473,
-            "relevance": 0.9173,
+            "relevance": 0.914,
             "topic_alignment": 0.8229,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -924,12 +967,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8097,
+          "composite_score": 0.8162,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7473,
+            "relevance": 0.7883,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -961,16 +1004,16 @@
         "char_end": 387,
         "exact_text": "זה התפלל משה"
       },
-      "category": "midrash_aggadah",
+      "category": "tanach",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש מהרז״ו על במדבר רבה י״ט:ט״ו:ז׳",
-      "sefaria_ref": "Perush Maharzu on Bamidbar Rabbah 19:15:7",
-      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
-      "canonical_excerpt_he": "אמר להם משה. תחלה אמר המדרש כך אמר הקב\"ה למשה ואח\"כ אמר להם משה כי המדרש דקדק לשון הכתוב שאמר שם דברים ב' ויאמר ה' אלי לאמר ואת העם צו לאמר וגו' עד כי לא אתן עד אוכל תשברו וגו' ושתיתם הכל דברי הש\"י ואח\"כ אמר כי ה' אלהיך ברכך וגו' ידע לכתך וגו' וזה דברי משה שאם היה דבור הש\"י כמו הפסוקים הקודמים היל\"ל כי אני ברכתי אתכם וזהו אמתת כוונת המדרש בפשט הכתוב:",
+      "display_ref_he": "במדבר כ״א:ז׳",
+      "sefaria_ref": "Numbers 21:7",
+      "sefaria_url": "https://www.sefaria.org/Numbers_21.7",
+      "canonical_excerpt_he": "וַיָּבֹא֩ הָעָ֨ם אֶל־מֹשֶׁ֜ה וַיֹּאמְר֣וּ חָטָ֗אנוּ כִּֽי־דִבַּ֤רְנוּ בַֽיהֹוָה֙ וָבָ֔ךְ הִתְפַּלֵּל֙ אֶל־יְהֹוָ֔ה וְיָסֵ֥ר מֵעָלֵ֖ינוּ אֶת־הַנָּחָ֑שׁ וַיִּתְפַּלֵּ֥ל מֹשֶׁ֖ה בְּעַ֥ד הָעָֽם׃",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "source_url": "https://www.sefaria.org/Numbers_21.7",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -982,29 +1025,27 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-030",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4877,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.3297,
-            "topic_alignment": 0.0977,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "source_version_url": "https://www.sefaria.org/Numbers_21.7",
       "apparatus_tier": "remez"
     },
     {
@@ -1036,7 +1077,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

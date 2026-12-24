@@ -554,7 +554,7 @@
         "audit_id": "aud-cit-cue-vayechi-5681-01-s02-273",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9051,
+          "composite_score": 0.9058,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -620,7 +620,7 @@
         "audit_id": "aud-cit-vayechi-5681-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -686,12 +686,12 @@
         "audit_id": "aud-cit-mem-vayechi-5681-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7609,
+          "composite_score": 0.757,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7189,
+            "relevance": 0.6543,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -743,13 +743,13 @@
         "audit_id": "aud-cit-vayechi-5681-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9149,
+          "composite_score": 0.911,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.85,
-            "relevance": 0.9658,
-            "topic_alignment": 0.9563,
+            "relevance": 0.9709,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -822,12 +822,12 @@
         "audit_id": "aud-cit-iv-vayechi-5681-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -835,10 +835,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -860,7 +858,9 @@
           84
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2d4fe255",
+      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו"
     },
     {
       "citation_id": "cit-iv-vayechi-5681-01-s03-01",
@@ -890,12 +890,12 @@
         "audit_id": "aud-cit-iv-vayechi-5681-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -903,10 +903,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -951,30 +949,28 @@
         "audit_id": "aud-cit-iv-vayechi-5681-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a86414d5",
+      "angle_id": "ang-7ada702e",
       "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו",
       "apparatus_tier": "remez"
     },
@@ -1063,7 +1059,7 @@
         "audit_id": "aud-cit-vayechi-5681-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1129,7 +1125,7 @@
         "audit_id": "aud-cit-vayechi-5681-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1197,13 +1193,13 @@
         "audit_id": "aud-cit-cue-vayechi-5681-01-s05-276",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6012,
+          "composite_score": 0.6048,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3221,
-            "relevance": 0.5088,
-            "topic_alignment": 0.5695,
+            "relevance": 0.5005,
+            "topic_alignment": 0.5624,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

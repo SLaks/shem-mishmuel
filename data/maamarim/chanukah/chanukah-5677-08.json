@@ -684,7 +684,7 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -795,7 +795,7 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8731,
+          "composite_score": 0.8739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -817,8 +817,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "quote_spans": [
         [
           538,
@@ -854,12 +854,12 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6898,
+          "composite_score": 0.6905,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.6878,
+            "relevance": 0.6777,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -884,8 +884,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "angle_id": "ang-f125fd77",
+      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
       "apparatus_tier": "remez"
     },
     {
@@ -916,12 +916,12 @@
         "audit_id": "aud-cit-mem-chanukah-5677-08-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -929,10 +929,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -974,12 +972,12 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6793,
+          "composite_score": 0.6812,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7578,
+            "relevance": 0.7566,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1004,7 +1002,7 @@
           491
         ]
       ],
-      "angle_id": "ang-549c8258",
+      "angle_id": "ang-f3591c50",
       "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת",
       "apparatus_tier": "remez"
     },
@@ -1034,7 +1032,7 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1056,7 +1054,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-35e5492a",
+      "angle_id": "ang-b34e6289",
       "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת",
       "apparatus_tier": "makor"
     },
@@ -1152,7 +1150,7 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
+          "composite_score": 0.9324,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1220,7 +1218,7 @@
         "audit_id": "aud-cit-chanukah-5677-07-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.67,
+          "composite_score": 0.6706,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {

@@ -231,16 +231,6 @@
             "raw_pos": 452,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 464,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 573,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -308,12 +298,12 @@
         "audit_id": "aud-cit-vayechi-5674-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -321,10 +311,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -417,7 +405,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-03-s01-122",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9315,
+          "composite_score": 0.9316,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -438,9 +426,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis_48.14.1",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-1b04b2dd",
-      "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-03-03",
@@ -470,7 +456,7 @@
         "audit_id": "aud-cit-vayechi-5674-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -497,8 +483,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4310285b",
-      "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -542,7 +526,7 @@
         "audit_id": "aud-cit-vayechi-5674-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -563,12 +547,12 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-6f121ed3",
+      "angle_id": "ang-b9a8e8d3",
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5674-03-05",
+      "citation_id": "cit-vayechi-5674-03-06",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 464,
@@ -576,78 +560,12 @@
         "exact_text": "בחקותי בכל יום אני מחשב למקום פלוני ולבית דירה פלונית אני הולך והי' רגלי מביאות אותי לבתי כנסיות ולבתי מדרשות"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ויקרא רבה ל״ה:א׳",
       "sefaria_ref": "Vayikra Rabbah 35:1",
       "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_35.1",
-      "canonical_excerpt_he": "...וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ, אָמַר דָּוִד רִבּוֹנוֹ שֶׁל עוֹלָם בְּכָל יוֹם וָיוֹם הָיִיתִי מְחַשֵׁב וְאוֹמֵר לְמָקוֹם פְּלוֹנִי וּלְבֵית דִּירָה פְּלוֹנִית אֲנִי הוֹלֵךְ, וְהָיוּ רַגְלַי מְבִיאוֹת אוֹתִי לְבָתֵּי כְנֵסִיּוֹת וּלְבָתֵּי מִדְרָשׁוֹת, הֲדָא הוּא דִכְתִיב: וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ, רַב הוּנָא בְּשֵׁם רַבִּי אַחָא אָמַר חִשַּׁבְתִּי מַתַּן שְׂכָרָן שֶׁל מִצְווֹת וְהֶפְסֵדָן שֶׁל עֲבֵרוֹת, וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-03-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.865,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7684,
-            "relevance": 0.9169,
-            "topic_alignment": 0.8394,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayechi-5674-03-06",
-          "sefaria_ref": "Yalkut Shimoni on Nach 890:1",
-          "display_he": "ילקוט שמעוני על נ\"ך תת״צ:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          73,
-          257
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_35.1",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5674-03-06",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 471,
-        "char_end": 573,
-        "exact_text": "בכל יום אני מחשב למקום פלוני ולבית דירה פלונית אני הולך והי' רגלי מביאות אותי לבתי כנסיות ולבתי מדרשות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תת״צ:א׳",
-      "sefaria_ref": "Yalkut Shimoni on Nach 890:1",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_890.1",
-      "canonical_excerpt_he": "(צא) חשבתי דרכי ואשיבה רגלי אל עדותיך. אמר דוד לפני הקב\"ה רבש\"ע בכל יום ויום הייתי מחשב ואומר למקום פלוני אני הולך לבית דירת פלוני אני הולך והיו רגלי מביאות אותי לבתי כנסיות ולבתי מדרשות שנאמר ואשיבה רגלי אל עדותיך. ר' חנינא בשם ר' אחא אמר חשבתי מתן שכרן של מצות והפסדן של עבירות ואשיבה רגלי אל עדותיך. ר' מנחם חתניה דר'",
+      "canonical_excerpt_he": "...ם בְּחֻקֹּתַי תֵּלֵכוּ (ויקרא כו, ג), הֲדָא הוּא דִכְתִיב (תהלים קיט, נט): חִשַּׁבְתִּי דְרָכָי וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ, אָמַר דָּוִד רִבּוֹנוֹ שֶׁל עוֹלָם בְּכָל יוֹם וָיוֹם הָיִיתִי מְחַשֵׁב וְאוֹמֵר לְמָקוֹם פְּלוֹנִי וּלְבֵית דִּירָה פְּלוֹנִית אֲנִי הוֹלֵךְ, וְהָיוּ רַגְלַי מְבִיאוֹת אוֹתִי לְבָתֵּי כְנֵסִיּוֹת וּלְבָתֵּי מִדְרָשׁוֹת, הֲדָא הוּא דִכְתִיב: וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ, רַב הוּנָא בְּשֵׁם רַבִּי אַחָא אָמַר חִשַּׁבְתִּי מַתַּן שְׂכָרָן שֶׁל מִצְווֹת וְהֶפְסֵדָן שֶׁל עֲבֵרוֹת, וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ. רַבִּי...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -661,13 +579,13 @@
         "audit_id": "aud-cit-vayechi-5674-03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8665,
+          "composite_score": 0.9158,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.775,
-            "relevance": 0.9,
-            "topic_alignment": 0.8445,
+            "lexical_fidelity": 0.8716,
+            "relevance": 0.9241,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -678,28 +596,17 @@
           "recommended_action": "none"
         }
       },
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5674-03-05",
-          "sefaria_ref": "Vayikra Rabbah 35:1",
-          "display_he": "ויקרא רבה ל״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          64,
-          186
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_890.1",
-      "angle_id": "ang-ff0238d2",
-      "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
-      "apparatus_tier": "makor"
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_35.1",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          169,
+          353
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayechi-5674-03-s01-120",
@@ -730,7 +637,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-03-s01-120",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7631,
+          "composite_score": 0.7653,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -854,7 +761,7 @@
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Bechukotai_3",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...אַף כִּי כַּוָּנַת דָּוִד הַמֶּלֶךְ עָלָיו הַשָּׁלוֹם לֹא הָיְתָה חַס וְשָׁלוֹם לֵילֵךְ לִדְבַר הָרְשׁוּת, וּמַה גַּם כִּי הָיוּ רַגְלָיו מוֹלִיכוֹת אוֹתוֹ לְבֵית הַמִּדְרָשׁ וְאִם לֹא הָיְתָה כַּוָּנָתוֹ לְשֵׁם שָׁמַיִם הָיָה כְּלֹא יָגַעְתִּי וּמָצָאתִי וְהָאָדָם צָרִיךְ לְיַגֵּעַ אֶת עַצְמוֹ וְיָבֹא לִטַּהֵר אָז מְסַיְּעִים אוֹתוֹ שֶׁיִּמְצָא כָּל טוּב, וְלֹא בְּלִי יְגִיעָה....",
+      "target_excerpt_he": "...בַּמִּדְרָשׁ (ויקרא רבה פרשה ל\"ה,א') הֲדָא הוּא דִּכְתִיב \"חִשַּׁבְתִּי דְרָכָי וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ\", בְּכָל יוֹם הָיִיתִי מְחַשֵּׁב לְמָקוֹם פְּלוֹנִי אֲנִי הוֹלֵךְ וְהָיוּ רַגְלַי מוֹלִיכוֹת אוֹתִי לְבהמ\"ד וּלְבָתֵּי כְנֵסִיּוֹת. אַף כִּי כַּוָּנַת דָּוִד הַמֶּלֶךְ עָלָיו הַשָּׁלוֹם לֹא הָיְתָה חַס וְשָׁלוֹם לֵילֵךְ לִדְבַר הָרְשׁוּת, וּמַה גַּם כִּי הָיוּ רַגְלָיו מוֹלִיכוֹת אוֹתוֹ לְבֵית הַמִּדְרָשׁ וְאִם לֹא הָיְתָה כַּוָּנָתוֹ לְשֵׁם שָׁמַיִם הָיָה כְּלֹא יָגַעְתִּי וּמָצָאתִי וְהָאָדָם צָרִיךְ לְיַגֵּעַ אֶת...",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "במי השילוח מודגש שאפילו כשרגלי דוד הוליכוהו לבית המדרש היה צורך בכוונה לשם שמים וביגיעה.",
       "verification": {

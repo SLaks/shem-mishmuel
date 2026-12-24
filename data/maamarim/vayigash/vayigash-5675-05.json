@@ -202,16 +202,6 @@
             "text": "“"
           },
           {
-            "raw_pos": 92,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 124,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 149,
             "replace_len": 0,
             "text": "”"
@@ -552,21 +542,23 @@
         "audit_id": "aud-cit-vayigash-5675-05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8132,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6544,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.695,
-            "relevance": 0.7794,
-            "topic_alignment": 0.7821,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.565,
+            "relevance": 0.5543,
+            "topic_alignment": 0.6807,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -616,20 +608,20 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayigash-5675-05-04",
+      "citation_id": "cit-iv-vayigash-5675-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 92,
+        "char_start": 85,
         "char_end": 124,
-        "exact_text": "שמע ישראל אתם קריבים היום למלחמה"
+        "exact_text": "אל העם שמע ישראל אתם קריבים היום למלחמה"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "דברים כ׳:ג׳",
-      "sefaria_ref": "Deuteronomy 20:3",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_20.3",
-      "canonical_excerpt_he": "וְאָמַ֤ר אֲלֵהֶם֙ שְׁמַ֣ע יִשְׂרָאֵ֔ל אַתֶּ֨ם קְרֵבִ֥ים הַיּ֛וֹם לַמִּלְחָמָ֖ה עַל־אֹיְבֵיכֶ֑ם אַל־יֵרַ֣ךְ לְבַבְכֶ֗ם אַל־תִּֽירְא֧וּ וְאַֽל־תַּחְפְּז֛וּ וְאַל־תַּֽעַרְצ֖וּ מִפְּנֵיהֶֽם׃",
+      "display_ref_he": "דברים כ׳:ב׳–ג׳",
+      "sefaria_ref": "Deuteronomy 20:2-3",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_20.2",
+      "canonical_excerpt_he": "וְהָיָ֕ה כְּקָֽרׇבְכֶ֖ם אֶל־הַמִּלְחָמָ֑ה וְנִגַּ֥שׁ הַכֹּהֵ֖ן וְדִבֶּ֥ר אֶל־הָעָֽם׃ וְאָמַ֤ר אֲלֵהֶם֙ שְׁמַ֣ע יִשְׂרָאֵ֔ל אַתֶּ֨ם קְרֵבִ֥ים הַיּ֛וֹם לַמִּלְחָמָ֖ה עַל־אֹיְבֵיכֶ֑ם אַל־יֵרַ֣ךְ לְבַבְכֶ֗ם אַל־תִּֽירְא֧וּ וְאַֽל־תַּחְפְּז֛וּ וְאַל־תַּֽעַרְצ֖וּ מִפְּנֵיהֶֽם׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -637,41 +629,56 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5675-05-04",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5675-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.8248,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.93,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_20.2",
+      "extra_anchors": [
+        {
+          "char_start": 415,
+          "char_end": 424,
+          "exact_text": "שמע ישראל",
+          "quote_spans": [
+            [
+              103,
+              122
+            ]
+          ]
+        }
+      ],
       "quote_spans": [
         [
-          18,
-          78
+          73,
+          163
         ]
       ],
-      "angle_id": "ang-fef082bd",
-      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "angle_id": "ang-c0f131da",
+      "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
       "apparatus_tier": "makor"
     },
     {
@@ -703,7 +710,7 @@
         "audit_id": "aud-cit-vayigash-5675-05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9181,
+          "composite_score": 0.9185,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -815,12 +822,12 @@
         "audit_id": "aud-cit-vayigash-5675-05-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -828,10 +835,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -938,7 +943,7 @@
         "audit_id": "aud-cit-vayigash-5675-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7317,
+          "composite_score": 0.7319,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1011,12 +1016,12 @@
         "audit_id": "aud-cit-cue-vayigash-5675-05-s01-452",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7534,
+          "composite_score": 0.7569,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5834,
-            "relevance": 0.7467,
+            "relevance": 0.7538,
             "topic_alignment": 0.6951,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1070,13 +1075,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-05-s02-453",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6744,
+          "composite_score": 0.6818,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7984,
-            "topic_alignment": 0.4349,
+            "relevance": 0.8091,
+            "topic_alignment": 0.4423,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1122,7 +1127,7 @@
         "audit_id": "aud-cit-vayigash-5675-05-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
+          "composite_score": 0.9324,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

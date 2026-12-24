@@ -380,7 +380,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.648,
+          "composite_score": 0.646,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -554,13 +554,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5681,
+          "composite_score": 0.573,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.6847,
-            "topic_alignment": 0.2137,
+            "relevance": 0.6798,
+            "topic_alignment": 0.2165,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

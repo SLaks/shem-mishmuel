@@ -269,13 +269,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7352,
+          "composite_score": 0.7337,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7923,
-            "relevance": 0.9356,
-            "topic_alignment": 0.9746,
+            "relevance": 0.9253,
+            "topic_alignment": 0.9662,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -345,7 +345,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -381,7 +381,7 @@
           25
         ]
       ],
-      "angle_id": "ang-8a7517f9",
+      "angle_id": "ang-4c58c303",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
@@ -413,7 +413,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -451,7 +451,7 @@
           30
         ]
       ],
-      "angle_id": "ang-dd3db62c",
+      "angle_id": "ang-c8eaffcd",
       "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
       "apparatus_tier": "makor"
     },
@@ -546,23 +546,21 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7372,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8655,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

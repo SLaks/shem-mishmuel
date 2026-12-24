@@ -335,7 +335,7 @@
         "audit_id": "aud-cit-miketz-5672-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6691,
+          "composite_score": 0.6672,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -374,7 +374,7 @@
           "exact_text": "ה' את יראיו את המיחלים לחסדו"
         }
       ],
-      "angle_id": "ang-2ff12ac6",
+      "angle_id": "ang-eee6a7b9",
       "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי",
       "apparatus_tier": "remez"
     },
@@ -406,7 +406,7 @@
         "audit_id": "aud-cit-miketz-5672-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -448,9 +448,9 @@
       "citation_id": "cit-iv-miketz-5672-02-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 230,
+        "char_start": 226,
         "char_end": 245,
-        "exact_text": "פותר אותם לפרעה"
+        "exact_text": "אין פותר אותם לפרעה"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -472,12 +472,12 @@
         "audit_id": "aud-cit-iv-miketz-5672-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -485,10 +485,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -504,13 +502,13 @@
           "source_provider": "sefaria"
         }
       ],
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           162,
           196
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vag-miketz-5672-02-01-006",
@@ -540,13 +538,13 @@
         "audit_id": "aud-cit-vag-miketz-5672-02-01-006",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6706,
+          "composite_score": 0.6602,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8055,
+            "lexical_fidelity": 0.7353,
             "relevance": 0.9,
-            "topic_alignment": 0.8683,
+            "topic_alignment": 0.8135,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -623,30 +621,28 @@
         "audit_id": "aud-cit-mem-miketz-5672-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
+      "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
@@ -775,7 +771,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.12",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וישלח פרעה ויקרא את יוסף וירצוהו מן הבור ובזוה\"ק ר' אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו וגו' עד ובג\"כ רוצה ה' את יראיו כתיב ולא ביראיו כמאן דרעי ברעותי' לאחרא ואתרעי לי' לאתפייסא בהדי' ובג\"כ רוצה ה' את יראיו ולא ביראיו כגוונא דא יוסף הוה עציב בעציבו דרוחא בעציבא דליבא דהוה אסיר תמן כיון דשדר פרעה בגיני' מה כתיב ויריצהו אתפייסו לי' ואהדרי לי' מילין דחדוון מילין למחדא ליבא בגין דהוה עציב מן בירא, נראה דהפיוס ליוסף וכן הפיוס ליראיו היינו שהקב\"ה מראה להם שכל מה שעבר עליהם הכל הי' לתכלית נרצה מאד וכענין לטובתי נשברה רגל פרתי, וכל הדברים שעבר עליהם היו מוכרחים, ולעומת המעלה הגדולה המעותד להם כל מה שעבר עליהם אינן תופסין מקום כלל, ולמשל איש שיש לו טורח בהלעטת המאכל, שאין זה נחשב כלל טורח לעומת התועלת שיש לו מהמאכל, והוא בוחר בהטורח למען יגיע להתועלת, כן נמי אם הי'...",
+      "target_excerpt_he": "...ובג\"כ רוֹצֶה ה' אֶת יְרֵאָיו וְלֹא בִּירֵאָיו כְּגַוְונָא דָּא יוֹסֵף הֲוָה עָצִיב בַּעֲצִיבוּ דְרוּחָא בַּעֲצִיבָא דְּלִיבָּא דַּהֲוָה אֲסִיר תַּמָּן כֵּיוָן דִּשְׁדַר פַּרְעֹה בְּגִינֵי' מַה כְּתִיב וִירִיצֵהוּ אֶתְפַּיְּיסוּ לֵי' וְאַהְדַּרִי לֵי' מִילִין דְּחַדְּוָון מִילִין לְמֵחֲדָא לִיבָּא בְּגִין דַּהֲוָה עָצִיב מִן בֵּירָא, נִרְאֶה דְּהַפִּיּוּס לְיוֹסֵף וְכֵן הַפִּיּוּס לִירֵאָיו הַיְינוּ שהקב\"ה מַרְאֶה לָהֶם שֶׁכׇּל מַה שֶׁעָבַר עֲלֵיהֶם הַכֹּל הָיָ' לְתַכְלִית נִרְצֶה מְאֹד וּכְעִנְיָן לְטוֹבָתִי נִשְׁבְּרָה רֶגֶל פָּרָתִי, וְכׇל הַדְּבָרִים שֶׁעָבַר עֲלֵיהֶם הָיוּ מוּכְרָחִים, וּלְעוּמַּת הַמַּעֲלָה הַגְּדוֹלָה הַמְעוּתָּד לָהֶם כָּל מַה שֶׁעָבַר עֲלֵיהֶם אֵינָן תּוֹפְסִין מָקוֹם כְּלָל, וּלְמָשָׁל אִישׁ שֶׁיֵּשׁ לוֹ טוֹרַח בְּהַלְעָטַת הַמַּאֲכָל, שֶׁאֵין...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר אחר על פרשת מקץ מבאר השם משמואל את אותו מאמר הזוהר, כי הפיוס של יוסף הוא גילוי שכל המאורעות היו מוכרחים לתכלית הנרצה, ובכך בטלה העצבות לעומת המעלה העתידה.",
       "verification": {

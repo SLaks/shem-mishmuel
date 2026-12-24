@@ -794,6 +794,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 1729,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1748,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 2070,
             "replace_len": 1,
             "text": "."
@@ -1678,7 +1688,7 @@
         "audit_id": "aud-cit-vayigash-5674-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1752,13 +1762,13 @@
         "audit_id": "aud-cit-vag-vayigash-5674-01-02-010",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7942,
+          "composite_score": 0.7918,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6361,
             "relevance": 0.9,
-            "topic_alignment": 0.7988,
+            "topic_alignment": 0.7362,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1824,7 +1834,7 @@
         "audit_id": "aud-cit-vayigash-5674-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
+          "composite_score": 0.9387,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1860,7 +1870,7 @@
           211
         ]
       ],
-      "angle_id": "ang-6ea01e28",
+      "angle_id": "ang-0e2ef430",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
@@ -1943,8 +1953,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "angle_id": "ang-d9802fcc",
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
       "expounding_sources": [
         {
           "sefaria_ref": "Or HaChaim on Genesis 44:17:1",
@@ -2001,13 +2011,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-405",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5849,
+          "composite_score": 0.5967,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 1.0,
-            "topic_alignment": 0.1638,
+            "topic_alignment": 0.1854,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2057,7 +2067,7 @@
         "audit_id": "aud-cit-vayigash-5674-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9184,
+          "composite_score": 0.9185,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2078,7 +2088,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f1c8d9c0",
+      "angle_id": "ang-0047b8bc",
       "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
       "expounding_sources": [
         {
@@ -2131,7 +2141,7 @@
         "audit_id": "aud-cit-iv-vayigash-5674-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2211,7 +2221,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2279,12 +2289,12 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2293,7 +2303,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -2324,10 +2333,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על בראשית מ״ב:כ״א:א׳",
-      "sefaria_ref": "Ramban on Genesis 42:21:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1",
-      "canonical_excerpt_he": "אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ חָשְׁבוּ לָהֶם הָאַכְזָרִיּוּת לְעֹנֶשׁ גָּדוֹל יוֹתֵר מִן הַמְּכִירָה, כִּי הָיָה אֲחִיהֶם בְּשָׂרָם מִתְחַנֵּן וּמִתְנַפֵּל לִפְנֵיהֶם וְלֹא יְרַחֲמוּ. וְהַכָּתוּב לֹא סִפֵּר זֶה שָׁם, אוֹ מִפְּנֵי שֶׁהַדָּבָר יָדוּעַ בְּטֶבַע כִּי יִתְחַנֵּן אָדָם לְאֶחָיו בְּבוֹאוֹ לְיָדָם לְהָרַע לוֹ, וְיַשְׁבִּיעֵם בְּחַיֵּי אֲבִיהֶם, וְיַעֲשֶׂה כָּל אֲשֶׁר יוּכַל לְהַצִּיל נַפְשׁוֹ מִמָּוֶת, אוֹ שֶׁיִּרְצֶה הַכָּתוּב לְקַצֵּר בְּסֻרְחָנָם, אוֹ מִדֶּרֶךְ הַכְּתוּבִים שֶׁמְּקַצְּרִים בְּמָקוֹם אֶחָד...",
+      "display_ref_he": "רמב\"ן על בראשית מ״ו:א׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 46:1:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
+      "canonical_excerpt_he": "...שֶׁיֵּאָמֵר בַּמַּחֲזֶה וּבַמַּרְאָה, וּבֵין מָה שֶׁיֵּאָמֵר בְּדָבָר מֻחְלָט \"וַיְהִי דְבַר ה' אֵלַי לֵאמֹר\" אוֹ \"וַיֹּאמֶר ה' אֵלַי לֵאמֹר\", אֵלּוּ דְּבָרָיו. וְכֵן אָמַר (הרמב\"ם במו\"נ א מז) שֶׁהִרְחִיק אוּנְקְלוֹס הַשְּׁמִיעָה בְּכָל מָקוֹם, וְיָשִׂים פֵּרוּשָׁהּ הַגָּעַת הַדָּבָר הַהוּא לַבּוֹרֵא אוֹ קִבּוּל תְּפִלָּה, וִיתַרְגֵּם \"שְׁמִיעַ קֳדָם ה'\" (תרגום אונקלוס על בראשית כ\"ט:ל\"ג), וְ\"קַבָּלָא אֲקַבֵּל קְבִילְתֵהּ\" (שמות כב כב), וְאִם כֵּן הַדָּבָר כְּדִבְרֵי הָרַב, לָמָּה יִבְרַח אוּנְקְלוֹס מִן הַתְּנוּעָה וְיַרְחִיק הַשְּׁמִיעָה גַּם כֵּן...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2342,13 +2351,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-406",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7192,
+          "composite_score": 0.6696,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4908,
-            "relevance": 0.8634,
-            "topic_alignment": 0.6228,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.6089,
+            "topic_alignment": 0.6512,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2362,7 +2371,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
       "apparatus_tier": "remez"
     },
     {
@@ -2394,13 +2403,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-407",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5106,
+          "composite_score": 0.51,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2636,
-            "relevance": 0.4346,
-            "topic_alignment": 0.1772,
+            "relevance": 0.4431,
+            "topic_alignment": 0.1595,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2447,13 +2456,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-408",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5787,
+          "composite_score": 0.5788,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.7982,
-            "topic_alignment": 0.2063,
+            "relevance": 0.7589,
+            "topic_alignment": 0.2074,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2474,8 +2483,6 @@
           24
         ]
       ],
-      "angle_id": "ang-1ec134ba",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
     {
@@ -2506,7 +2513,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2542,7 +2549,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-8a7517f9",
+      "angle_id": "ang-4c58c303",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
@@ -2575,7 +2582,7 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-409",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9071,
+          "composite_score": 0.908,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2611,7 +2618,7 @@
           257
         ]
       ],
-      "angle_id": "ang-ddb07b93",
+      "angle_id": "ang-ba3815ba",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
@@ -2664,7 +2671,7 @@
         "audit_id": "aud-cit-iv-vayigash-5674-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9307,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2691,7 +2698,7 @@
           146
         ]
       ],
-      "angle_id": "ang-72d85a7c",
+      "angle_id": "ang-273f3875",
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
       "apparatus_tier": "makor"
     },
@@ -2724,12 +2731,12 @@
         "audit_id": "aud-cit-vayigash-5674-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8683,
+          "composite_score": 0.8685,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8817,
+            "relevance": 0.8713,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2751,8 +2758,8 @@
           160
         ]
       ],
-      "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "angle_id": "ang-d9802fcc",
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
       "apparatus_tier": "makor"
     },
     {
@@ -2784,7 +2791,7 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s03-410",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7265,
+          "composite_score": 0.7269,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2813,8 +2820,6 @@
           181
         ]
       ],
-      "angle_id": "ang-f584e113",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש",
       "apparatus_tier": "makor"
     },
     {
@@ -2845,12 +2850,12 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7375,
+          "composite_score": 0.7385,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5786,
+            "relevance": 0.5735,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2873,24 +2878,24 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-8e50cae9",
+      "angle_id": "ang-001fdf04",
       "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
-      "citation_id": "cit-mem-vayigash-5674-01-s03-02",
+      "citation_id": "cit-iv-vayigash-5674-01-s03-02",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 1729,
         "char_end": 1748,
         "exact_text": "צדיק שהוא יסוד עולם"
       },
-      "category": "zohar_kabbalah",
-      "citation_mode": "implicit_allusion",
+      "category": "tanach",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר חדש, וישב ט״ז",
-      "sefaria_ref": "Zohar Chadash, Vayeshev 16",
-      "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Vayeshev_16",
-      "canonical_excerpt_he": "הֲדָא הוּא דִכְתִיב, (בראשית מט) בֶּן פּוֹרָת יוֹסֵף, דְּהָא לֵית בְּכָל שַׁיְיפֵי גוּפָא דְּיַעֲבֵיד פֵּירִין, אֶלָּא הַאי צַדִּיק יְסוֹד עוֹלָם. וּבֶן פּוֹרָת עֲלֵי עָיִן, מַאי קָא מַיְירֵי.",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2898,100 +2903,36 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5674-01-s03-02",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5674-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7238,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.766,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.55,
+            "relevance": 0.8317,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Vayeshev_16",
-      "quote_spans": [
-        [
-          124,
-          145
-        ]
-      ],
-      "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-cue-vayigash-5674-01-s03-412",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 1910,
-        "char_end": 2055,
-        "exact_text": "ועתה כאשר נלקח את בנימין חשבו שהכל לעונש שלהם שהרי נשארו בלתי יסוד, ובודאי ח\"ו יהי' מתמוטטין והולכין, ע\"כ התישב יהודה שאין חכמה ואין עצה אלא לתקן"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, אמור מ׳:ט״ז",
-      "sefaria_ref": "Zohar, Emor 40:16",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
-      "canonical_excerpt_he": "...אַתְּעֲרוּ חַבְרַיָּיא, (דודאי) בְּהַהִיא שַׁעֲתָא דַּהֲווֹ זְמִינִין יִשְׂרָאֵל לְמֶעְבַּר יַמָּא, וּלְאִתְפָּרְעָא מִמִּצְרָאֵי, אָמַר, אֲנָא אַעְבַרְנָא בְּאַרְעָא קַדִּישָׁא, וַחֲמֵינָא דְּלָא אִתְחָזוּן אִלֵּין לְמֵיעַל בְּגַוָּוהּ, אִי אַנְּתְּ דָּאִין דִּינָא, דִּינַיְיהוּ הָכָא כְּמִצְרָאֵי, מַה שַׁנְיָין אִלֵּין מֵאִלֵּין, אוֹ יְמוּתוּן כֻּלְּהוּ כַּחֲדָא, אוֹ יְהַדְרוּן כֻּלְּהוּ לְמִצְרַיִם. וְלָאו אַנְתְּ הוּא דְּאֲמָרְתְּ, (בראשית ט״ו:י״ג) וַעֲבָדוּם וְעִנּוּ אוֹתָם ד' מֵאוֹת שָׁנָה, וְהָא לָא סְלִיקוּ מֵחוּשְׁבָּנַיָא אֶלָּא רְד\"וּ, וְלָא...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayigash-5674-01-s03-412",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.3511,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.2054,
-            "relevance": 0.0,
-            "topic_alignment": 0.0706,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.5,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "CLAUSE_CROSSING_SPAN"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
-      "angle_id": "ang-2f690fc9",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
+      "angle_id": "ang-764b709c",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-13",
@@ -3022,12 +2963,12 @@
         "audit_id": "aud-cit-vayigash-5674-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7244,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7637,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.55,
+            "relevance": 0.6998,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3035,10 +2976,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3084,13 +3023,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s03-413",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5546,
+          "composite_score": 0.5575,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8437,
-            "topic_alignment": 0.2021,
+            "relevance": 0.8601,
+            "topic_alignment": 0.1985,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3138,7 +3077,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8932,
+          "composite_score": 0.8934,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3269,8 +3208,6 @@
           229
         ]
       ],
-      "angle_id": "ang-a192d70d",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש",
       "apparatus_tier": "makor"
     },
     {
@@ -3301,12 +3238,12 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3314,10 +3251,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3392,21 +3327,23 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s04-415",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7662,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6647,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5594,
-            "relevance": 0.9,
-            "topic_alignment": 0.8033,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.4967,
+            "relevance": 0.7525,
+            "topic_alignment": 0.6274,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3499,7 +3436,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3571,7 +3508,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6611,
+          "composite_score": 0.6595,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -3658,12 +3595,12 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7244,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7637,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.55,
+            "relevance": 0.6998,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3671,10 +3608,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3700,7 +3635,7 @@
         "exact_text": "אין לך דבר שעומד בפני התשובה ומיתה"
       },
       "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "זוהר חדש, בראשית תתל״ח",
       "sefaria_ref": "Zohar Chadash, Bereshit 838",
@@ -3713,34 +3648,37 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5674-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7984,
+          "composite_score": 0.3722,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.695,
-            "relevance": 0.7261,
-            "topic_alignment": 0.7821,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.1453,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_838",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s06-417",
@@ -3771,21 +3709,23 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s06-417",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8731,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7306,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7667,
             "relevance": 1.0,
             "topic_alignment": 0.838,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "chain_children": [
@@ -3839,23 +3779,21 @@
         "audit_id": "aud-cit-iv-vayigash-5674-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7367,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
+            "lexical_fidelity": 0.765,
             "relevance": 1.0,
-            "topic_alignment": 0.747,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3871,7 +3809,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-17617c97",
+      "angle_id": "ang-1a804ea0",
       "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
       "expounding_sources": [
         {
@@ -3920,12 +3858,12 @@
         "audit_id": "aud-cit-vayigash-5674-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6849,
+          "composite_score": 0.6854,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4778,
-            "relevance": 0.6662,
+            "relevance": 0.6387,
             "topic_alignment": 0.65,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3941,7 +3879,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b1ce83a8",
+      "angle_id": "ang-59f8eb68",
       "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
@@ -3991,7 +3929,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -4051,9 +3989,9 @@
       "citation_id": "cit-mem-vayigash-5674-01-s07-02",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 243,
+        "char_start": 240,
         "char_end": 259,
-        "exact_text": "הדברים שאתה קורא"
+        "exact_text": "כל הדברים שאתה קורא"
       },
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
@@ -4076,20 +4014,22 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.3926,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.3169,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -4111,13 +4051,13 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.9",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          37,
+          32,
           64
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-03",
@@ -4148,12 +4088,12 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s07-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5821,
+          "composite_score": 0.667,
           "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5464,
-            "relevance": 0.2598,
+            "relevance": 0.4361,
             "topic_alignment": 0.6662,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4161,9 +4101,7 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_relevance"
         }
       },
@@ -4211,13 +4149,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s07-418",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3871,
+          "composite_score": 0.3953,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.0833,
+            "topic_alignment": 0.0845,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4234,8 +4172,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
-      "angle_id": "ang-2f690fc9",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
       "apparatus_tier": "remez"
     },
     {
@@ -4266,7 +4202,7 @@
         "audit_id": "aud-cit-vayigash-5674-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -4370,7 +4306,7 @@
         "audit_id": "aud-cit-mem-vayigash-5674-01-s07-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -4432,12 +4368,12 @@
         "audit_id": "aud-cit-vayigash-5674-01-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7909,
+          "composite_score": 0.7928,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6533,
-            "relevance": 0.7678,
+            "relevance": 0.7638,
             "topic_alignment": 0.7496,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

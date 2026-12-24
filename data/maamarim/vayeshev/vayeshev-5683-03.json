@@ -65,7 +65,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 15:12",
       "discourse_role": "opening_quote",
       "source_raw": "קבעום ועשאן ימים טובים בהלל והודאה, פירוש קבעום במצות הנרות, והנה שני סוגי מצות בחנוכה נרות, והלל והודאה, והגיד כ\"ק אבי אדומו\"ר זצללה\"ה דהנה כתיב בחם וירא ויגד, והוא פגם בראי' שבמוח ובהגדה שבפה, ויפת שהי' עם שם אחיו וכיסו את ערות אביהם, הי' לו ליפת אחיזה בשתי אלה, ומחמת זה הי' ליוונים בני יפת ממשלה בעולם היפוך חם שנתקלל לעבד עולם, וכשגברו ישראל ונצחום זכו לשני סוגי מצות נ\"ח בראי' והלל והודאה בפה עכ\"ד:",
-      "source_nikud": "קְבָעוּם וַעֲשָׂאָן יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה, פֵּירוּשׁ קְבָעוּם בְּמִצְוַת הַנֵּרוֹת, וְהִנֵּה שְׁנֵי סוּגֵי מִצְוֹת בַּחֲנוּכָּה נֵרוֹת, וְהַלֵּל וְהוֹדָאָה, וְהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה דְּהִנֵּה כְּתִיב בְּחָם וַיַּרְא וַיַּגֵּד, וְהוּא פְּגָם בִּרְאִיָּ' שֶׁבַּמּוֹחַ וּבְהַגָּדָה שֶׁבַּפֶּה, וָיֶפֶת שֶׁהָיָ' עִם שֵׁם אָחִיו וְכִיסּוּ אֵת עֶרְוַת אֲבִיהֶם, הָיָ' לוֹ לְיֶפֶת אֲחִיזָה בִּשְׁתֵּי אֵלֶּה, וּמֵחֲמַת זֶה הָיָ' לִיוָונִים בְּנֵי יֶפֶת מֶמְשָׁלָה בָּעוֹלָם הִיפּוּךְ חָם שֶׁנִּתְקַלֵּל לְעֶבֶד עוֹלָם, וּכְשֶׁגָּבְרוּ יִשְׂרָאֵל וְנִצְּחוּם זָכוּ לִשְׁנֵי סוּגֵי מִצְוֹת נ\"ח בִּרְאִיָּ' וְהַלֵּל וְהוֹדָאָה בַּפֶּה עכ\"ד:",
+      "source_nikud": "קְבָעוּם וַעֲשָׂאָן יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה, פֵּירוּשׁ קְבָעוּם בְּמִצְוַת הַנֵּרוֹת, וְהִנֵּה שְׁנֵי סוּגֵי מִצְוֹת בַּחֲנוּכָּה נֵרוֹת, וְהַלֵּל וְהוֹדָאָה, וְהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה דְּהִנֵּה כְּתִיב בְּחָם וַיַּרְא וַיַּגֵּד, וְהוּא פְּגָם בִּרְאִיָּ' שֶׁבַּמּוֹחַ וּבְהַגָּדָה שֶׁבַּפֶּה, וָיֶפֶת שֶׁהָיָ' עִם שֵׁם אָחִיו וְכִיסּוּ אֵת עֶרְוַת אֲבִיהֶם, הָיָ' לוֹ לְיֶפֶת אֲחִיזָה בִּשְׁתֵּי אֵלֶּה, וּמֵחֲמַת זֶה הָיָ' לִיוָונִים בְּנֵי יֶפֶת מֶמְשָׁלָה בָּעוֹלָם הִיפּוּךְ חָם שֶׁנִּתְקַלֵּל לְעֶבֶד עוֹלָם, וּכְשֶׁגָּבְרוּ יִשְׂרָאֵל וְנִצְּחוּם זָכוּ לִשְׁנֵי סוּגֵי מִצְוֹת נ\"ח בִּרְאִיָּ' וְהַלֵּל וְהוֹדָאָה בַּפֶּה עכ\"ד:",
       "rashei_tevos": [
         {
           "char_start": 112,
@@ -362,13 +362,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3214,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7085,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0992,
+            "lexical_fidelity": 0.79,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 0.88,
@@ -376,8 +376,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF",
             "LITURGY_VARIANT_CONFLICT"
           ],
           "recommended_action": "prefer_liturgical_witness"
@@ -388,8 +386,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "angle_id": "ang-903b968f",
-      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה",
+      "angle_id": "ang-61ec990a",
+      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
       "apparatus_tier": "makor"
     },
     {
@@ -419,12 +417,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6894,
+          "composite_score": 0.6897,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6502,
+            "relevance": 0.6188,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -472,7 +470,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s12-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8267,
+          "composite_score": 0.8282,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -531,13 +529,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s12-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5956,
+          "composite_score": 0.6046,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.507,
-            "topic_alignment": 0.4592,
+            "relevance": 0.526,
+            "topic_alignment": 0.49,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -582,7 +580,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9307,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -639,13 +637,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s13-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5602,
+          "composite_score": 0.5578,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.4211,
-            "topic_alignment": 0.2559,
+            "relevance": 0.4021,
+            "topic_alignment": 0.2425,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -668,7 +666,6 @@
         ]
       ],
       "angle_id": "ang-8a00e937",
-      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
       "apparatus_tier": "remez"
     },
     {
@@ -697,7 +694,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s13-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -738,7 +735,7 @@
           165
         ]
       ],
-      "angle_id": "ang-7d1701b9",
+      "angle_id": "ang-3449e886",
       "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor"
     }

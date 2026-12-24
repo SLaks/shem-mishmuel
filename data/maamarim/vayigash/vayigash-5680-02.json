@@ -189,6 +189,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 370,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 380,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 381,
             "replace_len": 0,
             "text": "”"
@@ -425,7 +435,7 @@
         "audit_id": "aud-cit-vayigash-5680-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -452,7 +462,7 @@
           45
         ]
       ],
-      "angle_id": "ang-e2078fb7",
+      "angle_id": "ang-a70b41c9",
       "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
       "expounding_sources": [
         {
@@ -504,7 +514,7 @@
         "audit_id": "aud-cit-vayigash-5680-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -525,8 +535,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-62dd0502",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "angle_id": "ang-f9f70276",
+      "angle_label_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים",
       "expounding_sources": [
         {
           "sefaria_ref": "Radak on Jeremiah 15:1:1",
@@ -562,7 +572,20 @@
           104
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 370,
+          "char_end": 380,
+          "exact_text": "משה ושמואל",
+          "quote_spans": [
+            [
+              40,
+              60
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5680-02-06",
@@ -593,7 +616,7 @@
         "audit_id": "aud-cit-vayigash-5680-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9343,
+          "composite_score": 0.9344,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -633,9 +656,7 @@
           109
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d289a1db",
-      "angle_label_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5680-02-03",
@@ -665,7 +686,7 @@
         "audit_id": "aud-cit-vayigash-5680-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -718,65 +739,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-cue-vayigash-5680-02-s02-538",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 204,
-        "char_end": 273,
-        "exact_text": "ובספורנו דמש\"ה ביקש אראה את הארץ הטובה היינו שיתן עיניו בה לטובה עכ\"ד"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספורנו על התורה",
-      "sefaria_ref": "External:ספורנו על התורה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayigash-5680-02-s02-538",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-vayigash-5680-02-s02-02",
-          "sefaria_ref": "Deuteronomy 3:25",
-          "display_he": "דברים ג׳:כ״ה",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-mem-vayigash-5680-02-s02-02",
       "seg_index": 2,
       "source_anchor": {
@@ -804,7 +766,7 @@
         "audit_id": "aud-cit-mem-vayigash-5680-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -875,6 +837,65 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-vayigash-5680-02-s02-538",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 204,
+        "char_end": 273,
+        "exact_text": "ובספורנו דמש\"ה ביקש אראה את הארץ הטובה היינו שיתן עיניו בה לטובה עכ\"ד"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספורנו על התורה",
+      "sefaria_ref": "External:ספורנו על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayigash-5680-02-s02-538",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayigash-5680-02-s02-02",
+          "sefaria_ref": "Deuteronomy 3:25",
+          "display_he": "דברים ג׳:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-mem-vayigash-5680-02-s02-01",
       "seg_index": 2,
       "source_anchor": {
@@ -902,7 +923,7 @@
         "audit_id": "aud-cit-mem-vayigash-5680-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7446,
+          "composite_score": 0.7477,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -931,7 +952,7 @@
           45
         ]
       ],
-      "angle_id": "ang-e2078fb7",
+      "angle_id": "ang-a70b41c9",
       "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
       "apparatus_tier": "makor"
     },
@@ -964,12 +985,12 @@
         "audit_id": "aud-cit-vayigash-5680-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8623,
+          "composite_score": 0.8634,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8263,
+            "relevance": 0.8225,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1004,7 +1025,7 @@
           60
         ]
       ],
-      "angle_id": "ang-8a7517f9",
+      "angle_id": "ang-4c58c303",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     }

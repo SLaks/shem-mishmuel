@@ -934,12 +934,12 @@
         "audit_id": "aud-cit-chanukah-5683-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7964,
+          "composite_score": 0.7985,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7375,
-            "relevance": 0.6638,
+            "relevance": 0.6631,
             "topic_alignment": 0.8153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -962,8 +962,6 @@
           166
         ]
       ],
-      "angle_id": "ang-5cd0b416",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
       "apparatus_tier": "makor"
     },
     {
@@ -992,23 +990,21 @@
         "audit_id": "aud-cit-chanukah-5683-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1045,12 +1041,12 @@
         "audit_id": "aud-cit-chanukah-5683-01-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.908,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8954,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8687,
-            "relevance": 0.8693,
+            "relevance": 0.8391,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1073,8 +1069,6 @@
           386
         ]
       ],
-      "angle_id": "ang-af5c8bc9",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
       "apparatus_tier": "makor"
     },
     {
@@ -1103,23 +1097,21 @@
         "audit_id": "aud-cit-chanukah-5683-01-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1156,12 +1148,12 @@
         "audit_id": "aud-cit-chanukah-5683-01-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8545,
+          "composite_score": 0.8632,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.7625,
+            "relevance": 0.7782,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1212,7 +1204,7 @@
         "audit_id": "aud-cit-chanukah-5683-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1263,13 +1255,13 @@
         "audit_id": "aud-cit-chanukah-5683-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5553,
+          "composite_score": 0.5598,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.4417,
-            "topic_alignment": 0.2674,
+            "relevance": 0.4455,
+            "topic_alignment": 0.2639,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1319,7 +1311,7 @@
         "audit_id": "aud-cit-chanukah-5683-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1376,7 +1368,7 @@
         "audit_id": "aud-cit-chanukah-5683-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1398,7 +1390,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "angle_id": "ang-b3b68a9d",
+      "angle_id": "ang-2abc75f5",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "quote_spans": [
         [
@@ -1435,7 +1427,7 @@
         "audit_id": "aud-cit-chanukah-5683-01-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1463,8 +1455,6 @@
           188
         ]
       ],
-      "angle_id": "ang-d5af981a",
-      "angle_label_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
       "apparatus_tier": "makor"
     },
     {
@@ -1494,13 +1484,13 @@
         "audit_id": "aud-cit-chanukah-5683-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4863,
+          "composite_score": 0.4883,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2275,
-            "relevance": 0.3182,
-            "topic_alignment": 0.1578,
+            "relevance": 0.2864,
+            "topic_alignment": 0.1547,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1534,13 +1524,13 @@
         "char_end": 131,
         "exact_text": "ודניאל ראה אותם בדמות נמר שהוא עז שבחוות"
       },
-      "category": "tanach",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "דניאל ז׳:ו׳",
-      "sefaria_ref": "Daniel 7:6",
-      "sefaria_url": "https://www.sefaria.org/Daniel_7.6",
-      "canonical_excerpt_he": "בָּאתַ֨ר דְּנָ֜ה חָזֵ֣ה הֲוֵ֗ית וַאֲר֤וּ אׇֽחֳרִי֙ כִּנְמַ֔ר וְלַ֨הּ גַּפִּ֥ין אַרְבַּ֛ע דִּי־ע֖וֹף עַל־[גַּבַּ֑הּ] (גביה) וְאַרְבְּעָ֤ה רֵאשִׁין֙ לְחֵ֣יוְתָ֔א וְשׇׁלְטָ֖ן יְהִ֥יב לַֽהּ׃",
+      "display_ref_he": "רמב\"ן על במדבר י״א:ט״ז:א׳",
+      "sefaria_ref": "Ramban on Numbers 11:16:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Numbers_11.16.1",
+      "canonical_excerpt_he": "...הַזֶּה שֶׁיִּשְׁרֶה עֲלֵיהֶם כְּבוֹד הַשְּׁכִינָה כַּאֲשֶׁר הִיא בַּמַּחֲנֶה הָעֶלְיוֹן, כִּי יִשְׂרָאֵל צִבְאוֹת הַשֵּׁם בָּאָרֶץ, כְּמוֹ שֶׁנַּעֲשָׂה אָרוֹן וְכַפֹּרֶת וּמִשְׁכָּן בִּדְמוּת הַמְשַׁמְּשִׁין בַּמָּרוֹם, וְנַעֲשׂוּ הַדְּגָלִים בְּדִמְיוֹן הַמֶּרְכָּבָה אֲשֶׁר רָאָה יְחֶזְקֵאל לְהַשְׁרוֹת שְׁכִינָה עֲלֵיהֶם בָּאָרֶץ כַּאֲשֶׁר הִיא שְׁכִינָה בַּשָּׁמַיִם. וְהִנֵּה מֹשֶׁה עַל גַּבֵּי שִׁבְעִים זְקֵנִים רֶמֶז לְיִשְׂרָאֵל שֶׁהוּא גּוֹי אֶחָד בָּאָרֶץ....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1553,13 +1543,13 @@
         "audit_id": "aud-cit-chanukah-5683-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4739,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7461,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2636,
-            "relevance": 0.4895,
-            "topic_alignment": 0.0749,
+            "lexical_fidelity": 0.5352,
+            "relevance": 0.883,
+            "topic_alignment": 0.6575,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1567,23 +1557,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          17,
-          60
-        ]
-      ],
-      "angle_id": "ang-e480394c",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
-      "apparatus_tier": "makor"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_11.16.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-02",
@@ -1611,7 +1593,7 @@
         "audit_id": "aud-cit-chanukah-5683-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1646,7 +1628,7 @@
           ]
         }
       ],
-      "angle_id": "ang-de8bb348",
+      "angle_id": "ang-af831e82",
       "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
       "quote_spans": [
         [
@@ -1683,12 +1665,12 @@
         "audit_id": "aud-cit-chanukah-5683-01-s05-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7694,
+          "composite_score": 0.7672,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7788,
+            "relevance": 0.7329,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

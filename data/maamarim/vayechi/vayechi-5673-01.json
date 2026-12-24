@@ -163,8 +163,8 @@
             "checksum_3cons": "ויה"
           },
           "role_marginals": {
-            "opening": 0.1466,
-            "kushya": 0.821,
+            "opening": 0.1467,
+            "kushya": 0.8208,
             "mashal": 0.0079,
             "yesod": 0.01,
             "tirutz": 0.011,
@@ -1030,20 +1030,6 @@
         }
       ],
       "step_he": "ביאור דברי המדרש הקבצו ושמעו וחיזוק הלב והמחשבה בגלות",
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 776,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 805,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      },
       "blueprint_moves": [
         {
           "step_id": "p8-m1",
@@ -1330,7 +1316,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 520,
+            "raw_pos": 517,
             "replace_len": 0,
             "text": "”"
           },
@@ -1496,7 +1482,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1558,13 +1544,13 @@
         "audit_id": "aud-cit-vayechi-5673-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9035,
+          "composite_score": 0.9026,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8504,
-            "relevance": 0.8992,
-            "topic_alignment": 0.8891,
+            "relevance": 0.8882,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1575,15 +1561,6 @@
           "recommended_action": "none"
         }
       },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayechi-5673-01-10",
-          "sefaria_ref": "Yalkut Shimoni on Torah 154:2",
-          "display_he": "ילקוט שמעוני על התורה קנ״ד:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           52,
@@ -1594,79 +1571,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5673-01-10",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 61,
-        "char_end": 115,
-        "exact_text": "שבתורה אלא כיון שנפטר אבינו יעקב התחילה שעבוד מצרים על"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "ילקוט שמעוני על התורה קנ״ד:ב׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 154:2",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_154.2",
-      "canonical_excerpt_he": "פרשת ויחי (בראשית מז כח) וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם שֶׁבַע עֶשְׂרֵה שָׁנָה. לָמָּה פָּרָשָׁה זֹאת סְתוּמָה מִכֹּל פָּרָשָׁה שֶׁבַּתּוֹרָה אֶלָּא כֵּיוָן שֶׁנִּפְטַר יַעֲקֹב אָבִינוּ הִתְחִיל הַשִּׁעְבּוּד דָּבָר אַחֵר, שֶׁבִּקֵּשׁ יַעֲקֹב אָבִינוּ לְגַלּוֹת אֶת הַקֵּץ וְנִסְתַּם מִמֶּנּוּ דָּבָר אַחֵר",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "שֶׁבַּתּוֹרָה אֶלָּא כֵּיוָן שֶׁנִּפְטַר",
-        "diyuk_span": [
-          132,
-          172
-        ]
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5673-01-10",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7817,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6155,
-            "relevance": 1.0,
-            "topic_alignment": 0.8914,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "DANGLING_PREFIX_TAIL"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5673-01-03",
-          "sefaria_ref": "Bereshit Rabbah 96:1",
-          "display_he": "בראשית רבה צ״ו:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          132,
-          212
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_154.2",
       "apparatus_tier": "makor"
     },
     {
@@ -1702,7 +1606,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s02-066",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9,
+          "composite_score": 0.9009,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1739,6 +1643,76 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vayechi-5673-01-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 26,
+        "char_end": 81,
+        "exact_text": "ושמעו אל ישראל אביכם ר' פינחס אמר אל הוא ישראל אביכם מה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ט:ב׳",
+      "sefaria_ref": "Genesis 49:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.2",
+      "canonical_excerpt_he": "הִקָּבְצ֥וּ וְשִׁמְע֖וּ בְּנֵ֣י יַעֲקֹ֑ב וְשִׁמְע֖וּ אֶל־יִשְׂרָאֵ֥ל אֲבִיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayechi-5673-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7935,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6625,
+            "relevance": 0.8162,
+            "topic_alignment": 0.7568,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Genesis_49.2",
+      "extra_anchors": [
+        {
+          "char_start": 190,
+          "char_end": 210,
+          "exact_text": "ושמעו אל ישראל אביכם"
+        }
+      ],
+      "angle_id": "ang-59d8af63",
+      "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5673-01-s03-068",
+          "sefaria_ref": "Bereshit Rabbah 98:3",
+          "display_he": "בראשית רבה צ״ח:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-vayechi-5673-01-s03-068",
       "seg_index": 3,
       "source_anchor": {
@@ -1766,7 +1740,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s03-068",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1805,136 +1779,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5673-01-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 26,
-        "char_end": 81,
-        "exact_text": "ושמעו אל ישראל אביכם ר' פינחס אמר אל הוא ישראל אביכם מה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית מ״ט:ב׳",
-      "sefaria_ref": "Genesis 49:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_49.2",
-      "canonical_excerpt_he": "הִקָּבְצ֥וּ וְשִׁמְע֖וּ בְּנֵ֣י יַעֲקֹ֑ב וְשִׁמְע֖וּ אֶל־יִשְׂרָאֵ֥ל אֲבִיכֶֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5673-01-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7927,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6625,
-            "relevance": 0.8254,
-            "topic_alignment": 0.7568,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "source_url": "https://www.sefaria.org/Genesis_49.2",
-      "extra_anchors": [
-        {
-          "char_start": 190,
-          "char_end": 210,
-          "exact_text": "ושמעו אל ישראל אביכם"
-        }
-      ],
-      "angle_id": "ang-59d8af63",
-      "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5673-01-s03-068",
-          "sefaria_ref": "Bereshit Rabbah 98:3",
-          "display_he": "בראשית רבה צ״ח:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-cue-vayechi-5673-01-s03-069",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 289,
-        "char_end": 486,
-        "exact_text": "(ד:) ר' שמעון פתח ואשים דברי בפיך כמה אית לי' לבר נש לאשתדלא באורייתא יממא וליליא בגין דקב\"ה ציית לקלהון דאינון דמשתדלון באורייתא ובכל מלה דאתחדש באורייתא על ידא דההיא דאשתדל באורייתא עבד רקיעא חדא"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, הקדמה י״א:א׳",
-      "sefaria_ref": "Zohar, Introduction 11:1",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Introduction_11.1",
-      "canonical_excerpt_he": "בְּרֵאשִׁית רִבִּי שִׁמְעוֹן פָּתַח (ישעיהו נ״א:ט״ז) וָאָשִׂים דְּבָרַי בְּפִיךָ. כַּמָּה אִית לֵיהּ לְבַר נָשׁ לְאִשְׁתַּדְּלָא בְּאוֹרַיְיתָא יְמָמָא וְלֵילְיָא, בְּגִין דְּקוּדְשָׁא בְּרִיךְ הוּא צַיִּית לְקָלְהוֹן דְּאִנּוּן דְּמִתְעַסְּקֵי בְּאוֹרַיְיתָא, וּבְכָל מִלָּה דְאִתְחַדָּשׁ בְּאוֹרַיְיתָא עַל יְדָא דְהַהוּא דְּאִשְׁתַּדַּל בְּאוֹרַיְתָא, עָבִיד רְקִיעָא חָדָא.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5673-01-s03-069",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9306,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.9787,
-            "relevance": 0.9383,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayechi-5673-01-s03-01",
-          "sefaria_ref": "Isaiah 51:16",
-          "display_he": "ישעיהו נ״א:ט״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_11.1",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-iv-vayechi-5673-01-s03-01",
       "seg_index": 3,
       "source_anchor": {
@@ -1962,7 +1806,7 @@
         "audit_id": "aud-cit-iv-vayechi-5673-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1999,8 +1843,68 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-1b31c213",
+      "angle_id": "ang-5ddd16d3",
       "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש"
+    },
+    {
+      "citation_id": "cit-cue-vayechi-5673-01-s03-069",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 289,
+        "char_end": 486,
+        "exact_text": "(ד:) ר' שמעון פתח ואשים דברי בפיך כמה אית לי' לבר נש לאשתדלא באורייתא יממא וליליא בגין דקב\"ה ציית לקלהון דאינון דמשתדלון באורייתא ובכל מלה דאתחדש באורייתא על ידא דההיא דאשתדל באורייתא עבד רקיעא חדא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, הקדמה י״א:א׳",
+      "sefaria_ref": "Zohar, Introduction 11:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Introduction_11.1",
+      "canonical_excerpt_he": "בְּרֵאשִׁית רִבִּי שִׁמְעוֹן פָּתַח (ישעיהו נ״א:ט״ז) וָאָשִׂים דְּבָרַי בְּפִיךָ. כַּמָּה אִית לֵיהּ לְבַר נָשׁ לְאִשְׁתַּדְּלָא בְּאוֹרַיְיתָא יְמָמָא וְלֵילְיָא, בְּגִין דְּקוּדְשָׁא בְּרִיךְ הוּא צַיִּית לְקָלְהוֹן דְּאִנּוּן דְּמִתְעַסְּקֵי בְּאוֹרַיְיתָא, וּבְכָל מִלָּה דְאִתְחַדָּשׁ בְּאוֹרַיְיתָא עַל יְדָא דְהַהוּא דְּאִשְׁתַּדַּל בְּאוֹרַיְתָא, עָבִיד רְקִיעָא חָדָא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5673-01-s03-069",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9309,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9787,
+            "relevance": 0.9391,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5673-01-s03-01",
+          "sefaria_ref": "Isaiah 51:16",
+          "display_he": "ישעיהו נ״א:ט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_11.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5673-01-13",
@@ -2030,7 +1934,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9307,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2087,7 +1991,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s04-071",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8932,
+          "composite_score": 0.8941,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2153,7 +2057,7 @@
         "audit_id": "aud-cit-iv-vayechi-5673-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2203,7 +2107,7 @@
           ]
         }
       ],
-      "angle_id": "ang-1b31c213",
+      "angle_id": "ang-5ddd16d3",
       "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש"
     },
     {
@@ -2284,7 +2188,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2343,7 +2247,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2370,8 +2274,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-96624c3c",
-      "angle_label_he": "הקושיא מה רבותא דיעקב והסבר החילוק קודם מתן תורה ואחריו",
       "apparatus_tier": "makor"
     },
     {
@@ -2502,13 +2404,13 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s06-075",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5343,
+          "composite_score": 0.5833,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3983,
-            "relevance": 0.5877,
-            "topic_alignment": 0.2522,
+            "relevance": 0.5661,
+            "topic_alignment": 0.3669,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,
@@ -2570,7 +2472,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2591,8 +2493,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "angle_id": "ang-f99b1d3c",
+      "angle_label_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5673-01-s06-075",
@@ -2632,12 +2534,12 @@
         "audit_id": "aud-cit-vayechi-5673-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8577,
+          "composite_score": 0.8623,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7787,
-            "relevance": 0.801,
+            "relevance": 0.83,
             "topic_alignment": 0.8474,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2689,13 +2591,13 @@
         "audit_id": "aud-cit-mem-vayechi-5673-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5187,
+          "composite_score": 0.5254,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.5096,
-            "topic_alignment": 0.1355,
+            "relevance": 0.5268,
+            "topic_alignment": 0.1352,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2748,23 +2650,21 @@
         "audit_id": "aud-cit-mem-vayechi-5673-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2777,7 +2677,7 @@
           165
         ]
       ],
-      "angle_id": "ang-7d1701b9",
+      "angle_id": "ang-3449e886",
       "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor"
     },
@@ -2809,7 +2709,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2836,8 +2736,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a63fb498",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor"
     },
     {
@@ -2868,7 +2766,7 @@
         "audit_id": "aud-cit-iv-vayechi-5673-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2904,9 +2802,9 @@
       "citation_id": "cit-mem-vayechi-5673-01-s08-01",
       "seg_index": 8,
       "source_anchor": {
-        "char_start": 776,
+        "char_start": 772,
         "char_end": 805,
-        "exact_text": "תתורו אחרי לבבכם ואחרי עיניכם"
+        "exact_text": "שלא תתורו אחרי לבבכם ואחרי עיניכם"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2928,13 +2826,13 @@
         "audit_id": "aud-cit-mem-vayechi-5673-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.7809,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.8859,
+            "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2942,22 +2840,22 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-3449e886",
+      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           106,
           165
         ]
-      ],
-      "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayechi-5673-01-20",
@@ -2987,11 +2885,11 @@
         "audit_id": "aud-cit-vayechi-5673-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8253,
+          "composite_score": 0.8317,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.93,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3068,11 +2966,11 @@
         "audit_id": "aud-cit-vayechi-5673-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -3127,7 +3025,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s10-078",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8758,
+          "composite_score": 0.8769,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3184,7 +3082,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -3213,7 +3111,7 @@
           38
         ]
       ],
-      "angle_id": "ang-4c522f58",
+      "angle_id": "ang-8362b670",
       "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
       "apparatus_tier": "makor"
     },
@@ -3245,7 +3143,7 @@
         "audit_id": "aud-cit-vayechi-5673-01-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3275,9 +3173,9 @@
           ]
         },
         {
-          "char_start": 520,
+          "char_start": 517,
           "char_end": 549,
-          "exact_text": "תתורו אחרי לבבכם ואחרי עיניכם",
+          "exact_text": "לא תתורו אחרי לבבכם ואחרי עיניכם",
           "quote_spans": [
             [
               106,
@@ -3326,12 +3224,12 @@
         "audit_id": "aud-cit-vayechi-5673-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8911,
+          "composite_score": 0.8894,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.9103,
+            "relevance": 0.8849,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3353,8 +3251,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ddf72ba4",
-      "angle_label_he": "סגולת לימוד רזי התורה והלכה לטהרת המוח והלב בתנאי קדושה",
       "apparatus_tier": "makor"
     }
   ],

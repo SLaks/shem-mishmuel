@@ -67,7 +67,7 @@
       "discourse_role": "opening_quote",
       "resolves_kushya_ids": [],
       "source_raw": "בילקוט ישעי' מ' חטאה בכפלים ולקתה בכפלים ומתנחמת בכפלים וכו', נראה לפרש דהנה ירושלים נקראה יפה נוף משוש כל הארץ, ובמדרש שמ\"ר פרשה ל\"ו סי' ב' שלא הי' אחד מישראל מיצר כשהי' בהמ\"ק קיים למה שהי' אדם נכנס לשם מלא עונות והי' מקריב קרבן ומתכפר לו אין שמחה גדולה מזו שהי' יוצא צדיק הוי יפה נוף משוש כל הארץ, ע\"כ, וכמו שפירש כ\"ק אבי אדומו\"ר זצללה\"ה הכתוב תגלנה עצמות דכית, עצמות שטהרת, שטהור מתרגם דכי, עכ\"ד, והוא שמחה של מצוה:",
-      "source_nikud": "בְּיַלְקוּט יְשַׁעְיָ' מ' חָטְאָה בְּכִפְלַיִם וְלָקְתָה בְּכִפְלַיִם וּמִתְנַחֶמֶת בְּכִפְלַיִם וכו', נִרְאֶה לְפָרֵשׁ דְּהִנֵּה יְרוּשָׁלַיִם נִקְרְאָה יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, וּבַמִּדְרָשׁ שמ\"ר פָּרָשָׁה ל\"ו סי' ב' שֶׁלֹא הָיָ' אֶחָד מִיִּשְׂרָאֵל מֵיצֵר כְּשֶׁהָיָ' בהמ\"ק קַיָּים לָמָּה שֶׁהָיָ' אָדָם נִכְנָס לְשָׁם מָלֵא עֲוֹנוֹת וְהָיָ' מַקְרִיב קָרְבָּן וּמִתְכַּפֵּר לוֹ אֵין שִׂמְחָה גְדוֹלָה מִזּוֹ שֶׁהָיָ' יוֹצֵא צַדִּיק הֱוֵי יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, ע\"כ, וּכְמוֹ שֶׁפֵּירֵשׁ כ\"ק אָבִי אדומו\"ר זצללה\"ה הַכָּתוּב תָּגֵלְנָה עֲצָמוֹת דִּכִּיתָ, עֲצָמוֹת שֶׁטַּהֲרַת, שֶׁטָּהוֹר מְתַרְגֵּם דְּכִי, עכ\"ד, וְהוּא שִׂמְחָה שֶׁל מִצְוָה:",
+      "source_nikud": "בְּיַלְקוּט יְשַׁעְיָ' מ' חָטְאָה בְּכִפְלַיִם וְלָקְתָה בְּכִפְלַיִם וּמִתְנַחֶמֶת בְּכִפְלַיִם וכו', נִרְאֶה לְפָרֵשׁ דְּהִנֵּה יְרוּשָׁלַיִם נִקְרְאָה יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, וּבַמִּדְרָשׁ שמ\"ר פָּרָשָׁה ל\"ו סי' ב' שֶׁלֹא הָיָ' אֶחָד מִיִּשְׂרָאֵל מֵיצֵר כְּשֶׁהָיָ' בהמ\"ק קַיָּים לָמָּה שֶׁהָיָ' אָדָם נִכְנָס לְשָׁם מָלֵא עֲוֹנוֹת וְהָיָ' מַקְרִיב קָרְבָּן וּמִתְכַּפֵּר לוֹ אֵין שִׂמְחָה גְדוֹלָה מִזּוֹ שֶׁהָיָ' יוֹצֵא צַדִּיק הֱוֵי יְפֵה נוֹף מְשׂוֹשׂ כׇּל הָאָרֶץ, ע\"כ, וּכְמוֹ שֶׁפֵּירֵשׁ כ\"ק אָבִי אדומו\"ר זצללה\"ה הַכָּתוּב תָּגֵלְנָה עֲצָמוֹת דִּכִּיתָ, עֲצָמוֹת שֶׁטִּהַרְתָּ, שֶׁטָּהוֹר מְתַרְגֵּם דְּכִי, עכ\"ד, וְהוּא שִׂמְחָה שֶׁל מִצְוָה:",
       "rashei_tevos": [
         {
           "char_start": 56,
@@ -157,7 +157,21 @@
             "avodah": 0.0138
           }
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 346,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 2,
@@ -378,6 +392,63 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-mem-vaeschanan-5675-05-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 16,
+        "char_end": 40,
+        "exact_text": "חטאה בכפלים ולקתה בכפלים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תמ״ב:ד׳–תמ״ז:ג׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "canonical_excerpt_he": "...שלח אש, ומתנחמים באש ואנכי אהיה לה נאם ה' חומת אש סביב. חטאו בכפלים חטא חטאה ירושלים, ולקו בכפלים כי לקתה מיד ה' כפלים בכל חטאתיה, ומתנחמים בכפלים נחמו נחמו עמי. רבי ברכיה בשם רבי לוי אמר משל למה הדבר דומה למלך שהיה לאו כרם. מסרו לאריסו וכד הוה עביד חמר טב הוה אמר מה ביש חמרא דאריסי. א\"ל האריס אדוני המלך כד הוה טב דידך כד הוה ביש דידי בין טב בין ביש דידך הוא. כך בתחלה אמר הקב\"ה למשה ועתה לכה ואשלחך אל פרעה והוצא את עמי בני ישראל, וכיון שעשו אותו מעשה מה כתיב תמן לך רד כי שחת עמך, אמר משה לפני הקב\"ה רבש\"ע כד אינון חטאין דידי וכד אינון זכאין דידך אלא בין...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5675-05-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8156,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "quote_spans": [
+        [
+          59,
+          70
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
       "citation_id": "cit-vaeschanan-5675-05-06",
       "seg_index": 1,
       "source_anchor": {
@@ -405,12 +476,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -418,10 +489,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [
@@ -447,7 +516,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-dc58e8f4",
+      "angle_id": "ang-cd905966",
       "angle_label_he": "מאמר הילקוט על הכפילות ושמחת הטהרה והכפרה בירושלים",
       "expounding_sources": [
         {
@@ -492,21 +561,23 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-05-s01-041",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.933,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7499,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.9401,
+            "relevance": 0.9365,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -572,6 +643,57 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vaeschanan-5675-05-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 346,
+        "char_end": 362,
+        "exact_text": "תגלנה עצמות דכית"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים נ״א:י׳",
+      "sefaria_ref": "Psalms 51:10",
+      "sefaria_url": "https://www.sefaria.org/Psalms_51.10",
+      "canonical_excerpt_he": "תַּ֭שְׁמִיעֵנִי שָׂשׂ֣וֹן וְשִׂמְחָ֑ה תָּ֝גֵ֗לְנָה עֲצָמ֥וֹת דִּכִּֽיתָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vaeschanan-5675-05-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.93,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_51.10",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vaeschanan-5675-05-02",
       "seg_index": 2,
       "source_anchor": {
@@ -599,7 +721,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -669,12 +791,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-05-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -682,10 +804,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -694,9 +814,9 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
-          "char_start": 315,
+          "char_start": 312,
           "char_end": 331,
-          "exact_text": "עבדת את ה' אלקיך",
+          "exact_text": "לא עבדת את ה' אלקיך",
           "quote_spans": [
             [
               16,
@@ -754,7 +874,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
+          "composite_score": 0.9387,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -794,8 +914,6 @@
           ]
         }
       ],
-      "angle_id": "ang-47186511",
-      "angle_label_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים",
       "apparatus_tier": "makor"
     },
     {
@@ -827,12 +945,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-05-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8246,
+          "composite_score": 0.8282,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7644,
+            "relevance": 0.7797,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -854,7 +972,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4e9d5671",
+      "angle_id": "ang-2a32e30c",
       "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות",
       "apparatus_tier": "makor"
     },
@@ -886,24 +1004,23 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-05-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5696,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.692,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.442,
-            "relevance": 0.8273,
-            "topic_alignment": 0.2717,
+            "lexical_fidelity": 0.5778,
+            "relevance": 0.9,
+            "topic_alignment": 0.6907,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",

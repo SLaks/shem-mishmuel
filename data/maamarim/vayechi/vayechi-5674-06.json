@@ -288,30 +288,6 @@
         }
       ],
       "step_he": "התאמת המשל לנמשל וסילוק קושיית בעל יפה תואר",
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 30,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 51,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 94,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 147,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      },
       "blueprint_moves": [
         {
           "step_id": "p2-m1",
@@ -480,7 +456,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -539,21 +515,23 @@
         "audit_id": "aud-cit-vayechi-5674-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.4471,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.1625,
+            "relevance": 0.1295,
+            "topic_alignment": 0.1099,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -653,12 +631,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6908,
+          "composite_score": 0.7391,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -667,7 +645,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -694,7 +671,7 @@
         "exact_text": "שתלה עיניו והביט במלך"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ח:ב׳",
       "sefaria_ref": "Bereshit Rabbah 98:2",
@@ -707,27 +684,30 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.99,
         "audit_id": "aud-cit-vayechi-5674-06-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.3757,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.0568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "quote_spans": [
@@ -753,7 +733,7 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s02-131",
@@ -783,13 +763,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-06-s02-131",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.676,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5071,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4472,
-            "relevance": 0.6648,
-            "topic_alignment": 0.59,
+            "lexical_fidelity": 0.2814,
+            "relevance": 0.391,
+            "topic_alignment": 0.1611,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -797,7 +777,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -840,12 +820,12 @@
         "audit_id": "aud-cit-vayechi-5674-06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7229,
+          "composite_score": 0.724,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8957,
+            "relevance": 0.902,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -930,12 +910,12 @@
         "audit_id": "aud-cit-vayechi-5674-06-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6987,
+          "composite_score": 0.7045,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.6138,
+            "relevance": 0.6338,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -980,9 +960,7 @@
           304
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-fef4c0ef",
-      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s03-132",
@@ -1062,12 +1040,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1076,7 +1054,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -1124,12 +1101,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7366,
+          "composite_score": 0.731,
           "weakest_dimension": "chain_coherence",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7722,
-            "relevance": 0.8333,
+            "relevance": 0.7743,
             "topic_alignment": 0.8423,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1147,7 +1124,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-600806aa",
+      "angle_id": "ang-f62dfe20",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
       "cited_via": [
         {
@@ -1195,7 +1172,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-06-s03-133",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9169,
+          "composite_score": 0.9177,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

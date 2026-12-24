@@ -884,21 +884,23 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8974,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7378,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.815,
             "relevance": 1.0,
             "topic_alignment": 0.8757,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -916,8 +918,6 @@
           543
         ]
       ],
-      "angle_id": "ang-3e956e91",
-      "angle_label_he": "ביאור מידת ההוד כישועה נסתרת שאין לאדם חלק בסיבתה",
       "apparatus_tier": "makor"
     },
     {
@@ -946,12 +946,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7636,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9278,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -959,10 +959,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -976,8 +974,6 @@
           178
         ]
       ],
-      "angle_id": "ang-089596c5",
-      "angle_label_he": "ביאור מידת ההוד כישועה נסתרת שאין לאדם חלק בסיבתה",
       "apparatus_tier": "remez"
     },
     {
@@ -1011,23 +1007,21 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1066,13 +1060,13 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7412,
+          "composite_score": 0.7003,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5219,
-            "relevance": 0.9,
-            "topic_alignment": 0.6822,
+            "lexical_fidelity": 0.4597,
+            "relevance": 0.8276,
+            "topic_alignment": 0.5621,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1123,12 +1117,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7488,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8739,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7667,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1136,10 +1130,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1182,13 +1174,13 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5245,
+          "composite_score": 0.5355,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3471,
-            "relevance": 0.6294,
-            "topic_alignment": 0.1397,
+            "relevance": 0.6476,
+            "topic_alignment": 0.1502,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1238,12 +1230,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1251,10 +1243,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1298,7 +1288,7 @@
         "audit_id": "aud-cit-chanukah-5673-04-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1354,12 +1344,12 @@
         "audit_id": "aud-cit-vag-chanukah-5673-04-03-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7545,
+          "composite_score": 0.7504,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8793,
+            "relevance": 0.8188,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1435,12 +1425,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8278,
+          "composite_score": 0.8267,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6875,
-            "relevance": 0.9504,
+            "relevance": 0.9261,
             "topic_alignment": 0.7762,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1507,12 +1497,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.707,
+          "composite_score": 0.7061,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8844,
+            "relevance": 0.8664,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1537,8 +1527,6 @@
           56
         ]
       ],
-      "angle_id": "ang-568e6541",
-      "angle_label_he": "יישוב ייחוס חנוכה להוד מחמת העדר ההרגשה עד ההכרה למפרע",
       "apparatus_tier": "remez"
     },
     {
@@ -1568,12 +1556,12 @@
         "audit_id": "aud-cit-chanukah-5673-04-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7192,
+          "composite_score": 0.7207,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7844,
-            "relevance": 0.8702,
+            "relevance": 0.8784,
             "topic_alignment": 0.8518,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1631,7 +1619,7 @@
         "audit_id": "aud-cit-chanukah-5673-04-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9175,
+          "composite_score": 0.9183,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1691,11 +1679,11 @@
         "audit_id": "aud-cit-vag-chanukah-5673-04-04-014",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6644,
+          "composite_score": 0.6587,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6601,
+            "lexical_fidelity": 0.5979,
             "relevance": 0.9,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -1774,7 +1762,7 @@
         "audit_id": "aud-cit-chanukah-5673-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1832,12 +1820,12 @@
         "audit_id": "aud-cit-mem-chanukah-5673-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7238,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7599,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.55,
+            "relevance": 0.682,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1845,10 +1833,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",

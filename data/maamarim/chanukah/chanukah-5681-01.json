@@ -376,9 +376,29 @@
             "text": "."
           },
           {
+            "raw_pos": 422,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 431,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 477,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 544,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 557,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 598,
@@ -1424,13 +1444,13 @@
         "char_end": 27,
         "exact_text": "מזוזה בימין ונ\"ח בשמאל"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "שבת כ״ב ע״א",
-      "sefaria_ref": "Shabbat 22a:4",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.4",
-      "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
+      "display_ref_he": "רמב\"ן על שמות י״ג:ט״ז:א׳",
+      "sefaria_ref": "Ramban on Exodus 13:16:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_13.16.1",
+      "canonical_excerpt_he": "...פֶּה לְכוֹפֵר לְהַכְחִישׁ אֱמוּנַת הָאֱלֹהִים. כִּי הַקּוֹנֶה מְזוּזָה בְּזוּז אֶחָד וּקְבָעָהּ בְּפִתְחוֹ וְנִתְכַּוֵּן בְּעִנְיָנָהּ כְּבָר הוֹדָה בְּחִדּוּשׁ הָעוֹלָם וּבִידִיעַת הַבּוֹרֵא וְהַשְׁגָּחָתוֹ, וְגַם בַּנְּבוּאָה, וְהֶאֱמִין בְּכָל פִּנּוֹת הַתּוֹרָה, מִלְּבַד שֶׁהוֹדָה שֶׁחֶסֶד הַבּוֹרֵא גָּדוֹל מְאֹד עַל עוֹשֵׂי רְצוֹנוֹ, שֶׁהוֹצִיאָנוּ מֵאוֹתוֹ עַבְדוּת לְחֵרוּת וְכָבוֹד גָּדוֹל לִזְכוּת אֲבוֹתֵיהֶם הַחֲפֵצִים בְּיִרְאַת שְׁמוֹ:...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1443,13 +1463,13 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.582,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.5566,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3475,
-            "relevance": 0.3673,
-            "topic_alignment": 0.3455,
+            "lexical_fidelity": 0.221,
+            "relevance": 0.4555,
+            "topic_alignment": 0.5903,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1457,16 +1477,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_22a.4",
-      "angle_id": "ang-84ea2384",
-      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_13.16.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1495,7 +1513,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9325,
+          "composite_score": 0.9321,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1528,7 +1546,14 @@
       ],
       "angle_id": "ang-db65dfb9",
       "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 422,
+          "char_end": 431,
+          "exact_text": "משלחי רגל"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-01-s02-04",
@@ -1557,7 +1582,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7143,
+          "composite_score": 0.7134,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -1596,8 +1621,6 @@
           48
         ]
       ],
-      "angle_id": "ang-8b5f07bb",
-      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "makor"
     },
     {
@@ -1626,7 +1649,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1663,8 +1686,6 @@
           34
         ]
       ],
-      "angle_id": "ang-e5e6048c",
-      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "makor"
     },
     {
@@ -1694,12 +1715,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7464,
+          "composite_score": 0.7456,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.932,
-            "relevance": 0.9753,
+            "relevance": 0.9748,
             "topic_alignment": 1.0,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1770,7 +1791,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1794,7 +1815,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Avodah_Zarah_5b.3.1",
-      "angle_id": "ang-ef8329b4",
+      "angle_id": "ang-57471b93",
       "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "quote_spans": [
         [
@@ -1802,6 +1823,69 @@
           59
         ]
       ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-chanukah-5681-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 544,
+        "char_end": 557,
+        "exact_text": "ויאבק איש עמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ב:כ״ה",
+      "sefaria_ref": "Genesis 32:25",
+      "sefaria_url": "https://www.sefaria.org/Genesis_32.25",
+      "canonical_excerpt_he": "וַיִּוָּתֵ֥ר יַעֲקֹ֖ב לְבַדּ֑וֹ וַיֵּאָבֵ֥ק אִישׁ֙ עִמּ֔וֹ עַ֖ד עֲל֥וֹת הַשָּֽׁחַר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-chanukah-5681-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.93,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_32.25",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5681-01-s02-08",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5681-01-s02-08"
+        }
+      ],
+      "angle_id": "ang-33fd34a9",
+      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "makor"
     },
     {
@@ -1830,7 +1914,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1899,12 +1983,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8156,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1912,10 +1996,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1939,7 +2021,7 @@
           46
         ]
       ],
-      "angle_id": "ang-5166a1af",
+      "angle_id": "ang-e46b71b9",
       "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "remez"
     },
@@ -1993,6 +2075,13 @@
       "unresolved_source_id": "unres-cit-chanukah-5681-01-s02-08",
       "chain_children": [
         {
+          "citation_id": "cit-iv-chanukah-5681-01-s02-01",
+          "sefaria_ref": "Genesis 32:25",
+          "display_he": "בראשית ל״ב:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
           "citation_id": "cit-chanukah-5681-01-s02-09",
           "sefaria_ref": "Chullin 91a:15-16",
           "display_he": "חולין צ״א ע״א",
@@ -2035,7 +2124,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2093,7 +2182,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2146,13 +2235,13 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7903,
+          "composite_score": 0.7911,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6188,
             "relevance": 0.9,
-            "topic_alignment": 0.7613,
+            "topic_alignment": 0.7451,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2174,7 +2263,7 @@
           132
         ]
       ],
-      "angle_id": "ang-afdb844f",
+      "angle_id": "ang-160c8803",
       "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון",
       "apparatus_tier": "makor"
     },
@@ -2205,12 +2294,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7458,
+          "composite_score": 0.7484,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.7038,
+            "relevance": 0.7001,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2262,12 +2351,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7446,
+          "composite_score": 0.7475,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.632,
+            "relevance": 0.6328,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2315,12 +2404,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2328,10 +2417,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2345,7 +2432,7 @@
           91
         ]
       ],
-      "angle_id": "ang-5166a1af",
+      "angle_id": "ang-e46b71b9",
       "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "makor"
     },
@@ -2376,7 +2463,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8722,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2405,8 +2492,8 @@
           "exact_text": "את עיניהם של ישראל בגזירתם"
         }
       ],
-      "angle_id": "ang-4f9716e5",
-      "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון",
+      "angle_id": "ang-a235ebc0",
+      "angle_label_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע",
       "apparatus_tier": "remez"
     },
     {
@@ -2436,7 +2523,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2492,7 +2579,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2520,8 +2607,8 @@
           252
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -2552,13 +2639,13 @@
         "audit_id": "aud-cit-vag-chanukah-5681-01-04-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5977,
+          "composite_score": 0.5972,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3156,
-            "relevance": 0.6666,
-            "topic_alignment": 0.401,
+            "relevance": 0.6345,
+            "topic_alignment": 0.3778,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2613,7 +2700,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2670,7 +2757,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7525,
+          "composite_score": 0.7519,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2700,8 +2787,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "angle_id": "ang-f125fd77",
+      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
       "apparatus_tier": "makor"
     },
     {
@@ -2730,7 +2817,7 @@
         "audit_id": "aud-cit-chanukah-5681-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2781,12 +2868,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8363,
+          "composite_score": 0.844,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.8417,
+            "relevance": 0.9,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2809,8 +2896,6 @@
           95
         ]
       ],
-      "angle_id": "ang-098262c1",
-      "angle_label_he": "המשכת אור המקדש לגלות ולחוץ ועידוד המתקרב בחביבות המצוה",
       "apparatus_tier": "makor"
     },
     {
@@ -2840,12 +2925,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7664,
+          "composite_score": 0.7717,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.8348,
+            "relevance": 0.867,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2862,8 +2947,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-af0fa22c",
-      "angle_label_he": "המשכת אור המקדש לגלות ולחוץ ועידוד המתקרב בחביבות המצוה",
       "apparatus_tier": "makor"
     },
     {
@@ -2943,12 +3026,12 @@
         "audit_id": "aud-cit-chanukah-5681-01-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7123,
+          "composite_score": 0.7119,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.765,
-            "relevance": 0.8341,
+            "relevance": 0.821,
             "topic_alignment": 0.8367,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2995,7 +3078,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_2.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ע\"י גאוה דאנא אמלוך כידוע. וכמו שאמרנו שממה שנתלבש השי\"ת בלבוש זה כמש\"נ ה' מלך גאות לבש מזה נסתעף באדם הגאוה (וכמו שנת' וירא סוף מא' א). ומלכות יון איתא (בב\"ר פ' ב) וחשך זה מלכות יון שהחשיכה עיניהם של ישראל כו' וכ' בסה\"ק חש\"ך ר\"ת \"חמור \"שור \"כלב ג' קליפות הנז'. דקליפות היונים היה מינות וזה שורש כל הקליפות שבא מהגאוה שגבה לבם שהם חכמים בעיניהם ומזה באו למינות. וע\"י כן באו ג\"כ לב' הקליפות שהם הקנאה והתאוה שחכמתם הוא היפך חכמת התורה דאיתא (קידושין ל:) בראתי יצה\"ר ובראתי לו תורה תבלין והיינו אור תורה דמצלת מג' קליפות אלו. דכנגד קליפת...",
+      "target_excerpt_he": "...וכמו שאמרנו שממה שנתלבש השי\"ת בלבוש זה כמש\"נ ה' מלך גאות לבש מזה נסתעף באדם הגאוה (וכמו שנת' וירא סוף מא' א). ומלכות יון איתא (בב\"ר פ' ב) וחשך זה מלכות יון שהחשיכה עיניהם של ישראל כו' וכ' בסה\"ק חש\"ך ר\"ת \"חמור \"שור \"כלב ג' קליפות הנז'. דקליפות היונים היה מינות וזה שורש כל הקליפות שבא מהגאוה שגבה לבם שהם חכמים בעיניהם ומזה באו למינות. וע\"י כן באו ג\"כ לב' הקליפות שהם הקנאה והתאוה שחכמתם הוא היפך חכמת התורה דאיתא (קידושין ל:) בראתי יצה\"ר ובראתי לו תורה תבלין והיינו אור תורה דמצלת מג' קליפות אלו. דכנגד קליפת התאוה אמרו שם אם פגע בך מנוול זה משכהו לבהמ\"ד כו' ומנוול נקרא יצה\"ר של התאוה כמ\"ש (שבת קנב.) אשה חמת מלא וכו' ובמדה\"נ (זח\"א קכח ב) לא מנוול כבראשונה כו' ע\"ש. ואמר משכהו לבהמ\"ד שימשוך חשק זה לד\"ת כמו שיהיה לעתיד שיהיה לחמידו דאורייתא (כמש\"ש קלח א)....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שני המקורות מזהים את עומק התמודדות ישראל מול יוון במאבק נגד קליפות שור וחמור באמצעות אור התורה. הפרי צדיק מסביר כי שורש קליפת יוון הוא בגאוות הדעת ובמינות של חכמים בעיניהם, שממנו משתלשלות גם הקנאה והתאווה בהיפוך לחכמת התורה, ולעומתן עומדת תורה תבלין להציל משלוש הקליפות חמור שור וכלב. השם משמואל מחדד את ההבחנה הקווית: חמור הוא תאוות החומר מקו הימין הנדחית במזוזה מימין, ואילו שור הוא חכמת החוץ המייפה את הרע מקו השמאל, הנדחית באור השמן והנר בשמאל.",
       "verification": {

@@ -168,32 +168,12 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 10,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 51,
             "replace_len": 0,
-            "text": "’"
+            "text": "”"
           },
           {
             "raw_pos": 64,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 80,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 192,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 232,
             "replace_len": 0,
             "text": "“"
           },
@@ -348,7 +328,7 @@
         "exact_text": "אמר רבי סימון בנימוסיות שלנו כתוב ואם אין לו ונמכר בגניבתו, וזה יש לו לשלם"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ״ג:ו׳",
       "sefaria_ref": "Bereshit Rabbah 93:6",
@@ -358,31 +338,32 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט קרוב למקור עם שינוי לשון קל בנימוסיות וכתוב"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5673-02-s01-396",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.4745,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.1381,
+            "relevance": 0.2149,
+            "topic_alignment": 0.2822,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "extra_anchors": [
@@ -390,13 +371,7 @@
           "char_start": 192,
           "char_end": 232,
           "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני",
-          "excerpt_he": "...כְּאָבָק. כִּי כָמוֹךָ כְּפַרְעֹה, מַה פַּרְעֹה גּוֹזֵר וְאֵינוֹ מְקַיֵּם אַף אַתָּה גוֹזֵר וְאֵינְךָ מְקַיֵּם. מַה פַּרְעֹה לָהוּט אַחַר הַזְּכָרִים אַף אַתָּה כֵּן, מַה פַּרְעֹה מֶלֶךְ וְאַתָּה שֵׁנִי לוֹ בְּאֶרֶץ מִצְרַיִם, כָּךְ אַבָּא מֶלֶךְ בְּאֶרֶץ כְּנַעַן וַאֲנִי שֵׁנִי לוֹ, וְאִם שׁוֹלֵף אֲנִי אֶת חַרְבִּי מִמְּךָ אֲנִי מַתְחִיל וּבְפַרְעֹה רַבְּךָ אֲנִי מְסַיֵּם. אִלּוּ אָמַר מִפַּרְעֹה אֲנִי מַתְחִיל הָיָה מַנִּיחוֹ, כֵּיוָן שֶׁאָמַר מִמְּךָ אֲנִי מַתְחִיל רָמַז לִמְנַשֶּׁה וּרְפַשׁ חַד רֶפֶשׁ וְזָעַת כָּל פָּלָטִין, אֲמַר דֵּין רֶפֶשׁ מִן בֵּית אַבָּא, כֵּיוָן דְּחָמֵי מִילֵיהּ כֵּן שָׁרֵי מִשְׁתָּעֵי מִילִין רַכִּיכִין, אֲדֹנִי שָׁאַל.",
-          "quote_spans": [
-            [
-              302,
-              369
-            ]
-          ]
+          "excerpt_he": "...יג): וַיִּגַּשׁ יוֹאָב וְהָעָם אֲשֶׁר עִמּוֹ לַמִּלְחָמָה, רַבִּי נְחֶמְיָה אוֹמֵר הֲגָשָׁה לְפִיּוּס, הֵיךְ מָה דְאַתְּ אָמַר (יהושע יד, ו): וַיִּגְשׁוּ בְנֵי יְהוּדָה אֶל יְהוֹשֻׁעַ לְפַיְיסוֹ. רַבָּנָן אָמְרֵי הֲגָשָׁה לִתְפִלָּה (מלכים א יח, לו): וַיִּגַּשׁ אֵלִיָּהוּ הַנָּבִיא וַיֹּאמַר ה' אֱלֹהֵי וגו'. רַבִּי אֶלְעָזָר אָמַר פְּשַׁט לְהוֹן אִם לְמִלְחָמָה אֲנִי בָא, אִם לְפִיּוּס אֲנִי בָא, אִם לִתְפִלָּה אֲנִי בָא. בִּי אֲדֹנִי, בִּי וְלֹא בֵיהּ, אִם לְמַמְלֵא מַיָא אֲנָא, אִם לְשַׁמָּשָׁא אֲנָא, אִם לְמִפְצַע קִיסִין אֲנָא. דָּבָר אַחֵר, בִּי אֲדֹנִי, בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא):..."
         }
       ],
       "chain_children": [
@@ -433,7 +408,7 @@
           "stance_note_he": "מרחיב את ענין המדרש המובא במאמר בביאור מעשה פרעה"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-02-s01-01",
@@ -463,7 +438,7 @@
         "audit_id": "aud-cit-iv-vayigash-5673-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -543,7 +518,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -570,7 +545,7 @@
           105
         ]
       ],
-      "angle_id": "ang-e99096a0",
+      "angle_id": "ang-02fb456d",
       "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
         {
@@ -623,7 +598,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
+          "composite_score": 0.9324,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -650,8 +625,8 @@
           289
         ]
       ],
-      "angle_id": "ang-9d49d05c",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "angle_id": "ang-d439aac8",
+      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
       "apparatus_tier": "makor"
     },
     {
@@ -683,12 +658,12 @@
         "audit_id": "aud-cit-vayigash-5673-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.869,
+          "composite_score": 0.8698,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8883,
+            "relevance": 0.8846,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -705,7 +680,6 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
         {
           "sefaria_ref": "Nachalat Ya'akov, Genesis 44:18:1",
@@ -754,7 +728,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -776,7 +750,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Psalms_119.121",
-      "angle_id": "ang-4ce31b32",
+      "angle_id": "ang-81f3654f",
       "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
       "apparatus_tier": "makor"
     }

@@ -302,7 +302,7 @@
         "audit_id": "aud-cit-vayigash-5675-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -375,7 +375,7 @@
         "audit_id": "aud-cit-mem-vayigash-5675-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -398,7 +398,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-72d85a7c",
+      "angle_id": "ang-273f3875",
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
       "quote_spans": [
         [
@@ -436,31 +436,28 @@
         "audit_id": "aud-cit-vayigash-5675-06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7218,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a5a6d68a",
+      "angle_id": "ang-c776fed9",
       "angle_label_he": "דחיית הכלי יקר והסבר אחוזת גושן על פי סוד השורש העליון",
       "expounding_sources": [
         {
@@ -479,9 +476,9 @@
       "citation_id": "cit-cue-vayigash-5675-06-s01-454",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 345,
+        "char_start": 355,
         "char_end": 367,
-        "exact_text": "שמות שהי' צדיקים כיעקב"
+        "exact_text": "צדיקים כיעקב"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -505,13 +502,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-06-s01-454",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7877,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6188,
-            "relevance": 0.9,
-            "topic_alignment": 0.7227,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -519,14 +516,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbati,_Parashat_Vayeshev_37",
-      "angle_id": "ang-be4aba79",
+      "angle_id": "ang-83bf8785",
       "angle_label_he": "דחיית הכלי יקר והסבר אחוזת גושן על פי סוד השורש העליון",
       "expounding_sources": [
         {
@@ -569,12 +566,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6913,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.6027,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.5452,
+            "relevance": 0.3084,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -582,8 +579,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -596,7 +595,7 @@
           38
         ]
       ],
-      "angle_id": "ang-4c522f58",
+      "angle_id": "ang-8362b670",
       "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
       "apparatus_tier": "makor"
     },
@@ -628,7 +627,7 @@
         "audit_id": "aud-cit-vayigash-5675-06-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -680,12 +679,12 @@
         "audit_id": "aud-cit-vayigash-5675-06-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8946,
+          "composite_score": 0.8907,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.884,
-            "relevance": 0.8362,
+            "relevance": 0.8254,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -707,7 +706,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.21.1",
-      "angle_id": "ang-f52d848a",
+      "angle_id": "ang-b0b20a6e",
       "angle_label_he": "דחיית הכלי יקר והסבר אחוזת גושן על פי סוד השורש העליון",
       "expounding_sources": [
         {

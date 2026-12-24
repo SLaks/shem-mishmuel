@@ -1704,6 +1704,56 @@
         "מ",
         "ב"
       ]
+    },
+    {
+      "rule_id": "colloc_sheleimuto",
+      "stem": "שלימותו",
+      "target_pointed": "שְׁלֵימוּתוֹ",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_metardo_piel",
+      "stem": "מטרדו",
+      "target_pointed": "מְטָרְדוֹ",
+      "allow_proclitics": true
+    },
+    {
+      "rule_id": "colloc_al_et_shichmo",
+      "stem": "שכמו",
+      "target_pointed": "שִׁכְמוֹ",
+      "allow_proclitics": false,
+      "require_prev": [
+        "על",
+        "את",
+        "השם",
+        "ויט",
+        "יטה"
+      ]
+    },
+    {
+      "rule_id": "colloc_asher_tiharta",
+      "stem": "טהרת",
+      "target_pointed": "טִהַרְתָּ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_prev": [
+        "אשר"
+      ]
+    },
+    {
+      "rule_id": "colloc_shetiharta_rel",
+      "stem": "טהרת",
+      "target_pointed": "טִהַרְתָּ",
+      "allowed_prefixes": [
+        "ש",
+        "וש",
+        "כש",
+        "דש"
+      ],
+      "require_prev": [
+        "עצמות"
+      ]
     }
   ]
 }

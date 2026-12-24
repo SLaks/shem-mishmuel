@@ -939,7 +939,7 @@
         "audit_id": "aud-cit-vayechi-5672-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9383,
+          "composite_score": 0.9378,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1005,23 +1005,21 @@
         "audit_id": "aud-cit-mem-vayechi-5672-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6037,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7692,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.442,
-            "relevance": 0.8043,
-            "topic_alignment": 0.2614,
+            "lexical_fidelity": 0.5778,
+            "relevance": 0.9,
+            "topic_alignment": 0.6907,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1034,7 +1032,7 @@
           76
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-038",
@@ -1064,21 +1062,23 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s01-038",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7564,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -1091,9 +1091,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.5",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3f2bf213",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-039",
@@ -1123,12 +1121,12 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s01-039",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6425,
+          "composite_score": 0.6412,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.949,
+            "relevance": 0.9537,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
@@ -1241,13 +1239,13 @@
         "audit_id": "aud-cit-vayechi-5672-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4718,
+          "composite_score": 0.4749,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.31,
-            "relevance": 0.1432,
-            "topic_alignment": 0.172,
+            "relevance": 0.1357,
+            "topic_alignment": 0.1643,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1264,8 +1262,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.2",
-      "angle_id": "ang-ba388e19",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
       "apparatus_tier": "remez"
     },
     {
@@ -1346,7 +1342,7 @@
         "audit_id": "aud-cit-mem-vayechi-5672-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8583,
+          "composite_score": 0.8593,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1408,12 +1404,12 @@
         "audit_id": "aud-cit-vayechi-5672-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8584,
+          "composite_score": 0.853,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7922,
-            "relevance": 0.7808,
+            "relevance": 0.7655,
             "topic_alignment": 0.8579,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1467,7 +1463,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s04-044",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9315,
+          "composite_score": 0.9316,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1524,12 +1520,12 @@
         "audit_id": "aud-cit-vayechi-5672-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7836,
+          "composite_score": 0.7886,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.67,
+            "relevance": 0.6759,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1545,7 +1541,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-799c7c97",
+      "angle_id": "ang-0fb5a889",
       "angle_label_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף",
       "apparatus_tier": "makor"
     },
@@ -1577,13 +1573,13 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s05-046",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.561,
+          "composite_score": 0.5728,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4794,
-            "relevance": 0.7384,
-            "topic_alignment": 0.243,
+            "relevance": 0.7436,
+            "topic_alignment": 0.2628,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

@@ -581,7 +581,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -695,12 +695,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -709,7 +709,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -764,23 +763,21 @@
         "audit_id": "aud-cit-vaeschanan-5675-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -794,7 +791,7 @@
           "exact_text": "ממרים הייתם עם ה' מיום דעתי אתכם"
         }
       ],
-      "angle_id": "ang-2d8ebb40",
+      "angle_id": "ang-773391e5",
       "angle_label_he": "הקדמת ערי המקלט להציל מייאוש וללמד שאיבת חיות מהלויים",
       "expounding_sources": [
         {
@@ -838,7 +835,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -909,12 +906,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8814,
+          "composite_score": 0.8825,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8,
-            "relevance": 0.921,
+            "relevance": 0.9229,
             "topic_alignment": 0.864,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -936,7 +933,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d55b1d50",
+      "angle_id": "ang-1ba068f5",
       "angle_label_he": "הקדמת ערי המקלט להציל מייאוש וללמד שאיבת חיות מהלויים",
       "expounding_sources": [
         {

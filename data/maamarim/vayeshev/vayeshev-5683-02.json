@@ -790,7 +790,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9383,
+          "composite_score": 0.9378,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -859,7 +859,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9369,
+          "composite_score": 0.9368,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -931,7 +931,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s08-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -991,13 +991,13 @@
         "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7405,
+          "composite_score": 0.7369,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4963,
-            "relevance": 0.8876,
-            "topic_alignment": 0.964,
+            "relevance": 0.8513,
+            "topic_alignment": 0.935,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1049,7 +1049,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1077,8 +1077,6 @@
           117
         ]
       ],
-      "angle_id": "ang-3af061b4",
-      "angle_label_he": "שרי פרעה כמפרידים בין מוח ללב ודחייתם בפסח מצה וארבע כוסות",
       "apparatus_tier": "makor"
     },
     {
@@ -1109,23 +1107,21 @@
         "audit_id": "aud-cit-mem-vayeshev-5683-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1163,7 +1159,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6049,
+          "composite_score": 0.6044,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1221,13 +1217,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5709,
+          "composite_score": 0.4955,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4783,
-            "relevance": 0.8439,
-            "topic_alignment": 0.7471,
+            "lexical_fidelity": 0.297,
+            "relevance": 0.5931,
+            "topic_alignment": 0.2497,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1258,10 +1254,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ט:ג׳",
-      "sefaria_ref": "Bereshit Rabbah 89:3",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
-      "canonical_excerpt_he": "...אָמַר לוֹ אַתָּה עַל אֱלֹהֶיךָ, הֲדָא הוּא דִכְתִיב: וַיְהִי מִקֵּץ וגו'. (קהלת ד, יד): כִּי מִבֵּית הָסוּרִים יָצָא לִמְלֹךְ, זֶה יוֹסֵף שֶׁיָּצָא מִבֵּית הָאֲסוּרִים שֶׁל פַּרְעֹה. יָצָא לִמְלֹךְ, (בראשית מא, יד): וַיִּשְׁלַח פַּרְעֹה, (קהלת ד, יד): כִּי גַּם בְּמַלְכוּתוֹ נוֹלַד רָשׁ, בְּמַלְכוּתוֹ שֶׁל יוֹסֵף נוֹלְדָה רָשְׁתּוֹ שֶׁל פּוֹטִיפֶרַע. דָּבָר אַחֵר, וַיְהִי מִקֵּץ (קהלת ד, טו): רָאִיתִי אֶת כָּל הַחַיִּים הַמְהַלְּכִים תַּחַת הַשָּׁמֶשׁ, זֶה יוֹסֵף. (קהלת ד, טו): עִם הַיֶּלֶד הַשֵּׁנִי, אֵלּוּ שְׁתֵּי שָׁנִים שֶׁנִּתּוֹסְפוּ לוֹ, וְלָמָּה...",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
+      "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
+      "canonical_excerpt_he": "דבר אחר כי מבית הסורים יצא למלוך זה יוסף. כי גם במלכותו נולד רש במלכותו של יוסף נולד (רשתו) [רישו] של פוטיפר:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1274,13 +1270,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.734,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.6399,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.79,
-            "relevance": 1.0,
-            "topic_alignment": 0.8562,
+            "lexical_fidelity": 0.6433,
+            "relevance": 0.4158,
+            "topic_alignment": 0.7418,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1291,23 +1287,23 @@
             "VERSE_ONLY_CONTEXT_MISMATCH",
             "AMBIGUOUS_TITLE_MISMATCH"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
+      "angle_id": "ang-1d1649d8",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          292,
-          354
+          64,
+          84
         ]
-      ],
-      "angle_id": "ang-98b23475",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-02",
@@ -1335,7 +1331,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1393,7 +1389,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1421,8 +1417,6 @@
           92
         ]
       ],
-      "angle_id": "ang-1ffee26e",
-      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים",
       "apparatus_tier": "makor"
     },
     {
@@ -1452,12 +1446,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6549,
+          "composite_score": 0.6577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5062,
-            "relevance": 0.6715,
+            "relevance": 0.6716,
             "topic_alignment": 0.6348,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1570,13 +1564,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.616,
+          "composite_score": 0.6106,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6248,
-            "topic_alignment": 0.354,
+            "relevance": 0.5393,
+            "topic_alignment": 0.3514,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1642,7 +1636,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s10-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6119,
+          "composite_score": 0.6162,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1692,12 +1686,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1705,10 +1699,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

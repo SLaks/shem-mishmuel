@@ -742,7 +742,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -764,8 +764,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-fc20546a",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "makor"
     },
     {
@@ -799,7 +797,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8646,
+          "composite_score": 0.8655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -857,24 +855,21 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4699,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.5529,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.1564,
-            "topic_alignment": 0.1976,
+            "lexical_fidelity": 0.375,
+            "relevance": 0.5837,
+            "topic_alignment": 0.2013,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -888,9 +883,9 @@
           100
         ]
       ],
-      "angle_id": "ang-85432341",
+      "angle_id": "ang-3a2db98d",
       "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-04",
@@ -919,7 +914,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8051,
+          "composite_score": 0.8062,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -941,8 +936,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3b7ec59f",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "makor"
     },
     {
@@ -971,7 +964,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1054,7 +1047,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1082,7 +1075,7 @@
           111
         ]
       ],
-      "angle_id": "ang-2cfa01e1",
+      "angle_id": "ang-7c1bf8e5",
       "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "makor"
     },
@@ -1113,12 +1106,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7598,
+          "composite_score": 0.7643,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6894,
+            "relevance": 0.7051,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1141,8 +1134,6 @@
           399
         ]
       ],
-      "angle_id": "ang-3b7ac890",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "remez"
     },
     {
@@ -1156,10 +1147,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על ויקרא ב׳:י״ג:א׳",
-      "sefaria_ref": "Ramban on Leviticus 2:13:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1",
-      "canonical_excerpt_he": "וְלֹא תַשְׁבִּית מֶלַח בְּרִית אֱלֹהֶיךָ שֶׁהַבְּרִית כְּרוּתָה לַמֶּלַח מִשֵּׁשֶׁת יְמֵי בְּרֵאשִׁית שֶׁהֻבְטְחוּ הַמַּיִם הַתַּחְתּוֹנִים לִקְרַב בַּמִּזְבֵּחַ בַּמֶּלַח וְנִסּוּךְ הַמַּיִם בֶּחָג, לְשׁוֹן רַשִׁ\"י (רש\"י על ויקרא ב':י\"ג). וּמִדְרַשׁ חֲכָמִים הוּא. וְר\"א אָמַר (אבן עזרא על ויקרא ב':י\"ג) עַל דֶּרֶךְ הַפְּשָׁט הִכְנַסְתִּיךָ בִּבְרִית וְהִשְׁבַּעְתִּיךָ שֶׁלֹּא תַּקְרִיב תָּפֵל וְלֹא יֵאָכֵל, כִּי הוּא דֶּרֶךְ בִּזָּיוֹן. וּבַעֲבוּר שֶׁהוּא בְּרִית בַּקָּרְבָּנוֹת יַעֲשֶׂה הַכָּתוּב זֹאת הַבְּרִית אָב לְכָל הַבְּרִיתוֹת, וְיֹאמַר...",
+      "display_ref_he": "רמב\"ן על בראשית מ״ו:א׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 46:1:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
+      "canonical_excerpt_he": "...מִדַּת הַדִּין מְתוּחָה כְּנֶגְדּוֹ. וְעָשָׂה זֶה בִּבְאֵר שֶׁבַע שֶׁהוּא בֵּית תְּפִלָּה לַאֲבוֹתָיו, וּמִשָּׁם נָטַל רְשׁוּת בְּלֶכְתּוֹ לְחָרָן. וְאָמַר הַכָּתוּב \"זְבָחִים\", לְהוֹדִיעַ שֶׁלֹּא הָיוּ עוֹלוֹת כַּאֲבוֹתָיו, כִּי אַבְרָהָם עוֹלוֹת הִקְרִיב, וְרַבּוֹתֵינוּ אָמְרוּ (זבחים קטז), לֹא הִקְרִיבוּ בְּנֵי נֹחַ שְׁלָמִים, עוֹלוֹת הִקְרִיבוּ, וּבְנֹחַ כָּתוּב מְפֹרָשׁ (בראשית ח':כ') \"וַיַּעַל עוֹלוֹת בַּמִּזְבֵּחַ\", אֲבָל יַעֲקֹב מִפְּנֵי פַּחַד ה' הִקְרִיב שְׁלָמִים, לְהַשְׁלִים אֵלָיו כָּל הַמִּדּוֹת, כְּמוֹ שֶׁדָּרְשׁוּ (תורת כהנים ויקרא טז א)...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1172,13 +1163,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7976,
+          "composite_score": 0.7599,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6429,
-            "relevance": 0.879,
-            "topic_alignment": 0.7415,
+            "lexical_fidelity": 0.5529,
+            "relevance": 0.895,
+            "topic_alignment": 0.7279,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1193,7 +1184,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1223,7 +1214,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1264,7 +1255,7 @@
           62
         ]
       ],
-      "angle_id": "ang-61a7865a",
+      "angle_id": "ang-bd45a817",
       "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
       "apparatus_tier": "makor"
     },
@@ -1295,7 +1286,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8422,
+          "composite_score": 0.8436,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1323,8 +1314,6 @@
           216
         ]
       ],
-      "angle_id": "ang-45f88ed0",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "makor"
     },
     {
@@ -1354,12 +1343,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8456,
+          "composite_score": 0.8089,
           "weakest_dimension": "relevance",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7561,
+            "relevance": 0.6713,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1368,7 +1357,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
@@ -1382,7 +1371,7 @@
           234
         ]
       ],
-      "angle_id": "ang-005b9f38",
+      "angle_id": "ang-13048bf3",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
@@ -1413,12 +1402,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7285,
+          "composite_score": 0.7309,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8126,
+            "relevance": 0.8092,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1472,13 +1461,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3918,
+          "composite_score": 0.4003,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.1557,
+            "topic_alignment": 0.1607,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1531,23 +1520,21 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1555,8 +1542,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-5d616622",
-      "angle_label_he": "ביאור דברי המדרש על כפרת יהודה והשבת מלוכתו במסירת נפשו",
+      "angle_id": "ang-95cff618",
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "apparatus_tier": "remez"
     },
     {
@@ -1585,7 +1572,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1694,12 +1681,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7021,
+          "composite_score": 0.7007,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.8932,
+            "relevance": 0.8835,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -1724,7 +1711,7 @@
           77
         ]
       ],
-      "angle_id": "ang-6a1c21e7",
+      "angle_id": "ang-d5ec8527",
       "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
       "apparatus_tier": "makor"
     },
@@ -1755,13 +1742,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3737,
+          "composite_score": 0.3817,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0,
             "relevance": 0.0,
-            "topic_alignment": 0.1605,
+            "topic_alignment": 0.1486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1813,7 +1800,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1864,7 +1851,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8051,
+          "composite_score": 0.8062,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1914,7 +1901,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

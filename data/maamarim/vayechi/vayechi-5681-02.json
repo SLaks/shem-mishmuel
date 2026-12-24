@@ -163,26 +163,6 @@
             "raw_pos": 84,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 167,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 324,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 436,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 458,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -1440,30 +1420,6 @@
         }
       ],
       "step_he": "ראיית השכינה הזכירה ליעקב שיראת הכבוד מביאה את הגאולה",
-      "editorial": {
-        "punct_edits": [
-          {
-            "raw_pos": 25,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 51,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 175,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 200,
-            "replace_len": 0,
-            "text": "“"
-          }
-        ]
-      },
       "typos": [
         {
           "char_start": 56,
@@ -1540,12 +1496,12 @@
         "audit_id": "aud-cit-vayechi-5681-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8803,
+          "composite_score": 0.8771,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8946,
+            "relevance": 0.8531,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1567,7 +1523,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-600806aa",
+      "angle_id": "ang-f62dfe20",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
       "apparatus_tier": "makor"
     },
@@ -1599,12 +1555,12 @@
         "audit_id": "aud-cit-mem-vayechi-5681-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7342,
+          "composite_score": 0.7299,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.6547,
+            "relevance": 0.5814,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1640,12 +1596,12 @@
         "exact_text": "להם בואו ואגלה לכם מסטורין של מלך תלה עיניו והביט במלך אמר להם היו זהירין בכבודו של מלך כך יעק\"א תלה עיניו וראה שכינה עומדת על גביו אמר להם היו זהירין בכבודו"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ח:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 98:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "canonical_excerpt_he": "...נִפְנֶה מִן הָעוֹלָם וְהָיוּ בָנָיו סוֹבְבִין אֶת מִטָּתוֹ, אָמַר לָהֶם בּוֹאוּ וַאֲגַלֶּה לָכֶם מִסְטוֹרִין שֶׁל מֶלֶךְ, תָּלָה עֵינָיו וְהִבִּיט בַּמֶּלֶךְ, אָמַר לָהֶם הֱיוּ זְהִירִין בִּכְבוֹדוֹ שֶׁל מֶלֶךְ. כָּךְ יַעֲקֹב אָבִינוּ תָּלָה עֵינָיו וְרָאָה שְׁכִינָה עוֹמֶדֶת עַל גַּבָּיו, אָמַר לָהֶם הֱווּ זְהִירִין בִּכְבוֹדוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. וְרַבָּנָן אָמְרֵי כָּךְ הָיְתָה עֲדָתוֹ שֶׁל קֹרַח שׁוֹקַעַת וְיוֹרֶדֶת שׁוֹקַעַת וְיוֹרֶדֶת עַד שֶׁעָמְדָה חַנָּה וְנִתְפַּלְּלָה עֲלֵיהֶן (שמואל א ב, ו): ה' מֵמִית וּמְחַיֶּה מוֹרִיד שְׁאוֹל וַיָּעַל.",
+      "sefaria_ref": "Bereshit Rabbah 98:2-3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2-3",
+      "canonical_excerpt_he": "...יוּדָן וְרַבִּי פִּינְחָס, רַבִּי יוּדָן אָמַר שִׁמְעוּ לְאֵל יִשְׂרָאֵל אֲבִיכֶם. וְרַבִּי פִּינְחָס אָמַר אֵל הוּא יִשְׂרָאֵל אֲבִיכֶם, מַה הַקָּדוֹשׁ בָּרוּךְ הוּא בּוֹרֵא עוֹלָמוֹת, אַף אֲבִיכֶם בּוֹרֵא עוֹלָמוֹת. מַה הַקָּדוֹשׁ בָּרוּךְ הוּא מְחַלֵּק עוֹלָמוֹת, אַף אֲבִיכֶם מְחַלֵּק עוֹלָמוֹת. אֶלְעָזָר בֶּן אֲחוּי אָמַר מִכָּאן זָכוּ יִשְׂרָאֵל לִקְרִיאַת שְׁמַע, בְּשָׁעָה שֶׁהָיָה יַעֲקֹב אָבִינוּ נִפְטַר מִן הָעוֹלָם קָרָא לִשְׁנֵים עָשָׂר בָּנָיו אָמַר לָהֶם שִׁמְעוּ אֵל יִשְׂרָאֵל שֶׁבַּשָּׁמַיִם אֲבִיכֶם, שֶׁמָּא יֵשׁ בִּלְבַבְכֶם מַחְלֹקֶת עַל...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1653,51 +1609,49 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 1.0,
         "audit_id": "aud-cit-vayechi-5681-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.4237,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.1185,
+            "relevance": 0.0653,
+            "topic_alignment": 0.1592,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "extra_anchors": [
         {
           "char_start": 436,
           "char_end": 458,
           "exact_text": "עיניו וראה שכינה עומדת",
-          "quote_spans": [
-            [
-              245,
-              279
-            ]
-          ]
+          "excerpt_he": "...אֶתְכֶם בְּאַחֲרִית הַיָּמִים, רַבִּי סִימוֹן אָמַר מַפֶּלֶת גּוֹג הֶרְאָה לָהֶם, הֵיךְ מָה דְאַתְּ אָמַר (יחזקאל לח, טז): בְּאַחֲרִית הַיָּמִים תִּהְיֶה, רַבִּי יְהוּדָה אָמַר... ...אֲבִיכֶם, רַבִּי יוּדָן וְרַבִּי פִּינְחָס, רַבִּי יוּדָן אָמַר שִׁמְעוּ לְאֵל יִשְׂרָאֵל אֲבִיכֶם. וְרַבִּי פִּינְחָס אָמַר אֵל הוּא יִשְׂרָאֵל אֲבִיכֶם, מַה הַקָּדוֹשׁ בָּרוּךְ הוּא בּוֹרֵא עוֹלָמוֹת, אַף אֲבִיכֶם בּוֹרֵא עוֹלָמוֹת. מַה הַקָּדוֹשׁ בָּרוּךְ הוּא מְחַלֵּק עוֹלָמוֹת, אַף אֲבִיכֶם מְחַלֵּק עוֹלָמוֹת...."
         }
       ],
       "quote_spans": [
         [
-          69,
-          333
+          394,
+          410
         ]
       ]
     },
@@ -1729,12 +1683,12 @@
         "audit_id": "aud-cit-vayechi-5681-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7114,
+          "composite_score": 0.7098,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.8448,
+            "relevance": 0.82,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1759,65 +1713,6 @@
           359
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5681-02-11",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 324,
-        "char_end": 347,
-        "exact_text": "שבא לגלות להם את הקץ של"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה צ״ח:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 98:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "canonical_excerpt_he": "...הַיָּמִים. (בראשית מט, ג): רְאוּבֵן בְּכֹרִי אַתָּה, מְלַמֵּד שֶׁבָּא לְגַלּוֹת לָהֶם אֶת הַקֵּץ וְנִתְכַּסָּה מִמֶּנּוּ. מָשָׁל לְאוֹהֲבוֹ שֶׁל מֶלֶךְ שֶׁהָיָה נִפְנֶה מִן הָעוֹלָם וְהָיוּ בָנָיו סוֹבְבִין אֶת מִטָּתוֹ, אָמַר לָהֶם בּוֹאוּ וַאֲגַלֶּה לָכֶם מִסְטוֹרִין שֶׁל מֶלֶךְ, תָּלָה עֵינָיו וְהִבִּיט בַּמֶּלֶךְ, אָמַר לָהֶם הֱיוּ זְהִירִין בִּכְבוֹדוֹ שֶׁל מֶלֶךְ. כָּךְ יַעֲקֹב אָבִינוּ תָּלָה עֵינָיו וְרָאָה שְׁכִינָה עוֹמֶדֶת עַל גַּבָּיו, אָמַר לָהֶם הֱווּ זְהִירִין בִּכְבוֹדוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5681-02-11",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "DANGLING_PREFIX_TAIL"
-          ],
-          "recommended_action": "blind_review_span_boundary_integrity"
-        }
-      },
-      "quote_spans": [
-        [
-          65,
-          99
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "apparatus_tier": "makor"
     },
     {
@@ -1848,13 +1743,13 @@
         "audit_id": "aud-cit-cue-vayechi-5681-02-s02-277",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4852,
+          "composite_score": 0.4833,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4641,
-            "relevance": 0.8175,
-            "topic_alignment": 0.0962,
+            "relevance": 0.8103,
+            "topic_alignment": 0.0894,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -1901,7 +1796,7 @@
         "audit_id": "aud-cit-vayechi-5681-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1928,8 +1823,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ea13ffb6",
-      "angle_label_he": "מדוע נחשבים מעשים המקרבים את הגאולה כסוד מוצנע",
       "apparatus_tier": "makor"
     },
     {
@@ -1960,7 +1853,7 @@
         "audit_id": "aud-cit-cue-vayechi-5681-02-s03-278",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8425,
+          "composite_score": 0.844,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2017,7 +1910,7 @@
         "audit_id": "aud-cit-vayechi-5681-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2045,7 +1938,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
       "apparatus_tier": "makor"
     },
     {
@@ -2076,7 +1969,7 @@
         "audit_id": "aud-cit-vayechi-5681-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9057,
+          "composite_score": 0.9066,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2133,12 +2026,12 @@
         "audit_id": "aud-cit-mem-vayechi-5681-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2146,10 +2039,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2243,23 +2134,21 @@
         "audit_id": "aud-cit-vayechi-5681-02-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2314,7 +2203,7 @@
         "audit_id": "aud-cit-cue-vayechi-5681-02-s06-280",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7384,
+          "composite_score": 0.7383,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2391,12 +2280,12 @@
         "audit_id": "aud-cit-vayechi-5681-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.732,
+          "composite_score": 0.7327,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8183,
-            "relevance": 0.9404,
+            "relevance": 0.9455,
             "topic_alignment": 0.8783,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2424,8 +2313,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Moed_Katan_9b.5",
-      "angle_id": "ang-8d9b3b74",
-      "angle_label_he": "הוכחת יעקב לאחים שברכת יוסף בגלוי היא בזכות יראתו",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5681-02-s06-281",
@@ -2525,12 +2412,12 @@
         "audit_id": "aud-cit-cue-vayechi-5681-02-s06-282",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8057,
+          "composite_score": 0.8115,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6718,
-            "relevance": 0.8184,
+            "relevance": 0.8551,
             "topic_alignment": 0.764,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2552,9 +2439,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar%2C_Noach_1.3",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-7f19a7c2",
-      "angle_label_he": "הוכחת יעקב לאחים שברכת יוסף בגלוי היא בזכות יראתו"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5681-02-s07-01",
@@ -2567,10 +2452,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ח:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 98:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "canonical_excerpt_he": "...בְּאַחֲרִית הַיָּמִים יִהְיֶה הַר בֵּית ה' נָכוֹן. רַבָּנָן אָמְרֵי בָּא לְגַלּוֹת לָהֶם אֶת הַקֵץ וְנִתְכַּסָּה מִמֶּנּוּ. רַבִּי יְהוּדָה בְּשֵׁם רַבִּי אֶלְעָזָר בַּר אֲבִינָא שְׁנֵי בְּנֵי אָדָם נִגְלָה לָהֶם הַקֵּץ וְחָזַר וְנִתְכַּסָּה מֵהֶם, וְאֵלּוּ הֵם יַעֲקֹב וְדָנִיֵּאל, דָּנִיֵּאל (דניאל יב, ד): וְאַתָּה דָנִיֵּאל סְתֹם אֶת הַדְּבָרִים וַחֲתֹם. יַעֲקֹב, אֵת אֲשֶׁר יִקְרָא אֶתְכֶם בְּאַחֲרִית הַיָּמִים. (בראשית מט, ג): רְאוּבֵן בְּכֹרִי אַתָּה, מְלַמֵּד שֶׁבָּא לְגַלּוֹת לָהֶם אֶת הַקֵּץ וְנִתְכַּסָּה מִמֶּנּוּ....",
+      "display_ref_he": "פירוש מהרז״ו על דברים רבה ב׳:כ״ג:ד׳",
+      "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:23:4",
+      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
+      "canonical_excerpt_he": "באחרית הימים. בפסוק כתיב בצר לך ומצאוך כל הדברים האלה באחרית הימים אך המדרש הביאו באחרונה כי כן הסדר הנכון וכמו שהיה במצרים שה' דברים גורמים הקץ וכן תהלים כתוב הקץ באחרונה וא\"כ גם בתורה בפסוק בצר לך ע\"פ מדה ל\"א כאלו כתוב באחרונה ובפסיקתא שם מונה כסדר הכתוב כאן ומ\"ש באחרית הימים הוא הקץ כמ\"ש ב\"ר פרשה צ\"ח סי' ב' אשר יקרא אתכם באחרית הימים בקש לגלות להם את הקץ:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2584,13 +2469,13 @@
         "audit_id": "aud-cit-mem-vayechi-5681-02-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7662,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.7241,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2598,20 +2483,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          71,
-          91
+          343,
+          352
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-vag-vayechi-5681-02-08-057",
@@ -2642,7 +2527,7 @@
         "audit_id": "aud-cit-vag-vayechi-5681-02-08-057",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8745,
+          "composite_score": 0.8755,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2750,7 +2635,7 @@
         "audit_id": "aud-cit-vayechi-5681-02-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
+          "composite_score": 0.8317,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
@@ -2809,12 +2694,12 @@
         "audit_id": "aud-cit-vayechi-5681-02-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7782,
+          "composite_score": 0.7794,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6561,
-            "relevance": 0.7203,
+            "relevance": 0.7104,
             "topic_alignment": 0.7518,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2832,7 +2717,7 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Proverbs_31.30",
       "apparatus_tier": "makor",
-      "angle_id": "ang-f8837207",
+      "angle_id": "ang-e7ea9d09",
       "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
     },
     {
@@ -2863,7 +2748,7 @@
         "audit_id": "aud-cit-vayechi-5681-02-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9109,
+          "composite_score": 0.9114,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2951,7 +2836,7 @@
         "exact_text": "תלה עיניו וראה שכינה עומדת ע\"ג"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ח:ב׳",
       "sefaria_ref": "Bereshit Rabbah 98:2",
@@ -2964,27 +2849,30 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayechi-5681-02-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.4512,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.13,
+            "relevance": 0.1057,
+            "topic_alignment": 0.2834,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -2997,7 +2885,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "extra_anchors": [
         {
           "char_start": 175,

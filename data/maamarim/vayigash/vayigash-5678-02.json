@@ -815,16 +815,6 @@
             "raw_pos": 62,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 450,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 525,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -976,23 +966,21 @@
         "audit_id": "aud-cit-iv-vayigash-5678-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7695,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9368,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
+            "lexical_fidelity": 0.975,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1008,7 +996,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-b1ce83a8",
+      "angle_id": "ang-59f8eb68",
       "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "apparatus_tier": "remez"
     },
@@ -1046,7 +1034,7 @@
         "audit_id": "aud-cit-cue-vayigash-5678-02-s01-506",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1148,12 +1136,12 @@
         "audit_id": "aud-cit-iv-vayigash-5678-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8201,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.817,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7223,
+            "relevance": 0.7096,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1172,7 +1160,7 @@
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5678-02-06",
-          "sefaria_ref": "Bereshit Rabbah 93:9",
+          "sefaria_ref": "Bereshit Rabbah 93:8-9",
           "display_he": "בראשית רבה צ״ג:ט׳",
           "source_text_available": true,
           "source_provider": "sefaria"
@@ -1200,9 +1188,9 @@
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ״ג:ט׳",
-      "sefaria_ref": "Bereshit Rabbah 93:9",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.9",
-      "canonical_excerpt_he": "אָמַר רַבִּי חִיָּא בַּר אַבָּא כָּל הַדְּבָרִים שֶׁאַתְּ קוֹרֵא שֶׁדִּבֵּר יְהוּדָה לְיוֹסֵף בִּפְנֵי אֶחָיו עַד שֶׁאַתְּ מַגִּיעַ (בראשית מה, א): וְלֹא יָכֹל יוֹסֵף לְהִתְאַפֵּק, הָיָה בָּהֶם פִּיּוּס לְיוֹסֵף, וּפִיּוּס לְאֶחָיו, וּפִיּוּס לְבִנְיָמִין. פִּיּוּס לְיוֹסֵף, לוֹמַר רְאוּ הֵיךְ הוּא נוֹתֵן נַפְשׁוֹ עַל ",
+      "sefaria_ref": "Bereshit Rabbah 93:8-9",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8-9",
+      "canonical_excerpt_he": "...בְּעֶשְׂרִים כָּסֶף וְצִעַרְתָּ אֶת אָבִיךָ הַזָּקֵן וְאָמַרְתָּ לוֹ (בראשית לז, לג): טָרֹף טֹרַף יוֹסֵף, כֵּיוָן שֶׁשָּׁמַע יְהוּדָה כָּךְ צָעַק וּבָכָה בְּקוֹל גָּדוֹל, אָמַר (בראשית מד, לב): כִּי אֵיךְ אֶעֱלֶה אֶל אָבִי, אָמַר יְהוּדָה לְנַפְתָּלִי לֵךְ וּרְאֵה כַּמָּה שְׁוָקִים בְּמִצְרַיִם, קָפַץ וְחָזַר אָמַר לוֹ שְׁנֵים... ...רְאוּ הֵיךְ הוּא נוֹתֵן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל רָחֵל. פִּיּוּס, לְאֶחָיו לוֹמַר רְאוּ הֵיאַךְ הוּא נוֹתֵן נַפְשׁוֹ עַל אָחִיו. פִּיּוּס לְבִנְיָמִין, אָמַר לוֹ כְּשֵׁם שֶׁנָּתַתִּי נַפְשִׁי עָלֶיךָ כָּךְ אֲנִי נוֹתֵן נַפְשִׁי עַל אָחִיךָ. וְלֹא יָכֹל יוֹסֵף לְהִתְאַפֵּק וגו', רַבִּי חָמָא בַּר חֲנִינָא אָמַר לֹא עָשָׂה יוֹסֵף כַּשּׁוּרָה, שֶׁאִלּוּ בָּעֲטוּ בּוֹ אֶחָד מֵהֶם מִיָּד הָיָה מֵת. רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר כַּהֹגֶן וְכַשּׁוּרָה עָשָׂה, יוֹדֵעַ הָיָה צִדְקָן שֶׁל אֶחָיו, אָמַר חַס וְשָׁלוֹם אֵין אַחַי חֲשׁוּדִים עַל שְׁפִיכוּת דָּמִים.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1216,23 +1204,21 @@
         "audit_id": "aud-cit-vayigash-5678-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8151,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.6597,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8792,
-            "relevance": 0.9534,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4201,
+            "relevance": 0.6658,
+            "topic_alignment": 0.4675,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1248,12 +1234,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "quote_spans": [
-        [
-          13,
-          255
-        ]
-      ],
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:9:1",
@@ -1267,9 +1247,15 @@
           "stance_note_he": "מרחיב את המשך המדרש בהסבר כוונת יהודה בשעה שאמר לכו ונמכרנו"
         }
       ],
-      "angle_id": "ang-51772844",
+      "angle_id": "ang-cb7de976",
       "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          581,
+          612
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s02-03",
@@ -1299,7 +1285,7 @@
         "audit_id": "aud-cit-mem-vayigash-5678-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1357,12 +1343,12 @@
         "audit_id": "aud-cit-vayigash-5678-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7685,
+          "composite_score": 0.7632,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7892,
+            "relevance": 0.7149,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1427,7 +1413,7 @@
         "audit_id": "aud-cit-iv-vayigash-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1495,7 +1481,7 @@
         "audit_id": "aud-cit-mem-vayigash-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1543,34 +1529,33 @@
         "char_end": 516,
         "exact_text": "הקב\"ה למלאך הממונה על התאוה"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "kushya_target",
-      "display_ref_he": "נדה ט״ז ע״ב",
-      "sefaria_ref": "Niddah 16b:12",
-      "sefaria_url": "https://www.sefaria.org/Niddah_16b.12",
-      "canonical_excerpt_he": "וְרֵישׁ לָקִישׁ, הַאי קְרָא דְּרַבִּי יוֹחָנָן מַאי דָּרֵישׁ בֵּיהּ? מִבָּעֵי לֵיהּ לְכִדְדָרֵישׁ רַבִּי חֲנִינָא בַּר פָּפָּא, דְּדָרֵישׁ רַבִּי חֲנִינָא בַּר פָּפָּא: אוֹתוֹ מַלְאָךְ הַמְמוּנֶּה עַל הַהֵרָיוֹן ״לַיְלָה״ שְׁמוֹ, וְנוֹטֵל טִפָּה וּמַעֲמִידָהּ לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא, וְאוֹמֵר לְפָנָיו: רִבּוֹנוֹ שֶׁל עוֹלָם, טִפָּה זוֹ מָה תְּהֵא עָלֶיהָ? גִּבּוֹר אוֹ חַלָּשׁ? חָכָם אוֹ טִיפֵּשׁ? עָשִׁיר אוֹ עָנִי?",
+      "display_ref_he": "רמב\"ן על איוב, הקדמה ט׳",
+      "sefaria_ref": "Ramban on Job, Introduction 9",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Job%2C_Introduction_9",
+      "canonical_excerpt_he": "...לשטן בענין כזה, וכן הבא בדבריהם, כגון מה שאמרו בענין יהודה: רמז הקב\"ה למלאך הממונה על התאוה, וכיוצא באלו, כולן התגברות הכח על הדבר ההוא בגזירת עליון, כי רצה האלהים לנסות את איוב והרשה את השטן בזה, והוא, נאצל מכחו חפץ לכשדים ולשבא על ענין החרב והשבי ההוא, וגבורת הרוח להפיל הבית על הנערים, כאלו הוזקו בטבע, והוא ענין אלהי, כאשר פירשתי ביעדי התורה. וכן רצו לאמור בענין יהודה כי לא היה ענין טבעי מיהודה שיתפתה לזנות ההוא כי לא נסה ללכת באלה. וכן אמרו בפירוש:...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הסבת לשון הגמרא מהריון לתאווה לצורך המהלך העיוני במאמר"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7681,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6075,
-            "relevance": 0.7707,
-            "topic_alignment": 0.7139,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1578,20 +1563,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Niddah_16b.12",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Job%2C_Introduction_9",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          268,
-          292
+          67,
+          94
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s03-01",
@@ -1626,12 +1611,12 @@
         "audit_id": "aud-cit-mem-vayigash-5678-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7576,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9028,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1639,10 +1624,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1693,7 +1676,7 @@
         "audit_id": "aud-cit-iv-vayigash-5678-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1772,12 +1755,12 @@
         "audit_id": "aud-cit-vayigash-5678-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7323,
+          "composite_score": 0.7322,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8403,
-            "relevance": 0.9207,
+            "relevance": 0.9186,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1810,7 +1793,7 @@
           197
         ]
       ],
-      "angle_id": "ang-617a50b4",
+      "angle_id": "ang-510db677",
       "angle_label_he": "הדקדוק עם הצדיקים שלא בטלו לרצון ה׳ ומשכו עליהם אונס",
       "expounding_sources": [
         {
@@ -1854,7 +1837,7 @@
         "audit_id": "aud-cit-vayigash-5678-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1875,7 +1858,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f1c8d9c0",
+      "angle_id": "ang-0047b8bc",
       "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
       "apparatus_tier": "makor"
     },
@@ -1986,7 +1969,7 @@
         "audit_id": "aud-cit-vayigash-5678-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2064,13 +2047,13 @@
         "audit_id": "aud-cit-cue-vayigash-5678-02-s03-507",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8331,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.5417,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7087,
-            "relevance": 0.9,
-            "topic_alignment": 0.7928,
+            "lexical_fidelity": 0.4115,
+            "relevance": 0.5998,
+            "topic_alignment": 0.1616,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2078,7 +2061,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2127,7 +2110,7 @@
         "audit_id": "aud-cit-vayigash-5678-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2187,7 +2170,7 @@
         "exact_text": "שכיון שהסכימה דעתם להחריב את מצרים אמר מוטב שאתוודע להם ולא יחריבו את מצרים"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ג:ח׳",
       "sefaria_ref": "Bereshit Rabbah 93:8",
@@ -2197,31 +2180,32 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדרש מהזיכרון בהשמטת מילים ושינוי לשון קל"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5678-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8812,
+          "composite_score": 0.438,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.795,
-            "relevance": 0.943,
-            "topic_alignment": 0.8601,
+            "lexical_fidelity": 0.0754,
+            "relevance": 0.1126,
+            "topic_alignment": 0.3157,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2235,7 +2219,7 @@
         ]
       ],
       "angle_id": "ang-9914a3b7",
-      "angle_label_he": "קושיות על רצון יוסף להתאפק ועל המשך צער אביו ואחיו",
+      "angle_label_he": "טעם התאפקות יוסף מול צער יעקב כדי להציל את בניו מעונש מר",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:8:10",
@@ -2249,7 +2233,7 @@
           "stance_note_he": "מוסיף שני ביאורים לטענת האחים המופיעה במדרש רגע לפני התגלות יוסף"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-02-16",
@@ -2280,12 +2264,12 @@
         "audit_id": "aud-cit-vayigash-5678-02-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7596,
+          "composite_score": 0.764,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7072,
+            "relevance": 0.7219,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2359,12 +2343,12 @@
         "audit_id": "aud-cit-vayigash-5678-02-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8156,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2372,10 +2356,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2445,7 +2427,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_1.4",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...יהודה מה כעס הי' לו עליו, והלא מבואר במ\"ר שכל הדברים שדיבר יהודה ליוסף עד ולא הי' יכול יוסף להתאפק הי' פיוס ליוסף כו' וא\"כ אותה הי' מבקש, ונראה דהנה כתיב ולא יכול יוסף להתאפק משמע שאם הי' יכול להתאפק הי' מתאפק עוד עד שילכו כל הנצבים עליו ומוכח שהי' תועלת ממה שממתין להגלות להם דאל\"ה לא הי' מצער את אחיו אחר שהי' רואה איך הוא נותן נפשו על בנימין, מה גם שגרם בזה צער ליעקב שהי' יושב וחרד על בנימין, וכל רגע כשנה יחשב ואפי' אם הי' יכול להתאפק נמי הי' צריך לקרות הוציאו כל איש מעלי, כדי למהר להתוודע להם, ומה ביקש עוד, ולכן נראה דהנה במ\"ר פ' וישב פרשה פ\"ד ר' לוי בשם ר' חמא כך הי' יעקב אבינו סבור שתחיית המתים מגעת בימיו, ולכאורה אינו מובן, הלא ידע שפיר ברוה\"ק שעוד צריך לתקן כל התיקונים עד ביאת הגואל, והנה במהר\"ל בגבורות הקשה על היש אומרים דמחמת מכירת יוסף נגזר גלות מצרים יע\"ש אבל...",
+      "target_excerpt_he": "...עֶבְרָה עַל יְהוּדָה, דְּאַחַר שֶׁאִם הָיָ' נִכְנָעִים תַּחַת יוֹסֵף בְּעֵת שֶׁסָּבַל הָעִינּוּי הָיָ' גְּמַר הַתִּיקּוּן, א\"כ גַּם עַתָּה אַף שֶׁעָבַר יְמֵי הָעִינּוּי אעפי\"כ בְּכׇל עוֹד שֶׁעָשָׂה הַתִּיקּוּנִים וַיִּצְבּוֹר בַּר וְלִיקֵּט כׇּל הַנִּיצוֹצִין קִדּוּשִׁין, אִם הָיָ' נִכְנָעִין אָז תַּחְתָּיו וְהָיָ' הוּא כְּכׇל הַכְּלָל כּוּלּוֹ הָיָ' הַבֵּירוּר בְּיֶתֶר שְׂאֵת וּלְכָךְ רָצָה לְעַכְּבָם עוֹד שֶׁלֹּא לְהַגְלוֹת לָהֶם כִּי בִּהְיוֹתָם עוֹמְדִים לְפָנָיו בְּאֵימָה וּמִצְטַעֲרִים עַל בִּנְיָמִין הָיָ' בְּטֵלִים אֵלָיו וְנִכְנָעִים תַּחְתָּיו וּבְכׇל רֶגַע וְרֶגַע שֶׁהָיָ' אֶפְשָׁר לוֹ לְהִתְאַפֵּק וְהֵם עוֹמְדִים בְּהַכְנָעָתָם הָיָ' נַעֲשֶׂה תִּיקּוּנִים וּבֵירוּרִים יוֹתֵר גְּדוֹלִים, ע\"כ אִם הָיָ' בִּיכוֹלְתּוֹ לְהִתְאַפֵּק הָיָ' מַמְתִּין עכ\"פ עַד...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר המקביל בפרשת ויגש מבואר שהמתין יוסף כדי שהתוודעותו תשמש פועל שלם לעתיד קיבוץ גלויות ולביטול גמור של האחים.",
       "verification": {

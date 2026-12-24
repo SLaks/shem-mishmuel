@@ -692,6 +692,16 @@
             "text": "."
           },
           {
+            "raw_pos": 288,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 317,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 442,
             "replace_len": 1,
             "text": "."
@@ -887,23 +897,21 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s25-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7715,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9513,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -939,7 +947,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s25-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -995,7 +1003,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s25-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1049,7 +1057,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1076,7 +1084,7 @@
           359
         ]
       ],
-      "angle_id": "ang-01d2d369",
+      "angle_id": "ang-3275a589",
       "angle_label_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו",
       "apparatus_tier": "remez"
     },
@@ -1110,12 +1118,12 @@
         "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077-w1",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5787,
+          "composite_score": 0.5826,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4928,
-            "relevance": 0.4934,
+            "relevance": 0.4998,
             "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1169,12 +1177,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s26-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1182,10 +1190,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1193,8 +1199,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-48b252f1",
-      "angle_label_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו",
       "quote_spans": [
         [
           28,
@@ -1230,13 +1234,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s26-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5615,
+          "composite_score": 0.572,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.6067,
-            "topic_alignment": 0.24,
+            "relevance": 0.6125,
+            "topic_alignment": 0.2522,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1260,9 +1264,7 @@
           328
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-7edbe1ba",
-      "angle_label_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-03-s02-02",
@@ -1293,7 +1295,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1320,7 +1322,7 @@
           220
         ]
       ],
-      "angle_id": "ang-005b9f38",
+      "angle_id": "ang-13048bf3",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
@@ -1352,7 +1354,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1408,13 +1410,13 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s26-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5836,
+          "composite_score": 0.5864,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4562,
-            "relevance": 0.6326,
-            "topic_alignment": 0.254,
+            "relevance": 0.6097,
+            "topic_alignment": 0.2562,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1436,7 +1438,9 @@
           117
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-b7450a74",
+      "angle_label_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s26-05",
@@ -1464,12 +1468,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s26-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1477,10 +1481,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1577,7 +1579,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1604,9 +1606,77 @@
           359
         ]
       ],
-      "angle_id": "ang-01d2d369",
+      "angle_id": "ang-3275a589",
       "angle_label_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-iv-vayeshev-5678-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 288,
+        "char_end": 317,
+        "exact_text": "פן יש בכם שורש פורה ראש ולענה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים כ״ט:י״ז",
+      "sefaria_ref": "Deuteronomy 29:17",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_29.17",
+      "canonical_excerpt_he": "פֶּן־יֵ֣שׁ בָּ֠כֶ֠ם אִ֣ישׁ אֽוֹ־אִשָּׁ֞ה א֧וֹ מִשְׁפָּחָ֣ה אוֹ־שֵׁ֗בֶט אֲשֶׁר֩ לְבָב֨וֹ פֹנֶ֤ה הַיּוֹם֙ מֵעִם֙ יְהֹוָ֣ה אֱלֹהֵ֔ינוּ לָלֶ֣כֶת לַעֲבֹ֔ד אֶת־אֱלֹהֵ֖י הַגּוֹיִ֣ם הָהֵ֑ם פֶּן־יֵ֣שׁ בָּכֶ֗ם שֹׁ֛רֶשׁ פֹּרֶ֥ה רֹ֖אשׁ וְלַעֲנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayeshev-5678-03-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_29.17",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5678-01-s27-01",
+          "sefaria_ref": "Ramban on Deuteronomy 29:17:1",
+          "display_he": "רמב\"ן על דברים כ״ט:י״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          181,
+          234
+        ]
+      ],
+      "angle_id": "ang-7dbb8056",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s27-01",
@@ -1635,12 +1705,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s27-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7803,
+          "composite_score": 0.7835,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6392,
-            "relevance": 0.7353,
+            "relevance": 0.7416,
             "topic_alignment": 0.7386,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1665,7 +1735,16 @@
       ],
       "angle_id": "ang-b18b39e5",
       "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5678-03-s03-01",
+          "sefaria_ref": "Deuteronomy 29:17",
+          "display_he": "דברים כ״ט:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s27-02",
@@ -1693,12 +1772,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s27-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1706,10 +1785,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1754,12 +1831,12 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s27-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8278,
+          "composite_score": 0.8251,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7068,
-            "relevance": 0.8596,
+            "relevance": 0.8177,
             "topic_alignment": 0.7913,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

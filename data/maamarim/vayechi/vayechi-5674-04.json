@@ -236,6 +236,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 819,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 839,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 870,
             "replace_len": 0,
             "text": "”"
@@ -423,12 +433,12 @@
         "audit_id": "aud-cit-vayechi-5674-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -436,10 +446,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -452,9 +460,22 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-600806aa",
+      "angle_id": "ang-f62dfe20",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 55,
+          "char_end": 65,
+          "exact_text": "ויקרא יעקב",
+          "quote_spans": [
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-vayechi-5674-04-02",
@@ -484,12 +505,12 @@
         "audit_id": "aud-cit-vayechi-5674-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6974,
+          "composite_score": 0.8498,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.4322,
+            "relevance": 0.7615,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -497,10 +518,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -511,6 +530,63 @@
         [
           170,
           198
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-vayechi-5674-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 819,
+        "char_end": 839,
+        "exact_text": "אם לא ביד חזקה אמלוך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל כ׳:ל״ג",
+      "sefaria_ref": "Ezekiel 20:33",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_20.33",
+      "canonical_excerpt_he": "חַי־אָ֕נִי נְאֻ֖ם אֲדֹנָ֣י יֱהֹוִ֑ה אִם־לֹ֠א בְּיָ֨ד חֲזָקָ֜ה וּבִזְר֧וֹעַ נְטוּיָ֛ה וּבְחֵמָ֥ה שְׁפוּכָ֖ה אֶמְל֥וֹךְ עֲלֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5674-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9028,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_20.33",
+      "quote_spans": [
+        [
+          36,
+          61
         ]
       ],
       "apparatus_tier": "makor"
@@ -543,7 +619,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -570,8 +646,6 @@
           234
         ]
       ],
-      "angle_id": "ang-0e63a646",
-      "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף",
       "apparatus_tier": "makor"
     },
     {
@@ -652,13 +726,13 @@
         "audit_id": "aud-cit-vayechi-5674-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8827,
+          "composite_score": 0.8386,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8806,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -718,23 +792,21 @@
         "audit_id": "aud-cit-iv-vayechi-5674-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",

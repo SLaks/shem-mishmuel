@@ -887,12 +887,12 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8562,
+          "composite_score": 0.8573,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.914,
+            "relevance": 0.9126,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -965,12 +965,12 @@
         "audit_id": "aud-cit-cue-chanukah-5674-03-s02-025",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8399,
+          "composite_score": 0.84,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7264,
-            "relevance": 0.9404,
+            "relevance": 0.9301,
             "topic_alignment": 0.8066,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1023,7 +1023,7 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1051,7 +1051,7 @@
           182
         ]
       ],
-      "angle_id": "ang-1718806c",
+      "angle_id": "ang-d0367158",
       "angle_label_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת",
       "apparatus_tier": "makor"
     },
@@ -1082,12 +1082,12 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6968,
+          "composite_score": 0.7449,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1096,7 +1096,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -1113,8 +1112,8 @@
           252
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -1144,22 +1143,20 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5782,
+          "composite_score": 0.6079,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.55,
-            "topic_alignment": 0.2679,
+            "relevance": 0.7403,
+            "topic_alignment": 0.2809,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -1168,8 +1165,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b6c85f4e",
-      "angle_label_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת",
       "apparatus_tier": "remez"
     },
     {
@@ -1198,7 +1193,7 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1257,13 +1252,13 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9311,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.833,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9187,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7375,
+            "relevance": 0.7454,
+            "topic_alignment": 0.8153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1313,24 +1308,21 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5522,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7592,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.3217,
-            "topic_alignment": 0.2645,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8413,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1344,9 +1336,9 @@
           169
         ]
       ],
-      "angle_id": "ang-8442c759",
+      "angle_id": "ang-7438d91c",
       "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-03-s02-14",
@@ -1375,13 +1367,13 @@
         "audit_id": "aud-cit-chanukah-5674-03-s02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6523,
+          "composite_score": 0.6541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4774,
-            "relevance": 0.7679,
-            "topic_alignment": 0.4827,
+            "relevance": 0.7688,
+            "topic_alignment": 0.4688,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1489,7 +1481,7 @@
         "audit_id": "aud-cit-chanukah-5674-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1546,7 +1538,7 @@
         "audit_id": "aud-cit-chanukah-5674-03-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1584,7 +1576,7 @@
           182
         ]
       ],
-      "angle_id": "ang-1718806c",
+      "angle_id": "ang-d0367158",
       "angle_label_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת",
       "apparatus_tier": "makor"
     },
@@ -1673,23 +1665,21 @@
         "audit_id": "aud-cit-chanukah-5674-03-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1697,7 +1687,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
+      "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
@@ -1727,7 +1717,7 @@
         "audit_id": "aud-cit-chanukah-5674-03-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

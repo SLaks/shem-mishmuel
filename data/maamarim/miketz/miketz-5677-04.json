@@ -206,16 +206,6 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 6,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 23,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 174,
             "replace_len": 0,
             "text": "”"
@@ -378,7 +368,7 @@
         "exact_text": "יוסף משלו נתנו לו"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ׳:ג׳",
       "sefaria_ref": "Bereshit Rabbah 90:3",
@@ -391,27 +381,30 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5677-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.4697,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.1367,
+            "topic_alignment": 0.2192,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -439,7 +432,7 @@
           "stance_note_he": "מרחיב את יסוד המדרש בהסבר משמעות הביטוי משלו נתנו לו"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-04-02",
@@ -470,7 +463,7 @@
         "audit_id": "aud-cit-miketz-5677-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -492,7 +485,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ed2a8d13",
-      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים",
+      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
       "apparatus_tier": "makor"
     },
     {
@@ -524,12 +517,12 @@
         "audit_id": "aud-cit-iv-miketz-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7683,
+          "composite_score": 0.7668,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8717,
+            "relevance": 0.8395,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -545,7 +538,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-6a4b934a",
+      "angle_id": "ang-672fa976",
       "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -578,7 +571,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-04-s01-197",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -639,7 +632,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-04-s01-198",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8068,
+          "composite_score": 0.8085,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -697,7 +690,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-04-s01-199",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.828,
+          "composite_score": 0.8292,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -748,30 +741,28 @@
         "audit_id": "aud-cit-mem-miketz-5677-04-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
+      "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
@@ -804,12 +795,12 @@
         "audit_id": "aud-cit-mem-miketz-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7001,
+          "composite_score": 0.7006,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6947,
+            "relevance": 0.6864,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -833,8 +824,8 @@
           309
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -944,7 +935,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.5",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "במדרש יוסף משלו נתנו לו פיו שלא נשק בעבירה כו' עד מחשבה שלא חשבה בעבירה תבא ותקרא חכמה, והנה בחובת הלבבות דלעוה\"ב שהוא עולם המצפון אינם זוכין רק מחמת העבודה שהיא במצפון הלב, [וע\"ז אמרו שכר מצוה בהאי עלמא ליכא] ומחמת עבודה שהוא בגלוי זוכין רק להאי עלמא שהוא עולם הגלוי, והנה ממה שנאמר מחשבה שלא חשבה בעבירה כו' שזכה עבור זה לעניני עוה\"ז, משמע שגם עבודה במחשבה איננו נחשב לעבודה שהיא במצפון, ובאמת המחשבה נקראת רק לבוש הנפש, ונראה שזוכין לעוה\"ב רק ברגשי הנפש שהנפש נתרגש בעשיית המצות ובלימוד התורה, וזהו העבודה שהיא במצפון הלב ובשבילה זוכין לחהעוה\"ב, אבל כל עוד שהנפש איננה נרגשת אף שלומד ומתפלל כל היום, כל עוד שהוא ברוח קר עדיין הוא מבחוץ, והבן זה שהוא עיקר גדול בדרכי העבודה:",
+      "target_excerpt_he": "בְּמִדְרַשׁ יוֹסֵף מִשֶּׁלּוֹ נָתְנוּ לוֹ פִּיו שֶׁלֹא נָשַׁק בַּעֲבֵירָה כו' עַד מַחֲשָׁבָה שֶׁלֹא חֲשָׁבָהּ בָּעֲבֵירָה תָּבֹא וְתִקְרָא חָכְמָה, וְהִנֵּה בְּחוֹבַת הַלְּבָבוֹת דלעוה\"ב שֶׁהוּא עוֹלָם הַמַּצְפּוּן אֵינָם זוֹכִין רַק מֵחֲמַת הָעֲבוֹדָה שֶׁהִיא בְּמַצְפּוּן הַלֵּב, [וע\"ז אָמְרוּ שְׂכַר מִצְוָה בְּהַאי עָלְמָא לֵיכָא] וּמֵחֲמַת עֲבוֹדָה שֶׁהוּא בְּגָלוּי זוֹכִין רַק לְהַאי עָלְמָא שֶׁהוּא עוֹלָם הַגָּלוּי, וְהִנֵּה מִמַּה שֶׁנֶּאֱמַר מַחְשָׁבָה שֶׁלֹא חֲשָׁבָהּ בָּעֲבֵירָה כו' שֶׁזָּכָה עֲבוּר זֶה לְעִנְיְנֵי עוה\"ז, מַשְׁמַע שֶׁגַּם עֲבוֹדָה בְּמַחְשָׁבָה אֵינֶנּוּ נֶחְשָׁב לַעֲבוֹדָה שֶׁהִיא בְּמַצְפּוּן, וּבֶאֱמֶת הַמַּחֲשָׁבָה נִקְרֵאת רַק לְבוּשׁ הַנֶּפֶשׁ, וְנִרְאֶה שֶׁזּוֹכִין לעוה\"ב רַק בְּרִגְשֵׁי הַנֶּפֶשׁ שֶׁהַנֶּפֶשׁ נִתְרַגֵּשׁ בַּעֲשִׂיַּית...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "הרב דן שם באותו מדרש של ששת הדברים שזכה בהם יוסף ומבאר שהעבודה במצפון הלב תלויה בהתרגשות הנפש.",
       "verification": {

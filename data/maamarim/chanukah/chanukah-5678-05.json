@@ -631,12 +631,12 @@
         "audit_id": "aud-cit-chanukah-5678-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7444,
+          "composite_score": 0.7433,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9059,
-            "relevance": 0.8972,
+            "relevance": 0.8879,
             "topic_alignment": 1.0,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -690,12 +690,12 @@
         "audit_id": "aud-cit-chanukah-5678-05-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8412,
+          "composite_score": 0.8417,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.7741,
+            "relevance": 0.7607,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -746,7 +746,7 @@
         "audit_id": "aud-cit-chanukah-5678-05-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -803,7 +803,7 @@
         "audit_id": "aud-cit-chanukah-5678-05-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8068,
+          "composite_score": 0.8085,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -859,7 +859,7 @@
         "audit_id": "aud-cit-chanukah-5678-05-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

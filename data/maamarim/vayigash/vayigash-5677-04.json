@@ -536,7 +536,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -615,13 +615,13 @@
         "audit_id": "aud-cit-vayigash-5677-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5147,
+          "composite_score": 0.5232,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4144,
-            "relevance": 0.3792,
-            "topic_alignment": 0.1859,
+            "relevance": 0.4007,
+            "topic_alignment": 0.1882,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -639,8 +639,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kuzari_1.73",
-      "angle_id": "ang-673cdbc9",
-      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות",
       "apparatus_tier": "makor"
     },
     {
@@ -731,12 +729,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8539,
+          "composite_score": 0.8568,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.8922,
+            "relevance": 0.907,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -782,7 +780,7 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
       "expounding_sources": [
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 32:29:1",
@@ -825,12 +823,12 @@
         "audit_id": "aud-cit-cue-vayigash-5677-04-s01-478",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7082,
+          "composite_score": 0.7067,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4956,
-            "relevance": 0.7381,
+            "relevance": 0.6925,
             "topic_alignment": 0.6266,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -852,8 +850,6 @@
           399
         ]
       ],
-      "angle_id": "ang-4883802f",
-      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות",
       "apparatus_tier": "makor"
     },
     {
@@ -884,24 +880,21 @@
         "audit_id": "aud-cit-mem-vayigash-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7218,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -939,12 +932,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9082,
+          "composite_score": 0.9093,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.865,
-            "relevance": 0.8868,
+            "relevance": 0.8894,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -998,7 +991,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1136,12 +1129,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1149,10 +1142,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1276,7 +1267,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1336,13 +1327,13 @@
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-483",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5704,
+          "composite_score": 0.5709,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4456,
-            "relevance": 0.7691,
-            "topic_alignment": 0.1897,
+            "relevance": 0.7551,
+            "topic_alignment": 0.1853,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

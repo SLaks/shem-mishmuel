@@ -1102,7 +1102,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1132,7 +1132,7 @@
           138
         ]
       ],
-      "angle_id": "ang-5dd43da8",
+      "angle_id": "ang-e82b3021",
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "makor"
     },
@@ -1168,7 +1168,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1205,7 +1205,7 @@
           252
         ]
       ],
-      "angle_id": "ang-cb8f50c1",
+      "angle_id": "ang-e65b9d3b",
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "expounding_sources": [
         {
@@ -1250,7 +1250,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1287,7 +1287,7 @@
           68
         ]
       ],
-      "angle_id": "ang-72d85a7c",
+      "angle_id": "ang-273f3875",
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
       "apparatus_tier": "makor"
     },
@@ -1317,23 +1317,21 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1341,7 +1339,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-759162f4",
+      "angle_id": "ang-320c95ab",
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "remez"
     },
@@ -1372,13 +1370,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9232,
+          "composite_score": 0.9306,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9517,
-            "relevance": 0.979,
-            "topic_alignment": 0.88,
+            "relevance": 0.9765,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1422,7 +1420,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1474,7 +1472,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1496,7 +1494,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-0524933a",
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-09",
@@ -1525,13 +1525,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7773,
+          "composite_score": 0.7545,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5981,
+            "lexical_fidelity": 0.5484,
             "relevance": 0.9,
-            "topic_alignment": 0.7065,
+            "topic_alignment": 0.6678,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1553,8 +1553,6 @@
           284
         ]
       ],
-      "angle_id": "ang-2b857c1d",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "makor"
     },
     {
@@ -1584,12 +1582,12 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7156,
+          "composite_score": 0.7158,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.774,
-            "relevance": 0.8511,
+            "relevance": 0.8461,
             "topic_alignment": 0.8437,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1614,7 +1612,7 @@
           168
         ]
       ],
-      "angle_id": "ang-ac4ec0b1",
+      "angle_id": "ang-b56d0e50",
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "makor"
     },
@@ -1645,12 +1643,12 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s16-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8701,
+          "composite_score": 0.8712,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8611,
+            "relevance": 0.8593,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1667,8 +1665,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-bee4f6fd",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "makor"
     },
     {
@@ -1698,7 +1694,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s17-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1720,8 +1716,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.21",
-      "angle_id": "ang-3f39ca2e",
-      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
       "apparatus_tier": "remez",
       "quote_spans": [
         [
@@ -1757,7 +1751,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s17-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1816,12 +1810,12 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s17-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7622,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.923,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.87,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1829,10 +1823,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1846,8 +1838,6 @@
           132
         ]
       ],
-      "angle_id": "ang-9d8e9880",
-      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
       "apparatus_tier": "makor"
     },
     {
@@ -1877,13 +1867,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s17-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5104,
+          "composite_score": 0.5195,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.6937,
-            "topic_alignment": 0.0947,
+            "relevance": 0.7048,
+            "topic_alignment": 0.1027,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1933,23 +1923,21 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1966,7 +1954,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-759162f4",
+      "angle_id": "ang-320c95ab",
       "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "remez"
     },
@@ -1997,13 +1985,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6732,
+          "composite_score": 0.6761,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4798,
-            "relevance": 0.8032,
-            "topic_alignment": 0.4195,
+            "relevance": 0.7913,
+            "topic_alignment": 0.4216,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2070,13 +2058,13 @@
         "audit_id": "aud-cit-vag-vayeshev-5673-04-03-071",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7895,
+          "composite_score": 0.7415,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5979,
-            "relevance": 0.9,
-            "topic_alignment": 0.893,
+            "lexical_fidelity": 0.5358,
+            "relevance": 0.8331,
+            "topic_alignment": 0.662,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2128,7 +2116,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2185,13 +2173,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.648,
+          "composite_score": 0.6469,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.9,
-            "topic_alignment": 0.3357,
+            "relevance": 0.8926,
+            "topic_alignment": 0.3277,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2242,7 +2230,7 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8915,
+          "composite_score": 0.8921,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2299,13 +2287,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9348,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.954,
             "relevance": 1.0,
-            "topic_alignment": 0.8911,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

@@ -310,22 +310,12 @@
             "text": "."
           },
           {
-            "raw_pos": 405,
+            "raw_pos": 410,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 410,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
             "raw_pos": 431,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 454,
             "replace_len": 0,
             "text": "“"
           },
@@ -585,7 +575,7 @@
         "audit_id": "aud-cit-miketz-5678-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -612,7 +602,7 @@
           132
         ]
       ],
-      "angle_id": "ang-46a4cf00",
+      "angle_id": "ang-c45bd394",
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
       "apparatus_tier": "makor"
     },
@@ -645,12 +635,12 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7782,
+          "composite_score": 0.7823,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8795,
+            "relevance": 0.8995,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -703,13 +693,13 @@
         "audit_id": "aud-cit-cue-miketz-5678-02-s01-219",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8281,
+          "composite_score": 0.8266,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6931,
-            "relevance": 0.9,
-            "topic_alignment": 0.8244,
+            "relevance": 0.8898,
+            "topic_alignment": 0.7944,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -769,13 +759,13 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
+          "composite_score": 0.7513,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.65,
+            "lexical_fidelity": 0.765,
             "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -837,7 +827,7 @@
         "audit_id": "aud-cit-miketz-5678-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -864,8 +854,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4f92b688",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
       "apparatus_tier": "makor"
     },
     {
@@ -877,7 +865,7 @@
         "exact_text": "פרשת ויגש ונגש חורש בקוצר, חורש זה יהודה וקוצר זה יוסף"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
       "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
@@ -887,31 +875,34 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור לשון המדרש והשמטת פסוקי הראיה שבאמצע"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8753,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.4605,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7571,
-            "relevance": 1.0,
-            "topic_alignment": 0.937,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.2786,
+            "relevance": 0.1701,
+            "topic_alignment": 0.2499,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF",
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -933,9 +924,7 @@
           328
         ]
       ],
-      "angle_id": "ang-f4e2a4cb",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-01",
@@ -966,7 +955,7 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1034,7 +1023,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1093,7 +1082,7 @@
         "audit_id": "aud-cit-miketz-5678-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1152,12 +1141,12 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1165,10 +1154,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1211,7 +1198,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1315,7 +1302,7 @@
         "audit_id": "aud-cit-cue-miketz-5678-02-s02-220",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9209,
+          "composite_score": 0.9213,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1387,7 +1374,7 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1423,7 +1410,7 @@
           144
         ]
       ],
-      "angle_id": "ang-353d2fff",
+      "angle_id": "ang-cc9779a1",
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
       "apparatus_tier": "makor"
     },
@@ -1455,13 +1442,13 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7918,
+          "composite_score": 0.7904,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8845,
-            "topic_alignment": 0.9099,
+            "relevance": 0.8629,
+            "topic_alignment": 0.8946,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1483,7 +1470,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-46a4cf00",
+      "angle_id": "ang-c45bd394",
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
     }
   ],
@@ -1506,7 +1493,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_2.12",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "מה שבפתרון פרות הטובות ושבלים הטובות אמר חלום אחד הוא, ובפרות הרעות ושבלים הרעות לא סיים חלום אחד הוא, ויראה שמפני זה דקדקו במדרש שמ\"ב שנה הי' צריך להיות שנות רעב, ויש לומר עוד דשבע שני שבע באים מסטרא דקדושה מקום האחדות ע\"כ נאמר בהם חלום אחד הוא היינו שבא ממקום האחדות, כי בזה נקבצו כל נצוצות הקדושות למצרים כדי שישראל יעלום ביציאתם ממצרים, וכמו שרמזו ז\"ל כל כסף וזהב שבעולם יוסף לקטו והביאו למצרים וכשעלו ממצרים נטלוהו עמהם, וע\"כ הי' השני שבע רק מסטרא דקדושה וממקום גבוה דוקא, אבל שבע שני הרעב שהוא מהסט\"א לא נאמר בהם אחד:",
+      "target_excerpt_he": "...שֶׁבְּפִתְרוֹן פָּרוֹת הַטּוֹבוֹת וְשִׁבֳּלִים הַטּוֹבוֹת אָמַר חֲלוֹם אֶחָד הוּא, וּבְפֵרוֹת הָרָעוֹת וְשִׁבֳּלִים הָרָעוֹת לֹא סִיֵּים חֲלוֹם אֶחָד הוּא, וְיֵרָאֶה שֶׁמִּפְּנֵי זֶה דִּקְדְּקוּ בַּמִּדְרָשׁ שמ\"ב שָׁנָה הָיָ' צָרִיךְ לִהְיוֹת שְׁנוֹת רָעָב, וְיֵשׁ לוֹמַר עוֹד דְּשֶׁבַע שְׁנֵי שֶׁבַע בָּאִים מִסִּטְרָא דִּקְדוּשָּׁה מְקוֹם הָאַחְדוּת ע\"כ נֶאֱמַר בָּהֶם חֲלוֹם אֶחָד הוּא הַיְינוּ שֶׁבָּא מִמְּקוֹם הָאַחְדוּת, כִּי בָּזֶה נִקְבְּצוּ כׇּל נְצוּצוֹת הַקְּדוֹשׁוֹת לְמִצְרַיִם כְּדֵי שֶׁיִּשְׂרָאֵל יַעֲלוּם בִּיצִיאָתָם מִמִּצְרַיִם, וּכְמוֹ שֶׁרָמְזוּ ז\"ל כׇּל כֶּסֶף וְזָהָב שֶׁבָּעוֹלָם יוֹסֵף לִקְּטוֹ וֶהֱבִיאוֹ לְמִצְרַיִם וּכְשֶׁעָלוּ מִמִּצְרַיִם נְטָלוּהוּ עִמָּהֶם, וע\"כ הָיָ' הַשְּׁנֵי שֶׁבַע רַק מִסִּטְרָא דִּקְדוּשָּׁה וּמִמָּקוֹם גָּבוֹהַּ...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר קודם בפרשת מקץ מבאר השם משמואל כי שנות השובע נמשכות ממקום האחדות של הקדושה, ולעומתן שנות הרעב באות מן הפירוד.",
       "verification": {

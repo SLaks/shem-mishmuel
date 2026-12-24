@@ -268,12 +268,12 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -281,10 +281,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -326,7 +324,7 @@
           111
         ]
       ],
-      "angle_id": "ang-d123a7fc",
+      "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -357,13 +355,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.364,
+          "composite_score": 0.3728,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1165,
-            "topic_alignment": 0.0263,
+            "relevance": 0.1335,
+            "topic_alignment": 0.0278,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -416,7 +414,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -469,7 +467,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {

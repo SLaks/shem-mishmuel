@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-22T12:24:23.014191+00:00",
+  "updated_at": "2026-12-24T19:37:26.614669+00:00",
   "authorities": [
     {
       "authority_id": "auto_shem_mishmuel",
@@ -219,7 +219,30 @@
       "category": "zohar_kabbalah",
       "aliases_he": [
         "פרי עץ חיים",
-        "פע\"ח"
+        "פע\"ח",
+        "שער הכוונות",
+        "אריז\"ל",
+        "אר\"י",
+        "כתבי האר\"י",
+        "כתבי האריז\"ל",
+        "שער הפסוקים",
+        "שער הגלגולים",
+        "שער המצוות",
+        "ספר הליקוטים",
+        "ליקוטי תורה להאריז\"ל",
+        "לקוטי תורה (אריז\"ל",
+        "ספר לקוטי תורה (האר\"י",
+        "ספר ליקוטי תורה (האר\"י",
+        "ליקוטי תורה (האר\"י",
+        "ליקוטי תורה להאר\"י",
+        "לקוטי התורה מהאר\"י",
+        "ליקוטי התורה מהאר\"י",
+        "לקוטי התורה מהאריז\"ל",
+        "ליקוטי התורה מהאריז\"ל",
+        "לקוטי תורה מהאריז\"ל",
+        "ליקוטי תורה מהאריז\"ל",
+        "עץ חיים",
+        "ספר עץ חיים"
       ],
       "sefaria_book_prefixes": [
         "Sha'ar %",
@@ -3179,28 +3202,42 @@
         "Marbeh Lesaper on %"
       ],
       "status": "active"
+    },
+    {
+      "authority_id": "auto_chiddushei_haraah",
+      "category": "rishonim",
+      "aliases_he": [
+        "חידושי הרא\"ה"
+      ],
+      "sefaria_book_prefixes": [
+        "Chiddushei HaRa'ah%"
+      ],
+      "status": "active"
+    },
+    {
+      "authority_id": "auto_nachal_kedumim",
+      "category": "acharonim_chassidus",
+      "aliases_he": [
+        "נחל קדומים"
+      ],
+      "sefaria_book_prefixes": [
+        "Nachal Kedumim%"
+      ],
+      "status": "active"
     }
   ],
   "candidate_cues": [
     {
-      "token_he": "האריז\"ל",
-      "count": 22
-    },
-    {
       "token_he": "הב\"ח",
-      "count": 8
+      "count": 7
     },
     {
       "token_he": "הא\"ע",
-      "count": 5
-    },
-    {
-      "token_he": "האר\"י",
-      "count": 4
+      "count": 6
     },
     {
       "token_he": "הרמ\"ע",
-      "count": 3
+      "count": 2
     },
     {
       "token_he": "פדר\"א",

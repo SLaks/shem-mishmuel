@@ -130,6 +130,16 @@
             "text": "”"
           },
           {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 91,
             "replace_len": 0,
             "text": "“"
@@ -577,7 +587,7 @@
         "exact_text": "ויגער בו אביו, אמר הקב\"ה כך תהיו גוערים בנביאכם שנאמר ואתה למה לא גערת בירמי' הענתותי"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה פ״ד:י״א",
       "sefaria_ref": "Bereshit Rabbah 84:11",
@@ -585,31 +595,32 @@
       "canonical_excerpt_he": "...בִישָׁא לָאו זְבִינַת יָתֵךְ בְּכַסְפֵּיהּ דְּאַבָּא אַתְּ, לֹא כָךְ רָאָה אַבָּא אוֹתְךָ בַּחֲלוֹם וְהִנֵּה הַשֶּׁמֶשׁ וְהַיָּרֵחַ וגו' מִשְׁתַּחֲוִים לִי, אַף אַתְּ דֹּם מִלְּפָנַי, מִיָּד (יהושע י, יג): וַיִּדֹּם הַשֶּׁמֶשׁ וְהַיָּרֵחַ עָמָד. (בראשית לז, י): וַיְסַפֵּר אֶל אָבִיו וְאֶל אֶחָיו וַיִּגְעַר בּוֹ אָבִיו, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא כָּךְ תִּהְיוּ גוֹעֲרִים בִּנְבִיאֵיכֶם, שֶׁנֶּאֱמַר (ירמיה כט, כז): וְעַתָּה לָמָּה לֹא גָעַרְתָּ בְּיִרְמְיָהוּ הָעַנְּתֹתִי. (בראשית לז, י): וַיֹּאמֶר לוֹ מָה הַחֲלוֹם הַזֶּה אֲשֶׁר חָלָמְתָּ, רַבִּי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט קרוב למקור בקיצורי תיבות ובשינוי קל של ואתה"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8725,
+          "composite_score": 0.6679,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7644,
-            "relevance": 0.9057,
-            "topic_alignment": 0.9991,
+            "lexical_fidelity": 0.3886,
+            "relevance": 0.6654,
+            "topic_alignment": 0.8127,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -639,7 +650,7 @@
           481
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s16-03",
@@ -668,7 +679,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7323,
+          "composite_score": 0.7307,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -753,12 +764,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7546,
+          "composite_score": 0.7514,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7447,
+            "relevance": 0.6901,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -783,8 +794,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-68d5ae1e",
-      "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
       "apparatus_tier": "makor"
     },
     {
@@ -813,7 +822,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -864,13 +873,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6599,
+          "composite_score": 0.6306,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3931,
-            "relevance": 0.7293,
-            "topic_alignment": 0.6129,
+            "lexical_fidelity": 0.3471,
+            "relevance": 0.6549,
+            "topic_alignment": 0.5421,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1047,12 +1056,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7193,
+          "composite_score": 0.7082,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6062,
-            "relevance": 0.5396,
+            "relevance": 0.5074,
             "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1107,23 +1116,21 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1131,8 +1138,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-67cc90e7",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "angle_id": "ang-751d7d3c",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1161,24 +1168,21 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7331,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1217,12 +1221,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7276,
+          "composite_score": 0.7301,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8042,
+            "relevance": 0.8015,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1276,12 +1280,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8048,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7015,
+            "relevance": 0.7906,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1304,8 +1308,6 @@
           139
         ]
       ],
-      "angle_id": "ang-3c7178bc",
-      "angle_label_he": "פירוש האבני נזר לאנוס על פי הדיבור כהכשרת ירידת יעקב",
       "apparatus_tier": "remez"
     },
     {
@@ -1335,7 +1337,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1398,12 +1400,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7576,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9028,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1411,10 +1413,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1459,7 +1459,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {

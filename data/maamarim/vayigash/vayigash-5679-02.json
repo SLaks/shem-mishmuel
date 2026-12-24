@@ -621,7 +621,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 176,
+            "raw_pos": 186,
             "replace_len": 0,
             "text": "”"
           },
@@ -839,7 +839,7 @@
         "audit_id": "aud-cit-vayigash-5679-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
+          "composite_score": 0.9387,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -918,21 +918,23 @@
         "audit_id": "aud-cit-cue-vayigash-5679-02-s01-520",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7564,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "extra_anchors": [
@@ -985,13 +987,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-02-s02-521",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8525,
+          "composite_score": 0.8685,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7472,
+            "lexical_fidelity": 0.7767,
             "relevance": 0.9,
-            "topic_alignment": 0.8228,
+            "topic_alignment": 0.8458,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1042,21 +1044,23 @@
         "audit_id": "aud-cit-cue-vayigash-5679-02-s02-522",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7097,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6604,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4894,
-            "relevance": 0.7809,
+            "relevance": 0.722,
             "topic_alignment": 0.6217,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "apparatus_tier": "makor",
@@ -1069,9 +1073,7 @@
           46,
           71
         ]
-      ],
-      "angle_id": "ang-569daf9e",
-      "angle_label_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5679-02-10",
@@ -1102,12 +1104,12 @@
         "audit_id": "aud-cit-vayigash-5679-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.882,
+          "composite_score": 0.8785,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.9104,
+            "relevance": 0.87,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1132,7 +1134,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-a712f4b9",
+      "angle_id": "ang-7583a46f",
       "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
       "expounding_sources": [
         {
@@ -1234,7 +1236,7 @@
           "stance_note_he": "מביא ראיה ממקורות נוספים המבססים את דרשת המדרש על שלשה מלאכים"
         }
       ],
-      "angle_id": "ang-2d89fdc5",
+      "angle_id": "ang-84794c97",
       "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
       "apparatus_tier": "remez"
     },
@@ -1266,7 +1268,7 @@
         "audit_id": "aud-cit-vayigash-5679-02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1332,7 +1334,7 @@
         "audit_id": "aud-cit-cue-vayigash-5679-02-s03-523",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9174,
+          "composite_score": 0.9178,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1404,12 +1406,12 @@
         "audit_id": "aud-cit-mem-vayigash-5679-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1417,10 +1419,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1465,7 +1465,7 @@
         "audit_id": "aud-cit-vayigash-5679-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1584,7 +1584,7 @@
         "audit_id": "aud-cit-vayigash-5679-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
+          "composite_score": 0.8317,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
@@ -1701,9 +1701,9 @@
       "citation_id": "cit-mem-vayigash-5679-02-s05-01",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 176,
+        "char_start": 186,
         "char_end": 209,
-        "exact_text": "שבשבת אדם מתרצה עם בניו ובני ביתו"
+        "exact_text": "מתרצה עם בניו ובני ביתו"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -1725,13 +1725,13 @@
         "audit_id": "aud-cit-mem-vayigash-5679-02-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7694,
+          "composite_score": 0.8739,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6117,
-            "relevance": 0.7626,
-            "topic_alignment": 0.7171,
+            "lexical_fidelity": 0.7667,
+            "relevance": 1.0,
+            "topic_alignment": 0.838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1739,7 +1739,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1842,13 +1842,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-02-s06-527",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5179,
+          "composite_score": 0.5218,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2775,
-            "relevance": 0.4038,
-            "topic_alignment": 0.1992,
+            "relevance": 0.4117,
+            "topic_alignment": 0.1923,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1893,7 +1893,7 @@
         "audit_id": "aud-cit-vayigash-5679-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
+          "composite_score": 0.9387,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

@@ -206,19 +206,19 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 36,
+            "raw_pos": 74,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 74,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
             "raw_pos": 88,
             "replace_len": 0,
-            "text": "‘"
+            "text": "“"
+          },
+          {
+            "raw_pos": 102,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 115,
@@ -1276,7 +1276,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1348,7 +1348,7 @@
         "audit_id": "aud-cit-iv-vayechi-5680-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1393,11 +1393,11 @@
       "seg_index": 2,
       "source_anchor": {
         "char_start": 36,
-        "char_end": 115,
-        "exact_text": "קשה היא הפרנסה כפלים כלידה בלידה כתיב בעצב תלדי בנים ובפרנסה כתיב בעצבון תאכלנה"
+        "char_end": 101,
+        "exact_text": "קשה היא הפרנסה כפלים כלידה בלידה כתיב בעצב תלדי בנים ובפרנסה כתיב"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ״ז:ג׳",
       "sefaria_ref": "Bereshit Rabbah 97:3",
@@ -1410,36 +1410,38 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayechi-5680-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9472,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.5254,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.93,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.1444,
+            "relevance": 0.2764,
+            "topic_alignment": 0.9237,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "angle_id": "ang-46dbfb73",
+      "angle_id": "ang-950986b1",
       "angle_label_he": "כפלי הקושי בפרנסה בהתהוות הכח הרוחני ובאיחודו היומי בגשם",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayechi-5680-01-s02-01",
@@ -1447,19 +1449,12 @@
           "display_he": "בראשית ג׳:ט״ז",
           "source_text_available": true,
           "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayechi-5680-01-s02-02",
-          "sefaria_ref": "Genesis 3:17",
-          "display_he": "בראשית ג׳:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
       "quote_spans": [
         [
           66,
-          236
+          186
         ]
       ]
     },
@@ -1491,7 +1486,7 @@
         "audit_id": "aud-cit-iv-vayechi-5680-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1512,15 +1507,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-mem-vayechi-5680-01-s02-01",
-          "sefaria_ref": "Bereshit Rabbah 97:3",
-          "display_he": "בראשית רבה צ״ז:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           172,
@@ -1559,11 +1545,11 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.832,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.65,
             "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -1573,7 +1559,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1586,8 +1572,8 @@
           123
         ]
       ],
-      "angle_id": "ang-6aadd3ef",
-      "angle_label_he": "שבת כנחלת יעקב ויוסף המכילה כפלי גאולה ופרנסה בכל שבוע",
+      "angle_id": "ang-0ca537f8",
+      "angle_label_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני",
       "apparatus_tier": "remez"
     },
     {
@@ -1618,13 +1604,13 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9532,
+          "composite_score": 0.953,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9829,
+            "topic_alignment": 0.9827,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1645,9 +1631,7 @@
           94
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-18a5bdaa",
-      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s02-03",
@@ -1677,7 +1661,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1698,7 +1682,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e7270727",
+      "angle_id": "ang-7d9ca9b4",
       "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
       "apparatus_tier": "makor"
     },
@@ -1798,7 +1782,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1835,7 +1819,7 @@
           "unresolved_source_id": "unres-cit-vag-vayechi-5680-01-02-052"
         }
       ],
-      "angle_id": "ang-04eeca6e",
+      "angle_id": "ang-cb7bf2c7",
       "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות",
       "apparatus_tier": "makor",
       "extra_anchors": [
@@ -1891,12 +1875,12 @@
         "audit_id": "aud-cit-vayechi-5680-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8676,
+          "composite_score": 0.8661,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.775,
-            "relevance": 0.9107,
+            "relevance": 0.8847,
             "topic_alignment": 0.8445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1951,12 +1935,12 @@
         "audit_id": "aud-cit-vayechi-5680-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8966,
+          "composite_score": 0.8976,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.9071,
+            "relevance": 0.9099,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2017,7 +2001,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8819,
+          "composite_score": 0.8829,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2083,12 +2067,12 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7428,
+          "composite_score": 0.7673,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.5524,
+            "relevance": 0.5998,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2111,7 +2095,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-04eeca6e",
+      "angle_id": "ang-cb7bf2c7",
       "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
     },
     {
@@ -2143,7 +2127,7 @@
         "audit_id": "aud-cit-cue-vayechi-5680-01-s03-268",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5597,
+          "composite_score": 0.5599,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2202,23 +2186,21 @@
         "audit_id": "aud-cit-vayechi-5680-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7757,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.8826,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -2261,7 +2243,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2318,7 +2300,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2376,12 +2358,12 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2389,10 +2371,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2405,7 +2385,7 @@
           139
         ]
       ],
-      "angle_id": "ang-4adf8ee0",
+      "angle_id": "ang-115a89a6",
       "angle_label_he": "ייחוס שתי בחינות הגאולה והפרנסה הן ליעקב והן ליוסף",
       "apparatus_tier": "makor"
     },
@@ -2437,7 +2417,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2494,7 +2474,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2595,12 +2575,12 @@
         "audit_id": "aud-cit-vayechi-5680-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8678,
+          "composite_score": 0.8659,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7759,
-            "relevance": 0.9083,
+            "relevance": 0.8783,
             "topic_alignment": 0.8452,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2631,8 +2611,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c9713c7e",
-      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
+      "angle_id": "ang-a184dbb9",
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
       "apparatus_tier": "makor"
     },
     {
@@ -2663,7 +2643,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7539,
+          "composite_score": 0.7533,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2701,7 +2681,9 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_30.25.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-3ad2f615",
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s06-01",
@@ -2731,12 +2713,12 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2744,10 +2726,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2790,12 +2770,12 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2803,10 +2783,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2820,7 +2798,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-04eeca6e",
+      "angle_id": "ang-cb7bf2c7",
       "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
     },
     {
@@ -2856,7 +2834,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2916,7 +2894,7 @@
         "audit_id": "aud-cit-cue-vayechi-5680-01-s07-271",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.828,
+          "composite_score": 0.8292,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2967,24 +2945,24 @@
         "audit_id": "aud-cit-vayechi-5680-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6836,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.4013,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.2218,
+            "relevance": 0.0415,
+            "topic_alignment": 0.2412,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.3,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "DANGLING_PREFIX_TAIL",
-            "TRUNCATED_QUOTE_EDGE"
+            "MISSING_RARE_IDF",
+            "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3027,24 +3005,21 @@
         "audit_id": "aud-cit-iv-vayechi-5680-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7331,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3092,7 +3067,7 @@
         "audit_id": "aud-cit-vayechi-5680-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9283,
+          "composite_score": 0.9285,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3158,7 +3133,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7379,
+          "composite_score": 0.7378,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3187,8 +3162,6 @@
           159
         ]
       ],
-      "angle_id": "ang-f7e138d4",
-      "angle_label_he": "התגשמות כפלות הפרנסה והגאולה בקדושת השבת ובשלום בית",
       "apparatus_tier": "makor"
     },
     {
@@ -3219,7 +3192,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3328,7 +3301,7 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8731,
+          "composite_score": 0.8739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3385,12 +3358,12 @@
         "audit_id": "aud-cit-vayechi-5680-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8887,
+          "composite_score": 0.8888,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.8579,
+            "relevance": 0.8513,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3414,7 +3387,7 @@
           "exact_text": "בו ומשביע לכל חי רצון"
         }
       ],
-      "angle_id": "ang-e7270727",
+      "angle_id": "ang-7d9ca9b4",
       "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
       "apparatus_tier": "makor"
     }

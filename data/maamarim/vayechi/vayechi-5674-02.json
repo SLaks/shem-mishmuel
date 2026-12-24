@@ -205,6 +205,16 @@
             "raw_pos": 355,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 975,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1010,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -311,7 +321,7 @@
         "audit_id": "aud-cit-vayechi-5674-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7824,
+          "composite_score": 0.7838,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -334,7 +344,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-199f4ae2",
+      "angle_id": "ang-0078aa84",
       "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
       "apparatus_tier": "makor"
     },
@@ -434,7 +444,7 @@
         "audit_id": "aud-cit-vayechi-5674-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9418,
+          "composite_score": 0.942,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -471,7 +481,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
-      "angle_id": "ang-a44baa4c",
+      "angle_id": "ang-28d68152",
       "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
       "apparatus_tier": "makor"
     },
@@ -503,7 +513,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-02-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -531,76 +541,8 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-1da9aa08",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים"
-    },
-    {
-      "citation_id": "cit-vayechi-5674-02-05",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 277,
-        "char_end": 359,
-        "exact_text": "רצה אברהם לברך את יצחק וכמשל שתי אילנות בכרך אחד אחד של סם חיים ואחד של סם מות, כך"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ס״א:ו׳",
-      "sefaria_ref": "Bereshit Rabbah 61:6",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
-      "canonical_excerpt_he": "...לְמֶלֶךְ שֶׁהָיָה לוֹ פַּרְדֵּס, מְסָרוֹ לְאָרִיס וְהָיָה בּוֹ שְׁתֵּי אִילָנוֹת כְּרוּכִים זֶה לָזֶה בִּכְרַךְ אֶחָד, אֶחָד שֶׁל סַם חַיִּים וְאֶחָד שֶׁל סַם הַמָּוֶת. אָמַר אוֹתוֹ אָרִיס אִם מַשְׁקֶה אֲנִי זֶה שֶׁל סַם חַיִּים זֶה שֶׁל סַם הַמָּוֶת שׁוֹתֶה עִמּוֹ, וְאִם אֵינִי מַשְׁקֶה זֶה שֶׁל סַם הַמָּוֶת הֵיךְ זֶה שֶׁל סַם חַיִּים חַי. חָזַר וְאָמַר אֲנָא אָרִיס עָבֵיד אֲנָא אֲרִיסוּתִי וּמַאי דַּאֲהַנֵּי לְמָארֵי דְפַרְדֵּיסָא לְמֶעֱבַד יַעֲבֵיד לֵיהּ....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-02-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8533,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7275,
-            "relevance": 1.0,
-            "topic_alignment": 0.8075,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayechi-5674-02-s01-01",
-          "sefaria_ref": "Genesis 25:11",
-          "display_he": "בראשית כ״ה:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          66,
-          161
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
-      "angle_id": "ang-7a6592d4",
-      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
-      "apparatus_tier": "makor"
+      "angle_id": "ang-1fd11aca",
+      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם"
     },
     {
       "citation_id": "cit-iv-vayechi-5674-02-s01-01",
@@ -630,23 +572,21 @@
         "audit_id": "aud-cit-iv-vayechi-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -668,8 +608,76 @@
           69
         ]
       ],
-      "angle_id": "ang-1c303f71",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayechi-5674-02-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 277,
+        "char_end": 359,
+        "exact_text": "רצה אברהם לברך את יצחק וכמשל שתי אילנות בכרך אחד אחד של סם חיים ואחד של סם מות, כך"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ס״א:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 61:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
+      "canonical_excerpt_he": "...לְמֶלֶךְ שֶׁהָיָה לוֹ פַּרְדֵּס, מְסָרוֹ לְאָרִיס וְהָיָה בּוֹ שְׁתֵּי אִילָנוֹת כְּרוּכִים זֶה לָזֶה בִּכְרַךְ אֶחָד, אֶחָד שֶׁל סַם חַיִּים וְאֶחָד שֶׁל סַם הַמָּוֶת. אָמַר אוֹתוֹ אָרִיס אִם מַשְׁקֶה אֲנִי זֶה שֶׁל סַם חַיִּים זֶה שֶׁל סַם הַמָּוֶת שׁוֹתֶה עִמּוֹ, וְאִם אֵינִי מַשְׁקֶה זֶה שֶׁל סַם הַמָּוֶת הֵיךְ זֶה שֶׁל סַם חַיִּים חַי. חָזַר וְאָמַר אֲנָא אָרִיס עָבֵיד אֲנָא אֲרִיסוּתִי וּמַאי דַּאֲהַנֵּי לְמָארֵי דְפַרְדֵּיסָא לְמֶעֱבַד יַעֲבֵיד לֵיהּ....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5674-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6712,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.575,
+            "relevance": 0.7023,
+            "topic_alignment": 0.6885,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5674-02-s01-01",
+          "sefaria_ref": "Genesis 25:11",
+          "display_he": "בראשית כ״ה:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          66,
+          161
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
+      "angle_id": "ang-6bb112fd",
+      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
       "apparatus_tier": "makor"
     },
     {
@@ -700,12 +708,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -714,7 +722,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -762,24 +769,21 @@
         "audit_id": "aud-cit-mem-vayechi-5674-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7491,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -874,13 +878,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-02-s01-117",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5429,
+          "composite_score": 0.5529,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.5496,
-            "topic_alignment": 0.1976,
+            "relevance": 0.5837,
+            "topic_alignment": 0.2013,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -896,8 +900,70 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sukkah_42a.1",
       "apparatus_tier": "remez",
-      "angle_id": "ang-85432341",
+      "angle_id": "ang-3a2db98d",
       "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים"
+    },
+    {
+      "citation_id": "cit-vc-vayechi-5674-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 975,
+        "char_end": 1010,
+        "exact_text": "ואנכי תרגלתי לאפרים קחם על זרועותיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הושע י״א:ג׳",
+      "sefaria_ref": "Hosea 11:3",
+      "sefaria_url": "https://www.sefaria.org/Hosea_11.3",
+      "canonical_excerpt_he": "וְאָנֹכִ֤י תִרְגַּ֙לְתִּי֙ לְאֶפְרַ֔יִם קָחָ֖ם עַל־זְרוֹעֹתָ֑יו וְלֹ֥א יָדְע֖וּ כִּ֥י רְפָאתִֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5674-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.93,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_11.3",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5674-02-s01-118",
+          "sefaria_ref": "Rashi on Genesis 48:9:2",
+          "display_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-d826534b",
+      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-02-s01-118",
@@ -955,8 +1021,17 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
       "apparatus_tier": "makor",
-      "angle_id": "ang-b88a360a",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים"
+      "angle_id": "ang-96093f70",
+      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
+      "chain_children": [
+        {
+          "citation_id": "cit-vc-vayechi-5674-02-s01-01",
+          "sefaria_ref": "Hosea 11:3",
+          "display_he": "הושע י״א:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     }
   ],
   "parallels": [

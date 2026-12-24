@@ -423,12 +423,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -436,10 +436,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -453,7 +451,7 @@
           34
         ]
       ],
-      "angle_id": "ang-48ff88ee",
+      "angle_id": "ang-0e46c5b0",
       "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים",
       "apparatus_tier": "makor"
     },
@@ -483,23 +481,21 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -507,8 +503,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cfeecbe3",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
       "apparatus_tier": "remez"
     },
     {
@@ -543,21 +537,23 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8827,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6876,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.6293,
+            "relevance": 0.7827,
+            "topic_alignment": 0.7309,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -575,9 +571,7 @@
           494
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-8c089d9d",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-04",
@@ -605,12 +599,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8298,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.8346,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.74,
-            "relevance": 0.7359,
+            "relevance": 0.7488,
             "topic_alignment": 0.8172,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -661,7 +655,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -725,7 +719,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -753,8 +747,6 @@
           59
         ]
       ],
-      "angle_id": "ang-d5372a48",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
       "apparatus_tier": "makor"
     },
     {
@@ -843,12 +835,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s10-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7636,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9278,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -856,10 +848,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -877,7 +867,7 @@
           119
         ]
       ],
-      "angle_id": "ang-cea4bb22",
+      "angle_id": "ang-8e2515f0",
       "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
       "apparatus_tier": "makor"
     }

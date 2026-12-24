@@ -622,7 +622,7 @@
       "discourse_role": "avodah_application",
       "resolves_kushya_ids": [],
       "source_raw": "והנה כמים פנים אל פנים מתעוררת בחי' זו גם בלב ישראל להתרפק על אהבתו ית\"ש למעלה מן הטעם והשכל, וזהו שבתדב\"א ימים יוצרו ולו אחד בהם, זה יום השבת לישראל שאדם מתרצה עם בניו ועם בני ביתו, וכבר אמרנו שזה רמז לישראל שהם בניו ובני ביתו של הקב\"ה, והאיש שאיננו שוטה המאבד מה שנותנין לו, נקל לו לקבוע בנפשו מדה זו בשבת, עד שישאר ממנה לימי החול:",
-      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
+      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
       "rashei_tevos": [
         {
           "char_start": 31,
@@ -729,7 +729,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9369,
+          "composite_score": 0.9368,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -839,7 +839,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -891,7 +891,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7428,
+          "composite_score": 0.7426,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -982,12 +982,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6806,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.8094,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.425,
+            "relevance": 0.7226,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -995,10 +995,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1054,7 +1052,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1075,7 +1073,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-43c185e9",
+      "angle_id": "ang-d1eff45a",
       "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
       "apparatus_tier": "makor"
     },
@@ -1107,20 +1105,22 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8239,
+          "composite_score": 0.3831,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6692,
-            "relevance": 1.0,
-            "topic_alignment": 0.762,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.1699,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -1141,8 +1141,8 @@
       "seg_index": 7,
       "source_anchor": {
         "char_start": 227,
-        "char_end": 418,
-        "exact_text": "בטעם שלא נכתב קודם מאמר לך לך שהי' אברהם צדיק ומוסר עצמו על קדושת שמו יתברך, שא\"כ הי' משמע שהבחירה באברהם היתה מחמת הטעם, וכעין אהבה התלוי' בדבר, וממילא כשישראל חוטאים ח\"ו ובטל דבר בטלה האהבה"
+        "char_end": 302,
+        "exact_text": "בטעם שלא נכתב קודם מאמר לך לך שהי' אברהם צדיק ומוסר עצמו על קדושת שמו יתברך"
       },
       "category": "maharal",
       "citation_mode": "paraphrase",
@@ -1165,13 +1165,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-01-s07-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6511,
+          "composite_score": 0.5935,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4557,
-            "relevance": 0.7885,
-            "topic_alignment": 0.3914,
+            "lexical_fidelity": 0.4156,
+            "relevance": 0.677,
+            "topic_alignment": 0.2818,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1186,17 +1186,13 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_11.15",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           278,
           284
-        ],
-        [
-          438,
-          474
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-08",
@@ -1227,21 +1223,23 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8288,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6714,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7288,
-            "relevance": 0.7658,
-            "topic_alignment": 0.8085,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.6052,
+            "relevance": 0.6604,
+            "topic_alignment": 0.7121,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",

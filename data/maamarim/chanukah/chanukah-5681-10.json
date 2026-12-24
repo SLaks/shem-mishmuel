@@ -291,16 +291,6 @@
             "text": ":"
           },
           {
-            "raw_pos": 272,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 330,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 359,
             "replace_len": 1,
             "text": "."
@@ -670,7 +660,7 @@
         "audit_id": "aud-cit-chanukah-5681-09-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8722,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -784,12 +774,12 @@
         "audit_id": "aud-cit-mem-chanukah-5681-10-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -798,7 +788,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -843,7 +832,7 @@
         "audit_id": "aud-cit-chanukah-5681-09-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8731,
+          "composite_score": 0.8739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -894,21 +883,23 @@
         "audit_id": "aud-cit-chanukah-5681-09-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.712,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.4727,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4735,
-            "relevance": 0.7915,
-            "topic_alignment": 0.8857,
+            "lexical_fidelity": 0.1842,
+            "relevance": 0.4082,
+            "topic_alignment": 0.1197,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -945,7 +936,7 @@
         "audit_id": "aud-cit-chanukah-5681-09-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3453,
+          "composite_score": 0.3521,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1005,13 +996,13 @@
         "audit_id": "aud-cit-chanukah-5681-09-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5814,
+          "composite_score": 0.5807,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7857,
-            "topic_alignment": 0.2051,
+            "relevance": 0.756,
+            "topic_alignment": 0.2022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1129,7 +1120,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_16.3",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "הנרות הללו קודש הם, ולא נאמר קדושים הם כי קודש הוא מלה בגרמה כבזוה\"ק פ' אמור והיינו מקור הקדושה, וקדושים נאמר ג\"כ על מקבלי הקדושה, ומתקדשים כמו שנאמר קדושים תהיו, והנה מקור הוא עצם הדבר שאינו מקבל שינוי וע\"כ הנרות לעולם מאירים, אלא האדם צריך להסיר מסך המבדיל כענין שכתוב כי נסך ה' עליכם רוח תרדמה ויעצם את עיניכם וכבמדרש פ' בהעלותך בנרות המנורה, עיי\"ש, וכן נר חנוכה דומיא דמנורה תקנוהו, ובזה יובן הלשון של שמונת ימי חנוכה, דהנה בכל מקום שמצינו מספר שמונה הנה השמיני נחלק משבעה כמו שמיני של מילה שמיני של חג, וכאן אומרים שמונת ימי חנוכה שהוא לשון צירוף כל השמונה יחד כי אין חילוק בין יום השמיני לשאר ימי חנוכה, ולהנ\"ל ניחא שהרי נר הנדלק ביום הראשון נשאר דולק עדיין במרום והנה נקבצו באו כולם יחדיו כל השמונה ימים, ע\"כ נאמר שמונת ימי חנוכה:",
+      "target_excerpt_he": "...הַמַּבְדִּיל כָּעִנְיָן שֶׁכָּתוּב כִּי נָסַךְ ה' עֲלֵיכֶם רוּחַ תַּרְדֵּמָה וַיְעַצֵּם אֶת עֵינֵיכֶם וְכִבְמִדְרַשׁ פ' בְּהַעֲלוֹתְךָ בְּנֵרוֹת הַמְּנוֹרָה, עיי\"ש, וְכֵן נֵר חֲנוּכָּה דּוּמְיָא דִּמְנוֹרָה תִּקְּנוּהוּ, וּבָזֶה יוּבָן הַלָּשׁוֹן שֶׁל שְׁמוֹנַת יְמֵי חֲנוּכָּה, דְּהִנֵּה בְּכׇל מָקוֹם שֶׁמָּצִינוּ מִסְפַּר שְׁמוֹנָה הִנֵּה הַשְּׁמִינִי נֶחֱלָק מִשִּׁבְעָה כְּמוֹ שְׁמִינִי שֶׁל מִילָה שְׁמִינִי שֶׁל חַג, וְכָאן אוֹמְרִים שְׁמוֹנַת יְמֵי חֲנוּכָּה שֶׁהוּא לְשׁוֹן צֵירוּף כׇּל הַשְּׁמוֹנָה יַחַד כִּי אֵין חִילּוּק בֵּין יוֹם הַשְּׁמִינִי לִשְׁאָר יְמֵי חֲנוּכָּה, ולהנ\"ל נִיחָא שֶׁהֲרֵי נֵר הַנִּדְלָק בַּיּוֹם הָרִאשׁוֹן נִשְׁאַר דּוֹלֵק עֲדַיִין בַּמָּרוֹם וְהִנֵּה נִקְבְּצוּ בָּאוּ כּוּלָּם יַחְדָּיו כׇּל הַשְּׁמוֹנָה יָמִים, ע\"כ נֶאֱמַר שְׁמוֹנַת יְמֵי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בעוד שבמאמרנו מוקבל נס שמונת הימים של חנוכה לשמונת ימי המילה כהגבהה למעלה מטבע שבעת ימי הבריאה וכרצוי קטרוג הערלה, במאמר חנוכה תרע\"ג מדייק המחבר כי בשונה משמיני של מילה ושמיני של חג שבהם השמיני חלוק משבעת הימים, בחנוכה אומרים שמונת ימי חנוכה בצירוף אחד מפני שנרות כל הימים מצטברים ודולקים יחדיו עד היום השמיני.",
       "verification": {

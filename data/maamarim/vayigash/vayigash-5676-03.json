@@ -475,7 +475,7 @@
         "audit_id": "aud-cit-vayigash-5676-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -533,7 +533,7 @@
         "audit_id": "aud-cit-vayigash-5676-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9204,
+          "composite_score": 0.921,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -593,13 +593,13 @@
         "audit_id": "aud-cit-cue-vayigash-5676-03-s01-464",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6402,
+          "composite_score": 0.6231,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4763,
-            "relevance": 0.7627,
-            "topic_alignment": 0.3515,
+            "relevance": 0.7618,
+            "topic_alignment": 0.3021,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -665,23 +665,21 @@
         "audit_id": "aud-cit-vayigash-5676-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7365,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.8987,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7321,
-            "relevance": 0.8802,
-            "topic_alignment": 0.811,
+            "lexical_fidelity": 0.8389,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -740,7 +738,7 @@
         "audit_id": "aud-cit-vayigash-5676-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
+          "composite_score": 0.8317,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
@@ -769,7 +767,7 @@
           171
         ]
       ],
-      "angle_id": "ang-0eeb5275",
+      "angle_id": "ang-69903d9d",
       "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
       "apparatus_tier": "makor"
     }

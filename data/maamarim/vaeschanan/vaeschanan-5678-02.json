@@ -863,12 +863,12 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 456,
+            "raw_pos": 26,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 488,
+            "raw_pos": 50,
             "replace_len": 0,
             "text": "“"
           }
@@ -1235,7 +1235,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5678-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9102,
+          "composite_score": 0.9105,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1293,12 +1293,12 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8639,
+          "composite_score": 0.8687,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9235,
-            "relevance": 0.7603,
+            "relevance": 0.7682,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1351,7 +1351,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1434,12 +1434,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s02-080",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8182,
+          "composite_score": 0.8148,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6744,
-            "relevance": 0.8924,
+            "lexical_fidelity": 0.6681,
+            "relevance": 0.873,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1541,23 +1541,21 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7309,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7768,
-            "relevance": 0.7641,
-            "topic_alignment": 0.8459,
+            "lexical_fidelity": 0.8791,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1648,15 +1646,72 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-mem-vaeschanan-5678-02-s08-01",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 26,
+        "char_end": 50,
+        "exact_text": "חטאה בכפלים ולקתה בכפלים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תמ״ב:ד׳–תמ״ז:ג׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "canonical_excerpt_he": "...שלח אש, ומתנחמים באש ואנכי אהיה לה נאם ה' חומת אש סביב. חטאו בכפלים חטא חטאה ירושלים, ולקו בכפלים כי לקתה מיד ה' כפלים בכל חטאתיה, ומתנחמים בכפלים נחמו נחמו עמי. רבי ברכיה בשם רבי לוי אמר משל למה הדבר דומה למלך שהיה לאו כרם. מסרו לאריסו וכד הוה עביד חמר טב הוה אמר מה ביש חמרא דאריסי. א\"ל האריס אדוני המלך כד הוה טב דידך כד הוה ביש דידי בין טב בין ביש דידך הוא. כך בתחלה אמר הקב\"ה למשה ועתה לכה ואשלחך אל פרעה והוצא את עמי בני ישראל, וכיון שעשו אותו מעשה מה כתיב תמן לך רד כי שחת עמך, אמר משה לפני הקב\"ה רבש\"ע כד אינון חטאין דידי וכד אינון זכאין דידך אלא בין...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5678-02-s08-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8237,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.872,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "quote_spans": [
+        [
+          59,
+          70
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vaeschanan-5678-02-08",
       "seg_index": 8,
       "source_anchor": {
-        "char_start": 451,
+        "char_start": 456,
         "char_end": 488,
-        "exact_text": "והי' תחת בושם מק יהי' ותחת חגורה נקפה"
+        "exact_text": "תחת בושם מק יהי' ותחת חגורה נקפה"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ישעיהו ג׳:כ״ד",
       "sefaria_ref": "Isaiah 3:24",
@@ -1666,31 +1721,32 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בשינוי כתיב מלא וקיצורי סופי תיבות"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5678-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.8317,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1700,7 +1756,7 @@
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          0,
+          9,
           68
         ]
       ]
@@ -1733,31 +1789,27 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f0145bbc",
-      "angle_label_he": "ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה והשתאבות כוחות",
       "apparatus_tier": "remez"
     },
     {
@@ -1888,7 +1940,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1943,7 +1995,7 @@
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים שראויים אל מעלת הצורה, והם נקראים 'נחמות כפלים'. כי הדבר שהוא לפי הטבע החמרי הוא ענין אחד, ושלא כטבע הוא כפל, לכך היו דוקא הנחמות כפולות.",
+      "target_excerpt_he": "...וביאור זה - כפל חטא של ישראל, כי לפי מעלת צורתן האלקית, אין ראוי שיהיה בישראל חטא. כי האומות שחוטאים מפני שעצמן הם בעלי חומר, לכך לא נחשב החטא שלהם בכפל, כמו החטא של ישראל שנחשב חטאם בכפל, כי הכפל מורה על הצורה. כי אצל האומות הצורה בטילה אצל החומר, ולכך אין להם מדריגה שניה, רק מדריגה חמרית בלבד. אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים שראויים אל מעלת הצורה, והם נקראים 'נחמות כפלים'....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בנצח ישראל מבאר המהר״ל בדומה לשם משמואל שחומרת חטא ישראל ולקייתם בכפליים אינן נובעות מחסרון אלא ממעלת צורתם העליונה, ולפיכך גם נחמתם היא כפולה ולמעלה מן הטבע.",
       "verification": {

@@ -1660,13 +1660,13 @@
         "audit_id": "aud-cit-miketz-5681-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6556,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.3955,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.8221,
-            "topic_alignment": 0.35,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.0875,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1674,6 +1674,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "MISSING_RARE_IDF",
             "MULTI_CHAPTER_SPAN"
           ],
           "recommended_action": "re_retrieve_with_topic_and_position_constraint"
@@ -1715,7 +1716,7 @@
         "audit_id": "aud-cit-miketz-5681-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1724,7 +1725,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1738,7 +1739,9 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-c9030967",
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
     },
     {
       "citation_id": "cit-miketz-5681-01-08",
@@ -1769,13 +1772,13 @@
         "audit_id": "aud-cit-miketz-5681-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8748,
+          "composite_score": 0.8273,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7469,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.7144,
+            "relevance": 0.7822,
+            "topic_alignment": 0.8289,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1841,12 +1844,12 @@
         "audit_id": "aud-cit-miketz-5681-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1854,10 +1857,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1901,7 +1902,7 @@
         "audit_id": "aud-cit-miketz-5681-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.708,
+          "composite_score": 0.7089,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1961,12 +1962,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-01-s04-274",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7159,
+          "composite_score": 0.7186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4986,
-            "relevance": 0.7955,
+            "relevance": 0.7937,
             "topic_alignment": 0.6289,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2019,12 +2020,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-01-s04-275",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8498,
+          "composite_score": 0.8503,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7375,
-            "relevance": 0.9207,
+            "relevance": 0.9131,
             "topic_alignment": 0.8153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2076,30 +2077,28 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7485,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
+      "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
@@ -2131,7 +2130,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8051,
+          "composite_score": 0.8062,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2184,23 +2183,21 @@
         "audit_id": "aud-cit-miketz-5681-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -2216,6 +2213,68 @@
       ],
       "angle_id": "ang-4db5a25d",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-iv-miketz-5681-01-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 231,
+        "char_end": 246,
+        "exact_text": "וינס ויצא החוצה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:י״ב",
+      "sefaria_ref": "Genesis 39:12",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.12",
+      "canonical_excerpt_he": "וַתִּתְפְּשֵׂ֧הוּ בְּבִגְד֛וֹ לֵאמֹ֖ר שִׁכְבָ֣ה עִמִּ֑י וַיַּעֲזֹ֤ב בִּגְדוֹ֙ בְּיָדָ֔הּ וַיָּ֖נׇס וַיֵּצֵ֥א הַחֽוּצָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5681-01-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5681-01-14",
+          "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
+          "display_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-bdecbe80",
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
       "apparatus_tier": "remez"
     },
     {
@@ -2247,13 +2306,13 @@
         "audit_id": "aud-cit-miketz-5681-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7663,
+          "composite_score": 0.7102,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6004,
-            "relevance": 0.7871,
-            "topic_alignment": 0.7083,
+            "lexical_fidelity": 0.5085,
+            "relevance": 0.6639,
+            "topic_alignment": 0.6366,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2286,70 +2345,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-miketz-5681-01-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 231,
-        "char_end": 246,
-        "exact_text": "וינס ויצא החוצה"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ט:י״ב",
-      "sefaria_ref": "Genesis 39:12",
-      "sefaria_url": "https://www.sefaria.org/Genesis_39.12",
-      "canonical_excerpt_he": "וַתִּתְפְּשֵׂ֧הוּ בְּבִגְד֛וֹ לֵאמֹ֖ר שִׁכְבָ֣ה עִמִּ֑י וַיַּעֲזֹ֤ב בִּגְדוֹ֙ בְּיָדָ֔הּ וַיָּ֖נׇס וַיֵּצֵ֥א הַחֽוּצָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-miketz-5681-01-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5681-01-14",
-          "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
-          "display_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-iv-miketz-5681-01-s06-03",
       "seg_index": 6,
       "source_anchor": {
@@ -2378,12 +2373,12 @@
         "audit_id": "aud-cit-iv-miketz-5681-01-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8571,
+          "composite_score": 0.8567,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8614,
+            "relevance": 0.8471,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2406,8 +2401,8 @@
           "exact_text": "אדונתו הי' לו יתרון ממנה למה"
         }
       ],
-      "angle_id": "ang-06ae80fe",
-      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף",
+      "angle_id": "ang-2e9c7ea7",
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
       "apparatus_tier": "makor"
     },
     {
@@ -2439,12 +2434,12 @@
         "audit_id": "aud-cit-miketz-5681-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7107,
+          "composite_score": 0.7059,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.95,
-            "relevance": 0.8476,
+            "relevance": 0.8074,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2501,13 +2496,13 @@
         "audit_id": "aud-cit-vag-miketz-5681-01-07-037",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5486,
+          "composite_score": 0.5521,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3395,
-            "relevance": 0.5273,
-            "topic_alignment": 0.2413,
+            "relevance": 0.5154,
+            "topic_alignment": 0.2404,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2554,12 +2549,12 @@
         "audit_id": "aud-cit-miketz-5681-01-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.906,
+          "composite_score": 0.9055,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.935,
+            "relevance": 0.9232,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2612,7 +2607,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2669,7 +2664,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2720,13 +2715,13 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6567,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5794,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.5585,
-            "topic_alignment": 0.509,
+            "relevance": 0.5521,
+            "topic_alignment": 0.2572,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2734,7 +2729,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2778,12 +2773,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-01-s09-276",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8043,
+          "composite_score": 0.8046,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7063,
-            "relevance": 0.7283,
+            "relevance": 0.7112,
             "topic_alignment": 0.7909,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2800,7 +2795,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Genesis_25.25",
-      "angle_id": "ang-6a4b934a",
+      "angle_id": "ang-672fa976",
       "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -2833,7 +2828,7 @@
         "audit_id": "aud-cit-miketz-5681-01-28",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2854,8 +2849,76 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a761063b",
+      "angle_id": "ang-ce156e87",
       "angle_label_he": "הסתמת עיניים ולב בפטירת יעקב כנגד עשו",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-miketz-5681-01-s09-01",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 739,
+        "char_end": 750,
+        "exact_text": "שורו הדר לו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ל״ג:י״ז",
+      "sefaria_ref": "Deuteronomy 33:17",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.17",
+      "canonical_excerpt_he": "בְּכ֨וֹר שׁוֹר֜וֹ הָדָ֣ר ל֗וֹ וְקַרְנֵ֤י רְאֵם֙ קַרְנָ֔יו בָּהֶ֗ם עַמִּ֛ים יְנַגַּ֥ח יַחְדָּ֖ו אַפְסֵי־אָ֑רֶץ וְהֵם֙ רִבְב֣וֹת אֶפְרַ֔יִם וְהֵ֖ם אַלְפֵ֥י מְנַשֶּֽׁה׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5681-01-s09-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5681-01-29",
+          "sefaria_ref": "Bereshit Rabbah 99:2",
+          "display_he": "בראשית רבה צ״ט:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          9,
+          29
+        ]
+      ],
+      "angle_id": "ang-7064486c",
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     },
     {
@@ -2887,12 +2950,12 @@
         "audit_id": "aud-cit-miketz-5681-01-29",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9236,
+          "composite_score": 0.9204,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9333,
-            "relevance": 0.9165,
+            "lexical_fidelity": 0.89,
+            "relevance": 0.9221,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2930,78 +2993,8 @@
           355
         ]
       ],
-      "angle_id": "ang-77d4805d",
+      "angle_id": "ang-95d554f6",
       "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-miketz-5681-01-s09-01",
-      "seg_index": 9,
-      "source_anchor": {
-        "char_start": 739,
-        "char_end": 750,
-        "exact_text": "שורו הדר לו"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "דברים ל״ג:י״ז",
-      "sefaria_ref": "Deuteronomy 33:17",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.17",
-      "canonical_excerpt_he": "בְּכ֨וֹר שׁוֹר֜וֹ הָדָ֣ר ל֗וֹ וְקַרְנֵ֤י רְאֵם֙ קַרְנָ֔יו בָּהֶ֗ם עַמִּ֛ים יְנַגַּ֥ח יַחְדָּ֖ו אַפְסֵי־אָ֑רֶץ וְהֵם֙ רִבְב֣וֹת אֶפְרַ֔יִם וְהֵ֖ם אַלְפֵ֥י מְנַשֶּֽׁה׃ {ס}",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-miketz-5681-01-s09-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8325,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5681-01-29",
-          "sefaria_ref": "Bereshit Rabbah 99:2",
-          "display_he": "בראשית רבה צ״ט:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          9,
-          29
-        ]
-      ],
-      "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
       "apparatus_tier": "makor"
     },
     {
@@ -3033,12 +3026,12 @@
         "audit_id": "aud-cit-iv-miketz-5681-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8333,
+          "composite_score": 0.8412,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7293,
+            "relevance": 0.7425,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3069,8 +3062,6 @@
           43
         ]
       ],
-      "angle_id": "ang-23711c6a",
-      "angle_label_he": "ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות",
       "apparatus_tier": "makor"
     },
     {
@@ -3101,7 +3092,7 @@
         "audit_id": "aud-cit-vag-miketz-5681-01-10-038",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6965,
+          "composite_score": 0.6975,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3161,8 +3152,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.5376,
-            "topic_alignment": 0.229,
+            "relevance": 0.5251,
+            "topic_alignment": 0.2206,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3183,8 +3174,8 @@
           309
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -3215,12 +3206,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8156,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3228,17 +3219,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "angle_id": "ang-b3b68a9d",
+      "angle_id": "ang-2abc75f5",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "apparatus_tier": "remez"
     },
@@ -3270,12 +3259,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3283,10 +3272,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3299,8 +3286,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "angle_id": "ang-f125fd77",
+      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
       "apparatus_tier": "remez"
     },
     {
@@ -3331,23 +3318,21 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -3357,6 +3342,80 @@
       "angle_id": "ang-4db5a25d",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-vag-miketz-5681-01-12-039",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 51,
+        "char_end": 109,
+        "exact_text": "שר המשקים שר האופים ושר הטבחים שהם לעומת שלשה דברים שבצואר"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הפסוקים, פרשת וישב מ״ג",
+      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "canonical_excerpt_he": "והנה פרעה הוא כללות העורף כלו, ויש לו ג' פרטים שהם תחת ידה שהם, שר המשקים כנגד הקנה, שבו מתלבש מוח החכמה כנז\"ל. ושר האופים, כנגד הושט, ששם מתלבש מוח הבינה. ושר הטבחים, כנגד הוורידין והמזרקים של הדם, שבהם מתלבש מוח הדעת:",
+      "attribution_note_he": "מבואר בשער הפסוקים פרשת וישב מ\"ג מהאריז\"ל ששלשת שרי פרעה הם כנגד קנה ושט וורידין שבצואר, ומקביל לליקוטי תורה לאריז\"ל.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "סיכום תמציתי הכולל את שלושת הפרטים הנזכרים במקור"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-miketz-5681-01-12-039",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7645,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5815,
+            "relevance": 0.9,
+            "topic_alignment": 0.6936,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5681-01-s12-278",
+          "sefaria_ref": "External:ליקוטי תורה להאריז״ל",
+          "display_he": "ליקוטי תורה להאריז״ל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-miketz-5681-01-s12-278"
+        }
+      ],
+      "quote_spans": [
+        [
+          64,
+          73
+        ],
+        [
+          156,
+          166
+        ]
+      ],
+      "angle_id": "ang-3884bab2",
+      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s12-278",
@@ -3418,80 +3477,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vag-miketz-5681-01-12-039",
-      "seg_index": 12,
-      "source_anchor": {
-        "char_start": 51,
-        "char_end": 109,
-        "exact_text": "שר המשקים שר האופים ושר הטבחים שהם לעומת שלשה דברים שבצואר"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "שער הפסוקים, פרשת וישב מ״ג",
-      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
-      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "canonical_excerpt_he": "והנה פרעה הוא כללות העורף כלו, ויש לו ג' פרטים שהם תחת ידה שהם, שר המשקים כנגד הקנה, שבו מתלבש מוח החכמה כנז\"ל. ושר האופים, כנגד הושט, ששם מתלבש מוח הבינה. ושר הטבחים, כנגד הוורידין והמזרקים של הדם, שבהם מתלבש מוח הדעת:",
-      "attribution_note_he": "מבואר בשער הפסוקים פרשת וישב מ\"ג מהאריז\"ל ששלשת שרי פרעה הם כנגד קנה ושט וורידין שבצואר, ומקביל לליקוטי תורה לאריז\"ל.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "סיכום תמציתי הכולל את שלושת הפרטים הנזכרים במקור"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vag-miketz-5681-01-12-039",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7625,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5815,
-            "relevance": 0.9,
-            "topic_alignment": 0.6936,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5681-01-s12-278",
-          "sefaria_ref": "External:ליקוטי תורה להאריז״ל",
-          "display_he": "ליקוטי תורה להאריז״ל",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-miketz-5681-01-s12-278"
-        }
-      ],
-      "quote_spans": [
-        [
-          64,
-          73
-        ],
-        [
-          156,
-          166
-        ]
-      ],
-      "angle_id": "ang-3884bab2",
-      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-cue-miketz-5681-01-s12-279",
       "seg_index": 12,
       "source_anchor": {
@@ -3521,7 +3506,7 @@
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-279",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8722,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3623,13 +3608,13 @@
         "audit_id": "aud-cit-cue-miketz-5681-01-s12-283",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5896,
+          "composite_score": 0.6057,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4446,
-            "relevance": 0.7156,
-            "topic_alignment": 0.2499,
+            "relevance": 0.7183,
+            "topic_alignment": 0.2784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3669,9 +3654,9 @@
       "citation_id": "cit-mem-miketz-5681-01-s12-01",
       "seg_index": 12,
       "source_anchor": {
-        "char_start": 1779,
+        "char_start": 1775,
         "char_end": 1799,
-        "exact_text": "נודע כי באו אל קרבנה"
+        "exact_text": "שלא נודע כי באו אל קרבנה"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -3693,12 +3678,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8941,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.8288,
+            "relevance": 0.9,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3706,22 +3691,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          29,
-          71
-        ]
-      ],
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5681-01-s12-283",
@@ -3731,9 +3708,15 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-0cd29d4e",
+      "angle_id": "ang-05e05555",
       "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          29,
+          71
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -3876,7 +3859,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד' מתו בעטיו של נחש כו' וכולהו גמרא לבר מישי אבי דוד דמפרש ביה קרא דכ' בת נחש וכו' בת מי שמת בעטיו של נחש כו' וקרי ליה נחש והוא עפמ\"ש (מד\"ר ר\"פ תזריע) הן בעוון חוללתי בעוון מלא (כ\"ה גיר' ילקוט תהלים) אפי' אם יהיה חסיד שבחסידים א\"א שלא יהיה לו צד א' מעון כו' וזה עטיו של נחש שהכניס הנחש באדה\"ר שירגיש הנאת עצמו. וע\"כ אחר שבירר יוסף הצדיק א\"ע בכל המדות היה לו עסק עוד לברר א\"ע בענין עטיו של נחש ואחר שבירר א\"ע בב' המדרגות וזכה להיות קץ שם לחשך שנעקר יצה\"ר מלבו....",
+      "target_excerpt_he": "...רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד' מתו בעטיו של נחש כו' וכולהו גמרא לבר מישי אבי דוד דמפרש ביה קרא דכ' בת נחש וכו' בת מי שמת בעטיו של נחש כו' וקרי ליה נחש והוא...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מסביר כי אף שיוסף ידע ברוח הקודש שהישועה תבוא דרך שר המשקים, עדיין נחשב לו הדבר כנגיעה עצמית לפי מדרגתו.",
       "verification": {

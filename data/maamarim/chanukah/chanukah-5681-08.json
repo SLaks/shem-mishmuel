@@ -773,7 +773,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -795,8 +795,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "quote_spans": [
         [
           547,
@@ -837,12 +837,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8393,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8341,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.748,
-            "relevance": 0.7734,
+            "relevance": 0.7383,
             "topic_alignment": 0.8234,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -865,7 +865,7 @@
           128
         ]
       ],
-      "angle_id": "ang-21023597",
+      "angle_id": "ang-32f38e97",
       "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
       "apparatus_tier": "makor"
     },
@@ -901,12 +901,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7602,
+          "composite_score": 0.7637,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7122,
+            "relevance": 0.7194,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -957,7 +957,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1027,7 +1027,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7895,
+          "composite_score": 0.7885,
           "weakest_dimension": "chain_coherence",
           "triage_tier": "review",
           "dimensions": {
@@ -1110,13 +1110,13 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5443,
+          "composite_score": 0.546,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6755,
-            "topic_alignment": 0.1685,
+            "relevance": 0.6282,
+            "topic_alignment": 0.1735,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1147,8 +1147,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-f60555fa",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
       "apparatus_tier": "makor"
     },
     {
@@ -1178,7 +1176,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1206,17 +1204,26 @@
           83
         ]
       ],
-      "angle_id": "ang-3aa47879",
+      "angle_id": "ang-b3714b22",
       "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5681-08-s02-11",
+          "sefaria_ref": "Exodus 24:7",
+          "display_he": "שמות כ״ד:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-11",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1855,
-        "char_end": 1865,
-        "exact_text": "נעשה ונשמע"
+        "char_start": 1379,
+        "char_end": 1395,
+        "exact_text": "נעשה לנשמע שנעשה"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -1236,23 +1243,21 @@
         "audit_id": "aud-cit-chanukah-5681-08-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1266,7 +1271,29 @@
           126
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 1855,
+          "char_end": 1865,
+          "exact_text": "נעשה ונשמע",
+          "quote_spans": [
+            [
+              105,
+              126
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5681-08-s02-09",
+          "sefaria_ref": "Shabbat 88a:7",
+          "display_he": "שבת פ״ח ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-01",
@@ -1280,9 +1307,9 @@
       "citation_mode": "paraphrase",
       "usage_role": "resolved_contradiction",
       "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 49:10:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
-      "canonical_excerpt_he": "...אֵין לָהֶם עוֹד מֶלֶךְ וְשָׂרִים, וְיָמִים רַבִּים אֵין מֶלֶךְ בְּיִשְׂרָאֵל, וְהַנָּבִיא לֹא יַבְטִיחַ אֶת יִשְׂרָאֵל שֶׁלֹּא יֵלְכוּ בַּשְּׁבִי בְּשׁוּם עִנְיָן בַּעֲבוּר שֶׁיִּמְלֹךְ עֲלֵיהֶם יְהוּדָה. אֲבָל עִנְיָנוֹ, שֶׁלֹּא יָסוּר שֵׁבֶט מִיהוּדָה אֶל אֶחָד מֵאֶחָיו, כִּי מַלְכוּת יִשְׂרָאֵל הַמּוֹשֵׁל עֲלֵיהֶם מִמֶּנּוּ יִהְיֶה, וְלֹא יִמְשֹׁל אֶחָד מֵאֶחָיו עָלָיו. וְכֵן לֹא יָסוּר \"מְחוֹקֵק מִבֵּין רַגְלָיו\", שֶׁכָּל מְחוֹקֵק בְּיִשְׂרָאֵל אֲשֶׁר בְּיָדוֹ טַבַּעַת הַמֶּלֶךְ, מִמֶּנּוּ יִהְיֶה, כִּי הוּא יִמְשֹׁל וִיצַוֶּה בְּכָל יִשְׂרָאֵל,...",
+      "sefaria_ref": "Ramban on Genesis 49:10:1-2",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1-2",
+      "canonical_excerpt_he": "...וְעִנְיַן כֻּלָּם הַחֻלְשָׁה וְהַשְּׁבִירָה: יֹאמַר שֶׁלֹּא יָסוּר שֵׁבֶט נוֹגֵשׂ מִיהוּדָה, עַד שֶׁיָּבֹא בְּנוֹ אֲשֶׁר לוֹ חֻלְשַׁת הָעַמִּים וּשְׁבִירָתָם, שֶׁיַּחְלִישׁ אֶת כֻּלָּם לְפִי חֶרֶב. וְכֵן: \"אִם קֵהָה הַבַּרְזֶל\" (קהלת י י), שֶׁנֶּחְלַשׁ וְאֵינוֹ יָכוֹל לִכְרֹת, כְּסַכִּין שֶׁעָמְדָה בִּלְשׁוֹן חֲכָמִים (ביצה כח), אוֹ שֶׁנִּשְׁבַּר קְצָת וְנַעֲשׂוּ בּוֹ פְּגִימוֹת. וְכֵן מָצָאתִי עוֹד שָׁם בְּמִדְרַשׁ חָזִיתָ (שיר השירים רבה א יב): הוֹפִיעַ לָהֶם הקב\"ה רֵיחַ טוֹב מִבִּשְׂמֵי גַּן עֵדֶן, וְהָיְתָה נַפְשָׁם קוֹהָה לֶאֱכֹל, אָמְרוּ לוֹ, רַבֵּינוּ מֹשֶׁה תֵּן לָנוּ מָה נֹאכַל! אָמַר לָהֶם, כָּךְ אָמַר לִי הקב\"ה, כָּל בֶּן נֵכָר לֹא יֹאכַל בּוֹ. עָמְדוּ וְהִפְרִישׁוּ הַנָּכְרִים מִבֵּינֵיהֶם, וְהָיְתָה נַפְשָׁם קוֹהָה לֶאֱכֹל וְכוּ'. וְהָעִנְיָן, שֶׁהָיְתָה נַפְשָׁם נֶחְלֶשֶׁת וּמִשְׁתַּבֶּרֶת בְּגוּפָם מֵרֹב תַּאֲוָתָם לֶאֱכֹל מִן הַפֶּסַח, שֶׁנִּדְבַּק בּוֹ הָרֵיחַ הַטּוֹב....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1295,21 +1322,23 @@
         "audit_id": "aud-cit-chanukah-5681-08-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8256,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.4979,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6795,
-            "relevance": 0.9,
-            "topic_alignment": 0.8794,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.3413,
+            "relevance": 0.5438,
+            "topic_alignment": 0.1647,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -1320,24 +1349,18 @@
           "char_start": 417,
           "char_end": 444,
           "exact_text": "מפני שעברו על צוואת יעקאע\"ה",
-          "excerpt_he": "...מֶלֶךְ אַחַר מֶלֶךְ, וְלֹא הָיוּ חוֹזְרִים אֶל מַלְכוּת יְהוּדָה, עָבְרוּ עַל צַוָּאַת הַזָּקֵן וְנֶעֶנְשׁוּ בָּהֶם, וּכְמוֹ שֶׁאָמַר הוֹשֵׁעַ: \"הֵם הִמְלִיכוּ וְלֹא מִמֶּנִּי\" (הושע ח ד). וְזֶה הָיָה עֹנֶשׁ הַחַשְׁמוֹנָאִים, שֶׁמָּלְכוּ בְּבַיִת שֵׁנִי, כִּי הָיוּ חֲסִידֵי עֶלְיוֹן, וְאִלְמָלֵא הֵם נִשְׁתַּכְּחוּ הַתּוֹרָה וְהַמִּצְוֹת מִיִּשְׂרָאֵל, וְאַף עַל פִּי כֵן נֶעֶנְשׁוּ עֹנֶשׁ גָּדוֹל, כִּי אַרְבַּעַת בְּנֵי חַשְׁמוֹנַאי הַזָּקֵן הַחֲסִידִים הַמּוֹלְכִים זֶה אַחַר זֶה, עִם כָּל גְּבוּרָתָם וְהַצְלָחָתָם, נָפְלוּ בְּיַד אוֹיְבֵיהֶם בַּחֶרֶב, וְהִגִּיעַ הָעֹנֶשׁ בַּסּוֹף לְמָה שֶׁאָמְרוּ רז\"ל (בבא בתרא ג א):...",
-          "quote_spans": [
-            [
-              69,
-              89
-            ]
-          ]
+          "excerpt_he": "...(הושע ח ד). וְזֶה הָיָה עֹנֶשׁ הַחַשְׁמוֹנָאִים, שֶׁמָּלְכוּ בְּבַיִת שֵׁנִי, כִּי הָיוּ חֲסִידֵי עֶלְיוֹן, וְאִלְמָלֵא הֵם נִשְׁתַּכְּחוּ הַתּוֹרָה וְהַמִּצְוֹת מִיִּשְׂרָאֵל, וְאַף עַל פִּי כֵן נֶעֶנְשׁוּ עֹנֶשׁ גָּדוֹל, כִּי אַרְבַּעַת בְּנֵי חַשְׁמוֹנַאי הַזָּקֵן הַחֲסִידִים הַמּוֹלְכִים זֶה אַחַר זֶה, עִם כָּל גְּבוּרָתָם וְהַצְלָחָתָם, נָפְלוּ בְּיַד אוֹיְבֵיהֶם בַּחֶרֶב, וְהִגִּיעַ הָעֹנֶשׁ בַּסּוֹף לְמָה שֶׁאָמְרוּ רז\"ל (בבא בתרא ג א): \"כָּל מַאן דְּאָמַר מִבֵּית חַשְׁמוֹנַאי קָאָתֵינָא עַבְדָּא הוּא\", שֶׁנִּכְרְתוּ כֻּלָּם בֶּעָוֹן הַזֶּה. וְאַף עַל פִּי שֶׁהָיָה... וְלוֹ יִקְּהַת עַמִּים אֲסִיפַת הָעַמִּים, שֶׁנֶּאֱמַר:..."
         }
-      ],
-      "quote_spans": [
-        [
-          225,
-          256
-        ]
       ],
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          55,
+          94
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-02",
@@ -1366,12 +1389,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7443,
+          "composite_score": 0.7461,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5625,
-            "relevance": 0.7972,
+            "relevance": 0.7904,
             "topic_alignment": 0.6787,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1425,12 +1448,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7196,
+          "composite_score": 0.7205,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8652,
+            "relevance": 0.8676,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,

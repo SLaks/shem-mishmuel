@@ -720,12 +720,12 @@
         "audit_id": "aud-cit-vayechi-5673-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9205,
+          "composite_score": 0.9209,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8661,
-            "relevance": 0.9227,
+            "relevance": 0.922,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -891,7 +891,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -950,12 +950,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-081",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.926,
+          "composite_score": 0.9236,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9307,
-            "relevance": 0.9414,
+            "lexical_fidelity": 0.8982,
+            "relevance": 0.9456,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1018,7 +1018,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1045,8 +1045,8 @@
           194
         ]
       ],
-      "angle_id": "ang-7494ae73",
-      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה",
+      "angle_id": "ang-33106346",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5673-03-s01-081",
@@ -1136,7 +1136,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1195,13 +1195,13 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-082",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7932,
+          "composite_score": 0.8243,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6296,
+            "lexical_fidelity": 0.6881,
             "relevance": 0.9,
-            "topic_alignment": 0.7311,
+            "topic_alignment": 0.7767,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1209,7 +1209,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1254,7 +1254,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-084",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7088,
+          "composite_score": 0.7097,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1315,12 +1315,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-085",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8713,
+          "composite_score": 0.8724,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.9095,
+            "relevance": 0.9099,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1381,13 +1381,13 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5123,
+          "composite_score": 0.5391,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.4905,
-            "topic_alignment": 0.1518,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.55,
+            "topic_alignment": 0.1531,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1395,7 +1395,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "HIGH_DISPERSION_STOCK_IDIOM"
           ],
           "recommended_action": "blind_review_topic_alignment"
@@ -1420,8 +1419,8 @@
           156
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-2a48a41c",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-89379359",
       "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
     },
     {
@@ -1452,12 +1451,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s02-086",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7919,
+          "composite_score": 0.7961,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6525,
-            "relevance": 0.7808,
+            "relevance": 0.7992,
             "topic_alignment": 0.749,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1525,7 +1524,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1593,7 +1592,7 @@
         "audit_id": "aud-cit-vayechi-5673-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8827,
+          "composite_score": 0.8834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1620,8 +1619,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-441846ed",
-      "angle_label_he": "יישוב פנימיות מעשה ראובן ויהודה ופירוש לשון ידעתי בני",
+      "angle_id": "ang-4d655129",
+      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5673-03-s02-086",
@@ -1661,7 +1660,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s02-087",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8827,
+          "composite_score": 0.8834,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1720,23 +1719,21 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7184,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.5763,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5525,
-            "relevance": 0.55,
-            "topic_alignment": 0.7102,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6401,
+            "topic_alignment": 0.2298,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1830,13 +1827,13 @@
         "audit_id": "aud-cit-vag-vayechi-5673-03-02-013",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6111,
+          "composite_score": 0.5142,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3713,
-            "relevance": 0.6638,
-            "topic_alignment": 0.3483,
+            "lexical_fidelity": 0.333,
+            "relevance": 0.5718,
+            "topic_alignment": 0.1367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1882,7 +1879,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9307,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1933,7 +1930,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.12",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וימאן אביו ויאמר ידעתי בני ידעתי וגו' במדרש ידעתי מעשה ראובן ובלהה מעשה יהודה ותמר מה דברים שלא נתגלה לך נתגלה לי דברים שנתגלה לך עאכו\"כ, ואינו מובן מה שייכות זה לזה וכבר דברנו מזה, ונראה עוד לומר דהנה ברש\"י גם הוא יהי' לעם ויגדל שעתיד גדעון לצאת ממנו שהקב\"ה עושה נס על ידו, ואולם אחיו הקטן יגדל ממנו שעתיד יהושע לצאת ממנו שינחיל את הארץ וילמד תורה לישראל וכו', ויש להבין דמשמע שיוסף לא ידע והלוא כולם היו בעלי רוח הקודש וראו את עתידות, ובמדרש והנה אנחנו מאלמים אלומים עתידים אתם לעשות עגלים אלמים לפני עגליו של ירבעם, הרי שהשבטים צפו ברוה\"ק למרחוק, וביוסף מצינו שנפל על צוארי בנימין אחיו ויבך שראה ברוה\"ק ששני מוקדשין עתידין להיות בחלקו של בנימין ועתידין ליחרב, הרי שצפה ברוה\"ק למרחוק ביותר ובודאי ראה את גדעון ויהושע:",
+      "target_excerpt_he": "וַיְמָאֵן אָבִיו וַיֹּאמֶר יָדַעְתִּי בְנִי יָדַעְתִּי וגו' בַּמִּדְרָשׁ יָדַעְתִּי מַעֲשֵׂה רְאוּבֵן וּבִלְהָה מַעֲשֵׂה יְהוּדָה וְתָמָר מַה דְּבָרִים שֶׁלֹא נִתְגַּלָּה לְךָ נִתְגַּלָּה לִי דְּבָרִים שֶׁנִּתְגַּלָּה לְךָ עאכו\"כ, וְאֵינוֹ מוּבָן מַה שַׁיָּיכוּת זֶה לָזֶה וּכְבָר דִּבַּרְנוּ מִזֶּה, וְנִרְאֶה עוֹד לוֹמַר דְּהִנֵּה ברש\"י גַּם הוּא יִהְיֶ' לְעָם וַיִּגְדַּל שֶׁעָתִיד גִּדְעוֹן לָצֵאת מִמֶּנּוּ שהקב\"ה עוֹשֶׂה נֵס עַל יָדוֹ, וְאוּלָם אָחִיו הַקָּטֹן יִגְדַּל מִמֶּנּוּ שֶׁעָתִיד יְהוֹשֻׁעַ לָצֵאת מִמֶּנּוּ שֶׁיַּנְחִיל אֶת הָאָרֶץ וִילַמֵּד תּוֹרָה לְיִשְׂרָאֵל וכו', וְיֵשׁ לְהָבִין דְּמַשְׁמַע שֶׁיּוֹסֵף לֹא יָדַע וְהַלּוּא כּוּלָּם הָיוּ בַּעֲלֵי רוּחַ הַקּוֹדֶשׁ וְרָאוּ אֶת עֲתִידוֹת, וּבַמִּדְרָשׁ וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלוּמִּים עֲתִידִים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע״ה חוזר אל קושיית המדרש על כפל ידעתי והיקש מעשה ראובן ויהודה אל מעלת גדעון ויהושע.",
       "verification": {

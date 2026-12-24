@@ -656,7 +656,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7824,
+          "composite_score": 0.7838,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -679,7 +679,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-199f4ae2",
+      "angle_id": "ang-0078aa84",
       "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
       "apparatus_tier": "makor"
     },
@@ -711,7 +711,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9541,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -738,7 +738,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
-      "angle_id": "ang-a44baa4c",
+      "angle_id": "ang-28d68152",
       "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
       "apparatus_tier": "makor"
     },
@@ -770,12 +770,12 @@
         "audit_id": "aud-cit-vayechi-5682-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8902,
+          "composite_score": 0.8903,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8773,
-            "relevance": 0.8368,
+            "relevance": 0.8355,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -836,12 +836,12 @@
         "audit_id": "aud-cit-cue-vayechi-5682-02-s01-288",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9477,
+          "composite_score": 0.9464,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.9645,
+            "relevance": 0.9525,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -887,12 +887,12 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7576,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9028,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -900,10 +900,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -946,12 +944,12 @@
         "audit_id": "aud-cit-vayechi-5682-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8405,
+          "composite_score": 0.8429,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.7671,
+            "relevance": 0.7731,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -973,8 +971,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-62dd0502",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "angle_id": "ang-f9f70276",
+      "angle_label_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים",
       "apparatus_tier": "makor"
     },
     {
@@ -1005,7 +1003,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1058,10 +1056,10 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
-      "sefaria_ref": "Rashi on Genesis 48:9:2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
-      "canonical_excerpt_he": "ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:א׳–ב׳",
+      "sefaria_ref": "Rashi on Genesis 48:9:1-2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2",
+      "canonical_excerpt_he": "בזה. הֶרְאָה לוֹ שְׁטָר אֵרוּסִין וּשְׁטָר כְּתֻבָּה, וּבִקֵּשׁ יוֹסֵף רַחֲמִים עַל הַדָּבָר, וְנָחָה עָלָיו רוּחַ הַקֹּדֶשׁ: ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1075,7 +1073,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7392,
+          "composite_score": 0.7391,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1094,16 +1092,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "quote_spans": [
-        [
-          121,
-          207
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2",
       "chain_children": [
         {
           "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -1113,7 +1105,13 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          247,
+          333
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -1148,12 +1146,12 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1161,10 +1159,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1174,8 +1170,8 @@
       "cited_via": [
         {
           "citation_id": "cit-vayechi-5682-02-07",
-          "sefaria_ref": "Rashi on Genesis 48:9:2",
-          "display_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
+          "sefaria_ref": "Rashi on Genesis 48:9:1-2",
+          "display_he": "רש\"י על בראשית מ״ח:ט׳:א׳–ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -1199,10 +1195,10 @@
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ח:ח׳:ב׳",
-      "sefaria_ref": "Rashi on Genesis 48:8:2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
-      "canonical_excerpt_he": "ויאמר מי אלה. מֵהֵיכָן יָצְאוּ אֵלּוּ, שֶׁאֵינָן רְאוּיִין לִבְרָכָה:",
+      "display_ref_he": "רמב\"ן על דברים ל״ג:ה׳:א׳",
+      "sefaria_ref": "Ramban on Deuteronomy 33:5:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_33.5.1",
+      "canonical_excerpt_he": "...וג\"כ) אָמַר הַכָּתוּב תּוֹרָה צִוָּה לָנוּ מֹשֶׁה לִהְיוֹתָהּ מוֹרָשָׁה לִקְהִלַּת יַעֲקֹב, וְהוּא הָיָה מֶלֶךְ עָלֵינוּ וְעַל כָּל שְׁבָטֵינוּ יַחַד, וְרָאוּי לָנוּ לַעֲשׂוֹת דְּבָרָיו וּמִצְוֹתָיו כִּי מֶלֶךְ גָּדוֹל וְחָכָם הָיָה עָלֵינוּ, יְסַפֵּר הַכָּתוּב גַּם בִּכְבוֹד הַשָּׁלִיחַ שֶׁהָיָה גָּדוֹל וְרָאוּי לְהַאֲמִין בּוֹ. וְהַנָּכוֹן וְהָאֱמֶת מָה שֶׁפֵּרַשְׁנוּ. וְהִנֵּה הִזְכִּיר כִּי הַשֵּׁם שׁוֹכֵן בְּיִשְׂרָאֵל, וְהִנֵּה קִבְּלוּ תּוֹרָתוֹ וּמַלְכוּתוֹ כָּל שִׁבְטֵיהֶם יַחַד עֲלֵיהֶם וְעַל זַרְעָם לְדֹרֹתָם, אִם כֵּן הִנָּם רְאוּיִים לִבְרָכָה:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1210,19 +1206,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayechi-5682-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6371,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7611,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.6763,
-            "topic_alignment": 0.377,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.6744,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1230,16 +1226,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
-      "angle_id": "ang-76ded777",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_33.5.1",
+      "apparatus_tier": "remez",
+      "quote_spans": [
+        [
+          546,
+          565
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s06-01",
@@ -1269,12 +1269,12 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1282,10 +1282,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",

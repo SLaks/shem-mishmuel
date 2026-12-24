@@ -133,16 +133,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 22,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 38,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 67,
             "replace_len": 0,
             "text": "”"
@@ -960,7 +950,7 @@
         "exact_text": "חנינא בר פפא שאל"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "דברים רבה ב׳:י״ב",
       "sefaria_ref": "Devarim Rabbah 2:12",
@@ -973,27 +963,30 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5670-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.4313,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.9125,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "quote_spans": [
@@ -1028,7 +1021,7 @@
           "excerpt_he": "תפלתו של צבור כי ההשגחה על הכלל גדולה ומרובה יותר מהשגחה על הפרט והאישיית. או מפני שבצבור בודאי ימצא פרט אחד המתפלל בכוונה גדולה. ולכן נענה לכולם בזכותו:"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5670-01-07",
@@ -1059,7 +1052,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1086,7 +1079,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4e1888b4",
+      "angle_id": "ang-eec5776e",
       "angle_label_he": "הבאת מדרש רבה המשווה שערי תפלה למקוה ושערי תשובה לים",
       "expounding_sources": [
         {
@@ -1147,7 +1140,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.926,
+          "composite_score": 0.9263,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1205,12 +1198,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6494,
+          "composite_score": 0.6512,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5464,
-            "relevance": 0.5627,
+            "relevance": 0.5499,
             "topic_alignment": 0.6662,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1264,12 +1257,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7576,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.9225,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1277,10 +1270,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1293,7 +1284,7 @@
           188
         ]
       ],
-      "angle_id": "ang-16c93cd7",
+      "angle_id": "ang-52772dee",
       "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
       "expounding_sources": [
         {
@@ -1346,7 +1337,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8647,
+          "composite_score": 0.8659,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1417,12 +1408,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8162,
+          "composite_score": 0.82,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6806,
-            "relevance": 0.8752,
+            "relevance": 0.8947,
             "topic_alignment": 0.7709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1488,13 +1479,13 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7142,
+          "composite_score": 0.7069,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4953,
-            "relevance": 0.6892,
-            "topic_alignment": 0.7996,
+            "relevance": 0.6768,
+            "topic_alignment": 0.6576,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1546,12 +1537,12 @@
         "audit_id": "aud-cit-iv-vaeschanan-5670-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7656,
+          "composite_score": 0.7666,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7436,
+            "relevance": 0.7276,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1626,11 +1617,11 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9361,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.9675,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1764,7 +1755,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1823,7 +1814,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7481,
+          "composite_score": 0.7471,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

@@ -237,7 +237,7 @@
         "audit_id": "aud-cit-miketz-5674-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6691,
+          "composite_score": 0.6672,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -299,13 +299,13 @@
         "audit_id": "aud-cit-miketz-5674-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9431,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8889,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -365,7 +365,7 @@
         "audit_id": "aud-cit-miketz-5674-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -407,7 +407,7 @@
           "exact_text": "רוצה ה' את יראיו"
         }
       ],
-      "angle_id": "ang-2ff12ac6",
+      "angle_id": "ang-eee6a7b9",
       "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי",
       "apparatus_tier": "makor"
     },
@@ -439,7 +439,7 @@
         "audit_id": "aud-cit-mem-miketz-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -497,13 +497,13 @@
         "audit_id": "aud-cit-mem-miketz-5674-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4888,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.3792,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.2022,
-            "topic_alignment": 0.1964,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.11,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -513,7 +513,7 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -624,7 +624,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_24.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד בהם כל ימי שבתו שמה, וזהו דכתיב (זכריה ט׳:י״א-י״ב) גם את בדם בריתך שלחתי אסיריך מבור אין מים בו שובו לבצרון אסירי התקוה וגו'. בדם בריתך שלחתי אסיריך מבור אין מים בו, מדבר ביוסף הצדיק שמבור ריק נעשה אצלו באר מים חיים נבועים, ע\"י שהיה נמצא בו דם ברית והוא גודל הצמצום שהיה בו ביוסף, שצמצם כל רצונותיו וכחותיו לכבוד שמים. שובו לבצרון אסירי התקוה. תקוה הוא מלשון (יהושע ב׳:י״ח) תקות חוט השני, והוא שיש לישראל קו שמחוברים תמיד בהשי\"ת שאין לו שום הפסק, כמו שנתברר אחר שהתודע יוסף אל אחיו שמעולם לא נסתר יחוסן של ישראל. שהרי יוסף היה חי, והוא מברר כל הכחות שנמצא בישראל שהם מלאים פנימיות קדושה ואין בהם דבר רשות....",
+      "target_excerpt_he": "...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד בהם כל ימי שבתו שמה, וזהו דכתיב (זכריה ט׳:י״א-י״ב) גם את בדם בריתך שלחתי אסיריך מבור...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבית יעקב מוסיף כי מכל המאורעות שעברו עליו בבור נעשו אצל יוסף דברי תורה שהעמיק בהם בשבתו שם.",
       "verification": {

@@ -581,72 +581,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5681-08-s04-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 15,
-        "char_end": 56,
-        "exact_text": "לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "composite_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "פסיקתא רבתי ב׳:א׳",
-      "sefaria_ref": "Pesikta Rabbati 2:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
-      "canonical_excerpt_he": "...היינו עבדים לפרעה עבדים ליון ועכשיו עבדיו של הקב\"ה אנו הללו עבדי ה' (תהלים קי\"ג א'): וכמה חנוכות הם שבע חנוכות הם ואילו הן חנוכת שמים וארץ שנאמר ויכולו השמים והארץ (בראשית ב' א') ומה חנוכה היה שם ויתן אותם אלקים ברקיע השמים להאיר (שם א' י\"ח) וחנוכת החומה שנאמר ובחנוכת חומת ירושלים (נחמיה י\"ב כ\"ז) וחנוכת של [עולי] גולה שנאמר והקריבו לחנוכת בית אלקינו דנא וגו' (עזרא ו' י\"ז) וחנוכת הכהנים זו שאנו מדליקין וחנוכת העולם הבא שנאמר אחפש ירושלים בנרות (צפניה א' י\"ב) וחנוכת הנשיאים זאת חנוכת המזבח (במדבר ז' פ\"ד) וחנוכת המקדש מה שקראו בענין מזמור שיר חנוכת הבית...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ניסוח חופשי של הפתיחה והבאת הפסוק עם תיבת את מהזיכרון"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5681-08-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8533,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7275,
-            "relevance": 1.0,
-            "topic_alignment": 0.8075,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-chanukah-5681-09-s01-01",
-          "sefaria_ref": "Zephaniah 1:12",
-          "display_he": "צפניה א׳:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          431,
-          449
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-iv-chanukah-5681-09-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -656,7 +590,7 @@
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "צפניה א׳:י״ב",
       "sefaria_ref": "Zephaniah 1:12",
       "sefaria_url": "https://www.sefaria.org/Zephaniah_1.12",
@@ -674,38 +608,27 @@
         "audit_id": "aud-cit-iv-chanukah-5681-09-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5681-08-s04-01",
-          "sefaria_ref": "Pesikta Rabbati 2:1",
-          "display_he": "פסיקתא רבתי ב׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           25,
@@ -743,13 +666,13 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5925,
+          "composite_score": 0.5998,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3272,
-            "topic_alignment": 0.5195,
+            "relevance": 0.3486,
+            "topic_alignment": 0.4013,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -773,7 +696,7 @@
           92
         ]
       ],
-      "angle_id": "ang-5239ff43",
+      "angle_id": "ang-ef67e632",
       "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
       "expounding_sources": [
         {
@@ -817,12 +740,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7265,
+          "composite_score": 0.7304,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5143,
-            "relevance": 0.8203,
+            "relevance": 0.832,
             "topic_alignment": 0.6412,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -923,12 +846,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -936,10 +859,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -953,7 +874,7 @@
           67
         ]
       ],
-      "angle_id": "ang-4435603d",
+      "angle_id": "ang-f6eccaa6",
       "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
       "apparatus_tier": "makor"
     },
@@ -986,12 +907,12 @@
         "audit_id": "aud-cit-mem-chanukah-5681-09-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8175,
+          "composite_score": 0.8157,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6947,
+            "relevance": 0.6864,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1013,8 +934,8 @@
           309
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -1044,13 +965,13 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5556,
+          "composite_score": 0.555,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6083,
-            "topic_alignment": 0.1985,
+            "relevance": 0.5613,
+            "topic_alignment": 0.1981,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1072,7 +993,7 @@
           169
         ]
       ],
-      "angle_id": "ang-8442c759",
+      "angle_id": "ang-7438d91c",
       "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
       "apparatus_tier": "remez"
     },
@@ -1084,13 +1005,13 @@
         "char_end": 1036,
         "exact_text": "מקריב חביתין בכל יום כמו הדיוט ביום חניכתו"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מנחות נ״א ע״ב",
-      "sefaria_ref": "Menachot 51b",
-      "sefaria_url": "https://www.sefaria.org/Menachot_51b",
-      "canonical_excerpt_he": "...לְכִדְתַנְיָא: ״זֶה קׇרְבַּן אַהֲרֹן וּבָנָיו אֲשֶׁר יַקְרִיבוּ לַה׳ בְּיוֹם הִמָּשַׁח אֹתוֹ״, יָכוֹל יְהוּ אַהֲרֹן וּבָנָיו מַקְרִיבִין קׇרְבָּן אֶחָד? תַּלְמוּד לוֹמַר ״אֲשֶׁר יַקְרִיבוּ לַה׳״, אַהֲרֹן בִּפְנֵי עַצְמוֹ וּבָנָיו בִּפְנֵי עַצְמָן. ״בָּנָיו״ – אֵלּוּ כֹּהֲנִים הֶדְיוֹטוֹת. אַתָּה אוֹמֵר כֹּהֲנִים הֶדְיוֹטוֹת, אוֹ אֵינוֹ אֶלָּא כֹּהֲנִים גְּדוֹלִים? כְּשֶׁהוּא אוֹמֵר ״וְהַכֹּהֵן הַמָּשִׁיחַ תַּחְתָּיו מִבָּנָיו״ – הֲרֵי כֹּהֵן גָּדוֹל אָמוּר, הָא מָה אֲנִי מְקַיֵּים ״בָּנָיו״? אֵלּוּ כֹּהֲנִים הֶדְיוֹטוֹת. אִם כֵּן לִכְתּוֹב קְרָא...",
+      "display_ref_he": "רמב\"ן על במדבר ז׳:ג׳:א׳",
+      "sefaria_ref": "Ramban on Numbers 7:3:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Numbers_7.3.1",
+      "canonical_excerpt_he": "...שֶׁיֵּעָשֶׂה בּוֹ הַנֵּס הַזֶּה? וְאִם כְּדֶרֶךְ כָּל הָאָרֶץ הוּא כֵּן בְּכָל הַמִּשְׁקָלוֹת, לָמָּה הִזְכִּיר אוֹתוֹ הַכָּתוּב? וּבְסִפְרֵי אָמְרוּ בְּפֵרוּשׁ: לְלַמֶּדְךָ שֶׁלֹּא כִּכְלֵי הֶדְיוֹט כְּלֵי בֵּית עוֹלָמִים. כְּלֵי הֶדְיוֹט שׁוֹקְלָן אֶחָד אֶחָד וְחוֹזֵר וְשׁוֹקְלָן כֻּלָּם כְּאֶחָד, פְּעָמִים מַרְבֶּה פְּעָמִים מְמַעֵט וְכוּ'. וְשָׁם אָמְרוּ: רַבִּי נָתָן אוֹמֵר, כְּלֵי בֵּית עוֹלָמִים שְׁקָלָן כֻּלָּם, חָזַר וְעָשָׂה מֵהֶן אֲסִימוֹן, וְחָזַר וַעֲשָׂאָן כֵּלִים - לֹא רִבָּה וְלֹא מִעֵט....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1103,13 +1024,13 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5647,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7415,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3471,
-            "relevance": 0.5103,
-            "topic_alignment": 0.2671,
+            "lexical_fidelity": 0.5352,
+            "relevance": 0.8199,
+            "topic_alignment": 0.6862,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1117,14 +1038,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menachot_51b",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_7.3.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1154,7 +1075,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1176,7 +1097,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-12ade637",
+      "angle_id": "ang-cff00528",
       "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
       "apparatus_tier": "makor"
     },
@@ -1207,7 +1128,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1265,7 +1186,7 @@
         "audit_id": "aud-cit-chanukah-5681-08-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1293,8 +1214,6 @@
           117
         ]
       ],
-      "angle_id": "ang-a57df8a5",
-      "angle_label_he": "סגירת המאמר בביאור אחפש את ירושלים בנרות והליכה ממדרגה",
       "apparatus_tier": "makor"
     },
     {
@@ -1323,23 +1242,21 @@
         "audit_id": "aud-cit-chanukah-5681-08-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.873,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1434,12 +1351,12 @@
         "audit_id": "aud-cit-chanukah-5681-08-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7676,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9316,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1447,10 +1364,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

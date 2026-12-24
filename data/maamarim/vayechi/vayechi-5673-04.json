@@ -764,7 +764,7 @@
         "audit_id": "aud-cit-iv-vayechi-5673-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -826,12 +826,12 @@
         "audit_id": "aud-cit-vayechi-5673-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8755,
+          "composite_score": 0.8771,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8114,
-            "relevance": 0.8133,
+            "relevance": 0.8153,
             "topic_alignment": 0.8729,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -894,7 +894,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -915,7 +915,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
-      "angle_id": "ang-7a6592d4",
+      "angle_id": "ang-6bb112fd",
       "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -954,13 +954,13 @@
         "audit_id": "aud-cit-cue-vayechi-5673-04-s01-092",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5585,
+          "composite_score": 0.5618,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 0.9,
-            "topic_alignment": 0.1261,
+            "topic_alignment": 0.1263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -983,9 +983,7 @@
           160
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-9e5c08a1",
-      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-04-s02-02",
@@ -1015,7 +1013,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1100,20 +1098,20 @@
       "citation_id": "cit-cue-vayechi-5673-04-s02-096",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 485,
+        "char_start": 482,
         "char_end": 512,
-        "exact_text": "אברים וכמ\"ש הזוה\"ק פ' פינחס"
+        "exact_text": "כל אברים וכמ\"ש הזוה\"ק פ' פינחס"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אור החמה על הזוהר א׳:כ״ז:כ״ד",
-      "sefaria_ref": "Ohr HaChammah on Zohar 1:27:24",
-      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.27.24",
-      "canonical_excerpt_he": "...א\"נ לפי שהוא ית' הוסיף מחול על הקדש ולזה הקשה וכי לא היה לו להב\"ה לאעכבא לקדשא יומא כלומר היה לו להתעכב מלקדש ולהוסיף מחול על הקדש כדי שיגמר בריאת השדים: אלא אילנא דדעת טוב ורע וגו' הנה ענין עץ הדעת טוב ורע תמצא בזוהר בכמה דוכתי שרומז במלכות וכן תמצא שרומז במטטרון שמחציו ולמעל' טוב מחציו ולמטה רע כנז' בתיקונים: ומה שנר' מתוך דברי ר\"ש ע\"ה כי עקר עץ הדעת טוב ורע הוא במטטרון מחציו ולמעל' טוב דהיינו סוד עולם דמטטרון שהם היכלו' ומחציו ולמטה רע דהיינו עולם העשיה שהיא בקליפות המתפשטת הנהגת מטטרון בתוכ' ולכן יקרא רע מצד בחינה זו וראיה ג\"כ מכאן בנידון דידן...",
+      "display_ref_he": "זוהר הקדוש, פינחס ק״י:תש״ס",
+      "sefaria_ref": "Zohar, Pinchas 110:760",
+      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Pinchas_110.760",
+      "canonical_excerpt_he": "....וְרִבִּי יְהוּדָה, וְרִבִּי יוֹסֵי, וְרִבִּי חִיָּיא, וְרִבִּי יוּדָאִי, לְתַקְּנָא דּוֹרוֹנָא לְמַלְכָּא, וּלְקָרְבָא כָּל אֵבָרִין, דְּאִינּוּן יִשְׂרָאֵל, קָרְבְּנִין לְּקוּדְשָׁא בְּרִיךְ הוּא הַהוּא דְּאִתְקְרֵי נְשָׁמָה, לְגַבֵּי אֵבָרִים שְׁכִינְתָּא קַדִּישְׁתָּא, אֵשׁ שֶׁל גָּבוֹהַּ. דְּאָחִיד בְּעֵצִּים, דְּאִתְקְרִיאוּ עֲצֵּי הָעוֹלָה, דְּאִינּוּן עֵץ הַחַיִּים וְעֵץ הַדַּעַת טוֹב וָרָע. עֲצֵּי הַקֹּדֶשׁ אִתְקְרִיאוּ, אִינּוּן מָארֵי תּוֹרָה, דְּאִתְאֲחִידַת בְּהוֹן אוֹרַיְיתָא, דְּאִתְּמַר בָּהּ (ירמיהו כ״ג:כ״ט) הֲלֹא כֹה דְּבָרִי כָּאֵשׁ...",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.27.24",
+      "source_url": "https://www.sefaria.org/Zohar%2C_Pinchas_110.760",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1125,30 +1123,27 @@
         "audit_id": "aud-cit-cue-vayechi-5673-04-s02-096",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3525,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.5455,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.4119,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.7604,
+            "topic_alignment": 0.1162,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "SUPERCOMMENTARY_OVER_BASE"
-          ],
-          "recommended_action": "prefer_base_work"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.27.24",
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Pinchas_110.760",
       "apparatus_tier": "remez"
     },
     {
@@ -1179,21 +1174,23 @@
         "audit_id": "aud-cit-mem-vayechi-5673-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.4441,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.1944,
+            "topic_alignment": 0.0737,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1238,12 +1235,12 @@
         "audit_id": "aud-cit-vayechi-5673-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8822,
+          "composite_score": 0.8828,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.9123,
+            "relevance": 0.9116,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1348,7 +1345,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1375,7 +1372,7 @@
           106
         ]
       ],
-      "angle_id": "ang-e5888924",
+      "angle_id": "ang-19d10d78",
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
       "apparatus_tier": "makor"
     },
@@ -1443,7 +1440,7 @@
       "display_ref_he": "זבחים קי״ח ע״ב",
       "sefaria_ref": "Zevachim 118b",
       "sefaria_url": "https://www.sefaria.org/Zevachim_118b",
-      "canonical_excerpt_he": "...אָמַר קְרָא: ״בֵּן פֹּרָת יוֹסֵף בֵּן פֹּרָת עֲלֵי עָיִן״ – עַיִן שֶׁלֹּא רָצְתָה לִזּוֹן וְלֵיהָנוֹת מִדָּבָר שֶׁאֵינוֹ שֶׁלּוֹ, תִּזְכֶּה וְתֹאכַל כִּמְלֹא עֵינֶיהָ. רַבִּי יוֹסֵי בְּרַבִּי חֲנִינָא אָמַר: ״וּרְצוֹן שֹׁכְנִי סְנֶה״ – עַיִן שֶׁלֹּא רָצְתָה לֵיהָנוֹת מִדָּבָר שֶׁאֵינוֹ שֶׁלּוֹ, תִּזְכֶּה וְתֹאכַל בֵּין הַשְּׂנוּאִין. תָּנָא: רוֹאֶה שֶׁאָמְרוּ – רוֹאֶה כּוּלּוֹ, וְלֹא הַמַּפְסִיק בֵּינוֹ לְבֵינוֹ. אֲמַר לֵיהּ רַבִּי שִׁמְעוֹן בֶּן אֶלְיָקִים לְרַבִּי אֶלְעָזָר, אַסְבְּרָא לָךְ: כְּגוֹן בֵּי כְנִישְׁתָּא דְּמָעוֹן. אָמַר רַב פָּפָּא:...",
+      "canonical_excerpt_he": "...ְלוֹ תַּאֲנַת שִׁילֹה״ – מָקוֹם שֶׁכׇּל הָרוֹאֶה אוֹתוֹ מִתְאַנֵּחַ עָלָיו עַל אֲכִילַת קָדָשִׁים שֶׁלּוֹ. רַבִּי אֲבָהוּ אָמַר, אָמַר קְרָא: ״בֵּן פֹּרָת יוֹסֵף בֵּן פֹּרָת עֲלֵי עָיִן״ – עַיִן שֶׁלֹּא רָצְתָה לִזּוֹן וְלֵיהָנוֹת מִדָּבָר שֶׁאֵינוֹ שֶׁלּוֹ, תִּזְכֶּה וְתֹאכַל כִּמְלֹא עֵינֶיהָ. רַבִּי יוֹסֵי בְּרַבִּי חֲנִינָא אָמַר: ״וּרְצוֹן שֹׁכְנִי סְנֶה״ – עַיִן שֶׁלֹּא רָצְתָה לֵיהָנוֹת מִדָּבָר שֶׁאֵינוֹ שֶׁלּוֹ, תִּזְכֶּה וְתֹאכַל בֵּין הַשְּׂנוּאִין. תָּנָא: רוֹאֶה שֶׁאָמְרוּ – רוֹאֶה כּוּלּוֹ, וְלֹא הַמַּפְסִיק בֵּינוֹ לְבֵינוֹ. אֲמַר לֵיהּ...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1457,36 +1454,36 @@
         "audit_id": "aud-cit-cue-vayechi-5673-04-s03-099",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5476,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7462,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3561,
-            "relevance": 0.4616,
-            "topic_alignment": 0.2364,
+            "lexical_fidelity": 0.5457,
+            "relevance": 0.8334,
+            "topic_alignment": 0.6656,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "quote_spans": [
-        [
-          63,
-          92
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zevachim_118b",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          192,
+          221
+        ]
+      ],
+      "angle_id": "ang-5d7d185d",
+      "angle_label_he": "העמדת זכות שמירת הברית של יוסף כדוחה כל רע"
     },
     {
       "citation_id": "cit-vayechi-5673-04-03",
@@ -1516,7 +1513,7 @@
         "audit_id": "aud-cit-vayechi-5673-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1537,7 +1534,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-39106b57",
+      "angle_id": "ang-bb0707ea",
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
       "apparatus_tier": "makor"
     },
@@ -1569,7 +1566,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-04-s04-100",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6564,
+          "composite_score": 0.6545,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {

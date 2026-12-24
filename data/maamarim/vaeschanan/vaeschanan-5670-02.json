@@ -105,6 +105,16 @@
             "text": "”"
           },
           {
+            "raw_pos": 68,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 88,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
             "raw_pos": 145,
             "replace_len": 0,
             "text": "“"
@@ -546,6 +556,72 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-iv-vaeschanan-5670-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 68,
+        "char_end": 88,
+        "exact_text": "כי לקחה מיד ה' כפלים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ישעיהו מ׳:ב׳",
+      "sefaria_ref": "Isaiah 40:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.2",
+      "canonical_excerpt_he": "דַּבְּר֞וּ עַל־לֵ֤ב יְרוּשָׁלַ֙͏ִם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י לָֽקְחָה֙ מִיַּ֣ד יְהֹוָ֔ה כִּפְלַ֖יִם בְּכׇל־חַטֹּאתֶֽיהָ׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vaeschanan-5670-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-01",
+          "sefaria_ref": "Yalkut Shimoni on Nach 442:4-447:3",
+          "display_he": "ילקוט שמעוני על נ\"ך תמ״ב:ד׳–תמ״ז:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          107,
+          151
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vaeschanan-5670-02-01",
       "seg_index": 1,
       "source_anchor": {
@@ -574,12 +650,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7681,
+          "composite_score": 0.7741,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5864,
-            "relevance": 0.6838,
+            "relevance": 0.7155,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -592,6 +668,13 @@
         }
       },
       "chain_children": [
+        {
+          "citation_id": "cit-iv-vaeschanan-5670-02-s01-01",
+          "sefaria_ref": "Isaiah 40:2",
+          "display_he": "ישעיהו מ׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
         {
           "citation_id": "cit-vaeschanan-5670-02-04",
           "sefaria_ref": "Isaiah 40:1",
@@ -640,7 +723,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -723,7 +806,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
+          "composite_score": 0.9324,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -764,7 +847,7 @@
           144
         ]
       ],
-      "angle_id": "ang-3ee2362e",
+      "angle_id": "ang-f3750921",
       "expounding_sources": [
         {
           "sefaria_ref": "Ikar Tosafot Yom Tov on Pirkei Avot 4:2:2",
@@ -776,7 +859,8 @@
           "excerpt_he": "עֲבֵרָה. שֶׁהַשֵּׁם יִתְבָּרַךְ מַנִּיחוֹ בְּיַד טִבְעוֹ הָרַע. אֲבָל לֹא שֶׁיְּסַיְּעֵהוּ מִן הַשָּׁמַיִם כְּמוֹ שֶׁכָּתַב הָרַב בִּשְׂכַר מִצְוָה, דְּהָא אָמְרִינַן [יוֹמָא לח] הַבָּא לִטָּהֵר מְסַיְּעִין לוֹ, הַבָּא לִטָּמֵא פּוֹתְחִין לוֹ. רַבֵּנוּ יוֹנָה: (עיקר תוי\"ט)."
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "יסוד עבירה גוררת עבירה על פי תוספות חגיגה בדין עומד לשחרור"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-02-s02-004",
@@ -857,13 +941,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5670-02-s03-005",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8032,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6655,
-            "relevance": 0.9,
-            "topic_alignment": 0.825,
+            "relevance": 0.805,
+            "topic_alignment": 0.7591,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -882,81 +966,6 @@
         [
           204,
           315
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vaeschanan-5670-02-08",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 56,
-        "char_end": 176,
-        "exact_text": "והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
-      "sefaria_ref": "Mishneh Torah, Repentance 9:2",
-      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
-      "canonical_excerpt_he": "...כַּהֹגֶן. וְיִמְצְאוּ לָהֶם מַרְגּוֹעַ וְיִרְבּוּ בְּחָכְמָה כְּדֵי שֶׁיִּזְכּוּ לְחַיֵּי הָעוֹלָם הַבָּא. לְפִי שֶׁבְּאוֹתָן הַיָּמִים תִּרְבֶּה הַדֵּעָה וְהַחָכְמָה וְהָאֱמֶת שֶׁנֶּאֱמַר (ישעיה יא ט) \"כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה'\". וְנֶאֱמַר (ירמיה לא לג) \"וְלֹא יְלַמְּדוּ אִישׁ אֶת אָחִיו וְאִישׁ אֶת רֵעֵהוּ\". וְנֶאֱמַר (יחזקאל לו כו) \"וַהֲסִרֹתִי אֶת לֵב הָאֶבֶן מִבְּשַׂרְכֶם\". מִפְּנֵי שֶׁאוֹתוֹ הַמֶּלֶךְ שֶׁיַּעֲמֹד מִזֶּרַע דָּוִד בַּעַל חָכְמָה יִהְיֶה יֶתֶר מִשְּׁלֹמֹה. וְנָבִיא גָּדוֹל הוּא קָרוֹב לְמשֶׁה רַבֵּנוּ....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vaeschanan-5670-02-08",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6359,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.8826,
-            "relevance": 0.9207,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vaeschanan-5670-02-09",
-          "sefaria_ref": "Isaiah 11:9",
-          "display_he": "ישעיהו י״א:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
-          "sefaria_ref": "Ezekiel 36:26",
-          "display_he": "יחזקאל ל״ו:כ״ו",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
-      "quote_spans": [
-        [
-          149,
-          377
         ]
       ],
       "apparatus_tier": "makor"
@@ -989,7 +998,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1025,7 +1034,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-af364d2e",
+      "angle_id": "ang-7472db0d",
       "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
       "expounding_sources": [
         {
@@ -1077,12 +1086,12 @@
         "audit_id": "aud-cit-iv-vaeschanan-5670-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1090,10 +1099,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1145,6 +1152,82 @@
           "one_line_note_he": "המלבי״ם מבאר שבהסרת לב האבן יתוקנו הלב והרוח כך שינטו רק אל הטוב",
           "excerpt_he": "ונתתי לכם לב חדש, שעד עתה היו הסבות אל החטא, הלב והרוח, הלב מצייר כח המושל שנוטה אל התאוה, והרוח מצייר הציורים הרעים שמעלה ציורים אל הלב לרוע, ועי\"ז הלב מושל וגומר הרע, ואני אתן לכם לב חדש שיהיה נוטה רק אל הטוב וכן הציורים שיעלו ברוח יהיו רק טובים, וכן עד עתה היה הלב קשה מלקבל המוסר והתוכחה כמו האבן שקשה לחקוק בו אסיר"
         }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vaeschanan-5670-02-08",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 56,
+        "char_end": 176,
+        "exact_text": "והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+      "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
+      "canonical_excerpt_he": "...כַּהֹגֶן. וְיִמְצְאוּ לָהֶם מַרְגּוֹעַ וְיִרְבּוּ בְּחָכְמָה כְּדֵי שֶׁיִּזְכּוּ לְחַיֵּי הָעוֹלָם הַבָּא. לְפִי שֶׁבְּאוֹתָן הַיָּמִים תִּרְבֶּה הַדֵּעָה וְהַחָכְמָה וְהָאֱמֶת שֶׁנֶּאֱמַר (ישעיה יא ט) \"כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה'\". וְנֶאֱמַר (ירמיה לא לג) \"וְלֹא יְלַמְּדוּ אִישׁ אֶת אָחִיו וְאִישׁ אֶת רֵעֵהוּ\". וְנֶאֱמַר (יחזקאל לו כו) \"וַהֲסִרֹתִי אֶת לֵב הָאֶבֶן מִבְּשַׂרְכֶם\". מִפְּנֵי שֶׁאוֹתוֹ הַמֶּלֶךְ שֶׁיַּעֲמֹד מִזֶּרַע דָּוִד בַּעַל חָכְמָה יִהְיֶה יֶתֶר מִשְּׁלֹמֹה. וְנָבִיא גָּדוֹל הוּא קָרוֹב לְמשֶׁה רַבֵּנוּ....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vaeschanan-5670-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.3515,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2108,
+            "relevance": 0.0146,
+            "topic_alignment": 0.0907,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vaeschanan-5670-02-09",
+          "sefaria_ref": "Isaiah 11:9",
+          "display_he": "ישעיהו י״א:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
+          "sefaria_ref": "Ezekiel 36:26",
+          "display_he": "יחזקאל ל״ו:כ״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
+      "quote_spans": [
+        [
+          149,
+          377
+        ]
       ],
       "apparatus_tier": "makor"
     },
@@ -1203,9 +1286,7 @@
           320
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-733a344f",
-      "angle_label_he": "ביאור הנחמה הכפולה בקבלת שכר על ימי הגלות כחישב לעשות מצוה"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-02-s05-01",
@@ -1235,7 +1316,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-02-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7452,
+          "composite_score": 0.7449,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

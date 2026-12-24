@@ -472,7 +472,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -600,7 +600,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -622,8 +622,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e634ec9c",
-      "angle_label_he": "הסבר נר שבת משום שלום ביתו כשלום פנימי בלב האדם",
+      "angle_id": "ang-22b36856",
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה",
       "apparatus_tier": "makor"
     },
     {
@@ -653,12 +653,12 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7761,
+          "composite_score": 0.7768,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.8342,
+            "relevance": 0.8194,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -712,13 +712,13 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6007,
+          "composite_score": 0.6011,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3272,
-            "topic_alignment": 0.6442,
+            "relevance": 0.3486,
+            "topic_alignment": 0.4218,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -772,12 +772,12 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7001,
+          "composite_score": 0.7006,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6947,
+            "relevance": 0.6864,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -807,9 +807,9 @@
       "citation_id": "cit-chanukah-5681-06-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 79,
+        "char_start": 84,
         "char_end": 109,
-        "exact_text": "והי' אור ישראל לאש וקדושו ללהב"
+        "exact_text": "אור ישראל לאש וקדושו ללהב"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -830,7 +830,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -855,7 +855,7 @@
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          0,
+          9,
           58
         ]
       ]
@@ -886,23 +886,21 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -922,13 +920,13 @@
         "char_end": 253,
         "exact_text": "על פתח ביתם מבחוץ"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:8",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.8",
-      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ עַל פֶּתַח בֵּיתוֹ מִבַּחוּץ. אִם הָיָה דָּר בַּעֲלִיָּיה — מַנִּיחָהּ בַּחַלּוֹן הַסְּמוּכָה לִרְשׁוּת הָרַבִּים. וּבִשְׁעַת הַסַּכָּנָה — מַנִּיחָהּ עַל שֻׁלְחָנוֹ וְדַיּוֹ.",
+      "display_ref_he": "רמב\"ן על שמות י׳:כ״ט:א׳",
+      "sefaria_ref": "Ramban on Exodus 10:29:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_10.29.1",
+      "canonical_excerpt_he": "...צֵאתִי, כִּי בְּמַכַּת הַבְּכוֹרוֹת לֹא רָאָהוּ, כִּי טַעַם \"וַיִּקְרָא לְמֹשֶׁה וּלְאַהֲרֹן\" (שמות י\"ב:ל\"א), שֶׁהָלַךְ עַד פֶּתַח בֵּיתָם וְצָעַק בַּחֹשֶׁךְ \"קוּמוּ צְּאוּ מִתּוֹךְ עַמִּי\" (שם). אוֹ שֶׁשָּׁלַח לָהֶם עַל יַד הַמִּצְרִים שֶׁנֶּאֱמַר בָּהֶם (שם לג) \"וַתֶּחֱזַק מִצְרַיִם עַל הָעָם לְמַהֵר לְשַׁלְּחָם מִן הָאָרֶץ\". וְיִתָּכֵן שֶׁיֹּאמַר לֹא אֹסִף עוֹד רְאוֹת פָּנֶיךָ, בְּהֵיכָלְךָ, שֶׁלֹּא אָבֹא עוֹד אֲנִי אֵלֶיךָ, וְכָךְ אָמְרוּ בְּאֵלֶּה שְׁמוֹת רַבָּה, יָפֶה אָמַרְתָּ, אַל תֹּסֶף רְאוֹת פָּנַי עוֹד, אֵינִי בָּא אֶצְלְךָ, אַתָּה בָּא אֶצְלִי:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -941,13 +939,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5676,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7587,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.6395,
-            "topic_alignment": 0.2193,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.6513,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -955,23 +953,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_10.29.1",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          52,
-          80
+          127,
+          141
         ]
-      ],
-      "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-06-s03-04",
@@ -1000,13 +996,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5682,
+          "composite_score": 0.5707,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
-            "relevance": 0.6033,
-            "topic_alignment": 0.2408,
+            "relevance": 0.5672,
+            "topic_alignment": 0.2447,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1059,7 +1055,7 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.765,
+          "composite_score": 0.7668,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1138,7 +1134,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1195,12 +1191,12 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1208,10 +1204,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1254,13 +1248,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.604,
+          "composite_score": 0.6101,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5222,
-            "topic_alignment": 0.5702,
+            "relevance": 0.5294,
+            "topic_alignment": 0.5773,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1310,7 +1304,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

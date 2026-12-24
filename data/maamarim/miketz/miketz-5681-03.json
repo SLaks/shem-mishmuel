@@ -124,16 +124,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 69,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 123,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 222,
             "replace_len": 0,
             "text": "”"
@@ -238,54 +228,55 @@
         "exact_text": "לקיים החלומות שידע בפתרונם כי כל אחיו ישתחוו לו בתחילה"
       },
       "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "רמב\"ן על בראשית מ״ב:ט׳:א׳",
       "sefaria_ref": "Ramban on Genesis 42:9:1",
       "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1",
-      "canonical_excerpt_he": "...שֶׁהַדָּבָר בְּהֵפֶךְ, כִּי יֹאמַר הַכָּתוּב כִּי בִּרְאוֹת יוֹסֵף אֶת אֶחָיו מִשְׁתַּחֲוִים לוֹ, זָכַר כָּל הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם, וְיָדַע שֶׁלֹּא נִתְקַיֵּם אֶחָד מֵהֶם בַּפַּעַם הַזֹּאת, כִּי יוֹדֵעַ בְּפִתְרוֹנָם כִּי כָל אֶחָיו יִשְׁתַּחֲווּ לוֹ בַּתְּחִלָּה מִן הַחֲלוֹם הָרִאשׁוֹן \"וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים\", כִּי \"אֲנַחְנוּ\" יִרְמֹז לְכָל אֶחָיו אַחַד עָשָׂר, וּפַעַם שֵׁנִית יִשְׁתַּחֲווּ לוֹ הַשֶּׁמֶשׁ וְהַיָּרֵחַ וְאַחַד עָשָׂר כּוֹכָבִים מִן הַחֲלוֹם הַשֵּׁנִי. וְכֵיוָן שֶׁלֹּא רָאָה בִּנְיָמִן עִמָּהֶם, חָשַׁב זֹאת...",
+      "canonical_excerpt_he": "...עָשָׂה עִמָּהֶם בַּפַּעַם הַשְּׁנִיָּה, כִּי הָיָה אָבִיו בָּא מִיָּד בְּלֹא סָפֵק. וְאַחֲרֵי שֶׁנִּתְקַיֵּם הַחֲלוֹם הָרִאשׁוֹן, הִגִּיד לָהֶם, לְקַיֵּם הַחֲלוֹם הַשֵּׁנִי. וְלוּלֵי כֵן הָיָה יוֹסֵף חוֹטֵא חֵטְא גָּדוֹל לְצַעֵר אֶת אָבִיו וּלְהַעֲמִידוֹ יָמִים רַבִּים בִּשְׁכוֹל וְאֵבֶל עַל שִׁמְעוֹן וְעָלָיו. וְאַף אִם הָיָה רְצוֹנוֹ לְצַעֵר אֶת אֶחָיו קְצָת, אֵיךְ לֹא יַחְמֹל עַל שֵׂיבַת אָבִיו. אֲבָל אֶת הַכֹּל עָשָׂה יָפֶה בְעִתּוֹ לְקַיֵּם הַחֲלוֹמוֹת, כִּי יָדַע שֶׁיִּתְקַיְּמוּ בֶּאֱמֶת. גַּם הָעִנְיָן הַשֵּׁנִי שֶׁעָשָׂה לָהֶם בַּגָּבִיעַ, לֹא...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור ופרפרזה של דברי המפרש תוך שמירת עיקר הסברא"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5681-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8392,
+          "composite_score": 0.5839,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7069,
-            "relevance": 0.8912,
-            "topic_alignment": 0.9125,
+            "lexical_fidelity": 0.3369,
+            "relevance": 0.3736,
+            "topic_alignment": 0.34,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          206,
-          274
+          444,
+          476
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-03-s01-01",
@@ -315,12 +306,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7666,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
-            "relevance": 0.55,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -328,10 +319,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -344,7 +333,7 @@
           45
         ]
       ],
-      "angle_id": "ang-d123a7fc",
+      "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -377,12 +366,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-03-s01-290",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.661,
+          "composite_score": 0.6636,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6652,
+            "relevance": 0.6708,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -400,8 +389,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_42.9.1",
-      "angle_id": "ang-e61a4910",
-      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
       "apparatus_tier": "makor"
     },
     {
@@ -483,12 +470,12 @@
         "audit_id": "aud-cit-miketz-5681-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8195,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7069,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8379,
+            "relevance": 0.4752,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -496,8 +483,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "CC-BY-SA",
@@ -510,7 +499,7 @@
           46
         ]
       ],
-      "angle_id": "ang-ec5956e8",
+      "angle_id": "ang-3b6e5b19",
       "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
       "apparatus_tier": "makor"
     },
@@ -543,7 +532,7 @@
         "audit_id": "aud-cit-miketz-5681-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7631,
+          "composite_score": 0.7653,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -564,8 +553,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-b51252ce",
-      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
       "apparatus_tier": "remez"
     }
   ],
@@ -588,7 +575,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_7.7",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ונראה לומר שזה עצמו תהי' התחלת הגאולה שיתאחדו לבבות ישראל וכמ\"ש מלאכי ג' כ\"ג הנה אנכי שולח לכם את אלי' הנביא וגו' והשיב לב אבות על בנים ולב בנים על אבותם, ומכלל שעד אז הם פרודים, וכן מפורש ביחזקאל ל\"ז כ\"ב ועשיתי אותם לגוי אחד בארץ, ואז תחת שהיו נחשבים פגומים ישובו להיות שלמים בכל אבריהם וגידיהם, והיינו משום שיפתח להם היכל אהבה ותתהוה אהבה גדולה בלבבות ישראל למעלה מן הטעם ולמעלה מן החשבון: ובזה יש לפרש הכתוב דברו על לב ירושלים וקראו אלי', לב ירושלים נקראו לבבות ישראל שנכנסה בהם האהבה המכונה בלשון דיבור, וקראו אלי' הוא התאספות, כי מלאה צבאה היינו שנתמלא כל לב מכל רמ\"ח ושס\"ה אכי\"ר ב\"ב:",
+      "target_excerpt_he": "וְנִרְאֶה לוֹמַר שֶׁזֶּה עַצְמוֹ תִּהְיֶ' הַתְחָלַת הַגְּאוּלָּה שֶׁיִּתְאַחֲדוּ לְבָבוֹת יִשְׂרָאֵל וכמ\"ש מַלְאָכִי ג' כ\"ג הִנֵּה אָנֹכִי שׁוֹלֵחַ לָכֶם אֵת אֵלִיָּ' הַנָּבִיא וגו' וְהֵשִׁיב לֵב אָבוֹת עַל בָּנִים וְלֵב בָּנִים עַל אֲבוֹתָם, וּמִכְּלַל שֶׁעַד אָז הֵם פְּרוּדִים, וְכֵן מְפוֹרָשׁ בִּיחֶזְקֵאל ל\"ז כ\"ב וְעָשִׂיתִי אוֹתָם לְגוֹי אֶחָד בָּאָרֶץ, וְאָז תַּחַת שֶׁהָיוּ נֶחְשָׁבִים פְּגוּמִים יָשׁוּבוּ לִהְיוֹת שְׁלֵמִים בְּכׇל אֶבְרֵיהֶם וְגִידֵיהֶם, וְהַיְינוּ מִשּׁוּם שֶׁיִּפְתַּח לָהֶם הֵיכַל אַהֲבָה וְתִתְהַוֶּה אַהֲבָה גְּדוֹלָה בַּלְּבָבוֹת יִשְׂרָאֵל לְמַעְלָה מִן הַטַּעַם וּלְמַעְלָה מִן הַחֶשְׁבּוֹן:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "השם משמואל בפרשת ואתחנן מבאר שעל ידי התעוררות אהבה שלמעלה מן הטעם מתאחדים הלבבות הפרודים ושבים להיות שלמים.",
       "verification": {

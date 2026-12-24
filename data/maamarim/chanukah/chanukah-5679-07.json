@@ -1244,7 +1244,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1341,13 +1341,13 @@
         "char_end": 358,
         "exact_text": "כח צדוק ובייתוס שכפרו בתורה שבע\"פ"
       },
-      "category": "mishnah_tosefta",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבות דרבי נתן ה׳:ב׳",
-      "sefaria_ref": "Avot DeRabbi Natan 5:2",
-      "sefaria_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
-      "canonical_excerpt_he": "אנטיגנוס איש סוכו היו לו שני תלמידים שהיו שונין בדבריו והיו שונים לתלמידים ותלמידים לתלמידיהם עמדו ודקדקו אחריהן ואמרו מה ראו אבותינו לומר [דבר זה] אפשר שיעשה פועל מלאכה כל היום ולא יטול שכרו ערבית אלא אילו היו יודעין אבותינו שיש עולם [אחר] ויש תחיית המתים לא היו אומרים כך. עמדו ופירשו מן התורה ונפרצו מהם שתי פרצות צדוקין וביתוסין צדוקים על שום צדוק ביתוסין על שום ביתוס. והיו משתמשין בכלי כסף וכלי זהב כל ימיהם שלא היתה דעתן גסה עליהם אלא צדוקים אומרים מסורת הוא ביד פרושים שהן מצערין עצמן בעוה״ז ובעוה״ב אין להם כלום:",
+      "display_ref_he": "רמב\"ן על במדבר י״ט:ב׳:א׳",
+      "sefaria_ref": "Ramban on Numbers 19:2:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Numbers_19.2.1",
+      "canonical_excerpt_he": "...״צַדִּיקִים אֵינָן מְטַמְּאִין״. וּלְכָךְ אָמַר הַכָּתוּב ״זֹאת חֻקַּת הַתּוֹרָה״, כְּלוֹמַר הַנֶּחְקֶקֶת מִן הַתּוֹרָה וְהִיא תּוֹרָה שֶׁבְּעַל פֶּה. עַל כֵּן הִיא פָּרָה וְהִיא אֲדֻמָּה מִמִּדַּת הַדִּין, וְנִתְּנָה לְאֶלְעָזָר לְהֵעָשׂוֹת לְפָנָיו אֲפִלּוּ עַל יְדֵי זָר, אֲבָל הַסְּגָן יִרְאֶה מַעֲשֶׂיהָ כְּדֵי שֶׁתֵּעָשֶׂה עַל כַּוָּנָתוֹ שֶׁלֹּא יַחְשְׁבוּ בָּהּ מַחְשָׁבָה רָעָה כָּאֻמּוֹת וְהַשָּׂטָן....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1360,13 +1360,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6635,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7741,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4641,
-            "relevance": 0.8523,
-            "topic_alignment": 0.3872,
+            "lexical_fidelity": 0.5877,
+            "relevance": 0.9,
+            "topic_alignment": 0.6984,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1374,23 +1374,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_19.2.1",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          275,
-          373
+          130,
+          152
         ]
-      ],
-      "angle_id": "ang-33036595",
-      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-04",
@@ -1418,7 +1416,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1427,7 +1425,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1442,7 +1440,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4929ecf7",
+      "angle_id": "ang-00369ac3",
       "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
       "apparatus_tier": "remez"
     },
@@ -1473,12 +1471,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8104,
+          "composite_score": 0.8068,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7858,
-            "relevance": 0.6781,
+            "relevance": 0.6656,
             "topic_alignment": 0.8529,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1495,7 +1493,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-8e50cae9",
+      "angle_id": "ang-001fdf04",
       "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "quote_spans": [
         [
@@ -1533,12 +1531,12 @@
         "audit_id": "aud-cit-mem-chanukah-5679-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1546,10 +1544,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1562,8 +1558,8 @@
           309
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_id": "ang-04dc14c1",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
       "apparatus_tier": "remez"
     },
     {
@@ -1574,13 +1570,13 @@
         "char_end": 804,
         "exact_text": "הוציאו את בלעם מתוך פיהם"
       },
-      "category": "tanach",
+      "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "ירמיהו נ״א:מ״ד",
-      "sefaria_ref": "Jeremiah 51:44",
-      "sefaria_url": "https://www.sefaria.org/Jeremiah_51.44",
-      "canonical_excerpt_he": "וּפָקַדְתִּ֨י עַל־בֵּ֜ל בְּבָבֶ֗ל וְהֹצֵאתִ֤י אֶת־בִּלְעוֹ֙ מִפִּ֔יו וְלֹא־יִנְהֲר֥וּ אֵלָ֛יו ע֖וֹד גּוֹיִ֑ם גַּם־חוֹמַ֥ת בָּבֶ֖ל נָפָֽלָה׃",
+      "display_ref_he": "רמב\"ן על דברים כ״ג:ה׳:א׳",
+      "sefaria_ref": "Ramban on Deuteronomy 23:5:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_23.5.1",
+      "canonical_excerpt_he": "...מוֹכְרִין לָהֶם לֶחֶם וּמַיִם, כִּי אֵין הַמִּנְהָג לְנוֹתֵן רְשׁוּת לְעַם הַצָּבָא לַעֲבֹר בְּאַרְצוֹ שֶׁלֹּא יִמְכֹּר לָהֶם לֶחֶם וּמַיִם. וְהַנִּרְאֶה אֵלַי כִּי הַכָּתוּב הִרְחִיק שְׁנֵי הָאַחִים הָאֵלֶּה שֶׁהָיוּ גְּמוּלֵי חֶסֶד מֵאַבְרָהָם שֶׁהִצִּיל אֲבִיהֶם וְאִמָּם מִן הַחֶרֶב וְהַשְּׁבִי (בראשית יד טז), וּבִזְכוּתוֹ שְׁלָחָם הַשֵּׁם מִתּוֹךְ הַהֲפֵכָה (שם יט כט), וְהָיוּ חַיָּבִין לַעֲשׂוֹת טוֹבָה עִם יִשְׂרָאֵל, וְהֵם עָשׂוּ עִמָּהֶם רָעָה, הָאֶחָד שָׂכַר עָלָיו בִּלְעָם בֶּן בְּעוֹר, וְהֵם הַמּוֹאָבִים, וְהָאֶחָד לֹא קִדֵּם אוֹתוֹ בַּלֶּחֶם...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1593,38 +1589,28 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3631,
+          "composite_score": 0.6646,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0,
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.7087,
+            "topic_alignment": 0.5149,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          34,
-          68
-        ]
-      ],
-      "angle_id": "ang-55596559",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_23.5.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1654,12 +1640,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7075,
+          "composite_score": 0.7098,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7697,
+            "relevance": 0.7621,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1682,8 +1668,6 @@
           562
         ]
       ],
-      "angle_id": "ang-fb528e29",
-      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
       "apparatus_tier": "remez"
     },
     {
@@ -1694,13 +1678,13 @@
         "char_end": 1075,
         "exact_text": "דבר התחילו אז בימי יוסי בן יועזר"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שבת י״ג ע״ב",
-      "sefaria_ref": "Shabbat 13b",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_13b",
-      "canonical_excerpt_he": "...וְהָיְתָה מְסִיחָה כׇּל אוֹתוֹ מְאוֹרָע. וְאָמַרְתִּי לָהּ: בִּתִּי, בִּימֵי נִדּוּתֵךְ מַה הוּא אֶצְלֵךְ? אָמְרָה לִי: חַס וְשָׁלוֹם, אֲפִילּוּ בְּאֶצְבַּע קְטַנָּה לֹא נָגַע [בִּי]. בִּימֵי לִבּוּנִיךָ מַהוּ אֶצְלֵךְ? אָכַל עִמִּי וְשָׁתָה עִמִּי וְיָשַׁן עִמִּי בְּקֵירוּב בָּשָׂר, וְלֹא עָלְתָה דַּעְתּוֹ עַל דָּבָר אַחֵר. וְאָמַרְתִּי לָהּ: בָּרוּךְ הַמָּקוֹם שֶׁהֲרָגוֹ, שֶׁלֹּא נָשָׂא פָּנִים לַתּוֹרָה. שֶׁהֲרֵי אָמְרָה תּוֹרָה: ״וְאֶל אִשָּׁה בְּנִדַּת טוּמְאָתָהּ לֹא תִקְרַב״. כִּי אֲתָא רַב דִּימִי, אָמַר: מִטָּה חֲדָא הֲוַאי. בְּמַעְרְבָא...",
+      "display_ref_he": "רמב\"ן על במדבר כ״ו:י״ג:א׳",
+      "sefaria_ref": "Ramban on Numbers 26:13:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Numbers_26.13.1",
+      "canonical_excerpt_he": "...הֶעֱמִידוּ לָהֶם רָאשֵׁי מִשְׁפָּחוֹת לְהִתְיַחֵס עֲלֵיהֶן. וְאוּלַי הִתְחִילוּ הָעִנְיָן הַזֶּה בְּמִצְרַיִם שֶׁלֹּא יִתְעָרְבוּ בַּגּוֹיִם וְיִהְיוּ נִכָּרִים וִידוּעִים לְשִׁבְטֵיהֶם, ״שֶׁשָּׁם עָלוּ שְׁבָטִים שִׁבְטֵי יָהּ עֵדוּת לְיִשְׂרָאֵל״, וַתְּהִי לְחֹק בְּיִשְׂרָאֵל. וְהִנֵּה הָיוּ אֵלֶּה הַנִּזְכָּרִים כָּאן בְּמִצְרַיִם, אִישׁ אִישׁ לְרֹאשׁ לְבֵית אֲבוֹתָיו תִּתְיַחֵס הַמִּשְׁפָּחָה אֵלָיו....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1712,13 +1696,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5199,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.646,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.297,
-            "relevance": 0.4458,
-            "topic_alignment": 0.1884,
+            "lexical_fidelity": 0.3847,
+            "relevance": 0.6292,
+            "topic_alignment": 0.559,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1726,14 +1710,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_13b",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_26.13.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1763,12 +1747,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8858,
+          "composite_score": 0.8875,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.8744,
+            "relevance": 0.8802,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1820,7 +1804,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1934,7 +1918,7 @@
         "audit_id": "aud-cit-cue-chanukah-5679-07-s04-058",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5842,
+          "composite_score": 0.5829,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1986,7 +1970,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2043,7 +2027,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2098,52 +2082,49 @@
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "סנהדרין צ״ב ע״א",
-      "sefaria_ref": "Sanhedrin 92a:15",
-      "sefaria_url": "https://www.sefaria.org/Sanhedrin_92a.15",
-      "canonical_excerpt_he": "וְאָמַר רַבִּי אֶלְעָזָר: כׇּל בַּיִת שֶׁאֵין דִּבְרֵי תוֹרָה נִשְׁמָעִים בּוֹ בַּלַּיְלָה, אֵשׁ אוֹכַלְתּוֹ, שֶׁנֶּאֱמַר: ״כׇּל חֹשֶׁךְ טָמוּן לִצְפּוּנָיו תְּאׇכְלֵהוּ אֵשׁ לֹא נֻפָּח יֵרַע שָׂרִיד בְּאׇהֳלוֹ״. אֵין שָׂרִיד אֶלָּא תַּלְמִיד חָכָם, שֶׁנֶּאֱמַר: ״וּבַשְּׂרִידִים אֲשֶׁר ה׳ קֹרֵא״.",
+      "sefaria_ref": "Sanhedrin 92a:16",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_92a.16",
+      "canonical_excerpt_he": "וְאָמַר רַבִּי אֶלְעָזָר: כׇּל שֶׁאֵינוֹ מְהַנֶּה תַּלְמִידֵי חֲכָמִים מִנְּכָסָיו, אֵינוֹ רוֹאֶה סִימַן בְּרָכָה לְעוֹלָם, שֶׁנֶּאֱמַר: ״אֵין שָׂרִיד לְאׇכְלוֹ עַל כֵּן לֹא יָחִיל טוּבוֹ״. אֵין ״שָׂרִיד״ אֶלָּא תַּלְמִידֵי חֲכָמִים, שֶׁנֶּאֱמַר: ״וּבַשְּׂרִידִים אֲשֶׁר ה׳ קֹרֵא״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-07-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5071,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.2093,
-            "topic_alignment": 0.3936,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_92a.15",
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_92a.16",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          213,
-          242
+          190,
+          232
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-07-s06-03",
@@ -2171,7 +2152,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2227,23 +2208,21 @@
         "audit_id": "aud-cit-chanukah-5679-07-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2251,8 +2230,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-8a079f98",
-      "angle_label_he": "יציאת ניצוצות הקדושה מראש עשו בחנוכה כפירוש המגיד ואביו",
       "apparatus_tier": "remez"
     },
     {
@@ -2281,7 +2258,7 @@
         "audit_id": "aud-cit-chanukah-5679-07-s07-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2389,12 +2366,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2402,10 +2379,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

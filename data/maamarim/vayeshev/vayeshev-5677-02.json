@@ -1948,13 +1948,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9479,
+          "composite_score": 0.9488,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9019,
+            "topic_alignment": 0.9179,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1976,7 +1976,7 @@
           88
         ]
       ],
-      "angle_id": "ang-cdc0eeb3",
+      "angle_id": "ang-86d8dd93",
       "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה",
       "apparatus_tier": "makor"
     },
@@ -2006,7 +2006,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2028,7 +2028,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.17.1",
-      "angle_id": "ang-cce76e1d",
+      "angle_id": "ang-03e420ff",
       "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
       "expounding_sources": [
         {
@@ -2117,7 +2117,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2147,8 +2147,8 @@
           62
         ]
       ],
-      "angle_id": "ang-9a7f8129",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "angle_id": "ang-661c5d14",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Genesis 37:17:2",
@@ -2236,13 +2236,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8579,
+          "composite_score": 0.771,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7325,
-            "relevance": 0.9034,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.601,
+            "relevance": 0.8059,
+            "topic_alignment": 0.7088,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2250,7 +2250,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -2299,7 +2299,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5677-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2359,13 +2359,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5677-02-s01-128",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7122,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6006,
-            "relevance": 0.9,
-            "topic_alignment": 0.7611,
+            "lexical_fidelity": 0.5074,
+            "relevance": 0.7517,
+            "topic_alignment": 0.6358,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2416,13 +2416,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8286,
+          "composite_score": 0.8301,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6881,
             "relevance": 0.9,
-            "topic_alignment": 0.8668,
+            "topic_alignment": 0.8662,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2448,8 +2448,6 @@
           196
         ]
       ],
-      "angle_id": "ang-5fb34e81",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
       "apparatus_tier": "makor"
     },
     {
@@ -2479,7 +2477,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2507,7 +2505,7 @@
           111
         ]
       ],
-      "angle_id": "ang-d123a7fc",
+      "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -2538,7 +2536,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8969,
+          "composite_score": 0.8978,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2572,9 +2570,9 @@
       "citation_id": "cit-vayeshev-5677-01-s16-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 77,
+        "char_start": 81,
         "char_end": 109,
-        "exact_text": "הי' נמנע מלכת ולא הי' מסכן בעצמו"
+        "exact_text": "נמנע מלכת ולא הי' מסכן בעצמו"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -2595,7 +2593,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9315,
+          "composite_score": 0.9316,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2615,14 +2613,12 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
-      "angle_id": "ang-ff5153e8",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.17.1",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          66,
+          72,
           119
         ]
       ]
@@ -2654,12 +2650,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.724,
+          "composite_score": 0.7277,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.6443,
+            "relevance": 0.6501,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2683,7 +2679,7 @@
           "exact_text": "דשומר מצוה לא ידע דבר רע"
         }
       ],
-      "angle_id": "ang-bd6bbddc",
+      "angle_id": "ang-a612a297",
       "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
       "apparatus_tier": "makor"
     },
@@ -2714,7 +2710,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2771,12 +2767,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9017,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8932,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.8591,
+            "relevance": 0.8367,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2829,7 +2825,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6119,
+          "composite_score": 0.6162,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2880,12 +2876,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.831,
+          "composite_score": 0.8329,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7136,
-            "relevance": 0.8948,
+            "relevance": 0.9,
             "topic_alignment": 0.7966,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2934,7 +2930,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5677-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2970,7 +2966,7 @@
           29
         ]
       ],
-      "angle_id": "ang-4411452c",
+      "angle_id": "ang-a9f801e0",
       "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
       "apparatus_tier": "makor"
     },
@@ -3001,7 +2997,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.828,
+          "composite_score": 0.8292,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -3073,13 +3069,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5326,
+          "composite_score": 0.5373,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6112,
-            "topic_alignment": 0.1569,
+            "relevance": 0.5938,
+            "topic_alignment": 0.1613,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3101,8 +3097,6 @@
           84
         ]
       ],
-      "angle_id": "ang-a5d4c64f",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
       "apparatus_tier": "makor"
     },
     {
@@ -3131,7 +3125,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3183,7 +3177,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s17-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3242,12 +3236,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7044,
+          "composite_score": 0.7068,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7405,
+            "relevance": 0.7327,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3298,12 +3292,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s17-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3311,10 +3305,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -3328,7 +3320,7 @@
           111
         ]
       ],
-      "angle_id": "ang-d123a7fc",
+      "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -3364,7 +3356,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3429,7 +3421,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3501,12 +3493,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.706,
+          "composite_score": 0.7035,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8752,
+            "relevance": 0.8411,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3560,7 +3552,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3592,7 +3584,7 @@
           119
         ]
       ],
-      "angle_id": "ang-cea4bb22",
+      "angle_id": "ang-8e2515f0",
       "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
       "apparatus_tier": "makor"
     },
@@ -3622,7 +3614,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3650,8 +3642,6 @@
           149
         ]
       ],
-      "angle_id": "ang-2b004733",
-      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן",
       "apparatus_tier": "makor"
     },
     {
@@ -3686,7 +3676,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8646,
+          "composite_score": 0.8655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3714,7 +3704,9 @@
           133
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-f2fd35cf",
+      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-02",
@@ -3742,7 +3734,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3764,7 +3756,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.23.1",
-      "angle_id": "ang-f1ccd8b9",
+      "angle_id": "ang-98240a5a",
       "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם",
       "expounding_sources": [
         {
@@ -3831,12 +3823,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7102,
+          "composite_score": 0.702,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.5088,
+            "relevance": 0.4835,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3888,7 +3880,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8568,
+          "composite_score": 0.858,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3947,7 +3939,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -4004,7 +3996,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -4032,7 +4024,7 @@
           140
         ]
       ],
-      "angle_id": "ang-c5cde7b5",
+      "angle_id": "ang-c362b16e",
       "angle_label_he": "תמיהת האחים על השבת הכסף לעומת קבלת חשד הריגול כדרך הטבע",
       "apparatus_tier": "makor"
     },
@@ -4063,12 +4055,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s20-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7755,
+          "composite_score": 0.7762,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8545,
+            "relevance": 0.8408,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4135,12 +4127,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s20-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6935,
+          "composite_score": 0.7425,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.4824,
+            "relevance": 0.5822,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4191,7 +4183,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s20-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
+          "composite_score": 0.8156,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {

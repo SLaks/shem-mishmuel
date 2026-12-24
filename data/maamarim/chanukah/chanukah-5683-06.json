@@ -990,16 +990,6 @@
             "text": "."
           },
           {
-            "raw_pos": 311,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 337,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 337,
             "replace_len": 1,
             "text": "."
@@ -1098,7 +1088,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7565,
+          "composite_score": 0.7558,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1157,13 +1147,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.702,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6674,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.442,
-            "relevance": 0.8988,
-            "topic_alignment": 0.6385,
+            "relevance": 0.8593,
+            "topic_alignment": 0.3926,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1174,7 +1164,7 @@
             "LEXICAL_COLLAPSE",
             "AMBIGUOUS_TITLE_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -1201,7 +1191,7 @@
           "stance_note_he": "מרחיב את דרשת המדרש על הגלויות ביסוד מחשבתי כולל"
         }
       ],
-      "angle_id": "ang-f79d2d70",
+      "angle_id": "ang-db97ccfd",
       "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
       "apparatus_tier": "makor"
     },
@@ -1232,7 +1222,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8343,
+          "composite_score": 0.8356,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1291,7 +1281,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1319,8 +1309,6 @@
           31
         ]
       ],
-      "angle_id": "ang-7eadb0c2",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
       "apparatus_tier": "makor"
     },
     {
@@ -1350,12 +1338,12 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6358,
+          "composite_score": 0.6416,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4881,
-            "relevance": 0.5198,
+            "relevance": 0.541,
             "topic_alignment": 0.6207,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1409,12 +1397,12 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7846,
+          "composite_score": 0.7851,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.9,
+            "relevance": 0.8858,
             "topic_alignment": 0.7375,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1431,7 +1419,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah_3a.3.2",
-      "angle_id": "ang-8db5e98a",
+      "angle_id": "ang-277c9903",
       "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
       "apparatus_tier": "remez"
     },
@@ -1461,23 +1449,21 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1485,8 +1471,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-67cc90e7",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "angle_id": "ang-751d7d3c",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1515,7 +1501,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1568,13 +1554,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6305,
+          "composite_score": 0.6437,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.7687,
-            "topic_alignment": 0.342,
+            "relevance": 0.8246,
+            "topic_alignment": 0.3508,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1590,7 +1576,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Kamma_2a.1",
-      "angle_id": "ang-d642648a",
+      "angle_id": "ang-e39b5554",
       "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
       "apparatus_tier": "remez"
     },
@@ -1621,13 +1607,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6124,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6001,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3458,
-            "relevance": 0.609,
-            "topic_alignment": 0.4135,
+            "relevance": 0.6543,
+            "topic_alignment": 0.3045,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1635,7 +1621,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
@@ -1671,7 +1657,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1699,9 +1685,7 @@
           51
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-c4d9d5ee",
-      "angle_label_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s03-086",
@@ -1732,13 +1716,13 @@
         "audit_id": "aud-cit-cue-chanukah-5683-06-s03-086",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5874,
+          "composite_score": 0.5879,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6118,
-            "topic_alignment": 0.2884,
+            "relevance": 0.5959,
+            "topic_alignment": 0.2825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1797,12 +1781,12 @@
         "audit_id": "aud-cit-chanukah-5683-06-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1810,10 +1794,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1827,7 +1809,7 @@
           107
         ]
       ],
-      "angle_id": "ang-316045e3",
+      "angle_id": "ang-eefb25d9",
       "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
       "apparatus_tier": "makor"
     },
@@ -1860,7 +1842,7 @@
         "audit_id": "aud-cit-cue-chanukah-5683-06-s03-087",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6917,
+          "composite_score": 0.6916,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -1906,7 +1888,7 @@
       "display_ref_he": "ויקרא רבה י״ג:ה׳",
       "sefaria_ref": "Vayikra Rabbah 13:5",
       "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
-      "canonical_excerpt_he": "...שְׁלָשְׁתָּן, רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ אָמַר (דניאל ז, ז): יַתִּירָה. מָתִיב רַבִּי יוֹחָנָן לְרַבִּי שִׁמְעוֹן בֶּן לָקִישׁ בֶּן אָדָם הִנָּבֵא וְהַךְ כַּף אֶל כָּף, דָּא מָה עָבַד לֵיהּ רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ וְתִכָּפֵל. רַבִּי פִּנְחָס וְרַבִּי חִלְקִיָּה בְּשֵׁם רַבִּי סִימוֹן מִכָּל הַנְּבִיאִים לֹא פִּרְסְמוּהָ אֶלָּא שְׁנַיִם אָסָף וּמשֶׁה, אָסָף אָמַר (תהלים פ, יד): יְכַרְסְמֶנָּה חֲזִיר מִיָּעַר. משֶׁה אָמַר (ויקרא יא, ז): וְאֶת הַחֲזִיר כִּי מַפְרִיס פַּרְסָה, לָמָּה נִמְשְׁלָה לַחֲזִיר, לוֹמַר לָךְ מָה חֲזִיר בְּשָׁעָה שֶׁהוּא...",
+      "canonical_excerpt_he": "...עֲמֶדֶת בִּגְזֵרוֹתֶיהָ וְאוֹמֶרֶת לְיִשְׂרָאֵל כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק לָעוֹלָם הַבָּא. (דניאל ז, ז): בָּאתַר דְּנָא חָזֵה הֲוֵית בְּחֶזְוֵי לֵילְיָא וַאֲרוּ חֵיוָה רְבִיעָאָה דְּחִילָה וְאֵימְתָנִי וְתַקִּיפָא יַתִּירָה, זוֹ אֱדוֹם, דָּנִיֵּאל רָאָה שְׁלָשְׁתָּן בְּלַיְלָה אֶחָד וְלָזוֹ בְּלַיְלָה אֶחָד, לָמָּה, רַבִּי יוֹחָנָן וְרַבִּי שִׁמְעוֹן בֶּן לָקִישׁ, רַבִּי יוֹחָנָן אָמַר שֶׁשְּׁקוּלָה כְּנֶגֶד שְׁלָשְׁתָּן, רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ אָמַר יַתִּירָה. מָתִיב רַבִּי יוֹחָנָן לְרַבִּי שִׁמְעוֹן בֶּן לָקִישׁ (יחזקאל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1919,13 +1901,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.828,
+          "composite_score": 0.7901,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6773,
-            "relevance": 1.0,
-            "topic_alignment": 0.7683,
+            "lexical_fidelity": 0.6188,
+            "relevance": 0.9046,
+            "topic_alignment": 0.7227,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1941,13 +1923,9 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
-      "quote_spans": [
-        [
-          3,
-          76
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-e2bdebeb",
+      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-01",
@@ -1975,7 +1953,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2034,12 +2012,12 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7346,
+          "composite_score": 0.73,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5295,
-            "relevance": 0.8249,
+            "relevance": 0.754,
             "topic_alignment": 0.653,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2066,8 +2044,8 @@
           149
         ]
       ],
-      "angle_id": "ang-1c60e834",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "angle_id": "ang-821d16a6",
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     },
     {
@@ -2096,7 +2074,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9022,
+          "composite_score": 0.9028,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2180,7 +2158,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2210,8 +2188,8 @@
           29
         ]
       ],
-      "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "angle_id": "ang-7064486c",
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     },
     {
@@ -2240,7 +2218,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2294,7 +2272,7 @@
         "audit_id": "aud-cit-mem-chanukah-5683-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7308,
+          "composite_score": 0.7341,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2356,7 +2334,7 @@
         "audit_id": "aud-cit-cue-chanukah-5683-06-s04-089",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8722,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2384,8 +2362,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Kamma_17a.10",
-      "angle_id": "ang-043e4be2",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     },
     {
@@ -2414,23 +2390,21 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2438,7 +2412,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-91b63c5d",
+      "angle_id": "ang-366c790a",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "remez"
     },
@@ -2468,7 +2442,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.93,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2490,7 +2464,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-350015b1",
+      "angle_id": "ang-73b1f6c3",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     },
@@ -2521,7 +2495,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7176,
+          "composite_score": 0.7182,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2579,7 +2553,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7565,
+          "composite_score": 0.7558,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2637,7 +2611,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9275,
+          "composite_score": 0.9278,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2695,7 +2669,7 @@
         "audit_id": "aud-cit-mem-chanukah-5683-06-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7564,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2752,13 +2726,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5583,
+          "composite_score": 0.563,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2704,
-            "relevance": 0.4995,
-            "topic_alignment": 0.2892,
+            "relevance": 0.4924,
+            "topic_alignment": 0.2895,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2780,12 +2754,12 @@
       "citation_id": "cit-chanukah-5683-06-s06-02",
       "seg_index": 6,
       "source_anchor": {
-        "char_start": 306,
+        "char_start": 311,
         "char_end": 337,
-        "exact_text": "והי' אור ישראל לאש וקדושו ללהבה"
+        "exact_text": "אור ישראל לאש וקדושו ללהבה"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ישעיהו י׳:י״ז",
       "sefaria_ref": "Isaiah 10:17",
@@ -2793,31 +2767,32 @@
       "canonical_excerpt_he": "וְהָיָ֤ה אֽוֹר־יִשְׂרָאֵל֙ לְאֵ֔שׁ וּקְדוֹשׁ֖וֹ לְלֶהָבָ֑ה וּבָעֲרָ֗ה וְאָכְלָ֛ה שִׁית֥וֹ וּשְׁמִיר֖וֹ בְּי֥וֹם אֶחָֽד׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "קיצור תיבת והיה לתיבת והי וציטוט רישא דקרא בלבד"
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5683-06-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.8317,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_provider": "sefaria",
@@ -2828,10 +2803,12 @@
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          0,
+          9,
           58
         ]
-      ]
+      ],
+      "angle_id": "ang-e9245248",
+      "angle_label_he": "שלוש מצוות חנוכה נרות הלל והודאה כנגד אורות יעקב יוסף ודוד"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s06-091",
@@ -2909,7 +2886,7 @@
         "audit_id": "aud-cit-chanukah-5683-06-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9394,
+          "composite_score": 0.9393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2968,13 +2945,13 @@
         "audit_id": "aud-cit-chanukah-5683-06-s06-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6949,
+          "composite_score": 0.6757,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6773,
-            "relevance": 1.0,
-            "topic_alignment": 0.8168,
+            "lexical_fidelity": 0.6062,
+            "relevance": 0.9489,
+            "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,

@@ -156,7 +156,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 544,
+            "raw_pos": 540,
             "replace_len": 0,
             "text": "”"
           },
@@ -275,127 +275,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-cue-vayigash-5680-03-s01-539",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 253,
-        "exact_text": "כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים זה יהודה ויוסף וכו' רעדה אחזתם שם אלו השבטים אמרו מלכים מדיינין אלו עם אלו אנו מה איכפת לנו יאי למלך מדיין עם מלך, ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא יבוא ביניהם אלו השבטים אמרו מלכים"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "בראשית רבה צ״ג:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 93:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "canonical_excerpt_he": "...הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ. וַיִּגַשׁ אֵלָיו יְהוּדָה (איוב מא, ח): אֶחָד בְּאֶחָד יִגַּשׁוּ, זֶה יְהוּדָה וְיוֹסֵף, (איוב מא, ח): וְרוּחַ לֹא יָבֹא בֵינֵיהֶם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְנִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ",
-        "girsa_variant_note_he": "קיצור מדרש חזל באמצעות תיבת וכו והשמטת פסוקי הביניים",
-        "diyuk_span": [
-          187,
-          217
-        ]
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5680-03-s01-539",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7387,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.833,
-            "relevance": 0.9673,
-            "topic_alignment": 0.9125,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5680-03-s01-01",
-          "sefaria_ref": "Psalms 48:5",
-          "display_he": "תהלים מ״ח:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayigash-5680-03-s01-02",
-          "sefaria_ref": "Genesis 44:18",
-          "display_he": "בראשית מ״ד:י״ח",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayigash-5680-03-s01-03",
-          "sefaria_ref": "Job 41:8",
-          "display_he": "איוב מ״א:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "angle_id": "ang-7bee3db7",
-      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
-          "display_he": "בעל הטורים על בראשית מ״ד:י״ח:א׳",
-          "sefaria_url": "https://www.sefaria.org/Ba%27al_HaTurim_on_Genesis_44.18.1",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "עימות יהודה ויוסף כשני מלכים",
-          "one_line_note_he": "בעל הטורים מפרש על פי המדרש בבראשית רבה צג ב שיהודה השוה עצמו ליוסף כמלך אל מלך.",
-          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):"
-        },
-        {
-          "sefaria_ref": "Ketem Paz on Zohar 409:5",
-          "display_he": "כתם פז על ספר הזהר ת״ט:ה׳",
-          "sefaria_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_409.5",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "חיבור שני המלכים יהודה ויוסף",
-          "one_line_note_he": "הכתם פז מבאר על פי המדרש והזוהר את פגישת שני המלכים יהודה ויוסף והתקשרות שתי המידות זו בזו.",
-          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ביאור עברו מלשון עברה",
-          "one_line_note_he": "המפרש מוסיף נימוק מדוע המדרש דורש עברו מלשון כעס ולא מלשון מעבר מאחר שמלכים נועדים עומדים במקומם",
-          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב ומוכיח את לשון הדרשה בראש המדרש"
-        }
-      ],
-      "quote_spans": [
-        [
-          187,
-          512
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-iv-vayigash-5680-03-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -423,23 +302,21 @@
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7695,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9368,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
+            "lexical_fidelity": 0.975,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.53,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -455,7 +332,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-b1ce83a8",
+      "angle_id": "ang-59f8eb68",
       "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "expounding_sources": [
         {
@@ -498,7 +375,7 @@
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
+          "composite_score": 0.7774,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -588,23 +465,21 @@
         "audit_id": "aud-cit-iv-vayigash-5680-03-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7665,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -620,9 +495,134 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-8b9f25c0",
+      "angle_id": "ang-63447cf5",
       "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5680-03-s01-539",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 253,
+        "exact_text": "כי הנה המלכים נועדו עברו יחדיו, כי הנה המלכים זה יהודה ויוסף וכו' רעדה אחזתם שם אלו השבטים אמרו מלכים מדיינין אלו עם אלו אנו מה איכפת לנו יאי למלך מדיין עם מלך, ויגש אליו יהודה אחד באחד יגשו זה יהודה ויוסף ורוח לא יבוא ביניהם אלו השבטים אמרו מלכים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית רבה צ״ג:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 93:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+      "canonical_excerpt_he": "...הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא עֶבְרָה עַל זֶה וְזֶה נִתְמַלֵּא עֶבְרָה עַל זֶה. (תהלים מח, ו): הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא יָכְלוּ אֶחָיו וגו', (תהלים שם, ז): רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ הַשְּׁבָטִים, אָמְרוּ מְלָכִים מִדַּיְינִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ, יָאֵי לְמֶלֶךְ מִדַּיֵּן עִם מֶלֶךְ. וַיִּגַשׁ אֵלָיו יְהוּדָה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "רְעָדָה אֲחָזָתַם שָׁם, אֵלּוּ",
+        "girsa_variant_note_he": "קיצור מדרש חזל באמצעות תיבת וכו והשמטת פסוקי הביניים",
+        "diyuk_span": [
+          386,
+          416
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5680-03-s01-539",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6975,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6552,
+            "relevance": 0.7939,
+            "topic_alignment": 0.8254,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-01",
+          "sefaria_ref": "Psalms 48:5",
+          "display_he": "תהלים מ״ח:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-02",
+          "sefaria_ref": "Genesis 44:18",
+          "display_he": "בראשית מ״ד:י״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayigash-5680-03-s01-03",
+          "sefaria_ref": "Job 41:8",
+          "display_he": "איוב מ״א:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+      "angle_id": "ang-7bee3db7",
+      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
+          "display_he": "בעל הטורים על בראשית מ״ד:י״ח:א׳",
+          "sefaria_url": "https://www.sefaria.org/Ba%27al_HaTurim_on_Genesis_44.18.1",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "עימות יהודה ויוסף כשני מלכים",
+          "one_line_note_he": "בעל הטורים מפרש על פי המדרש בבראשית רבה צג ב שיהודה השוה עצמו ליוסף כמלך אל מלך.",
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):"
+        },
+        {
+          "sefaria_ref": "Ketem Paz on Zohar 409:5",
+          "display_he": "כתם פז על ספר הזהר ת״ט:ה׳",
+          "sefaria_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_409.5",
+          "relationship_tier": "parallel_drasha",
+          "angle_label_he": "חיבור שני המלכים יהודה ויוסף",
+          "one_line_note_he": "הכתם פז מבאר על פי המדרש והזוהר את פגישת שני המלכים יהודה ויוסף והתקשרות שתי המידות זו בזו.",
+          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור עברו מלשון עברה",
+          "one_line_note_he": "המפרש מוסיף נימוק מדוע המדרש דורש עברו מלשון כעס ולא מלשון מעבר מאחר שמלכים נועדים עומדים במקומם",
+          "excerpt_he": "זה נתמלא עברה ופי' עברו מל' עברה לא לשון העברה כי המלכים הנועדים אין דרכם לעבור אלא לעמוד במקום אחד:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומוכיח את לשון הדרשה בראש המדרש"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          3,
+          102
+        ],
+        [
+          386,
+          567
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5680-03-s01-540",
@@ -675,6 +675,68 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-mem-vayigash-5680-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 540,
+        "char_end": 564,
+        "exact_text": "ולא תוסף קום בתולת ישראל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עמוס ה׳:ב׳",
+      "sefaria_ref": "Amos 5:2",
+      "sefaria_url": "https://www.sefaria.org/Amos_5.2",
+      "canonical_excerpt_he": "נָֽפְלָה֙ לֹא־תוֹסִ֣יף ק֔וּם בְּתוּלַ֖ת יִשְׂרָאֵ֑ל נִטְּשָׁ֥ה עַל־אַדְמָתָ֖הּ אֵ֥ין מְקִימָֽהּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5680-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8271,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8594,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-03-s01-541",
+          "sefaria_ref": "Zohar, Pekudei 40:23",
+          "display_he": "זוהר הקדוש, פקודי מ׳:כ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-88751905",
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-vayigash-5680-03-s01-541",
       "seg_index": 1,
       "source_anchor": {
@@ -703,12 +765,12 @@
         "audit_id": "aud-cit-cue-vayigash-5680-03-s01-541",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7568,
+          "composite_score": 0.7569,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5785,
-            "relevance": 0.8017,
+            "relevance": 0.7779,
             "topic_alignment": 0.6912,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -755,68 +817,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5680-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 544,
-        "char_end": 564,
-        "exact_text": "תוסף קום בתולת ישראל"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "עמוס ה׳:ב׳",
-      "sefaria_ref": "Amos 5:2",
-      "sefaria_url": "https://www.sefaria.org/Amos_5.2",
-      "canonical_excerpt_he": "נָֽפְלָה֙ לֹא־תוֹסִ֣יף ק֔וּם בְּתוּלַ֖ת יִשְׂרָאֵ֑ל נִטְּשָׁ֥ה עַל־אַדְמָתָ֖הּ אֵ֥ין מְקִימָֽהּ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5680-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5680-03-s01-541",
-          "sefaria_ref": "Zohar, Pekudei 40:23",
-          "display_he": "זוהר הקדוש, פקודי מ׳:כ״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-a53b4f21",
-      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayigash-5680-03-04",
       "seg_index": 2,
       "source_anchor": {
@@ -844,12 +844,12 @@
         "audit_id": "aud-cit-vayigash-5680-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7756,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9393,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -857,10 +857,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -896,13 +894,13 @@
         "char_end": 366,
         "exact_text": "לקמן מים עמוקים עצה בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה"
       },
-      "category": "tanach",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "משלי כ׳:ה׳",
-      "sefaria_ref": "Proverbs 20:5",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_20.5",
-      "canonical_excerpt_he": "מַ֣יִם עֲ֭מֻקִּים עֵצָ֣ה בְלֶב־אִ֑ישׁ וְאִ֖ישׁ תְּבוּנָ֣ה יִדְלֶֽנָּה׃",
+      "display_ref_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
+      "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_150.2",
+      "canonical_excerpt_he": "...(איוב מא, ח) \"אֶחָד בְּאֶחָד יִגַּשׁוּ\", זֶה יְהוּדָה וְיוֹסֵף \"וְרוּחַ לֹא יָבֹא בֵינֵיהֶם\", אֵלּוּ הַשְּׁבָטִים, אָמְרוּ, הַמְּלָכִים וְגוֹ'. (משלי כה, יא) \"תַּפּוּחֵי זָהָב בְּמַשְׂכִּיּוֹת כָּסֶף\", תִּרְגֵּם עֲקִילָס הַגֵּר חִזּוּרִין [דִּדְהַב] בְּגוֹ דִּסְקְרִין [דִּכְסַף] (שם) \"דָּבָר דָּבֻר עַל אָפְנָיו\" מָה הָאוֹפַן מַרְאֶה פָּנִים בְּכָל צַד כָּךְ הָיוּ דְּבָרָיו שֶׁל יְהוּדָה נִרְאִין לְכָל צַד בְּשָׁעָה שֶׁדִּבֵּר עִם יוֹסֵף. וַיִּגַּשׁ אֵלָיו יְהוּדָה. \"מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ וְאִישׁ (תבונות) [תְּבוּנָה] יִדְלֶנָּה\", מָשָׁל לְבוֹר...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -917,13 +915,13 @@
         "audit_id": "aud-cit-cue-vayigash-5680-03-s02-542",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.618,
+          "composite_score": 0.6439,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6783,
+            "lexical_fidelity": 0.8693,
             "relevance": 0.9,
-            "topic_alignment": 0.7691,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
@@ -936,11 +934,11 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-c149e00c",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_150.2",
+      "angle_id": "ang-6adf3599",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
@@ -952,9 +950,15 @@
           "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
       ],
-      "source_url": "https://www.sefaria.org/Proverbs_20.5",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
-      "apparatus_tier": "remez"
+      "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_150.2",
+      "angle_label_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          473,
+          548
+        ]
+      ]
     }
   ],
   "parallels": [
