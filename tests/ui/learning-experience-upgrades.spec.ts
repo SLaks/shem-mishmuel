@@ -288,8 +288,8 @@ test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {
     const bridgeBox = page.locator(".bridge-hops-flow").first();
     await expect(bridgeBox).toBeVisible();
     expect(await bridgeBox.innerText()).not.toContain("_");
-    // Clicking a non-maamar bridge hop opens a real popup
-    const bridgeHopBtn = bridgeBox.locator("button").first();
+    // Clicking a non-maamar bridge hop across the rendered k=3 routes opens a real popup
+    const bridgeHopBtn = page.locator(".bridge-hops-flow button").first();
     await expect(bridgeHopBtn).toBeVisible();
     await bridgeHopBtn.click();
     await expect(

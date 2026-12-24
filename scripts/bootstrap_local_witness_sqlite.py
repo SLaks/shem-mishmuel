@@ -270,8 +270,17 @@ def seed_sqlite_from_tracked_witnesses(
         eff_disp = disp_he.strip() or sref_c
         if is_ext:
             prev = ext_rows.get(sref_c)
-            if prev is None or len(ex_c) > len(prev[7]):
-                wid = w_ent.work_id if w_ent is not None else (provider or "otzaria")
+            wid = w_ent.work_id if w_ent is not None else (provider or "otzaria")
+            if prev is None:
+                merged_ex, merged_cons = ex_c, cons
+            elif cons in prev[8]:
+                merged_ex, merged_cons = prev[7], prev[8]
+            elif prev[8] in cons:
+                merged_ex, merged_cons = ex_c, cons
+            else:
+                merged_ex = f"{prev[7]} ... {ex_c}"
+                merged_cons = f"{prev[8]} {cons}"
+            if prev is None or merged_ex != prev[7]:
                 ext_rows[sref_c] = (
                     sref_c,
                     provider or "otzaria",
@@ -280,29 +289,38 @@ def seed_sqlite_from_tracked_witnesses(
                     author_he,
                     cat,
                     stream,
-                    ex_c,
-                    cons,
+                    merged_ex,
+                    merged_cons,
                     eff_disp,
-                    url,
-                    wc,
+                    url or (prev[10] if prev else ""),
+                    len(merged_cons.split()),
                     tier,
                     era_yr,
                 )
         else:
             prev_s = seg_rows.get(sref_c)
             eff_url = url or f"https://www.sefaria.org/{sref_c.replace(' ', '_').replace(':', '.')}"
-            if prev_s is None or len(ex_c) > len(prev_s[5]):
+            if prev_s is None:
+                merged_s_ex, merged_s_cons = ex_c, cons
+            elif cons in prev_s[6]:
+                merged_s_ex, merged_s_cons = prev_s[5], prev_s[6]
+            elif prev_s[6] in cons:
+                merged_s_ex, merged_s_cons = ex_c, cons
+            else:
+                merged_s_ex = f"{prev_s[5]} ... {ex_c}"
+                merged_s_cons = f"{prev_s[6]} {cons}"
+            if prev_s is None or merged_s_ex != prev_s[5]:
                 seg_rows[sref_c] = (
                     sref_c,
                     work_he,
                     author_he,
                     cat,
                     stream,
-                    ex_c,
-                    cons,
+                    merged_s_ex,
+                    merged_s_cons,
                     eff_disp,
                     eff_url,
-                    wc,
+                    len(merged_s_cons.split()),
                     tier,
                     era_yr,
                 )
@@ -429,9 +447,22 @@ def seed_sqlite_from_tracked_witnesses(
         cur = conn.cursor()
         cur.executemany(
             """
-            INSERT OR REPLACE INTO segments
+            INSERT INTO segments
             (sefaria_ref, book_he, author_he, category, intellectual_stream, he_text, he_consonants, he_ref, sefaria_url, word_count, chronology_tier, era_year)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(sefaria_ref) DO UPDATE SET
+                he_text = CASE
+                    WHEN instr(segments.he_consonants, excluded.he_consonants) > 0 THEN segments.he_text
+                    WHEN instr(excluded.he_consonants, segments.he_consonants) > 0 THEN excluded.he_text
+                    ELSE segments.he_text || ' ... ' || excluded.he_text
+                END,
+                he_consonants = CASE
+                    WHEN instr(segments.he_consonants, excluded.he_consonants) > 0 THEN segments.he_consonants
+                    WHEN instr(excluded.he_consonants, segments.he_consonants) > 0 THEN excluded.he_consonants
+                    ELSE segments.he_consonants || ' ' || excluded.he_consonants
+                END,
+                word_count = MAX(segments.word_count, excluded.word_count),
+                he_ref = COALESCE(NULLIF(segments.he_ref, ''), excluded.he_ref)
             """,
             sorted(seg_rows.values()),
         )

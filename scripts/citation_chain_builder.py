@@ -4617,10 +4617,11 @@ def repair_postpositive_misattached_citations(
                     continue
                 htxt_words = set(norm_search_text(czm.expand_aramaic_abbrs(str(htxt)), expand_abbr=True).split())
                 t_set = {skeleton_vav_yod(core_hebrew_stem(w, fold_finals=True)) for w in htxt_words if len(w) >= 2}
+                ab_s, yz_s, yk_s = patriarch_stems["אברהם"], patriarch_stems["יצחק"], patriarch_stems["יעקב"]
                 if ("אבות" in htxt_words or "האבות" in htxt_words) and (
-                    {"אברהמ", "יצחק"} <= q_set or {"אברהמ", "יעקב"} <= q_set
+                    {ab_s, yz_s} <= q_set or {ab_s, yk_s} <= q_set or {yz_s, yk_s} <= q_set
                 ):
-                    t_set.update(q_set & {"אברהמ", "יצחק", "יעקב"})
+                    t_set.update(q_set & {ab_s, yz_s, yk_s})
                 shared = q_set & t_set
                 pred_shared = pred_q & t_set
                 if pred_q and not pred_shared:
@@ -4633,14 +4634,14 @@ def repair_postpositive_misattached_citations(
                 )
                 weighted_num = sum(0.35 if st in ubiquitous_names else 1.0 for st in shared)
                 weighted_den = max(0.5, sum(0.35 if st in ubiquitous_names else 1.0 for st in q_set))
-                lex_ov = min(
-                    1.0,
+                raw_ov = (
                     max(czm.asymmetric_word_overlap(new_exact, str(htxt)), weighted_num / weighted_den)
-                    + exact_pred_bonus,
+                    + exact_pred_bonus
                 )
+                lex_ov = min(1.0, raw_ov)
                 if (len(pred_shared) >= 1 and lex_ov >= 0.55) or (len(shared) >= 2 and lex_ov >= 0.52):
                     cand_t = (
-                        lex_ov,
+                        round(raw_ov, 4),
                         len(pred_shared) * 10 + len(shared),
                         str(sr),
                         str(surl),

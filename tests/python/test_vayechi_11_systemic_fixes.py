@@ -128,6 +128,18 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
             con.execute(
                 "INSERT INTO segments (sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, word_count) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (
+                    "Ramban on Genesis 31:42:1",
+                    "https://www.sefaria.org/Ramban_on_Genesis.31.42.1",
+                    "rishonim",
+                    "אני ה' אלהי אברהם אביך ואלהי יצחק ואת דוד מלכם",
+                    "אני ה' אלהי אברהם אביך ואלהי יצחק ואת דוד מלכם",
+                    'רמב"ן על בראשית ל״א:מ״ב:א׳',
+                    10,
+                ),
+            )
+            con.execute(
+                "INSERT INTO segments (sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, word_count) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (
                     "Ramban on Genesis 25:34:1",
                     "https://www.sefaria.org/Ramban_on_Genesis.25.34.1",
                     "rishonim",
@@ -329,6 +341,60 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
             rec_n = mine_and_record_note88_pattern_feedback([sample_doc], store, run_id="unit_note88")
             self.assertEqual(rec_n, 7)
             self.assertEqual(mine_and_record_note88_pattern_feedback([sample_doc], store, run_id="unit_note88"), 0)
+
+    def test_seed_sqlite_merges_distinct_witness_windows_for_same_ref(self) -> None:
+        import json
+        import tempfile
+        import bootstrap_local_witness_sqlite as blws
+
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            sdir = base / "maamarim" / "vayeshev"
+            sdir.mkdir(parents=True)
+            db_p = base / "sefaria.sqlite"
+            for idx, ex in enumerate(
+                [
+                    "למלכות בלשצר המלך רב הונא אמר שלא יאמרו דברי פיוטין הם",
+                    "נמי מתבעי מימר ויוסף הורד מצרימה וכתיב וירד יהודה מאת אחיו אמר בואו ונפזר עצמנו",
+                ],
+                1,
+            ):
+                (sdir / f"vayeshev-567{idx}-01.json").write_text(
+                    json.dumps(
+                        {
+                            "maamar_id": f"vayeshev-567{idx}-01",
+                            "section_id": "vayeshev",
+                            "segments": [{"seg_index": 1, "source_raw": ex}],
+                            "citations": [
+                                {
+                                    "citation_id": f"c{idx}",
+                                    "seg_index": 1,
+                                    "category": "midrash_aggadah",
+                                    "sefaria_ref": "Bereshit Rabbah 85:2",
+                                    "display_ref_he": "בראשית רבה פ״ה:ב׳",
+                                    "canonical_excerpt_he": ex,
+                                    "source_provider": "sefaria",
+                                    "source_text_available": True,
+                                    "source_anchor": {"char_start": 0, "char_end": 10, "exact_text": ex[:10]},
+                                }
+                            ],
+                        },
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+            blws.seed_sqlite_from_tracked_witnesses(
+                sqlite_path=db_p,
+                shards_dir=base / "maamarim",
+                quote_memory_path=base / "none.json",
+                report_path=base / "rep.json",
+                dry_run=False,
+            )
+            with open_readonly_or_empty_sqlite(db_p) as con:
+                row = con.execute("SELECT he_text FROM segments WHERE sefaria_ref='Bereshit Rabbah 85:2'").fetchone()
+                self.assertIsNotNone(row)
+                self.assertIn("בלשצר המלך", row[0])
+                self.assertIn("בואו ונפזר עצמנו", row[0])
 
 
 if __name__ == "__main__":
