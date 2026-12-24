@@ -11,8 +11,8 @@ Executes the full deterministic WP1–WP6 enrichment across all assembled corpus
      `contextual_rt_expansions`, `boundary_pmi_delimiters`, `calibrated_scorer_weights`,
      `crf_boundary_cues`, `halachic_operators`, `dialectical_dyad_counts`) persisted via
      `AdaptiveLearningStore.locked_update`.
-  4. Per-shard Two-Tier `Makor`/`Remez` classification + affine-gap Smith-Waterman inline
-     authorial gloss slicing (`shard_finalizer.assign_two_tier_makor_remez` + editorial/highlight
+  4. Per-shard status-lattice downgrade enforcement + Two-Tier `Makor`/`Remez` classification +
+     affine-gap Smith-Waterman inline authorial gloss slicing (`shard_finalizer` + editorial/highlight
      re-sync) and Teacher-Student Structural CRF Three-Span `blueprint_moves`
      (`structural_crf.annotate_shard_blueprint_moves`) + collapsed-role distribution watchdog.
   5. Cross-section Holiday Generalization, Contrastive-Twin Veto (`contrasts_with`), and
@@ -21,7 +21,8 @@ Executes the full deterministic WP1–WP6 enrichment across all assembled corpus
   6. Atomic `rebuild_and_commit_corpus_indexes` rebuilding all global/sharded indexes,
      `graph.json` (`parashah_pmi_surprise` + `longitudinal_chains`), `graph_topology.json`
      (33 edge kinds + Serrano multiscale disparity backbone), `corpus_quote_memory.json`
-     (consonantal skeleton skip-grams), and `manifest.json`.
+     (consonantal skeleton skip-grams), `manifest.json`, and downward-ratcheted
+     `local_db/status_lattice_baseline.json`.
 """
 
 from __future__ import annotations
@@ -45,7 +46,7 @@ import shard_finalizer as sf
 from smlib.adaptive_learning import AdaptiveLearningStore
 from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
-from smlib.citation_scorer import DIMENSIONS
+from smlib.citation_scorer import DIMENSIONS, check_status_lattice
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_diacritics, strip_edge_punct
@@ -56,7 +57,7 @@ from smlib.hybrid_witness import (
     learn_witness_ocr_confusions,
     mine_boundary_pmi_delimiters,
 )
-from smlib.io import ensure_utf8_stdio, fast_loads
+from smlib.io import atomic_write_json, ensure_utf8_stdio, fast_loads
 from smlib.paths import DATA_DIR, LOCAL_DB_DIR, MAAMARIM_DIR, PIPELINE_LEARNING_PATH, SEFARIA_SQLITE_PATH
 from smlib.structural_crf import (
     annotate_shard_blueprint_moves,
@@ -86,6 +87,55 @@ _MOED_SECTIONS: frozenset[str] = frozenset(
         "shemini-atzeret",
     }
 )
+
+
+def _ratchet_status_lattice_baseline(
+    *,
+    baseline_path: Path,
+    shard_docs: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, dict[str, Any]],
+) -> int | None:
+    """Monotonically ratchet `status_lattice_baseline.json` downward when legacy warnings decrease."""
+    if not baseline_path.is_file():
+        return None
+    lat_doc = fast_loads(baseline_path.read_bytes())
+    if not isinstance(lat_doc, dict) or not isinstance(lat_doc.get("entries"), dict):
+        return None
+    prev_entries: dict[str, set[str]] = {
+        str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
+    }
+    prev_max = int(lat_doc.get("max_total_warnings", sum(len(v) for v in prev_entries.values())))
+    remaining_entries: dict[str, list[str]] = {}
+    remaining_total = 0
+    for mid, doc in sorted(shard_docs.items()):
+        for cit in doc.get("citations") or []:
+            if not isinstance(cit, dict):
+                continue
+            cid = str(cit.get("citation_id") or "")
+            issues = check_status_lattice(cit, audits_by_id)
+            if issues:
+                key = f"{mid}::{cid}"
+                allowed = prev_entries.get(key)
+                if allowed is None or not set(issues).issubset(allowed):
+                    # Never silently widen the baseline with unapproved warnings
+                    return None
+                remaining_entries[key] = sorted(issues)
+                remaining_total += len(issues)
+    if remaining_total < prev_max or len(remaining_entries) < len(prev_entries):
+        updated_doc: dict[str, Any] = {
+            "schema_version": str(lat_doc.get("schema_version") or "1.0.0"),
+            "description": str(
+                lat_doc.get("description")
+                or (
+                    "Frozen status-lattice warning ratchet baseline. Zero net-new citation status-lattice "
+                    "warnings may be introduced; existing warnings may only decrease as legacy citations are tightened."
+                )
+            ),
+            "max_total_warnings": remaining_total,
+            "entries": remaining_entries,
+        }
+        atomic_write_json(baseline_path, updated_doc)
+    return remaining_total
 
 
 def run_wp6_backfill(
@@ -133,7 +183,14 @@ def run_wp6_backfill(
         f"Split-ledger migration reported drifts: cit={parity_rep.citation_span_drifts}, rt={parity_rep.rt_span_drifts}",
     )
 
-    # Load all shards into memory
+    # Load all shards and verification audits into memory
+    audits_doc: dict[str, Any] = load_audits_doc(d_dir / "audits")
+    if dry_run:
+        audits_doc = copy.deepcopy(audits_doc)
+    audits_by_id: dict[str, dict[str, Any]] = {
+        str(a["audit_id"]): a for a in (audits_doc.get("audits") or []) if isinstance(a, dict) and a.get("audit_id")
+    }
+
     shard_paths_by_id: dict[str, Path] = {}
     shard_docs: dict[str, dict[str, Any]] = {}
     for sp in sorted(shards_dir.rglob("*.json")):
@@ -142,6 +199,14 @@ def run_wp6_backfill(
             mid = str(loaded.get("maamar_id") or sp.stem)
             shard_paths_by_id[mid] = sp
             shard_docs[mid] = copy.deepcopy(loaded) if dry_run else loaded
+
+    # Enforce status-lattice downgrades upfront so calibrated learners see post-lattice statuses
+    status_lattice_downgraded_shards = 0
+    for _mid, doc in sorted(shard_docs.items()):
+        if sf.enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id):
+            status_lattice_downgraded_shards += 1
+            sync_shard_editorial(doc, create_if_missing=False)
+            ch.annotate_shard_citations(doc)
 
     # 3. Extract aligned corpus inputs for all empirical text, CRF, operator, dyad & scorer learners
     typo_pairs: list[tuple[str, str, str]] = []
@@ -353,11 +418,9 @@ def run_wp6_backfill(
     toc_path = d_dir / "toc.json"
     themes_doc: dict[str, Any] = fast_loads(themes_path.read_bytes())
     toc_doc: dict[str, Any] = fast_loads(toc_path.read_bytes())
-    audits_doc: dict[str, Any] = load_audits_doc(d_dir / "audits")
     if dry_run:
         themes_doc = copy.deepcopy(themes_doc)
         toc_doc = copy.deepcopy(toc_doc)
-        audits_doc = copy.deepcopy(audits_doc)
 
     slug_map = generalize_and_reslug_themes_corpus(
         themes_doc,
@@ -388,6 +451,7 @@ def run_wp6_backfill(
     summary: dict[str, Any] = {
         "dry_run": dry_run,
         "shards_processed": len(shard_docs),
+        "status_lattice_downgraded_shards": status_lattice_downgraded_shards,
         "makor_citations": makor_count,
         "remez_citations": remez_count,
         "split_inline_gloss_citations": split_gloss_citations,
@@ -421,6 +485,13 @@ def run_wp6_backfill(
         local_db_dir=ldb_dir,
         stage="wp6_corpus_backfill",
     )
+    ratcheted_lat = _ratchet_status_lattice_baseline(
+        baseline_path=ldb_dir / "status_lattice_baseline.json",
+        shard_docs=shard_docs,
+        audits_by_id=audits_by_id,
+    )
+    if ratcheted_lat is not None:
+        summary["status_lattice_warnings_remaining"] = ratcheted_lat
     blws.check_emergency_circuit_breaker(ldb_dir if ldb_dir.exists() else ROOT)
     summary["shards_committed"] = len(commit_res["shards_written"])
     summary["indexes_committed"] = len(commit_res["indexes_written"])
@@ -444,7 +515,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         f"WP6 Corpus Backfill Complete (dry_run={args.dry_run}):\n"
-        f"  Shards processed:          {rep['shards_processed']}\n"
+        f"  Shards processed:          {rep['shards_processed']} "
+        f"(status-lattice downgraded shards: {rep['status_lattice_downgraded_shards']})\n"
         f"  Two-Tier Makor / Remez:    {rep['makor_citations']} makor / {rep['remez_citations']} remez "
         f"(split glosses: {rep['split_inline_gloss_citations']})\n"
         f"  Blueprint sub-moves:       {rep['blueprint_moves_total']}\n"

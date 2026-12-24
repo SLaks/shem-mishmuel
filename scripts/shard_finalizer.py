@@ -15,9 +15,9 @@ direction inside `smlib`.
 
 from __future__ import annotations
 
+from pathlib import Path
 import sqlite3
 import sys
-from pathlib import Path
 from typing import Any
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -27,13 +27,17 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb
 import citation_expounder_pipeline as cep
 import citation_highlighter as ch
-import source_license_resolver as slr
-from smlib.citation_scorer import SCORER_VERSION, CitationCorpusContext, score_maamar_citations
+from smlib.citation_scorer import (
+    SCORER_VERSION,
+    CitationCorpusContext,
+    check_status_lattice,
+    score_maamar_citations,
+)
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_raw_chunk_suffix
 from smlib.hybrid_witness import slice_quote_affine_smith_waterman
 from smlib.structural_crf import annotate_shard_blueprint_moves
-
+import source_license_resolver as slr
 
 _SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
     {
@@ -44,8 +48,12 @@ _SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
 )
 
 
-def enforce_severe_escalate_downgrades(doc: dict[str, Any]) -> bool:
-    """Downgrade deterministic `verified_exact` citations that hit severe `escalate` mismatch flags."""
+def enforce_severe_escalate_downgrades(
+    doc: dict[str, Any],
+    *,
+    audits_by_id: dict[str, dict[str, Any]],
+) -> bool:
+    """Downgrade deterministic `verified_exact` citations that hit severe escalate or status-lattice flags."""
     changed = False
     raw_cits = doc.get("citations")
     cits_list = raw_cits if isinstance(raw_cits, list) else []
@@ -56,14 +64,16 @@ def enforce_severe_escalate_downgrades(doc: dict[str, Any]) -> bool:
         if ver.get("status") != "verified_exact" or ver.get("method") == "blind_llm_two_stage":
             continue
         acc = ver.get("accuracy_scores") or {}
-        if acc.get("triage_tier") != "escalate":
-            continue
-        flags = set(acc.get("action_flags") or ())
-        if flags & _SEVERE_DOWNGRADE_FLAGS or (
-            "LITURGY_VARIANT_CONFLICT" in flags and float(acc.get("rare_idf_recall") or 0.0) < 0.50
-        ):
+        flags = {str(f) for f in (acc.get("action_flags") or ())}
+        escalate_severe = acc.get("triage_tier") == "escalate" and (
+            bool(flags & _SEVERE_DOWNGRADE_FLAGS)
+            or ("LITURGY_VARIANT_CONFLICT" in flags and float(acc.get("rare_idf_recall") or 0.0) < 0.50)
+        )
+        lattice_severe = bool(check_status_lattice(cit, audits_by_id))
+        if escalate_severe or lattice_severe:
             ver["status"] = "verified_paraphrase"
-            cit["citation_mode"] = "paraphrase"
+            if cit.get("citation_mode") != "implicit_allusion":
+                cit["citation_mode"] = "paraphrase"
             dk = cit.get("diyuk_check")
             if isinstance(dk, dict):
                 dk.pop("girsa_variant_note_he", None)
@@ -121,8 +131,10 @@ def assign_two_tier_makor_remez(doc: dict[str, object]) -> tuple[bool, bool]:
         if not isinstance(cit, dict):
             continue
         mode = str(cit.get("citation_mode") or "")
-        ver = cit.get("verification") or {}
+        ver = cit.get("verification") if isinstance(cit.get("verification"), dict) else {}
         v_status = str(ver.get("status") or "")
+        acc = ver.get("accuracy_scores") if isinstance(ver.get("accuracy_scores"), dict) else {}
+        flags = {str(f) for f in ((acc.get("action_flags") if isinstance(acc, dict) else None) or ())}
         anc = cit.get("source_anchor") or {}
         ex_he = str(cit.get("canonical_excerpt_he") or "")
         seg_raw = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
@@ -130,10 +142,12 @@ def assign_two_tier_makor_remez(doc: dict[str, object]) -> tuple[bool, bool]:
         ce = int(anc.get("char_end") or 0)
         exact = str(anc.get("exact_text") or "")
 
-        # Route span-less semantic paraphrases / implicit_allusion without quote_spans to Remez drawer
+        # Route span-less / lexical-collapse semantic paraphrases and implicit_allusion to Remez drawer
         has_qspans = bool(cit.get("quote_spans"))
         if mode == "implicit_allusion" or (
-            mode == "paraphrase" and not has_qspans and v_status == "verified_paraphrase"
+            mode == "paraphrase"
+            and v_status == "verified_paraphrase"
+            and (not has_qspans or "LEXICAL_COLLAPSE" in flags)
         ):
             target_tier = "remez"
         else:
@@ -231,7 +245,7 @@ def finalize_shard(
     ):
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
         did_score = True
-    if has_cits and enforce_severe_escalate_downgrades(doc):
+    if has_cits and enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id):
         ch_down = True
     if did_score or ch_down:
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):

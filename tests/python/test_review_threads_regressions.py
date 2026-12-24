@@ -8,6 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+from typing import Any
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -205,9 +206,81 @@ class TestReviewThreadsRegressions(unittest.TestCase):
         }
         self.assertTrue(sf.reconcile_girsa_notes_with_typos(doc))
         self.assertIn("טעות דפוס", doc["citations"][0]["diyuk_check"]["girsa_variant_note_he"])
-        self.assertTrue(sf.enforce_severe_escalate_downgrades(doc))
+        self.assertTrue(sf.enforce_severe_escalate_downgrades(doc, audits_by_id={}))
         self.assertEqual(doc["citations"][0]["verification"]["status"], "verified_paraphrase")
         self.assertNotIn("girsa_variant_note_he", doc["citations"][0]["diyuk_check"])
+
+    def test_status_lattice_downgrade_respects_reverified_audits_and_lexical_collapse_tier(self) -> None:
+        doc: dict[str, Any] = {
+            "maamar_id": "test-5672-01",
+            "segments": [{"seg_index": 1, "source_raw": "אור הגנוז לצדיקים לעתיד לבוא"}],
+            "citations": [
+                {
+                    "citation_id": "cit-stock",
+                    "seg_index": 1,
+                    "citation_mode": "implicit_allusion",
+                    "source_anchor": {"char_start": 0, "char_end": 9, "exact_text": "אור הגנוז"},
+                    "verification": {
+                        "status": "verified_exact",
+                        "audit_id": "aud-stock",
+                        "method": "deterministic_ngram",
+                        "accuracy_scores": {
+                            "triage_tier": "review",
+                            "action_flags": ["HIGH_DISPERSION_STOCK_IDIOM"],
+                        },
+                    },
+                },
+                {
+                    "citation_id": "cit-collapse",
+                    "seg_index": 1,
+                    "citation_mode": "direct_quote",
+                    "source_anchor": {"char_start": 10, "char_end": 28, "exact_text": "לצדיקים לעתיד לבוא"},
+                    "quote_spans": [[0, 7]],
+                    "verification": {
+                        "status": "verified_exact",
+                        "audit_id": "aud-collapse",
+                        "method": "deterministic_fts",
+                        "accuracy_scores": {
+                            "triage_tier": "review",
+                            "action_flags": ["LEXICAL_COLLAPSE"],
+                        },
+                    },
+                },
+                {
+                    "citation_id": "cit-reverified",
+                    "seg_index": 1,
+                    "citation_mode": "direct_quote",
+                    "source_anchor": {"char_start": 0, "char_end": 9, "exact_text": "אור הגנוז"},
+                    "verification": {
+                        "status": "verified_exact",
+                        "audit_id": "aud-reverified",
+                        "method": "deterministic_fts",
+                        "accuracy_scores": {
+                            "triage_tier": "review",
+                            "action_flags": ["HIGH_DISPERSION_STOCK_IDIOM"],
+                        },
+                    },
+                },
+            ],
+        }
+        audits = {
+            "aud-reverified": {
+                "audit_id": "aud-reverified",
+                "verdict": "accepted_exact",
+                "blind_reverified_after_flags": True,
+            }
+        }
+        self.assertTrue(sf.enforce_severe_escalate_downgrades(doc, audits_by_id=audits))
+        cits_list: list[dict[str, Any]] = list(doc["citations"])
+        c_stock, c_collapse, c_rev = cits_list[0], cits_list[1], cits_list[2]
+        self.assertEqual(c_stock["verification"]["status"], "verified_paraphrase")
+        self.assertEqual(c_stock["citation_mode"], "implicit_allusion")
+        self.assertEqual(c_collapse["verification"]["status"], "verified_paraphrase")
+        self.assertEqual(c_collapse["citation_mode"], "paraphrase")
+        self.assertEqual(c_rev["verification"]["status"], "verified_exact")
+        sf.assign_two_tier_makor_remez(doc)
+        self.assertEqual(c_stock["apparatus_tier"], "remez")
+        self.assertEqual(c_collapse["apparatus_tier"], "remez")
 
     def test_phase2_canary_blind_ids_are_opaque(self) -> None:
         with tempfile.TemporaryDirectory() as td:
