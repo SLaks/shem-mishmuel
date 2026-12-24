@@ -12,7 +12,7 @@ Implements:
      & Soft Marginal CRF Topic Gating (`P(yesod | x)` / `P(tirutz | x)`).
   4. Coupled De-Anchored Theme Merging, Contrastive-Twin Veto (`contrasts_with` on
      `כבתה אין זקוק לה` vs. `כבתה זקוק לה`), High-Entropy Umbrella Diagnostics,
-     Holiday Generalization (`ExScopeShare` `0.25` promotion across `>= 2` non-home sections,
+     Holiday Generalization (`ExScopeShare` `0.25` promotion across cross-section pathways,
      `0.15` hysteresis demotion floor, `exemplars[]` + `search_aliases_he[]`), and
      Deterministic 3-Tier Semantic Slugger replacing all `auto-theme-*` IDs atomically.
 """
@@ -27,7 +27,7 @@ import re
 
 from .adaptive_learning import AdaptiveLearningStore
 from .catalog import NODE_CATALOG
-from .hebrew_norm import STOPWORDS_HE, fold_final_letters, norm_quotes, strip_proclitics
+from .hebrew_norm import STOPWORDS_HE, canonical_prefix_free_stem, fold_final_letters, norm_quotes
 from .hebrew_text import strip_diacritics, strip_edge_punct
 
 AUTO_THEME_SLUG_RE = re.compile(r"^(?:auto-)?theme-(?:top-)?\d+$")
@@ -88,12 +88,20 @@ _CONTRASTIVE_POLARITY_PAIRS: tuple[tuple[str, str], ...] = (
 
 # Holiday & Parashah Surface Framing Phrases stripped during universalization
 _HOLIDAY_FRAMING_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ('חנו כ"ה וקבלת', "קבלת"),
+    ('חנו כ"ה ו', ""),
+    ("בנרות חנוכה", "בעבודת הקודש"),
     ("בנר חנוכה", "בעבודת הקודש"),
+    ("ונר חנוכה", "והארת החוץ"),
+    (", נר חנוכה", ", הארת החוץ"),
     ("נר חנוכה:", ""),
     ("בחנוכה:", ""),
     ("לימי החנוכה", ""),
     ("של חנוכה", "של הארה פנימית"),
     ("בחנוכה", ""),
+    ("מול מלכות יוון", "מול חכמה חיצונית"),
+    ("חכמת יוון מול", "חכמה חיצונית מול"),
+    ("גזירות יוון", "גזירות החיצוניות"),
 )
 
 _SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
@@ -107,6 +115,11 @@ _SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
 
 # Tier-1 Semantic Concept Lexicon for 3-Tier Deterministic Slugger
 _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
+    ("קבלת עול מלכות שמים", "kabalat-ol-malchut-shamayim"),
+    ("עול מלכות שמים", "ol-malchut-shamayim"),
+    ("ברית הלשון וברית המעור", "brit-halashon-ubrit-hamaor"),
+    ("משיח בן יוסף ובן דוד", "mashiach-ben-yosef-uben-david"),
+    ("שבת זכור ושמור", "shabbat-zachor-veshamor"),
     ("כבתה אין זקוק לה", "kavah-ein-zakuk-lah"),
     ("כבתה זקוק לה", "kavah-zakuk-lah"),
     ("הדלקה עושה מצוה", "hadlakah-osah-mitzvah"),
@@ -114,33 +127,51 @@ _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
     ("טומאה דחויה בציבור", "tumah-dechuyah-betzibur"),
     ("טומאה הותרה בציבור", "tumah-hutarah-betzibur"),
     ("טומאה הותרה או דחויה", "tumah-hutarah-o-dechuyah"),
-    ("מוסיף והולך", "mosif-veholech"),
-    ("פוחת והולך", "pochet-veholech"),
     ("פתח ביתו מבחוץ", "petach-beito-mibachutz"),
     ("עד שתכלה רגל מן השוק", "ad-shetechaleh-regel"),
+    ("צדיק יסוד עולם", "tzadik-yesod-olam"),
+    ("למעלה מן הטבע", "lemalah-min-hateva"),
+    ("תורה שבעל פה", "torah-shebaal-peh"),
+    ("תורה שבכתב", "torah-shebichtav"),
+    ("מלכות בית דוד", "malchut-beit-david"),
+    ("אתערותא דלתתא", "itaruta-dletata"),
+    ("אתערותא דלעילא", "itaruta-dleila"),
+    ("פנימיות וחיצוניות", "pnimiyut-vechitzoniyut"),
+    ("ראש חודש טבת", "rosh-chodesh-tevet"),
+    ("ירחין דעשו", "yerachin-deesav"),
+    ("חכמת יוון", "chochmat-yavan"),
+    ("חכמה חיצונית", "chochmah-chitzonit"),
+    ("קדושת התורה", "kedushat-hatorah"),
+    ("קריאת שמע", "kriyat-shema"),
+    ("מאסר יוסף", "maasar-yosef"),
+    ("ברית הלשון", "brit-halashon"),
+    ("ברית המעור", "brit-hamaor"),
+    ("משיח בן יוסף", "mashiach-ben-yosef"),
+    ("משיח בן דוד", "mashiach-ben-david"),
+    ("בן דוד", "ben-david"),
+    ("זכור ושמור", "zachor-veshamor"),
+    ("אפרים ומנשה", "efrayim-umenasheh"),
+    ("יוסף ואחיו", "yosef-veechav"),
+    ("שמירת הברית", "shmirat-habrit"),
+    ("מוסיף והולך", "mosif-veholech"),
+    ("פוחת והולך", "pochet-veholech"),
     ("לפרסומי ניסא", "pirsumei-nisa"),
     ("פרסומי ניסא", "pirsumei-nisa"),
     ("הלל והודאה", "hallel-vehodaah"),
     ("אור הגנוז", "ohr-haganuz"),
-    ("תורה שבעל פה", "torah-shebaal-peh"),
-    ("תורה שבכתב", "torah-shebichtav"),
     ("פך השמן", "pach-hashemen"),
     ("כהן גדול", "kohen-gadol"),
     ("שמן זית", "shemen-zayit"),
     ("מנורת הזהב", "menorat-hazahav"),
-    ("התכללות", "hitkalelut"),
     ("אחדות ישראל", "achdut-yisrael"),
     ("אחדות השבטים", "achdut-hashvatim"),
     ("שבת קודש", "shabbat-kodesh"),
     ("הכנה לקדושה", "hachanah-lekedushah"),
     ("יראה ואהבה", "yirah-veahavah"),
     ("מוחין ומידות", "mochin-umidot"),
-    ("פנימיות וחיצוניות", "pnimiyut-vechitzoniyut"),
-    ("למעלה מן הטבע", "lemalah-min-hateva"),
     ("טבע ונס", "teva-venes"),
     ("מסירות נפש", "mesirut-nefesh"),
     ("תשובה מאהבה", "teshuvah-meahavah"),
-    ("מלכות בית דוד", "malchut-beit-david"),
     ("יוסף הצדיק", "yosef-hatzadik"),
     ("שמע ישראל", "shema-yisrael"),
     ("עבודת הלב", "avodat-halev"),
@@ -148,8 +179,14 @@ _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
     ("כח ופועל", "koach-vepoel"),
     ("חפצא וגברא", "cheftza-vegavra"),
     ("כלל ופרט", "klal-uprat"),
-    ("אתערותא דלתתא", "itaruta-dletata"),
-    ("אתערותא דלעילא", "itaruta-dleila"),
+    ("נר חנוכה", "ner-chanukah"),
+    ("נר שבת", "ner-shabbat"),
+    ("התכללות", "hitkalelut"),
+    ("מזוזה", "mezuzah"),
+    ("אפרים", "efrayim"),
+    ("מנשה", "menasheh"),
+    ("משיח", "mashiach"),
+    ("ברית", "brit"),
     ("קדושה", "kedushah"),
     ("טהרה", "taharah"),
     ("טומאה", "tumah"),
@@ -214,6 +251,21 @@ _HEB_CHAR_TRANSLIT: dict[str, str] = {
     "ש": "sh",
     "ת": "t",
 }
+
+_DEDUP_IGNORED_STEMS: frozenset[str] = frozenset(
+    {
+        "מול",
+        "ענין",
+        "בחינת",
+        "סוד",
+        "מהות",
+        "תיקון",
+        "קביעת",
+        "לדורות",
+        "ימים",
+        "טובים",
+    }
+)
 
 
 def compute_parashah_conditioned_witness_pmi(
@@ -373,11 +425,38 @@ def are_contrastive_twin_themes(title_a_he: str, title_b_he: str) -> bool:
     return False
 
 
-def _transliterate_hebrew_word(word_he: str) -> str:
+def _strip_surface_prefix_for_slug(word_he: str) -> str:
+    """Strip only conjunction/article surface prefixes (`וה`/`וב`/`ול`/`ומ` or `ו`/`ה`) without stripping root letters (`ב`/`מ`/`ש`)."""
     cons = re.sub(r"[^א-ת]", "", strip_diacritics(word_he or ""))
+    for pref2 in ("וה", "וב", "ול", "ומ", "מה", "בה", "לה", "שה"):
+        if cons.startswith(pref2) and len(cons) - len(pref2) >= 3:
+            return cons[len(pref2) :]
+    if cons.startswith(("ו", "ה")) and len(cons) - 1 >= 3:
+        return cons[1:]
+    return cons
+
+
+def _transliterate_hebrew_word(word_he: str) -> str:
+    cons = _strip_surface_prefix_for_slug(word_he)
     out = "".join(_HEB_CHAR_TRANSLIT.get(ch, "") for ch in cons)
     out = re.sub(r"(.)\1+", r"\1", out)
     return out.strip("-")
+
+
+def _extract_slug_words_ordered(text_he: str) -> list[str]:
+    """Extract root-preserving words for Tier-2/Tier-3 slug construction (no aggressive `ב`/`מ`/`ש` root stripping)."""
+    plain = norm_quotes(strip_diacritics(text_he or ""))
+    words: list[str] = []
+    seen: set[str] = set()
+    for raw_w in plain.split():
+        w = strip_edge_punct(raw_w)
+        if len(w) < 3 or w in STOPWORDS_HE or w in _DEDUP_IGNORED_STEMS:
+            continue
+        cleaned = _strip_surface_prefix_for_slug(w)
+        if len(cleaned) >= 3 and cleaned not in STOPWORDS_HE and cleaned not in seen:
+            seen.add(cleaned)
+            words.append(cleaned)
+    return words
 
 
 def _extract_concept_stems_ordered(text_he: str) -> list[str]:
@@ -386,10 +465,10 @@ def _extract_concept_stems_ordered(text_he: str) -> list[str]:
     seen: set[str] = set()
     for raw_w in plain.split():
         w = strip_edge_punct(raw_w)
-        if len(w) < 3 or w in STOPWORDS_HE:
+        if len(w) < 2 or w in STOPWORDS_HE or w in _DEDUP_IGNORED_STEMS:
             continue
-        st = fold_final_letters(strip_proclitics(w, max_strip=2, min_stem_len=3))
-        if len(st) >= 3 and st not in STOPWORDS_HE and st not in seen:
+        st = fold_final_letters(canonical_prefix_free_stem(w, min_core_len=2))
+        if len(st) >= 2 and st not in STOPWORDS_HE and st not in _DEDUP_IGNORED_STEMS and st not in seen:
             seen.add(st)
             stems.append(st)
     return stems
@@ -405,42 +484,55 @@ def generate_semantic_theme_slug(
     """Deterministic 3-Tier Semantic Slugger (`^[a-z0-9-]+$`, zero `auto-theme-*`, zero `-2` numeric suffixes).
 
     Tier 1: Curated Sochatchov Hebrew-concept-to-slug lexicon (`kavah-ein-zakuk-lah`, `ohr-haganuz`, etc.).
-    Tier 2: Academic Hebrew consonantal transliteration of top-IDF concept stems.
+    Tier 2: Root-preserving academic Hebrew consonantal transliteration of distinguishing title words.
     Tier 3: On collision, appends the highest-IDF distinguishing `Yesod` concept modifier slug.
     """
     plain_title = norm_quotes(strip_diacritics(title_he or ""))
     plain_syn = norm_quotes(strip_diacritics(synthesis_he or ""))
     idf_map = corpus_stem_idf or {}
 
-    matched_parts: list[str] = []
-    consumed_spans: list[tuple[int, int]] = []
+    matched_Hits: list[tuple[int, int, str]] = []
     for phrase_he, slug_part in sorted(_CONCEPT_SLUG_LEXICON, key=lambda kv: -len(kv[0])):
         pos = plain_title.find(phrase_he)
         if pos >= 0:
             end_p = pos + len(phrase_he)
-            if not any(max(pos, cs) < min(end_p, ce) for cs, ce in consumed_spans):
-                consumed_spans.append((pos, end_p))
-                if slug_part not in matched_parts:
-                    matched_parts.append(slug_part)
-        if len(matched_parts) >= 3:
+            # Enforce word-boundary alignment so short lexicon entries do not match mid-word
+            before_ok = pos == 0 or not ("א" <= plain_title[pos - 1] <= "ת")
+            after_ok = end_p == len(plain_title) or not ("א" <= plain_title[end_p] <= "ת")
+            if before_ok and after_ok and not any(max(pos, cs) < min(end_p, ce) for cs, ce, _ in matched_Hits):
+                matched_Hits.append((pos, end_p, slug_part))
+        if len(matched_Hits) >= 3:
             break
 
-    # Tier 2 fallback: transliterate top-IDF Hebrew concept stems from title_he + synthesis_he
-    title_stems = _extract_concept_stems_ordered(plain_title)
-    syn_stems = _extract_concept_stems_ordered(plain_syn)
+    # Preserve Hebrew reading order across matched concepts in the title
+    matched_Hits.sort(key=lambda item: item[0])
+    matched_parts: list[str] = []
+    for _, _, sp in matched_Hits:
+        if sp not in matched_parts:
+            matched_parts.append(sp)
+
+    title_words = _extract_slug_words_ordered(plain_title)
+    syn_words = _extract_slug_words_ordered(plain_syn)
     ranked_modifiers = sorted(
-        title_stems + [s for s in syn_stems if s not in title_stems],
-        key=lambda s: (-float(idf_map.get(s, len(s) * 0.5)), s),
+        title_words + [w for w in syn_words if w not in title_words],
+        key=lambda w: (-float(idf_map.get(fold_final_letters(w), len(w) * 0.5)), w),
     )
 
-    if not matched_parts:
-        for st in title_stems[:3]:
-            tr = _transliterate_hebrew_word(st)
-            if len(tr) >= 3 and tr not in matched_parts:
+    # Supplement single generic 1-word matches (e.g. `torah`, `shabbat`) with distinguishing title words
+    if not matched_parts or (len(matched_parts) == 1 and "-" not in matched_parts[0] and len(title_words) >= 2):
+        existing_tokens = {tok for part in matched_parts for tok in part.split("-")}
+        for w in title_words:
+            lex_slug = next((sl for ph, sl in _CONCEPT_SLUG_LEXICON if ph == w), "")
+            tr = lex_slug or _transliterate_hebrew_word(w)
+            if len(tr) >= 3 and tr not in matched_parts and tr not in existing_tokens:
                 matched_parts.append(tr)
+                existing_tokens.update(tr.split("-"))
+            if len(matched_parts) >= 3:
+                break
+
     if not matched_parts:
-        for st in ranked_modifiers[:3]:
-            tr = _transliterate_hebrew_word(st)
+        for w in ranked_modifiers[:3]:
+            tr = _transliterate_hebrew_word(w)
             if len(tr) >= 3 and tr not in matched_parts:
                 matched_parts.append(tr)
 
@@ -495,6 +587,122 @@ def compute_theme_ex_scope_share(
     return dom_sec, round(ex_count / total, 4), non_home_secs, dict(by_sec)
 
 
+def _as_list(val: object) -> list[object]:
+    return list(val) if isinstance(val, list) else []
+
+
+def _maamar_chronological_sort_key(mid: str) -> tuple[int, str]:
+    m = re.search(r"-(\d{4})-(\d+)$", mid)
+    if m:
+        return (int(m.group(1)) * 100 + int(m.group(2)), mid)
+    return (999999, mid)
+
+
+def _merge_duplicate_auto_themes(
+    raw_themes: list[object],
+) -> tuple[list[dict[str, object]], dict[str, str], set[str]]:
+    """Merge redundant `auto-theme-*` clusters whose title stems are subsumed (`>= 0.75`) by a richer canonical theme.
+
+    Respects `are_contrastive_twin_themes()` veto so opposite halachic polarities never merge.
+    Returns `(deduped_themes, merged_slug_map, dropped_audit_ids)`.
+    """
+    canonical_themes: list[dict[str, object]] = []
+    merged_map: dict[str, str] = {}
+    dropped_audits: set[str] = set()
+
+    # Pass 1: Seed with human-curated themes first, then process `auto-theme-*` entries in deterministic order
+    curated = [
+        t for t in raw_themes if isinstance(t, dict) and not AUTO_THEME_SLUG_RE.match(str(t.get("theme_id") or ""))
+    ]
+    autos = [t for t in raw_themes if isinstance(t, dict) and AUTO_THEME_SLUG_RE.match(str(t.get("theme_id") or ""))]
+    canonical_themes.extend(curated)
+
+    for cand in autos:
+        cand_id = str(cand.get("theme_id") or "")
+        cand_title = str(cand.get("title_he") or "").strip()
+        cand_stems = set(_extract_concept_stems_ordered(cand_title))
+        best_target: dict[str, object] | None = None
+        best_score = 0.0
+
+        if len(cand_stems) >= 2:
+            for target in canonical_themes:
+                tgt_title = str(target.get("title_he") or "").strip()
+                if are_contrastive_twin_themes(cand_title, tgt_title):
+                    continue
+                tgt_q = str(target.get("core_question_he") or "").strip()
+                tgt_stems = set(_extract_concept_stems_ordered(f"{tgt_title} {tgt_q}"))
+                if not tgt_stems:
+                    continue
+                containment = len(cand_stems & tgt_stems) / len(cand_stems)
+                if containment >= 0.75 and containment > best_score:
+                    best_score = containment
+                    best_target = target
+
+        if best_target is None:
+            canonical_themes.append(cand)
+            continue
+
+        tgt_id = str(best_target.get("theme_id") or "")
+        merged_map[cand_id] = tgt_id
+
+        # Record legacy IDs and search aliases on canonical target
+        legacy_ids = [str(x) for x in _as_list(best_target.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()]
+        for lid in [cand_id] + [
+            str(x) for x in _as_list(cand.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()
+        ]:
+            if lid not in legacy_ids:
+                legacy_ids.append(lid)
+        best_target["legacy_theme_ids"] = legacy_ids
+
+        aliases = [str(a) for a in _as_list(best_target.get("search_aliases_he")) if isinstance(a, str) and a.strip()]
+        if cand_title and cand_title != str(best_target.get("title_he") or "").strip() and cand_title not in aliases:
+            aliases.append(cand_title)
+        if aliases:
+            best_target["search_aliases_he"] = aliases
+
+        # Union related_topic_ids & shared_canonical_anchors
+        rel_topics = [str(x) for x in _as_list(best_target.get("related_topic_ids")) if isinstance(x, str)]
+        for rt in _as_list(cand.get("related_topic_ids")):
+            if isinstance(rt, str) and rt not in rel_topics:
+                rel_topics.append(rt)
+        best_target["related_topic_ids"] = rel_topics
+
+        anchors = [dict(a) for a in _as_list(best_target.get("shared_canonical_anchors")) if isinstance(a, Mapping)]
+        seen_srefs = {str(a.get("sefaria_ref") or "") for a in anchors}
+        for anc in _as_list(cand.get("shared_canonical_anchors")):
+            if isinstance(anc, Mapping):
+                sref = str(anc.get("sefaria_ref") or "")
+                if sref and sref not in seen_srefs:
+                    seen_srefs.add(sref)
+                    anchors.append(dict(anc))
+        best_target["shared_canonical_anchors"] = anchors
+
+        # Merge study_pathway chronologically without duplicate maamar_ids, renumbering step=1..N
+        pw_by_mid: dict[str, dict[str, object]] = {}
+        for stp in _as_list(best_target.get("study_pathway")):
+            if isinstance(stp, Mapping) and str(stp.get("maamar_id") or "").strip():
+                pw_by_mid[str(stp["maamar_id"])] = dict(stp)
+        for stp in _as_list(cand.get("study_pathway")):
+            if isinstance(stp, Mapping):
+                mid_s = str(stp.get("maamar_id") or "").strip()
+                if mid_s and mid_s not in pw_by_mid:
+                    pw_by_mid[mid_s] = dict(stp)
+        merged_pw = [pw_by_mid[m] for m in sorted(pw_by_mid, key=_maamar_chronological_sort_key)]
+        for idx, stp_d in enumerate(merged_pw, start=1):
+            stp_d["step"] = idx
+        best_target["study_pathway"] = merged_pw
+
+        ver_cand = cand.get("verification")
+        if isinstance(ver_cand, Mapping):
+            aid_drop = str(ver_cand.get("audit_id") or "").strip()
+            ver_tgt = best_target.get("verification")
+            aid_keep = str(ver_tgt.get("audit_id") or "").strip() if isinstance(ver_tgt, Mapping) else ""
+            if aid_drop and aid_drop != aid_keep:
+                dropped_audits.add(aid_drop)
+
+    return canonical_themes, merged_map, dropped_audits
+
+
 def generalize_and_reslug_themes_corpus(
     themes_doc: dict[str, object],
     shard_docs: dict[str, dict[str, object]],
@@ -504,13 +712,16 @@ def generalize_and_reslug_themes_corpus(
     promote_ex_scope_min: float = 0.25,
     demote_ex_scope_floor: float = 0.15,
 ) -> dict[str, str]:
-    """Generalize cross-section holiday themes, link contrastive twins, and replace all `auto-theme-*` slugs atomically.
+    """Deduplicate redundant auto-themes, generalize cross-section holiday themes, link contrastive twins, and replace all `auto-theme-*` slugs atomically.
 
-    Returns `{old_theme_id: new_semantic_theme_id}` mapping for all renamed slugs.
+    Returns `{old_theme_id: new_semantic_theme_id}` mapping for all renamed/merged slugs.
     """
-    raw_themes = themes_doc.get("themes")
-    if not isinstance(raw_themes, list):
+    raw_themes_obj = themes_doc.get("themes")
+    if not isinstance(raw_themes_obj, list):
         return {}
+
+    raw_themes, merged_pre_map, dropped_audit_ids = _merge_duplicate_auto_themes(raw_themes_obj)
+    themes_doc["themes"] = raw_themes
 
     sec_title_by_id = {meta[0]: meta[4] for meta in NODE_CATALOG.values()}
     maamar_sec_by_id: dict[str, str] = {}
@@ -529,15 +740,12 @@ def generalize_and_reslug_themes_corpus(
     # Preserve existing human-authored semantic slugs first
     used_slugs: set[str] = set()
     for th in raw_themes:
-        if isinstance(th, dict):
-            tid = str(th.get("theme_id") or "")
-            if tid and not AUTO_THEME_SLUG_RE.match(tid):
-                used_slugs.add(tid)
+        tid = str(th.get("theme_id") or "")
+        if tid and not AUTO_THEME_SLUG_RE.match(tid):
+            used_slugs.add(tid)
 
-    slug_map: dict[str, str] = {}
+    slug_map: dict[str, str] = dict(merged_pre_map)
     for th in raw_themes:
-        if not isinstance(th, dict):
-            continue
         old_tid = str(th.get("theme_id") or "")
         title_he = str(th.get("title_he") or "").strip()
         syn_he = str(th.get("executive_synthesis_he") or "").strip()
@@ -546,21 +754,22 @@ def generalize_and_reslug_themes_corpus(
 
         dom_sec, ex_share, non_home_secs, mids_by_sec = compute_theme_ex_scope_share(pathway, maamar_sec_by_id)
         was_generalized = bool(th.get("scope_generalized"))
-        should_generalize = (ex_share >= promote_ex_scope_min and non_home_secs >= 2) or (
+        has_holiday_cross_scope = "chanukah" in mids_by_sec and non_home_secs >= 1
+        should_generalize = (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope)) or (
             was_generalized and ex_share >= demote_ex_scope_floor
         )
 
         # Build exemplars[] and universalize holiday-specific framing when multi-scope threshold is met
         if should_generalize:
             aliases: list[str] = [
-                str(a) for a in (th.get("search_aliases_he") or []) if isinstance(a, str) and a.strip()
+                str(a) for a in _as_list(th.get("search_aliases_he")) if isinstance(a, str) and a.strip()
             ]
             new_title = title_he
             for old_phr, rep_phr in _HOLIDAY_FRAMING_REPLACEMENTS:
                 if old_phr in new_title:
                     if title_he not in aliases:
                         aliases.append(title_he)
-                    new_title = re.sub(r"\s+", " ", new_title.replace(old_phr, rep_phr)).strip(" :—–-")
+                    new_title = re.sub(r"\s+", " ", new_title.replace(old_phr, rep_phr)).strip(" :—–-,")
             for b_tok in _SECTION_BOUND_TOKENS.get("chanukah", ()):
                 if b_tok in new_title and len(new_title) > len(b_tok) + 8:
                     if title_he not in aliases:
@@ -576,6 +785,7 @@ def generalize_and_reslug_themes_corpus(
             if aliases:
                 th["search_aliases_he"] = list(dict.fromkeys(aliases))
             th["scope_generalized"] = True
+            th.pop("home_section_id", None)
             th["exemplars"] = [
                 {
                     "section_id": sec_k,
@@ -596,28 +806,32 @@ def generalize_and_reslug_themes_corpus(
                 corpus_stem_idf=corpus_idf,
             )
             slug_map[old_tid] = new_tid
-            legacy_list = [str(x) for x in (th.get("legacy_theme_ids") or []) if isinstance(x, str) and x.strip()]
+            for k_prev, v_prev in list(slug_map.items()):
+                if v_prev == old_tid:
+                    slug_map[k_prev] = new_tid
+            legacy_list = [str(x) for x in _as_list(th.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()]
             if old_tid not in legacy_list:
                 legacy_list.append(old_tid)
             th["theme_id"] = new_tid
             th["legacy_theme_ids"] = legacy_list
 
     # Populate symmetric `contrasts_with` links across contrastive halachic/conceptual twin themes
-    theme_dicts = [t for t in raw_themes if isinstance(t, dict)]
-    for i, th_a in enumerate(theme_dicts):
+    for i, th_a in enumerate(raw_themes):
         contrasts: list[str] = [
-            slug_map.get(str(x), str(x)) for x in (th_a.get("contrasts_with") or []) if isinstance(x, str) and x.strip()
+            slug_map.get(str(x), str(x))
+            for x in _as_list(th_a.get("contrasts_with"))
+            if isinstance(x, str) and x.strip()
         ]
         ta_orig = " ".join(
             [str(th_a.get("title_he") or "")]
-            + [str(x) for x in (th_a.get("search_aliases_he") or []) if isinstance(x, str)]
+            + [str(x) for x in _as_list(th_a.get("search_aliases_he")) if isinstance(x, str)]
         )
-        for j, th_b in enumerate(theme_dicts):
+        for j, th_b in enumerate(raw_themes):
             if i == j:
                 continue
             tb_orig = " ".join(
                 [str(th_b.get("title_he") or "")]
-                + [str(x) for x in (th_b.get("search_aliases_he") or []) if isinstance(x, str)]
+                + [str(x) for x in _as_list(th_b.get("search_aliases_he")) if isinstance(x, str)]
             )
             if are_contrastive_twin_themes(ta_orig, tb_orig):
                 bid = str(th_b.get("theme_id") or "")
@@ -626,18 +840,25 @@ def generalize_and_reslug_themes_corpus(
         if contrasts:
             th_a["contrasts_with"] = sorted(dict.fromkeys(contrasts))
 
-    if not slug_map:
+    if not slug_map and not dropped_audit_ids:
         return {}
 
-    # Atomically rewrite references across all maamar shards (`theme_memberships`), `toc.json` (`theme_ids`), and `audits/global.json`
+    # Atomically rewrite & deduplicate references across all maamar shards (`theme_memberships`), `toc.json` (`theme_ids`), and `audits/global.json`
     for sdoc in shard_docs.values():
         raw_tm = sdoc.get("theme_memberships")
         if isinstance(raw_tm, list):
+            dedup_tm: list[object] = []
+            seen_tids: set[str] = set()
             for tm in raw_tm:
                 if isinstance(tm, dict):
                     tid_cur = str(tm.get("theme_id") or "")
-                    if tid_cur in slug_map:
-                        tm["theme_id"] = slug_map[tid_cur]
+                    tid_mapped = slug_map.get(tid_cur, tid_cur)
+                    tm["theme_id"] = tid_mapped
+                    if tid_mapped in seen_tids:
+                        continue
+                    seen_tids.add(tid_mapped)
+                dedup_tm.append(tm)
+            sdoc["theme_memberships"] = dedup_tm
 
     if isinstance(toc_doc, dict):
         vols = toc_doc.get("volumes")
@@ -662,13 +883,17 @@ def generalize_and_reslug_themes_corpus(
                             continue
                         for entry in mms:
                             if isinstance(entry, dict) and isinstance(entry.get("theme_ids"), list):
-                                entry["theme_ids"] = [slug_map.get(str(tid), str(tid)) for tid in entry["theme_ids"]]
+                                mapped_ids = [slug_map.get(str(tid), str(tid)) for tid in entry["theme_ids"]]
+                                entry["theme_ids"] = list(dict.fromkeys(mapped_ids))
 
     if isinstance(global_audits_doc, dict):
         audits_list = global_audits_doc.get("audits")
         if isinstance(audits_list, list):
+            kept_audits: list[object] = []
             for aud in audits_list:
                 if isinstance(aud, dict):
+                    if str(aud.get("audit_id") or "") in dropped_audit_ids:
+                        continue
                     tgt_obj_id = str(aud.get("target_object_id") or "")
                     if tgt_obj_id in slug_map:
                         aud["target_object_id"] = slug_map[tgt_obj_id]
@@ -682,6 +907,8 @@ def generalize_and_reslug_themes_corpus(
                             old_ref_tid = sm_ref.removeprefix("Theme:")
                             if old_ref_tid in slug_map:
                                 b_in["shem_mishmuel_ref"] = f"Theme:{slug_map[old_ref_tid]}"
+                kept_audits.append(aud)
+            global_audits_doc["audits"] = kept_audits
 
     return slug_map
 

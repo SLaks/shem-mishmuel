@@ -2767,6 +2767,8 @@ def rebuild_and_commit_corpus_indexes(
     vs["citations_verified_deterministic"] = det_total
     vs["citations_verified_blind_agent"] = blind_total
     vs["citations_unconfirmed_marked"] = unconf_total
+    if eff_themes_doc is not None and isinstance(eff_themes_doc.get("themes"), list):
+        vs["themes_verified_blind_agent"] = len(eff_themes_doc["themes"])
     if local_db_indexed_segments is not None:
         vs["local_db_indexed_segments"] = int(local_db_indexed_segments)
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import tempfile
+from typing import Any
 import unittest
 
 from smlib.adaptive_learning import AdaptiveLearningStore
@@ -260,6 +261,138 @@ class TestWP4ThemesAndParallels(unittest.TestCase):
         )
         self.assertNotRegex(collided, r"-\d+$")
         self.assertTrue(collided.startswith("ohr-haganuz-"))
+
+    def test_coupled_duplicate_theme_deduplication_and_root_preserving_multiword_slugs(self) -> None:
+        used: set[str] = set()
+        self.assertEqual(
+            generate_semantic_theme_slug("ברית הלשון וברית המעור", "", used_slugs=used),
+            "brit-halashon-ubrit-hamaor",
+        )
+        self.assertEqual(
+            generate_semantic_theme_slug("משיח בן יוסף ובן דוד", "", used_slugs=used),
+            "mashiach-ben-yosef-uben-david",
+        )
+        self.assertEqual(
+            generate_semantic_theme_slug("אפרים ומנשה", "", used_slugs=used),
+            "efrayim-umenasheh",
+        )
+        self.assertEqual(
+            generate_semantic_theme_slug("שמירת הברית", "", used_slugs=used),
+            "shmirat-habrit",
+        )
+        self.assertEqual(
+            generate_semantic_theme_slug("שבת זכור ושמור", "", used_slugs=used),
+            "shabbat-zachor-veshamor",
+        )
+
+        # Coupled deduplication absorbs redundant `auto-theme-top-0099` ("הלל והודאה בחנוכה") into `kevaum-hallel-hodaah`
+        themes_doc: dict[str, object] = {
+            "schema_version": "1.0.0",
+            "themes": [
+                {
+                    "theme_id": "kevaum-hallel-hodaah",
+                    "title_he": "קבעום ועשאום ימים טובים בהלל ובהודאה: מהות קביעת חנוכה לדורות",
+                    "core_question_he": "מדוע נקבע חנוכה להלל ולהודאה?",
+                    "executive_synthesis_he": "הלל והודאה.",
+                    "related_topic_ids": ["top-0010"],
+                    "shared_canonical_anchors": [{"sefaria_ref": "Shabbat 21b:11", "display_ref_he": "שבת כ״א ע״ב"}],
+                    "study_pathway": [
+                        {
+                            "step": 1,
+                            "maamar_id": "chanukah-5677-02",
+                            "section_title_he": "חנוכה",
+                            "year_he": 'תרע"ז',
+                            "pathway_role": "foundational_yesod",
+                            "pathway_role_label_he": "יסוד",
+                            "distinctive_angle_he": "יסוד",
+                        }
+                    ],
+                    "verification": {"status": "verified", "coherence_score": 0.94, "audit_id": "aud-thm-004"},
+                },
+                {
+                    "theme_id": "auto-theme-top-0099",
+                    "title_he": "הלל והודאה בחנוכה",
+                    "core_question_he": "מה ענין הלל והודאה בחנוכה?",
+                    "executive_synthesis_he": "הלל והודאה.",
+                    "related_topic_ids": ["top-0099"],
+                    "shared_canonical_anchors": [{"sefaria_ref": "Shabbat 21b:11", "display_ref_he": "שבת כ״א ע״ב"}],
+                    "study_pathway": [
+                        {
+                            "step": 1,
+                            "maamar_id": "chanukah-5672-04",
+                            "section_title_he": "חנוכה",
+                            "year_he": 'תרע"ב',
+                            "pathway_role": "deepening_mechanism",
+                            "pathway_role_label_he": "העמקה",
+                            "distinctive_angle_he": "העמקה",
+                        }
+                    ],
+                    "verification": {"status": "verified", "coherence_score": 0.91, "audit_id": "aud-thm-012"},
+                },
+            ],
+        }
+        shards: dict[str, dict[str, object]] = {
+            "chanukah-5672-04": {
+                "section_id": "chanukah",
+                "mavo": {"summary_he": "הלל והודאה"},
+                "theme_memberships": [
+                    {"theme_id": "kevaum-hallel-hodaah", "centrality": "flagship", "distinctive_contribution_he": "א"},
+                    {"theme_id": "auto-theme-top-0099", "centrality": "core", "distinctive_contribution_he": "ב"},
+                ],
+            },
+            "chanukah-5677-02": {
+                "section_id": "chanukah",
+                "mavo": {"summary_he": "קבעום בהלל"},
+                "theme_memberships": [
+                    {"theme_id": "kevaum-hallel-hodaah", "centrality": "core", "distinctive_contribution_he": "ג"}
+                ],
+            },
+        }
+        toc_doc: dict[str, object] = {
+            "volumes": [
+                {
+                    "sections": [
+                        {
+                            "years": [
+                                {
+                                    "maamarim": [
+                                        {
+                                            "maamar_id": "chanukah-5672-04",
+                                            "theme_ids": ["kevaum-hallel-hodaah", "auto-theme-top-0099"],
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+        audits_doc: dict[str, object] = {
+            "audits": [
+                {"audit_id": "aud-thm-004", "target_object_id": "kevaum-hallel-hodaah"},
+                {"audit_id": "aud-thm-012", "target_object_id": "auto-theme-top-0099"},
+            ]
+        }
+        smap = generalize_and_reslug_themes_corpus(
+            themes_doc,
+            shards,
+            toc_doc=toc_doc,
+            global_audits_doc=audits_doc,
+        )
+        self.assertEqual(smap["auto-theme-top-0099"], "kevaum-hallel-hodaah")
+        merged_list: list[dict[str, Any]] = themes_doc["themes"]  # type: ignore[assignment]
+        self.assertEqual(len(merged_list), 1)
+        merged_th = merged_list[0]
+        self.assertIn("auto-theme-top-0099", merged_th["legacy_theme_ids"])
+        self.assertEqual([s["maamar_id"] for s in merged_th["study_pathway"]], ["chanukah-5672-04", "chanukah-5677-02"])
+        self.assertEqual([s["step"] for s in merged_th["study_pathway"]], [1, 2])
+        self.assertEqual(len(shards["chanukah-5672-04"]["theme_memberships"]), 1)  # type: ignore[arg-type]
+        self.assertEqual(
+            toc_doc["volumes"][0]["sections"][0]["years"][0]["maamarim"][0]["theme_ids"],  # type: ignore[index]
+            ["kevaum-hallel-hodaah"],
+        )
+        self.assertEqual([a["audit_id"] for a in audits_doc["audits"]], ["aud-thm-004"])  # type: ignore[union-attr]
 
     def test_generalized_themes_validate_against_schema_and_parallel_retriever_wires_operators(self) -> None:
         import parallel_retriever as pr
