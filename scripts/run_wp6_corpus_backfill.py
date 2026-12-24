@@ -114,6 +114,9 @@ def run_wp6_backfill(
         )
     else:
         blws.check_emergency_circuit_breaker(ldb_dir if ldb_dir.exists() else ROOT)
+        with blws.open_sqlite(sqlite_path, readonly=True) as _scon:
+            _seg_row = _scon.execute("SELECT COUNT(*) FROM segments").fetchone()
+            sqlite_rep = {"seeded_segments": int(_seg_row[0]) if _seg_row else 0}
 
     # 2. Split-ledger migration & pre/post span parity verification
     parity_rep = mll.migrate_split_ledger(
