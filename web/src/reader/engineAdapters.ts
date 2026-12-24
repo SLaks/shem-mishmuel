@@ -660,8 +660,14 @@ export function buildCompassQuadrants(
     return [...byLabel.values()].slice(0, 6);
   };
 
+  const orderedTopRoots = [...topRoots].sort((a, b) => {
+    const aHasSefaria = a.isUnavailable !== true && a.externalUrl?.startsWith("https://www.sefaria.org/") === true ? 1 : 0;
+    const bHasSefaria = b.isUnavailable !== true && b.externalUrl?.startsWith("https://www.sefaria.org/") === true ? 1 : 0;
+    return bHasSefaria - aHasSefaria;
+  });
+
   return {
-    topRoots: dedupeQuad(topRoots),
+    topRoots: dedupeQuad(orderedTopRoots),
     rightPredecessors: dedupeQuad(rightPredecessors),
     leftEvolutions: dedupeQuad(leftEvolutions),
     bottomConcepts: dedupeQuad(bottomConcepts),
