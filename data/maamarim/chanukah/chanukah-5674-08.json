@@ -403,6 +403,166 @@
           "phrase_he": "עלמא דשקרא",
           "gloss_he": "עולם השקר כינוי לעולם הזה שבו האמת מכוסה ומוסתרת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "פך השמן והקבלת מלכות יון בטומאה לעומת יעקב אבינו בקדושה",
+          "boundary_hash": "c03f31f83f4b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "role_marginals": {
+            "opening": 0.2983,
+            "kushya": 0.3355,
+            "mashal": 0.0796,
+            "yesod": 0.1898,
+            "tirutz": 0.0589,
+            "avodah": 0.038
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ניגוד מדת האמת של יעקב להונאת יון במשיכת החכמות החיצוניות",
+          "boundary_hash": "57ca225e0aaf",
+          "phrase_span": {
+            "word_range": [
+              44,
+              52
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              140
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0082,
+            "kushya": 0.3631,
+            "mashal": 0.1019,
+            "yesod": 0.4475,
+            "tirutz": 0.0575,
+            "avodah": 0.0218
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "גבורת עלמא דשקרא בטומאת השמנים וגילוי נקודת האמת בקודש הקדשים",
+          "boundary_hash": "4d8b36633735",
+          "phrase_span": {
+            "word_range": [
+              140,
+              148
+            ],
+            "checksum_3cons": "וטב"
+          },
+          "extent_span": {
+            "word_range": [
+              140,
+              215
+            ],
+            "checksum_3cons": "וטב"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.1411,
+            "mashal": 0.0667,
+            "yesod": 0.4342,
+            "tirutz": 0.3418,
+            "avodah": 0.0145
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "התפשטות אור האמת מנקודת הכהן הגדול ללבבות ולנס הפך הגשמי",
+          "boundary_hash": "7f118a86cacb",
+          "phrase_span": {
+            "word_range": [
+              215,
+              233
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              215,
+              265
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0272,
+            "mashal": 0.0516,
+            "yesod": 0.4062,
+            "tirutz": 0.4777,
+            "avodah": 0.0359
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "המשכת כוח ליל השמיני לדורות לשרש השקר ולדבוק ברצון האמת",
+          "boundary_hash": "19a94a5493eb",
+          "phrase_span": {
+            "word_range": [
+              265,
+              283
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              265,
+              343
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0378,
+            "mashal": 0.0352,
+            "yesod": 0.1322,
+            "tirutz": 0.5696,
+            "avodah": 0.2209
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -500,7 +660,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-08-s02-01",
@@ -561,7 +722,8 @@
         ]
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-02",
@@ -617,7 +779,8 @@
           0,
           21
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-03",
@@ -678,7 +841,8 @@
         ]
       ],
       "angle_id": "ang-d2b8fdea",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-04",
@@ -738,7 +902,8 @@
         ]
       ],
       "angle_id": "ang-8a49bc8e",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-05",
@@ -787,7 +952,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jeremiah_50.16"
+      "source_version_url": "https://www.sefaria.org/Jeremiah_50.16",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-06",
@@ -840,7 +1006,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Hosea_7.11",
       "angle_id": "ang-2c3c02a3",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-07",
@@ -898,7 +1065,8 @@
         ]
       ],
       "angle_id": "ang-eed5bc02",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-08-s02-02",
@@ -970,7 +1138,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את יסוד דרשת רבי שמעון בן לקיש בטעם רמיזת הגלויות במעשה בראשית"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-08-s02-11",
@@ -1027,7 +1196,8 @@
         ]
       ],
       "angle_id": "ang-73ef0766",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

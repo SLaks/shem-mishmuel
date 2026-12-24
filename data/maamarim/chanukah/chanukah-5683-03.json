@@ -252,6 +252,166 @@
           "phrase_he": "פועל דמיוני",
           "gloss_he": "פעולה ומשל מוחשי המורה על ההתעוררות הרוחנית המקבילה בנפש"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "דיוק המהרש\"א בין רגיל לזהיר והנר כסמל הימשכות הבשר לנשמה",
+          "boundary_hash": "0c12706d4c86",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "לשו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "לשו"
+          },
+          "role_marginals": {
+            "opening": 0.2922,
+            "kushya": 0.323,
+            "mashal": 0.0778,
+            "yesod": 0.0962,
+            "tirutz": 0.1608,
+            "avodah": 0.05
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הפיכת תשוקת הבשר למעלה לטבע שני מתוך התמדה והרגל",
+          "boundary_hash": "4c461f128410",
+          "phrase_span": {
+            "word_range": [
+              61,
+              79
+            ],
+            "checksum_3cons": "וצר"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              97
+            ],
+            "checksum_3cons": "וצר"
+          },
+          "role_marginals": {
+            "opening": 0.0056,
+            "kushya": 0.3956,
+            "mashal": 0.1177,
+            "yesod": 0.2754,
+            "tirutz": 0.1647,
+            "avodah": 0.0409
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "שבח ההרגל בהטיית טבע הנפש לרצון השם לעומת עבודה מלומדה",
+          "boundary_hash": "502c32589703",
+          "phrase_span": {
+            "word_range": [
+              97,
+              103
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              97,
+              125
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.038,
+            "mashal": 0.075,
+            "yesod": 0.2582,
+            "tirutz": 0.603,
+            "avodah": 0.024
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "ראיית הרגלי דוד המלך המוליכות אותו מאליהן לבתי מדרשות",
+          "boundary_hash": "2ad9b6bb8da6",
+          "phrase_span": {
+            "word_range": [
+              125,
+              143
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              167
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0314,
+            "mashal": 0.0554,
+            "yesod": 0.2187,
+            "tirutz": 0.6363,
+            "avodah": 0.0573
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "יישוב הלשון שרגילות תדירה שייכת בנר וזהירות מחודשת נדרשת במזוזה",
+          "boundary_hash": "4f5959e25012",
+          "phrase_span": {
+            "word_range": [
+              167,
+              178
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              167,
+              199
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0167,
+            "mashal": 0.0141,
+            "yesod": 0.0235,
+            "tirutz": 0.8201,
+            "avodah": 0.1237
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -321,7 +481,8 @@
           59,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-02",
@@ -386,7 +547,8 @@
           21,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-03",
@@ -437,7 +599,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_20.27",
       "angle_id": "ang-d0f827bb",
-      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
+      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-03-s02-083",
@@ -503,7 +666,8 @@
           185,
           389
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-06",
@@ -591,7 +755,8 @@
           43,
           94
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-07",
@@ -642,7 +807,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_119.59",
       "angle_id": "ang-6f121ed3",
-      "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
+      "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-08",
@@ -698,7 +864,8 @@
           276,
           352
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-allusion-550daa3b",
@@ -754,7 +921,8 @@
         ]
       ],
       "angle_id": "ang-93abf5fd",
-      "angle_label_he": "יישוב דיוק המהרש\"א בהבדל בין הרגיל בנר להזהיר במזוזה"
+      "angle_label_he": "יישוב דיוק המהרש\"א בהבדל בין הרגיל בנר להזהיר במזוזה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-03-s02-084",
@@ -824,7 +992,8 @@
           183,
           203
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

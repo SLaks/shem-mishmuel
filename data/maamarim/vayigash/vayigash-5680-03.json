@@ -186,7 +186,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות השבטים",
+          "boundary_hash": "4a192eac0c2b",
+          "phrase_span": {
+            "word_range": [
+              1,
+              7
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              147
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0484,
+            "kushya": 0.2947,
+            "mashal": 0.0411,
+            "yesod": 0.545,
+            "tirutz": 0.041,
+            "avodah": 0.0297
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "כיה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -231,7 +271,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות שביהודה ויוסף",
+          "boundary_hash": "bc0e7db1358f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0056,
+            "kushya": 0.0413,
+            "mashal": 0.0399,
+            "yesod": 0.1341,
+            "tirutz": 0.6983,
+            "avodah": 0.0808
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -353,7 +426,8 @@
           187,
           512
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5680-03-s01-01",
@@ -428,7 +502,8 @@
           "one_line_note_he": "הישמח משה מביא ומאריך באותו מדרש רבה הממשיל את יהודה ויוסף למלכים הנאבקים.",
           "excerpt_he": "במדרש רבה (ב\"ר צ\"ג ב') כי הנה המלכים נועדו עברו יחדיו (תהלים מח ה), כי הנה המלכים זה יהודה ויוסף, עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, המה ראו כן תמהו ויתמהו האנשים וגו' (בראשית מג לג), נבהלו נחפזו ולא יכלו אחיו וגו' (בראשית מה ג), רעדה אחזתם אלו השבטים, אמרו מלכים מדיינים אלו עם אלו, אנו מה איכפת לנו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5680-03-s01-02",
@@ -517,7 +592,8 @@
           "one_line_note_he": "בעל הטורים מקשר במסורה את פניית יהודה ואל יחר לשינוי פניהם של השבטים.",
           "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5680-03-s01-03",
@@ -580,7 +656,8 @@
         }
       ],
       "angle_id": "ang-7dc288a1",
-      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות"
+      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-03-s01-540",
@@ -629,7 +706,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-03-s01-541",
@@ -708,7 +786,8 @@
           "one_line_note_he": "המאור ושמש דורש את מדרש המלכים נועדו על ייחוד וקירוב הדעות בין יהודה ליוסף.",
           "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5680-03-s01-01",
@@ -769,7 +848,8 @@
         }
       ],
       "angle_id": "ang-a53b4f21",
-      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5680-03-04",
@@ -840,7 +920,8 @@
           37,
           71
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-03-s02-542",
@@ -907,7 +988,8 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Proverbs_20.5",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

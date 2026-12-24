@@ -280,7 +280,71 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "step_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "מדרשי ישיבת אברהם והשכינה ושירת הים בעמידה וישיבה",
+          "boundary_hash": "43073501a208",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.6195,
+            "kushya": 0.2166,
+            "mashal": 0.0466,
+            "yesod": 0.0503,
+            "tirutz": 0.045,
+            "avodah": 0.0221
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "עמידה מבטאת טורח והכנה וישיבה מבטאת השגת התכלית והמנוחה",
+          "boundary_hash": "83776080af71",
+          "phrase_span": {
+            "word_range": [
+              88,
+              99
+            ],
+            "checksum_3cons": "והפ"
+          },
+          "extent_span": {
+            "word_range": [
+              88,
+              152
+            ],
+            "checksum_3cons": "והפ"
+          },
+          "role_marginals": {
+            "opening": 0.0806,
+            "kushya": 0.5911,
+            "mashal": 0.109,
+            "yesod": 0.1603,
+            "tirutz": 0.045,
+            "avodah": 0.0139
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -471,6 +535,167 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אִיטִימוֹס"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "ישיבה בקריאת שמע מלמדת שמלכות שמים היא תכלית ולא אמצעי",
+          "boundary_hash": "98463cb62664",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              41
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.3038,
+            "mashal": 0.1204,
+            "yesod": 0.4894,
+            "tirutz": 0.0658,
+            "avodah": 0.0161
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "הקב״ה עומד וממתין להשפיע טוב על ישראל כעבודת תכליתו",
+          "boundary_hash": "20b544945376",
+          "phrase_span": {
+            "word_range": [
+              41,
+              57
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              41,
+              92
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0486,
+            "mashal": 0.091,
+            "yesod": 0.4177,
+            "tirutz": 0.4241,
+            "avodah": 0.0156
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "מילת אברהם לא הייתה אמצעי לשפע אלא תכלית המצווה עצמה",
+          "boundary_hash": "51e56621f068",
+          "phrase_span": {
+            "word_range": [
+              92,
+              110
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              92,
+              120
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0503,
+            "mashal": 0.0889,
+            "yesod": 0.5933,
+            "tirutz": 0.2111,
+            "avodah": 0.054
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "ביקוש העמידה של אברהם היה הכנה לקבלת המראה הנבואי",
+          "boundary_hash": "8fd99971b402",
+          "phrase_span": {
+            "word_range": [
+              120,
+              129
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "extent_span": {
+            "word_range": [
+              120,
+              142
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.035,
+            "mashal": 0.0392,
+            "yesod": 0.1494,
+            "tirutz": 0.6612,
+            "avodah": 0.1129
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "avodah",
+          "summary_he": "אברהם הוריש לבניו לראות במצווה תכלית הגדולה מהכנה למראה",
+          "boundary_hash": "ec2e5a9a75e2",
+          "phrase_span": {
+            "word_range": [
+              142,
+              152
+            ],
+            "checksum_3cons": "שכח"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              157
+            ],
+            "checksum_3cons": "שכח"
+          },
+          "role_marginals": {
+            "opening": 0.007,
+            "kushya": 0.0626,
+            "mashal": 0.0527,
+            "yesod": 0.1754,
+            "tirutz": 0.3392,
+            "avodah": 0.3631
+          }
+        }
       ]
     }
   ],
@@ -567,7 +792,8 @@
         }
       ],
       "angle_id": "ang-b084e812",
-      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-02",
@@ -627,7 +853,8 @@
         }
       ],
       "angle_id": "ang-7029f0ec",
-      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-03",
@@ -687,7 +914,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-04",
@@ -770,7 +998,8 @@
           533,
           571
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-05",
@@ -834,7 +1063,8 @@
           0,
           26
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-06",
@@ -896,7 +1126,8 @@
         }
       ],
       "angle_id": "ang-362414c3",
-      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-07",
@@ -962,7 +1193,8 @@
           0,
           21
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-09-s01-122",
@@ -1011,7 +1243,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-09",
@@ -1113,7 +1346,8 @@
         }
       ],
       "angle_id": "ang-b5b0e7ad",
-      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-10",
@@ -1172,7 +1406,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-01",
@@ -1259,7 +1494,8 @@
           413,
           433
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-04",
@@ -1310,7 +1546,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_104.31",
       "angle_id": "ang-334c3cca",
-      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה"
+      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-05",
@@ -1361,7 +1598,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_82.1"
+      "source_version_url": "https://www.sefaria.org/Psalms_82.1",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1405,7 +1643,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0152",
+      "theme_id": "kabalat-ol-malchut-shamayim",
       "centrality": "flagship",
       "distinctive_contribution_he": "המצווה וקבלת עול מלכות שמים כתכלית ולא כאמצעי"
     }

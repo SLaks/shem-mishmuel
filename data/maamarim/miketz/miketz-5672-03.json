@@ -247,7 +247,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית החיצונים",
+          "boundary_hash": "13336963b5be",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              181
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.09,
+            "kushya": 0.2326,
+            "mashal": 0.0756,
+            "yesod": 0.4782,
+            "tirutz": 0.0755,
+            "avodah": 0.0482
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -416,7 +449,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "ביאור מיקום המזוזה והנר כשמאל דוחה וימין מקרבת המצילים מגיהינום",
+          "boundary_hash": "6fac3203d868",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              192
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0076,
+            "kushya": 0.0522,
+            "mashal": 0.0429,
+            "yesod": 0.1259,
+            "tirutz": 0.6846,
+            "avodah": 0.0867
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -482,7 +548,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Menachot_43b.12",
       "angle_id": "ang-16246d1f",
-      "angle_label_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית"
+      "angle_label_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-03-06",
@@ -544,7 +611,8 @@
         }
       ],
       "angle_id": "ang-0369c2c3",
-      "angle_label_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית"
+      "angle_label_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-allusion-d218ab97",
@@ -593,7 +661,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Numbers,_Sh'lach_23.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Numbers,_Sh'lach_23.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5672-03-s01-068",
@@ -652,7 +721,8 @@
           196,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-03-s01-069",
@@ -703,7 +773,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha%27ar_HaMitzvot%2C_Vaetchanan_28"
+      "source_version_url": "https://www.sefaria.org/Sha%27ar_HaMitzvot%2C_Vaetchanan_28",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-03-07",
@@ -774,7 +845,8 @@
           374,
           521
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-03-09",
@@ -833,7 +905,8 @@
           61,
           134
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-03-11",
@@ -892,7 +965,8 @@
         ]
       ],
       "angle_id": "ang-7cf88c16",
-      "angle_label_he": "ביאור מיקום המזוזה והנר כשמאל דוחה וימין מקרבת המצילים"
+      "angle_label_he": "ביאור מיקום המזוזה והנר כשמאל דוחה וימין מקרבת המצילים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-03-s02-01",
@@ -951,7 +1025,8 @@
         ]
       ],
       "angle_id": "ang-63d582da",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5672-03-s02-070",
@@ -1010,7 +1085,8 @@
           262,
           489
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-03-02",
@@ -1068,7 +1144,8 @@
           68,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-03-13",
@@ -1124,7 +1201,8 @@
           0,
           21
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1248,7 +1326,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0305",
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "core",
       "distinctive_contribution_he": "שמאל דוחה וימין מקרבת"
     }

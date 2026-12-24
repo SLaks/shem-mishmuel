@@ -106,7 +106,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "הצגת הקושיות על שתיקת האחים וחלוקת ההתוודעות ודחיית תירוץ המפרשים",
+          "boundary_hash": "ce624e5ab7b0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              140
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "role_marginals": {
+            "opening": 0.1896,
+            "kushya": 0.7367,
+            "mashal": 0.0182,
+            "yesod": 0.0229,
+            "tirutz": 0.0244,
+            "avodah": 0.0082
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -519,6 +552,236 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "וּבְוַדַּאי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה על כפילת שאלת יוסף אם עדיין אביו חי",
+          "boundary_hash": "1e662c1fdab8",
+          "phrase_span": {
+            "word_range": [
+              4,
+              22
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.9334,
+            "mashal": 0.0146,
+            "yesod": 0.029,
+            "tirutz": 0.0195,
+            "avodah": 0.0012
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              5
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "טעם הסתרת יוסף מאביו מפני שלא גילה לו השם ברוח הקודש",
+          "boundary_hash": "d5a814de0441",
+          "phrase_span": {
+            "word_range": [
+              47,
+              65
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              103
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "role_marginals": {
+            "opening": 0.0178,
+            "kushya": 0.3981,
+            "mashal": 0.1139,
+            "yesod": 0.2473,
+            "tirutz": 0.2157,
+            "avodah": 0.0072
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "הוכחת יוסף משתיקת יצחק שגם בזמני הפסקת האבילות רצון השם להסתיר",
+          "boundary_hash": "5cf687fb8607",
+          "phrase_span": {
+            "word_range": [
+              103,
+              120
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              183
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.9021,
+            "mashal": 0.0133,
+            "yesod": 0.0366,
+            "tirutz": 0.0445,
+            "avodah": 0.003
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "התחדשות הספק לאחר מיתת יצחק אם אי הגילוי הוא מרצון השם או מהאבילות",
+          "boundary_hash": "00e0169b677e",
+          "phrase_span": {
+            "word_range": [
+              183,
+              201
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              183,
+              249
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0716,
+            "mashal": 0.1506,
+            "yesod": 0.4386,
+            "tirutz": 0.3248,
+            "avodah": 0.0111
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "הנהגת יוסף בשב ואל תעשה עדיף למרות צער אביו המצפה לבנימין",
+          "boundary_hash": "79d94fbd4202",
+          "phrase_span": {
+            "word_range": [
+              249,
+              267
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              249,
+              332
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.036,
+            "mashal": 0.0725,
+            "yesod": 0.2541,
+            "tirutz": 0.6017,
+            "avodah": 0.0346
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p2-m6",
+          "seg_index": 2,
+          "move_index": 6,
+          "sub_label_he": "ב.6",
+          "stage": "tirutz",
+          "summary_he": "כוונת השאלה העוד אבי חי לבחון אם רוח הקודש שורה על יעקב",
+          "boundary_hash": "0be6fdd563c4",
+          "phrase_span": {
+            "word_range": [
+              332,
+              350
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              332,
+              441
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0154,
+            "mashal": 0.0156,
+            "yesod": 0.0327,
+            "tirutz": 0.8793,
+            "avodah": 0.0566
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m7",
+          "seg_index": 2,
+          "move_index": 7,
+          "sub_label_he": "ב.7",
+          "stage": "tirutz",
+          "summary_he": "התוודעות יוסף הגמורה מיד כשנשארה שתיקת האחים כהודאה שאין רוח הקודש שורה",
+          "boundary_hash": "3d4c52e95575",
+          "phrase_span": {
+            "word_range": [
+              441,
+              453
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              441,
+              479
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0188,
+            "mashal": 0.0141,
+            "yesod": 0.0195,
+            "tirutz": 0.8305,
+            "avodah": 0.1152
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -608,7 +871,8 @@
           "one_line_note_he": "בית הלוי מבאר על פי המדרש את בהלת האחים וחוסר יכולתם להשיב ליוסף משום תוכחת גילוי האמת.",
           "excerpt_he": "במדרש רבה איתא על פסוק זה אמר אבא כהן ברדלא אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קטנן של שבטים לא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הקב\"ה ויוכיח לכל אחד לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה. וכבר דברו רבים לבאר זה המדרש וכוונתו, גם יש להבין מה תוכחה שהיה כאן להשבטים. רק נבהלו מההודעה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-02-05",
@@ -738,7 +1002,8 @@
           "one_line_note_he": "חנה אריאל מעורר אותן שתי קושיות על חלוקת הודעת יוסף לשני שלבים ועל שאלתו העוד אבי חי.",
           "excerpt_he": "ויאמר יוסף אל אחיו אני יוסף העוד אבי חי ולא יכלו וגו' ויאמר גשו נא אלי ויגשו ויאמר אני יוסף אחיכם אשר מכרתם איתי וגו' הנה בפסוק ראשון לא אחר אחיכם עד אח\"כ ויגשו אז אמר לשון אחיכם. גם מ\"ש העוד אבי חי וכו' הלא כבר אמרו לו שלום לעבדך לאבינו וגו'. להבין את זאת. כתיב ברוך ה' אלקי ישראל מן העולם ועד העולם. ידוע בענין פי'"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5676-02-01-019",
@@ -816,7 +1081,8 @@
           "one_line_note_he": "שואל מדוע לא שאל יוסף שנית העוד אבי חי לאחר שנגשו ולא קיבל מהם תשובה.",
           "excerpt_he": "ויאמר יוסף אל אחיו אני יוסף העוד אבי חי (בראשית מה ג). והנה תמהו כל המפרשים הלא כבר ידע ושמע שאביו חי. ועוד אמאי לא שאל אותם על זה אחר כך אחר שנגשו אליו, ולא מצינו שהשיבו תשובה על זה, ואי כונת יוסף היה אם לא מת עתה מחמת רוב הצער שבניו כולן בדרך סכנה ובנימין גם כן, כמו שנאמר באמת (בראשית מג יד) ואני כאשר שכולתי שכלתי"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5676-02-10",
@@ -904,7 +1170,8 @@
           "char_end": 930,
           "exact_text": "אביכם הזקן אשר אמרתם העודנו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-02-12",
@@ -975,7 +1242,8 @@
         ]
       ],
       "angle_id": "ang-88a1ab7f",
-      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב"
+      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-02-13",
@@ -1034,7 +1302,8 @@
         ]
       ],
       "angle_id": "ang-0914bda8",
-      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק"
+      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-02-s02-03",
@@ -1092,7 +1361,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-02-14",
@@ -1165,7 +1435,8 @@
           101,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-02-s02-02",
@@ -1234,7 +1505,8 @@
           "one_line_note_he": "ישמח משה מבאר על פסוק כז מדוע דווקא סימן עגלה ערופה החיה את רוח הקודש של יעקב אבינו.",
           "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-02-s02-461",
@@ -1284,7 +1556,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-02-s02-462",
@@ -1333,7 +1606,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

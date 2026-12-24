@@ -317,6 +317,167 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "בַּחֲנוּכָּה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הצגת הקושיא מדוע הותרו בחנוכה פתילות ושמנים הפסולים בשבת ובמקדש",
+          "boundary_hash": "9c0a13f5fd5c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "פתי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "פתי"
+          },
+          "role_marginals": {
+            "opening": 0.0805,
+            "kushya": 0.7103,
+            "mashal": 0.0407,
+            "yesod": 0.0784,
+            "tirutz": 0.0731,
+            "avodah": 0.0169
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "מדרש נחמת אהרן בהדלקת הנרות והסבר רש״י בחיסור היוד אצל הנשיאים",
+          "boundary_hash": "21c4d8ae30fb",
+          "phrase_span": {
+            "word_range": [
+              38,
+              55
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              38,
+              114
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.2801,
+            "mashal": 0.1163,
+            "yesod": 0.4472,
+            "tirutz": 0.1381,
+            "avodah": 0.0149
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "ביאור אות יוד כלשון עתיד ומחשבה ותעודת הנשיאים לפתוח פתח לישראל",
+          "boundary_hash": "02fbcdcd688f",
+          "phrase_span": {
+            "word_range": [
+              114,
+              126
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              114,
+              257
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0256,
+            "mashal": 0.0529,
+            "yesod": 0.3122,
+            "tirutz": 0.5955,
+            "avodah": 0.0127
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "בושת אהרן והנחמה שבהלהבת לב ישראל מאליהם המשתלשלת לנרות חנוכה",
+          "boundary_hash": "ee2080fbbe61",
+          "phrase_span": {
+            "word_range": [
+              257,
+              264
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              257,
+              375
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0171,
+            "mashal": 0.0302,
+            "yesod": 0.1957,
+            "tirutz": 0.7311,
+            "avodah": 0.0254
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "tirutz",
+          "summary_he": "תירוץ הקושיא בהבדל בין מנורת אהרן לכלל ישראל לנר חנוכה של כל פרט",
+          "boundary_hash": "b9f0028b6c4d",
+          "phrase_span": {
+            "word_range": [
+              375,
+              384
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              375,
+              416
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0186,
+            "mashal": 0.0151,
+            "yesod": 0.0419,
+            "tirutz": 0.7128,
+            "avodah": 0.2097
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -374,7 +535,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-03-s01-191",
@@ -433,7 +595,8 @@
           452,
           557
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-03-07",
@@ -494,7 +657,8 @@
         ]
       ],
       "angle_id": "ang-5cceec28",
-      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות"
+      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5677-03-s01-193",
@@ -561,7 +725,8 @@
         ]
       ],
       "angle_id": "ang-f0a82deb",
-      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר"
+      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-03-s01-194",
@@ -610,7 +775,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-03-s01-01",
@@ -668,7 +834,8 @@
         ]
       ],
       "angle_id": "ang-3a53e3c3",
-      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
+      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-03-s01-195",
@@ -717,7 +884,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-03-s01-196",
@@ -766,7 +934,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-allusion-a9f251c5",
@@ -820,7 +989,8 @@
         ]
       ],
       "angle_id": "ang-cc0b07de",
-      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר"
+      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-03-10",
@@ -879,7 +1049,8 @@
         ]
       ],
       "angle_id": "ang-4109070c",
-      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר"
+      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

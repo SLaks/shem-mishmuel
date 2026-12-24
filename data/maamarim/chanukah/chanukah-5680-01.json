@@ -185,6 +185,39 @@
           "phrase_he": "תמניא אינון דלא למספד בהון",
           "gloss_he": "ארמית: שמונה ימים הם שאסור להספיד ולהתענות בהם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיא על לשון הברייתא הקוראת ליום כ\"ה לבדו ימי חנוכה שמונה",
+          "boundary_hash": "1842a71e5f52",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.0989,
+            "kushya": 0.8296,
+            "mashal": 0.0197,
+            "yesod": 0.0226,
+            "tirutz": 0.0169,
+            "avodah": 0.0124
+          }
+        }
       ]
     },
     {
@@ -406,7 +439,142 @@
           }
         ]
       },
-      "step_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+      "step_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "הבאת מאמר רש\"י שבזכות קריאת שמע לבדה ראויים ישראל לישועה במלחמה",
+          "boundary_hash": "6ac656d58bbf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              27
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.1242,
+            "kushya": 0.3597,
+            "mashal": 0.0685,
+            "yesod": 0.353,
+            "tirutz": 0.0841,
+            "avodah": 0.0106
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "קטרוג שרי אומות העולם בטענה שגם הגויים מקיימים מצוות שכליות",
+          "boundary_hash": "0a3d50b84787",
+          "phrase_span": {
+            "word_range": [
+              29,
+              35
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              27,
+              70
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.9098,
+            "mashal": 0.0145,
+            "yesod": 0.0585,
+            "tirutz": 0.0113,
+            "avodah": 0.0038
+          },
+          "hinge_span": {
+            "word_range": [
+              29,
+              30
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "חילוק הרמב\"ם בין עשיית מצוות מצד השכל האנושי למצוות מצד ציווי אלוקי",
+          "boundary_hash": "1668f96446b3",
+          "phrase_span": {
+            "word_range": [
+              70,
+              78
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              70,
+              132
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0073,
+            "kushya": 0.3081,
+            "mashal": 0.1178,
+            "yesod": 0.4977,
+            "tirutz": 0.0587,
+            "avodah": 0.0103
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "kushya",
+          "summary_he": "הגדרת קריאת שמע כקבלת עול מלכות שמים המשתיקה את קטרוג האומות",
+          "boundary_hash": "602578bb2620",
+          "phrase_span": {
+            "word_range": [
+              132,
+              141
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              132,
+              201
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0073,
+            "kushya": 0.3012,
+            "mashal": 0.1154,
+            "yesod": 0.4508,
+            "tirutz": 0.0938,
+            "avodah": 0.0314
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -680,6 +848,136 @@
           "phrase_he": "צורך גבוה",
           "gloss_he": "תכלית לשם שמים ולכבוד הבורא בלבד בלא פנייה לתועלת האדם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "זיהוי חושך מלכות יון כחושך רוחני של העדפת השכל הפילוסופי על התורה",
+          "boundary_hash": "060aad6180fd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.2431,
+            "mashal": 0.1027,
+            "yesod": 0.4842,
+            "tirutz": 0.1371,
+            "avodah": 0.0289
+          },
+          "resolves_step_id": "p3-m4"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "עמידת הפרושים מתוך קבלת עול מלכות שמים בלי חיפוש תועלת עצמית",
+          "boundary_hash": "d3553770d5f8",
+          "phrase_span": {
+            "word_range": [
+              100,
+              109
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              100,
+              159
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0722,
+            "mashal": 0.1259,
+            "yesod": 0.5796,
+            "tirutz": 0.1766,
+            "avodah": 0.0407
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "מסירות הנפש שבקעה את החושך והביאה לאור נס הנרות ולהתפשטות התורה",
+          "boundary_hash": "4637bef711a8",
+          "phrase_span": {
+            "word_range": [
+              159,
+              168
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              159,
+              276
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0739,
+            "mashal": 0.1289,
+            "yesod": 0.5524,
+            "tirutz": 0.1904,
+            "avodah": 0.0497
+          },
+          "resolves_step_id": "p3-m4"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "פירוש השם חנוכה כחנו בכ\"ה תיבות שמע ובחינת מלכות שמים הנקראת כה",
+          "boundary_hash": "70b748397220",
+          "phrase_span": {
+            "word_range": [
+              276,
+              284
+            ],
+            "checksum_3cons": "וכל"
+          },
+          "extent_span": {
+            "word_range": [
+              276,
+              315
+            ],
+            "checksum_3cons": "וכל"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0459,
+            "mashal": 0.0918,
+            "yesod": 0.6237,
+            "tirutz": 0.1885,
+            "avodah": 0.0481
+          },
+          "resolves_step_id": "p3-m4"
+        }
       ]
     },
     {
@@ -824,7 +1122,80 @@
           }
         ]
       },
-      "step_he": "התכללות כל שמונת ימי חנוכה ביום כ\"ה ותירוץ קושיית לשון הברייתא"
+      "step_he": "התכללות כל שמונת ימי חנוכה ביום כ\"ה ותירוץ קושיית לשון הברייתא",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "והנה יתרון האור מן החושך, כי לעומת החושך שקדום ימתק אח\"כ האור ביותר שאת",
+          "boundary_hash": "9cad219d71d7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0218,
+            "mashal": 0.0397,
+            "yesod": 0.1502,
+            "tirutz": 0.7618,
+            "avodah": 0.0243
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "למה נקראו ימים אלו חנוכה חנו כה שמתייחסים למדת כה,",
+          "boundary_hash": "de8a318ac82b",
+          "phrase_span": {
+            "word_range": [
+              69,
+              79
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              121
+            ],
+            "checksum_3cons": "דבר"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.2604,
+            "mashal": 0.0113,
+            "yesod": 0.0247,
+            "tirutz": 0.618,
+            "avodah": 0.085
+          },
+          "hinge_span": {
+            "word_range": [
+              69,
+              70
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -891,7 +1262,41 @@
           }
         ]
       },
-      "step_he": "ביאור מחלוקת בית שמאי ובית הלל כהבחנה בין מתנה משמים לעבודת האדם"
+      "step_he": "ביאור מחלוקת בית שמאי ובית הלל כהבחנה בין מתנה משמים לעבודת האדם",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור מחלוקת בית שמאי ובית הלל כהבחנה בין מתנה משמים לעבודת האדם",
+          "boundary_hash": "3299c5e410f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0415,
+            "mashal": 0.0471,
+            "yesod": 0.1065,
+            "tirutz": 0.4999,
+            "avodah": 0.303
+          },
+          "resolves_step_id": "p3-m4"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -983,6 +1388,39 @@
           "phrase_he": "מלה בגרמי'",
           "gloss_he": "שם עצם מופשט המורה על מהות הדבר עצמו ולא על מקבליו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "avodah",
+          "summary_he": "ביאור הנוסח הנרות הללו קודש הם כחידוש שכל הימים מקור קדושה",
+          "boundary_hash": "09fd681f5155",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0273,
+            "mashal": 0.0249,
+            "yesod": 0.0877,
+            "tirutz": 0.304,
+            "avodah": 0.5525
+          }
+        }
       ]
     }
   ],
@@ -1040,7 +1478,8 @@
           62,
           180
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-01",
@@ -1103,7 +1542,8 @@
         ]
       ],
       "angle_id": "ang-f420e2d5",
-      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-02",
@@ -1208,7 +1648,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מאשר את פירוש רשי בהצגת הדיוק המקראי שעליו נשענים דבריו"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-03",
@@ -1266,7 +1707,8 @@
         ]
       ],
       "angle_id": "ang-df109503",
-      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-04",
@@ -1324,7 +1766,8 @@
           16,
           30
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-05",
@@ -1383,7 +1826,8 @@
         ]
       ],
       "angle_id": "ang-649f9c25",
-      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-01-s04-01",
@@ -1452,7 +1896,8 @@
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "קיצור וצירוף של שני חלקי הדרשה ושינוי לשון מגלות יון ליוונים"
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-02",
@@ -1521,7 +1966,8 @@
         ]
       ],
       "angle_id": "ang-e161dfe3",
-      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-04",
@@ -1581,7 +2027,8 @@
         ]
       ],
       "angle_id": "ang-c6443724",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-05",
@@ -1638,7 +2085,8 @@
         ]
       ],
       "angle_id": "ang-e1eb4499",
-      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
+      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-06",
@@ -1696,7 +2144,8 @@
         ]
       ],
       "angle_id": "ang-8c429f74",
-      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-07",
@@ -1753,7 +2202,8 @@
         ]
       ],
       "angle_id": "ang-73ef0766",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-08",
@@ -1813,7 +2263,8 @@
           22,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-01-s04-060",
@@ -1870,7 +2321,8 @@
           68,
           78
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s05-01",
@@ -1923,7 +2375,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_2.13",
       "angle_id": "ang-46b229d7",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-01-s05-01",
@@ -1984,7 +2437,8 @@
         ]
       ],
       "angle_id": "ang-5a4b8bfa",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s05-02",
@@ -2041,7 +2495,8 @@
           62,
           76
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s05-03",
@@ -2101,7 +2556,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3"
+      "source_version_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-01-s06-01",
@@ -2158,7 +2614,8 @@
           164,
           190
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s07-01",
@@ -2230,7 +2687,8 @@
           "relation_to_primary": "originator",
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s07-02",
@@ -2279,7 +2737,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-01-s07-02"
+      "unresolved_source_id": "unres-cit-chanukah-5680-01-s07-02",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2359,7 +2818,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0152",
+      "theme_id": "kabalat-ol-malchut-shamayim",
       "centrality": "core",
       "distinctive_contribution_he": "כוח כ\"ה תיבות דקריאת שמע (עבודה בלא תנאי שכלי ותועלת) בקע את חושך יוון וכלל את שמונת הימים בכ\"ה בכסלו."
     }

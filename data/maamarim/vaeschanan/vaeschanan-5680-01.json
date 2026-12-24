@@ -212,7 +212,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
+          "boundary_hash": "d43fa30768fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אזי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "אזי"
+          },
+          "role_marginals": {
+            "opening": 0.8099,
+            "kushya": 0.1116,
+            "mashal": 0.0188,
+            "yesod": 0.0239,
+            "tirutz": 0.0261,
+            "avodah": 0.0096
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -229,7 +262,47 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "הקושיא מה מצווה יש בהפרשת ערי מקלט קודם שיתחילו לקלוט"
+      "step_he": "הקושיא מה מצווה יש בהפרשת ערי מקלט קודם שיתחילו לקלוט",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "הקושיא מה מצווה יש בהפרשת ערי מקלט קודם שיתחילו לקלוט",
+          "boundary_hash": "e5c0f5579abe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.9828,
+            "mashal": 0.003,
+            "yesod": 0.0048,
+            "tirutz": 0.0023,
+            "avodah": 0.0007
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -392,7 +465,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "דברי האריז״ל בעניין הריגת המצרי והקושיא שהרי כדין הרגו משה",
+          "boundary_hash": "00777d5a43b6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              135
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0418,
+            "kushya": 0.6074,
+            "mashal": 0.0789,
+            "yesod": 0.2151,
+            "tirutz": 0.0507,
+            "avodah": 0.0061
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -446,6 +552,40 @@
           "char_end": 210,
           "phrase_he": "לארמא קלא",
           "gloss_he": "להרים את הקול בשירה ובהתלהבות בעבודת השם"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "יסוד האבני נזר שהרוצח איבד חיותו ושואב חיים חדשים מהלויים",
+          "boundary_hash": "ef7378a7d060",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.061,
+            "kushya": 0.2182,
+            "mashal": 0.0613,
+            "yesod": 0.5409,
+            "tirutz": 0.1025,
+            "avodah": 0.016
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -530,7 +670,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "הקושיא מדוע הותר דם הרוצח בשוגג היוצא מחוץ לעיר מקלטו",
+          "boundary_hash": "3ade0253cb88",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              103
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.8655,
+            "mashal": 0.0314,
+            "yesod": 0.0552,
+            "tirutz": 0.0335,
+            "avodah": 0.0102
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -573,7 +746,40 @@
           "expanded_he": "את עצמו"
         }
       ],
-      "step_he": "תירוץ שהיתר דמו לטובתו כדי שיבטל מציאותו וישאב חיים מהלויים"
+      "step_he": "תירוץ שהיתר דמו לטובתו כדי שיבטל מציאותו וישאב חיים מהלויים",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "kushya",
+          "summary_he": "תירוץ שהיתר דמו לטובתו כדי שיבטל מציאותו וישאב חיים מהלויים",
+          "boundary_hash": "e757ecc4e922",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0132,
+            "kushya": 0.3109,
+            "mashal": 0.1505,
+            "yesod": 0.2843,
+            "tirutz": 0.2259,
+            "avodah": 0.0153
+          }
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -640,6 +846,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּעֵינֵי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "kushya",
+          "summary_he": "ראיה מדואג שמי שדמו מותר נכנעת מציאותו ובא לשפלות הרוח",
+          "boundary_hash": "a42ac5eb7264",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              78
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "role_marginals": {
+            "opening": 0.0092,
+            "kushya": 0.4522,
+            "mashal": 0.1649,
+            "yesod": 0.2216,
+            "tirutz": 0.108,
+            "avodah": 0.044
+          }
+        }
       ]
     },
     {
@@ -681,7 +920,48 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "step_he": "הביטול העצמי מכפר על החטא בדחותו את כוחות החיצונים"
+      "step_he": "הביטול העצמי מכפר על החטא בדחותו את כוחות החיצונים",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "הביטול העצמי מכפר על החטא בדחותו את כוחות החיצונים",
+          "boundary_hash": "f882d07235b3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.1579,
+            "mashal": 0.0733,
+            "yesod": 0.673,
+            "tirutz": 0.0668,
+            "avodah": 0.0223
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p7-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -716,7 +996,40 @@
           "expanded_he": "אם ירצה השם"
         }
       ],
-      "step_he": "התעלות החטא לזכות מכוח הביטול וקושי השגת ביטול זה בטבע האדם"
+      "step_he": "התעלות החטא לזכות מכוח הביטול וקושי השגת ביטול זה בטבע האדם",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "kushya",
+          "summary_he": "התעלות החטא לזכות מכוח הביטול וקושי השגת ביטול זה בטבע האדם",
+          "boundary_hash": "ab5fa944e062",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0081,
+            "kushya": 0.3552,
+            "mashal": 0.2128,
+            "yesod": 0.2346,
+            "tirutz": 0.1396,
+            "avodah": 0.0497
+          }
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -839,7 +1152,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "yesod",
+          "summary_he": "השוואת עניין התשובה לעיר מקלט כביטול המציאות ושאיבת חיים ממקורם",
+          "boundary_hash": "a82f47007079",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              163
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0354,
+            "mashal": 0.0598,
+            "yesod": 0.7894,
+            "tirutz": 0.0937,
+            "avodah": 0.0192
+          },
+          "resolves_step_id": "p7-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -917,6 +1264,40 @@
           "note_he": "טעות דפוס בהחלפת ו״ו ביו״ד בתיבת חטאו המתייחסת לגוף נסתר",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "חֶטְאוֹ"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "טעם שמצוות התשובה נאמרה לחוטא שמתוך שברון ליבו נקל לו להתבטל",
+          "boundary_hash": "786ee5055aea",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              117
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "role_marginals": {
+            "opening": 0.006,
+            "kushya": 0.0936,
+            "mashal": 0.173,
+            "yesod": 0.2556,
+            "tirutz": 0.4316,
+            "avodah": 0.0402
+          },
+          "resolves_step_id": "p7-m1"
         }
       ]
     },
@@ -1039,7 +1420,87 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג.1",
+          "stage": "yesod",
+          "summary_he": "ויש לומר עוד דכמו ברוצח שלטובה נאמרו לו הדברים שאבד חיותו ורשות או מצוה",
+          "boundary_hash": "4e5fd97f4214",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0348,
+            "mashal": 0.0515,
+            "yesod": 0.8316,
+            "tirutz": 0.0601,
+            "avodah": 0.02
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p7-m1"
+        },
+        {
+          "step_id": "p13-m2",
+          "seg_index": 13,
+          "move_index": 2,
+          "sub_label_he": "יג.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל עוד שמאחר שהחטא גרם לו שיבוא לבחי' הביטול,",
+          "boundary_hash": "3368e0d70687",
+          "phrase_span": {
+            "word_range": [
+              51,
+              60
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              155
+            ],
+            "checksum_3cons": "הקב"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0196,
+            "mashal": 0.0372,
+            "yesod": 0.852,
+            "tirutz": 0.0776,
+            "avodah": 0.012
+          },
+          "hinge_span": {
+            "word_range": [
+              51,
+              52
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p10-m1"
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -1118,7 +1579,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "tirutz",
+          "summary_he": "קושיית המפרשים על התנחומא שאין תשובה של נשיאת פנים לאומות העולם",
+          "boundary_hash": "53e6dfc4ef37",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.1107,
+            "mashal": 0.0968,
+            "yesod": 0.2468,
+            "tirutz": 0.5099,
+            "avodah": 0.0332
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 15,
@@ -1187,7 +1682,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בין סליחה פשוטה השייכת לאומות לבין תשובת הביטול המיוחדת לישראל",
+          "boundary_hash": "1f34d80ac12a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0552,
+            "mashal": 0.0761,
+            "yesod": 0.193,
+            "tirutz": 0.6302,
+            "avodah": 0.0417
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -1278,7 +1807,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "tirutz",
+          "summary_he": "היעדר מידת הביטול באומות העולם לעומת מיעוט עצמן של ישראל",
+          "boundary_hash": "c3571626e3e0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וטע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "וטע"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.1283,
+            "mashal": 0.1778,
+            "yesod": 0.2781,
+            "tirutz": 0.3278,
+            "avodah": 0.0813
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 17,
@@ -1421,7 +1984,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p17-m1",
+          "seg_index": 17,
+          "move_index": 1,
+          "sub_label_he": "יז",
+          "stage": "yesod",
+          "summary_he": "שורש מידת הביטול בישראל נובע מביטולו של משה כנשמה בגוף",
+          "boundary_hash": "34f201ce70fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              86
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0144,
+            "mashal": 0.0238,
+            "yesod": 0.875,
+            "tirutz": 0.0647,
+            "avodah": 0.0212
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 18,
@@ -1476,7 +2080,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p18-m1",
+          "seg_index": 18,
+          "move_index": 1,
+          "sub_label_he": "יח",
+          "stage": "tirutz",
+          "summary_he": "דיוק בפסוק כאשר ישא האומן את היונק כרמז להחדרת הביטול",
+          "boundary_hash": "f0297fbd112f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              35
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0551,
+            "mashal": 0.1534,
+            "yesod": 0.0975,
+            "tirutz": 0.5096,
+            "avodah": 0.1807
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 19,
@@ -1627,7 +2265,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p19-m1",
+          "seg_index": 19,
+          "move_index": 1,
+          "sub_label_he": "יט",
+          "stage": "avodah",
+          "summary_he": "ביאור הזוהר שמשה רבנו הוא בעל תשובה השקול לשישים ריבוא",
+          "boundary_hash": "479757b65525",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              116
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0474,
+            "mashal": 0.1087,
+            "yesod": 0.1859,
+            "tirutz": 0.2641,
+            "avodah": 0.3914
+          }
+        }
+      ]
     },
     {
       "seg_index": 20,
@@ -1817,7 +2488,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p20-m1",
+          "seg_index": 20,
+          "move_index": 1,
+          "sub_label_he": "כ.1",
+          "stage": "tirutz",
+          "summary_he": "סיוע כוח משה כנשמה בגוף לרוצח הגולה להגיע לביטול",
+          "boundary_hash": "76dd2a54a303",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0353,
+            "mashal": 0.0403,
+            "yesod": 0.1675,
+            "tirutz": 0.5605,
+            "avodah": 0.1944
+          },
+          "resolves_step_id": "p7-m1"
+        },
+        {
+          "step_id": "p20-m2",
+          "seg_index": 20,
+          "move_index": 2,
+          "sub_label_he": "כ.2",
+          "stage": "tirutz",
+          "summary_he": "הצורך שמשה עצמו יזדקק למקלט במעשה המצרי כדי לסייע לגולים",
+          "boundary_hash": "e3327e8d0c7a",
+          "phrase_span": {
+            "word_range": [
+              95,
+              107
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              95,
+              205
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0264,
+            "mashal": 0.0269,
+            "yesod": 0.1087,
+            "tirutz": 0.6807,
+            "avodah": 0.1563
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 21,
@@ -1902,7 +2639,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p21-m1",
+          "seg_index": 21,
+          "move_index": 1,
+          "sub_label_he": "כא",
+          "stage": "tirutz",
+          "summary_he": "יישוב המדרש על שירת משה על הבאר כעניין קליטה לטובת ישראל",
+          "boundary_hash": "32d138747e8b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.023,
+            "mashal": 0.0254,
+            "yesod": 0.0531,
+            "tirutz": 0.6385,
+            "avodah": 0.259
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 22,
@@ -1961,6 +2732,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הַיְינוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p22-m1",
+          "seg_index": 22,
+          "move_index": 1,
+          "sub_label_he": "כב",
+          "stage": "avodah",
+          "summary_he": "יישוב רש״י והמדרש שבהפרשת הערים הטביע משה כוח הביטול להבא",
+          "boundary_hash": "1d6e21dc99b1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0168,
+            "mashal": 0.0142,
+            "yesod": 0.0209,
+            "tirutz": 0.3475,
+            "avodah": 0.5986
+          }
+        }
       ]
     }
   ],
@@ -2015,7 +2819,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_4.41",
       "angle_id": "ang-0fbbcadb",
-      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות"
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-06",
@@ -2106,7 +2911,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את דברי רשי בביאור התחביר ובהקבלה לפרשת בשלח"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-08",
@@ -2214,7 +3020,8 @@
           "one_line_note_he": "הידי משה מבאר את לשון המדרש שדוד הכין לבית המקדש אף בצערו שלא יבנהו",
           "excerpt_he": "והנה בעניי הכינותי לבית ה' וכו'. פי' שקשה למדרש שאמר בעניי פי' בעניות וכי עני היה שהרי הכין הרבה לז\"א והנה בעניי פי' בצערי אף שהיה לי צער שא\"ל הקב\"ה שלא אבנה ב\"ה מ\"מ הכינותי לבית ה' ובירושלמי דדרש ואני בעניי הכינותי שהיה מתענה ומקדש סעודתו לשמים ופי' בעניי ג\"כ לשון צער:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5680-01-s02-01",
@@ -2292,7 +3099,8 @@
           "one_line_note_he": "החידא מבאר את דרשת חזל שאוהב מצוות אינו שבע מהן וקושר את הכסף למידת החסד",
           "excerpt_he": "אוהב כסף. אמרו רז\"ל אוהב מצות וכו' ואפשר דמצות עשה הם בחסדים ולזה דרשו אוהב כסף שרומז לחסד לא ישבע מצות. א\"נ אוהב כסף מצות לא ישבע כסף ממש דמפזר כספו לקיים מצות ולהרבות צדקות. א\"נ אוהב כסף בעה\"ב לא ישבע כסף בעה\"ז שמפזר לעניים והוא חלקו לעוה\"ב:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5680-01-s02-02",
@@ -2362,7 +3170,8 @@
         ]
       ],
       "angle_id": "ang-e7934f92",
-      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות"
+      "angle_label_he": "הבאת רש״י והמדרש על הזדרזות משה ודוד לקיים מצוות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s04-092",
@@ -2427,7 +3236,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-10",
@@ -2495,7 +3305,8 @@
           3,
           81
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5680-01-s04-01",
@@ -2563,7 +3374,8 @@
         }
       ],
       "angle_id": "ang-23042715",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-11",
@@ -2633,7 +3445,8 @@
           "one_line_note_he": "המלבים מבאר שמשה הרג את המצרי במתון ובעצת שכלו מפני שהיה חייב מיתה בדין",
           "excerpt_he": "ויפן, יספר כי נוססה בו רוח אלהי לשבור זרוע רשע ולפתח בני תמותה, ולבל תאמר כי עשה זה שלא בעצת שכלו רק מתוך כעס פתאום וזה לא ישובח, עז\"א שפנה כה וכה לראות אם יש איש כי עשה במתון ובעצת שכלו, וידע שיש סכנה בדבר אם יודע לאיש, ואז הכהו להציל נפש אחיו, ודעת חז\"ל בסנהדרין שהיה המצרי חייב מיתה דמצרי שהכה לישראל חייב, והרמב\"ם בה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s04-093",
@@ -2684,7 +3497,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4"
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-29",
@@ -2733,7 +3547,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5680-01-29"
+      "unresolved_source_id": "unres-cit-vaeschanan-5680-01-29",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-04",
@@ -2815,7 +3630,8 @@
           "one_line_note_he": "השפתי כהן מביא את המדרש שהפוסע פסיעה אחת חוץ לגבול עיר מקלטו מתחייב בנפשו",
           "excerpt_he": "ובמדרש אמר רבי אלעזר בן עזריה אם מדת הפורענות המועטת, הפוסע פסיעה אחת מתחייב בנפשו, ק\"ו למדה טובה המרובה, ע\"כ. ומה שאמר ואחרי מות הכהן ישוב הרוצח, הוא מיותר, כי מאחר שאמר וישב שם עד מות הכהן הגדול, ממילא שמעינן שאחרי מות הכהן ישוב, אלא לפי שהתורה אמרה כי בעיר מקלטו ישב, צריך שהפה שאסר הוא הפה שיתיר, כמו שאמרו בפרק קמא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-05",
@@ -2893,7 +3709,8 @@
           "one_line_note_he": "הכתב והקבלה מבאר כסוגיית מכות שרוצח שיצא מהתחום נחשב כמת שאין עליו חיוב דם",
           "excerpt_he": "אין לו דם. שאר כל אדם אף שאינו רשאי לכתחלה להרגו, מ\"מ אם עבר והרגו אינו חייב עליו (כר\"ע מכות י\"א לפי הגי' הנכונה, כמ\"ש הריטב\"א שם, ודלא כרש\"ל שמחק מלת אין, וע\"ש בהגהת מהרי\"פ), אין לו דם מוסב על הרוצח, כלומר שהוא חשוב כמת שאין לו דם, או אין בשבילו עונש שפיכת דם. והמפרש ורצח למאמר תנאי, ואין לו דם לתשובת התנאי, כלומר אם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-13",
@@ -2950,7 +3767,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_32.1"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_32.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-094",
@@ -3003,7 +3821,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4"
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-095",
@@ -3059,7 +3878,8 @@
           334,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5680-01-s13-01",
@@ -3117,7 +3937,8 @@
           168,
           201
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-14",
@@ -3176,7 +3997,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yoma_86b.3"
+      "source_version_url": "https://www.sefaria.org/Yoma_86b.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-15",
@@ -3229,7 +4051,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_6.26",
       "angle_id": "ang-8735aaea",
-      "angle_label_he": "חטא ישראל בשליטת יוון כהתרשלות בקידוש במותר ובנשיאת פנים"
+      "angle_label_he": "חטא ישראל בשליטת יוון כהתרשלות בקידוש במותר ובנשיאת פנים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s14-096",
@@ -3300,7 +4123,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_21"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-16",
@@ -3367,7 +4191,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-17",
@@ -3429,7 +4254,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_7.4"
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_7.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s15-097",
@@ -3478,7 +4304,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-18",
@@ -3539,7 +4366,8 @@
           125,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s17-098",
@@ -3588,7 +4416,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-19",
@@ -3645,7 +4474,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Numbers_11.21"
+      "source_version_url": "https://www.sefaria.org/Numbers_11.21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-01",
@@ -3703,7 +4533,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zechariah_12.1"
+      "source_version_url": "https://www.sefaria.org/Zechariah_12.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-21",
@@ -3759,7 +4590,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Numbers_11.12"
+      "source_version_url": "https://www.sefaria.org/Numbers_11.12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-02",
@@ -3822,7 +4654,8 @@
           "one_line_note_he": "רשי מפרש שנפשי כגמול עלי אמו היינו שנפש האדם לפני השם כיונק שדי אמו",
           "excerpt_he": "כְּגָמוּל עֲלֵי נַפְשִׁי. נַפְשִׁי בְּקִרְבִּי לְנֶגְדְּךָ כְּיוֹנֵק שְׁדֵי אִמּוֹ:"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-23",
@@ -3880,7 +4713,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_7.4"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_7.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-24",
@@ -3933,7 +4767,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_12.3",
       "angle_id": "ang-037bf6b2",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-25",
@@ -3992,7 +4827,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_21.13",
       "angle_id": "ang-23042715",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5680-01-20-019",
@@ -4046,7 +4882,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Mishpatim_9"
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Mishpatim_9",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-26",
@@ -4114,7 +4951,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.29"
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.29",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-27",
@@ -4179,7 +5017,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_2.15"
+      "source_version_url": "https://www.sefaria.org/Exodus_2.15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s21-099",
@@ -4228,7 +5067,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s22-101",
@@ -4286,7 +5126,8 @@
           5,
           13
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s22-102",
@@ -4343,7 +5184,8 @@
           42,
           52
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

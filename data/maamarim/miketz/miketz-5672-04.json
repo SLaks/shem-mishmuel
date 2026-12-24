@@ -151,7 +151,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
+          "boundary_hash": "9d3cb3d54a47",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "כבר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "כבר"
+          },
+          "role_marginals": {
+            "opening": 0.3503,
+            "kushya": 0.358,
+            "mashal": 0.0836,
+            "yesod": 0.0923,
+            "tirutz": 0.0765,
+            "avodah": 0.0393
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -370,7 +403,168 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הצגת פגם החכמה החיצונית כנגד פנימיות יעקב ותיקונו בימי חנוכה",
+          "boundary_hash": "97dba3b5f39a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0093,
+            "kushya": 0.4607,
+            "mashal": 0.1243,
+            "yesod": 0.2306,
+            "tirutz": 0.1529,
+            "avodah": 0.0222
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הצורך ברגש הנפש בהלל ותמיהת שכר יוסף בעולם הזה",
+          "boundary_hash": "bc23bc58bf09",
+          "phrase_span": {
+            "word_range": [
+              69,
+              82
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              123
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.0984,
+            "mashal": 0.1216,
+            "yesod": 0.3447,
+            "tirutz": 0.4047,
+            "avodah": 0.0252
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "הבחנת חובת הלבבות בין שכר המעשה הגלוי לשכר מצפון הלב",
+          "boundary_hash": "ce211e97c86c",
+          "phrase_span": {
+            "word_range": [
+              123,
+              132
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "extent_span": {
+            "word_range": [
+              123,
+              181
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.1822,
+            "mashal": 0.0784,
+            "yesod": 0.2549,
+            "tirutz": 0.4359,
+            "avodah": 0.0467
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "ראיית הרמ״ע שמחשבה היא לבוש חיצוני ולא עבודה שבמצפון",
+          "boundary_hash": "16182ccff0be",
+          "phrase_span": {
+            "word_range": [
+              181,
+              191
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              181,
+              259
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.044,
+            "mashal": 0.0494,
+            "yesod": 0.1038,
+            "tirutz": 0.6616,
+            "avodah": 0.1394
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "מסקנת הסוגיה שתיקון הפנימיות תלוי ברגש הנפש ולא בעבודה קרה",
+          "boundary_hash": "50afa2fa7146",
+          "phrase_span": {
+            "word_range": [
+              259,
+              269
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              259,
+              310
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0351,
+            "mashal": 0.0294,
+            "yesod": 0.043,
+            "tirutz": 0.6774,
+            "avodah": 0.2111
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -424,7 +618,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.9",
       "angle_id": "ang-917d7667",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-04-06",
@@ -482,7 +677,8 @@
         ]
       ],
       "angle_id": "ang-c6443724",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s01-01",
@@ -540,7 +736,8 @@
           29,
           48
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s01-02",
@@ -596,7 +793,8 @@
           69,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-04-08",
@@ -653,7 +851,8 @@
           58,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s02-01",
@@ -725,7 +924,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את המדרש בראיית החשבון משעת נישואי לאה ובחיבורו לכתובים באיוב"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s02-02",
@@ -785,7 +985,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s02-03",
@@ -843,7 +1044,8 @@
         ]
       ],
       "angle_id": "ang-28555c80",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-04-10",
@@ -903,7 +1105,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kiddushin_39b.6",
       "angle_id": "ang-98a7cb47",
-      "angle_label_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה"
+      "angle_label_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5672-04-s02-071",
@@ -952,7 +1155,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

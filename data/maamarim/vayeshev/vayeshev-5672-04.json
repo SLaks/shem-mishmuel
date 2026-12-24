@@ -512,6 +512,166 @@
           "phrase_he": "ממארי דחושבנא",
           "gloss_he": "מבעלי החשבון, כינוי לצדיקים המדקדקים תמיד במצבם הרוחני"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "מדרש על עסקי השבטים ויהודה שלקח אשה ונברא אור משיח",
+          "boundary_hash": "f51921345177",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.5957,
+            "kushya": 0.2303,
+            "mashal": 0.0504,
+            "yesod": 0.053,
+            "tirutz": 0.047,
+            "avodah": 0.0235
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "פירוש הרבי מפרשיסחא שיהודה החל מחדש ודיוק הרבי מקאצק בדבריו",
+          "boundary_hash": "84a82a51fcde",
+          "phrase_span": {
+            "word_range": [
+              43,
+              61
+            ],
+            "checksum_3cons": "והר"
+          },
+          "extent_span": {
+            "word_range": [
+              43,
+              113
+            ],
+            "checksum_3cons": "והר"
+          },
+          "role_marginals": {
+            "opening": 0.0289,
+            "kushya": 0.5817,
+            "mashal": 0.1222,
+            "yesod": 0.2015,
+            "tirutz": 0.0486,
+            "avodah": 0.0172
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "מגמת אברהם אבינו וזרעו להקים אומה שלמה הקוראה בשם ה'",
+          "boundary_hash": "5ec7e6015a78",
+          "phrase_span": {
+            "word_range": [
+              113,
+              120
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              183
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0089,
+            "kushya": 0.076,
+            "mashal": 0.1505,
+            "yesod": 0.4565,
+            "tirutz": 0.2871,
+            "avodah": 0.0211
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "השוואת יהודה לרבן יוחנן בן זכאי העובד בלא פנייה לעצמו",
+          "boundary_hash": "3f03aca3feef",
+          "phrase_span": {
+            "word_range": [
+              183,
+              191
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              183,
+              367
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0333,
+            "mashal": 0.0658,
+            "yesod": 0.2276,
+            "tirutz": 0.634,
+            "avodah": 0.0358
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "tirutz",
+          "summary_he": "מידה זו היא אור משיח המוסר עצמו על כלל ישראל",
+          "boundary_hash": "e435e4118842",
+          "phrase_span": {
+            "word_range": [
+              367,
+              385
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              367,
+              458
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.0342,
+            "mashal": 0.0289,
+            "yesod": 0.0415,
+            "tirutz": 0.7097,
+            "avodah": 0.1768
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     }
   ],
@@ -594,7 +754,8 @@
         ]
       ],
       "angle_id": "ang-c306a95c",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5672-04-s01-01",
@@ -661,7 +822,8 @@
           0,
           45
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-02",
@@ -721,7 +883,8 @@
         ]
       ],
       "angle_id": "ang-30f37c01",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-03",
@@ -792,7 +955,8 @@
           56,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-06",
@@ -850,7 +1014,8 @@
         ]
       ],
       "angle_id": "ang-8fafd51f",
-      "angle_label_he": "בקשת יהודה להשתעבד תחת בנימין כמידת המלך הסובל בעד הכלל"
+      "angle_label_he": "בקשת יהודה להשתעבד תחת בנימין כמידת המלך הסובל בעד הכלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-07",
@@ -908,7 +1073,8 @@
         ]
       ],
       "angle_id": "ang-ca457ae9",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -109,7 +109,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושיית חסרון לשון השובע בפתרון החלום הטוב ודחיית תירוץ הרמב״ן",
+          "boundary_hash": "aa312a47c7e5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "שבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "שבע"
+          },
+          "role_marginals": {
+            "opening": 0.0972,
+            "kushya": 0.8224,
+            "mashal": 0.0282,
+            "yesod": 0.023,
+            "tirutz": 0.0188,
+            "avodah": 0.0103
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -342,7 +375,112 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "דיוק לשון האחדות בפרות והקבלת החלומות לחריש וקציר",
+          "boundary_hash": "0c2fe058accd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.2601,
+            "mashal": 0.0965,
+            "yesod": 0.6012,
+            "tirutz": 0.0322,
+            "avodah": 0.0059
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "דברי האבני נזר על הכנעת יהודה ושכלו הנבדל של יוסף",
+          "boundary_hash": "c5ea1d14f773",
+          "phrase_span": {
+            "word_range": [
+              75,
+              82
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              75,
+              198
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0481,
+            "mashal": 0.0947,
+            "yesod": 0.6854,
+            "tirutz": 0.1556,
+            "avodah": 0.0135
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "צירוף יהודה ויוסף כחיבור שמים וארץ המוליד את השובע",
+          "boundary_hash": "1c1ce6c1040c",
+          "phrase_span": {
+            "word_range": [
+              198,
+              209
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              198,
+              288
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0002,
+            "kushya": 0.0052,
+            "mashal": 0.0116,
+            "yesod": 0.8648,
+            "tirutz": 0.1133,
+            "avodah": 0.005
+          },
+          "hinge_span": {
+            "word_range": [
+              198,
+              199
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -380,6 +518,40 @@
           "char_end": 321,
           "phrase_he": "דמשתמע לכמה אנפי",
           "gloss_he": "ביטוי ארמי שמשמעו לשון הניתנת להתפרש בכמה פנים ומשמעויות"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "תירוץ חסרון אזכור השובע מפני שהשורש הרוחני כולל הכל ממילא",
+          "boundary_hash": "a6dad8357200",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0128,
+            "mashal": 0.0145,
+            "yesod": 0.0182,
+            "tirutz": 0.9043,
+            "avodah": 0.0486
+          },
+          "resolves_step_id": "p1-m1"
         }
       ]
     }
@@ -441,7 +613,8 @@
         ]
       ],
       "angle_id": "ang-7e67ee0c",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s01-02",
@@ -498,7 +671,8 @@
           16,
           40
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-02-s01-219",
@@ -564,7 +738,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_41.27.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_41.27.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s01-01",
@@ -631,7 +806,8 @@
           166,
           186
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-02-13",
@@ -689,7 +865,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.6",
       "angle_id": "ang-4f92b688",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-02-14",
@@ -757,7 +934,8 @@
         ]
       ],
       "angle_id": "ang-cf93bb03",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-01",
@@ -825,7 +1003,8 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-01",
@@ -883,7 +1062,8 @@
         ]
       ],
       "angle_id": "ang-1df8d15a",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-02-15",
@@ -941,7 +1121,8 @@
         ]
       ],
       "angle_id": "ang-3fe18811",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-02",
@@ -999,7 +1180,8 @@
           44,
           75
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-03",
@@ -1051,7 +1233,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-02-17",
@@ -1100,7 +1283,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-miketz-5678-02-17"
+      "unresolved_source_id": "unres-cit-miketz-5678-02-17",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-02-s02-220",
@@ -1172,7 +1356,8 @@
         ]
       ],
       "angle_id": "ang-98498f81",
-      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע"
+      "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-02",
@@ -1239,7 +1424,8 @@
         ]
       ],
       "angle_id": "ang-f46973c8",
-      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

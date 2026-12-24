@@ -200,6 +200,102 @@
           "phrase_he": "העלה לבו טינא",
           "gloss_he": "פגם וטמטום בלב מחמת גבורת התאוה הגופנית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "רמז שבעת קני המנורה למדות והשמן לחכמה השופעת עליהן",
+          "boundary_hash": "27c2512300ed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.2603,
+            "kushya": 0.2771,
+            "mashal": 0.0666,
+            "yesod": 0.3152,
+            "tirutz": 0.0489,
+            "avodah": 0.0319
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "כח התורה שמחכמה עליונה לשנות מהות המדות וטבען הגשמי",
+          "boundary_hash": "a902d5c894f8",
+          "phrase_span": {
+            "word_range": [
+              15,
+              22
+            ],
+            "checksum_3cons": "שהו"
+          },
+          "extent_span": {
+            "word_range": [
+              15,
+              82
+            ],
+            "checksum_3cons": "שהו"
+          },
+          "role_marginals": {
+            "opening": 0.0391,
+            "kushya": 0.3482,
+            "mashal": 0.0725,
+            "yesod": 0.4512,
+            "tirutz": 0.0657,
+            "avodah": 0.0232
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "אפסות החכמה הטבעית לשנות טבע הלב כמעשה אריסטו",
+          "boundary_hash": "add59f4b65de",
+          "phrase_span": {
+            "word_range": [
+              82,
+              93
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "extent_span": {
+            "word_range": [
+              82,
+              154
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.2117,
+            "mashal": 0.0711,
+            "yesod": 0.6229,
+            "tirutz": 0.0671,
+            "avodah": 0.021
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -262,6 +358,39 @@
           "char_end": 201,
           "phrase_he": "בשבירת הכלים",
           "gloss_he": "בירידת ניצוצות הקדושה לתוך הקליפות קודם בריאת העולם"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "מגמת היונים להשליט שכל אנושי והניצוצות הקדושים שבפילוסופיה",
+          "boundary_hash": "3c4e8836dd33",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              41
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.3078,
+            "mashal": 0.1882,
+            "yesod": 0.3019,
+            "tirutz": 0.1437,
+            "avodah": 0.0517
+          }
         }
       ]
     },
@@ -690,6 +819,168 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אַחַר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "סוד שליטת אדם הרע הגורמת להוצאת חלקי הטוב ממנו",
+          "boundary_hash": "1810c9522da7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0446,
+            "mashal": 0.0856,
+            "yesod": 0.5504,
+            "tirutz": 0.2901,
+            "avodah": 0.0269
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "שאיבת חכמת יוון לישראל והארת הנרות ברשות הרבים",
+          "boundary_hash": "e1d2986e7b59",
+          "phrase_span": {
+            "word_range": [
+              31,
+              49
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              31,
+              91
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0324,
+            "mashal": 0.0548,
+            "yesod": 0.303,
+            "tirutz": 0.583,
+            "avodah": 0.0247
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "שיטת בית הלל במידת הענווה ובהמשכת האור בהדרגה למטה",
+          "boundary_hash": "f454f260fd66",
+          "phrase_span": {
+            "word_range": [
+              91,
+              109
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              182
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1185,
+            "mashal": 0.0443,
+            "yesod": 0.31,
+            "tirutz": 0.4891,
+            "avodah": 0.0365
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "שיטת בית שמאי במידת הגבורות וביאור מיעוט ההשגה מרוב אור",
+          "boundary_hash": "35df0effb498",
+          "phrase_span": {
+            "word_range": [
+              182,
+              190
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "extent_span": {
+            "word_range": [
+              182,
+              294
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1027,
+            "mashal": 0.0238,
+            "yesod": 0.1047,
+            "tirutz": 0.6772,
+            "avodah": 0.0901
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "tirutz",
+          "summary_he": "יישוב הדלקה בשמנים פסולים בחנוכה על ידי ירידת האור למטה",
+          "boundary_hash": "f38273f7ec1a",
+          "phrase_span": {
+            "word_range": [
+              294,
+              312
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              294,
+              391
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.1288,
+            "mashal": 0.0257,
+            "yesod": 0.0863,
+            "tirutz": 0.559,
+            "avodah": 0.1969
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     }
   ],
@@ -752,7 +1043,8 @@
           191,
           233
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s02-03",
@@ -804,7 +1096,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_104.24",
       "angle_id": "ang-fc248754",
-      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע"
+      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s02-04",
@@ -874,7 +1167,8 @@
         }
       ],
       "angle_id": "ang-ac69b392",
-      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע"
+      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s02-05",
@@ -923,7 +1217,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5671-01-s02-05"
+      "unresolved_source_id": "unres-cit-chanukah-5671-01-s02-05",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s03-01",
@@ -981,7 +1276,8 @@
           78,
           104
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-chanukah-5671-01-04-001",
@@ -1047,7 +1343,8 @@
           29,
           47
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-02",
@@ -1113,7 +1410,8 @@
         ]
       ],
       "angle_id": "ang-d75350dc",
-      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-03",
@@ -1175,7 +1473,8 @@
         ]
       ],
       "angle_id": "ang-9d424820",
-      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל"
+      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-04",
@@ -1235,7 +1534,8 @@
         ]
       ],
       "angle_id": "ang-1933e9e6",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-05",
@@ -1295,7 +1595,8 @@
         ]
       ],
       "angle_id": "ang-3259effe",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-06",
@@ -1349,7 +1650,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_4.18",
       "angle_id": "ang-06c01258",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-07",
@@ -1422,7 +1724,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-08",
@@ -1489,7 +1792,8 @@
         ]
       ],
       "angle_id": "ang-b133021b",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-09",
@@ -1559,7 +1863,8 @@
         ]
       ],
       "angle_id": "ang-d38e7c01",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-10",
@@ -1620,7 +1925,8 @@
         }
       ],
       "angle_id": "ang-8a19f66d",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5671-01-s04-01",
@@ -1675,7 +1981,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5671-01-04-003",
@@ -1739,7 +2046,8 @@
           155,
           177
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s04-13",
@@ -1797,7 +2105,8 @@
         ]
       ],
       "angle_id": "ang-a8893f57",
-      "angle_label_he": "בירור הניצוצות מיון"
+      "angle_label_he": "בירור הניצוצות מיון",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1850,7 +2159,7 @@
       "distinctive_contribution_he": "שבעת קני המנורה כנגד שבע מדות הלב והשמן כנגד החכמה העליונה."
     },
     {
-      "theme_id": "auto-theme-top-0002",
+      "theme_id": "kavah-ein-zakuk-lah",
       "centrality": "flagship",
       "distinctive_contribution_he": "הדלקת נר חנוכה בגבולין כהסרת המסך בפני אור המנורה העליונה הדולקת תמיד משעת הדלקת אהרן."
     }

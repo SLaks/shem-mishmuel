@@ -320,6 +320,102 @@
           "phrase_he": "וברישא עושי והדר לשמוע",
           "gloss_he": "בתחילה מקיימים את המעשה ורק לאחר מכן זוכים להבנה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "דקדוק אביו בלשון לבבכם האוסר הליכה גם אחר היצר הטוב",
+          "boundary_hash": "52e034b7ab36",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "כתי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "כתי"
+          },
+          "role_marginals": {
+            "opening": 0.3449,
+            "kushya": 0.2447,
+            "mashal": 0.0827,
+            "yesod": 0.2145,
+            "tirutz": 0.0681,
+            "avodah": 0.0451
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קבלת עול מלכות שמים בעשייה מתוך ציווי המלך ללא תלות בהבנה",
+          "boundary_hash": "3b5fb688b449",
+          "phrase_span": {
+            "word_range": [
+              57,
+              67
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              173
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0636,
+            "kushya": 0.3763,
+            "mashal": 0.0979,
+            "yesod": 0.3383,
+            "tirutz": 0.0882,
+            "avodah": 0.0357
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "הקדמת נעשה לנשמע שאין ההבנה מתנה את העשייה אלא באה לאחריה",
+          "boundary_hash": "08a7ea8949a3",
+          "phrase_span": {
+            "word_range": [
+              173,
+              183
+            ],
+            "checksum_3cons": "והם"
+          },
+          "extent_span": {
+            "word_range": [
+              173,
+              209
+            ],
+            "checksum_3cons": "והם"
+          },
+          "role_marginals": {
+            "opening": 0.0079,
+            "kushya": 0.2216,
+            "mashal": 0.1093,
+            "yesod": 0.5307,
+            "tirutz": 0.0961,
+            "avodah": 0.0344
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -411,7 +507,40 @@
           }
         ]
       },
-      "step_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי"
+      "step_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי",
+          "boundary_hash": "20b51b7da26d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              91
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.2251,
+            "mashal": 0.1358,
+            "yesod": 0.2667,
+            "tirutz": 0.3121,
+            "avodah": 0.0549
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -567,7 +696,167 @@
           }
         ]
       },
-      "step_he": "התנגדות חכמי יון לשם אדנות בשמני ההיכל וזכיית החשמונאים למלכות שמים"
+      "step_he": "התנגדות חכמי יון לשם אדנות בשמני ההיכל וזכיית החשמונאים למלכות שמים",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "מוסר חכמי יון הנשען על השכל ולא על קבלת ציווי השם",
+          "boundary_hash": "a68402964562",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0708,
+            "mashal": 0.1186,
+            "yesod": 0.3397,
+            "tirutz": 0.326,
+            "avodah": 0.1404
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "מאבק חכמי יון בעבודת ישראל מתוך ציווי ונסיונם להחדיר כפירה זו",
+          "boundary_hash": "bb57dad0eb51",
+          "phrase_span": {
+            "word_range": [
+              44,
+              61
+            ],
+            "checksum_3cons": "וחכ"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              61
+            ],
+            "checksum_3cons": "וחכ"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0625,
+            "mashal": 0.1132,
+            "yesod": 0.3633,
+            "tirutz": 0.2551,
+            "avodah": 0.2025
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "טומאת שמני ההיכל כרמז לפגיעה במשיכת ישראל אחר שם האדנות והציווי",
+          "boundary_hash": "ae78864db75f",
+          "phrase_span": {
+            "word_range": [
+              61,
+              79
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              113
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0299,
+            "mashal": 0.0613,
+            "yesod": 0.2385,
+            "tirutz": 0.4613,
+            "avodah": 0.2062
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "avodah",
+          "summary_he": "שאלה מדוע כונו החשמונאים בלשון מלכות בעת הנצחון כשטרם מלכו",
+          "boundary_hash": "8eefd80db035",
+          "phrase_span": {
+            "word_range": [
+              113,
+              131
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              132
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0997,
+            "mashal": 0.0278,
+            "yesod": 0.0659,
+            "tirutz": 0.2765,
+            "avodah": 0.5287
+          }
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "avodah",
+          "summary_he": "קנאת החשמונאים למלכות שמים זיכתה אותם במלכות ובנס השמן הנמשך לפתילה",
+          "boundary_hash": "00305dd273e3",
+          "phrase_span": {
+            "word_range": [
+              132,
+              147
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              132,
+              168
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.031,
+            "mashal": 0.0323,
+            "yesod": 0.0582,
+            "tirutz": 0.2791,
+            "avodah": 0.5949
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -632,7 +921,8 @@
         ]
       ],
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-02",
@@ -688,7 +978,8 @@
           196,
           244
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-05",
@@ -750,7 +1041,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_4.22",
       "angle_id": "ang-a583d931",
-      "angle_label_he": "קושית לבבכם ביצר הטוב ומהות עול מלכות שמים בהקדמת נעשה"
+      "angle_label_he": "קושית לבבכם ביצר הטוב ומהות עול מלכות שמים בהקדמת נעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-06",
@@ -806,7 +1098,8 @@
           153,
           341
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s03-02",
@@ -857,7 +1150,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_13.25",
       "angle_id": "ang-5d8cc612",
-      "angle_label_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי"
+      "angle_label_he": "פירוש ולא תתורו כחקירה ואזהרה גם ביצר הטוב לציית בלי תנאי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s03-03",
@@ -909,7 +1203,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.4"
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s04-01",
@@ -965,7 +1260,8 @@
           16,
           30
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s04-02",
@@ -1034,7 +1330,8 @@
           213,
           252
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

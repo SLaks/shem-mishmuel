@@ -238,7 +238,104 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הצגת תמיהת יהודה בנימוסיהם ומדרש האיום בחרבו כלפי פרעה",
+          "boundary_hash": "3b1fd8638ac9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0556,
+            "kushya": 0.7008,
+            "mashal": 0.0517,
+            "yesod": 0.0667,
+            "tirutz": 0.1,
+            "avodah": 0.0252
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור שיהודה תלה גבורתו בשם השם ולא בכוח בשר",
+          "boundary_hash": "52394863a055",
+          "phrase_span": {
+            "word_range": [
+              48,
+              58
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              79
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0314,
+            "mashal": 0.0618,
+            "yesod": 0.2295,
+            "tirutz": 0.6673,
+            "avodah": 0.009
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "יישוב פתיחת יהודה בדיני בני נח להצדיק עזרת השם",
+          "boundary_hash": "3e3e84aa1359",
+          "phrase_span": {
+            "word_range": [
+              79,
+              97
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              79,
+              151
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0177,
+            "mashal": 0.0147,
+            "yesod": 0.021,
+            "tirutz": 0.8529,
+            "avodah": 0.0918
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -335,7 +432,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את ענין המדרש המובא במאמר בביאור מעשה פרעה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-02-s01-01",
@@ -413,7 +511,8 @@
           "one_line_note_he": "אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם",
           "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-02-04",
@@ -492,7 +591,8 @@
           "one_line_note_he": "אברבנאל מפרש שהפסוק מתאר את שלושת המעמדות במדינה אנשי החכמה המלחמה והעושר.",
           "excerpt_he": "ולי נראה בפירוש הפסוקים האלה דרך אחר והוא שהנביא שיער שאיזה עם וקבוץ אנשים שיהיה כפי מה שזכרו המדיניים, ותחלק אל שלש חלקים, החלק הראשון מהם הוא אנשי החכמה מעיינים פלוסופים ושופטים וכל בני אדם המתעסקים בספרים, והחלק הב' הוא מאנשי המלחמה ובכללו מלכים ושרים וסגנים ואנשיהם שוטרים הרודים בעם וכל איש המושל בגבורתו, והחלק"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-02-06",
@@ -551,7 +651,8 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-02-07",
@@ -622,7 +723,8 @@
           119,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-02-09",
@@ -675,7 +777,8 @@
       "source_version_url": "https://www.sefaria.org/Psalms_119.121",
       "source_url": "https://www.sefaria.org/Psalms_119.121",
       "angle_id": "ang-4ce31b32",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

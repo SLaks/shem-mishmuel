@@ -395,7 +395,104 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "יישוב קושיית התוספות בשיטת רבא מצד כוח שמירת השבת המגנה מן החיצונים",
+          "boundary_hash": "68b758d02751",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ארה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              277
+            ],
+            "checksum_3cons": "ארה"
+          },
+          "role_marginals": {
+            "opening": 0.0452,
+            "kushya": 0.7129,
+            "mashal": 0.0506,
+            "yesod": 0.0654,
+            "tirutz": 0.1012,
+            "avodah": 0.0246
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "מאמר רב באביי וקושיית האחרונים מדוע מיאן לקבלו משם רבי ירמיה",
+          "boundary_hash": "a7c473074bf3",
+          "phrase_span": {
+            "word_range": [
+              277,
+              295
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              277,
+              403
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.1143,
+            "mashal": 0.0545,
+            "yesod": 0.2026,
+            "tirutz": 0.6193,
+            "avodah": 0.0081
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "יישוב דעת רב שאין חוששין לפשיעה במצווה חביבה של נר חנוכה",
+          "boundary_hash": "101aa29a00a3",
+          "phrase_span": {
+            "word_range": [
+              403,
+              421
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              403,
+              498
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0745,
+            "mashal": 0.0153,
+            "yesod": 0.0222,
+            "tirutz": 0.8051,
+            "avodah": 0.081
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -524,7 +621,8 @@
         ]
       ],
       "angle_id": "ang-34f9d60a",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-02-02",
@@ -585,7 +683,8 @@
           112,
           124
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-02-s01-085",
@@ -643,7 +742,8 @@
           72,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-02-03",
@@ -702,7 +802,8 @@
           329,
           391
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-02-s01-086",
@@ -751,7 +852,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-02-s01-087",
@@ -800,7 +902,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-02-s01-01",
@@ -855,7 +958,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5673-02-05",
@@ -914,7 +1018,8 @@
         ]
       ],
       "angle_id": "ang-b124224e",
-      "angle_label_he": "ביאור שיטת רבא ורב בנר חנוכה מצד שמירת השבת והימנעות"
+      "angle_label_he": "ביאור שיטת רבא ורב בנר חנוכה מצד שמירת השבת והימנעות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

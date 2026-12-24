@@ -219,7 +219,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ברש\"י אעפ\"י שיש להם לצדיקים לתלות במעשיהם הטובים אין מבקשים מאת המקום אלא מתנת",
+          "boundary_hash": "76c502c42607",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              92
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "role_marginals": {
+            "opening": 0.1446,
+            "kushya": 0.7843,
+            "mashal": 0.0134,
+            "yesod": 0.0336,
+            "tirutz": 0.0181,
+            "avodah": 0.006
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ואינו מובן שמקרא מלא הוא (משלי כ\"ז א') אל תתהלל ביום מחר כ' לא",
+          "boundary_hash": "29e09df17560",
+          "phrase_span": {
+            "word_range": [
+              97,
+              115
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              92,
+              133
+            ],
+            "checksum_3cons": "במע"
+          },
+          "role_marginals": {
+            "opening": 0.0002,
+            "kushya": 0.9517,
+            "mashal": 0.0086,
+            "yesod": 0.0348,
+            "tirutz": 0.004,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              97,
+              99
+            ],
+            "checksum_3cons": "ואי"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -422,6 +493,72 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּוַדַּאי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "סיוע הקב״ה למבקש לקיים מצוות בכוונה זכה מדין תומכי דאורייתא",
+          "boundary_hash": "2c6c56e39646",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0215,
+            "mashal": 0.0535,
+            "yesod": 0.3939,
+            "tirutz": 0.5272,
+            "avodah": 0.0033
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "יישוב דברי רש״י והרבי מקאצק בתפלת משה להיכנס לארץ לקיום מצוותיה",
+          "boundary_hash": "7d06e5c78b29",
+          "phrase_span": {
+            "word_range": [
+              85,
+              103
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              165
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.016,
+            "mashal": 0.0143,
+            "yesod": 0.0398,
+            "tirutz": 0.8493,
+            "avodah": 0.0788
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -519,7 +656,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מאשר ומבהיר את תפקיד הראיה שהביא רשי"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s02-013",
@@ -568,7 +706,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-s02-dw01",
@@ -620,7 +759,8 @@
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "הבאת שמועה בעל פה בניסוח חופשי השונה מן הלשון הכתובה במקור"
-      }
+      },
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-02",
@@ -671,7 +811,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_27.1"
+      "source_version_url": "https://www.sefaria.org/Proverbs_27.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s02-014",
@@ -737,7 +878,8 @@
           0,
           38
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5673-01-s02-01",
@@ -802,7 +944,8 @@
           0,
           43
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-015",
@@ -853,7 +996,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_18.10"
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_18.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-016",
@@ -904,7 +1048,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Kedoshim_5.4"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Kedoshim_5.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-fts04",
@@ -962,7 +1107,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Duties_of_the_Heart,_Introduction_of_the_Author_9"
+      "source_version_url": "https://www.sefaria.org/Duties_of_the_Heart,_Introduction_of_the_Author_9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-017",
@@ -1015,7 +1161,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Otzar_Midrashim%2C_Midrash_Vayissu_%28%27And_They_Journeyed%27%29_2"
+      "source_version_url": "https://www.sefaria.org/Otzar_Midrashim%2C_Midrash_Vayissu_%28%27And_They_Journeyed%27%29_2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-018",
@@ -1075,7 +1222,8 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

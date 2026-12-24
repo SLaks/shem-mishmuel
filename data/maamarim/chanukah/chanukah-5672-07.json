@@ -328,6 +328,101 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "דּוּנוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "ציטוט ספר יצירה על המלכת אות עין ברוגז ובגדי טבת וכבד",
+          "boundary_hash": "5a0372056520",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              23
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "role_marginals": {
+            "opening": 0.7118,
+            "kushya": 0.1358,
+            "mashal": 0.0316,
+            "yesod": 0.0743,
+            "tirutz": 0.028,
+            "avodah": 0.0186
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "opening",
+          "summary_he": "זיהוי טבת כעין ימין דזעיר אנפין לצד הרוגז והדין משבט דן",
+          "boundary_hash": "541a447aadb9",
+          "phrase_span": {
+            "word_range": [
+              23,
+              34
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              23,
+              96
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.2826,
+            "kushya": 0.4422,
+            "mashal": 0.0538,
+            "yesod": 0.1713,
+            "tirutz": 0.037,
+            "avodah": 0.013
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "סילוק הדינים והפיכת רוגז הטבת לקדושה על ידי שאדם דן יצרו",
+          "boundary_hash": "0bf812f61e0a",
+          "phrase_span": {
+            "word_range": [
+              96,
+              110
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              180
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0236,
+            "kushya": 0.4257,
+            "mashal": 0.1206,
+            "yesod": 0.3598,
+            "tirutz": 0.0541,
+            "avodah": 0.0162
+          }
+        }
       ]
     },
     {
@@ -430,6 +525,40 @@
           "phrase_he": "דאית בי' עון",
           "gloss_he": "שנמצא בה לשון חטא ופגם ולכן נמנעה מלברוא בה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "צמד עון וענו באות עין וכוח העין הטובה להפכם",
+          "boundary_hash": "5a998d6a195b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.1602,
+            "mashal": 0.0907,
+            "yesod": 0.6706,
+            "tirutz": 0.0556,
+            "avodah": 0.019
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -520,6 +649,40 @@
           "phrase_he": "גדי קישור ידים",
           "gloss_he": "ציטוט מפיוט לשבת שקלים על לקיחת הברכות בעורות הגדיים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "דוגמת הגדי הנלקח משעיר עשו לקרבן ולברכות יעקב",
+          "boundary_hash": "7bdb8a14a87b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              70
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0635,
+            "mashal": 0.1229,
+            "yesod": 0.5886,
+            "tirutz": 0.1889,
+            "avodah": 0.0322
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -599,6 +762,40 @@
           "char_end": 218,
           "phrase_he": "הצחיחא דדמא",
           "gloss_he": "הדם הצח והמבורר שהכבד מזכך ושולח אל הלב"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה",
+          "boundary_hash": "365b9126b3d8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0443,
+            "mashal": 0.0839,
+            "yesod": 0.4746,
+            "tirutz": 0.3622,
+            "avodah": 0.0329
+          },
+          "resolves_step_id": "p1-m3"
         }
       ]
     },
@@ -816,6 +1013,104 @@
           "phrase_he": "לאו מלכא אנא",
           "gloss_he": "אמרת תלמודית שדרך המלך להשפיע טוב בלא לקבל תמורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "פירוש לשון המליך על עין טובה המיטיבה לזולת בלי תמורה",
+          "boundary_hash": "ac482ca23edb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              54
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0229,
+            "mashal": 0.0442,
+            "yesod": 0.3256,
+            "tirutz": 0.5784,
+            "avodah": 0.0283
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "חיבור המלכת אות עין עם הפיכת הרוגז, טבת, גדי וכבד לקדושה",
+          "boundary_hash": "e9e0f6902c6f",
+          "phrase_span": {
+            "word_range": [
+              54,
+              72
+            ],
+            "checksum_3cons": "ועי"
+          },
+          "extent_span": {
+            "word_range": [
+              54,
+              147
+            ],
+            "checksum_3cons": "ועי"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0149,
+            "mashal": 0.0152,
+            "yesod": 0.0691,
+            "tirutz": 0.8379,
+            "avodah": 0.0626
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "tirutz",
+          "summary_he": "ביאור שלושת מישורי ההיפוך בגדי בעולם, טבת בשנה וכבד בנפש",
+          "boundary_hash": "9a07c9c94232",
+          "phrase_span": {
+            "word_range": [
+              147,
+              160
+            ],
+            "checksum_3cons": "וצר"
+          },
+          "extent_span": {
+            "word_range": [
+              147,
+              224
+            ],
+            "checksum_3cons": "וצר"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0117,
+            "mashal": 0.0107,
+            "yesod": 0.0459,
+            "tirutz": 0.8334,
+            "avodah": 0.0977
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -877,7 +1172,40 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "אזהרת שמירה מכעס בחודש טבת והבטחת יכולת ההתהפכות לטוב"
+      "step_he": "אזהרת שמירה מכעס בחודש טבת והבטחת יכולת ההתהפכות לטוב",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "avodah",
+          "summary_he": "אזהרת שמירה מכעס בחודש טבת והבטחת יכולת ההתהפכות לטוב",
+          "boundary_hash": "0f5b6ca506b6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0293,
+            "mashal": 0.0225,
+            "yesod": 0.0731,
+            "tirutz": 0.3627,
+            "avodah": 0.5094
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -939,7 +1267,8 @@
         ]
       ],
       "angle_id": "ang-3f194ef4",
-      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש"
+      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-02",
@@ -995,7 +1324,8 @@
           "char_end": 383,
           "exact_text": "לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-03",
@@ -1057,7 +1387,8 @@
         ]
       ],
       "angle_id": "ang-23005a55",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-05",
@@ -1117,7 +1448,8 @@
           25,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-06",
@@ -1168,7 +1500,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.16",
       "angle_id": "ang-8c48d4da",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-07",
@@ -1225,7 +1558,8 @@
         ]
       ],
       "angle_id": "ang-b57883e1",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-08",
@@ -1276,7 +1610,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_15b.4.2",
       "angle_id": "ang-b1f0f4ae",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-09",
@@ -1336,7 +1671,8 @@
         ]
       ],
       "angle_id": "ang-00356101",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-10",
@@ -1394,7 +1730,8 @@
           68,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s05-01",
@@ -1454,7 +1791,8 @@
           8,
           61
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s05-02",
@@ -1529,7 +1867,8 @@
           107,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-01",
@@ -1585,7 +1924,8 @@
           134,
           159
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-02",
@@ -1634,7 +1974,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_6.6"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-03",
@@ -1688,7 +2029,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_27.16",
       "angle_id": "ang-d51de5c5",
-      "angle_label_he": "דוגמת הגדי הנלקח משעיר עשו לקרבן ולברכות יעקב"
+      "angle_label_he": "דוגמת הגדי הנלקח משעיר עשו לקרבן ולברכות יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-04",
@@ -1744,7 +2086,8 @@
           46,
           75
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s07-01",
@@ -1806,7 +2149,8 @@
           70,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s07-02",
@@ -1859,7 +2203,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_13.25",
       "angle_id": "ang-367b799b",
-      "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה"
+      "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-01",
@@ -1967,7 +2312,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-02",
@@ -2026,7 +2372,8 @@
           124,
           143
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-03",
@@ -2086,7 +2433,8 @@
         ]
       ],
       "angle_id": "ang-c9d7724a",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-04",
@@ -2144,7 +2492,8 @@
         ]
       ],
       "angle_id": "ang-23005a55",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-05",
@@ -2195,7 +2544,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Positive_Commandments_83.1"
+      "source_version_url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Positive_Commandments_83.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-07",
@@ -2244,7 +2594,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-06-s08-07"
+      "unresolved_source_id": "unres-cit-chanukah-5672-06-s08-07",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-12",
@@ -2303,7 +2654,8 @@
         ]
       ],
       "angle_id": "ang-bd037414",
-      "angle_label_he": "סיכום המלכת העין הטובה המהפכת את עשו בקדושה בכל המישורים"
+      "angle_label_he": "סיכום המלכת העין הטובה המהפכת את עשו בקדושה בכל המישורים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-13",
@@ -2356,7 +2708,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_13.25",
       "angle_id": "ang-367b799b",
-      "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה"
+      "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s09-01",
@@ -2411,7 +2764,8 @@
           254,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -205,7 +205,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה,",
+          "boundary_hash": "c3afb3016052",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "role_marginals": {
+            "opening": 0.4887,
+            "kushya": 0.3685,
+            "mashal": 0.0265,
+            "yesod": 0.0676,
+            "tirutz": 0.0367,
+            "avodah": 0.0119
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין דמאחר שהי' שנים אלו בתכלית השלימות איך הי' בחו\"ל שאיננה ראוי לשלימות",
+          "boundary_hash": "c61a126dc223",
+          "phrase_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              101
+            ],
+            "checksum_3cons": "בצע"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.979,
+            "mashal": 0.0038,
+            "yesod": 0.0098,
+            "tirutz": 0.0026,
+            "avodah": 0.0007
+          },
+          "hinge_span": {
+            "word_range": [
+              52,
+              54
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -397,7 +468,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ביאור דברי הזוהר על עץ החיים לעומת תהפוכות עץ הדעת",
+          "boundary_hash": "c6782383d24c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.033,
+            "kushya": 0.1963,
+            "mashal": 0.0898,
+            "yesod": 0.6183,
+            "tirutz": 0.0565,
+            "avodah": 0.0062
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "איסור אכילת עץ החיים לאחר החטא ומשמעות החרב המתהפכת",
+          "boundary_hash": "ee7c7b390b18",
+          "phrase_span": {
+            "word_range": [
+              64,
+              82
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              242
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0131,
+            "kushya": 0.1356,
+            "mashal": 0.0592,
+            "yesod": 0.445,
+            "tirutz": 0.3334,
+            "avodah": 0.0136
+          },
+          "hinge_span": {
+            "word_range": [
+              64,
+              66
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -582,7 +726,111 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "דברי אביו האדמו״ר מדוע שבת נחשבת קבע ולא ארעי",
+          "boundary_hash": "5316b5e5d423",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.5923,
+            "mashal": 0.0699,
+            "yesod": 0.2351,
+            "tirutz": 0.071,
+            "avodah": 0.0277
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "סימן הקדושה העליונה בכך שאינה פוסקת במהלך כל השבת",
+          "boundary_hash": "24176d071c4b",
+          "phrase_span": {
+            "word_range": [
+              146,
+              164
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              146,
+              190
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.007,
+            "kushya": 0.2023,
+            "mashal": 0.1055,
+            "yesod": 0.3323,
+            "tirutz": 0.3365,
+            "avodah": 0.0163
+          },
+          "hinge_span": {
+            "word_range": [
+              146,
+              148
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "השוואת שבת וימי המעשה לעץ החיים ולעץ הדעת",
+          "boundary_hash": "527a6112c280",
+          "phrase_span": {
+            "word_range": [
+              190,
+              199
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              190,
+              223
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.2969,
+            "mashal": 0.1406,
+            "yesod": 0.4019,
+            "tirutz": 0.1056,
+            "avodah": 0.0485
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -637,7 +885,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "הדגמה מן החמה הבלתי משתנה לעומת הלבנה המתרבת ומתמעטת",
+          "boundary_hash": "4fc722d5b82f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0572,
+            "mashal": 0.2386,
+            "yesod": 0.5146,
+            "tirutz": 0.1592,
+            "avodah": 0.0265
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -718,7 +1000,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים",
+          "boundary_hash": "f994a1311f96",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0762,
+            "mashal": 0.1433,
+            "yesod": 0.3607,
+            "tirutz": 0.3737,
+            "avodah": 0.0418
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -809,6 +1125,40 @@
           "phrase_he": "בעלמא דנוקבא",
           "gloss_he": "בעולם המקבל המשתנה כדוגמת הלבנה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "השבטים כנגד חודשי הלבנה והחשש להשלמתם מחוץ לארץ ישראל",
+          "boundary_hash": "8bbd01a9cf3e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0308,
+            "mashal": 0.0584,
+            "yesod": 0.4009,
+            "tirutz": 0.4796,
+            "avodah": 0.0294
+          },
+          "resolves_step_id": "p4-m1"
+        }
       ]
     },
     {
@@ -840,7 +1190,48 @@
           "expanded_he": "בחוץ לארץ"
         }
       ],
-      "step_he": "יישוב הקושיא כי יעקב עץ החיים יכול להשתלם גם במצרים"
+      "step_he": "יישוב הקושיא כי יעקב עץ החיים יכול להשתלם גם במצרים",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "יישוב הקושיא כי יעקב עץ החיים יכול להשתלם גם במצרים",
+          "boundary_hash": "09e7226b72a6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0147,
+            "mashal": 0.0203,
+            "yesod": 0.0501,
+            "tirutz": 0.9041,
+            "avodah": 0.0097
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -972,7 +1363,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "tirutz",
+          "summary_he": "פירוש בחינת עקב כביטול המאפשר לכלול מידות מתחלפות כאחת",
+          "boundary_hash": "02c2a4498df2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              127
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.2079,
+            "mashal": 0.1274,
+            "yesod": 0.2401,
+            "tirutz": 0.3856,
+            "avodah": 0.0359
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "yesod",
+          "summary_he": "חיזוק עמידת יעקב במצרים מכוח כלליותו כעץ החיים",
+          "boundary_hash": "00cb44233f9c",
+          "phrase_span": {
+            "word_range": [
+              127,
+              145
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              127,
+              165
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.158,
+            "mashal": 0.1535,
+            "yesod": 0.393,
+            "tirutz": 0.2592,
+            "avodah": 0.0344
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1095,6 +1552,72 @@
           "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ישיבת",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "יְשִׁיבַת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י.1",
+          "stage": "tirutz",
+          "summary_he": "ביאור האריז״ל שקליפת מצרים היא שכחת כל התפעלות טובה",
+          "boundary_hash": "8de29f64b8ad",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0461,
+            "mashal": 0.0542,
+            "yesod": 0.2173,
+            "tirutz": 0.5689,
+            "avodah": 0.1114
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p10-m2",
+          "seg_index": 10,
+          "move_index": 2,
+          "sub_label_he": "י.2",
+          "stage": "tirutz",
+          "summary_he": "עמידת יעקב כעץ החיים להתיש כוחה של קליפת מצרים",
+          "boundary_hash": "8e6b6f74fc8d",
+          "phrase_span": {
+            "word_range": [
+              51,
+              64
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              152
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0304,
+            "mashal": 0.0285,
+            "yesod": 0.1133,
+            "tirutz": 0.68,
+            "avodah": 0.1456
+          },
+          "resolves_step_id": "p4-m1"
         }
       ]
     },
@@ -1304,7 +1827,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "המעבר לביאור פשוט מדוע נדרשה שלמותו במצרים דווקא",
+          "boundary_hash": "dd028cc09bae",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.1295,
+            "mashal": 0.0273,
+            "yesod": 0.0484,
+            "tirutz": 0.4619,
+            "avodah": 0.331
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "tirutz",
+          "summary_he": "חלוקת ארבע הגזירות וזמני התגשמותן כהכנה לגאולה",
+          "boundary_hash": "76db5dbe5c86",
+          "phrase_span": {
+            "word_range": [
+              56,
+              63
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              385
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0883,
+            "mashal": 0.0194,
+            "yesod": 0.1455,
+            "tirutz": 0.4274,
+            "avodah": 0.3168
+          },
+          "hinge_span": {
+            "word_range": [
+              56,
+              58
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1366,7 +1962,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "angle_id": "ang-b9b969fe",
-      "angle_label_he": "שאלת השלמות של יעקב במצרים לעומת בריחתו מלבן לחוץ לארץ"
+      "angle_label_he": "שאלת השלמות של יעקב במצרים לעומת בריחתו מלבן לחוץ לארץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-05",
@@ -1430,7 +2027,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s02-016",
@@ -1486,7 +2084,8 @@
           63,
           85
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-06",
@@ -1544,7 +2143,8 @@
           64,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-07",
@@ -1600,7 +2200,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_24.12"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_24.12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-08",
@@ -1656,7 +2257,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6"
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s03-017",
@@ -1724,7 +2326,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Pinchas_110.760"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Pinchas_110.760",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s03-01",
@@ -1793,7 +2396,8 @@
           103,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-12",
@@ -1849,7 +2453,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_28.237"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_28.237",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-13",
@@ -1905,7 +2510,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_28.238"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_28.238",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-14",
@@ -1976,7 +2582,8 @@
         }
       ],
       "angle_id": "ang-bfde1514",
-      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-sham-vayechi-5672-01-s03-1165",
@@ -2032,7 +2639,8 @@
           254,
           355
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s04-023",
@@ -2088,7 +2696,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash%2C_Tikuna_Kadma%27ah_21"
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash%2C_Tikuna_Kadma%27ah_21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s04-01",
@@ -2157,7 +2766,8 @@
           349,
           433
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-24",
@@ -2206,7 +2816,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-01-24"
+      "unresolved_source_id": "unres-cit-vayechi-5672-01-24",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s05-026",
@@ -2282,7 +2893,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Chayei_Sara_19.206"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Chayei_Sara_19.206",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s05-01",
@@ -2350,7 +2962,8 @@
           166,
           200
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s05-01",
@@ -2415,7 +3028,8 @@
           9,
           44
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-15",
@@ -2473,7 +3087,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_2.3.8",
       "angle_id": "ang-4d76631a",
-      "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים"
+      "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-16",
@@ -2529,7 +3144,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.9"
+      "source_version_url": "https://www.sefaria.org/Genesis_37.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-17",
@@ -2594,7 +3210,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s06-01",
@@ -2661,7 +3278,8 @@
         ]
       ],
       "angle_id": "ang-09217102",
-      "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים"
+      "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s06-01",
@@ -2717,7 +3335,8 @@
           77,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s07-030",
@@ -2775,7 +3394,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_43.11"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_43.11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-18",
@@ -2831,7 +3451,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23"
+      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s09-032",
@@ -2887,7 +3508,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_10.9"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_10.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-19",
@@ -2941,7 +3563,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_15.3",
       "angle_id": "ang-7080d32a",
-      "angle_label_he": "טעם קריאת שמו יעקב מצד ביטולו הגמור וכלליות מידותיו"
+      "angle_label_he": "טעם קריאת שמו יעקב מצד ביטולו הגמור וכלליות מידותיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s09-01",
@@ -2999,7 +3622,8 @@
           384,
           433
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s09-02",
@@ -3055,7 +3679,8 @@
           18,
           38
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-20",
@@ -3113,7 +3738,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_9.34"
+      "source_version_url": "https://www.sefaria.org/Exodus_9.34",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s10-01",
@@ -3171,7 +3797,8 @@
           384,
           433
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s10-034",
@@ -3223,7 +3850,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-23",
@@ -3296,7 +3924,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_15.13",
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s11-035",
@@ -3345,7 +3974,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s11-036",
@@ -3401,7 +4031,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s11-01",
@@ -3453,7 +4084,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_1.6",
       "angle_id": "ang-b0459c73",
-      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
+      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

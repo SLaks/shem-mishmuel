@@ -290,6 +290,173 @@
           "phrase_he": "רישא דכל דרגין",
           "gloss_he": "ראש כל המדרגות העליונות בקבלה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "מחלוקת בית שמאי ובית הלל במספר הנרות ונימוקיהם בגמרא",
+          "boundary_hash": "f25fd68cf28b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "בשא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "בשא"
+          },
+          "role_marginals": {
+            "opening": 0.4939,
+            "kushya": 0.1903,
+            "mashal": 0.0367,
+            "yesod": 0.2197,
+            "tirutz": 0.0407,
+            "avodah": 0.0188
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הטעם הראשון של נר חנוכה נפתח בשאלת הצורך בנס המנורה",
+          "boundary_hash": "34f2d8ac259c",
+          "phrase_span": {
+            "word_range": [
+              30,
+              40
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "extent_span": {
+            "word_range": [
+              30,
+              55
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0221,
+            "kushya": 0.8127,
+            "mashal": 0.0196,
+            "yesod": 0.1232,
+            "tirutz": 0.0167,
+            "avodah": 0.0058
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "מענה המפרשים שהנס הראה את חיבת ישראל ועורר אהבה גדולה",
+          "boundary_hash": "1c0395a8b938",
+          "phrase_span": {
+            "word_range": [
+              55,
+              63
+            ],
+            "checksum_3cons": "ותי"
+          },
+          "extent_span": {
+            "word_range": [
+              55,
+              84
+            ],
+            "checksum_3cons": "ותי"
+          },
+          "role_marginals": {
+            "opening": 0.0086,
+            "kushya": 0.2231,
+            "mashal": 0.0846,
+            "yesod": 0.6358,
+            "tirutz": 0.04,
+            "avodah": 0.0079
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "נר חנוכה כחפץ של מצווה המשמש כלי ושמירה לאהבת השם",
+          "boundary_hash": "3625589f9c6a",
+          "phrase_span": {
+            "word_range": [
+              84,
+              96
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "extent_span": {
+            "word_range": [
+              84,
+              137
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.245,
+            "mashal": 0.1025,
+            "yesod": 0.5666,
+            "tirutz": 0.0611,
+            "avodah": 0.0205
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "הטעם השני שהנר ממשיך שכל התורה הנבדל ומאיר אורות עליונים",
+          "boundary_hash": "ab6b1363743a",
+          "phrase_span": {
+            "word_range": [
+              137,
+              155
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              137,
+              264
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0769,
+            "mashal": 0.0326,
+            "yesod": 0.8645,
+            "tirutz": 0.0178,
+            "avodah": 0.007
+          },
+          "hinge_span": {
+            "word_range": [
+              137,
+              139
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -489,6 +656,86 @@
           "phrase_he": "הקדש טעות הוי הקדש",
           "gloss_he": "הקדש שנעשה בטעות חל ותופס למפרע לשיטת בית שמאי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ויש לומר דבזה איפלגו ב\"ש וב\"ה עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה שמדת",
+          "boundary_hash": "d3d4a5e218c3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0129,
+            "mashal": 0.0257,
+            "yesod": 0.9256,
+            "tirutz": 0.03,
+            "avodah": 0.005
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל דב\"ה באשר היו ענוים יתירים,",
+          "boundary_hash": "e4f660c62e0d",
+          "phrase_span": {
+            "word_range": [
+              106,
+              112
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              101,
+              121
+            ],
+            "checksum_3cons": "וענ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.007,
+            "mashal": 0.0141,
+            "yesod": 0.9249,
+            "tirutz": 0.0488,
+            "avodah": 0.0049
+          },
+          "hinge_span": {
+            "word_range": [
+              106,
+              107
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -613,7 +860,79 @@
           }
         ]
       },
-      "step_he": "טעם הפוחת והולך לבית שמאי כמידת ההתפעלות והאהבה המתמעטת בכל יום"
+      "step_he": "טעם הפוחת והולך לבית שמאי כמידת ההתפעלות והאהבה המתמעטת בכל יום",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "ולפי האמור יתפרש הענין פוחת והולך או מוסיף והולך,",
+          "boundary_hash": "34cfa96f01ec",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0374,
+            "mashal": 0.1382,
+            "yesod": 0.1678,
+            "tirutz": 0.6117,
+            "avodah": 0.0396
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "למה זה דומה לאיש עני מדוכא שהרויח בפעם אחת אלף ככר כסף,",
+          "boundary_hash": "176447c74ebe",
+          "phrase_span": {
+            "word_range": [
+              62,
+              74
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              147
+            ],
+            "checksum_3cons": "יום"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.4815,
+            "mashal": 0.0848,
+            "yesod": 0.1292,
+            "tirutz": 0.2778,
+            "avodah": 0.0257
+          },
+          "hinge_span": {
+            "word_range": [
+              62,
+              63
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -732,6 +1051,79 @@
           "phrase_he": "יהב חכמה לחכימין",
           "gloss_he": "נותן חכמה לחכמים פסוק בארמית מספר דניאל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "אך ב\"ה לפי ענין וטעם השני של נרות חנוכה שהוא לעורר השפעת אור החכמה",
+          "boundary_hash": "56bde82f76ec",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0353,
+            "mashal": 0.0621,
+            "yesod": 0.2564,
+            "tirutz": 0.6215,
+            "avodah": 0.0216
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "למה שהוא, ולא לחכמה שהיא רחוקה ממהותו,",
+          "boundary_hash": "016de74b089e",
+          "phrase_span": {
+            "word_range": [
+              45,
+              52
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              101
+            ],
+            "checksum_3cons": "חומ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.2787,
+            "mashal": 0.0132,
+            "yesod": 0.0305,
+            "tirutz": 0.6168,
+            "avodah": 0.0603
+          },
+          "hinge_span": {
+            "word_range": [
+              45,
+              46
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p4-m2"
+        }
       ]
     },
     {
@@ -834,6 +1226,40 @@
           "phrase_he": "דאינהו לא חזו מזלייהו חזו",
           "gloss_he": "אף שהם עצמם אינם רואים המלאך והשר שלהם רואה בארמית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת למעלה",
+          "boundary_hash": "18caa071c41a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0264,
+            "mashal": 0.03,
+            "yesod": 0.0737,
+            "tirutz": 0.7208,
+            "avodah": 0.1481
+          },
+          "resolves_step_id": "p4-m2"
+        }
       ]
     },
     {
@@ -908,7 +1334,41 @@
           }
         ]
       },
-      "step_he": "השוואת המוסיף והולך לכלל מעלין בקודש כשהארה קודמת גורמת לגדולה ממנה"
+      "step_he": "השוואת המוסיף והולך לכלל מעלין בקודש כשהארה קודמת גורמת לגדולה ממנה",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "השוואת המוסיף והולך לכלל מעלין בקודש כשהארה קודמת גורמת לגדולה ממנה",
+          "boundary_hash": "bc9109cd238e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "וענ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              84
+            ],
+            "checksum_3cons": "וענ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0246,
+            "mashal": 0.0201,
+            "yesod": 0.0336,
+            "tirutz": 0.4943,
+            "avodah": 0.4246
+          },
+          "resolves_step_id": "p4-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -970,7 +1430,8 @@
         ]
       ],
       "angle_id": "ang-9d424820",
-      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל"
+      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-02",
@@ -1030,7 +1491,8 @@
         ]
       ],
       "angle_id": "ang-12ba42a0",
-      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5677-01-02-028",
@@ -1103,7 +1565,8 @@
           61,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-03",
@@ -1155,7 +1618,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_27.19",
       "angle_id": "ang-3798fa72",
-      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-04",
@@ -1213,7 +1677,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-05",
@@ -1280,7 +1745,8 @@
         ]
       ],
       "angle_id": "ang-0d0407d9",
-      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-06",
@@ -1338,7 +1804,8 @@
         ]
       ],
       "angle_id": "ang-b3b68a9d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s02-07",
@@ -1396,7 +1863,8 @@
         ]
       ],
       "angle_id": "ang-a0ce7bbc",
-      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5677-01-02-029",
@@ -1456,7 +1924,8 @@
           47,
           56
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s03-01",
@@ -1514,7 +1983,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s03-02",
@@ -1582,7 +2052,8 @@
         ]
       ],
       "angle_id": "ang-5d991dd3",
-      "angle_label_he": "היסוד למחלוקת אם האדם עושה עצמו כלי או ממשיך אור"
+      "angle_label_he": "היסוד למחלוקת אם האדם עושה עצמו כלי או ממשיך אור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s03-03",
@@ -1638,7 +2109,8 @@
           85,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s05-01",
@@ -1694,7 +2166,8 @@
           92,
           123
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-01-s05-040",
@@ -1743,7 +2216,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s06-01",
@@ -1803,7 +2277,8 @@
         ]
       ],
       "angle_id": "ang-d71aeee0",
-      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת"
+      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s06-02",
@@ -1863,7 +2338,8 @@
           283,
           301
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s06-03",
@@ -1921,7 +2397,8 @@
         ]
       ],
       "angle_id": "ang-14bebcb5",
-      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת"
+      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-01-s07-01",
@@ -1981,7 +2458,8 @@
         ]
       ],
       "angle_id": "ang-d71aeee0",
-      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת"
+      "angle_label_he": "השוואת הפוחת והולך לפרי החג המשמשים כלים לאהבה המתמעטת",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

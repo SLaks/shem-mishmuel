@@ -351,6 +351,167 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "כְּנֶגֶד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "יחוס ראשי חדשים לשבטים על פי הטור וראש חודש טבת לאשר",
+          "boundary_hash": "174b19bcf7ed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              25
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.241,
+            "kushya": 0.2945,
+            "mashal": 0.0716,
+            "yesod": 0.3145,
+            "tirutz": 0.047,
+            "avodah": 0.0313
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "רמיזת ברכות יעקב ומשה לאשר שראש חודשו חל בימי חנוכה בשמן",
+          "boundary_hash": "75459d45ed52",
+          "phrase_span": {
+            "word_range": [
+              25,
+              34
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              25,
+              51
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0098,
+            "kushya": 0.2924,
+            "mashal": 0.0871,
+            "yesod": 0.552,
+            "tirutz": 0.0422,
+            "avodah": 0.0165
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "ביאור הזוהר שהשמן רומז לסטרא דימינא ומקור כל הברכות בעולם",
+          "boundary_hash": "d996b0062fb7",
+          "phrase_span": {
+            "word_range": [
+              51,
+              59
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              132
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0572,
+            "mashal": 0.0771,
+            "yesod": 0.7535,
+            "tirutz": 0.0939,
+            "avodah": 0.0157
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "קושית העולם מה מעלת נס השמן לעומת נסי המקדש והגבולין",
+          "boundary_hash": "2bfb2094ea9e",
+          "phrase_span": {
+            "word_range": [
+              132,
+              149
+            ],
+            "checksum_3cons": "ומי"
+          },
+          "extent_span": {
+            "word_range": [
+              132,
+              190
+            ],
+            "checksum_3cons": "ומי"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0308,
+            "mashal": 0.0608,
+            "yesod": 0.6547,
+            "tirutz": 0.2283,
+            "avodah": 0.0235
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "תירוץ הקושיא כי הגיעו לשורש מקור הברכה ולא לברכה פרטית",
+          "boundary_hash": "75c72692b9f6",
+          "phrase_span": {
+            "word_range": [
+              190,
+              197
+            ],
+            "checksum_3cons": "ושו"
+          },
+          "extent_span": {
+            "word_range": [
+              190,
+              204
+            ],
+            "checksum_3cons": "ושו"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0359,
+            "mashal": 0.0445,
+            "yesod": 0.4532,
+            "tirutz": 0.3214,
+            "avodah": 0.1434
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -438,6 +599,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "דִּמְיוֹנִי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "יישוב העדר סעודה בחנוכה מפני שזכר מקור הברכה ממשיך לפרטים",
+          "boundary_hash": "2698aa68cc5f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0294,
+            "mashal": 0.0295,
+            "yesod": 0.048,
+            "tirutz": 0.7034,
+            "avodah": 0.186
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -499,7 +694,8 @@
           435,
           444
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-03",
@@ -552,7 +748,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.20",
       "angle_id": "ang-1b3552a7",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-04",
@@ -606,7 +803,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_33.24",
       "angle_id": "ang-cf43bca7",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-06",
@@ -674,7 +872,8 @@
         ]
       ],
       "angle_id": "ang-22b35f03",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-07",
@@ -740,7 +939,8 @@
         ]
       ],
       "angle_id": "ang-9f83dc69",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -816,7 +1016,8 @@
           310,
           453
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-08",
@@ -874,7 +1075,8 @@
         ]
       ],
       "angle_id": "ang-18882253",
-      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-09",
@@ -936,7 +1138,8 @@
           190,
           216
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s03-01",
@@ -985,7 +1188,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_111.4"
+      "source_version_url": "https://www.sefaria.org/Psalms_111.4",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

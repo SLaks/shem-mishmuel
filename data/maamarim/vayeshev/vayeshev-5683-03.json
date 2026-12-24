@@ -125,7 +125,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם"
+      "step_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם",
+          "boundary_hash": "c14b8a03323d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.2504,
+            "kushya": 0.2813,
+            "mashal": 0.0992,
+            "yesod": 0.1425,
+            "tirutz": 0.1271,
+            "avodah": 0.0996
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -264,6 +297,40 @@
           "phrase_he": "תבעל לטפסר תחילה",
           "gloss_he": "גזירת היוונים שתהיה הבתולה נמסרת למושל הנכרי קודם נישואיה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "אובדן מעלת יוון בקלקול המוח והלב וחיזוק ישראל לשמירת הלב והעיניים",
+          "boundary_hash": "be6df9fbbbc2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              119
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0144,
+            "kushya": 0.0907,
+            "mashal": 0.0529,
+            "yesod": 0.0789,
+            "tirutz": 0.558,
+            "avodah": 0.2052
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -320,7 +387,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s12-02",
@@ -372,7 +440,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_9.22",
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s12-03",
@@ -430,7 +499,8 @@
         ]
       ],
       "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s12-04",
@@ -480,7 +550,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_9.25"
+      "source_version_url": "https://www.sefaria.org/Genesis_9.25",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s13-02",
@@ -536,7 +607,8 @@
           125,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s13-03",
@@ -594,7 +666,8 @@
         ]
       ],
       "angle_id": "ang-8a00e937",
-      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s13-05",
@@ -664,7 +737,8 @@
         ]
       ],
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

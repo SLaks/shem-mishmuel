@@ -178,7 +178,47 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות הקדושה"
+      "step_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות הקדושה",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות הקדושה",
+          "boundary_hash": "dcfdf0b12bbd",
+          "phrase_span": {
+            "word_range": [
+              3,
+              11
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              117
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.0592,
+            "kushya": 0.8382,
+            "mashal": 0.0161,
+            "yesod": 0.0325,
+            "tirutz": 0.0378,
+            "avodah": 0.0161
+          },
+          "hinge_span": {
+            "word_range": [
+              3,
+              4
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -306,7 +346,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s11-01",
@@ -367,7 +408,8 @@
         }
       ],
       "angle_id": "ang-aeda1e65",
-      "angle_label_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות"
+      "angle_label_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s11-03",
@@ -417,7 +459,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Miketz_10.161"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Miketz_10.161",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

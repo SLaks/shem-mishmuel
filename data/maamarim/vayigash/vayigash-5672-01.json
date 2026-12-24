@@ -310,7 +310,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו',",
+          "boundary_hash": "acb965cf824d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.7858,
+            "kushya": 0.1122,
+            "mashal": 0.0194,
+            "yesod": 0.0482,
+            "tirutz": 0.0257,
+            "avodah": 0.0087
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין בשלמא יוסף נתוסף לו אחר שקידש ש\"ש שמעיקרא הי' נקרא יוסף ואח\"כ",
+          "boundary_hash": "4b6df8f5ad0f",
+          "phrase_span": {
+            "word_range": [
+              79,
+              94
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              74,
+              228
+            ],
+            "checksum_3cons": "נקר"
+          },
+          "role_marginals": {
+            "opening": 0.0094,
+            "kushya": 0.9586,
+            "mashal": 0.0066,
+            "yesod": 0.0213,
+            "tirutz": 0.0033,
+            "avodah": 0.0008
+          },
+          "hinge_span": {
+            "word_range": [
+              79,
+              81
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -440,7 +511,79 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "מעלת ההסתר בהמשכת השפע מול מעלת ההתגלות בהעלאת העולם התחתון",
+          "boundary_hash": "626f5ae1252d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              138
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.5923,
+            "mashal": 0.0617,
+            "yesod": 0.3252,
+            "tirutz": 0.0169,
+            "avodah": 0.0022
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "זיקת מידת יוסף ליסוד והמשכה מלמעלה ומידת יהודה למלכות והתעוררות מלמטה",
+          "boundary_hash": "f460782befeb",
+          "phrase_span": {
+            "word_range": [
+              138,
+              156
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              138,
+              200
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0087,
+            "mashal": 0.0168,
+            "yesod": 0.9291,
+            "tirutz": 0.0427,
+            "avodah": 0.0021
+          },
+          "hinge_span": {
+            "word_range": [
+              138,
+              140
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -605,7 +748,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה",
+          "boundary_hash": "34db5053eacc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              187
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.1376,
+            "mashal": 0.0684,
+            "yesod": 0.3407,
+            "tirutz": 0.4267,
+            "avodah": 0.0248
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -668,7 +845,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "השתקפות שני שלבי ההמשכה וההתעוררות בסדר קדושת יום השבת",
+          "boundary_hash": "efb34e619d6a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ודו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "ודו"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0377,
+            "mashal": 0.1039,
+            "yesod": 0.1845,
+            "tirutz": 0.5073,
+            "avodah": 0.1651
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -751,7 +962,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "חתימת פשר המשל במדרש ואיחוד שתי המידות בגאולה העתידה",
+          "boundary_hash": "5ace484e2818",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0257,
+            "mashal": 0.0236,
+            "yesod": 0.0365,
+            "tirutz": 0.5724,
+            "avodah": 0.3386
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -837,7 +1082,8 @@
           "one_line_note_he": "העץ יוסף מבאר שמשמעות ויגש היא קריבת הדעות והלבבות עד שיהודה עמד על דעת יוסף.",
           "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5672-01-s02-01",
@@ -929,7 +1175,8 @@
           "one_line_note_he": "הרב פנינים מבאר שכשם שאיש תבונה קושר דבר בדבר לדלות פנימיות עצת חברו כך עשה יהודה מול יוסף.",
           "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-354",
@@ -1014,7 +1261,8 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-03",
@@ -1101,7 +1349,8 @@
           "excerpt_he": "כי אם הלחם אשר הוא אוכל וגו'. בפרשת ויהי מקץ כי לא יוכלון המצרים לאכול וגו' ולקמן כשאמר ולא חשך ממני מאומה כי אם אותך וגו' לא חשש להזכיר הלחם:"
         }
       ],
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-358",
@@ -1161,7 +1410,8 @@
         ]
       ],
       "angle_id": "ang-7f94a895",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-359",
@@ -1215,7 +1465,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar%2C_Vayikra_10.4",
       "angle_id": "ang-812036c1",
-      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
+      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-01",
@@ -1269,7 +1520,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s02-02",
@@ -1321,7 +1573,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.8",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s02-360",
@@ -1370,7 +1623,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s03-361",
@@ -1428,7 +1682,8 @@
           0,
           9
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s03-362",
@@ -1477,7 +1732,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s03-363",
@@ -1526,7 +1782,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5672-01-s03-01",
@@ -1616,7 +1873,8 @@
           "one_line_note_he": "המלבי\"ם מבאר את משטמת עשו שבלבו ומחשבותיו הנסתרות לנקום ביעקב ובאביו",
           "excerpt_he": "וישטם עשו. המשטמה היא שמרוב השנאה חושב מחשבות להיות לשטן לו, והיה המשטמה על הברכה אשר ברכו אביו, וזה כולל גם משטמה על אביו על שקיים את הברכה. גם יל\"פ על הברכה שברך יצחק לעשו שא\"ל את אחיך תעבד ששעבד אותו אל יעקב, ויאמר עשו בלבו, לנקום בין מאביו בין מיעקב, ע\"י שיהרוג את יעקב, ואביו יתאבל עליו, שעז\"א יקרבו ימי אבל אבי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-01-09",
@@ -1677,7 +1935,8 @@
         ]
       ],
       "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-01-10",
@@ -1735,7 +1994,8 @@
           51,
           71
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s04-368",
@@ -1807,7 +2067,8 @@
           63,
           74
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s04-02",
@@ -1873,7 +2134,8 @@
           0,
           122
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s04-01",
@@ -1939,7 +2201,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-01-12",
@@ -2004,7 +2267,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s04-03",
@@ -2064,7 +2328,8 @@
         }
       ],
       "angle_id": "ang-121150c8",
-      "angle_label_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה"
+      "angle_label_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-01-s05-371",
@@ -2116,7 +2381,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Vayikra_10.4"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Vayikra_10.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s05-01",
@@ -2172,7 +2438,8 @@
           102,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s05-02",
@@ -2225,7 +2492,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5672-01-13",
@@ -2277,7 +2545,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_15"
+      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-01-14",
@@ -2334,7 +2603,8 @@
           204,
           289
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-01-s06-01",
@@ -2391,7 +2661,8 @@
           108,
           175
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -2616,7 +2887,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0057",
+      "theme_id": "mashiach-ben-yosef-uben-david",
       "centrality": "flagship",
       "distinctive_contribution_he": "שלבי התעוררות הגאולה האחרונה"
     }

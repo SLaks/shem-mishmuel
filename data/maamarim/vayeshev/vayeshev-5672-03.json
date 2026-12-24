@@ -270,7 +270,135 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "step_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דיוק בלשון לכו ונהרגהו שבמקום אחר משמש לזירוז לשון עמידה",
+          "boundary_hash": "d828e771c2dd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "role_marginals": {
+            "opening": 0.556,
+            "kushya": 0.1897,
+            "mashal": 0.0634,
+            "yesod": 0.1164,
+            "tirutz": 0.0482,
+            "avodah": 0.0263
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הבאת דברי האבני נזר שהשבטים לא פעלו בכעס אלא ברצון ושיקול",
+          "boundary_hash": "35a650d90803",
+          "phrase_span": {
+            "word_range": [
+              37,
+              55
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              37,
+              85
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0273,
+            "kushya": 0.4178,
+            "mashal": 0.1257,
+            "yesod": 0.362,
+            "tirutz": 0.0489,
+            "avodah": 0.0183
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "פירוש לכו היינו לכו מבחינת השנאה הפסולה לדון ותלבשו רצון טהור",
+          "boundary_hash": "bffd4956b949",
+          "phrase_span": {
+            "word_range": [
+              85,
+              103
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              118
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.0419,
+            "mashal": 0.0887,
+            "yesod": 0.5777,
+            "tirutz": 0.2631,
+            "avodah": 0.0232
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "דברי הרבי מאלכסנדר שאף חוסר סובלנות לעוולה נחשב נגיעה הפוסלת לדין",
+          "boundary_hash": "e31093e160af",
+          "phrase_span": {
+            "word_range": [
+              118,
+              136
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              118,
+              167
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0113,
+            "kushya": 0.0392,
+            "mashal": 0.0403,
+            "yesod": 0.1144,
+            "tirutz": 0.6387,
+            "avodah": 0.1561
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -337,7 +465,8 @@
         ]
       ],
       "angle_id": "ang-6c0104eb",
-      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים"
+      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-02",
@@ -390,7 +519,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_25.8",
       "angle_id": "ang-269299ef",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-03",
@@ -455,7 +585,8 @@
           463,
           494
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-04",
@@ -504,7 +635,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_23.2.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_23.2.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-05",
@@ -567,7 +699,8 @@
         ]
       ],
       "angle_id": "ang-e036f548",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף"
+      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-06",
@@ -630,7 +763,8 @@
         ]
       ],
       "angle_id": "ang-d5372a48",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5672-01-10-055",
@@ -688,7 +822,8 @@
         }
       ],
       "source_text_available": false,
-      "unresolved_source_id": "unres-4302c0523a"
+      "unresolved_source_id": "unres-4302c0523a",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s10-08",
@@ -752,7 +887,8 @@
         ]
       ],
       "angle_id": "ang-8e2515f0",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

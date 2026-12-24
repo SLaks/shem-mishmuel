@@ -343,6 +343,174 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "עֲלֵיהֶם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דברי האבני נזר על שתי מצוות חנוכה כתיקון עין ופה",
+          "boundary_hash": "c299b89c659c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "בחנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "בחנ"
+          },
+          "role_marginals": {
+            "opening": 0.2353,
+            "kushya": 0.2975,
+            "mashal": 0.0729,
+            "yesod": 0.3159,
+            "tirutz": 0.0469,
+            "avodah": 0.0315
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "מעבר מעלות העין והפה של יוון בני יפת לישראל",
+          "boundary_hash": "c8890d09edf8",
+          "phrase_span": {
+            "word_range": [
+              49,
+              62
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              81
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.2762,
+            "mashal": 0.0847,
+            "yesod": 0.5752,
+            "tirutz": 0.0424,
+            "avodah": 0.0166
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "משמעות לשון הגדה כהמשכת קדושה פנימה במקום אל החיצונים",
+          "boundary_hash": "fea9efc4ca7f",
+          "phrase_span": {
+            "word_range": [
+              81,
+              93
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              135
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0327,
+            "mashal": 0.064,
+            "yesod": 0.6833,
+            "tirutz": 0.2044,
+            "avodah": 0.0136
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "נטילת הקדושה מיוון משום שסמכו עליה למרוד כאחטא ואשוב",
+          "boundary_hash": "2d0e5044a982",
+          "phrase_span": {
+            "word_range": [
+              135,
+              153
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              135,
+              201
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0311,
+            "mashal": 0.057,
+            "yesod": 0.543,
+            "tirutz": 0.3457,
+            "avodah": 0.0214
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "חיזוק שמירת הלב והעיניים בחנוכה כהכנה לחודשי טבת ושבט",
+          "boundary_hash": "976a878c9dec",
+          "phrase_span": {
+            "word_range": [
+              201,
+              217
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              201,
+              249
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0168,
+            "mashal": 0.0166,
+            "yesod": 0.5991,
+            "tirutz": 0.2736,
+            "avodah": 0.092
+          },
+          "hinge_span": {
+            "word_range": [
+              201,
+              203
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -398,7 +566,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_9.22",
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s02-02",
@@ -470,7 +639,8 @@
         ]
       ],
       "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-10-s02-01",
@@ -530,7 +700,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s02-04",
@@ -588,7 +759,8 @@
           421,
           434
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-10-s02-019",
@@ -660,7 +832,8 @@
         }
       ],
       "angle_id": "ang-2c857f0a",
-      "angle_label_he": "תיקון העין והפה בנרות והלל על ידי נטילת מעלת יפת מיוון"
+      "angle_label_he": "תיקון העין והפה בנרות והלל על ידי נטילת מעלת יפת מיוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s02-06",
@@ -715,7 +888,8 @@
           263,
           317
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s02-07",
@@ -772,7 +946,8 @@
           29,
           65
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s02-08",
@@ -830,7 +1005,8 @@
         ]
       ],
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

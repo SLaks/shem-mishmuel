@@ -272,7 +272,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושית הסליחה לאחים וביאור התעלות עונג שבת מעל שלשת הזמנים",
+          "boundary_hash": "6f0626e51951",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              283
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "role_marginals": {
+            "opening": 0.0465,
+            "kushya": 0.8661,
+            "mashal": 0.0236,
+            "yesod": 0.0391,
+            "tirutz": 0.015,
+            "avodah": 0.0098
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -387,6 +420,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "חַלּוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "טעם שתים עשרה חלות ושלש סעודות שבת ככוללות את כל השינויים",
+          "boundary_hash": "e30da339636d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              154
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0461,
+            "mashal": 0.0972,
+            "yesod": 0.7214,
+            "tirutz": 0.1152,
+            "avodah": 0.0178
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -496,6 +563,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "זָכוֹר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "תירוץ עצת יוסף לרפא את האחים בשמחת השבת והתחלת התשובה",
+          "boundary_hash": "5948045ad0dc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              150
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0677,
+            "mashal": 0.0178,
+            "yesod": 0.0252,
+            "tirutz": 0.8308,
+            "avodah": 0.0564
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -570,7 +671,8 @@
         ]
       ],
       "angle_id": "ang-ad7a4432",
-      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב"
+      "angle_label_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-03-s01-02",
@@ -639,7 +741,8 @@
           "one_line_note_he": "צרור המור מבאר שאף שמכירת יוסף היתה מעשה מגונה הראוי לעונש ניחמם יוסף בהשגחת ה'.",
           "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-03-s01-423",
@@ -718,7 +821,8 @@
           "one_line_note_he": "הצרור המור מבאר כדברי השם משמואל שאף שהשגחת ה׳ סובבה את הירידה נותר מעשה האחים מגונה וחייב.",
           "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-03-05",
@@ -780,7 +884,8 @@
         }
       ],
       "angle_id": "ang-160d6745",
-      "angle_label_he": "ביאור סעודת השבת והגביע כהכשרת האחים להשראת רוח הקודש"
+      "angle_label_he": "ביאור סעודת השבת והגביע כהכשרת האחים להשראת רוח הקודש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-03-s01-01",
@@ -841,7 +946,8 @@
       "angle_id": "ang-eff24bf4",
       "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-03-06",
@@ -900,7 +1006,8 @@
         ]
       ],
       "angle_id": "ang-a781d966",
-      "angle_label_he": "קושית הסליחה לאחים וביאור התעלות עונג שבת מעל שלשת הזמנים"
+      "angle_label_he": "קושית הסליחה לאחים וביאור התעלות עונג שבת מעל שלשת הזמנים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-03-s01-424",
@@ -949,7 +1056,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5674-03-02-011",
@@ -1005,7 +1113,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.5.9"
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.5.9",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-03-s03-01",
@@ -1086,7 +1195,8 @@
           "one_line_note_he": "האלשיך מבאר על פי המדרש את מהלך פיוסו של יוסף עם אחיו ובכייתו על צוארי בנימין כדי שידברו אתו.",
           "excerpt_he": "ויהי כראותו כי כל זה איננו שוה לשידברו אתו. בקש לעשות הוראה שיכירו בה כי לבו שלם אתם שעל בנימין בכה על צוואריו הוא על צרת זרעו כאשר נבאר ולא על מה שהצר לעצמו. גם לא נשק לו ואל כל יתר אחיו נשק ובכה על צרת עצמם וכאשר נבאר בס\"ד ועל ידי כן דברו. והנה הקשו רז\"ל (ב\"ר פ' צ\"ג) וכי שני צוארים הי' לבנימין. אלא ראה ברוח הקודש שבה"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-03-s03-02",
@@ -1144,7 +1254,8 @@
           68,
           84
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-03-s03-03",
@@ -1197,7 +1308,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Beitzah_16a.1.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Beitzah_16a.1.1",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

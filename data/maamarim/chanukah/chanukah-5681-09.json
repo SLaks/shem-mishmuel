@@ -274,6 +274,103 @@
           "phrase_he": "מקריב חביתין",
           "gloss_he": "מנחת סולת של כהן גדול הקרבה בכל יום כיום חנוכתו לעבודה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "מדרש הפסיקתא על אחפש בנרות ופירוש חושך יוון כהסתרת חובת הנפש",
+          "boundary_hash": "8fda840749fa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "בפס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "בפס"
+          },
+          "role_marginals": {
+            "opening": 0.2354,
+            "kushya": 0.295,
+            "mashal": 0.0722,
+            "yesod": 0.3147,
+            "tirutz": 0.0471,
+            "avodah": 0.0357
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "דברי הב\"ח על עצלות ישראל ודמיון השפל מול הכרת משה רבנו",
+          "boundary_hash": "74833d144b88",
+          "phrase_span": {
+            "word_range": [
+              57,
+              69
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              147
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.281,
+            "mashal": 0.0869,
+            "yesod": 0.566,
+            "tirutz": 0.042,
+            "avodah": 0.0193
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "התהפכות החושך להתלהבות והסבר הנס בפך של כהן גדול המתחדש תמיד",
+          "boundary_hash": "fab032ae1315",
+          "phrase_span": {
+            "word_range": [
+              147,
+              163
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "extent_span": {
+            "word_range": [
+              147,
+              212
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0217,
+            "mashal": 0.0477,
+            "yesod": 0.7389,
+            "tirutz": 0.1743,
+            "avodah": 0.0163
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -364,7 +461,41 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "פירוש חנוך לנער כשמירת התלהבות החינוך בהוספה והתחדשות מתמדת בחנוכה"
+      "step_he": "פירוש חנוך לנער כשמירת התלהבות החינוך בהוספה והתחדשות מתמדת בחנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "פירוש חנוך לנער כשמירת התלהבות החינוך בהוספה והתחדשות מתמדת בחנוכה",
+          "boundary_hash": "138eea2cebcf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              121
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0167,
+            "mashal": 0.0432,
+            "yesod": 0.1608,
+            "tirutz": 0.7237,
+            "avodah": 0.0548
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -442,6 +573,39 @@
           "phrase_he": "עון זוטא נמי משתכח",
           "gloss_he": "אפילו חטא קטן ודק מתגלה ונמצא לאור הנר המרובה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "avodah",
+          "summary_he": "סגירת המאמר בביאור אחפש את ירושלים בנרות והליכה ממדרגה למדרגה",
+          "boundary_hash": "be900096160c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              78
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.017,
+            "mashal": 0.0144,
+            "yesod": 0.0239,
+            "tirutz": 0.3572,
+            "avodah": 0.5857
+          }
+        }
       ]
     }
   ],
@@ -509,7 +673,8 @@
           431,
           449
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-09-s01-01",
@@ -579,7 +744,8 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-02",
@@ -652,7 +818,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את הרקע המחשבתי של דרשת המדרש על החושך"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-03",
@@ -708,7 +875,8 @@
           101,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-04",
@@ -757,7 +925,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5681-08-s04-04"
+      "unresolved_source_id": "unres-cit-chanukah-5681-08-s04-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-05",
@@ -816,7 +985,8 @@
         ]
       ],
       "angle_id": "ang-f6eccaa6",
-      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-09-s01-01",
@@ -875,7 +1045,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-06",
@@ -933,7 +1104,8 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s04-07",
@@ -983,7 +1155,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menachot_51b"
+      "source_version_url": "https://www.sefaria.org/Menachot_51b",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s05-01",
@@ -1035,7 +1208,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_22.6",
       "angle_id": "ang-1a5e7d8e",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s05-02",
@@ -1093,7 +1267,8 @@
         ]
       ],
       "angle_id": "ang-8f21baf1",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s06-01",
@@ -1150,7 +1325,8 @@
         ]
       ],
       "angle_id": "ang-a57df8a5",
-      "angle_label_he": "סגירת המאמר בביאור אחפש את ירושלים בנרות והליכה ממדרגה"
+      "angle_label_he": "סגירת המאמר בביאור אחפש את ירושלים בנרות והליכה ממדרגה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s06-02",
@@ -1210,7 +1386,8 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-09-s03-044",
@@ -1259,7 +1436,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s06-04",
@@ -1311,7 +1489,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_22.6"
+      "source_version_url": "https://www.sefaria.org/Proverbs_22.6",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

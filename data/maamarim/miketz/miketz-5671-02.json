@@ -145,7 +145,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "דיוק במדרש יוסף מול דברי חובת הלבבות על עולם המצפון",
+          "boundary_hash": "86b88929f484",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.072,
+            "kushya": 0.3252,
+            "mashal": 0.1055,
+            "yesod": 0.3279,
+            "tirutz": 0.1035,
+            "avodah": 0.0658
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "המחשבה היא לבוש בלבד והעולם הבא נקנה ברגשי הנפש בלבד",
+          "boundary_hash": "f3eb52e9bd05",
+          "phrase_span": {
+            "word_range": [
+              51,
+              64
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              125
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.048,
+            "mashal": 0.0421,
+            "yesod": 0.1498,
+            "tirutz": 0.668,
+            "avodah": 0.0854
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -219,7 +283,8 @@
         }
       ],
       "angle_id": "ang-b3d34f70",
-      "angle_label_he": "ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם"
+      "angle_label_he": "ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-02-02",
@@ -275,7 +340,8 @@
           477,
           514
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-02-04",
@@ -331,7 +397,8 @@
           127,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

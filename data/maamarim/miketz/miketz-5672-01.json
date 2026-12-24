@@ -317,6 +317,77 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "וְתַקִּיפָא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "תמיהת המדרש בשבח ביטחון יוסף ויסוד המהר״ל בשלוש המלכויות והרביעית",
+          "boundary_hash": "d52cffa75db3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.3958,
+            "kushya": 0.462,
+            "mashal": 0.0444,
+            "yesod": 0.0418,
+            "tirutz": 0.0377,
+            "avodah": 0.0183
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ביאור המלכויות כנגד מידות האבות ויוסף הכוללן כנגד מלכות אדום",
+          "boundary_hash": "dd039da7c4e8",
+          "phrase_span": {
+            "word_range": [
+              60,
+              78
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              294
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0663,
+            "kushya": 0.5359,
+            "mashal": 0.0387,
+            "yesod": 0.3172,
+            "tirutz": 0.0345,
+            "avodah": 0.0074
+          },
+          "hinge_span": {
+            "word_range": [
+              60,
+              62
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
       ]
     },
     {
@@ -528,7 +599,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון גמור",
+          "boundary_hash": "3f3bfadf18bd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              246
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0417,
+            "kushya": 0.4529,
+            "mashal": 0.1147,
+            "yesod": 0.2364,
+            "tirutz": 0.1373,
+            "avodah": 0.017
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -694,7 +798,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "הקושיא מדוע נמנע יוסף מלהודיע לאביו ותירוץ הרמב״ן על קיום החלומות",
+          "boundary_hash": "37a3caccd89a",
+          "phrase_span": {
+            "word_range": [
+              5,
+              18
+            ],
+            "checksum_3cons": "מדו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.9644,
+            "mashal": 0.0064,
+            "yesod": 0.0219,
+            "tirutz": 0.0054,
+            "avodah": 0.0013
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              6
+            ],
+            "checksum_3cons": "מדו"
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "הרחבת התירוץ על ימי המאסר מתוך ביטחון והתבטלות כמידת יצחק ויעקב",
+          "boundary_hash": "a958dce03937",
+          "phrase_span": {
+            "word_range": [
+              58,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              58,
+              235
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.4511,
+            "mashal": 0.0947,
+            "yesod": 0.401,
+            "tirutz": 0.0457,
+            "avodah": 0.0055
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -1027,6 +1203,104 @@
           "note_he": "חילוף דפוס בין ד לר בצירוף סדר העולם",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "סֵדֶר"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "תפקיד יוסף כצדיק יסוד עולם להיישר את אחיו בדברי אמת",
+          "boundary_hash": "99ad37194683",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0369,
+            "mashal": 0.0793,
+            "yesod": 0.2412,
+            "tirutz": 0.6291,
+            "avodah": 0.0119
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "חומרת הדקדוק עם הצדיק ומירוקו בעצירת הדיבור עשר שנים במאסר",
+          "boundary_hash": "a6c157742d02",
+          "phrase_span": {
+            "word_range": [
+              67,
+              85
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              67,
+              229
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0354,
+            "mashal": 0.0567,
+            "yesod": 0.1771,
+            "tirutz": 0.6941,
+            "avodah": 0.0355
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "tirutz",
+          "summary_he": "יישוב התמיהה הראשונה שדווקא עונשו על זכרתני מוכיח גודל ביטחונו",
+          "boundary_hash": "fe606829d3d2",
+          "phrase_span": {
+            "word_range": [
+              229,
+              243
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              229,
+              407
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0292,
+            "mashal": 0.0378,
+            "yesod": 0.0946,
+            "tirutz": 0.806,
+            "avodah": 0.0301
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -1438,6 +1712,132 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "יִישּׁוּב"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "avodah",
+          "summary_he": "דברי אביו על הימשכות השמן לפתילה כמשל לביטחון גמור בהשם",
+          "boundary_hash": "3658dbd94176",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.21,
+            "mashal": 0.0711,
+            "yesod": 0.2174,
+            "tirutz": 0.2555,
+            "avodah": 0.2422
+          }
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "avodah",
+          "summary_he": "קושיית הרבי מקוצק בעונג שבת והקלות של הביטחון בעת טובה",
+          "boundary_hash": "a2e41088ee86",
+          "phrase_span": {
+            "word_range": [
+              75,
+              93
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              75,
+              145
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1507,
+            "mashal": 0.0473,
+            "yesod": 0.1035,
+            "tirutz": 0.3101,
+            "avodah": 0.3868
+          }
+        },
+        {
+          "step_id": "p6-m3",
+          "seg_index": 6,
+          "move_index": 3,
+          "sub_label_he": "ו.3",
+          "stage": "avodah",
+          "summary_he": "עיקר העבודה בנר חנוכה להידבק בהשם בעת חושך והסתר פנים",
+          "boundary_hash": "641b9f73a673",
+          "phrase_span": {
+            "word_range": [
+              145,
+              163
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              145,
+              254
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0195,
+            "mashal": 0.0244,
+            "yesod": 0.0517,
+            "tirutz": 0.5134,
+            "avodah": 0.3895
+          }
+        },
+        {
+          "step_id": "p6-m4",
+          "seg_index": 6,
+          "move_index": 4,
+          "sub_label_he": "ו.4",
+          "stage": "avodah",
+          "summary_he": "הארת השבת אחר העבודה בחול ויישוב קושיית התוספות בנר חנוכה",
+          "boundary_hash": "1a7460cd2c30",
+          "phrase_span": {
+            "word_range": [
+              254,
+              271
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              254,
+              343
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0378,
+            "mashal": 0.0335,
+            "yesod": 0.0501,
+            "tirutz": 0.216,
+            "avodah": 0.6576
+          }
+        }
       ]
     }
   ],
@@ -1494,7 +1894,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-01-04",
@@ -1584,7 +1985,8 @@
         }
       ],
       "angle_id": "ang-71669696",
-      "angle_label_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד"
+      "angle_label_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-07",
@@ -1661,7 +2063,8 @@
           340,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-06",
@@ -1751,7 +2154,8 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s02-052",
@@ -1814,7 +2218,8 @@
         ]
       ],
       "angle_id": "ang-b8551140",
-      "angle_label_he": "שיטת המהר\"ל בחטאי שלוש המלכיות ובכלליות מלכות אדום הרביעית"
+      "angle_label_he": "שיטת המהר\"ל בחטאי שלוש המלכיות ובכלליות מלכות אדום הרביעית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-10",
@@ -1871,7 +2276,8 @@
           64,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-05",
@@ -1930,7 +2336,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chagigah_4a.10",
       "angle_id": "ang-0d04a2ed",
-      "angle_label_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד"
+      "angle_label_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s02-01",
@@ -1989,7 +2396,8 @@
           104,
           183
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-11",
@@ -2041,7 +2449,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.9",
       "angle_id": "ang-917d7667",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-01-12",
@@ -2100,7 +2509,8 @@
         ]
       ],
       "angle_id": "ang-708c491f",
-      "angle_label_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
+      "angle_label_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-13",
@@ -2158,7 +2568,8 @@
         ]
       ],
       "angle_id": "ang-77d4805d",
-      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-15",
@@ -2231,7 +2642,8 @@
         }
       ],
       "angle_id": "ang-820a5809",
-      "angle_label_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון"
+      "angle_label_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s03-055",
@@ -2303,7 +2715,8 @@
           467,
           515
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-17",
@@ -2367,7 +2780,8 @@
         }
       ],
       "angle_id": "ang-e77d15bc",
-      "angle_label_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון"
+      "angle_label_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-18",
@@ -2440,7 +2854,8 @@
           59,
           197
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s03-01",
@@ -2507,7 +2922,8 @@
         ]
       ],
       "angle_id": "ang-870c1b64",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s03-02",
@@ -2575,7 +2991,8 @@
         ]
       ],
       "angle_id": "ang-e6d6f9e7",
-      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה"
+      "angle_label_he": "הסתלקות השכינה על ידי ההשתדלות וכניסת כוח השכחה לעומתה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-19",
@@ -2634,7 +3051,8 @@
         }
       ],
       "angle_id": "ang-917d7667",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5672-01-04-004",
@@ -2694,7 +3112,8 @@
           71
         ]
       ],
-      "motif_id": "motif-da-shlch-ysp-abv-31a72f"
+      "motif_id": "motif-da-shlch-ysp-abv-31a72f",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s04-057",
@@ -2745,7 +3164,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-01-22",
@@ -2805,7 +3225,8 @@
         ]
       ],
       "angle_id": "ang-4e43ac32",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s04-01",
@@ -2867,7 +3288,8 @@
         ]
       ],
       "angle_id": "ang-0914bda8",
-      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק"
+      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s04-058",
@@ -2961,7 +3383,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מאשר את דברי רשי מתוך שתי קושיות פשוטי המקרא שבפסוק"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s04-01",
@@ -3023,7 +3446,8 @@
         ]
       ],
       "angle_id": "ang-870c1b64",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s04-02",
@@ -3082,7 +3506,8 @@
           66,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-059",
@@ -3140,7 +3565,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-01",
@@ -3208,7 +3634,8 @@
         ]
       ],
       "angle_id": "ang-6a4f734b",
-      "angle_label_he": "בירור דיבת יוסף ומירוקו בעונש המאסר מחמת דרגת ביטחונו"
+      "angle_label_he": "בירור דיבת יוסף ומירוקו בעונש המאסר מחמת דרגת ביטחונו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-04",
@@ -3269,7 +3696,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-02",
@@ -3340,7 +3768,8 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-060",
@@ -3393,7 +3822,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9",
       "angle_id": "ang-b2e5cb98",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-05",
@@ -3447,7 +3877,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.9",
       "angle_id": "ang-917d7667",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s05-03",
@@ -3506,7 +3937,8 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-061",
@@ -3555,7 +3987,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-062",
@@ -3612,7 +4045,8 @@
           68,
           157
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s05-063",
@@ -3678,7 +4112,8 @@
           0,
           227
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-25",
@@ -3748,7 +4183,8 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s06-03",
@@ -3802,7 +4238,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.9",
       "angle_id": "ang-917d7667",
-      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+      "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-29",
@@ -3861,7 +4298,8 @@
         ]
       ],
       "angle_id": "ang-0080cf0f",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s06-01",
@@ -3922,7 +4360,8 @@
         ]
       ],
       "angle_id": "ang-73ef0766",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-01-s06-065",
@@ -3992,7 +4431,8 @@
           112,
           146
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s06-02",
@@ -4059,7 +4499,8 @@
         }
       ],
       "angle_id": "ang-34f9d60a",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

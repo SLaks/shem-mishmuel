@@ -303,6 +303,135 @@
           "phrase_he": "שמא קדישא דאתחזי לבר",
           "gloss_he": "השם הקדוש שדי הנראה מבחוץ על קלף המזוזה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הקבלת מזוזה ונר חנוכה לאש בית יעקב וללהבת בית יוסף",
+          "boundary_hash": "59854d04d1f9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "role_marginals": {
+            "opening": 0.1969,
+            "kushya": 0.4221,
+            "mashal": 0.0588,
+            "yesod": 0.258,
+            "tirutz": 0.0385,
+            "avodah": 0.0257
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "המזוזה כשמירת חומת אש המונעת מהמזיקים לקרב לפתח הבית",
+          "boundary_hash": "aaab8fa8e882",
+          "phrase_span": {
+            "word_range": [
+              57,
+              75
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              125
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0127,
+            "kushya": 0.275,
+            "mashal": 0.0802,
+            "yesod": 0.5735,
+            "tirutz": 0.0446,
+            "avodah": 0.014
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "להבת יוסף הפועלת למרחוק ומכלה כוחות הרע אף בתוך רשותם",
+          "boundary_hash": "bc2b36d237ac",
+          "phrase_span": {
+            "word_range": [
+              125,
+              143
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              173
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.2339,
+            "mashal": 0.0993,
+            "yesod": 0.5845,
+            "tirutz": 0.0581,
+            "avodah": 0.0207
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "נר חנוכה המאיר לרשות הרבים כנגד גזירות יון ודוחה החיצונים מגבולם",
+          "boundary_hash": "3891f8b3cccf",
+          "phrase_span": {
+            "word_range": [
+              173,
+              181
+            ],
+            "checksum_3cons": "ודו"
+          },
+          "extent_span": {
+            "word_range": [
+              173,
+              240
+            ],
+            "checksum_3cons": "ודו"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0231,
+            "mashal": 0.0502,
+            "yesod": 0.8127,
+            "tirutz": 0.0971,
+            "avodah": 0.0159
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -387,7 +516,41 @@
           }
         ]
       },
-      "step_he": "סיכום הנחת נר חנוכה בשמאל הדוחה לעומת המזוזה בימין השומרת"
+      "step_he": "סיכום הנחת נר חנוכה בשמאל הדוחה לעומת המזוזה בימין השומרת",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "סיכום הנחת נר חנוכה בשמאל הדוחה לעומת המזוזה בימין השומרת",
+          "boundary_hash": "2e6301b239a0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "בקי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "בקי"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0256,
+            "mashal": 0.0473,
+            "yesod": 0.1125,
+            "tirutz": 0.7959,
+            "avodah": 0.017
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -611,6 +774,104 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "מִן"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "פתיחת מחלוקת בית שמאי ובית הלל במשמעות ההתעלות עד יום השמיני",
+          "boundary_hash": "036e1bbcf162",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.0737,
+            "mashal": 0.1093,
+            "yesod": 0.3789,
+            "tirutz": 0.2972,
+            "avodah": 0.1376
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "שיטת בית הלל במוסיף והולך כהדרגת הכשרת גבול החיצונים לאור עליון",
+          "boundary_hash": "7356b009c9c8",
+          "phrase_span": {
+            "word_range": [
+              43,
+              50
+            ],
+            "checksum_3cons": "שגב"
+          },
+          "extent_span": {
+            "word_range": [
+              43,
+              95
+            ],
+            "checksum_3cons": "שגב"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0434,
+            "mashal": 0.0502,
+            "yesod": 0.1184,
+            "tirutz": 0.5644,
+            "avodah": 0.2211
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "שיטת בית שמאי בפוחת והולך לפי גודל מסירת הנפש בתחילה",
+          "boundary_hash": "3d05d560af49",
+          "phrase_span": {
+            "word_range": [
+              95,
+              109
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              95,
+              166
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0056,
+            "kushya": 0.0457,
+            "mashal": 0.0401,
+            "yesod": 0.0692,
+            "tirutz": 0.4954,
+            "avodah": 0.3439
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -665,7 +926,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_22a.4",
       "angle_id": "ang-a96a7174",
-      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת"
+      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-03",
@@ -748,7 +1010,8 @@
           0,
           53
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-05",
@@ -806,7 +1069,8 @@
         ]
       ],
       "angle_id": "ang-b19bc04e",
-      "angle_label_he": "טעם ההדלקה מבחוץ ובשמאל שאור שמעל הטבע דוחה את החיצונים"
+      "angle_label_he": "טעם ההדלקה מבחוץ ובשמאל שאור שמעל הטבע דוחה את החיצונים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-06",
@@ -862,7 +1126,8 @@
           238,
           537
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-07",
@@ -918,7 +1183,8 @@
           288,
           304
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-08",
@@ -969,7 +1235,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_18.38",
       "angle_id": "ang-ef43e053",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-09",
@@ -1022,7 +1289,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_106.18",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s02-10",
@@ -1078,7 +1346,8 @@
           224,
           407
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-02-s04-01",
@@ -1140,7 +1409,8 @@
         ]
       ],
       "angle_id": "ang-9d424820",
-      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל"
+      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1258,7 +1528,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0305",
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "core",
       "distinctive_contribution_he": "הקבלת מזוזה לאש יעקב השומרת על פנים הבית, ונר חנוכה ללהבת יוסף השולטת למרחוק ודוחה את החיצונים מרשות הרבים."
     }

@@ -119,7 +119,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "פתיחת דברי הילקוט וחטא עזיבת התורה מחמת עצלות הטבע",
+          "boundary_hash": "118c9015aebe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "role_marginals": {
+            "opening": 0.3243,
+            "kushya": 0.5745,
+            "mashal": 0.0296,
+            "yesod": 0.0308,
+            "tirutz": 0.0272,
+            "avodah": 0.0136
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "החטא הכפול ביגיעה בספרים חיצונים המוכיחה מיאוס בתורה",
+          "boundary_hash": "2d4cfe66f762",
+          "phrase_span": {
+            "word_range": [
+              60,
+              73
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              93
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0175,
+            "kushya": 0.4928,
+            "mashal": 0.1543,
+            "yesod": 0.2624,
+            "tirutz": 0.0598,
+            "avodah": 0.0132
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -176,6 +240,40 @@
           "phrase_he": "יודעין גו אתוון",
           "gloss_he": "ביטוי ארמי בזוהר המציין השגה פנימית בסודות אותיות התורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "העונש הכפול בסתימת החזון ובמסירת רזי התורה לחיצונים מידה כנגד מידה",
+          "boundary_hash": "dfd4d6841188",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולק"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              86
+            ],
+            "checksum_3cons": "ולק"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.035,
+            "mashal": 0.0731,
+            "yesod": 0.4801,
+            "tirutz": 0.3976,
+            "avodah": 0.0126
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -202,6 +300,40 @@
           "char_end": 244,
           "phrase_he": "לטנופי דהאי עלמא",
           "gloss_he": "ביטוי ארמי שמשמעותו לטינוף וזוהמה של עולם הזה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הנחמה הכפולה בפתיחת היכל האהבה והפיכת הזדונות לזכויות כנגד העונש",
+          "boundary_hash": "d8310562ebed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ומת"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0231,
+            "mashal": 0.0462,
+            "yesod": 0.1451,
+            "tirutz": 0.7291,
+            "avodah": 0.055
+          },
+          "resolves_step_id": "p1-m2"
         }
       ]
     },
@@ -238,7 +370,40 @@
           "expanded_he": "במהרה בימינו אמן"
         }
       ],
-      "step_he": "ריבוי האהבה מתוך איסוף ניצוצות הקדושה כהגברת דמיון דומה בדומה"
+      "step_he": "ריבוי האהבה מתוך איסוף ניצוצות הקדושה כהגברת דמיון דומה בדומה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "ריבוי האהבה מתוך איסוף ניצוצות הקדושה כהגברת דמיון דומה בדומה",
+          "boundary_hash": "27b3f6e8383e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0475,
+            "mashal": 0.0401,
+            "yesod": 0.0578,
+            "tirutz": 0.2569,
+            "avodah": 0.5925
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -311,7 +476,8 @@
           "one_line_note_he": "החתם סופר מבאר שעצלות בלימוד התורה מחלישה כביכול את כוח השם לעומת הצדיקים",
           "excerpt_he": "*וי\"ל כל המאמר דרך דרוש דלכך השיב לו מגז\"ש דהאי גז\"ש היא מקובלת בפ\"ק דמגילה בעצלתיים ימך המקרה ע\"י עצלות שהתעצלו ללמוד תורה נעשה המקרה היינו הקב\"ה מך שנאמר כי ימוך אחיך וגו' וכיון שמקובלת שם הגז\"ש נקטה נמי כאן והכוונה דנעשה המקרה מך ע\"ד דכתיב יגדל נא כח ד' שהצדיקים מעצימים כח של מעלה שהקב\"ה מתאוה להיטיב אלא שאם אין"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-05-s02-058",
@@ -378,7 +544,8 @@
           375,
           451
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-05-s03-01",
@@ -435,7 +602,8 @@
           275,
           315
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-05-s04-01",
@@ -499,7 +667,8 @@
           "one_line_note_he": "האגרא דכלה מבחין בין תשובה תתאה מיראה לתשובה עילאה מאהבה כרמז בפסוקי התורה",
           "excerpt_he": "או אז יכנע לבכם הערל ואז וכו' (ויקרא כו מא). לפי פשוטו אין לו ביאור. ונראה לפרש ברמז א\"ו מרמז למלכו\"ת שמים, (כנודע מזהר (ח\"ג כ\"ג ע\"ב) בסוד א\"ו הוד\"ע אליו וכו' (ויקרא ד כג)), תשובה תתאה היא תשובה מיראה, א\"ז מרמז לתשובה עילאה בינה, (א' על ז' בסוד אז ישיר (שמות טו א)) והוא תשובה מאהבה. והנה להכנעת הלב מועילים ב' התשובות"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

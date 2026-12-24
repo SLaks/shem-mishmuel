@@ -148,7 +148,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "התמיהה על עלילת הגביע והצער שנגרם לשבטים וליעקב",
+          "boundary_hash": "f3b95bb0b3ad",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "role_marginals": {
+            "opening": 0.0631,
+            "kushya": 0.8272,
+            "mashal": 0.0336,
+            "yesod": 0.0365,
+            "tirutz": 0.0251,
+            "avodah": 0.0145
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -412,6 +445,72 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "רֹאשֶׁךָ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "מדרגת בנימין כצדיק יסוד עולם ואי הרגשת השבטים בהשפעה כבנביאי אליהו",
+          "boundary_hash": "47634470ae40",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              219
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.1196,
+            "mashal": 0.0595,
+            "yesod": 0.4374,
+            "tirutz": 0.377,
+            "avodah": 0.0055
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "הפרדת בנימין להרגשת החיסרון ורמז הגביע בגימטריא מילה ליסוד",
+          "boundary_hash": "ad0c03a8ded5",
+          "phrase_span": {
+            "word_range": [
+              219,
+              228
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              219,
+              381
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0164,
+            "mashal": 0.0162,
+            "yesod": 0.0464,
+            "tirutz": 0.8541,
+            "avodah": 0.0651
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -472,7 +571,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_44.2",
       "angle_id": "ang-f6f43db7",
-      "angle_label_he": "התמיהה על עלילת הגביע והצער שנגרם לשבטים וליעקב"
+      "angle_label_he": "התמיהה על עלילת הגביע והצער שנגרם לשבטים וליעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5672-09-01-042",
@@ -539,7 +639,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_43.33.1"
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_43.33.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-09-s02-02",
@@ -610,7 +711,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-09-s02-075",
@@ -663,7 +765,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3"
+      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-09-s02-01",
@@ -721,7 +824,8 @@
         ]
       ],
       "angle_id": "ang-8a7517f9",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-09-06",
@@ -780,7 +884,8 @@
         ]
       ],
       "angle_id": "ang-3068146d",
-      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם"
+      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-09-s02-076",
@@ -833,7 +938,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_II_Kings_2.3.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_II_Kings_2.3.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-09-07",
@@ -891,7 +997,8 @@
         ]
       ],
       "angle_id": "ang-d0852cc6",
-      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם"
+      "angle_label_he": "הכרת החיסרון בבנימין כצדיק יסוד עולם לשם דיבוק שלם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5672-09-s02-077",
@@ -947,7 +1054,8 @@
           24,
           241
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-09-s02-03",
@@ -1006,7 +1114,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-09-08",
@@ -1065,7 +1174,8 @@
         ]
       ],
       "angle_id": "ang-f6f43db7",
-      "angle_label_he": "התמיהה על עלילת הגביע והצער שנגרם לשבטים וליעקב"
+      "angle_label_he": "התמיהה על עלילת הגביע והצער שנגרם לשבטים וליעקב",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

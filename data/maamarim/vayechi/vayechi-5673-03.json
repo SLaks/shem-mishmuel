@@ -331,6 +331,77 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "דְּוַדַּאי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "במדרש וימאן אביו ויאמר ידעתי בני ידעתי,",
+          "boundary_hash": "621e2cf14b20",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              174
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1449,
+            "kushya": 0.784,
+            "mashal": 0.0134,
+            "yesod": 0.0336,
+            "tirutz": 0.0181,
+            "avodah": 0.006
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "למה שהי' לו מבית אביו, וזה הכח נתן למנשה ויצא ממנו גדעון שנאמר בו",
+          "boundary_hash": "a983c341d244",
+          "phrase_span": {
+            "word_range": [
+              179,
+              197
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              174,
+              407
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0002,
+            "kushya": 0.9545,
+            "mashal": 0.0084,
+            "yesod": 0.0325,
+            "tirutz": 0.0038,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              179,
+              180
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     },
     {
@@ -519,6 +590,104 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "סָתוּם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "יישוב מעשה ראובן במדרש שלא חטא לפי פשטותו",
+          "boundary_hash": "bdbd4d69fbcb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0336,
+            "mashal": 0.0745,
+            "yesod": 0.4343,
+            "tirutz": 0.4528,
+            "avodah": 0.0035
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור פנימיות מעשה ראובן ויהודה לעומת שטחיות המעשה",
+          "boundary_hash": "d2bfaefca3e6",
+          "phrase_span": {
+            "word_range": [
+              32,
+              50
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              32,
+              164
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0205,
+            "mashal": 0.0383,
+            "yesod": 0.2502,
+            "tirutz": 0.6673,
+            "avodah": 0.0231
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "סוד הסתרת הדברים ויישוב לשון המדרש ידעתי בני ידעתי",
+          "boundary_hash": "802d9f2b8ad9",
+          "phrase_span": {
+            "word_range": [
+              164,
+              171
+            ],
+            "checksum_3cons": "כבמ"
+          },
+          "extent_span": {
+            "word_range": [
+              164,
+              288
+            ],
+            "checksum_3cons": "כבמ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.017,
+            "mashal": 0.0141,
+            "yesod": 0.0394,
+            "tirutz": 0.8354,
+            "avodah": 0.0922
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -623,7 +792,8 @@
         }
       ],
       "angle_id": "ang-423214ab",
-      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף"
+      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-03-03",
@@ -690,7 +860,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_48.19",
       "angle_id": "ang-14af3138",
-      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה"
+      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s01-01",
@@ -748,7 +919,8 @@
         ]
       ],
       "angle_id": "ang-c306a95c",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-081",
@@ -813,7 +985,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s01-02",
@@ -880,7 +1053,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-03-08",
@@ -929,7 +1103,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5673-03-08"
+      "unresolved_source_id": "unres-cit-vayechi-5673-03-08",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s01-03",
@@ -987,7 +1162,8 @@
         ]
       ],
       "angle_id": "ang-8bed0b5c",
-      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש"
+      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-082",
@@ -1043,7 +1219,8 @@
           412,
           498
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-084",
@@ -1101,7 +1278,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_81a.9"
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_81a.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-085",
@@ -1157,7 +1335,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s02-086",
@@ -1229,7 +1408,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_82.11"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_82.11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s02-02",
@@ -1296,7 +1476,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-03-02",
@@ -1363,7 +1544,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s02-087",
@@ -1419,7 +1601,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_35.22.3"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_35.22.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s02-01",
@@ -1477,7 +1660,8 @@
           74,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s02-088",
@@ -1526,7 +1710,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5673-03-02-013",
@@ -1578,7 +1763,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_15.3"
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_15.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s02-03",
@@ -1636,7 +1822,8 @@
         ]
       ],
       "angle_id": "ang-423214ab",
-      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף"
+      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1725,7 +1912,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0663",
+      "theme_id": "efrayim-umenasheh",
       "centrality": "flagship",
       "distinctive_contribution_he": "מעלת הביטול העצמי של יהושע לעומת כח עצמי"
     }

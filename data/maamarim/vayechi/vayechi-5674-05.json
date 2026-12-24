@@ -385,7 +385,104 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "אחדות ישראל שבטהרת הלב והנגדה בין פנימיות למפלת גוג",
+          "boundary_hash": "6815a90e2e7a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "האס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              325
+            ],
+            "checksum_3cons": "האס"
+          },
+          "role_marginals": {
+            "opening": 0.1668,
+            "kushya": 0.3284,
+            "mashal": 0.0899,
+            "yesod": 0.3328,
+            "tirutz": 0.0501,
+            "avodah": 0.0319
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "מעלת השבת כפנימיות יתירה שאינה נדחית מפני בניין המקדש",
+          "boundary_hash": "c694bec89bb2",
+          "phrase_span": {
+            "word_range": [
+              325,
+              332
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              325,
+              394
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0396,
+            "mashal": 0.0588,
+            "yesod": 0.7115,
+            "tirutz": 0.173,
+            "avodah": 0.0144
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "החזרת הכתרים שקודם החטא בשבת למי שהשבת קולטתו",
+          "boundary_hash": "7e343729cfbd",
+          "phrase_span": {
+            "word_range": [
+              394,
+              412
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              394,
+              457
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.0411,
+            "mashal": 0.0451,
+            "yesod": 0.2835,
+            "tirutz": 0.47,
+            "avodah": 0.1552
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -445,7 +542,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-05-s01-125",
@@ -533,7 +631,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-05-03",
@@ -591,7 +690,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-05-04",
@@ -640,7 +740,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5674-05-04"
+      "unresolved_source_id": "unres-cit-vayechi-5674-05-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-05-s01-02",
@@ -698,7 +799,8 @@
         ]
       ],
       "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-05-s01-126",
@@ -748,7 +850,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_36.6"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_36.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-05-s01-127",
@@ -797,7 +900,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-05-s01-128",
@@ -870,7 +974,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eikhah_Rabbah,_Petichta_16"
+      "source_version_url": "https://www.sefaria.org/Eikhah_Rabbah,_Petichta_16",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-05-s01-01",
@@ -937,7 +1042,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5674-05-s01-01",
@@ -1002,7 +1108,8 @@
           109,
           132
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5674-05-01-019",
@@ -1061,7 +1168,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-9d8fd66d75"
+      "unresolved_source_id": "unres-9d8fd66d75",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

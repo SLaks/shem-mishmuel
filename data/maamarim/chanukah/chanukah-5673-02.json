@@ -287,6 +287,166 @@
           "phrase_he": "ביוסיפון",
           "gloss_he": "ספר קדום המתאר את קורות ימי הבית השני ומלחמות החשמונאים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "הבחנה לשונית ומהותית בין המושגים ריב דין ונקמה",
+          "boundary_hash": "1fd71f408655",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "role_marginals": {
+            "opening": 0.3943,
+            "kushya": 0.2021,
+            "mashal": 0.0605,
+            "yesod": 0.1602,
+            "tirutz": 0.1492,
+            "avodah": 0.0336
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "תיאור מצבם הקשה והמדוכא של ישראל בימי גזירות יון",
+          "boundary_hash": "93e9af0da045",
+          "phrase_span": {
+            "word_range": [
+              57,
+              64
+            ],
+            "checksum_3cons": "ובכ"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              102
+            ],
+            "checksum_3cons": "ובכ"
+          },
+          "role_marginals": {
+            "opening": 0.0269,
+            "kushya": 0.6796,
+            "mashal": 0.041,
+            "yesod": 0.1367,
+            "tirutz": 0.0964,
+            "avodah": 0.0194
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "יאוש הנשארים מהצלה עד שציפו רק למיתה על קידוש השם",
+          "boundary_hash": "c59f6fa2a1a0",
+          "phrase_span": {
+            "word_range": [
+              102,
+              120
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              102,
+              123
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "role_marginals": {
+            "opening": 0.012,
+            "kushya": 0.2304,
+            "mashal": 0.1209,
+            "yesod": 0.4518,
+            "tirutz": 0.1633,
+            "avodah": 0.0217
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ביאור ועוררתי את בניך כהשבת הכוח והתקוה מלמעלה לחשמונאים",
+          "boundary_hash": "f5283be41193",
+          "phrase_span": {
+            "word_range": [
+              123,
+              138
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "extent_span": {
+            "word_range": [
+              123,
+              160
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.2104,
+            "mashal": 0.1209,
+            "yesod": 0.4156,
+            "tirutz": 0.2096,
+            "avodah": 0.0391
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "יישוב רבת את ריבם שיצירת הריב עצמו באה מן השמים",
+          "boundary_hash": "191075ea0ca6",
+          "phrase_span": {
+            "word_range": [
+              160,
+              171
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "extent_span": {
+            "word_range": [
+              160,
+              190
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0416,
+            "mashal": 0.078,
+            "yesod": 0.5049,
+            "tirutz": 0.3385,
+            "avodah": 0.0348
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -372,7 +532,41 @@
           }
         ]
       },
-      "step_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "step_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+          "boundary_hash": "f6ead55f2619",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              134
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0404,
+            "mashal": 0.0713,
+            "yesod": 0.2218,
+            "tirutz": 0.5707,
+            "avodah": 0.0938
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -571,6 +765,168 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "לְהִתְעוֹרְרוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "פירוש הפתילות הפסולות לשבת כנפשות מגושמות העולות בחנוכה",
+          "boundary_hash": "2475ee7ce9b4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0426,
+            "mashal": 0.0655,
+            "yesod": 0.2059,
+            "tirutz": 0.584,
+            "avodah": 0.1
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "תורת החידושי הרי\"ם שאין ארור מדבק בקדושת השבת שהיא ברוך",
+          "boundary_hash": "083f5b740442",
+          "phrase_span": {
+            "word_range": [
+              42,
+              60
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              63
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0386,
+            "mashal": 0.0639,
+            "yesod": 0.2331,
+            "tirutz": 0.5944,
+            "avodah": 0.0682
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "טעם התענית בערב שבת להוציא עצמו מכלל ארור לקראת שבת",
+          "boundary_hash": "1f2b81407d97",
+          "phrase_span": {
+            "word_range": [
+              63,
+              71
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              90
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0415,
+            "mashal": 0.0406,
+            "yesod": 0.0908,
+            "tirutz": 0.6255,
+            "avodah": 0.1998
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "אי הספקת צער בלבד לשבת בלי הסכמה גמורה לקיום התורה",
+          "boundary_hash": "d2399e681899",
+          "phrase_span": {
+            "word_range": [
+              90,
+              108
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              90,
+              122
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0368,
+            "mashal": 0.0355,
+            "yesod": 0.0825,
+            "tirutz": 0.5982,
+            "avodah": 0.2452
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "tirutz",
+          "summary_he": "יחוד חנוכה שבה הצער עצמו מעורר מלמעלה את כוח ההסכמה",
+          "boundary_hash": "c7c2b0a6a314",
+          "phrase_span": {
+            "word_range": [
+              122,
+              140
+            ],
+            "checksum_3cons": "ממב"
+          },
+          "extent_span": {
+            "word_range": [
+              122,
+              157
+            ],
+            "checksum_3cons": "ממב"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0414,
+            "mashal": 0.0354,
+            "yesod": 0.0606,
+            "tirutz": 0.5269,
+            "avodah": 0.3307
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -636,7 +992,8 @@
           66,
           197
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-02",
@@ -696,7 +1053,8 @@
         ]
       ],
       "angle_id": "ang-7feb23ef",
-      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-03",
@@ -754,7 +1112,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_31.6.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_31.6.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-04",
@@ -815,7 +1174,8 @@
           63,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-05",
@@ -868,7 +1228,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.23",
       "angle_id": "ang-f1c8d9c0",
-      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s02-06",
@@ -919,7 +1280,8 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-02",
@@ -974,7 +1336,8 @@
           57,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-03",
@@ -1032,7 +1395,8 @@
         ]
       ],
       "angle_id": "ang-eebc92bf",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-04",
@@ -1092,7 +1456,8 @@
         ]
       ],
       "angle_id": "ang-09e42d19",
-      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-05",
@@ -1151,7 +1516,8 @@
         ]
       ],
       "angle_id": "ang-acdd66f3",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-06",
@@ -1209,7 +1575,8 @@
         ]
       ],
       "angle_id": "ang-ae8e36db",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-07",
@@ -1268,7 +1635,8 @@
         ]
       ],
       "angle_id": "ang-07d62edc",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-08",
@@ -1319,7 +1687,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_44.5",
       "angle_id": "ang-4991b0c3",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-09",
@@ -1377,7 +1746,8 @@
         ]
       ],
       "angle_id": "ang-7c5ebafd",
-      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה"
+      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s03-10",
@@ -1437,7 +1807,8 @@
         ]
       ],
       "angle_id": "ang-f655da03",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-01",
@@ -1496,7 +1867,8 @@
         }
       ],
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-02",
@@ -1556,7 +1928,8 @@
           445,
           464
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-03",
@@ -1648,7 +2021,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את לשון רשי בביאור יסוד ההבדל שבין ארור לברוך"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-02-s04-04",
@@ -1706,7 +2080,8 @@
           68,
           121
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

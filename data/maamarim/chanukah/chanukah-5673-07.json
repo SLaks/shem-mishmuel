@@ -374,6 +374,167 @@
           "phrase_he": "טינא",
           "gloss_he": "משקע פנימי של קפידא ושנאה בלב איש על רעהו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דקדוק בלשון מזבח חדש במוסף ראש חודש בהיעדר מזבח ישן",
+          "boundary_hash": "685dd4abb89b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "מזב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "מזב"
+          },
+          "role_marginals": {
+            "opening": 0.241,
+            "kushya": 0.2945,
+            "mashal": 0.0716,
+            "yesod": 0.3145,
+            "tirutz": 0.047,
+            "avodah": 0.0313
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "ביאור לב חדש כהשתנות מהות הלב והיפוך היצר הרע לטוב",
+          "boundary_hash": "69e42d2d1002",
+          "phrase_span": {
+            "word_range": [
+              34,
+              42
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              34,
+              103
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0098,
+            "kushya": 0.2924,
+            "mashal": 0.087,
+            "yesod": 0.552,
+            "tirutz": 0.0422,
+            "avodah": 0.0165
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "משל המזבח לאחדות ישראל מחלקים רבים לעומת מצבת יחיד",
+          "boundary_hash": "4caee655324c",
+          "phrase_span": {
+            "word_range": [
+              103,
+              117
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              184
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0581,
+            "mashal": 0.0784,
+            "yesod": 0.7519,
+            "tirutz": 0.0934,
+            "avodah": 0.0157
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "הצורך להסיר חלודת הנחש המפרידה בין דבקים בכל חודש",
+          "boundary_hash": "00e63de7f01a",
+          "phrase_span": {
+            "word_range": [
+              184,
+              199
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              184,
+              225
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0273,
+            "mashal": 0.056,
+            "yesod": 0.6801,
+            "tirutz": 0.2141,
+            "avodah": 0.021
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "תפקיד שעיר ראש חודש בסילוק ההתיישנות וריב הלבבות בפנים",
+          "boundary_hash": "02001d329c17",
+          "phrase_span": {
+            "word_range": [
+              225,
+              235
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              225,
+              311
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.025,
+            "mashal": 0.0318,
+            "yesod": 0.3348,
+            "tirutz": 0.5184,
+            "avodah": 0.0892
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -451,7 +612,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "ביטול הקנאה והשעיר כעולת רצון בהפיכת המזבח לאבן אחת"
+      "step_he": "ביטול הקנאה והשעיר כעולת רצון בהפיכת המזבח לאבן אחת",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ביטול הקנאה והשעיר כעולת רצון בהפיכת המזבח לאבן אחת",
+          "boundary_hash": "73d21b972e61",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              96
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0159,
+            "mashal": 0.0142,
+            "yesod": 0.0228,
+            "tirutz": 0.8394,
+            "avodah": 0.1059
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -516,7 +711,8 @@
           218,
           320
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-02",
@@ -581,7 +777,8 @@
         ]
       ],
       "angle_id": "ang-3fe18811",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-03",
@@ -641,7 +838,8 @@
         }
       ],
       "angle_id": "ang-fd3c2f0c",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-06",
@@ -698,7 +896,8 @@
         ]
       ],
       "angle_id": "ang-0f93e315",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-07-s02-014",
@@ -753,7 +952,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
       "angle_id": "ang-9fbd70ad",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s02-09",
@@ -804,7 +1004,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_12.8",
       "angle_id": "ang-e6063a68",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-01",
@@ -860,7 +1061,8 @@
           63,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-02",
@@ -920,7 +1122,8 @@
           537,
           557
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-03",
@@ -977,7 +1180,8 @@
           288,
           320
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1058,7 +1262,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0034",
+      "theme_id": "rosh-chodesh-tevet-avnei-nezer",
       "centrality": "flagship",
       "distinctive_contribution_he": "הכללת שורשו של עשו בקדושה בימי חנוכה והמלכת שורש הענווה של אות ע' על מידת הרוגז בעולם, בשנה ובנפש."
     }

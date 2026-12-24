@@ -374,6 +374,135 @@
           "phrase_he": "הרשימו",
           "gloss_he": "הרושם הרוחני הנשאר בנפש לאחר הסתלקות ההארה הראשונה ומאפשר השגתה מחדש"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דיוק בלשון הגמרא והטור שבכ\"ה בכסלו כל ימי החנוכה",
+          "boundary_hash": "f9372a275443",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "להב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "להב"
+          },
+          "role_marginals": {
+            "opening": 0.0757,
+            "kushya": 0.7002,
+            "mashal": 0.0408,
+            "yesod": 0.0887,
+            "tirutz": 0.0715,
+            "avodah": 0.0231
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "דברי הרב חיים ויטל על התכללות האורות במילה ובמצוות והרשימו",
+          "boundary_hash": "80146f46a289",
+          "phrase_span": {
+            "word_range": [
+              37,
+              55
+            ],
+            "checksum_3cons": "והו"
+          },
+          "extent_span": {
+            "word_range": [
+              37,
+              102
+            ],
+            "checksum_3cons": "והו"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.2499,
+            "mashal": 0.1068,
+            "yesod": 0.4889,
+            "tirutz": 0.1317,
+            "avodah": 0.0201
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "התכללות כל שמונת הימים בכ\"ה בכסלו במדה הראשונה שבכתר",
+          "boundary_hash": "92aafc66ddf0",
+          "phrase_span": {
+            "word_range": [
+              102,
+              120
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              102,
+              163
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.016,
+            "mashal": 0.0351,
+            "yesod": 0.2816,
+            "tirutz": 0.6513,
+            "avodah": 0.0152
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "הבדל בית שמאי והלל ויישוב קושית הבית יוסף על יום ראשון",
+          "boundary_hash": "bfba0a46c399",
+          "phrase_span": {
+            "word_range": [
+              163,
+              173
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              163,
+              234
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0654,
+            "mashal": 0.0129,
+            "yesod": 0.0414,
+            "tirutz": 0.7683,
+            "avodah": 0.1104
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -467,7 +596,8 @@
         ]
       ],
       "angle_id": "ang-9d424820",
-      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל"
+      "angle_label_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5685-01-s02-02",
@@ -543,7 +673,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5685-01-s02-06",
@@ -592,7 +723,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5685-01-s02-06"
+      "unresolved_source_id": "unres-cit-chanukah-5685-01-s02-06",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5685-01-s02-10",
@@ -642,7 +774,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_670.1.1"
+      "source_version_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_670.1.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

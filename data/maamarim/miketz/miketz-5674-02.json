@@ -172,7 +172,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "הסבר הפיוס שבגילוי תכלית הייסורים וציור העניין בלב המשכיל מראש",
+          "boundary_hash": "fcca8198a64a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              231
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.2467,
+            "kushya": 0.2347,
+            "mashal": 0.0672,
+            "yesod": 0.3168,
+            "tirutz": 0.0672,
+            "avodah": 0.0672
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -234,7 +267,8 @@
         ]
       ],
       "angle_id": "ang-5c21f571",
-      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה"
+      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-02-06",
@@ -302,7 +336,8 @@
         ]
       ],
       "angle_id": "ang-64f8a8e8",
-      "angle_label_he": "הסבר הפיוס שבגילוי תכלית הייסורים וציור העניין בלב המשכיל"
+      "angle_label_he": "הסבר הפיוס שבגילוי תכלית הייסורים וציור העניין בלב המשכיל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-02-07",
@@ -375,7 +410,8 @@
         }
       ],
       "angle_id": "ang-2ff12ac6",
-      "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי"
+      "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-02-s01-01",
@@ -433,7 +469,8 @@
         ]
       ],
       "angle_id": "ang-4e43ac32",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5674-02-s01-02",
@@ -488,7 +525,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.9",
       "angle_id": "ang-cafa1e55",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

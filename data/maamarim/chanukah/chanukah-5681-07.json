@@ -378,6 +378,167 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וּלְפוֹעַל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דמיון מלכות יוון לנחש המזיק בחינם בגזירותיו על ישראל",
+          "boundary_hash": "0b266ed2150d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ומצ"
+          },
+          "role_marginals": {
+            "opening": 0.2555,
+            "kushya": 0.3143,
+            "mashal": 0.0778,
+            "yesod": 0.1704,
+            "tirutz": 0.1378,
+            "avodah": 0.0442
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "בחינת יעקב כנחש דקדושה השונא את הרע בעצם לשם שמים",
+          "boundary_hash": "c3e90b3c7acb",
+          "phrase_span": {
+            "word_range": [
+              68,
+              86
+            ],
+            "checksum_3cons": "להי"
+          },
+          "extent_span": {
+            "word_range": [
+              68,
+              142
+            ],
+            "checksum_3cons": "להי"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.3139,
+            "mashal": 0.0944,
+            "yesod": 0.4163,
+            "tirutz": 0.1388,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "מידת האמת של יעקב החושפת את שקר החכמה היוונית הגנובה",
+          "boundary_hash": "273d84839e7a",
+          "phrase_span": {
+            "word_range": [
+              142,
+              154
+            ],
+            "checksum_3cons": "אכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              235
+            ],
+            "checksum_3cons": "אכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0858,
+            "mashal": 0.0417,
+            "yesod": 0.284,
+            "tirutz": 0.5738,
+            "avodah": 0.0138
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "דברי הרבי מקאצק על נקודת האמת של כהן גדול בחותמו",
+          "boundary_hash": "30fdf051e7d9",
+          "phrase_span": {
+            "word_range": [
+              235,
+              253
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              235,
+              311
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0179,
+            "mashal": 0.0303,
+            "yesod": 0.2086,
+            "tirutz": 0.7085,
+            "avodah": 0.0339
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "עבודת חנוכה לזכות לנקודת האמת על ידי סילוק השקר והצביעות",
+          "boundary_hash": "050a99adf3ff",
+          "phrase_span": {
+            "word_range": [
+              311,
+              325
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              311,
+              338
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0404,
+            "mashal": 0.0334,
+            "yesod": 0.1078,
+            "tirutz": 0.5146,
+            "avodah": 0.2995
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -452,7 +613,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-02",
@@ -512,7 +674,8 @@
         ]
       ],
       "angle_id": "ang-5ee1951c",
-      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
+      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-03",
@@ -562,7 +725,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_35.5"
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_35.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-07-s02-078",
@@ -611,7 +775,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-05",
@@ -680,7 +845,8 @@
           0,
           44
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-06",
@@ -747,7 +913,8 @@
         ]
       ],
       "angle_id": "ang-978527b3",
-      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
+      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-07-s02-079",
@@ -805,7 +972,8 @@
           485,
           505
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-08",
@@ -854,7 +1022,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5681-07-s02-08"
+      "unresolved_source_id": "unres-cit-chanukah-5681-07-s02-08",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-09",
@@ -903,7 +1072,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5681-07-s02-09"
+      "unresolved_source_id": "unres-cit-chanukah-5681-07-s02-09",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-10",
@@ -954,7 +1124,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "angle_id": "ang-350015b1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

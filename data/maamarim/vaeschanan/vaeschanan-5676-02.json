@@ -163,7 +163,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים",
+          "boundary_hash": "cb30f37dbc85",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0808,
+            "kushya": 0.8452,
+            "mashal": 0.0225,
+            "yesod": 0.0322,
+            "tirutz": 0.0118,
+            "avodah": 0.0074
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -282,6 +315,47 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "דְּאֵינָם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה",
+          "boundary_hash": "a967d1322a4e",
+          "phrase_span": {
+            "word_range": [
+              1,
+              10
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              140
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0751,
+            "mashal": 0.0401,
+            "yesod": 0.8322,
+            "tirutz": 0.0477,
+            "avodah": 0.0032
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -345,7 +419,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת המענה",
+          "boundary_hash": "8db05c1056d2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              94
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0907,
+            "mashal": 0.1208,
+            "yesod": 0.1517,
+            "tirutz": 0.6116,
+            "avodah": 0.0241
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -436,7 +544,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
+          "boundary_hash": "7e618d2433d8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0315,
+            "mashal": 0.0285,
+            "yesod": 0.089,
+            "tirutz": 0.5114,
+            "avodah": 0.3361
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -517,7 +659,8 @@
           "one_line_note_he": "עץ יוסף מבאר שהבדלי זמני היענות התפילה במדרש כלולים בהבטחה בכל קראנו אליו",
           "excerpt_he": "יש תפלה שנענית למ' יום כו' לעונה. וזהו בכל קראינו אליו יהיה איך שיהיה או לזמן רב או לזמן מועט או מיד:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-02-03",
@@ -570,7 +713,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_65.24",
       "angle_id": "ang-c5bbd408",
-      "angle_label_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים"
+      "angle_label_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-02-s01-044",
@@ -619,7 +763,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-02-s01-045",
@@ -676,7 +821,8 @@
           63,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-02-s02-046",
@@ -725,7 +871,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-02-05",
@@ -786,7 +933,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Esther_8.8",
       "angle_id": "ang-ab161a11",
-      "angle_label_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה"
+      "angle_label_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-02-01",
@@ -866,7 +1014,8 @@
           "one_line_note_he": "המלבים מבאר שעוד הם מדברים עוסק בשיחת צרכיהם בינם לעצמם והשם ממלא חפצם טרם שיקראו",
           "excerpt_he": "והיה טרם יקראו ואני אענה, ולא יצטרכו לזעוק כלל, ולא זאת כי גם עוד (טרם) הם מדברים את צרכיהם בינם לבין עצמם, ואני אשמע ואמלא חפץ לבבם, עד שלא אמתין על הקריאה כלל, זאת שנית כי לא ישמע קול צעקה יען שלא יהיה מזיק בעולם כלל כי אף החיות הטורפות לא יזיקו וכ\"ש בני אדם, וז\"ש"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-02-s04-047",
@@ -923,7 +1072,8 @@
           459,
           485
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-02-06",
@@ -972,7 +1122,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5676-02-06"
+      "unresolved_source_id": "unres-cit-vaeschanan-5676-02-06",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-02-s04-01",
@@ -1035,7 +1186,8 @@
           "one_line_note_he": "רוממות אל מבאר שעיקר כוונת דוד היתה חפץ הלב הפנימי לעשות רצון השם ולא מעשה חיצוני",
           "excerpt_he": "ולא שעשיתי בשביל כך כדי שיתקיימו בי דברי מעלתי הכתובים עלי בתורה כי אם שלעשות רצונך אלהי חפצתי שהוא לינקם ממחרף אלהים חיים וזו היתה כוונתי חפצתי בשיתי נפשי בכפי לינקם ולהלחם עמו היה בלבי חפץ וכוונה לעשות רצונך ומה שאמרתי שבאתי במגלת ספר הוא כי תורתך שבה ידך בעורף אויביו שכתוב עלי בתורתך היתה בתוך מעי לבל ירותחו מיראה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

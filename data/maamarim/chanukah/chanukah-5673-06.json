@@ -210,7 +210,135 @@
           }
         ]
       },
-      "step_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "step_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "תיאור מלכות יוון בדמות נמר והשלטת מידת העזות בעולם",
+          "boundary_hash": "c90b60f4242f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "הנר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "הנר"
+          },
+          "role_marginals": {
+            "opening": 0.346,
+            "kushya": 0.2441,
+            "mashal": 0.0826,
+            "yesod": 0.2143,
+            "tirutz": 0.068,
+            "avodah": 0.045
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "רפואה מתוך המכה עצמה בפתיחת הישועה ממידת העזות",
+          "boundary_hash": "f5ea2edce62a",
+          "phrase_span": {
+            "word_range": [
+              34,
+              43
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              34,
+              51
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.068,
+            "kushya": 0.375,
+            "mashal": 0.0947,
+            "yesod": 0.3378,
+            "tirutz": 0.0894,
+            "avodah": 0.035
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "השוואת הקדושים שמסרו נפשם להריגה לעוז מלחמת החשמונאים",
+          "boundary_hash": "d03bb5590ceb",
+          "phrase_span": {
+            "word_range": [
+              51,
+              69
+            ],
+            "checksum_3cons": "כיל"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              105
+            ],
+            "checksum_3cons": "כיל"
+          },
+          "role_marginals": {
+            "opening": 0.0083,
+            "kushya": 0.2614,
+            "mashal": 0.1301,
+            "yesod": 0.4812,
+            "tirutz": 0.0866,
+            "avodah": 0.0324
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "נטילת עזות יוון אל הקדושה שהותירה אותם חסרי כוח וצלם",
+          "boundary_hash": "211a9a1bd549",
+          "phrase_span": {
+            "word_range": [
+              105,
+              116
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              105,
+              156
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.1757,
+            "mashal": 0.1083,
+            "yesod": 0.57,
+            "tirutz": 0.1044,
+            "avodah": 0.0372
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -440,6 +568,175 @@
           "phrase_he": "מהותך",
           "gloss_he": "נמס ונעשה נוזל מחום הלהבה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "תנאי טהרת הכוונה לשמה בשימוש במידת העזות כלימוד מיעל",
+          "boundary_hash": "71a6af90d11c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1199,
+            "mashal": 0.057,
+            "yesod": 0.1983,
+            "tirutz": 0.6041,
+            "avodah": 0.0193
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "רמז איסור ההנאה מאור הנר ומניעת סעודה לשלילת פניות זרות",
+          "boundary_hash": "2546d9fc88aa",
+          "phrase_span": {
+            "word_range": [
+              53,
+              71
+            ],
+            "checksum_3cons": "ומז"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              114
+            ],
+            "checksum_3cons": "ומז"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0521,
+            "mashal": 0.0755,
+            "yesod": 0.1587,
+            "tirutz": 0.6755,
+            "avodah": 0.0356
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "טעם פסול אבוקה ומדורה לפי משיכת השמן בביטול אחר הפתילה",
+          "boundary_hash": "6b8e898c2bc0",
+          "phrase_span": {
+            "word_range": [
+              114,
+              121
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              114,
+              181
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0241,
+            "mashal": 0.0378,
+            "yesod": 0.6709,
+            "tirutz": 0.2252,
+            "avodah": 0.041
+          },
+          "hinge_span": {
+            "word_range": [
+              114,
+              116
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "התלהבות אמיתית בעבודת השם הבאה מתוך בחינת ביטול גמור",
+          "boundary_hash": "cb0334818cbe",
+          "phrase_span": {
+            "word_range": [
+              181,
+              199
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              181,
+              208
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0334,
+            "mashal": 0.0414,
+            "yesod": 0.0896,
+            "tirutz": 0.696,
+            "avodah": 0.1381
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m5",
+          "seg_index": 3,
+          "move_index": 5,
+          "sub_label_he": "ג.5",
+          "stage": "tirutz",
+          "summary_he": "ביאור מחלוקת הפוסקים בפסולי שמנים ופתילות לפי מידת המשיכה",
+          "boundary_hash": "66bc40fc50e4",
+          "phrase_span": {
+            "word_range": [
+              208,
+              226
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "extent_span": {
+            "word_range": [
+              208,
+              249
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0335,
+            "mashal": 0.0275,
+            "yesod": 0.0463,
+            "tirutz": 0.6428,
+            "avodah": 0.2462
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -509,7 +806,8 @@
           250,
           324
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-02",
@@ -567,7 +865,8 @@
         ]
       ],
       "angle_id": "ang-a42f5f35",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-03",
@@ -622,7 +921,8 @@
           29,
           48
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5673-05-02-015",
@@ -681,7 +981,8 @@
           48,
           72
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-04",
@@ -738,7 +1039,8 @@
         ]
       ],
       "angle_id": "ang-3ce4071d",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-05",
@@ -798,7 +1100,8 @@
         ]
       ],
       "angle_id": "ang-86724436",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-06",
@@ -855,7 +1158,8 @@
         ]
       ],
       "angle_id": "ang-83b3317d",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-01",
@@ -912,7 +1216,8 @@
         ]
       ],
       "angle_id": "ang-ee980c11",
-      "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+      "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-02",
@@ -972,7 +1277,8 @@
         ]
       ],
       "angle_id": "ang-e0db386a",
-      "angle_label_he": "תנאי הלשמה והביטול בנטילת העזות ובדיני איסור הנאה ואבוקה"
+      "angle_label_he": "תנאי הלשמה והביטול בנטילת העזות ובדיני איסור הנאה ואבוקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-03",
@@ -1028,7 +1334,8 @@
           324,
           367
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-06-s03-01",
@@ -1089,7 +1396,8 @@
         ]
       ],
       "angle_id": "ang-34f9d60a",
-      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך"
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-06",
@@ -1139,7 +1447,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_23"
+      "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_23",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-06-s03-02",
@@ -1193,7 +1502,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

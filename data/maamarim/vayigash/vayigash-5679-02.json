@@ -134,7 +134,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
+          "boundary_hash": "f266a8b24ddd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "role_marginals": {
+            "opening": 0.7606,
+            "kushya": 0.1383,
+            "mashal": 0.0274,
+            "yesod": 0.0311,
+            "tirutz": 0.03,
+            "avodah": 0.0126
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -187,7 +220,40 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא"
+      "step_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "דחיית ראיית האלשיך מן המדרש רבה ומלשון ירידת המלאך בתנחומא",
+          "boundary_hash": "835225e9a0e8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ועפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "ועפ"
+          },
+          "role_marginals": {
+            "opening": 0.0126,
+            "kushya": 0.8125,
+            "mashal": 0.0561,
+            "yesod": 0.0906,
+            "tirutz": 0.0216,
+            "avodah": 0.0065
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -296,7 +362,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
+          "boundary_hash": "983dda9234f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.3236,
+            "mashal": 0.139,
+            "yesod": 0.3943,
+            "tirutz": 0.1285,
+            "avodah": 0.01
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -397,7 +496,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "התוודעות יוסף מרמזת ללעתיד לבוא כשמחיצת ישראל לפנים מן המלאכים",
+          "boundary_hash": "9392475e3517",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "והע"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0463,
+            "mashal": 0.0836,
+            "yesod": 0.6475,
+            "tirutz": 0.2058,
+            "avodah": 0.0141
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -522,7 +655,87 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "וי\"ל עוד כי יוסף הוא בחי' שבת ובזוה\"ק שכל ששת ימי המעשה התייחדות כנס\"י",
+          "boundary_hash": "ffbf43e59574",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0232,
+            "mashal": 0.043,
+            "yesod": 0.8432,
+            "tirutz": 0.0747,
+            "avodah": 0.0147
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל דמש\"ה שבת רזא דאחד מפני שמתייחדין בשורשם והשורש שלהם מאחדם,",
+          "boundary_hash": "e56c422bcc21",
+          "phrase_span": {
+            "word_range": [
+              47,
+              58
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              77
+            ],
+            "checksum_3cons": "הםב"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0222,
+            "mashal": 0.0294,
+            "yesod": 0.4667,
+            "tirutz": 0.4145,
+            "avodah": 0.0661
+          },
+          "hinge_span": {
+            "word_range": [
+              47,
+              48
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -571,7 +784,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור פרידת מלאכי השבת בזמן הקידוש והסעודה כדוגמת התוודעות יוסף",
+          "boundary_hash": "c0f45f98fd10",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0223,
+            "mashal": 0.0215,
+            "yesod": 0.1434,
+            "tirutz": 0.5527,
+            "avodah": 0.2575
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -657,7 +911,8 @@
           "one_line_note_he": "מבאר בדרך הפשט שהמשפט ולא עמד איש אתו הוא מאמר מוסגר המסביר את סדר הציווי והבכי.",
           "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s01-520",
@@ -713,7 +968,8 @@
           "char_end": 485,
           "exact_text": "בתנחומא לעיל מינה בסי' ד' שאמרו מלה\"ש זל\"ז בואו נרד למטה ונראה שור וארי מתנגחין זה עם זה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s02-521",
@@ -770,7 +1026,8 @@
           284,
           567
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s02-522",
@@ -819,7 +1076,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-02-s03-01",
@@ -900,7 +1158,8 @@
         }
       ],
       "angle_id": "ang-2d89fdc5",
-      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים"
+      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5679-02-10",
@@ -982,7 +1241,8 @@
           "one_line_note_he": "הרא\"ש מביא את פירוש רש\"י שהאיש הוא המלאך גבריאל ומוסיף בשם שמועה שהוא רפאל בגימטריא איש.",
           "excerpt_he": "וימצאהו איש פרש\"י שהוא גבריאל. שמעתי שהוא רפ\"אל בגימ' אי\"ש. תימה גדולה יש איש חכם ונבון כמו יעקב אבינו שלח יוסף החביב עליו כנפשו בין אחיו אשר מכירם שהיו שונאים אותו שנאת מות. וי\"ל כי יעקב לא לחנם שלחו וכי אמר הלא אחיך רועים בשכם אמר שכם מקום מוכן לפורענות הוא ואי אפשר שום זמן שלא יכשלו את מי אשלח ומי ילך לנו שיאמינו בו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s03-523",
@@ -1040,7 +1300,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-02-12",
@@ -1106,7 +1367,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-45f1650e47"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-02-s03-02",
@@ -1172,7 +1434,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-02-04",
@@ -1230,7 +1493,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.3"
+      "source_version_url": "https://www.sefaria.org/Genesis_45.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s04-524",
@@ -1289,7 +1553,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-02-13",
@@ -1370,7 +1635,8 @@
           "one_line_note_he": "הנחל קדומים מבאר על פי המהרח\"ו שמחצב הנשמות קרוב לאורות יותר ממחצב המלאכים, ולכן מחיצתם לפנים מהם.",
           "excerpt_he": "כעת יאמר ליעקב ולישראל מה פעל אל. פירש\"י עוד עתיד וכו' שהן יושבין ולמדין תורה מפיו ומחיצתן לפנים ממלאכי השרת והם ישאלו להם מה פעל אל. וזה מבואר במ\"ש רבינו מהרח\"ו זצ\"ל דמחצב הנשמות הוא אצל מחצב האורות ואחר מחצב הנשמות הוא מחצב המלאכים וז\"ש הן אראלים צעקו חוצה. וזה פירשתי בעניותי שאמרו מלאכי עליון מה לילוד אשה בינינו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s05-525",
@@ -1428,7 +1694,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-02-s05-01",
@@ -1494,7 +1761,8 @@
           65,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s05-526",
@@ -1543,7 +1811,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-02-s06-527",
@@ -1592,7 +1861,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-02-15",
@@ -1650,7 +1920,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.1",
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

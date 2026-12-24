@@ -498,6 +498,134 @@
           "phrase_he": "אחיד בשמיא וארעא",
           "gloss_he": "מאחד ומקשר בין העולמות העליונים לתחתונים במידת היסוד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "פירוש קבעום כמצוות הנרות המקיימת את ההלל וההודאה לדורות",
+          "boundary_hash": "0f2c0d9898ff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.2608,
+            "kushya": 0.2768,
+            "mashal": 0.0666,
+            "yesod": 0.3151,
+            "tirutz": 0.0488,
+            "avodah": 0.0319
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "שלוש מתקפות היוונים ושלוש גזרותיהם מכוונות כנגד נפש רוח ונשמה",
+          "boundary_hash": "99304b63a4f6",
+          "phrase_span": {
+            "word_range": [
+              60,
+              69
+            ],
+            "checksum_3cons": "והע"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              154
+            ],
+            "checksum_3cons": "והע"
+          },
+          "role_marginals": {
+            "opening": 0.041,
+            "kushya": 0.348,
+            "mashal": 0.0709,
+            "yesod": 0.4508,
+            "tirutz": 0.0664,
+            "avodah": 0.0229
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "פגימת הנפש רוח ונשמה אפשרה את הגזרה על חודש מילה ושבת",
+          "boundary_hash": "644fa57279f8",
+          "phrase_span": {
+            "word_range": [
+              154,
+              162
+            ],
+            "checksum_3cons": "ומא"
+          },
+          "extent_span": {
+            "word_range": [
+              154,
+              183
+            ],
+            "checksum_3cons": "ומא"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.2408,
+            "mashal": 0.0917,
+            "yesod": 0.5858,
+            "tirutz": 0.0568,
+            "avodah": 0.0201
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ייחוס שלוש המדרגות ומצוותיהן לדוד המלך יוסף הצדיק ומשה רבנו",
+          "boundary_hash": "f6fe5efdb19f",
+          "phrase_span": {
+            "word_range": [
+              183,
+              201
+            ],
+            "checksum_3cons": "חוד"
+          },
+          "extent_span": {
+            "word_range": [
+              183,
+              356
+            ],
+            "checksum_3cons": "חוד"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1354,
+            "mashal": 0.0659,
+            "yesod": 0.7093,
+            "tirutz": 0.0655,
+            "avodah": 0.0224
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -727,6 +855,136 @@
           "phrase_he": "גבר קפוז",
           "gloss_he": "איש זריז השמח ומרקד בטוב לב"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "ניצחון החשמונאים השיב את שלוש המדרגות ותיקנו כנגדן נרות הלל והודאה",
+          "boundary_hash": "52356822219b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              25
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0256,
+            "mashal": 0.0495,
+            "yesod": 0.1385,
+            "tirutz": 0.7702,
+            "avodah": 0.0146
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "מצוות הנרות משיבה את אור הנשמה והארת משה רבנו",
+          "boundary_hash": "c4556c36612b",
+          "phrase_span": {
+            "word_range": [
+              25,
+              37
+            ],
+            "checksum_3cons": "נרו"
+          },
+          "extent_span": {
+            "word_range": [
+              25,
+              49
+            ],
+            "checksum_3cons": "נרו"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0766,
+            "mashal": 0.1028,
+            "yesod": 0.2871,
+            "tirutz": 0.4493,
+            "avodah": 0.0806
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "ההלל מבטא הגבהת הלב בעבודת השם השייכת לרוח ולמידת יוסף",
+          "boundary_hash": "d71709cc963f",
+          "phrase_span": {
+            "word_range": [
+              49,
+              67
+            ],
+            "checksum_3cons": "הלל"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              120
+            ],
+            "checksum_3cons": "הלל"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0459,
+            "mashal": 0.0832,
+            "yesod": 0.3224,
+            "tirutz": 0.4754,
+            "avodah": 0.0712
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "ההודאה מורה על הכנעת הנפש כמידתו של דוד המלך",
+          "boundary_hash": "c7b00fd3818d",
+          "phrase_span": {
+            "word_range": [
+              120,
+              136
+            ],
+            "checksum_3cons": "הוד"
+          },
+          "extent_span": {
+            "word_range": [
+              120,
+              151
+            ],
+            "checksum_3cons": "הוד"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.034,
+            "mashal": 0.0342,
+            "yesod": 0.0618,
+            "tirutz": 0.7259,
+            "avodah": 0.1423
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -811,7 +1069,48 @@
           }
         ]
       },
-      "step_he": "ייחוד הלל חנוכה הצומח מתוך הכנעה והודאה כשירי דוד המלך"
+      "step_he": "ייחוד הלל חנוכה הצומח מתוך הכנעה והודאה כשירי דוד המלך",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "ייחוד הלל חנוכה הצומח מתוך הכנעה והודאה כשירי דוד המלך",
+          "boundary_hash": "da121adea30c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.019,
+            "mashal": 0.0152,
+            "yesod": 0.2527,
+            "tirutz": 0.378,
+            "avodah": 0.333
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -868,7 +1167,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-02",
@@ -925,7 +1225,8 @@
           293,
           317
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-04",
@@ -985,7 +1286,8 @@
         ]
       ],
       "angle_id": "ang-e26dfbaa",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-07",
@@ -1034,7 +1336,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_25.28"
+      "source_version_url": "https://www.sefaria.org/Proverbs_25.28",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-06-s02-02",
@@ -1096,7 +1399,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-08",
@@ -1152,7 +1456,8 @@
           62,
           124
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-09",
@@ -1210,7 +1515,8 @@
         ]
       ],
       "angle_id": "ang-1aaa6db5",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-10",
@@ -1263,7 +1569,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-11",
@@ -1321,7 +1628,8 @@
         ]
       ],
       "angle_id": "ang-7e75d559",
-      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-12",
@@ -1373,7 +1681,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.38",
       "angle_id": "ang-5ebbbf6a",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-13",
@@ -1438,7 +1747,8 @@
           215,
           390
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-14",
@@ -1505,7 +1815,8 @@
         ]
       ],
       "angle_id": "ang-d22c7340",
-      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים"
+      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-15",
@@ -1563,7 +1874,8 @@
         ]
       ],
       "angle_id": "ang-6c250294",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-16",
@@ -1620,7 +1932,8 @@
           20,
           41
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-17",
@@ -1678,7 +1991,8 @@
           459,
           478
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-18",
@@ -1736,7 +2050,8 @@
           284,
           325
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-19",
@@ -1792,7 +2107,8 @@
           398,
           489
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s02-20",
@@ -1850,7 +2166,8 @@
         ]
       ],
       "angle_id": "ang-09b124e4",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-06-s02-056",
@@ -1911,7 +2228,8 @@
         ]
       ],
       "angle_id": "ang-d0dfdda4",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-01",
@@ -1971,7 +2289,8 @@
         ]
       ],
       "angle_id": "ang-55596559",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-02",
@@ -2023,7 +2342,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_20.27",
       "angle_id": "ang-d0f827bb",
-      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
+      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-03",
@@ -2074,7 +2394,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_6.23",
       "angle_id": "ang-a839b325",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-04",
@@ -2126,7 +2447,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5"
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-05",
@@ -2184,7 +2506,8 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-06",
@@ -2236,7 +2559,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_40.7.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_40.7.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-07",
@@ -2320,7 +2644,8 @@
         }
       ],
       "angle_id": "ang-870aaf80",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-08",
@@ -2388,7 +2713,8 @@
         ]
       ],
       "angle_id": "ang-921f2d78",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-09",
@@ -2437,7 +2763,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-06-s03-09"
+      "unresolved_source_id": "unres-cit-chanukah-5679-06-s03-09",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-11",
@@ -2491,7 +2818,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_39.2",
       "angle_id": "ang-466e5013",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-13",
@@ -2549,7 +2877,8 @@
         ]
       ],
       "angle_id": "ang-93532ca9",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s03-14",
@@ -2600,7 +2929,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s04-01",
@@ -2649,7 +2979,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-06-s04-01"
+      "unresolved_source_id": "unres-cit-chanukah-5679-06-s04-01",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-06-s04-02",
@@ -2705,7 +3036,8 @@
           69,
           105
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2823,7 +3155,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0099",
+      "theme_id": "kevaum-hallel-hodaah",
       "centrality": "core",
       "distinctive_contribution_he": "שלוש מצוות חנוכה מתקנות את שלוש גזירות יוון (חודש, מילה ושבת) ומשיבות את הארת דוד, יוסף ומשה."
     }

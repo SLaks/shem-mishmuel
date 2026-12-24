@@ -187,7 +187,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "וישתו וישכרו עמו, וברש\"י ומיום שמכרוהו לא שתו יין ולא הוא שתה יין ואותו",
+          "boundary_hash": "4e64560d611a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.2253,
+            "kushya": 0.724,
+            "mashal": 0.0122,
+            "yesod": 0.0155,
+            "tirutz": 0.0169,
+            "avodah": 0.0062
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "למה לא הוזכר בו שמירת שבת עד הנה,",
+          "boundary_hash": "81310974c464",
+          "phrase_span": {
+            "word_range": [
+              69,
+              77
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              183
+            ],
+            "checksum_3cons": "השב"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.9794,
+            "mashal": 0.0069,
+            "yesod": 0.0099,
+            "tirutz": 0.0027,
+            "avodah": 0.0005
+          },
+          "hinge_span": {
+            "word_range": [
+              69,
+              70
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -320,7 +391,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+          "boundary_hash": "05e97241126a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              118
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.1791,
+            "mashal": 0.0938,
+            "yesod": 0.6398,
+            "tirutz": 0.0807,
+            "avodah": 0.005
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -437,6 +542,40 @@
           "phrase_he": "כוס בכל יומא מי איכא",
           "gloss_he": "שאלת הגמרא אם שותים כוס יין בכל יום לשמחה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה",
+          "boundary_hash": "cf5841a56907",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.017,
+            "mashal": 0.0406,
+            "yesod": 0.2777,
+            "tirutz": 0.6362,
+            "avodah": 0.028
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -480,7 +619,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "יישוב שתייתם באותו היום מהתאחדות השבטים והארת קדושת השבת"
+      "step_he": "יישוב שתייתם באותו היום מהתאחדות השבטים והארת קדושת השבת",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב שתייתם באותו היום מהתאחדות השבטים והארת קדושת השבת",
+          "boundary_hash": "4d37fd542dc0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0125,
+            "mashal": 0.0127,
+            "yesod": 0.0247,
+            "tirutz": 0.8553,
+            "avodah": 0.0942
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -527,7 +700,40 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה"
+      "step_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה",
+          "boundary_hash": "bb0d8a734b3d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              87
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0372,
+            "mashal": 0.0282,
+            "yesod": 0.0395,
+            "tirutz": 0.3611,
+            "avodah": 0.5303
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -589,7 +795,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_43.34",
       "angle_id": "ang-9e7c8cd7",
-      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר"
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-02-03",
@@ -676,7 +883,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב ומביא ראיה מדקדוק הכתוב למקור דברי רשי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5681-02-01-040",
@@ -783,7 +991,8 @@
           57,
           85
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s01-284",
@@ -849,7 +1058,8 @@
           397,
           578
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-02-04",
@@ -911,7 +1121,8 @@
         }
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s01-286",
@@ -982,7 +1193,8 @@
           250,
           378
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-03",
@@ -1035,7 +1247,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_2.1",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-01",
@@ -1093,7 +1306,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s02-02",
@@ -1150,7 +1364,8 @@
           21,
           46
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s03-01",
@@ -1211,7 +1426,8 @@
         ]
       ],
       "angle_id": "ang-f3a2f430",
-      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s03-287",
@@ -1260,7 +1476,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s03-288",
@@ -1310,7 +1527,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-02-s04-01",
@@ -1366,7 +1584,8 @@
           79,
           102
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5681-02-s05-289",
@@ -1425,7 +1644,8 @@
           104,
           123
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

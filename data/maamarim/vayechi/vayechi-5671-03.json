@@ -204,7 +204,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+          "boundary_hash": "24b4d53cff60",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "במר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              158
+            ],
+            "checksum_3cons": "במר"
+          },
+          "role_marginals": {
+            "opening": 0.2467,
+            "kushya": 0.2347,
+            "mashal": 0.0672,
+            "yesod": 0.3168,
+            "tirutz": 0.0672,
+            "avodah": 0.0672
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -264,7 +297,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "angle_id": "ang-09c74bd7",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5671-03-s01-010",
@@ -320,7 +354,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_132.7"
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_132.7",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5671-03-s01-01",
@@ -378,7 +413,8 @@
         ]
       ],
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5671-03-s01-012",
@@ -427,7 +463,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -124,7 +124,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "הקדמת המדרש המשווה את פניית יהודה ליוסף לדליית מים מבאר עמוקה",
+          "boundary_hash": "25f7864a0214",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויג"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "ויג"
+          },
+          "role_marginals": {
+            "opening": 0.5959,
+            "kushya": 0.3477,
+            "mashal": 0.0137,
+            "yesod": 0.0174,
+            "tirutz": 0.0191,
+            "avodah": 0.0062
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -159,7 +192,85 @@
           "expanded_he": "בספרים הקדושים"
         }
       ],
-      "step_he": "הקושיא מדוע נדרשה עמקות מיוחדת ביוסף ומה עניין המים הצוננים לנמשל"
+      "step_he": "הקושיא מדוע נדרשה עמקות מיוחדת ביוסף ומה עניין המים הצוננים לנמשל",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "ויש להבין מהו עמקות הדברים שהי' שם,",
+          "boundary_hash": "6934c23c4157",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.9849,
+            "mashal": 0.0023,
+            "yesod": 0.0045,
+            "tirutz": 0.0027,
+            "avodah": 0.0003
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "למה שאיתא בספה\"ק שהי' רוצה לצערם כדי למרק החטא של המכירה נמי אין שייך",
+          "boundary_hash": "3c4a2fca3da7",
+          "phrase_span": {
+            "word_range": [
+              47,
+              64
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              83
+            ],
+            "checksum_3cons": "לאח"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.9798,
+            "mashal": 0.0055,
+            "yesod": 0.0082,
+            "tirutz": 0.0041,
+            "avodah": 0.0004
+          },
+          "hinge_span": {
+            "word_range": [
+              47,
+              48
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -304,7 +415,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "הבאת ביאור הישמח משה בהבדל שבין צדיקי בתי גואי לבתי בראי",
+          "boundary_hash": "732fb18c5871",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              168
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0129,
+            "kushya": 0.3512,
+            "mashal": 0.1387,
+            "yesod": 0.4309,
+            "tirutz": 0.0599,
+            "avodah": 0.0063
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -357,7 +501,41 @@
           "expanded_he": "כמו שכתוב"
         }
       ],
-      "step_he": "היסוד שבתי גואי הם בחינת מוח קר ובתי בראי בחינת לב חם"
+      "step_he": "היסוד שבתי גואי הם בחינת מוח קר ובתי בראי בחינת לב חם",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "היסוד שבתי גואי הם בחינת מוח קר ובתי בראי בחינת לב חם",
+          "boundary_hash": "63825e6c9454",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0101,
+            "kushya": 0.2397,
+            "mashal": 0.1202,
+            "yesod": 0.4879,
+            "tirutz": 0.1155,
+            "avodah": 0.0266
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -460,6 +638,39 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הַגְּדוֹלִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "מעלת בתי בראי בהארת עולם הגדול ועוררות רחוקים גם בלא ראייה",
+          "boundary_hash": "8ddd4a29ae80",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              122
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0164,
+            "kushya": 0.3328,
+            "mashal": 0.1563,
+            "yesod": 0.2766,
+            "tirutz": 0.1734,
+            "avodah": 0.0445
+          }
+        }
       ]
     },
     {
@@ -489,7 +700,40 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "ביאור סברת נדב ואביהוא שטובת דור דעה בהשפעה חיצונית נעלמת ללבבות"
+      "step_he": "ביאור סברת נדב ואביהוא שטובת דור דעה בהשפעה חיצונית נעלמת ללבבות",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "kushya",
+          "summary_he": "ביאור סברת נדב ואביהוא שטובת דור דעה בהשפעה חיצונית נעלמת ללבבות",
+          "boundary_hash": "932725d24c9a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0194,
+            "kushya": 0.443,
+            "mashal": 0.1272,
+            "yesod": 0.2355,
+            "tirutz": 0.1411,
+            "avodah": 0.0338
+          }
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -689,6 +933,77 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אַךְ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "kushya",
+          "summary_he": "דרגת נדב ואביהוא מן הפנימיות שהלבישו עצמם בהנהגת התלהבות חיצונית",
+          "boundary_hash": "d680b6946342",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              112
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.7191,
+            "mashal": 0.0259,
+            "yesod": 0.226,
+            "tirutz": 0.0208,
+            "avodah": 0.0063
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "kushya",
+          "summary_he": "טעם הימנעות משה מהסתרה זו על פי המהר״ל מפני מידת האמת",
+          "boundary_hash": "f81bff83a15e",
+          "phrase_span": {
+            "word_range": [
+              112,
+              122
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              112,
+              161
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.2795,
+            "mashal": 0.1557,
+            "yesod": 0.3748,
+            "tirutz": 0.1687,
+            "avodah": 0.0155
+          }
+        }
       ]
     },
     {
@@ -743,6 +1058,40 @@
           "char_end": 350,
           "phrase_he": "מגדר השיווי",
           "gloss_he": "מגבולות האיזון והמתינות הרגילה של האדם"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "סיכום שלושת אופני הנהגת הצדיקים בין מוח נסתר להתלהבות הלב הגלויה",
+          "boundary_hash": "fae7ae00c2d6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "קיצ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "קיצ"
+          },
+          "role_marginals": {
+            "opening": 0.0065,
+            "kushya": 0.1025,
+            "mashal": 0.181,
+            "yesod": 0.418,
+            "tirutz": 0.2501,
+            "avodah": 0.042
+          },
+          "resolves_step_id": "p6-m1"
         }
       ]
     },
@@ -846,6 +1195,40 @@
           "char_end": 446,
           "phrase_he": "תפסו פלך שתיקה",
           "gloss_he": "ביטוי חז״ל למי שאומנותם ודרכם הקבועה היא השתיקה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+          "boundary_hash": "e6da0e38bb96",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              165
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0651,
+            "mashal": 0.1038,
+            "yesod": 0.4682,
+            "tirutz": 0.324,
+            "avodah": 0.0343
+          },
+          "resolves_step_id": "p6-m1"
         }
       ]
     },
@@ -1007,7 +1390,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "yesod",
+          "summary_he": "השוואת שבת השכלית ליוסף מול יום טוב שבלב השייך למלכות יהודה",
+          "boundary_hash": "627425f4e50a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.09,
+            "mashal": 0.1458,
+            "yesod": 0.4482,
+            "tirutz": 0.2692,
+            "avodah": 0.0417
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "yesod",
+          "summary_he": "פירוש פיוט האר״י על ההארה הסתומה של השבת לעומת גילוי המועדים",
+          "boundary_hash": "28b7a418be2b",
+          "phrase_span": {
+            "word_range": [
+              66,
+              84
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              132
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0156,
+            "mashal": 0.0289,
+            "yesod": 0.8788,
+            "tirutz": 0.0626,
+            "avodah": 0.0133
+          },
+          "hinge_span": {
+            "word_range": [
+              66,
+              68
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p7-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1039,6 +1495,40 @@
           "char_end": 239,
           "phrase_he": "עומק רום",
           "gloss_he": "מונח מספר יצירה המציין גובה מופלג ונעלם מהשגה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "יישוב משל הבאר העמוקה והצוננת ביוסף מצד ישוב הדעת והקרירות הנעלה",
+          "boundary_hash": "2fcf96fe4668",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0322,
+            "mashal": 0.0613,
+            "yesod": 0.0968,
+            "tirutz": 0.781,
+            "avodah": 0.0266
+          },
+          "resolves_step_id": "p3-m2"
         }
       ]
     },
@@ -1179,6 +1669,79 @@
           "note_he": "שיבוש דפוס בהחלפת ויו ביוד בציטוט הפסוק תסובנה",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "תְּסוּבֶּנָה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג.1",
+          "stage": "yesod",
+          "summary_he": "התנגשות רצון יוסף והאחים בחלום האלומות להשליט את דרכם בעבודת השם",
+          "boundary_hash": "67d68a05648a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              70
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.046,
+            "mashal": 0.0581,
+            "yesod": 0.6816,
+            "tirutz": 0.172,
+            "avodah": 0.0398
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p8-m1"
+        },
+        {
+          "step_id": "p13-m2",
+          "seg_index": 13,
+          "move_index": 2,
+          "sub_label_he": "יג.2",
+          "stage": "tirutz",
+          "summary_he": "צדקת שני הצדדים בהורדה למצרים וביציאה ממנה עד שחזרה המלכות ליהודה",
+          "boundary_hash": "9e912b2603d1",
+          "phrase_span": {
+            "word_range": [
+              70,
+              82
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              70,
+              146
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.0667,
+            "mashal": 0.1193,
+            "yesod": 0.313,
+            "tirutz": 0.4437,
+            "avodah": 0.053
+          },
+          "resolves_step_id": "p7-m1"
         }
       ]
     },
@@ -1333,7 +1896,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד.1",
+          "stage": "tirutz",
+          "summary_he": "ובזה יש לפרש גם ענין בנימין שיוסף רצה ללקחהו לעבד,",
+          "boundary_hash": "e486a8df6a44",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              106
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0727,
+            "mashal": 0.1566,
+            "yesod": 0.1772,
+            "tirutz": 0.4399,
+            "avodah": 0.1497
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p14-m2",
+          "seg_index": 14,
+          "move_index": 2,
+          "sub_label_he": "יד.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר דמה\"ט הוא בחלקו של בנימין,",
+          "boundary_hash": "605c8f5aea0c",
+          "phrase_span": {
+            "word_range": [
+              111,
+              118
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              106,
+              164
+            ],
+            "checksum_3cons": "עול"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0245,
+            "mashal": 0.0581,
+            "yesod": 0.5002,
+            "tirutz": 0.2897,
+            "avodah": 0.1261
+          },
+          "hinge_span": {
+            "word_range": [
+              111,
+              113
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p7-m1"
+        }
+      ]
     },
     {
       "seg_index": 15,
@@ -1374,7 +2010,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "משמעות המאבק סביב בנימין כרצון יוסף והשבטים לכוון את הכוח הממוצע"
+      "step_he": "משמעות המאבק סביב בנימין כרצון יוסף והשבטים לכוון את הכוח הממוצע",
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "tirutz",
+          "summary_he": "משמעות המאבק סביב בנימין כרצון יוסף והשבטים לכוון את הכוח הממוצע",
+          "boundary_hash": "a372bac28041",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0511,
+            "mashal": 0.0531,
+            "yesod": 0.0935,
+            "tirutz": 0.5143,
+            "avodah": 0.2846
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -1487,7 +2157,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "tirutz",
+          "summary_he": "דיוק תיבת אליו ומיזוג מעלות המוח והלב בין מלכות יוסף לדוד",
+          "boundary_hash": "6059cacee941",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              137
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.1107,
+            "mashal": 0.0656,
+            "yesod": 0.1239,
+            "tirutz": 0.5572,
+            "avodah": 0.1417
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 17,
@@ -1550,7 +2254,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p17-m1",
+          "seg_index": 17,
+          "move_index": 1,
+          "sub_label_he": "יז",
+          "stage": "tirutz",
+          "summary_he": "השלמת פירוש המדרש בהתכללות כל השבטים ויניקתם זה מזה אחר ההתוודעות",
+          "boundary_hash": "ba8cef5ce395",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0108,
+            "mashal": 0.0115,
+            "yesod": 0.0224,
+            "tirutz": 0.8145,
+            "avodah": 0.1401
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 18,
@@ -1579,7 +2317,40 @@
           "expanded_he": "שנים עשר"
         }
       ],
-      "step_he": "סיום בהתעוררות לאחד בשבת זו את שנים עשר כוחות הנפש לתורה"
+      "step_he": "סיום בהתעוררות לאחד בשבת זו את שנים עשר כוחות הנפש לתורה",
+      "blueprint_moves": [
+        {
+          "step_id": "p18-m1",
+          "seg_index": 18,
+          "move_index": 1,
+          "sub_label_he": "יח",
+          "stage": "avodah",
+          "summary_he": "סיום בהתעוררות לאחד בשבת זו את שנים עשר כוחות הנפש לתורה",
+          "boundary_hash": "5720e6bdc180",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0369,
+            "mashal": 0.0283,
+            "yesod": 0.0802,
+            "tirutz": 0.2916,
+            "avodah": 0.559
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1639,7 +2410,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_44.18"
+      "source_version_url": "https://www.sefaria.org/Genesis_44.18",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s02-465",
@@ -1714,7 +2486,8 @@
           "one_line_note_he": "העץ יוסף מבאר כי משל הבאר והחבלים מלמד שיהודה השיג את מחשבת יוסף הנסתרת באמצעות חיבור טענותיו.",
           "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5677-01-s02-01",
@@ -1777,7 +2550,8 @@
         }
       ],
       "angle_id": "ang-c149e00c",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-05",
@@ -1860,7 +2634,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את המשך המדרש על פיוס יהודה בביאור כוונתו המוקדמת"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s03-01",
@@ -1917,7 +2692,8 @@
           148,
           175
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s04-466",
@@ -1966,7 +2742,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s04-467",
@@ -2045,7 +2822,8 @@
           189,
           278
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5677-01-s04-01",
@@ -2141,7 +2919,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר מדוע נאמר בנדב ואביהוא לשון מיתה ולא שכיבה מפני שלא הניחו בנים.",
           "excerpt_he": "ובנים לא היו להם. דידוע מה דאיתא בגמ' מפני מה נאמר בדוד שכיבה וביואב נאמר מיתה דדוד שהניח בן כמותו שייך בו לשון שכיבה ויואב לא הניח בן כמותו נופל בו לשון מיתה והיינו נשכחתי כמת מלב כי אין לו זכרון בארץ כלל וז\"ש כאן וימותו וקשה למה לא כתוב בהן לשון שכיבה לכך אמר ובנים לא היו להם ואין שייך בהם לשון שכיבה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-04",
@@ -2200,7 +2979,8 @@
         ]
       ],
       "angle_id": "ang-0ad95275",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s04-01",
@@ -2252,7 +3032,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
       "angle_id": "ang-5fa33c96",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s07-01",
@@ -2309,7 +3090,8 @@
           327,
           364
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-07",
@@ -2366,7 +3148,8 @@
           492,
           501
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5677-01-08",
@@ -2462,7 +3245,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את דברי רשי בניתוח היקף השבח והלשון בקרובי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-09",
@@ -2518,7 +3302,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_9b.2",
       "angle_id": "ang-46bd48c2",
-      "angle_label_he": "הסתרת נדב ואביהוא בבתי בראי וטעם הימנעות משה מן האמת שבו"
+      "angle_label_he": "הסתרת נדב ואביהוא בבתי בראי וטעם הימנעות משה מן האמת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s08-468",
@@ -2567,7 +3352,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s10-469",
@@ -2655,7 +3441,8 @@
           "one_line_note_he": "שפתי חכמים מפרש את המשך דברי רש\"י מדוע כינה הקב\"ה את אשת פוטיפר בשם דוב.",
           "excerpt_he": "אני מגרה בך הדוב מיד. מדכתיב לעיל (לז לג) חיה רעה אכלתהו והיינו דקאי על אשתו של פוטיפר כדפירש\"י לעיל לכך קרי לה בלשון חיה. ומה שכינה אותה בשם דוב כי מה הדוב הזה אין לו מנוחה כי תמיד מנענע את עצמו כך אשת פוטיפרע לא היה לה מנוחה כי היתה מחזרת אחר יוסף להבעל לו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s10-470",
@@ -2716,7 +3503,8 @@
         ]
       ],
       "angle_id": "ang-dcfb7437",
-      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
+      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-10",
@@ -2769,7 +3557,8 @@
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.13",
       "attribution_note_he": "לשון הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת.",
       "angle_id": "ang-cf90e812",
-      "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+      "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s12-471",
@@ -2852,7 +3641,8 @@
           108,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-11",
@@ -2926,7 +3716,8 @@
           122,
           151
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s13-01",
@@ -2986,7 +3777,8 @@
         ]
       ],
       "angle_id": "ang-76a93dee",
-      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-13",
@@ -3045,7 +3837,8 @@
         ]
       ],
       "angle_id": "ang-fd98f69e",
-      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
+      "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-15",
@@ -3138,7 +3931,8 @@
           "stance_note_he": "מוסיף את הראיה הכתובה המבססת את דברי רשי על שני המקדשות"
         }
       ],
-      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
+      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s14-472",
@@ -3195,7 +3989,8 @@
           71,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s14-473",
@@ -3261,7 +4056,8 @@
           105,
           120
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s14-01",
@@ -3343,7 +4139,8 @@
           "one_line_note_he": "בית הלוי דן במדרש על תוכחת יוסף לאחיו וההשוואה לאימת יום הדין",
           "excerpt_he": "במדרש רבה איתא על פסוק זה אמר אבא כהן ברדלא אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קטנן של שבטים לא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הקב\"ה ויוכיח לכל אחד לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה. וכבר דברו רבים לבאר זה המדרש וכוונתו, גם יש להבין מה תוכחה שהיה כאן להשבטים. רק נבהלו מההודעה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s16-01",
@@ -3401,7 +4198,8 @@
         ]
       ],
       "angle_id": "ang-9476a170",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s16-474",
@@ -3488,7 +4286,8 @@
           0,
           25
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-18",
@@ -3539,7 +4338,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_2.13"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_2.13",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-01",
@@ -3620,7 +4420,8 @@
           "one_line_note_he": "פירוש רב פנינים מבאר כיצד איש תבונה מקשר דבר בדבר ודולה את העצה העמוקה המוסתרת בלב.",
           "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s17-01",
@@ -3678,7 +4479,8 @@
           336,
           362
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s17-02",
@@ -3737,7 +4539,8 @@
           136,
           170
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-01-02",
@@ -3794,7 +4597,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2"
+      "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

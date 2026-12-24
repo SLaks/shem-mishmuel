@@ -187,7 +187,78 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "פדיון הבכור נובע משליטת הסטרא אחרא עקב מכירת בכור רחל"
+      "step_he": "פדיון הבכור נובע משליטת הסטרא אחרא עקב מכירת בכור רחל",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "שם במדרש אמר הקב\"ה אתם מכרתם בנה של רחל בעשרים כסף מעות שהם חמש",
+          "boundary_hash": "6a770339cdcb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "role_marginals": {
+            "opening": 0.5083,
+            "kushya": 0.2916,
+            "mashal": 0.073,
+            "yesod": 0.0563,
+            "tirutz": 0.0448,
+            "avodah": 0.0259
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל שזה הענין שהסט\"א יש לה שליטה על הבכור הוא מחמת חטא מכירת יוסף",
+          "boundary_hash": "da8a10a045e8",
+          "phrase_span": {
+            "word_range": [
+              82,
+              99
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              77,
+              116
+            ],
+            "checksum_3cons": "החס"
+          },
+          "role_marginals": {
+            "opening": 0.0128,
+            "kushya": 0.3036,
+            "mashal": 0.0672,
+            "yesod": 0.5796,
+            "tirutz": 0.0272,
+            "avodah": 0.0096
+          },
+          "hinge_span": {
+            "word_range": [
+              82,
+              83
+            ],
+            "checksum_3cons": "ויל"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -369,6 +440,70 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בֶּאֱלֹקוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "רצונם העז של השבטים לקרבת אלוקים גרם לשגיאתם ולראיית יוסף כרודף",
+          "boundary_hash": "ea8e85706eaf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0433,
+            "mashal": 0.1028,
+            "yesod": 0.3519,
+            "tirutz": 0.4763,
+            "avodah": 0.0244
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "לצד עונש הבכורות זיכה רצונם הטוב את ישראל בקרבנות מחצית השקל",
+          "boundary_hash": "71d97e946cac",
+          "phrase_span": {
+            "word_range": [
+              50,
+              57
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              189
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0165,
+            "mashal": 0.0152,
+            "yesod": 0.0223,
+            "tirutz": 0.8659,
+            "avodah": 0.0783
+          }
+        }
       ]
     }
   ],
@@ -449,7 +584,8 @@
           72,
           283
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-06-s01-01",
@@ -527,7 +663,8 @@
           149,
           170
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-06-s01-02",
@@ -584,7 +721,8 @@
           0,
           43
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5679-06-s01-01",
@@ -644,7 +782,8 @@
           224,
           234
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s22-01",
@@ -701,7 +840,8 @@
         ]
       ],
       "angle_id": "ang-e036f548",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף"
+      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s22-02",
@@ -754,7 +894,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
       "angle_id": "ang-5fa33c96",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s22-03",
@@ -845,7 +986,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מפרש את לשון המדרש כפשוטו לטובת הצלת העולם ברעב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-06-s02-01",
@@ -912,7 +1054,8 @@
         ]
       ],
       "angle_id": "ang-4411452c",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s22-04",
@@ -967,7 +1110,8 @@
           64,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

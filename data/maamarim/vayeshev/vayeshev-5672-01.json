@@ -368,6 +368,101 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "מְלָכִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "תמיהה על דברי רש\"י מדוע נחשב ליעקב עוול שביקש שלווה לעבודה",
+          "boundary_hash": "8c4aa7036056",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.5674,
+            "kushya": 0.3619,
+            "mashal": 0.0195,
+            "yesod": 0.0216,
+            "tirutz": 0.019,
+            "avodah": 0.0107
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "opening",
+          "summary_he": "ראיה מהרמב\"ם שכל משאלת ישראל לימות המשיח היא שלווה ופניות לתורה",
+          "boundary_hash": "2b3baace15b3",
+          "phrase_span": {
+            "word_range": [
+              79,
+              97
+            ],
+            "checksum_3cons": "ובר"
+          },
+          "extent_span": {
+            "word_range": [
+              79,
+              143
+            ],
+            "checksum_3cons": "ובר"
+          },
+          "role_marginals": {
+            "opening": 0.3982,
+            "kushya": 0.3978,
+            "mashal": 0.051,
+            "yesod": 0.0938,
+            "tirutz": 0.0518,
+            "avodah": 0.0074
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "דיוק בלשון המדרש בין יושבים שלווה לבין מבקשים לישב בשלווה",
+          "boundary_hash": "4ec405665c0e",
+          "phrase_span": {
+            "word_range": [
+              143,
+              159
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              143,
+              227
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0617,
+            "kushya": 0.8235,
+            "mashal": 0.0426,
+            "yesod": 0.0434,
+            "tirutz": 0.0227,
+            "avodah": 0.0061
+          }
+        }
       ]
     },
     {
@@ -488,6 +583,47 @@
           "phrase_he": "כמצולה שאין בה דגן",
           "gloss_he": "לשון חז\"ל על ארץ שרוקנה לגמרי מכל חיות וקדושה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "תכלית ביאת האדם והגלות היא ללקט ולהעלות חלקי קדושה",
+          "boundary_hash": "80f1fa2b424c",
+          "phrase_span": {
+            "word_range": [
+              1,
+              19
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              126
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0722,
+            "mashal": 0.0205,
+            "yesod": 0.887,
+            "tirutz": 0.0136,
+            "avodah": 0.0017
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p2-m3"
+        }
       ]
     },
     {
@@ -549,7 +685,40 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "תירוץ האר\"י שאלמלא החטא היו מושכים את הקדושה מרחוק לארץ ישראל"
+      "step_he": "תירוץ האר\"י שאלמלא החטא היו מושכים את הקדושה מרחוק לארץ ישראל",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "תירוץ האר\"י שאלמלא החטא היו מושכים את הקדושה מרחוק לארץ ישראל",
+          "boundary_hash": "10b7a8d41845",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "והא"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.6289,
+            "mashal": 0.0844,
+            "yesod": 0.1906,
+            "tirutz": 0.0734,
+            "avodah": 0.0177
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -825,6 +994,142 @@
           "phrase_he": "ספינים",
           "gloss_he": "מילה תלמודית שמשמעותה חשובים ומכובדים ביותר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "משל ל\"ט מלאכות הפת המלמד שהקדושה המבוררת צריכה ניקיון בשפלות הלב",
+          "boundary_hash": "ee5de972a3bc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.2113,
+            "mashal": 0.0715,
+            "yesod": 0.64,
+            "tirutz": 0.0579,
+            "avodah": 0.013
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "בהכנעת האדם כעולם קטן נכנעת הקליפה, ולאחר החטא נדרשו גם יסורי גלות",
+          "boundary_hash": "b3c767795aa8",
+          "phrase_span": {
+            "word_range": [
+              100,
+              118
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              100,
+              201
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.4039,
+            "mashal": 0.166,
+            "yesod": 0.2421,
+            "tirutz": 0.1411,
+            "avodah": 0.0398
+          }
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "yesod",
+          "summary_he": "תהליך הבירור נמשך בגלות הנפש או הגוף עד עולם שכולו שבת",
+          "boundary_hash": "17bb015dd98b",
+          "phrase_span": {
+            "word_range": [
+              201,
+              219
+            ],
+            "checksum_3cons": "והע"
+          },
+          "extent_span": {
+            "word_range": [
+              201,
+              261
+            ],
+            "checksum_3cons": "והע"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.0863,
+            "mashal": 0.1613,
+            "yesod": 0.4734,
+            "tirutz": 0.2348,
+            "avodah": 0.0391
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p5-m4",
+          "seg_index": 5,
+          "move_index": 4,
+          "sub_label_he": "ה.4",
+          "stage": "tirutz",
+          "summary_he": "האבות וכל הצדיקים נחשבים גרים בעולם כדי ללקט אורות ולנקותם בשפלות",
+          "boundary_hash": "98bbb4080575",
+          "phrase_span": {
+            "word_range": [
+              261,
+              269
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              261,
+              357
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0591,
+            "mashal": 0.1005,
+            "yesod": 0.2561,
+            "tirutz": 0.5451,
+            "avodah": 0.0354
+          },
+          "resolves_step_id": "p5-m2"
+        }
       ]
     },
     {
@@ -907,7 +1212,41 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "שבת היא מעין עולם הבא ולכן אסורה בה עבודת הבירור בשפלות"
+      "step_he": "שבת היא מעין עולם הבא ולכן אסורה בה עבודת הבירור בשפלות",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "שבת היא מעין עולם הבא ולכן אסורה בה עבודת הבירור בשפלות",
+          "boundary_hash": "0f11479044ce",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0726,
+            "mashal": 0.1161,
+            "yesod": 0.3219,
+            "tirutz": 0.4247,
+            "avodah": 0.0617
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -1472,6 +1811,168 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "וּבְהַהוּא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "tirutz",
+          "summary_he": "יעקב החל בירור הכלל ורצה להשיג שלוות עולם הבא בלא שפלות",
+          "boundary_hash": "9c3d199d8364",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              113
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0243,
+            "mashal": 0.0412,
+            "yesod": 0.2347,
+            "tirutz": 0.6787,
+            "avodah": 0.02
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "אסור לבקש שלווה קבועה של עולם הבא במקום עבודת שפלות הגלות",
+          "boundary_hash": "0b649926af42",
+          "phrase_span": {
+            "word_range": [
+              113,
+              124
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              206
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0267,
+            "mashal": 0.0402,
+            "yesod": 0.2138,
+            "tirutz": 0.6939,
+            "avodah": 0.0245
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "tirutz",
+          "summary_he": "מפני שדילג על הבירור קפץ עליו רוגזו של יוסף שלא כסדר",
+          "boundary_hash": "787eab0562bc",
+          "phrase_span": {
+            "word_range": [
+              206,
+              220
+            ],
+            "checksum_3cons": "קפץ"
+          },
+          "extent_span": {
+            "word_range": [
+              206,
+              346
+            ],
+            "checksum_3cons": "קפץ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0208,
+            "mashal": 0.034,
+            "yesod": 0.2166,
+            "tirutz": 0.7027,
+            "avodah": 0.0253
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p7-m4",
+          "seg_index": 7,
+          "move_index": 4,
+          "sub_label_he": "ז.4",
+          "stage": "tirutz",
+          "summary_he": "המדרש מבדיל בין שלווה של פניות לבין ישיבה בתענוג בלא בירור",
+          "boundary_hash": "e918d0018bc6",
+          "phrase_span": {
+            "word_range": [
+              346,
+              360
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              346,
+              438
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.016,
+            "mashal": 0.0151,
+            "yesod": 0.0576,
+            "tirutz": 0.85,
+            "avodah": 0.0609
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p7-m5",
+          "seg_index": 7,
+          "move_index": 5,
+          "sub_label_he": "ז.5",
+          "stage": "tirutz",
+          "summary_he": "דחיית הטרדות והמחשבות הזרות היא גוף הבירור המביא את האור",
+          "boundary_hash": "1824d4475a76",
+          "phrase_span": {
+            "word_range": [
+              438,
+              456
+            ],
+            "checksum_3cons": "ומכ"
+          },
+          "extent_span": {
+            "word_range": [
+              438,
+              583
+            ],
+            "checksum_3cons": "ומכ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0184,
+            "mashal": 0.0169,
+            "yesod": 0.0635,
+            "tirutz": 0.751,
+            "avodah": 0.1493
+          },
+          "resolves_step_id": "p5-m2"
+        }
       ]
     },
     {
@@ -1711,6 +2212,101 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "אָמַרְנוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "avodah",
+          "summary_he": "פתילות הפסולות לשבת כשרות בחנוכה כרמז לנשמות העולות דווקא בחנוכה",
+          "boundary_hash": "0bdcb9636647",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0318,
+            "mashal": 0.0317,
+            "yesod": 0.0628,
+            "tirutz": 0.2873,
+            "avodah": 0.585
+          }
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "avodah",
+          "summary_he": "מסירות הנפש מול חשכת יון זיכתה באור הבוקע כל מסך עוונות",
+          "boundary_hash": "f1be06cb0dd3",
+          "phrase_span": {
+            "word_range": [
+              48,
+              66
+            ],
+            "checksum_3cons": "אית"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              164
+            ],
+            "checksum_3cons": "אית"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0183,
+            "mashal": 0.0221,
+            "yesod": 0.0471,
+            "tirutz": 0.3557,
+            "avodah": 0.5552
+          }
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "avodah",
+          "summary_he": "נר חנוכה נותר לדורות בחוץ כי חשכת הגלות אינה מאפילה עליו",
+          "boundary_hash": "61b1bf29d54a",
+          "phrase_span": {
+            "word_range": [
+              164,
+              171
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              164,
+              225
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0333,
+            "mashal": 0.0317,
+            "yesod": 0.0487,
+            "tirutz": 0.2059,
+            "avodah": 0.6754
+          }
+        }
       ]
     }
   ],
@@ -1764,7 +2360,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s02-02",
@@ -1835,7 +2432,8 @@
         }
       ],
       "angle_id": "ang-63b92a49",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s02-03",
@@ -1899,7 +2497,8 @@
           261,
           285
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s02-04",
@@ -1959,7 +2558,8 @@
           238,
           384
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s02-06",
@@ -2060,7 +2660,8 @@
         }
       ],
       "angle_id": "ang-ebc09607",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s03-01",
@@ -2117,7 +2718,8 @@
         ]
       ],
       "angle_id": "ang-d75350dc",
-      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
+      "angle_label_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5672-01-03-052",
@@ -2223,7 +2825,8 @@
           185,
           204
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s03-02",
@@ -2283,7 +2886,8 @@
         ]
       ],
       "angle_id": "ang-45d70905",
-      "angle_label_he": "תכלית ביאת האדם והגלות היא ללקט ולהעלות חלקי קדושה"
+      "angle_label_he": "תכלית ביאת האדם והגלות היא ללקט ולהעלות חלקי קדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s03-03",
@@ -2335,7 +2939,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_87b.14"
+      "source_version_url": "https://www.sefaria.org/Pesachim_87b.14",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-01-s04-294",
@@ -2385,7 +2990,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-01",
@@ -2445,7 +3051,8 @@
         ]
       ],
       "angle_id": "ang-6c6cd97d",
-      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה"
+      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-02",
@@ -2498,7 +3105,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_15.4",
       "angle_id": "ang-36ed6615",
-      "angle_label_he": "הקבלת ארבע גזירות בין הבתרים למירוק עץ החיים ועץ הדעת"
+      "angle_label_he": "הקבלת ארבע גזירות בין הבתרים למירוק עץ החיים ועץ הדעת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-03",
@@ -2554,7 +3162,8 @@
           63,
           156
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-05",
@@ -2612,7 +3221,8 @@
         ]
       ],
       "angle_id": "ang-1222926a",
-      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה"
+      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-06",
@@ -2670,7 +3280,8 @@
           521,
           539
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-07",
@@ -2730,7 +3341,8 @@
         ]
       ],
       "angle_id": "ang-e0082672",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5672-01-05-064",
@@ -2818,7 +3430,8 @@
           221,
           235
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-08",
@@ -2874,7 +3487,8 @@
           389,
           429
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-01-s05-097",
@@ -2923,7 +3537,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-10",
@@ -2980,7 +3595,8 @@
         ]
       ],
       "angle_id": "ang-f232cb42",
-      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה"
+      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-11",
@@ -3040,7 +3656,8 @@
         ]
       ],
       "angle_id": "ang-99e95370",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s06-01",
@@ -3098,7 +3715,8 @@
           229,
           251
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s06-02",
@@ -3155,7 +3773,8 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-01",
@@ -3263,7 +3882,8 @@
         }
       ],
       "angle_id": "ang-aa68276c",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5672-01-s07-01",
@@ -3332,7 +3952,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-01-s07-098",
@@ -3381,7 +4002,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-02",
@@ -3438,7 +4060,8 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-03",
@@ -3520,7 +4143,8 @@
         ]
       ],
       "angle_id": "ang-e0082672",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-14",
@@ -3624,7 +4248,8 @@
         ]
       ],
       "angle_id": "ang-d2751e0b",
-      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-05",
@@ -3683,7 +4308,8 @@
         ]
       ],
       "angle_id": "ang-2a031223",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-06",
@@ -3736,7 +4362,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-07",
@@ -3796,7 +4423,8 @@
         ]
       ],
       "angle_id": "ang-cea2f533",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-08",
@@ -3852,7 +4480,8 @@
           386,
           395
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-11",
@@ -3915,7 +4544,8 @@
         ]
       ],
       "angle_id": "ang-60c16c32",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-12",
@@ -3979,7 +4609,8 @@
           533,
           560
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-15",
@@ -4068,7 +4699,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את משל המדרש ואת הקשרו לדברי רבי אחא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-19",
@@ -4120,7 +4752,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_5.21",
       "angle_id": "ang-fc618fb3",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-20",
@@ -4178,7 +4811,8 @@
         ]
       ],
       "angle_id": "ang-b1db336a",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-21",
@@ -4234,7 +4868,8 @@
           81,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-22",
@@ -4291,7 +4926,8 @@
         ]
       ],
       "angle_id": "ang-a38bb88d",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-24",
@@ -4351,7 +4987,8 @@
         ]
       ],
       "angle_id": "ang-9fa9eaf1",
-      "angle_label_he": "יישוב עניין יעקב והמדרש"
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-01",
@@ -4402,7 +5039,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-02",
@@ -4473,7 +5111,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את פתיחת דרשת רבי שמעון בן לקיש במשמעות תכלית הבריאה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-03",
@@ -4531,7 +5170,8 @@
         ]
       ],
       "angle_id": "ang-1017becb",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-04",
@@ -4596,7 +5236,8 @@
           "char_end": 847,
           "exact_text": "חושך מחשיך בפני אור ה'"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-05",
@@ -4648,7 +5289,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_139.12",
       "angle_id": "ang-19f85a94",
-      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות"
+      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-06",
@@ -4706,7 +5348,8 @@
         ]
       ],
       "angle_id": "ang-1c370c76",
-      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות"
+      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-07",
@@ -4764,7 +5407,8 @@
         ]
       ],
       "angle_id": "ang-369272a7",
-      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות"
+      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-08",
@@ -4821,7 +5465,8 @@
           64,
           97
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-09",
@@ -4879,7 +5524,8 @@
         ]
       ],
       "angle_id": "ang-5cceec28",
-      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות"
+      "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-10",
@@ -4929,7 +5575,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -4978,7 +5625,7 @@
       "distinctive_contribution_he": "ביאור דברי רש\"י 'ביקש יעקב לישב בשלוה' והחילוק שבין מנוחת עולם הבא לעבודת עולם הזה."
     },
     {
-      "theme_id": "auto-theme-top-0176",
+      "theme_id": "yosef-hatzadik",
       "centrality": "core",
       "distinctive_contribution_he": "נקיות הדין של השבטים בלא נגיעת כעס, מסירותו של יהודה לצורך גבוה בלא לחוש לתיקון עצמו, ושורש גזירת הפיזור בקנאה."
     }

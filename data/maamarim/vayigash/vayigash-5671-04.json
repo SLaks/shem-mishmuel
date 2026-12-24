@@ -227,7 +227,79 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "השאלה מקרבן יעקב וביאור הרבי מאלכסנדר באמירת ברוך שם",
+          "boundary_hash": "09b5c18b0cf9",
+          "phrase_span": {
+            "word_range": [
+              1,
+              13
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "להב"
+          },
+          "role_marginals": {
+            "opening": 0.0127,
+            "kushya": 0.909,
+            "mashal": 0.0146,
+            "yesod": 0.0211,
+            "tirutz": 0.0337,
+            "avodah": 0.0088
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              2
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "הגדרת שלמים כהתעלות הנפש הגשמית וייחוד מעלת יעקב על פני בני נח",
+          "boundary_hash": "5fc25bce8d5c",
+          "phrase_span": {
+            "word_range": [
+              100,
+              117
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              100,
+              157
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0346,
+            "mashal": 0.0394,
+            "yesod": 0.0617,
+            "tirutz": 0.8351,
+            "avodah": 0.0253
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -287,7 +359,8 @@
           462,
           562
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5671-04-03",
@@ -357,7 +430,8 @@
           "one_line_note_he": "ליקוטי הלכות מביא את סוגיית פסחים נו בעניין תקנת ברוך שם כבוד מלכותו שפתח יעקב.",
           "excerpt_he": "וְזֶה שֶׁאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (פְּסָחִים נו) לְעִנְיַן בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד, לֵימְרֵי וְכוּ' עַד מָשָׁל לְבַת מַלְכָּה שֶׁהֵרִיחָה צִיקֵי קְדֵרָה, כִּי יַעֲקֹב רָצָה לְגַלּוֹת הַקֵּץ וְכוּ' עַד פָּתַח וְאָמַר בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד, שֶׁעַתָּה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-04-s01-01",
@@ -416,7 +490,8 @@
           11,
           28
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-04-s01-352",
@@ -465,7 +540,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

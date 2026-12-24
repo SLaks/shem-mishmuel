@@ -226,7 +226,109 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "שאלת השנתיים של יוסף והקדמת תפקיד המזוזה בשמירת הפתח",
+          "boundary_hash": "0d4e0c5d6941",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.468,
+            "kushya": 0.4003,
+            "mashal": 0.0346,
+            "yesod": 0.0407,
+            "tirutz": 0.0391,
+            "avodah": 0.0172
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הגדרת נר חנוכה כהתפשטות הקדושה מן הבית לרשות הרבים",
+          "boundary_hash": "340ce6c62dea",
+          "phrase_span": {
+            "word_range": [
+              104,
+              117
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              154
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "role_marginals": {
+            "opening": 0.1339,
+            "kushya": 0.6963,
+            "mashal": 0.0381,
+            "yesod": 0.0746,
+            "tirutz": 0.05,
+            "avodah": 0.0072
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "קושיה מדוע בבית בלא מזוזה מדליקים בימין הכניסה",
+          "boundary_hash": "ad1a6db2599d",
+          "phrase_span": {
+            "word_range": [
+              154,
+              172
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              154,
+              185
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.9804,
+            "mashal": 0.0052,
+            "yesod": 0.0067,
+            "tirutz": 0.0038,
+            "avodah": 0.0007
+          },
+          "hinge_span": {
+            "word_range": [
+              154,
+              157
+            ],
+            "checksum_3cons": "אךי"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -583,6 +685,104 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "כְּעִנְיָן"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "הקבלת גיהנם של אש לעבירות ל״ת וגיהנם של שלג לעצלות",
+          "boundary_hash": "ad3dcdbef268",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0085,
+            "kushya": 0.2353,
+            "mashal": 0.0931,
+            "yesod": 0.6226,
+            "tirutz": 0.0367,
+            "avodah": 0.0038
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ההבדל בין מניעת כניסת הסטרא אחרא להרחבת גבול הקדושה",
+          "boundary_hash": "49f21e299f33",
+          "phrase_span": {
+            "word_range": [
+              85,
+              97
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              117
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.2453,
+            "mashal": 0.0941,
+            "yesod": 0.5605,
+            "tirutz": 0.076,
+            "avodah": 0.0181
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "ביאור זוגות המצוות מילה ופריעה ציצית ותפילין מזוזה ונר חנוכה",
+          "boundary_hash": "17b568fcbfdc",
+          "phrase_span": {
+            "word_range": [
+              117,
+              129
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              117,
+              478
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.248,
+            "mashal": 0.0978,
+            "yesod": 0.5576,
+            "tirutz": 0.0708,
+            "avodah": 0.0205
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -642,7 +842,48 @@
           "expanded_he": "אם כן"
         }
       ],
-      "step_he": "הקבלת שלושת זוגות המצוות לגוף לנפש ולשכל בשיטת המהר״ל"
+      "step_he": "הקבלת שלושת זוגות המצוות לגוף לנפש ולשכל בשיטת המהר״ל",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "הקבלת שלושת זוגות המצוות לגוף לנפש ולשכל בשיטת המהר״ל",
+          "boundary_hash": "1bf0d1996803",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0085,
+            "kushya": 0.1625,
+            "mashal": 0.0762,
+            "yesod": 0.6428,
+            "tirutz": 0.09,
+            "avodah": 0.0199
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -716,7 +957,72 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה כיצד מניחים תפילין ומדליקים חנוכה בלי ציצית ומזוזה",
+          "boundary_hash": "1614c9da6b75",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.5164,
+            "mashal": 0.09,
+            "yesod": 0.2028,
+            "tirutz": 0.1638,
+            "avodah": 0.0222
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "yesod",
+          "summary_he": "חילוק בין מזיד לאנוס וכוחה של התרחבות לדחות חיצונים",
+          "boundary_hash": "c666f265a11b",
+          "phrase_span": {
+            "word_range": [
+              37,
+              53
+            ],
+            "checksum_3cons": "אךד"
+          },
+          "extent_span": {
+            "word_range": [
+              37,
+              113
+            ],
+            "checksum_3cons": "אךד"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.1939,
+            "mashal": 0.144,
+            "yesod": 0.4148,
+            "tirutz": 0.2098,
+            "avodah": 0.0306
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -886,6 +1192,72 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "חִיּוּב"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "tirutz",
+          "summary_he": "מדת השופט כשמירת גבול ארץ ישראל והדיפת הכנענים",
+          "boundary_hash": "b940d37756c2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וית"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              112
+            ],
+            "checksum_3cons": "וית"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.2017,
+            "mashal": 0.0872,
+            "yesod": 0.2388,
+            "tirutz": 0.4432,
+            "avodah": 0.0265
+          },
+          "resolves_step_id": "p5-m1"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "tirutz",
+          "summary_he": "מדת המלך כהרחבת הגבול והסבר כיבושי דוד המלך בסוריא",
+          "boundary_hash": "e4f51fe524b2",
+          "phrase_span": {
+            "word_range": [
+              112,
+              126
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "extent_span": {
+            "word_range": [
+              112,
+              312
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0476,
+            "mashal": 0.0874,
+            "yesod": 0.2999,
+            "tirutz": 0.5224,
+            "avodah": 0.0408
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -911,7 +1283,48 @@
           "expanded_he": "ולפי זה"
         }
       ],
-      "step_he": "תירוץ הדלקת נר חנוכה בימין הכניסה כשאין מזוזה בבית"
+      "step_he": "תירוץ הדלקת נר חנוכה בימין הכניסה כשאין מזוזה בבית",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "תירוץ הדלקת נר חנוכה בימין הכניסה כשאין מזוזה בבית",
+          "boundary_hash": "8fe00bbb0c8b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0514,
+            "mashal": 0.018,
+            "yesod": 0.0439,
+            "tirutz": 0.8774,
+            "avodah": 0.0087
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -980,7 +1393,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש",
+          "boundary_hash": "783d16702cc3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              126
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0693,
+            "mashal": 0.0887,
+            "yesod": 0.3278,
+            "tirutz": 0.4637,
+            "avodah": 0.0475
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -1235,7 +1682,112 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "yesod",
+          "summary_he": "הכרת האחים בצדקות יוסף כשומר הברית מתוך אור פניו",
+          "boundary_hash": "37d0414c4076",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0116,
+            "mashal": 0.0198,
+            "yesod": 0.6254,
+            "tirutz": 0.3304,
+            "avodah": 0.0122
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "tirutz",
+          "summary_he": "יחס האחים אל החלום הראשון כממשלת שמירה ולא כמלוכה",
+          "boundary_hash": "92b791c127d7",
+          "phrase_span": {
+            "word_range": [
+              69,
+              83
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              227
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0693,
+            "mashal": 0.0181,
+            "yesod": 0.0627,
+            "tirutz": 0.8029,
+            "avodah": 0.0463
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p9-m3",
+          "seg_index": 9,
+          "move_index": 3,
+          "sub_label_he": "ט.3",
+          "stage": "tirutz",
+          "summary_he": "החלום השני כהכרזת מלוכה ודרישת הוראת שעה להמיתו",
+          "boundary_hash": "a6e3432c2eb6",
+          "phrase_span": {
+            "word_range": [
+              227,
+              241
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              227,
+              402
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0271,
+            "mashal": 0.0254,
+            "yesod": 0.1025,
+            "tirutz": 0.7287,
+            "avodah": 0.1155
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1364,7 +1916,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "התגלמות שתי הבחינות ביוסף בעמידה בניסיון ובמילת מצרים",
+          "boundary_hash": "c580ce203573",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              179
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0169,
+            "mashal": 0.018,
+            "yesod": 0.036,
+            "tirutz": 0.7515,
+            "avodah": 0.1769
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1454,7 +2040,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "avodah",
+          "summary_he": "הבחנה בין דרך העולם להשתדלות לבין דרגת הביטחון של יוסף",
+          "boundary_hash": "e3ab6af9c2f4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0199,
+            "mashal": 0.0194,
+            "yesod": 0.0396,
+            "tirutz": 0.2534,
+            "avodah": 0.6667
+          }
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "avodah",
+          "summary_he": "עונש שנה לכל בחינה לתיקון הפגם הכפול במלך ובשופט",
+          "boundary_hash": "e8c65d795c45",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              129
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0208,
+            "mashal": 0.021,
+            "yesod": 0.0328,
+            "tirutz": 0.4249,
+            "avodah": 0.497
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1511,7 +2161,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5674-01-03",
@@ -1565,7 +2216,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1",
       "angle_id": "ang-41823400",
-      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s02-01",
@@ -1637,7 +2289,8 @@
         }
       ],
       "angle_id": "ang-b8831553",
-      "angle_label_he": "פתיחת הקושיות בעונש השנתיים ומעבר להלכת מזוזה ונר חנוכה"
+      "angle_label_he": "פתיחת הקושיות בעונש השנתיים ומעבר להלכת מזוזה ונר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-04",
@@ -1697,7 +2350,8 @@
         ]
       ],
       "angle_id": "ang-63d582da",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s02-108",
@@ -1755,7 +2409,8 @@
           344,
           368
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s03-109",
@@ -1842,7 +2497,8 @@
         ]
       ],
       "angle_id": "ang-bd814a0e",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-08",
@@ -1906,7 +2562,8 @@
         }
       ],
       "angle_id": "ang-5d3aecaa",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s03-01",
@@ -1965,7 +2622,8 @@
         ]
       ],
       "angle_id": "ang-47c8d439",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-10",
@@ -2018,7 +2676,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_28.10",
       "angle_id": "ang-c94eb135",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s03-111",
@@ -2077,7 +2736,8 @@
         ]
       ],
       "angle_id": "ang-6edf7f55",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s04-114",
@@ -2126,7 +2786,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-14",
@@ -2176,7 +2837,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_50.16"
+      "source_version_url": "https://www.sefaria.org/Psalms_50.16",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s05-115",
@@ -2233,7 +2895,8 @@
           69,
           115
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5674-01-s06-01",
@@ -2285,7 +2948,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_119.121",
       "angle_id": "ang-4ce31b32",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-20",
@@ -2356,7 +3020,8 @@
         ]
       ],
       "angle_id": "ang-3da61374",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s06-116",
@@ -2414,7 +3079,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-22",
@@ -2466,7 +3132,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_18.38",
       "angle_id": "ang-ef43e053",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל"
+      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s08-117",
@@ -2515,7 +3182,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s08-01",
@@ -2570,7 +3238,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
       "angle_id": "ang-0ad57626",
-      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5674-01-31",
@@ -2624,7 +3293,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_15",
       "angle_id": "ang-214f3ee3",
-      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
+      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-33",
@@ -2681,7 +3351,8 @@
           405,
           424
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s09-02",
@@ -2739,7 +3410,8 @@
         ]
       ],
       "angle_id": "ang-76a93dee",
-      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-41",
@@ -2798,7 +3470,8 @@
           59,
           74
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-43",
@@ -2857,7 +3530,8 @@
         ]
       ],
       "angle_id": "ang-d22c7340",
-      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים"
+      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-01-s09-01",
@@ -2918,7 +3592,8 @@
           37,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-01-s09-118",
@@ -2983,7 +3658,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-45",
@@ -3064,7 +3740,8 @@
           486,
           497
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-05",
@@ -3139,7 +3816,8 @@
         }
       ],
       "angle_id": "ang-108e755a",
-      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה"
+      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-48",
@@ -3205,7 +3883,8 @@
           156,
           247
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-47",
@@ -3265,7 +3944,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-51",
@@ -3316,7 +3996,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-01-52",
@@ -3373,7 +4054,8 @@
           13,
           78
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -3502,7 +4184,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0305",
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "core",
       "distinctive_contribution_he": "הארת הקדושה החוצה והשלמת השמירה"
     }

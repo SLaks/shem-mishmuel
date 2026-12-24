@@ -121,7 +121,47 @@
           }
         ]
       },
-      "step_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב"
+      "step_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב",
+          "boundary_hash": "eef8389ff0c5",
+          "phrase_span": {
+            "word_range": [
+              5,
+              23
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.0184,
+            "kushya": 0.9667,
+            "mashal": 0.0044,
+            "yesod": 0.0048,
+            "tirutz": 0.0035,
+            "avodah": 0.0022
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              6
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -271,6 +311,79 @@
           "phrase_he": "קילמוסא דלבא",
           "gloss_he": "עט הלב המבטא והמוציא החוצה את רחשי הלב"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ונראה דסוף של דבר הוא כולל כל אשר לפניו,",
+          "boundary_hash": "4f7eed6a499d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.3423,
+            "mashal": 0.1486,
+            "yesod": 0.4578,
+            "tirutz": 0.0406,
+            "avodah": 0.0063
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל שהם לעומת יראה ואהבה, יראה היא אותיות ראי' מתייחס לעינים,",
+          "boundary_hash": "f2ec5f183773",
+          "phrase_span": {
+            "word_range": [
+              66,
+              77
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              103
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0154,
+            "mashal": 0.0296,
+            "yesod": 0.9018,
+            "tirutz": 0.045,
+            "avodah": 0.0071
+          },
+          "hinge_span": {
+            "word_range": [
+              66,
+              67
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -309,7 +422,41 @@
           }
         ]
       },
-      "step_he": "תיקון פגמי הלב והעיניים מכל השנה במצות הנרות וההלל בחנוכה"
+      "step_he": "תיקון פגמי הלב והעיניים מכל השנה במצות הנרות וההלל בחנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "תיקון פגמי הלב והעיניים מכל השנה במצות הנרות וההלל בחנוכה",
+          "boundary_hash": "e0e12c07b725",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0512,
+            "mashal": 0.1199,
+            "yesod": 0.3973,
+            "tirutz": 0.3641,
+            "avodah": 0.0646
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -414,7 +561,41 @@
           }
         ]
       },
-      "step_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה"
+      "step_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה",
+          "boundary_hash": "03b40ef60ce3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              92
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.042,
+            "mashal": 0.0417,
+            "yesod": 0.0726,
+            "tirutz": 0.6126,
+            "avodah": 0.226
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -479,7 +660,8 @@
           273,
           459
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-05-s03-01",
@@ -535,7 +717,8 @@
           353,
           426
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-05-s04-01",
@@ -590,7 +773,8 @@
           106,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-05-s05-01",
@@ -646,7 +830,8 @@
           296,
           336
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-05-s05-02",
@@ -695,7 +880,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_88a.5.4"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_88a.5.4",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

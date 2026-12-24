@@ -196,6 +196,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "נִגְבַּהּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
+          "boundary_hash": "64ba8f67e372",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              130
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.0677,
+            "kushya": 0.2291,
+            "mashal": 0.0743,
+            "yesod": 0.4518,
+            "tirutz": 0.0883,
+            "avodah": 0.0888
+          }
+        }
       ]
     },
     {
@@ -259,6 +292,46 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "יָמִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "יישום היסוד להיתר מלאכה בפורים כחיזוק קיומנו בגלות המר",
+          "boundary_hash": "15ceebb9284d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.042,
+            "mashal": 0.0394,
+            "yesod": 0.33,
+            "tirutz": 0.2975,
+            "avodah": 0.2853
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
       ]
     }
   ],
@@ -316,7 +389,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s09-02",
@@ -378,7 +452,8 @@
         ]
       ],
       "angle_id": "ang-8f3bded5",
-      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם"
+      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s09-03",
@@ -434,7 +509,8 @@
           63,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-05-s01-036",
@@ -483,7 +559,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s10-01",
@@ -541,7 +618,8 @@
           106,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s10-02",
@@ -601,7 +679,8 @@
           220,
           243
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

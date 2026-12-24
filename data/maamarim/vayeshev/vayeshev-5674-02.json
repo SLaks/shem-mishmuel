@@ -373,6 +373,167 @@
           "phrase_he": "חבל הכסף",
           "gloss_he": "צינור ההשפעה והחיבור הרוחני בין צדיק יסוד עולם לשבטים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה כיצד סיפר יוסף לשון הרע ואיך שנאו השבטים ראשם",
+          "boundary_hash": "3235c8568af9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ויב"
+          },
+          "role_marginals": {
+            "opening": 0.2742,
+            "kushya": 0.3217,
+            "mashal": 0.0781,
+            "yesod": 0.1515,
+            "tirutz": 0.1419,
+            "avodah": 0.0326
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "חובת התוכחה המוטלת על יוסף והמנעותו ממנה מחמת קטנותו וענוותנותו",
+          "boundary_hash": "91a799e121c2",
+          "phrase_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              123
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.3519,
+            "mashal": 0.1049,
+            "yesod": 0.3762,
+            "tirutz": 0.1384,
+            "avodah": 0.0235
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "דברי הזוהר שהמנעות מתוכחה היא פגם הדיבור המוביל לדיבת יוסף",
+          "boundary_hash": "0a8e91f38872",
+          "phrase_span": {
+            "word_range": [
+              123,
+              141
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              123,
+              175
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0306,
+            "mashal": 0.0626,
+            "yesod": 0.3667,
+            "tirutz": 0.5245,
+            "avodah": 0.0143
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "פגם ברית הלשון שניתק חבל ההשפעה מיוסף והוליד את השנאה",
+          "boundary_hash": "046cb9347202",
+          "phrase_span": {
+            "word_range": [
+              175,
+              181
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              240
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0187,
+            "mashal": 0.0323,
+            "yesod": 0.2101,
+            "tirutz": 0.7169,
+            "avodah": 0.0213
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "tirutz",
+          "summary_he": "תיקון המדרגה באשת פוטיפר והשוואת ענוות יוסף לרבי זכריה בחורבן",
+          "boundary_hash": "1cf8d3755a9b",
+          "phrase_span": {
+            "word_range": [
+              240,
+              258
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "extent_span": {
+            "word_range": [
+              240,
+              384
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0699,
+            "mashal": 0.0133,
+            "yesod": 0.037,
+            "tirutz": 0.7876,
+            "avodah": 0.0905
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -456,7 +617,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-02",
@@ -509,7 +671,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-03",
@@ -582,7 +745,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר ומפרש את פשט לשונות המדרש ממשמש בעיניו ומתלה בעיקבו"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-05",
@@ -640,7 +804,8 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-06",
@@ -699,7 +864,8 @@
         ]
       ],
       "angle_id": "ang-02781246",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-07",
@@ -755,7 +921,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
       "angle_id": "ang-ebcd86e8",
-      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-08",
@@ -813,7 +980,8 @@
         ]
       ],
       "angle_id": "ang-f6e49fff",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-10",
@@ -873,7 +1041,8 @@
         ]
       ],
       "angle_id": "ang-07caa4ca",
-      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-14",
@@ -940,7 +1109,8 @@
           281,
           500
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-13",
@@ -1009,7 +1179,8 @@
         ]
       ],
       "angle_id": "ang-167914be",
-      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-16",
@@ -1080,7 +1251,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את המדרש בחשבון השנים המלא מגיל שבע עשרה עד שלושים"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-17",
@@ -1140,7 +1312,8 @@
         ]
       ],
       "angle_id": "ang-9d10dd63",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1295,7 +1468,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0295",
+      "theme_id": "brit-halashon-ubrit-hamaor",
       "centrality": "flagship",
       "distinctive_contribution_he": "הזיקה בין פגם הדיבור של יוסף להפסקת צינור ההשפעה ולנסיון אשת פוטיפר"
     }

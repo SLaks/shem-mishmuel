@@ -235,7 +235,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הצגת הקושיא בהשלמת תרי״ג מצוות והשלמתן בכלל ישראל כאיש אחד",
+          "boundary_hash": "36cf7d890579",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "דבר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              103
+            ],
+            "checksum_3cons": "דבר"
+          },
+          "role_marginals": {
+            "opening": 0.2086,
+            "kushya": 0.7158,
+            "mashal": 0.0213,
+            "yesod": 0.023,
+            "tirutz": 0.0213,
+            "avodah": 0.0098
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "התניית ההשלמה באחדות הלבבות וסכנת הפירוד ושנאת חינם",
+          "boundary_hash": "ebe487ea3ca1",
+          "phrase_span": {
+            "word_range": [
+              103,
+              120
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              151
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.006,
+            "kushya": 0.5787,
+            "mashal": 0.1217,
+            "yesod": 0.2286,
+            "tirutz": 0.0553,
+            "avodah": 0.0097
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -314,7 +378,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות",
+          "boundary_hash": "17e4c7070811",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              102
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0881,
+            "mashal": 0.1722,
+            "yesod": 0.3481,
+            "tirutz": 0.3689,
+            "avodah": 0.0179
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -369,7 +467,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
+          "boundary_hash": "a5d0de2caa25",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0196,
+            "mashal": 0.0392,
+            "yesod": 0.6742,
+            "tirutz": 0.2341,
+            "avodah": 0.0321
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -420,7 +559,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב פסוק הנחמה דברו על לב ירושלים בהתמלאות המצוות באהבה",
+          "boundary_hash": "6034d13c3e4d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0244,
+            "mashal": 0.0262,
+            "yesod": 0.0349,
+            "tirutz": 0.6765,
+            "avodah": 0.2351
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -481,7 +654,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
       "angle_id": "ang-4e9d5671",
-      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות"
+      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5679-03-s01-01",
@@ -562,7 +736,8 @@
           "one_line_note_he": "רבנו אשר מבאר שמלכות השם שורה על ישראל דווקא בשעה שהם מאוחדים באחווה ובשלום",
           "excerpt_he": "ויהי בישורון מלך. כלומר כשישראל יהיו ביחד באחוה ובריעות אז הקב\"ה מלך עליהם אבל בשעת המחלוקת כביכול הם עושים כמי שאין הקב\"ה מלך עליהם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5679-03-s02-01",
@@ -614,7 +789,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_33.5",
       "angle_id": "ang-940e6cca",
-      "angle_label_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות"
+      "angle_label_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-03-07",
@@ -671,7 +847,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sifrei_Devarim_346.2"
+      "source_version_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-03-03",
@@ -741,7 +918,8 @@
           "excerpt_he": "הנה אנכי שולח לכם. אע\"פ שאני מזהירכם על תורת משה בכל דור ודור אעפ\"כ לטובתכם אשלח לכם את אליהו הנביא והטעם שישיב נשמתו שעלתה לשמים אל גוף נברא כגופו הראשון כי גופו הראשון שב אל הארץ בעלותו כל יסוד אל יסודו ואחר שיחיה אותו בגוף ישלחנו לישראל לפני יום המשפט והוא יום השם הגדול והנורא והוא יזהיר האבות והבנים יחדיו לשוב בכל"
         }
       ],
-      "angle_label_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם"
+      "angle_label_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5679-03-s03-01",
@@ -821,7 +999,8 @@
           "one_line_note_he": "מצודת דוד מפרש שאליהו נשלח תחילה להשיב את ישראל כדי שיהיו ראויים לגאולה",
           "excerpt_he": "פן אבוא. ר״ל לזה אשלח את אליהו לפני בוא יום ה׳ כי פן כשאבוא אני ביום ההוא לשלם גמול ועדיין לא שבו אכה את כל יושבי הארץ בחרם ואבדון לכן אשלח מקודם את אליהו להשיב אותם אלי להיות נכונים לקבל הגמול הטוב:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-03-02",
@@ -899,7 +1078,8 @@
           "one_line_note_he": "המלבים מבאר שבגאולה יתבטל הפירוד בין השבטים ויתאחדו ישראל לגוי אחד בעבודת השם",
           "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-03-04",
@@ -956,7 +1136,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2"
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

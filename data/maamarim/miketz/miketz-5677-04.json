@@ -278,6 +278,103 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "לְבוֹנָה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "מידת יוסף באסיפת הכוחות לעומת פיזורו של עשו ובחינת ששה דברים",
+          "boundary_hash": "e237ca4b6b34",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1575,
+            "kushya": 0.3226,
+            "mashal": 0.0897,
+            "yesod": 0.3459,
+            "tirutz": 0.0515,
+            "avodah": 0.0328
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "שורש מלכות יון לעומת יעקב והוספת מידת ההתכללות בהדלקת שלושים וששה נרות",
+          "boundary_hash": "a49d0b3118d2",
+          "phrase_span": {
+            "word_range": [
+              100,
+              114
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              100,
+              193
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0321,
+            "mashal": 0.051,
+            "yesod": 0.6778,
+            "tirutz": 0.2219,
+            "avodah": 0.0153
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "ביאור שתי מערכות לחם הפנים ובזיכי הלבונה ומילוי אות ואו כפולה",
+          "boundary_hash": "3c139638e97e",
+          "phrase_span": {
+            "word_range": [
+              193,
+              211
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              193,
+              290
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0289,
+            "mashal": 0.0312,
+            "yesod": 0.1962,
+            "tirutz": 0.5101,
+            "avodah": 0.2299
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -351,7 +448,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את יסוד המדרש בהסבר משמעות הביטוי משלו נתנו לו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-04-02",
@@ -404,7 +502,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_30.23",
       "angle_id": "ang-ed2a8d13",
-      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל"
+      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5677-04-s01-01",
@@ -457,7 +556,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_25.25",
       "angle_id": "ang-e59ae7fe",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-04-s01-197",
@@ -516,7 +616,8 @@
         ]
       ],
       "angle_id": "ang-a3bb1653",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-04-s01-198",
@@ -574,7 +675,8 @@
           548,
           556
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-04-s01-199",
@@ -627,7 +729,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Esther_Rabbah_9.4",
       "angle_id": "ang-bfd881a4",
-      "angle_label_he": "כוח אסיפת הכוחות ביוסף"
+      "angle_label_he": "כוח אסיפת הכוחות ביוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-04-s01-02",
@@ -681,7 +784,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-04-s01-01",
@@ -742,7 +846,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5677-04-s01-200",
@@ -791,7 +896,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

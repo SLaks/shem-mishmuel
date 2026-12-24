@@ -292,6 +292,164 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "עֵירוּבִין"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "פתיחה בטומאת השמנים בהיכל והשארות פך אחד בחותם כהן גדול",
+          "boundary_hash": "945a97a39007",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "כשנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              21
+            ],
+            "checksum_3cons": "כשנ"
+          },
+          "role_marginals": {
+            "opening": 0.328,
+            "kushya": 0.497,
+            "mashal": 0.0427,
+            "yesod": 0.0581,
+            "tirutz": 0.0488,
+            "avodah": 0.0253
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "דברי האבני נזר בהבדל בין יין שבגלוי לשמן שבחשאי",
+          "boundary_hash": "ad9d0dbce30d",
+          "phrase_span": {
+            "word_range": [
+              21,
+              39
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              21,
+              69
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.0587,
+            "kushya": 0.709,
+            "mashal": 0.053,
+            "yesod": 0.1071,
+            "tirutz": 0.0587,
+            "avodah": 0.0136
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "השוואת שלוש מתנות העולם במדרש לפי דרגת גילוין ופנימיותן",
+          "boundary_hash": "9910d6e0d4e5",
+          "phrase_span": {
+            "word_range": [
+              69,
+              85
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              129
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0098,
+            "kushya": 0.6412,
+            "mashal": 0.0856,
+            "yesod": 0.186,
+            "tirutz": 0.0642,
+            "avodah": 0.0131
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "חלוקת גבורה עושר וחכמה בין מלכויות בבל פרס ויון",
+          "boundary_hash": "b15be03df270",
+          "phrase_span": {
+            "word_range": [
+              129,
+              137
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              157
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.5632,
+            "mashal": 0.1046,
+            "yesod": 0.2396,
+            "tirutz": 0.0694,
+            "avodah": 0.0193
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "יכולת יון לטמא השמנים בהיכל מחמת אחיזתה בפנימיות החכמה",
+          "boundary_hash": "3b9022a17e56",
+          "phrase_span": {
+            "word_range": [
+              157,
+              173
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              157,
+              180
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.125,
+            "mashal": 0.105,
+            "yesod": 0.3095,
+            "tirutz": 0.4409,
+            "avodah": 0.0167
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -516,7 +674,137 @@
           }
         ]
       },
-      "step_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "step_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "השגת תעלומות חכמה שמעל אחיזת יון דוקא בבחינת אפס ואין",
+          "boundary_hash": "2e45727c64fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0513,
+            "mashal": 0.08,
+            "yesod": 0.397,
+            "tirutz": 0.4321,
+            "avodah": 0.037
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "דוגמת משה רבינו ובית הלל שזכו לעומק החכמה בזכות ענוותנותם",
+          "boundary_hash": "ed32a707f257",
+          "phrase_span": {
+            "word_range": [
+              32,
+              50
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              32,
+              98
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.036,
+            "mashal": 0.0667,
+            "yesod": 0.4879,
+            "tirutz": 0.3605,
+            "avodah": 0.0477
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "חותם כהן גדול כשייכות הכהונה למדת הענוה והבושה של אהרן",
+          "boundary_hash": "8cb3aa0cf5c4",
+          "phrase_span": {
+            "word_range": [
+              98,
+              116
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              155
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0157,
+            "mashal": 0.0173,
+            "yesod": 0.0755,
+            "tirutz": 0.8242,
+            "avodah": 0.0666
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "בידוד בחינה זו מעזות היוונים כמקור להישארות הפך והנס",
+          "boundary_hash": "178935f647b1",
+          "phrase_span": {
+            "word_range": [
+              155,
+              169
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "extent_span": {
+            "word_range": [
+              155,
+              173
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0332,
+            "mashal": 0.0255,
+            "yesod": 0.0829,
+            "tirutz": 0.6143,
+            "avodah": 0.2407
+          },
+          "resolves_step_id": "p2-m4"
+        }
+      ]
     }
   ],
   "citations": [
@@ -578,7 +866,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s02-03",
@@ -636,7 +925,8 @@
         ]
       ],
       "angle_id": "ang-99244d0f",
-      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל"
+      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-08-s02-013",
@@ -692,7 +982,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Eruvin_75b.12",
       "angle_id": "ang-9db64ea6",
-      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל"
+      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s02-05",
@@ -748,7 +1039,8 @@
           49,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s02-06",
@@ -807,7 +1099,8 @@
         ]
       ],
       "angle_id": "ang-ebfd9b60",
-      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל"
+      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-01",
@@ -866,7 +1159,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_28.12",
       "angle_id": "ang-c1643808",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-02",
@@ -937,7 +1231,8 @@
         }
       ],
       "angle_id": "ang-74924401",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-03",
@@ -988,7 +1283,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_12.3",
       "angle_id": "ang-037bf6b2",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-04",
@@ -1048,7 +1344,8 @@
         ]
       ],
       "angle_id": "ang-23d4f1df",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-05",
@@ -1107,7 +1404,8 @@
         ]
       ],
       "angle_id": "ang-a571d6e4",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-06",
@@ -1167,7 +1465,8 @@
         ]
       ],
       "angle_id": "ang-8c25c177",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-07",
@@ -1217,7 +1516,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-07-s03-07"
+      "unresolved_source_id": "unres-cit-chanukah-5672-07-s03-07",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-08",
@@ -1268,7 +1568,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_33.10",
       "angle_id": "ang-c79ec1da",
-      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן"
+      "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -139,7 +139,78 @@
           "expanded_he": "בזמן הזה"
         }
       ],
-      "step_he": "טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ"
+      "step_he": "טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "מה שלא נשאר בגבולין מעבודת המקדש רק נרות חנוכה,",
+          "boundary_hash": "4acd29ecb127",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "מהש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "מהש"
+          },
+          "role_marginals": {
+            "opening": 0.1151,
+            "kushya": 0.2662,
+            "mashal": 0.1088,
+            "yesod": 0.2566,
+            "tirutz": 0.2033,
+            "avodah": 0.05
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "ובזה יובן טעמא דהדלקה עושה מצוה דלענין הנחה שצריכה כהן ובגדי כהונה אין מקום",
+          "boundary_hash": "e472ca4edd5c",
+          "phrase_span": {
+            "word_range": [
+              67,
+              82
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              62,
+              82
+            ],
+            "checksum_3cons": "נשא"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.1288,
+            "mashal": 0.062,
+            "yesod": 0.2626,
+            "tirutz": 0.5255,
+            "avodah": 0.0189
+          },
+          "hinge_span": {
+            "word_range": [
+              67,
+              69
+            ],
+            "checksum_3cons": "ובז"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -194,7 +265,78 @@
           "expanded_he": "ודוק היטב"
         }
       ],
-      "step_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה"
+      "step_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "ובזה יש לפרש דברי המדרש ריש בהעלותך לגדולה מזו אתה מתוקן שאתה מטיב ומדליק",
+          "boundary_hash": "1847c3b4227d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0284,
+            "mashal": 0.0502,
+            "yesod": 0.1553,
+            "tirutz": 0.7365,
+            "avodah": 0.0286
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "ויש לומר שכל ענין זה שיהי' הדלקה כשירה בזר,",
+          "boundary_hash": "6624700180f1",
+          "phrase_span": {
+            "word_range": [
+              70,
+              79
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              99
+            ],
+            "checksum_3cons": "ממש"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0198,
+            "mashal": 0.0159,
+            "yesod": 0.1112,
+            "tirutz": 0.7409,
+            "avodah": 0.1101
+          },
+          "hinge_span": {
+            "word_range": [
+              70,
+              72
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -245,7 +387,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-07-s02-105",
@@ -328,7 +471,8 @@
         }
       ],
       "angle_id": "ang-5dfe879e",
-      "angle_label_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה"
+      "angle_label_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-07-s02-107",
@@ -379,7 +523,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

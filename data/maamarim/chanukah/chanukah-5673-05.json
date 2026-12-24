@@ -88,7 +88,47 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "תמיהה מדוע נר חנוכה מייחד ברכה לרואה משאר מצוות פרסום הנס"
+      "step_he": "תמיהה מדוע נר חנוכה מייחד ברכה לרואה משאר מצוות פרסום הנס",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע נר חנוכה מייחד ברכה לרואה משאר מצוות פרסום הנס",
+          "boundary_hash": "2b740f4a756a",
+          "phrase_span": {
+            "word_range": [
+              5,
+              23
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "הרו"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.9757,
+            "mashal": 0.0057,
+            "yesod": 0.0066,
+            "tirutz": 0.0039,
+            "avodah": 0.0029
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              7
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -156,6 +196,40 @@
           "char_end": 265,
           "phrase_he": "פלטין של מלך",
           "gloss_he": "ארמון והיכל המלך שבו האור משמש לכבוד ומלכות"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "חילוק בין קרבנות לנרות המנורה המצריכים גם תועלת הארה לכבוד הפלטין",
+          "boundary_hash": "89650601d891",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0267,
+            "mashal": 0.0621,
+            "yesod": 0.5817,
+            "tirutz": 0.3218,
+            "avodah": 0.0063
+          },
+          "resolves_step_id": "p1-m1"
         }
       ]
     },
@@ -238,6 +312,40 @@
           "phrase_he": "אתעביד מצותו",
           "gloss_he": "ארמית: כבר נעשתה ונגמרה פעולת המצוה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הטעמת מחלוקת כבתה זקוק לה לפי חלוקת המצוה להדלקה ולהארה",
+          "boundary_hash": "483069402b77",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.0515,
+            "mashal": 0.053,
+            "yesod": 0.0843,
+            "tirutz": 0.5504,
+            "avodah": 0.2546
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -296,7 +404,8 @@
           113,
           157
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-04-s07-01",
@@ -354,7 +463,8 @@
         ]
       ],
       "angle_id": "ang-8c5e8772",
-      "angle_label_he": "חילוק בין קרבנות לנרות המנורה המצריכים גם תועלת הארה לכבוד"
+      "angle_label_he": "חילוק בין קרבנות לנרות המנורה המצריכים גם תועלת הארה לכבוד",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-04-s08-01",
@@ -412,7 +522,8 @@
           0,
           26
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -460,7 +571,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0178",
+      "theme_id": "kavah-zakuk-lah",
       "centrality": "core",
       "distinctive_contribution_he": "הסבר המחלוקת בשאלה אם חלק ההארה מתנתק ממעשה ההדלקה כשכבתה"
     }

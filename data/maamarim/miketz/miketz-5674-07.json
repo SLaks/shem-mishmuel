@@ -120,7 +120,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "וירא יוסף אתם את בנימין ויאמר לאשר על ביתו הבא את האנשים הביתה וטבוח",
+          "boundary_hash": "3d9bc7809350",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              129
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "role_marginals": {
+            "opening": 0.2558,
+            "kushya": 0.5742,
+            "mashal": 0.0566,
+            "yesod": 0.0493,
+            "tirutz": 0.0429,
+            "avodah": 0.0211
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר כעין זה בסעודתא דמלוה מלכא סעודתא דדוד מלכא משיחא,",
+          "boundary_hash": "4830ead8cb0a",
+          "phrase_span": {
+            "word_range": [
+              134,
+              145
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              182
+            ],
+            "checksum_3cons": "כול"
+          },
+          "role_marginals": {
+            "opening": 0.0151,
+            "kushya": 0.4497,
+            "mashal": 0.0456,
+            "yesod": 0.4516,
+            "tirutz": 0.0322,
+            "avodah": 0.0059
+          },
+          "hinge_span": {
+            "word_range": [
+              134,
+              136
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -229,7 +301,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד",
+          "boundary_hash": "12ad805239d9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              174
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.626,
+            "mashal": 0.0697,
+            "yesod": 0.145,
+            "tirutz": 0.1434,
+            "avodah": 0.0137
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -359,7 +464,144 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "שאלת היעדר חובת הסעודה בחנוכה ובברית מילה לעומת יצחק",
+          "boundary_hash": "0f3c7440dbe1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.1262,
+            "mashal": 0.0575,
+            "yesod": 0.1744,
+            "tirutz": 0.6227,
+            "avodah": 0.0173
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור המילה כהכנה למילת הלב ולכן סעודתה רשות ולא חובה",
+          "boundary_hash": "7613be2f7115",
+          "phrase_span": {
+            "word_range": [
+              50,
+              61
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              103
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.139,
+            "mashal": 0.0578,
+            "yesod": 0.1986,
+            "tirutz": 0.5673,
+            "avodah": 0.0366
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "הסרת טמטום הלב של יוון ויציאת המוח והלב לחירות בחנוכה",
+          "boundary_hash": "afe8b3c6c049",
+          "phrase_span": {
+            "word_range": [
+              103,
+              117
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              148
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0128,
+            "mashal": 0.0134,
+            "yesod": 0.0279,
+            "tirutz": 0.9011,
+            "avodah": 0.0444
+          },
+          "hinge_span": {
+            "word_range": [
+              103,
+              105
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "חנוכה כהכנה לעבודת הלב לעומת פורים שהיה שלמות הצלת הגופים",
+          "boundary_hash": "d995d9b4c504",
+          "phrase_span": {
+            "word_range": [
+              148,
+              157
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              148,
+              226
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.032,
+            "mashal": 0.0237,
+            "yesod": 0.0328,
+            "tirutz": 0.7141,
+            "avodah": 0.1943
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -413,7 +655,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_43.16",
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s01-130",
@@ -473,7 +716,8 @@
         ]
       ],
       "angle_id": "ang-c649d7a9",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s01-131",
@@ -522,7 +766,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-allusion-31b759da",
@@ -578,7 +823,8 @@
         ]
       ],
       "angle_id": "ang-f0d83746",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5674-07-s02-01",
@@ -630,7 +876,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_2.1",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s02-132",
@@ -679,7 +926,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-07-06",
@@ -738,7 +986,8 @@
           10,
           42
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-07-07",
@@ -791,7 +1040,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Hosea_2.2",
       "angle_id": "ang-41f5b8b1",
-      "angle_label_he": "קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד"
+      "angle_label_he": "קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s02-133",
@@ -844,7 +1094,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.11.2"
+      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.11.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-07-s03-01",
@@ -902,7 +1153,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

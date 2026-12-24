@@ -105,7 +105,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "פתיחת השאלה בשינוי טעם אזהרת השבת בין יתרו לואתחנן",
+          "boundary_hash": "1427251b2d5c",
+          "phrase_span": {
+            "word_range": [
+              2,
+              9
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.0807,
+            "kushya": 0.9013,
+            "mashal": 0.0044,
+            "yesod": 0.0056,
+            "tirutz": 0.0061,
+            "avodah": 0.002
+          },
+          "hinge_span": {
+            "word_range": [
+              2,
+              3
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -154,7 +194,85 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "למה אמר בדיבור אנכי טעם אשר הוצאתיך מארץ מצרים,",
+          "boundary_hash": "5682bdba15c5",
+          "phrase_span": {
+            "word_range": [
+              4,
+              13
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0095,
+            "kushya": 0.9672,
+            "mashal": 0.0054,
+            "yesod": 0.0107,
+            "tirutz": 0.0067,
+            "avodah": 0.0004
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              5
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה בפרשת יתרו ובכי תשא נתן טעם לשבת מחמת השביתה של מע\"ב,",
+          "boundary_hash": "c5c456afc480",
+          "phrase_span": {
+            "word_range": [
+              50,
+              62
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              77
+            ],
+            "checksum_3cons": "לבד"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.9644,
+            "mashal": 0.01,
+            "yesod": 0.0183,
+            "tirutz": 0.0054,
+            "avodah": 0.0005
+          },
+          "hinge_span": {
+            "word_range": [
+              50,
+              51
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -323,7 +441,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת ה׳",
+          "boundary_hash": "c853de74860a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              147
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0113,
+            "kushya": 0.3682,
+            "mashal": 0.2037,
+            "yesod": 0.3165,
+            "tirutz": 0.0905,
+            "avodah": 0.0098
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -347,6 +498,40 @@
           "char_end": 263,
           "phrase_he": "לאו כל מוחא סביל דא",
           "gloss_he": "ביטוי ארמי תלמודי שמשמעותו אין כל שכל ומוח מסוגל לסבול ולהשיג זאת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל",
+          "boundary_hash": "f6e429705d22",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0084,
+            "kushya": 0.2472,
+            "mashal": 0.1316,
+            "yesod": 0.4879,
+            "tirutz": 0.0988,
+            "avodah": 0.026
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -427,7 +612,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "העלייה ההדרגתית מראיית האותות לידיעת ה׳ ועבודה בחלק השכל הנכבד",
+          "boundary_hash": "76b6435fd3ae",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.2364,
+            "mashal": 0.0965,
+            "yesod": 0.4662,
+            "tirutz": 0.1702,
+            "avodah": 0.0264
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -444,7 +663,41 @@
           "expanded_he": "ואדם הראשון"
         }
       ],
-      "step_he": "ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת"
+      "step_he": "ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "yesod",
+          "summary_he": "ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת",
+          "boundary_hash": "bd248d83aa25",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.1095,
+            "mashal": 0.1943,
+            "yesod": 0.3688,
+            "tirutz": 0.2365,
+            "avodah": 0.0846
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -547,7 +800,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת הבריאה",
+          "boundary_hash": "ebd615224736",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0237,
+            "mashal": 0.1026,
+            "yesod": 0.6474,
+            "tirutz": 0.2061,
+            "avodah": 0.0192
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -600,7 +894,48 @@
           "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
         }
       ],
-      "step_he": "יישוב דברי רבותיו בין ראשית ההתעוררות לבין העבודה אחר ההזדככות"
+      "step_he": "יישוב דברי רבותיו בין ראשית ההתעוררות לבין העבודה אחר ההזדככות",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "יישוב דברי רבותיו בין ראשית ההתעוררות לבין העבודה אחר ההזדככות",
+          "boundary_hash": "739ca283221e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              41
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0258,
+            "mashal": 0.0562,
+            "yesod": 0.1862,
+            "tirutz": 0.7044,
+            "avodah": 0.0267
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -625,7 +960,41 @@
           "expanded_he": "ממלאך המוות"
         }
       ],
-      "step_he": "מדרגת ישראל בסיני שראו בעיניהם את עניין השבת ממעשה בראשית"
+      "step_he": "מדרגת ישראל בסיני שראו בעיניהם את עניין השבת ממעשה בראשית",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "מדרגת ישראל בסיני שראו בעיניהם את עניין השבת ממעשה בראשית",
+          "boundary_hash": "fce4aa1f0743",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0163,
+            "mashal": 0.0155,
+            "yesod": 0.0308,
+            "tirutz": 0.8222,
+            "avodah": 0.1148
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -816,6 +1185,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אִם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה בלבד",
+          "boundary_hash": "f24b76ef6dc8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              169
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0153,
+            "mashal": 0.0135,
+            "yesod": 0.0538,
+            "tirutz": 0.8403,
+            "avodah": 0.0765
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -841,7 +1244,41 @@
           "expanded_he": "הנזכר לעיל"
         }
       ],
-      "step_he": "הסיבה להחלפת טעם השבת בלוחות השניים לאחר הירידה ממדרגת סיני"
+      "step_he": "הסיבה להחלפת טעם השבת בלוחות השניים לאחר הירידה ממדרגת סיני",
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "הסיבה להחלפת טעם השבת בלוחות השניים לאחר הירידה ממדרגת סיני",
+          "boundary_hash": "b7056dd1edbc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0365,
+            "mashal": 0.0278,
+            "yesod": 0.0386,
+            "tirutz": 0.6684,
+            "avodah": 0.225
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -922,7 +1359,8 @@
           "one_line_note_he": "ספורנו מבאר שוינח ביום השביעי עניינו השלמת תכלית הבריאה המביאה למנוחה אמיתית",
           "excerpt_he": "וַיָּנַח בַּיּוֹם הַשְּׁבִיעִי. שֶׁבּוֹ כְּבָר נִשְׁלַם כָּל הַצָּרִיךְ לְהָבִיא הַמְּכֻוָּן אֶל תַּכְלִית, וּבִשְׁלֵמוּת תִּהְיֶה הַמְּנוּחָה."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s02-048",
@@ -994,7 +1432,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-02",
@@ -1057,7 +1496,8 @@
         }
       ],
       "angle_id": "ang-86763033",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-10",
@@ -1114,7 +1554,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3"
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-03",
@@ -1196,7 +1637,8 @@
           "one_line_note_he": "מצודת דוד מבאר שמתוך רוב כוח הבורא מתקיימים צבא השמים לעולם ואיש מהם לא נעדר",
           "excerpt_he": "מרוב אונים. בעבור רוב האון ואמצות הכח שיש לו לכן לא נעדר אחד מהם כל ימי עולם כי מתחלה עשאן שיהיו קיימין לעולם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-14",
@@ -1278,7 +1720,8 @@
           "one_line_note_he": "מראה יחזקאל מביא את הרמב״ם שההתבוננות בשמים ובארץ מביאה להכרת האלוקות וליראת שמים",
           "excerpt_he": "והג' האלה הם כנגד שלשה הנ\"ל כי מציאות לאלוקות נוכל להכיר ע\"י שמים וארץ, וכמאמרם ז\"ל (ב\"ב טז:) כשמת אברהם תלאו בגלגל חמה, וכמ\"ש הרמב\"ם ז\"ל בהלכות יסודי התורה [פ\"ב ה\"ב] וכשיתבונן האדם בדברים הללו וכיוצא בהם תפול עליו אימה ובושה, וכמ\"ש דוד (תהלים ח ד) כי אראה שמיך כו', וידיעת התורה הוא על ידי חותם אות ברית קודש אשר שם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5676-03-s03-01",
@@ -1350,7 +1793,8 @@
           "one_line_note_he": "רוממות אל מבאר את צימאון הנפש להתקרב לשם בחייה ללא חשש איחור כמלך בשר ודם",
           "excerpt_he": "בי הלא צמאה נפשי לאלהים כו' לא למענה רק מתי אבא אני החומר ואראה פני אלהים בחיים חייתי ולהתכת התיבות יאמר כי הנה המבקש בקשה מאת מלך בשר ודם ידאג על האיחור פן ימות הוא או המלך ההוא בטרם יבא הדבר אל הפועל אמנם הנפש המבקשת התקרב אליו ית' להראות פני אלהים לא יקרנה אסון מות ומה גם המלך הקדוש שממנו יתברך בקש כי הוא אלהים חיים"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-16",
@@ -1409,7 +1853,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_119.6"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_119.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5676-03-05-005",
@@ -1477,7 +1922,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1"
+      "source_version_url": "https://www.sefaria.org/Eretz_Chemdah%2C_Nitzavim_2.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s07-01",
@@ -1550,7 +1996,8 @@
           "one_line_note_he": "תוספות מבארים מדוע למד רב יוסף שמצוות בטלות לעתיד לבוא דווקא מתכריכי כלאיים למת",
           "excerpt_he": "אמר רב יוסף זאת אומרת מצות בטילות לעתיד לבא. תימה אמאי לא קאמר רב יוסף מילתיה אמתניתין דכלאים דתנן בהדיא תכריכין למת אין בהם משום כלאים ויש לומר דמהך מתניתין לא משמע אלא שכל זמן שהוא מת אין עליו משום איסור כלאים אבל הך דקתני דלכתחילה עושה לו תכריכין מכלאים אע\"פ שכשיעמוד לעתיד יעמוד במלבושיו שנקבר בהן שמע מינה שמצות"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s07-049",
@@ -1599,7 +2046,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s07-050",
@@ -1648,7 +2096,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-19",
@@ -1727,7 +2176,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר את הציווי לעשות החוקים לחיותנו כיום הזה ביחס לאיסור עבודה על מנת לקבל פרס",
           "excerpt_he": "ויצונו ה' לעשות את כל החוקים האלה וגו' לחיותנו כיום הזה וצדקה תהיה לנו כי נשמור לעשות וגו'. כאמרם והיה כי יביאך עשה מצוה זו שבשבילה תכנס לארץ לחיותנו כיום הזה רצונו תמיד שיפסח אף שהם חייבים ח\"ו כלייה רק איך אפשר לעשות המצות בשביל כך הא אסור לעשות ע\"מ לקבל שכר ובפרט שכר עה\"ז אמנם בצדקה מותר לנסות כמבואר במסכת תענית"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s07-02",
@@ -1786,7 +2236,8 @@
           448,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-04",
@@ -1855,7 +2306,8 @@
           "one_line_note_he": "תולדות יצחק מבאר שהשם ברא את ששת הימים עצמם להוציא מדעת הקדמות",
           "excerpt_he": "כי ששת ימים עשה ה' את השמים ואת הארץ לא אמר בששת ימים עשה ה' לפי שהפילוסוף אומר שכל דבר שנעשה בזמן נעשה ואם העולם נברא בזמן נברא וא\"כ הזמן קודם לבריאת העולם והעולם קדמון לזה אמר הששת ימים עצמם עשה ה' עם השמים ועם הארץ:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s09-01",
@@ -1918,7 +2370,8 @@
           63,
           78
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s10-052",
@@ -1967,7 +2420,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-01",
@@ -2026,7 +2480,8 @@
         ]
       ],
       "angle_id": "ang-bff6fd8d",
-      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה"
+      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-03-s10-053",
@@ -2075,7 +2530,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-20",
@@ -2134,7 +2590,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_65.20",
       "angle_id": "ang-9840edbf",
-      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה"
+      "angle_label_he": "החילוק בין דיבור אנוכי לבין עדות השבת השייכת ליודעי הבריאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-02",
@@ -2190,7 +2647,8 @@
           448,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-03",
@@ -2244,7 +2702,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_20.2",
       "angle_id": "ang-86763033",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-fts14",
@@ -2302,7 +2761,8 @@
           448,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

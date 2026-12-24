@@ -157,7 +157,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "דקדוק בלשון ואתחנן בבניין התפעל ובפירוש רש״י בעת ההוא",
+          "boundary_hash": "f3c1b8769334",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "role_marginals": {
+            "opening": 0.2066,
+            "kushya": 0.7139,
+            "mashal": 0.0234,
+            "yesod": 0.0239,
+            "tirutz": 0.0211,
+            "avodah": 0.0111
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -361,7 +394,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "הבאת מחלוקת רשב״נ ורב ענן בפתיחת שערי תפלה ותשובה",
+          "boundary_hash": "d5f8fc0a794a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.1084,
+            "kushya": 0.4193,
+            "mashal": 0.0915,
+            "yesod": 0.2926,
+            "tirutz": 0.0764,
+            "avodah": 0.0118
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "טעם רשב״נ שהתשובה קדמה לזמן והתפלה תלויה בעת רצון",
+          "boundary_hash": "4890621a02fd",
+          "phrase_span": {
+            "word_range": [
+              49,
+              66
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              157
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0818,
+            "kushya": 0.4103,
+            "mashal": 0.0923,
+            "yesod": 0.28,
+            "tirutz": 0.1096,
+            "avodah": 0.0258
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -444,7 +541,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "mashal",
+          "summary_he": "משל הקשת מפי האבני נזר להסבר דרגות עומק התפלה",
+          "boundary_hash": "821f82da534d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ורב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ורב"
+          },
+          "role_marginals": {
+            "opening": 0.0139,
+            "kushya": 0.3208,
+            "mashal": 0.2514,
+            "yesod": 0.3181,
+            "tirutz": 0.0736,
+            "avodah": 0.0222
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -468,6 +598,40 @@
           "char_end": 256,
           "phrase_he": "אשתקיל מלולי'",
           "gloss_he": "ניטל ממנו כוח הדיבור מרוב צער והתרגשות הלב"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "הבדל בין תפלה מוגבלת בלב לתפלה הפורצת ומעוררת רצון עליון",
+          "boundary_hash": "3803dd1a2e49",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              92
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0097,
+            "kushya": 0.2212,
+            "mashal": 0.1104,
+            "yesod": 0.5209,
+            "tirutz": 0.1105,
+            "avodah": 0.0273
+          },
+          "resolves_step_id": "p3-m2"
         }
       ]
     },
@@ -526,6 +690,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "שֶׁבְּכֹחָהּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "יישוב מחלוקת המדרש בין תפלה מוגבלת לתפלה הפותחת שערי רצון",
+          "boundary_hash": "a3a95ff67e9a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.3477,
+            "mashal": 0.1376,
+            "yesod": 0.2091,
+            "tirutz": 0.2632,
+            "avodah": 0.0361
+          }
+        }
       ]
     },
     {
@@ -555,7 +752,41 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "step_he": "עשר לשונות התפלה כנגד עשרה עמקי הלב על פי האר״י"
+      "step_he": "עשר לשונות התפלה כנגד עשרה עמקי הלב על פי האר״י",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "עשר לשונות התפלה כנגד עשרה עמקי הלב על פי האר״י",
+          "boundary_hash": "24a54d6526e8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.1076,
+            "mashal": 0.1448,
+            "yesod": 0.4645,
+            "tirutz": 0.2324,
+            "avodah": 0.0475
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -586,7 +817,41 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב"
+      "step_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב",
+          "boundary_hash": "9bb728f02867",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0272,
+            "mashal": 0.0516,
+            "yesod": 0.162,
+            "tirutz": 0.7373,
+            "avodah": 0.0205
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -641,7 +906,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "שילוב תפלת ואתחנן עם עת הרצון שנפתחה במפלת סיחון ועוג",
+          "boundary_hash": "0a76abf3caf8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              117
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0469,
+            "mashal": 0.0632,
+            "yesod": 0.1291,
+            "tirutz": 0.6912,
+            "avodah": 0.0673
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -786,7 +1085,48 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם"
+      "step_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם",
+          "boundary_hash": "ca2e288bdd28",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              178
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0416,
+            "mashal": 0.0522,
+            "yesod": 0.5042,
+            "tirutz": 0.3706,
+            "avodah": 0.0289
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p3-m2"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -815,7 +1155,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "סיכום שלושת הדרכים לקיבול התפלה והקרבה להשם"
+      "step_he": "סיכום שלושת הדרכים לקיבול התפלה והקרבה להשם",
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "yesod",
+          "summary_he": "סיכום שלושת הדרכים לקיבול התפלה והקרבה להשם",
+          "boundary_hash": "8dfc525ea5ce",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0062,
+            "kushya": 0.089,
+            "mashal": 0.1367,
+            "yesod": 0.5253,
+            "tirutz": 0.1972,
+            "avodah": 0.0456
+          },
+          "resolves_step_id": "p3-m2"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -852,7 +1226,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "yesod",
+          "summary_he": "מעלת יום השבת שהוא למעלה מסדר שבעת ימי בראשית",
+          "boundary_hash": "218828163b4f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.1137,
+            "mashal": 0.0471,
+            "yesod": 0.6979,
+            "tirutz": 0.1172,
+            "avodah": 0.0218
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p3-m2"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -949,7 +1364,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "tirutz",
+          "summary_he": "דיוק האבני נזר ברש״י מדוע שבת נקראת מנוחת מרגוע",
+          "boundary_hash": "5fae3fc24607",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.1494,
+            "mashal": 0.0911,
+            "yesod": 0.1071,
+            "tirutz": 0.5742,
+            "avodah": 0.0751
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -1012,7 +1461,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "avodah",
+          "summary_he": "היות השבת למעלה מהזמן כפתח מיוחד ומעותד לתשובה",
+          "boundary_hash": "fbe005c31d3e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.149,
+            "mashal": 0.0348,
+            "yesod": 0.3228,
+            "tirutz": 0.1989,
+            "avodah": 0.293
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          }
+        }
+      ]
     },
     {
       "seg_index": 15,
@@ -1071,7 +1560,40 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "האור הבלתי מוגבל בשבת כמאפשר תפלה מעבר לגבול הלב"
+      "step_he": "האור הבלתי מוגבל בשבת כמאפשר תפלה מעבר לגבול הלב",
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "avodah",
+          "summary_he": "האור הבלתי מוגבל בשבת כמאפשר תפלה מעבר לגבול הלב",
+          "boundary_hash": "b02497a86009",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0305,
+            "mashal": 0.0402,
+            "yesod": 0.1651,
+            "tirutz": 0.5388,
+            "avodah": 0.2233
+          }
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -1138,6 +1660,39 @@
           "phrase_he": "רעוא דרעוין",
           "gloss_he": "רצון שברצונות, עת רצון עליון במנחת שבת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "avodah",
+          "summary_he": "היות השבת ומנחתה עת רצון עליון המקבילה לבעת ההוא",
+          "boundary_hash": "cb5268252fa5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0379,
+            "mashal": 0.0343,
+            "yesod": 0.05,
+            "tirutz": 0.3415,
+            "avodah": 0.5317
+          }
+        }
       ]
     }
   ],
@@ -1196,7 +1751,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_3.23"
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_3.23",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-07",
@@ -1294,7 +1850,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את כוונת רשי ומבהיר מה התחדש בביאורו על פי הספרי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-09",
@@ -1372,7 +1929,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-02",
@@ -1459,7 +2017,8 @@
           "one_line_note_he": "עץ יוסף מבאר במדרש שתפילת הציבור נשמעת תמיד משום ההשגחה על הכלל וזכות המכוונים",
           "excerpt_he": "תפלתו של צבור כי ההשגחה על הכלל גדולה ומרובה יותר מהשגחה על הפרט והאישיית. או מפני שבצבור בודאי ימצא פרט אחד המתפלל בכוונה גדולה. ולכן נענה לכולם בזכותו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-11",
@@ -1546,7 +2105,8 @@
           "one_line_note_he": "חומת אנך ממשיל עת רצון ליום שמחת מלך שבו נעתר המלך לכל מבקשיו ובייחוד לאוהבו",
           "excerpt_he": "ואני תפלתי לך ה' עת רצון וכו'. אפשר במשל ששמעתי שמלך אחד היה לו אוהב וריע שתמיד היה אצלו. והיה יום גנוסיא של מלך ושלח בכל מקומות ממשלתו שכל אשר יבא וישאל ביום שמחתו יתן לו שאלתו ולכן באו כמה וכמה בני אדם וכל אחד ישלח דברו לשאול מהמלך ויום זה ריע המלך לא נראה בכל היום כי אם בסוף היום וא\"ל המלך תמהני עליך מדוע לא באת"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5677-01-s03-01",
@@ -1618,7 +2178,8 @@
           "one_line_note_he": "השפתי כהן מביא את המדרש שאף שהשם מרומם הוא קרוב מיד לכל המתפלל והמהרהר בלבו",
           "excerpt_he": "ובמדרש כי מי גוי גדול וגו'. את מוצא ע\"א קרובה ורחוקה עכו\"ם עושה ע\"א מעמיד אצלו והוא עומד ומתפלל לפניה ואינה עונה אותו שנאמר יצעק אליו ולא יענה הרי היא קרובה ורחוקה, והקב\"ה רחוק וקרוב מכאן עד לרקיע מהלך ת\"ק שנה, וכן בכל רקיע ורקיע הרי שהוא רחוק, אדם עומד ומתפלל ומהרהר בלבו הקב\"ה שומע תפלתו, שנאמר שומע תפלה עדיך כל בשר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-01-s03-062",
@@ -1677,7 +2238,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-vag-vaeschanan-5677-01-03-009"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vaeschanan-5677-01-03-009",
@@ -1737,7 +2299,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5677-01-s03-062"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-12",
@@ -1798,7 +2361,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_65.4"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_65.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-13",
@@ -1868,7 +2432,8 @@
           "one_line_note_he": "שפתי כהן מבאר שגדולת ישראל אף בזמן שפלותם היא שהשם קרוב ועונה בכל עת שקוראים אליו",
           "excerpt_he": "כי מי גוי גדול אשר לו אלהים קרובים. לפי שאמר ואמרו רק עם חכם ונבון הגוי הגדול הזה, תינח בזמן גדולתם של ישראל, אבל בזמן דלותם ושפלותם היכן היא גדולתם, לזה אמר. כי מי גוי גדול, מה גם תבקשו גדולה יותר מזה, שאתם כשיש לכם. שום צרה שלא תבוא עליכם ואתם צועקים ומתפללין והוא עונה אתכם ומושיע אתכם מיד, ואם העולם הוצרך למטר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-24",
@@ -1917,7 +2482,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-24"
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-24",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-01-s04-063",
@@ -1966,7 +2532,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-14",
@@ -2027,7 +2594,8 @@
           479,
           513
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-01-s07-064",
@@ -2076,7 +2644,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-03",
@@ -2126,7 +2695,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_3.23"
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_3.23",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5677-01-s09-01",
@@ -2180,7 +2750,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.2",
       "angle_id": "ang-2dbdfdf7",
-      "angle_label_he": "שילוב תפלת ואתחנן עם עת הרצון שנפתחה במפלת סיחון ועוג"
+      "angle_label_he": "שילוב תפלת ואתחנן עם עת הרצון שנפתחה במפלת סיחון ועוג",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-05",
@@ -2231,7 +2802,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_104.35"
+      "source_version_url": "https://www.sefaria.org/Psalms_104.35",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-01-s10-065",
@@ -2330,7 +2902,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את דברי רשי בביאור הקשר התחבירי והענייני של הפסוקים וההפסקה שביניהם"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-15",
@@ -2427,7 +3000,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-16",
@@ -2516,7 +3090,8 @@
         }
       ],
       "angle_id": "ang-8aa5f49a",
-      "angle_label_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם"
+      "angle_label_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-19",
@@ -2575,7 +3150,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_1.5"
+      "source_version_url": "https://www.sefaria.org/Genesis_1.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-25",
@@ -2625,7 +3201,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-25"
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-25",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-20",
@@ -2681,7 +3258,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5677-01-s14-01",
@@ -2735,7 +3313,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
       "angle_id": "ang-0ad57626",
-      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-21",
@@ -2790,7 +3369,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Kabbalat_Shabbat_21",
       "angle_id": "ang-ff082156",
-      "angle_label_he": "היות השבת למעלה מהזמן כפתח מיוחד ומעותד לתשובה"
+      "angle_label_he": "היות השבת למעלה מהזמן כפתח מיוחד ומעותד לתשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-26",
@@ -2839,7 +3419,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-26"
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-01-26",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-01-s16-067",
@@ -2888,7 +3469,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-23",
@@ -2945,7 +3527,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_69.14"
+      "source_version_url": "https://www.sefaria.org/Psalms_69.14",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

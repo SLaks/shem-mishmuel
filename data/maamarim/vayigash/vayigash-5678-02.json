@@ -124,7 +124,85 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "כי הנה המלכים נועדו עברו יחדיו,",
+          "boundary_hash": "17a2f2f41c88",
+          "phrase_span": {
+            "word_range": [
+              1,
+              7
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.4449,
+            "kushya": 0.3353,
+            "mashal": 0.024,
+            "yesod": 0.1514,
+            "tirutz": 0.0335,
+            "avodah": 0.0108
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "כיה"
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן, אדרבה דבמדרש לקמן א\"ר חייא בר אבא כל הדברים שאתה קורא שדבר",
+          "boundary_hash": "7b580462a746",
+          "phrase_span": {
+            "word_range": [
+              43,
+              61
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              78
+            ],
+            "checksum_3cons": "יהו"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.9817,
+            "mashal": 0.0044,
+            "yesod": 0.0081,
+            "tirutz": 0.0036,
+            "avodah": 0.0007
+          },
+          "hinge_span": {
+            "word_range": [
+              43,
+              45
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -218,7 +296,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "צער יוסף לאחיו נועד למרק חטאם ממיתת עשרה הרוגי מלכות",
+          "boundary_hash": "43ac7e8b09a1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0078,
+            "kushya": 0.6488,
+            "mashal": 0.1013,
+            "yesod": 0.1828,
+            "tirutz": 0.0544,
+            "avodah": 0.0049
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע נחשב להם לעוון לאחר תשובה וגזירת לבם מאת ה׳",
+          "boundary_hash": "c9cf5f78e968",
+          "phrase_span": {
+            "word_range": [
+              31,
+              38
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              31,
+              146
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.4455,
+            "mashal": 0.0936,
+            "yesod": 0.3179,
+            "tirutz": 0.1278,
+            "avodah": 0.0126
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -471,7 +613,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הדקדוק עם הצדיקים שלא בטלו לרצון ה׳ ומשכו עליהם אונס העבירה",
+          "boundary_hash": "0a157fa83976",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              333
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.1207,
+            "mashal": 0.055,
+            "yesod": 0.146,
+            "tirutz": 0.6661,
+            "avodah": 0.0107
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -502,7 +678,41 @@
           "expanded_he": "השם יתברך"
         }
       ],
-      "step_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות"
+      "step_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+          "boundary_hash": "ddf2e9f11033",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0538,
+            "mashal": 0.0906,
+            "yesod": 0.3073,
+            "tirutz": 0.4135,
+            "avodah": 0.1329
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -607,7 +817,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "טעם התאפקות יוסף מול צער יעקב כדי להציל את בניו מעונש מר",
+          "boundary_hash": "295010915755",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              210
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0513,
+            "mashal": 0.0133,
+            "yesod": 0.0288,
+            "tirutz": 0.804,
+            "avodah": 0.1021
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -656,7 +900,41 @@
           "expanded_he": "ועל זה"
         }
       ],
-      "step_he": "ביאור כעס יוסף על יהודה שלא קיבל עליו את הנידוי בביטול גמור"
+      "step_he": "ביאור כעס יוסף על יהודה שלא קיבל עליו את הנידוי בביטול גמור",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור כעס יוסף על יהודה שלא קיבל עליו את הנידוי בביטול גמור",
+          "boundary_hash": "f1a02a5322b1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0677,
+            "mashal": 0.0125,
+            "yesod": 0.0178,
+            "tirutz": 0.704,
+            "avodah": 0.1963
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -764,7 +1042,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר ומצדיק את קריאת המדרש על פי פשט הכתוב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-02-s01-01",
@@ -828,7 +1107,8 @@
         }
       ],
       "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין"
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-06",
@@ -911,7 +1191,8 @@
         }
       ],
       "angle_id": "ang-51772844",
-      "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס"
+      "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-02-s01-02",
@@ -979,7 +1260,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-07",
@@ -1049,7 +1331,8 @@
           "one_line_note_he": "הצרור המור מדגיש שאף שהאלוקים שלח את יוסף למחיה נותר מעשה המכירה חטא חמור הראוי לעונש.",
           "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s02-01",
@@ -1116,7 +1399,8 @@
         ]
       ],
       "angle_id": "ang-f083b20e",
-      "angle_label_he": "תמיהה כיצד באו השבטים למכירת יוסף ולמה נענשו בעשרה הרוגי"
+      "angle_label_he": "תמיהה כיצד באו השבטים למכירת יוסף ולמה נענשו בעשרה הרוגי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-02-s02-01",
@@ -1183,7 +1467,8 @@
         }
       ],
       "angle_id": "ang-635f3ecf",
-      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s02-02",
@@ -1240,7 +1525,8 @@
           268,
           292
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s03-01",
@@ -1306,7 +1592,8 @@
         ]
       ],
       "angle_id": "ang-ec5ede93",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-02-09",
@@ -1392,7 +1679,8 @@
           "one_line_note_he": "הבאר מים חיים מבאר את מאמר הגמרא שהדקדוק עם הצדיקים כחוט השערה נובע משורש נשמתם העליון.",
           "excerpt_he": "ויאמר ה' אל משה עשה לך שרף ושים אותו על נס וגו'. כי המה מה שדיברו באלהים ובמשה כאמור לא ידעו אשר וסביביו נשערה מאוד וכמאמר חז\"ל (בבא קמא נ'.) שהקב\"ה מדקדק עם הצדיקים כחוט השערה. וכבר כתבנו בזה במקום אחר באריכות שורש הדבר הזה. כי לפי ששורש נשמת הצדיק בא ממקום גבוה עליון ונורא מאוד וצריכה שתשוב שמה. ושם לפי ערך זכות"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-02-s03-01",
@@ -1470,7 +1758,8 @@
           "one_line_note_he": "הבן יהוידע מבאר על פי התורת חיים מדוע הקדוש ברוך הוא מדקדק עם חסידיו כחוט השערה ומנהיגם במידת הדין.",
           "excerpt_he": "מְלַמֵּד שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מְדַקְדֵּק עִם חֲסִידָיו כְּחוּט הַשַּׂעֲרָה (תהלים נ, ג). פירש תורת חיים דאמרו רבותינו ז\"ל (בראשית רבה יב, טו) עלה במחשבה לברא העולם במדת הדין, ולכן יתנהג עמהם במדת הדין כפי מה שעלה במחשבה עיין שם. ובזה יובן בס\"ד רמז הכתוב עַל כֵּן יֹאמְרוּ הַמֹּשְׁלִים בֹּאוּ חֶשְׁבּוֹן (במדבר כא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-10",
@@ -1523,7 +1812,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.23",
       "angle_id": "ang-f1c8d9c0",
-      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-11",
@@ -1601,7 +1891,8 @@
           "one_line_note_he": "מפרש ששנאת השבטים ליוסף לא נבעה מבחירה וידיעה רגילה אלא מהנהגה נסתרת.",
           "excerpt_he": "גם האהבה גם שנאה. האהבה שהיה בגדר החטא כגון אהבת יהודה ותמר. ואהבת דוד לבת שבע. וכן שנאת השבטים ליוסף אין יודע האדם. לא היתה בידיעתם וברצונם כלל:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-02",
@@ -1664,7 +1955,8 @@
           "one_line_note_he": "מצודת דוד מפרש כי במילת הנני מביע דוד נכונות לקבל את גזירת ה' באהבה.",
           "excerpt_he": "הנני. רצה לומר: הנה מוכן אני לקבל באהבה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-02-s03-507",
@@ -1721,7 +2013,8 @@
           0,
           14
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-13",
@@ -1805,7 +2098,8 @@
           "one_line_note_he": "המלבי\"ם מפרש כי הקריאה להוציא כל איש נאמרה בבכי מתוך חוסר יכולת להתאפק.",
           "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-14",
@@ -1877,7 +2171,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מוסיף שני ביאורים לטענת האחים המופיעה במדרש רגע לפני התגלות יוסף"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-16",
@@ -1956,7 +2251,8 @@
           "one_line_note_he": "הפרי צדיק מבאר את שלוש בחינות ההגשה של יהודה למלחמה לפיוס ולתפילה בהשוואה להכנות יעקב מול עשו.",
           "excerpt_he": "ויש אליו יהודה במד\"ר רי\"א הגשה למלחמה רנ\"א הגשה לפיוס רבנן אמרו הגשה לתפלה כו' רא\"א פשט להון אם למלחמה אני בא אם לפיוס אני בא אם לתפלה אני בא. והנה ביעקב עם עשו אי' שהתקין עצמו לדורן ולתפלה ומלחמה אך שם דורן ותפלה נזכר בכתוב ומלחמה נרמז במש\"נ והיה המחנה הנשאר לפליטה בעל כרחו. ולא הוצרך לו ולכן לא נזכרה. משא\"כ כאן שנזכר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-02-18",
@@ -2015,7 +2311,8 @@
           322,
           329
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

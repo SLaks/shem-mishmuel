@@ -262,6 +262,103 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "יָדְעוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע טמאו היוונים השמנים וחיבור טהרה לטעם וריח",
+          "boundary_hash": "9d983cce8e00",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "טמא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "טמא"
+          },
+          "role_marginals": {
+            "opening": 0.1132,
+            "kushya": 0.352,
+            "mashal": 0.1121,
+            "yesod": 0.1475,
+            "tirutz": 0.2198,
+            "avodah": 0.0554
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "רפיון ישראל בעבודה בלא טעם וריח שנתן כוח ליוונים",
+          "boundary_hash": "8c5377812a95",
+          "phrase_span": {
+            "word_range": [
+              63,
+              74
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              163
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0332,
+            "mashal": 0.0495,
+            "yesod": 0.1786,
+            "tirutz": 0.723,
+            "avodah": 0.0143
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "מסירות הנפש והתשובה שזיכו לנס השמן ולמצות נר חנוכה",
+          "boundary_hash": "9e10ca5f6a5e",
+          "phrase_span": {
+            "word_range": [
+              163,
+              178
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              163,
+              229
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0262,
+            "mashal": 0.0212,
+            "yesod": 0.0301,
+            "tirutz": 0.7808,
+            "avodah": 0.1389
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -325,7 +422,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5671-04-s01-050",
@@ -374,7 +472,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-04-01",
@@ -434,7 +533,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_49a.9",
       "angle_id": "ang-5ae562b0",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה"
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5671-04-s01-02",
@@ -495,7 +595,8 @@
         ]
       ],
       "angle_id": "ang-8f21baf1",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5671-04-s01-03",
@@ -553,7 +654,8 @@
           63,
           83
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

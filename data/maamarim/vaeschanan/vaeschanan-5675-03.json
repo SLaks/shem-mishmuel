@@ -277,7 +277,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "פתיחת הקושיא במדרש על העברה על משה ושתי השבועות",
+          "boundary_hash": "77c9c047431c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              215
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.182,
+            "kushya": 0.7447,
+            "mashal": 0.0155,
+            "yesod": 0.0345,
+            "tirutz": 0.0162,
+            "avodah": 0.0071
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -448,7 +481,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ונראה לפרש דהנה בזוה\"ק ח\"ג (קנ\"ז.) הכי אמר משה אם יש בה עץ הא",
+          "boundary_hash": "00079e550c7b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0601,
+            "kushya": 0.6402,
+            "mashal": 0.047,
+            "yesod": 0.186,
+            "tirutz": 0.0612,
+            "avodah": 0.0054
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה התחבט משה כ\"כ לכנוס אחר שאיננה לפי מעלתו,",
+          "boundary_hash": "2403fd34c4aa",
+          "phrase_span": {
+            "word_range": [
+              49,
+              58
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              170
+            ],
+            "checksum_3cons": "לאנ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.9711,
+            "mashal": 0.0042,
+            "yesod": 0.0148,
+            "tirutz": 0.0058,
+            "avodah": 0.0009
+          },
+          "hinge_span": {
+            "word_range": [
+              49,
+              50
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -581,7 +685,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "חיזוק הקושיא מהאגלי טל שאברי הנפש נשלמים גם בלימוד המצוות",
+          "boundary_hash": "c43dc675d1b2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              108
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.6527,
+            "mashal": 0.1447,
+            "yesod": 0.1729,
+            "tirutz": 0.0239,
+            "avodah": 0.0027
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -734,7 +871,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "כוונת משה לצורך גבוה והתגשמות האדם והעולם אחר החטא",
+          "boundary_hash": "a05c6deb695a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              157
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.2056,
+            "mashal": 0.0758,
+            "yesod": 0.6485,
+            "tirutz": 0.0548,
+            "avodah": 0.0098
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -775,7 +946,40 @@
           "expanded_he": "ולעתיד לבוא"
         }
       ],
-      "step_he": "התאמת רוחניות הארץ למזג האדם והזיכוך המיועד לעתיד לבוא"
+      "step_he": "התאמת רוחניות הארץ למזג האדם והזיכוך המיועד לעתיד לבוא",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "kushya",
+          "summary_he": "התאמת רוחניות הארץ למזג האדם והזיכוך המיועד לעתיד לבוא",
+          "boundary_hash": "bc36137274a0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0117,
+            "kushya": 0.3077,
+            "mashal": 0.169,
+            "yesod": 0.2899,
+            "tirutz": 0.1795,
+            "avodah": 0.0422
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -854,7 +1058,40 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "יישוב כניסת משה לעתיד כשתתעלה הארץ למדרגת גן עדן"
+      "step_he": "יישוב כניסת משה לעתיד כשתתעלה הארץ למדרגת גן עדן",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "יישוב כניסת משה לעתיד כשתתעלה הארץ למדרגת גן עדן",
+          "boundary_hash": "787352d95f4e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.2999,
+            "mashal": 0.0933,
+            "yesod": 0.2573,
+            "tirutz": 0.3216,
+            "avodah": 0.0251
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -958,6 +1195,110 @@
           "note_he": "תיבת ליכנס נחתכה ונשמטה ממנה כ״ף",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "לִיכָּנֵס"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "yesod",
+          "summary_he": "התקבצות מצוות כל ישראל באוצר עד שיעור הזיכוך לעתיד",
+          "boundary_hash": "1c07f88cf098",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0446,
+            "mashal": 0.0752,
+            "yesod": 0.3633,
+            "tirutz": 0.4691,
+            "avodah": 0.0452
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "חישוב משה השקול ככל ישראל להשלים הזיכוך במצוות הארץ",
+          "boundary_hash": "35fbceeb1721",
+          "phrase_span": {
+            "word_range": [
+              104,
+              112
+            ],
+            "checksum_3cons": "כןח"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              153
+            ],
+            "checksum_3cons": "כןח"
+          },
+          "role_marginals": {
+            "opening": 0.0084,
+            "kushya": 0.0641,
+            "mashal": 0.0778,
+            "yesod": 0.382,
+            "tirutz": 0.4307,
+            "avodah": 0.0369
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "kushya",
+          "summary_he": "יישוב השתוקקות משה ליכנס לארץ שתתעלה על ידו למדרגתו",
+          "boundary_hash": "829b5d583b89",
+          "phrase_span": {
+            "word_range": [
+              155,
+              164
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              153,
+              179
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.5242,
+            "mashal": 0.0417,
+            "yesod": 0.2248,
+            "tirutz": 0.1887,
+            "avodah": 0.0194
+          },
+          "hinge_span": {
+            "word_range": [
+              155,
+              156
+            ],
+            "checksum_3cons": "למה"
+          }
         }
       ]
     },
@@ -1083,6 +1424,40 @@
           "note_he": "נשמטה יו״ד מתיבת נסיונות הכתובה כתקנה בהמשך המשפט",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "נִסְיוֹנוֹת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "ביאור אבלות משה כששמע שאבדה תקוותו להשלים גמר התיקון בעצמו",
+          "boundary_hash": "0a851753fffc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              196
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0497,
+            "mashal": 0.0979,
+            "yesod": 0.3044,
+            "tirutz": 0.5245,
+            "avodah": 0.0208
+          },
+          "resolves_step_id": "p1-m1"
         }
       ]
     },
@@ -1219,7 +1594,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל",
+          "boundary_hash": "42c3370b0530",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              217
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0984,
+            "mashal": 0.0418,
+            "yesod": 0.1433,
+            "tirutz": 0.6899,
+            "avodah": 0.0259
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1304,6 +1713,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "יִשְׂרָאֵל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "טענת משה בהזכרת שלוש עשרה מדות לעורר שורש ישראל העליון",
+          "boundary_hash": "0ba6c5af2220",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "וזש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              136
+            ],
+            "checksum_3cons": "וזש"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0177,
+            "mashal": 0.0174,
+            "yesod": 0.0355,
+            "tirutz": 0.8702,
+            "avodah": 0.0587
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -1353,7 +1796,41 @@
           "expanded_he": "משה רבינו עליו השלום"
         }
       ],
-      "step_he": "הסתלקות העברה מעל משה אחר שהזכיר שלוש עשרה מדות"
+      "step_he": "הסתלקות העברה מעל משה אחר שהזכיר שלוש עשרה מדות",
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "הסתלקות העברה מעל משה אחר שהזכיר שלוש עשרה מדות",
+          "boundary_hash": "443b812b981a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0205,
+            "mashal": 0.0186,
+            "yesod": 0.0378,
+            "tirutz": 0.8354,
+            "avodah": 0.0872
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1484,7 +1961,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "קיום נצחי בכח מעשי ישראל ושימוש משה במרום בשלוש עשרה מדות",
+          "boundary_hash": "52584b5b4b20",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              170
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0085,
+            "mashal": 0.0087,
+            "yesod": 0.0178,
+            "tirutz": 0.8719,
+            "avodah": 0.0927
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1533,7 +2044,40 @@
           "expanded_he": "שעל ידי כך"
         }
       ],
-      "step_he": "תלות שתי השבועות זו בזו וקבלת משה את הדין באהבה"
+      "step_he": "תלות שתי השבועות זו בזו וקבלת משה את הדין באהבה",
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "avodah",
+          "summary_he": "תלות שתי השבועות זו בזו וקבלת משה את הדין באהבה",
+          "boundary_hash": "44048fa11da6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0224,
+            "mashal": 0.0168,
+            "yesod": 0.0235,
+            "tirutz": 0.2711,
+            "avodah": 0.6639
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1619,7 +2163,8 @@
           "one_line_note_he": "חומת אנך מביא ממדרש תנחומא ואתחנן את טענת משה בבקשת המחילה ומענה הקדוש ברוך הוא",
           "excerpt_he": "הן כל אלה יפעל אל וכו'. אמרו בתנחומא פרשת ואתחנן אמר משה לפני הקב\"ה עם כל הבריות אתה מתנהג במדת רחמים שנים ושלשה פעמים שנאמר הן כל אלה יפעל אל פעמים שלש עם גבר ואני עון אחד אי אתה מוחל לי א\"ל קב\"ה הרי אתה עשית ששה עונות ומונה כל ששה והששי הוא שאמר תרבות אנשים חטאים והשיב ממך למדתי שאמרת את מחתות החטאים וכו' ע\"ש ויש"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s01-031",
@@ -1668,7 +2213,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s01-01",
@@ -1726,7 +2272,8 @@
           63,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-02",
@@ -1820,7 +2367,8 @@
           "one_line_note_he": "מראה יחזקאל דורש מאמר הזוהר שכל המשתוקק לקדושה משתבח אף אם לא ניתנה לו רשות",
           "excerpt_he": "ונקדים מ\"ש (תהלים פט י) אתה מושל בגאות הים בשוא גליו אתה תשבחם, ופי' בזה\"ק [ח\"א ס\"ט ע\"ב] שבחא הוא להון בגין דכסיפו למחמי מכאן כל מאן דכסיף למחמי אע\"ג דלא יהבי ליה רשותא שבחא הוא ליה, פי' שכל העולם מתפללין ואומרין ק\"ש ויוצאין ידי חובתן אעפ\"י שאין תפלתו של אחד דומה לחבירו, וכמו שפי' האלשיך ע\"פ ועבדתם את ה' אלקיכם כו' מכל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-03-s01-01",
@@ -1901,7 +2449,8 @@
           "excerpt_he": "והוא כי הנה אתה מושל בגאות הים הוא שרו של ים שעל כרחו ראה וינוס ויבקע הים לא נאמר אלא ויבקעו המים מלמד שכל מימות שבעולם נבקעו ונתפרסם בכל העולם כי מעשה אלהים הוא שהכניע את השר ומזה הוכר בעולם כי גם בשוא גליו הוא בכל עת שגלי הים בזעף כנודע מרז\"ל לשטוף את העולם והם נוחים בחול שעל שפת הים נודע על ידי מה שמשלת בשרו של ים"
         }
       ],
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s01-02",
@@ -1957,7 +2506,8 @@
           374,
           403
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s01-032",
@@ -2006,7 +2556,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-01",
@@ -2087,7 +2638,8 @@
           "one_line_note_he": "בת עין מבאר שעיקר תפילת משה והשתוקקותו להיכנס לארץ נבעו מענוותו ורצונו לקיים מצוותיה",
           "excerpt_he": "והנה עיקר השתוקקות משה רבינו ע\"ה ליכנס לארץ ישראל היה רק לקיים מצות התלויות בארץ (סוטה יד.), והענין הוא כי משה רבינו ע\"ה לא החזיק את עצמו לבחינת ענוה ושפלות כלל כמו שכתוב באור החיים ז\"ל (שמות לד כט) שלכך כתיב ענו חסר יוד (במדבר יב ג) המרמזת על בחינת ענוה ושפלות, והיה משתוקק לקיים רמ\"ח מצות עשה ושס\"ה לא תעשה באתגליא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-03",
@@ -2157,7 +2709,8 @@
           "one_line_note_he": "מקדש מלך מבאר בזוהר שמצד שורשו הגבוה לא נכנס משה לארץ וביקש לתקן זאת בשליחות המרגלים",
           "excerpt_he": "אלא ענבים ורימונים ותאנים נ\"ב כי מינים אלו בנוקבא. ת\"ח שלח לך אנשים בגינך. פשוטו כמש\"ל לך לגרמך למנדע וכו' אבל יש בו סוד כמ\"ש באוצ\"ח שכוונת משה בשליחות המרגלים. לתקן המ' מאבא ג\"כ ובזה יכנס לא\"י. לפי שמשה הוא מיסוד דאבא ורחל שהיא ארץ ישראל היא מיסוד דאימא ולכך לא נכנס לא\"י: וע\"י שליחות זה רצה לתקן המ' מאבא ג\"כ ע\"י עשרה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s02-034",
@@ -2214,7 +2767,8 @@
           29,
           47
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-04",
@@ -2279,7 +2833,8 @@
           "one_line_note_he": "הבן יהוידע מבאר איזה שכר רוחני מבקשים הצדיקים ברצונם לקיים את המצוות התלויות בארץ",
           "excerpt_he": "כְּלוּם אַתָּה מְבַקֵּשׁ אֶלָּא לְקַבֵּל שָׂכָר? מַעֲלֶה אֲנִי עָלֶיךָ כְּאִילּוּ עֲשִׂיתָם! (ישעיה נג, יב). הקשה מהרש\"א והא תנן (משנה אבות א, ג) אל תהיו כעבדים המשמשין את הרב על לקבל פרס? עיין שם. ונראה לי בס\"ד דיש מין שכר אחר אשר יבקשו הצדיקים אותו והוא כי ירצה הצדיק לזכות לאחרים שיהיו כל מצות החלשים שאין להם כח"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-34",
@@ -2328,7 +2883,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5675-03-34"
+      "unresolved_source_id": "unres-cit-vaeschanan-5675-03-34",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-35",
@@ -2377,7 +2933,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5675-03-35"
+      "unresolved_source_id": "unres-cit-vaeschanan-5675-03-35",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s03-035",
@@ -2426,7 +2983,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-17",
@@ -2494,7 +3052,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sotah_37b.2.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-05",
@@ -2584,7 +3143,8 @@
           "one_line_note_he": "המהרשא מבאר כיצד חלות כל ארבע הבריתות ללמוד ללמד לשמור ולעשות על כל מצוה",
           "excerpt_he": "ברוך כו' ללמוד וללמד לשמור ולעשות הרי ד' כו'. האי לשמור אין לפרש מלשון לאו הוא כדאמרינן כל השמר ופן ואל אינו אלא ל\"ת ולעשות היינו מצות עשה ממש דא\"כ לא יהיו ששה עשר בריתות במצות לאו וכן במ\"ע אלא בכ\"א יהיו י\"ב דהיינו בלאוין יהיו ד' בללמוד וד' בללמד וד' בלשמור ובעשייה יהיה ד' בללמוד וד' בללמד וד' בלעשות אלא דיש לפרש לשמור"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-18",
@@ -2650,7 +3210,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-08",
@@ -2731,7 +3292,8 @@
           "one_line_note_he": "בת עין דורש את מאמר מנחות שהעוסק בתורת הקרבנות מקריב בעיקר את בחינת האדם שבו",
           "excerpt_he": "ולהבין כל זה על דרך המוסר, הנה כתיב (ויקרא ז לז) זאת התורה לעלה למנחה וגומר, ודרשו רז\"ל (מנחות קי.) כל העוסק בתורת חטאת כאלו הקריב חטאת וכו'. והענין הוא, דהנה כתיב (תהלים לו ז) אדם ובהמה תושיע ה', שיש שני מיני בחינות קרבן כדאיתא בזוה\"ק (זח\"ג כו:), היינו שעיקר הקרבן הוא קרבן האדם, שהאדם בעצמו יקריב את עצמו לה' על ידי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-19",
@@ -2797,7 +3359,8 @@
           50,
           162
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-03-s04-01",
@@ -2878,7 +3441,8 @@
           "one_line_note_he": "הבאר מים חיים מביא את דרשת המכילתא במשה ומקביל אותה למסירותו של ראובן להציל את יוסף",
           "excerpt_he": "וישב ראובן אל הבור והנה אין יוסף בבור. תיבת והנה לכאורה מיותר, ונראה על דרך אומרם ז\"ל (מכילתא בחודש השלישי) בפסוק (שמות י\"ט, י\"ד) וירד משה מן ההר אל העם מלמד שלא היה משה פונה לעסקיו כלל כי אם מן ההר אל העם וכו'. וכן כאן העיד הכתוב בראובן כי לא חישב כלל על מעשהו ומלאכתו בבית רק תיכף אחרי עסקו בשקו ותעניתו בתשובה על חטאו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-21",
@@ -2935,7 +3499,8 @@
           76,
           220
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-23",
@@ -3001,7 +3566,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-24",
@@ -3062,7 +3628,8 @@
         }
       ],
       "angle_id": "ang-08f9caa4",
-      "angle_label_he": "כוונת משה לצורך גבוה והתגשמות האדם והעולם אחר החטא"
+      "angle_label_he": "כוונת משה לצורך גבוה והתגשמות האדם והעולם אחר החטא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-25",
@@ -3119,7 +3686,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Numbers_21.19.2"
+      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Numbers_21.19.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-10",
@@ -3177,7 +3745,8 @@
         ]
       ],
       "angle_id": "ang-c4df9084",
-      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים"
+      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s07-02",
@@ -3238,7 +3807,8 @@
         ]
       ],
       "angle_id": "ang-c9c16f5f",
-      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים"
+      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s07-01",
@@ -3295,7 +3865,8 @@
           92,
           120
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s08-036",
@@ -3353,7 +3924,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-27",
@@ -3424,7 +3996,8 @@
         }
       ],
       "angle_id": "ang-c568916d",
-      "angle_label_he": "ביאור אבלות משה כששמע שאבדה תקוותו להשלים גמר התיקון בעצמו"
+      "angle_label_he": "ביאור אבלות משה כששמע שאבדה תקוותו להשלים גמר התיקון בעצמו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-11",
@@ -3502,7 +4075,8 @@
           "one_line_note_he": "מצודת דוד מפרש שהנחת הידיים על הראש היא מנהג המקונן מתוך דאגה ואכזבה",
           "excerpt_he": "גם מאת זה. כמו שיצאת בדאגה וביללה מאת מלך אשור כן תצאי ממלך מצרים בדאגה וידיך יהיו מונחים על ראשך כדרך המקונן:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-12",
@@ -3570,7 +4144,8 @@
         }
       ],
       "angle_id": "ang-83bcfedf",
-      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל"
+      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-28",
@@ -3638,7 +4213,8 @@
         }
       ],
       "angle_id": "ang-d45fb4eb",
-      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל"
+      "angle_label_he": "טעם העברה על משה מפני שהתיקון על ידו ימנע זכות מישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s09-037",
@@ -3687,7 +4263,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-32",
@@ -3744,7 +4321,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vaetchanan_6.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vaetchanan_6.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-03-s12-038",
@@ -3793,7 +4371,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-03-s12-01",
@@ -3863,7 +4442,8 @@
           136,
           162
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-03-s12-01",
@@ -3926,7 +4506,8 @@
         }
       ],
       "angle_id": "ang-6f6ff4fd",
-      "angle_label_he": "קיום נצחי בכח מעשי ישראל ושימוש משה במרום בשלוש עשרה מדות"
+      "angle_label_he": "קיום נצחי בכח מעשי ישראל ושימוש משה במרום בשלוש עשרה מדות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-03-33",
@@ -3983,7 +4564,8 @@
           66,
           131
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

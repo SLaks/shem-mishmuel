@@ -128,7 +128,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע נזכרו חורבנות המקדש בשעת התוודעות יוסף שנועדה כפועל דמיוני",
+          "boundary_hash": "eec8352b2e3c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ויפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ויפ"
+          },
+          "role_marginals": {
+            "opening": 0.1407,
+            "kushya": 0.778,
+            "mashal": 0.0228,
+            "yesod": 0.0249,
+            "tirutz": 0.0232,
+            "avodah": 0.0105
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הבדל בין ראיית החכמה הרואה את הסוף לנבואה הרואה כל שבבינתיים",
+          "boundary_hash": "8320b7f58217",
+          "phrase_span": {
+            "word_range": [
+              46,
+              58
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              109
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.5772,
+            "mashal": 0.1373,
+            "yesod": 0.2178,
+            "tirutz": 0.0531,
+            "avodah": 0.0097
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -159,7 +223,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "יישום ההבחנה ביעקב אבינו שנסתלקה ממנו שכינה כשראה צרות הגלות",
+          "boundary_hash": "c74ae8e7e1a5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0318,
+            "mashal": 0.0763,
+            "yesod": 0.5816,
+            "tirutz": 0.2955,
+            "avodah": 0.0139
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -214,7 +312,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
+          "boundary_hash": "f385b6c68ca6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0149,
+            "mashal": 0.015,
+            "yesod": 0.021,
+            "tirutz": 0.8843,
+            "avodah": 0.0631
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -279,7 +411,8 @@
           "one_line_note_he": "מבאר מניין למד רש\"י שצוארי בנימין מרמזים על שני המקדשות שיחרבו.",
           "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-03-04",
@@ -381,7 +514,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף את הראיה הדרשנית לדברי רשי בענין שני המקדשות"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-03-07",
@@ -441,7 +575,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yoma_22b.14"
+      "source_version_url": "https://www.sefaria.org/Yoma_22b.14",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-03-s02-509",
@@ -498,7 +633,8 @@
           149,
           197
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-03-08",
@@ -589,7 +725,8 @@
           "one_line_note_he": "מבאר שרוח הקודש מסתלקת בשעת עצבון ואינה שורה אלא מתוך שמחה בדומה להסתלקות השכינה מיעקב.",
           "excerpt_he": "כי יהוה יסמכני: כי כן ראיתי בחלום. ובדרש (מדרש שוחר טוב במקומו): אני שכבתי מן הנבואה, ואישנה מרוח הקדש, הקיצותי על ידי חושי הארכי, כי יי' יסמכני על ידי נתן הנביא. רצונו לומר: כי דוד נסתלקה ממנו רוח הקדש מפני העצבון והפחד שהיה בו; ורוח הקדש אינה שורה אלא מתוך שמחה (בבלי שבת ל ב; פסחים קיז א). וכשראה חושי הארכי שמח בו"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-03-s03-01",
@@ -643,7 +780,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.14",
       "angle_id": "ang-9084576f",
-      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה"
+      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-03-10",
@@ -733,7 +871,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר את לשון המדרש בהפניה למקור הקשר שבין צואר למקדש"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

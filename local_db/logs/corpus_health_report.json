@@ -1,19 +1,683 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T01:49:51+00:00",
+  "generated_at": "2026-12-24T11:58:06+00:00",
   "shards_scanned": 331,
   "dicta_cache": {
     "total_shards": 331,
-    "cached_shards": 331,
-    "missing_count": 0,
-    "missing_maamarim": [],
-    "coverage_ratio": 1.0,
-    "hinted_ktm_cached_shards": 331,
-    "missing_hinted_ktm_count": 0,
-    "missing_hinted_ktm_maamarim": []
+    "cached_shards": 0,
+    "missing_count": 331,
+    "missing_maamarim": [
+      "chanukah-5671-01",
+      "chanukah-5671-02",
+      "chanukah-5671-03",
+      "chanukah-5671-04",
+      "chanukah-5671-05",
+      "chanukah-5671-06",
+      "chanukah-5672-01",
+      "chanukah-5672-02",
+      "chanukah-5672-03",
+      "chanukah-5672-04",
+      "chanukah-5672-05",
+      "chanukah-5672-06",
+      "chanukah-5672-07",
+      "chanukah-5672-08",
+      "chanukah-5673-01",
+      "chanukah-5673-02",
+      "chanukah-5673-03",
+      "chanukah-5673-04",
+      "chanukah-5673-05",
+      "chanukah-5673-06",
+      "chanukah-5673-07",
+      "chanukah-5673-08",
+      "chanukah-5673-09",
+      "chanukah-5673-10",
+      "chanukah-5673-11",
+      "chanukah-5673-12",
+      "chanukah-5674-01",
+      "chanukah-5674-02",
+      "chanukah-5674-03",
+      "chanukah-5674-04",
+      "chanukah-5674-05",
+      "chanukah-5674-06",
+      "chanukah-5674-07",
+      "chanukah-5674-08",
+      "chanukah-5674-09",
+      "chanukah-5675-01",
+      "chanukah-5675-02",
+      "chanukah-5675-03",
+      "chanukah-5676-01",
+      "chanukah-5676-02",
+      "chanukah-5676-03",
+      "chanukah-5676-04",
+      "chanukah-5676-05",
+      "chanukah-5676-06",
+      "chanukah-5676-07",
+      "chanukah-5677-01",
+      "chanukah-5677-02",
+      "chanukah-5677-03",
+      "chanukah-5677-04",
+      "chanukah-5677-05",
+      "chanukah-5677-06",
+      "chanukah-5677-07",
+      "chanukah-5677-08",
+      "chanukah-5677-09",
+      "chanukah-5677-10",
+      "chanukah-5678-01",
+      "chanukah-5678-02",
+      "chanukah-5678-03",
+      "chanukah-5678-04",
+      "chanukah-5678-05",
+      "chanukah-5679-01",
+      "chanukah-5679-02",
+      "chanukah-5679-03",
+      "chanukah-5679-04",
+      "chanukah-5679-05",
+      "chanukah-5679-06",
+      "chanukah-5679-07",
+      "chanukah-5679-08",
+      "chanukah-5680-01",
+      "chanukah-5680-02",
+      "chanukah-5680-03",
+      "chanukah-5680-04",
+      "chanukah-5680-05",
+      "chanukah-5680-06",
+      "chanukah-5680-07",
+      "chanukah-5680-08",
+      "chanukah-5680-09",
+      "chanukah-5680-10",
+      "chanukah-5681-01",
+      "chanukah-5681-02",
+      "chanukah-5681-03",
+      "chanukah-5681-04",
+      "chanukah-5681-05",
+      "chanukah-5681-06",
+      "chanukah-5681-07",
+      "chanukah-5681-08",
+      "chanukah-5681-09",
+      "chanukah-5681-10",
+      "chanukah-5681-11",
+      "chanukah-5681-12",
+      "chanukah-5681-13",
+      "chanukah-5683-01",
+      "chanukah-5683-02",
+      "chanukah-5683-03",
+      "chanukah-5683-04",
+      "chanukah-5683-05",
+      "chanukah-5683-06",
+      "chanukah-5683-07",
+      "chanukah-5684-01",
+      "chanukah-5684-02",
+      "chanukah-5684-03",
+      "chanukah-5685-01",
+      "miketz-5671-01",
+      "miketz-5671-02",
+      "miketz-5671-03",
+      "miketz-5671-04",
+      "miketz-5672-01",
+      "miketz-5672-02",
+      "miketz-5672-03",
+      "miketz-5672-04",
+      "miketz-5672-05",
+      "miketz-5672-06",
+      "miketz-5672-07",
+      "miketz-5672-08",
+      "miketz-5672-09",
+      "miketz-5673-01",
+      "miketz-5673-02",
+      "miketz-5673-03",
+      "miketz-5673-04",
+      "miketz-5673-05",
+      "miketz-5673-06",
+      "miketz-5673-07",
+      "miketz-5674-01",
+      "miketz-5674-02",
+      "miketz-5674-03",
+      "miketz-5674-04",
+      "miketz-5674-05",
+      "miketz-5674-06",
+      "miketz-5674-07",
+      "miketz-5675-01",
+      "miketz-5675-02",
+      "miketz-5675-03",
+      "miketz-5676-01",
+      "miketz-5676-02",
+      "miketz-5676-03",
+      "miketz-5676-04",
+      "miketz-5676-05",
+      "miketz-5677-01",
+      "miketz-5677-02",
+      "miketz-5677-03",
+      "miketz-5677-04",
+      "miketz-5677-05",
+      "miketz-5677-06",
+      "miketz-5678-01",
+      "miketz-5678-02",
+      "miketz-5678-03",
+      "miketz-5679-01",
+      "miketz-5680-01",
+      "miketz-5680-02",
+      "miketz-5680-03",
+      "miketz-5681-01",
+      "miketz-5681-02",
+      "miketz-5681-03",
+      "vaeschanan-5670-01",
+      "vaeschanan-5670-02",
+      "vaeschanan-5670-03",
+      "vaeschanan-5670-04",
+      "vaeschanan-5670-05",
+      "vaeschanan-5670-06",
+      "vaeschanan-5673-01",
+      "vaeschanan-5675-01",
+      "vaeschanan-5675-02",
+      "vaeschanan-5675-03",
+      "vaeschanan-5675-04",
+      "vaeschanan-5675-05",
+      "vaeschanan-5676-01",
+      "vaeschanan-5676-02",
+      "vaeschanan-5676-03",
+      "vaeschanan-5676-04",
+      "vaeschanan-5676-05",
+      "vaeschanan-5677-01",
+      "vaeschanan-5677-02",
+      "vaeschanan-5677-03",
+      "vaeschanan-5677-04",
+      "vaeschanan-5677-05",
+      "vaeschanan-5678-01",
+      "vaeschanan-5678-02",
+      "vaeschanan-5679-01",
+      "vaeschanan-5679-02",
+      "vaeschanan-5679-03",
+      "vaeschanan-5680-01",
+      "vayechi-5671-01",
+      "vayechi-5671-02",
+      "vayechi-5671-03",
+      "vayechi-5671-04",
+      "vayechi-5671-05",
+      "vayechi-5672-01",
+      "vayechi-5672-02",
+      "vayechi-5672-03",
+      "vayechi-5672-04",
+      "vayechi-5672-05",
+      "vayechi-5672-06",
+      "vayechi-5673-01",
+      "vayechi-5673-02",
+      "vayechi-5673-03",
+      "vayechi-5673-04",
+      "vayechi-5673-05",
+      "vayechi-5674-01",
+      "vayechi-5674-02",
+      "vayechi-5674-03",
+      "vayechi-5674-04",
+      "vayechi-5674-05",
+      "vayechi-5674-06",
+      "vayechi-5674-07",
+      "vayechi-5674-08",
+      "vayechi-5675-01",
+      "vayechi-5675-02",
+      "vayechi-5675-03",
+      "vayechi-5676-01",
+      "vayechi-5676-02",
+      "vayechi-5676-03",
+      "vayechi-5677-01",
+      "vayechi-5677-02",
+      "vayechi-5678-01",
+      "vayechi-5678-02",
+      "vayechi-5679-01",
+      "vayechi-5679-02",
+      "vayechi-5680-01",
+      "vayechi-5681-01",
+      "vayechi-5681-02",
+      "vayechi-5681-03",
+      "vayechi-5682-01",
+      "vayechi-5682-02",
+      "vayechi-5683-01",
+      "vayechi-5684-01",
+      "vayechi-5684-02",
+      "vayeshev-5671-01",
+      "vayeshev-5671-02",
+      "vayeshev-5671-03",
+      "vayeshev-5671-04",
+      "vayeshev-5671-05",
+      "vayeshev-5671-06",
+      "vayeshev-5671-07",
+      "vayeshev-5671-08",
+      "vayeshev-5672-01",
+      "vayeshev-5672-02",
+      "vayeshev-5672-03",
+      "vayeshev-5672-04",
+      "vayeshev-5672-05",
+      "vayeshev-5672-06",
+      "vayeshev-5673-01",
+      "vayeshev-5673-02",
+      "vayeshev-5673-03",
+      "vayeshev-5673-04",
+      "vayeshev-5673-05",
+      "vayeshev-5674-01",
+      "vayeshev-5674-02",
+      "vayeshev-5674-03",
+      "vayeshev-5674-04",
+      "vayeshev-5674-05",
+      "vayeshev-5675-01",
+      "vayeshev-5675-02",
+      "vayeshev-5675-03",
+      "vayeshev-5675-04",
+      "vayeshev-5675-05",
+      "vayeshev-5675-06",
+      "vayeshev-5675-07",
+      "vayeshev-5675-08",
+      "vayeshev-5675-09",
+      "vayeshev-5675-10",
+      "vayeshev-5675-11",
+      "vayeshev-5676-01",
+      "vayeshev-5676-02",
+      "vayeshev-5677-01",
+      "vayeshev-5677-02",
+      "vayeshev-5677-03",
+      "vayeshev-5678-01",
+      "vayeshev-5678-02",
+      "vayeshev-5678-03",
+      "vayeshev-5678-04",
+      "vayeshev-5679-01",
+      "vayeshev-5679-02",
+      "vayeshev-5679-03",
+      "vayeshev-5679-04",
+      "vayeshev-5679-05",
+      "vayeshev-5679-06",
+      "vayeshev-5679-07",
+      "vayeshev-5680-01",
+      "vayeshev-5681-01",
+      "vayeshev-5682-01",
+      "vayeshev-5683-01",
+      "vayeshev-5683-02",
+      "vayeshev-5683-03",
+      "vayigash-5671-01",
+      "vayigash-5671-02",
+      "vayigash-5671-03",
+      "vayigash-5671-04",
+      "vayigash-5672-01",
+      "vayigash-5672-02",
+      "vayigash-5672-03",
+      "vayigash-5672-04",
+      "vayigash-5672-05",
+      "vayigash-5672-06",
+      "vayigash-5673-01",
+      "vayigash-5673-02",
+      "vayigash-5673-03",
+      "vayigash-5673-04",
+      "vayigash-5673-05",
+      "vayigash-5674-01",
+      "vayigash-5674-02",
+      "vayigash-5674-03",
+      "vayigash-5674-04",
+      "vayigash-5674-05",
+      "vayigash-5674-06",
+      "vayigash-5675-01",
+      "vayigash-5675-02",
+      "vayigash-5675-03",
+      "vayigash-5675-04",
+      "vayigash-5675-05",
+      "vayigash-5675-06",
+      "vayigash-5676-01",
+      "vayigash-5676-02",
+      "vayigash-5676-03",
+      "vayigash-5677-01",
+      "vayigash-5677-02",
+      "vayigash-5677-03",
+      "vayigash-5677-04",
+      "vayigash-5678-01",
+      "vayigash-5678-02",
+      "vayigash-5678-03",
+      "vayigash-5679-01",
+      "vayigash-5679-02",
+      "vayigash-5679-03",
+      "vayigash-5679-04",
+      "vayigash-5680-01",
+      "vayigash-5680-02",
+      "vayigash-5680-03",
+      "vayigash-5681-01",
+      "vayigash-5681-02",
+      "vayigash-5681-03",
+      "vayigash-5681-04"
+    ],
+    "coverage_ratio": 0.0,
+    "hinted_ktm_cached_shards": 0,
+    "missing_hinted_ktm_count": 331,
+    "missing_hinted_ktm_maamarim": [
+      "chanukah-5671-01",
+      "chanukah-5671-02",
+      "chanukah-5671-03",
+      "chanukah-5671-04",
+      "chanukah-5671-05",
+      "chanukah-5671-06",
+      "chanukah-5672-01",
+      "chanukah-5672-02",
+      "chanukah-5672-03",
+      "chanukah-5672-04",
+      "chanukah-5672-05",
+      "chanukah-5672-06",
+      "chanukah-5672-07",
+      "chanukah-5672-08",
+      "chanukah-5673-01",
+      "chanukah-5673-02",
+      "chanukah-5673-03",
+      "chanukah-5673-04",
+      "chanukah-5673-05",
+      "chanukah-5673-06",
+      "chanukah-5673-07",
+      "chanukah-5673-08",
+      "chanukah-5673-09",
+      "chanukah-5673-10",
+      "chanukah-5673-11",
+      "chanukah-5673-12",
+      "chanukah-5674-01",
+      "chanukah-5674-02",
+      "chanukah-5674-03",
+      "chanukah-5674-04",
+      "chanukah-5674-05",
+      "chanukah-5674-06",
+      "chanukah-5674-07",
+      "chanukah-5674-08",
+      "chanukah-5674-09",
+      "chanukah-5675-01",
+      "chanukah-5675-02",
+      "chanukah-5675-03",
+      "chanukah-5676-01",
+      "chanukah-5676-02",
+      "chanukah-5676-03",
+      "chanukah-5676-04",
+      "chanukah-5676-05",
+      "chanukah-5676-06",
+      "chanukah-5676-07",
+      "chanukah-5677-01",
+      "chanukah-5677-02",
+      "chanukah-5677-03",
+      "chanukah-5677-04",
+      "chanukah-5677-05",
+      "chanukah-5677-06",
+      "chanukah-5677-07",
+      "chanukah-5677-08",
+      "chanukah-5677-09",
+      "chanukah-5677-10",
+      "chanukah-5678-01",
+      "chanukah-5678-02",
+      "chanukah-5678-03",
+      "chanukah-5678-04",
+      "chanukah-5678-05",
+      "chanukah-5679-01",
+      "chanukah-5679-02",
+      "chanukah-5679-03",
+      "chanukah-5679-04",
+      "chanukah-5679-05",
+      "chanukah-5679-06",
+      "chanukah-5679-07",
+      "chanukah-5679-08",
+      "chanukah-5680-01",
+      "chanukah-5680-02",
+      "chanukah-5680-03",
+      "chanukah-5680-04",
+      "chanukah-5680-05",
+      "chanukah-5680-06",
+      "chanukah-5680-07",
+      "chanukah-5680-08",
+      "chanukah-5680-09",
+      "chanukah-5680-10",
+      "chanukah-5681-01",
+      "chanukah-5681-02",
+      "chanukah-5681-03",
+      "chanukah-5681-04",
+      "chanukah-5681-05",
+      "chanukah-5681-06",
+      "chanukah-5681-07",
+      "chanukah-5681-08",
+      "chanukah-5681-09",
+      "chanukah-5681-10",
+      "chanukah-5681-11",
+      "chanukah-5681-12",
+      "chanukah-5681-13",
+      "chanukah-5683-01",
+      "chanukah-5683-02",
+      "chanukah-5683-03",
+      "chanukah-5683-04",
+      "chanukah-5683-05",
+      "chanukah-5683-06",
+      "chanukah-5683-07",
+      "chanukah-5684-01",
+      "chanukah-5684-02",
+      "chanukah-5684-03",
+      "chanukah-5685-01",
+      "miketz-5671-01",
+      "miketz-5671-02",
+      "miketz-5671-03",
+      "miketz-5671-04",
+      "miketz-5672-01",
+      "miketz-5672-02",
+      "miketz-5672-03",
+      "miketz-5672-04",
+      "miketz-5672-05",
+      "miketz-5672-06",
+      "miketz-5672-07",
+      "miketz-5672-08",
+      "miketz-5672-09",
+      "miketz-5673-01",
+      "miketz-5673-02",
+      "miketz-5673-03",
+      "miketz-5673-04",
+      "miketz-5673-05",
+      "miketz-5673-06",
+      "miketz-5673-07",
+      "miketz-5674-01",
+      "miketz-5674-02",
+      "miketz-5674-03",
+      "miketz-5674-04",
+      "miketz-5674-05",
+      "miketz-5674-06",
+      "miketz-5674-07",
+      "miketz-5675-01",
+      "miketz-5675-02",
+      "miketz-5675-03",
+      "miketz-5676-01",
+      "miketz-5676-02",
+      "miketz-5676-03",
+      "miketz-5676-04",
+      "miketz-5676-05",
+      "miketz-5677-01",
+      "miketz-5677-02",
+      "miketz-5677-03",
+      "miketz-5677-04",
+      "miketz-5677-05",
+      "miketz-5677-06",
+      "miketz-5678-01",
+      "miketz-5678-02",
+      "miketz-5678-03",
+      "miketz-5679-01",
+      "miketz-5680-01",
+      "miketz-5680-02",
+      "miketz-5680-03",
+      "miketz-5681-01",
+      "miketz-5681-02",
+      "miketz-5681-03",
+      "vaeschanan-5670-01",
+      "vaeschanan-5670-02",
+      "vaeschanan-5670-03",
+      "vaeschanan-5670-04",
+      "vaeschanan-5670-05",
+      "vaeschanan-5670-06",
+      "vaeschanan-5673-01",
+      "vaeschanan-5675-01",
+      "vaeschanan-5675-02",
+      "vaeschanan-5675-03",
+      "vaeschanan-5675-04",
+      "vaeschanan-5675-05",
+      "vaeschanan-5676-01",
+      "vaeschanan-5676-02",
+      "vaeschanan-5676-03",
+      "vaeschanan-5676-04",
+      "vaeschanan-5676-05",
+      "vaeschanan-5677-01",
+      "vaeschanan-5677-02",
+      "vaeschanan-5677-03",
+      "vaeschanan-5677-04",
+      "vaeschanan-5677-05",
+      "vaeschanan-5678-01",
+      "vaeschanan-5678-02",
+      "vaeschanan-5679-01",
+      "vaeschanan-5679-02",
+      "vaeschanan-5679-03",
+      "vaeschanan-5680-01",
+      "vayechi-5671-01",
+      "vayechi-5671-02",
+      "vayechi-5671-03",
+      "vayechi-5671-04",
+      "vayechi-5671-05",
+      "vayechi-5672-01",
+      "vayechi-5672-02",
+      "vayechi-5672-03",
+      "vayechi-5672-04",
+      "vayechi-5672-05",
+      "vayechi-5672-06",
+      "vayechi-5673-01",
+      "vayechi-5673-02",
+      "vayechi-5673-03",
+      "vayechi-5673-04",
+      "vayechi-5673-05",
+      "vayechi-5674-01",
+      "vayechi-5674-02",
+      "vayechi-5674-03",
+      "vayechi-5674-04",
+      "vayechi-5674-05",
+      "vayechi-5674-06",
+      "vayechi-5674-07",
+      "vayechi-5674-08",
+      "vayechi-5675-01",
+      "vayechi-5675-02",
+      "vayechi-5675-03",
+      "vayechi-5676-01",
+      "vayechi-5676-02",
+      "vayechi-5676-03",
+      "vayechi-5677-01",
+      "vayechi-5677-02",
+      "vayechi-5678-01",
+      "vayechi-5678-02",
+      "vayechi-5679-01",
+      "vayechi-5679-02",
+      "vayechi-5680-01",
+      "vayechi-5681-01",
+      "vayechi-5681-02",
+      "vayechi-5681-03",
+      "vayechi-5682-01",
+      "vayechi-5682-02",
+      "vayechi-5683-01",
+      "vayechi-5684-01",
+      "vayechi-5684-02",
+      "vayeshev-5671-01",
+      "vayeshev-5671-02",
+      "vayeshev-5671-03",
+      "vayeshev-5671-04",
+      "vayeshev-5671-05",
+      "vayeshev-5671-06",
+      "vayeshev-5671-07",
+      "vayeshev-5671-08",
+      "vayeshev-5672-01",
+      "vayeshev-5672-02",
+      "vayeshev-5672-03",
+      "vayeshev-5672-04",
+      "vayeshev-5672-05",
+      "vayeshev-5672-06",
+      "vayeshev-5673-01",
+      "vayeshev-5673-02",
+      "vayeshev-5673-03",
+      "vayeshev-5673-04",
+      "vayeshev-5673-05",
+      "vayeshev-5674-01",
+      "vayeshev-5674-02",
+      "vayeshev-5674-03",
+      "vayeshev-5674-04",
+      "vayeshev-5674-05",
+      "vayeshev-5675-01",
+      "vayeshev-5675-02",
+      "vayeshev-5675-03",
+      "vayeshev-5675-04",
+      "vayeshev-5675-05",
+      "vayeshev-5675-06",
+      "vayeshev-5675-07",
+      "vayeshev-5675-08",
+      "vayeshev-5675-09",
+      "vayeshev-5675-10",
+      "vayeshev-5675-11",
+      "vayeshev-5676-01",
+      "vayeshev-5676-02",
+      "vayeshev-5677-01",
+      "vayeshev-5677-02",
+      "vayeshev-5677-03",
+      "vayeshev-5678-01",
+      "vayeshev-5678-02",
+      "vayeshev-5678-03",
+      "vayeshev-5678-04",
+      "vayeshev-5679-01",
+      "vayeshev-5679-02",
+      "vayeshev-5679-03",
+      "vayeshev-5679-04",
+      "vayeshev-5679-05",
+      "vayeshev-5679-06",
+      "vayeshev-5679-07",
+      "vayeshev-5680-01",
+      "vayeshev-5681-01",
+      "vayeshev-5682-01",
+      "vayeshev-5683-01",
+      "vayeshev-5683-02",
+      "vayeshev-5683-03",
+      "vayigash-5671-01",
+      "vayigash-5671-02",
+      "vayigash-5671-03",
+      "vayigash-5671-04",
+      "vayigash-5672-01",
+      "vayigash-5672-02",
+      "vayigash-5672-03",
+      "vayigash-5672-04",
+      "vayigash-5672-05",
+      "vayigash-5672-06",
+      "vayigash-5673-01",
+      "vayigash-5673-02",
+      "vayigash-5673-03",
+      "vayigash-5673-04",
+      "vayigash-5673-05",
+      "vayigash-5674-01",
+      "vayigash-5674-02",
+      "vayigash-5674-03",
+      "vayigash-5674-04",
+      "vayigash-5674-05",
+      "vayigash-5674-06",
+      "vayigash-5675-01",
+      "vayigash-5675-02",
+      "vayigash-5675-03",
+      "vayigash-5675-04",
+      "vayigash-5675-05",
+      "vayigash-5675-06",
+      "vayigash-5676-01",
+      "vayigash-5676-02",
+      "vayigash-5676-03",
+      "vayigash-5677-01",
+      "vayigash-5677-02",
+      "vayigash-5677-03",
+      "vayigash-5677-04",
+      "vayigash-5678-01",
+      "vayigash-5678-02",
+      "vayigash-5678-03",
+      "vayigash-5679-01",
+      "vayigash-5679-02",
+      "vayigash-5679-03",
+      "vayigash-5679-04",
+      "vayigash-5680-01",
+      "vayigash-5680-02",
+      "vayigash-5680-03",
+      "vayigash-5681-01",
+      "vayigash-5681-02",
+      "vayigash-5681-03",
+      "vayigash-5681-04"
+    ]
   },
   "citations": {
-    "cross_maamar_citation_drift_count": 234,
+    "cross_maamar_citation_drift_count": 229,
     "cross_maamar_citation_drift": [
       {
         "signature": "אבד בלי טרפ",
@@ -56,13 +720,13 @@
           },
           {
             "maamar_id": "miketz-5680-01",
-            "citation_id": "cit-miketz-5680-01-14",
-            "exact_text": "והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן"
+            "citation_id": "cit-cue-miketz-5680-01-s04-249",
+            "exact_text": "ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא"
           },
           {
             "maamar_id": "miketz-5680-01",
-            "citation_id": "cit-cue-miketz-5680-01-s04-249",
-            "exact_text": "ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא"
+            "citation_id": "cit-miketz-5680-01-14",
+            "exact_text": "והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן"
           }
         ]
       },
@@ -127,7 +791,7 @@
         "signature": "אברהמ יצחק יעקב",
         "refs": {
           "Netzach Yisrael 2:1": 1,
-          "Rashi on II Samuel 1:18:2": 3
+          "Rashi on II Samuel 1:18:2": 2
         },
         "sample_citations": [
           {
@@ -233,13 +897,32 @@
         "sample_citations": [
           {
             "maamar_id": "miketz-5680-01",
-            "citation_id": "cit-miketz-5680-01-14",
-            "exact_text": "והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן"
+            "citation_id": "cit-cue-miketz-5680-01-s04-249",
+            "exact_text": "ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא"
           },
           {
             "maamar_id": "miketz-5680-01",
-            "citation_id": "cit-cue-miketz-5680-01-s04-249",
-            "exact_text": "ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא"
+            "citation_id": "cit-miketz-5680-01-14",
+            "exact_text": "והאבדתי חכמים מאדום ותבונה מהר עשו וחתו גבוריך תימן"
+          }
+        ]
+      },
+      {
+        "signature": "אדמני כלו אדרת",
+        "refs": {
+          "Bereshit Rabbah 63:8": 1,
+          "Genesis 25:25": 2
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayechi-5677-02",
+            "citation_id": "cit-cue-vayechi-5677-02-s02-219",
+            "exact_text": "תולדות ויצא הראשון אדמוני כלו כאדרת שער"
+          },
+          {
+            "maamar_id": "vayechi-5677-02",
+            "citation_id": "cit-vayechi-5677-02-03",
+            "exact_text": "ויצא הראשון אדמוני כלו כאדרת שער"
           }
         ]
       },
@@ -252,13 +935,13 @@
         "sample_citations": [
           {
             "maamar_id": "vaeschanan-5680-01",
-            "citation_id": "cit-iv-vaeschanan-5680-01-s02-01",
-            "exact_text": "אוהב כסף לא ישבע כסף"
+            "citation_id": "cit-vaeschanan-5680-01-08",
+            "exact_text": "אוהב כסף לא ישבע כסף וכו' א\"ר יצחק מי שהוא אוהב מצות אינו שבע מן המצות, כיצד אתה מוצא שני"
           },
           {
             "maamar_id": "vaeschanan-5680-01",
-            "citation_id": "cit-vaeschanan-5680-01-08",
-            "exact_text": "אוהב כסף לא ישבע כסף וכו' א\"ר יצחק מי שהוא אוהב מצות אינו שבע מן המצות, כיצד אתה מוצא שני"
+            "citation_id": "cit-iv-vaeschanan-5680-01-s02-01",
+            "exact_text": "אוהב כסף לא ישבע כסף"
           }
         ]
       },
@@ -320,6 +1003,25 @@
         ]
       },
       {
+        "signature": "אחד עשר וכבמ",
+        "refs": {
+          "Bereshit Rabbah 84:15": 1,
+          "Genesis 37:9": 2
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "miketz-5674-01",
+            "citation_id": "cit-miketz-5674-01-43",
+            "exact_text": "חלום השני והנה השמש והירח ואחד עשר כוכבים משתחוים לי"
+          },
+          {
+            "maamar_id": "vayechi-5673-03",
+            "citation_id": "cit-cue-vayechi-5673-03-s01-081",
+            "exact_text": "פרשה פ\"ד אמר ראובן וכו' אני הייתי סבור שנדחתי מכח אותו מעשה והוא מונה אותי עם אחי שנאמר"
+          }
+        ]
+      },
+      {
         "signature": "אחד שבטמ קמ",
         "refs": {
           "Bartenura on Torah, Genesis 47:28:1": 1,
@@ -339,25 +1041,6 @@
         ]
       },
       {
-        "signature": "אחו קטנ יגדל",
-        "refs": {
-          "Genesis 48:19": 4,
-          "Rashi on Genesis 48:19:3": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vayechi-5675-01",
-            "citation_id": "cit-mem-vayechi-5675-01-s08-01",
-            "exact_text": "ואחיו הקטן יגדל ממנו"
-          },
-          {
-            "maamar_id": "vayechi-5675-02",
-            "citation_id": "cit-vayechi-5675-02-07",
-            "exact_text": "ואולם אחיו הקטן יגדל ממנו שעתיד יהושע לצאת ממנו שינחיל את הארץ וילמד תורה לישראל"
-          }
-        ]
-      },
-      {
         "signature": "אחי אש ער",
         "refs": {
           "Genesis 27:11": 2,
@@ -366,13 +1049,13 @@
         "sample_citations": [
           {
             "maamar_id": "miketz-5672-01",
-            "citation_id": "cit-iv-miketz-5672-01-s03-01",
-            "exact_text": "עשו אחי איש שעיר"
+            "citation_id": "cit-miketz-5672-01-18",
+            "exact_text": "הן עשו אחי איש שעיר גבר שדין כמד\"א ושעירים ירקדו שם ואנכי איש חלק"
           },
           {
             "maamar_id": "miketz-5672-01",
-            "citation_id": "cit-miketz-5672-01-18",
-            "exact_text": "הן עשו אחי איש שעיר גבר שדין כמד\"א ושעירים ירקדו שם ואנכי איש חלק"
+            "citation_id": "cit-iv-miketz-5672-01-s03-01",
+            "exact_text": "עשו אחי איש שעיר"
           }
         ]
       },
@@ -575,13 +1258,13 @@
         "sample_citations": [
           {
             "maamar_id": "vaeschanan-5675-03",
-            "citation_id": "cit-vaeschanan-5675-03-08",
-            "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת"
+            "citation_id": "cit-vaeschanan-5675-03-18",
+            "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת, ואפי' חישב לעשות מצוה ונאנס ולא עשאה מעלה עליו הכתוב"
           },
           {
             "maamar_id": "vaeschanan-5675-03",
-            "citation_id": "cit-vaeschanan-5675-03-18",
-            "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת, ואפי' חישב לעשות מצוה ונאנס ולא עשאה מעלה עליו הכתוב"
+            "citation_id": "cit-vaeschanan-5675-03-08",
+            "exact_text": "כל העוסק בתורת חטאת כאלו הקריב חטאת"
           }
         ]
       },
@@ -684,7 +1367,7 @@
           {
             "maamar_id": "miketz-5672-01",
             "citation_id": "cit-mem-miketz-5672-01-s02-01",
-            "exact_text": "שהי' אומרים כתבו לכם על קרן השור שאין לכם חלק באלקי ישראל"
+            "exact_text": "אומרים כתבו לכם על קרן השור שאין לכם חלק באלקי ישראל"
           },
           {
             "maamar_id": "vayeshev-5674-01",
@@ -696,7 +1379,8 @@
       {
         "signature": "אנחנו אלממ אלממ",
         "refs": {
-          "Genesis 37:7": 8,
+          "Bereshit Rabbah 84:10": 1,
+          "Genesis 37:7": 7,
           "Tzror HaMor on Torah, Genesis 37:7:1": 1
         },
         "sample_citations": [
@@ -704,6 +1388,11 @@
             "maamar_id": "miketz-5677-01",
             "citation_id": "cit-mem-miketz-5677-01-s06-01",
             "exact_text": "אנחנו מאלמים אלומים"
+          },
+          {
+            "maamar_id": "vayechi-5675-02",
+            "citation_id": "cit-cue-vayechi-5675-02-s01-164",
+            "exact_text": "והנה אנחנו מאלמים אלומים עתידים אתם לעשות עגלים אלמים לפני עגליו של ירבעם"
           },
           {
             "maamar_id": "vayechi-5678-01",
@@ -827,6 +1516,25 @@
         ]
       },
       {
+        "signature": "אפמ רגו אש",
+        "refs": {
+          "Genesis 49:6": 1,
+          "Rashi on Genesis 49:6": 1
+        },
+        "sample_citations": [
+          {
+            "maamar_id": "vayechi-5672-05",
+            "citation_id": "cit-cue-vayechi-5672-05-s01-056",
+            "exact_text": "בסודם על מעשה זמרי, בקהלם על מעשה קרח, כי באפם הרגו איש זה שכם, וברצונם עקרו שור זה יוסף"
+          },
+          {
+            "maamar_id": "vayeshev-5672-03",
+            "citation_id": "cit-vayeshev-5672-01-s10-05",
+            "exact_text": "כי באפם הרגו איש וברצונם עקרו שור"
+          }
+        ]
+      },
+      {
         "signature": "אר נכנ ימ",
         "refs": {
           "Jerusalem Talmud Berakhot 1:1:21": 1,
@@ -911,32 +1619,13 @@
         "sample_citations": [
           {
             "maamar_id": "vaeschanan-5680-01",
-            "citation_id": "cit-vaeschanan-5680-01-27",
-            "exact_text": "וישב בארץ מדין וישב על הבאר"
+            "citation_id": "cit-vaeschanan-5680-01-26",
+            "exact_text": "אז יבדיל משה א\"ר איבו כיון שברח משה התחיל אומר שירה שנא' וישב בארץ מדין וישב על הבאר מה"
           },
           {
             "maamar_id": "vaeschanan-5680-01",
-            "citation_id": "cit-vaeschanan-5680-01-26",
-            "exact_text": "אז יבדיל משה א\"ר איבו כיון שברח משה התחיל אומר שירה שנא' וישב בארץ מדין וישב על הבאר מה"
-          }
-        ]
-      },
-      {
-        "signature": "ארצ דעה יהה",
-        "refs": {
-          "Isaiah 11:9": 1,
-          "Mishneh Torah, Repentance 9:2": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "vaeschanan-5670-02",
-            "citation_id": "cit-vaeschanan-5670-02-08",
-            "exact_text": "והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו"
-          },
-          {
-            "maamar_id": "vaeschanan-5670-02",
-            "citation_id": "cit-vaeschanan-5670-02-09",
-            "exact_text": "כי מלאה הארץ דעה את ה'"
+            "citation_id": "cit-vaeschanan-5680-01-27",
+            "exact_text": "וישב בארץ מדין וישב על הבאר"
           }
         ]
       },
@@ -977,73 +1666,20 @@
             "exact_text": "לכולם נתן לאיש חליפות שמלות ולבנימין נתן חמש חליפות שמלות אפשר דבר שנצטער בו אותו צדיק"
           }
         ]
-      },
-      {
-        "signature": "אש חנהו אש",
-        "refs": {
-          "Numbers 1:52": 1,
-          "Siddur Ashkenaz, Shabbat, Shabbat Evening, Zemirot for Shabbat Evening, Kol Mekadesh": 1
-        },
-        "sample_citations": [
-          {
-            "maamar_id": "miketz-5680-01",
-            "citation_id": "cit-miketz-5680-01-34",
-            "exact_text": "אלא איש על מחנהו ואיש על דגלו"
-          },
-          {
-            "maamar_id": "vayechi-5679-02",
-            "citation_id": "cit-vayechi-5679-02-10",
-            "exact_text": "שכרו הרבה מאד עפ\"י פעלו איש על מחנהו ואיש על דגלו"
-          }
-        ]
       }
     ],
     "coarse_zohar_ref_count": 0,
     "coarse_zohar_refs": [],
-    "excerpt_high_idf_miss_count": 384,
+    "excerpt_high_idf_miss_count": 40,
     "excerpt_high_idf_misses": [
-      {
-        "maamar_id": "chanukah-5671-03",
-        "citation_id": "cit-chanukah-5671-01-s06-02",
-        "sefaria_ref": "Shabbat 130a",
-        "missing_high_idf_words": [
-          "משתה"
-        ]
-      },
       {
         "maamar_id": "chanukah-5671-06",
         "citation_id": "cit-chanukah-5671-01-s10-03",
         "sefaria_ref": "Ramban on Numbers 8:2:1",
         "missing_high_idf_words": [
-          "ולפי",
-          "הדברים",
-          "האלה",
           "המדרש",
-          "ריש"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-02",
-        "citation_id": "cit-chanukah-5672-02-s02-02",
-        "sefaria_ref": "Menachot 85b",
-        "missing_high_idf_words": [
-          "להם"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-02",
-        "citation_id": "cit-chanukah-5672-02-s02-09",
-        "sefaria_ref": "Ramban on Leviticus 16:8:1",
-        "missing_high_idf_words": [
-          "שאינו"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-03",
-        "citation_id": "cit-cue-chanukah-5672-03-s02-006",
-        "sefaria_ref": "Beit Yosef, Orach Chayim 670:1:1",
-        "missing_high_idf_words": [
-          "חנוכה"
+          "כולי",
+          "שבבית"
         ]
       },
       {
@@ -1052,233 +1688,250 @@
         "sefaria_ref": "Ramban on Genesis 49:10:1",
         "missing_high_idf_words": [
           "שהחשמונאים",
-          "עברו",
-          "צוואת",
           "הזקן",
-          "עונש"
+          "עונש",
+          "שנכרת"
         ]
       },
       {
-        "maamar_id": "chanukah-5672-03",
-        "citation_id": "cit-chanukah-5672-03-s03-04",
-        "sefaria_ref": "Halakhot Gedolot 9:2",
+        "maamar_id": "chanukah-5674-04",
+        "citation_id": "cit-chanukah-5674-04-s02-06",
+        "sefaria_ref": "Shabbat 22a:4",
         "missing_high_idf_words": [
-          "מלכות"
+          "אבוהון",
+          "דכלהו"
         ]
       },
       {
-        "maamar_id": "chanukah-5672-03",
-        "citation_id": "cit-chanukah-5672-03-s04-01",
-        "sefaria_ref": "Midrash Tanchuma, Tazria 8:1",
+        "maamar_id": "chanukah-5674-09",
+        "citation_id": "cit-chanukah-5674-08-s07-08",
+        "sefaria_ref": "Pesikta Rabbati 3:1",
         "missing_high_idf_words": [
-          "שמלאך"
+          "מצות"
         ]
       },
       {
-        "maamar_id": "chanukah-5672-03",
-        "citation_id": "cit-chanukah-5672-03-s04-02",
-        "sefaria_ref": "Zevachim 102a",
-        "missing_high_idf_words": [
-          "והנה",
-          "משה",
-          "שהיה"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-04",
-        "citation_id": "cit-chanukah-5672-04-s02-04",
-        "sefaria_ref": "Shabbat 23a",
-        "missing_high_idf_words": [
-          "ולא"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-04",
-        "citation_id": "cit-chanukah-5672-04-s02-10",
-        "sefaria_ref": "Ritva on Sukkah 45b:7",
-        "missing_high_idf_words": [
-          "מדמברכין",
-          "ובסוכה",
-          "עלה"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-04",
-        "citation_id": "cit-chanukah-5672-04-s05-01",
-        "sefaria_ref": "Jerusalem Talmud Pesachim 4:1",
-        "missing_high_idf_words": [
-          "מותרין",
-          "בעשיית",
-          "שאדם",
-          "קרבן",
-          "בעשיית"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-04",
-        "citation_id": "cit-cue-chanukah-5672-04-s05-008",
-        "sefaria_ref": "Pesikta Rabbati 2:1",
-        "missing_high_idf_words": [
-          "יום"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-05",
-        "citation_id": "cit-chanukah-5672-05-s02-05",
-        "sefaria_ref": "Ramban on Leviticus 16:8:1",
-        "missing_high_idf_words": [
-          "רוח",
-          "שלהם",
-          "שאינו"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-06",
-        "citation_id": "cit-chanukah-5672-06-s02-05",
-        "sefaria_ref": "Zohar, Lech Lecha 24:260-25:266",
-        "missing_high_idf_words": [
-          "הקדוש",
-          "אשת",
-          "לאלישע",
-          "לסטר",
-          "ימינא"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-07",
-        "citation_id": "cit-chanukah-5672-06-s04-01",
-        "sefaria_ref": "Sefer Yetzirah 5:2",
-        "missing_high_idf_words": [
-          "וצרפן",
-          "בהם"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-07",
-        "citation_id": "cit-chanukah-5672-06-s05-02",
-        "sefaria_ref": "Pirkei Avot 2:9",
-        "missing_high_idf_words": [
-          "וכולי"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-07",
-        "citation_id": "cit-chanukah-5672-06-s06-01",
-        "sefaria_ref": "Ramban on Leviticus 16:8:1",
-        "missing_high_idf_words": [
-          "בגדי"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5672-07",
-        "citation_id": "cit-chanukah-5672-06-s08-05",
-        "sefaria_ref": "Sefer Mitzvot Gadol, Positive Commandments 83:1",
-        "missing_high_idf_words": [
-          "לשוב",
-          "בתשובה"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-02",
-        "citation_id": "cit-chanukah-5673-02-s02-03",
-        "sefaria_ref": "Ramban on Numbers 31:6:1",
-        "missing_high_idf_words": [
-          "במדין"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-04",
-        "citation_id": "cit-chanukah-5673-04-s02-04",
-        "sefaria_ref": "Rabbeinu Bahya, Bamidbar 21:17:1",
-        "missing_high_idf_words": [
-          "שהבאר"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-04",
-        "citation_id": "cit-chanukah-5673-04-s03-04",
-        "sefaria_ref": "Zohar, Beshalach 1:25-26",
-        "missing_high_idf_words": [
-          "דרוחי"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-06",
-        "citation_id": "cit-chanukah-5673-05-s03-03",
-        "sefaria_ref": "Nazir 23b",
-        "missing_high_idf_words": [
-          "מעבירה"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-07",
-        "citation_id": "cit-chanukah-5673-06-s02-09",
-        "sefaria_ref": "Bamidbar Rabbah 12:8",
-        "missing_high_idf_words": [
-          "במיכאל",
-          "וגבריאל",
-          "מים"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-08",
-        "citation_id": "cit-chanukah-5673-06-s04-05",
-        "sefaria_ref": "Midrash Tanchuma, Ha'azinu 8",
-        "missing_high_idf_words": [
-          "שהמזלות",
-          "עניני",
-          "האדם",
-          "ונמצא",
-          "וכולי"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-08",
-        "citation_id": "cit-chanukah-5673-06-s05-01",
-        "sefaria_ref": "Sefer Yetzirah 5:2",
-        "missing_high_idf_words": [
-          "וצרפן",
-          "בהם"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-08",
-        "citation_id": "cit-chanukah-5673-06-s05-02",
-        "sefaria_ref": "Zohar, Introduction",
-        "missing_high_idf_words": [
-          "דהנה",
-          "בזוהר"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5673-11",
-        "citation_id": "cit-chanukah-5673-08-s03-05",
-        "sefaria_ref": "Bamidbar Rabbah 15:5",
-        "missing_high_idf_words": [
-          "בנרות"
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5674-02",
-        "citation_id": "cit-vag-chanukah-5674-02-02-018",
+        "maamar_id": "chanukah-5677-01",
+        "citation_id": "cit-vag-chanukah-5677-01-02-028",
         "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
         "missing_high_idf_words": [
-          "צורך"
+          "דחוי"
         ]
       },
       {
-        "maamar_id": "chanukah-5674-02",
-        "citation_id": "cit-chanukah-5674-02-s02-09",
-        "sefaria_ref": "Bamidbar Rabbah 7:8",
+        "maamar_id": "chanukah-5679-08",
+        "citation_id": "cit-chanukah-5679-08-s04-04",
+        "sefaria_ref": "Shir HaShirim Rabbah 5:2:2",
         "missing_high_idf_words": [
-          "מקום",
-          "שאין",
-          "נכנסים",
-          "לשם"
+          "יונתי"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5681-03",
+        "citation_id": "cit-chanukah-5681-03-s02-03",
+        "sefaria_ref": "Ramban on Leviticus 16:8:1",
+        "missing_high_idf_words": [
+          "בשכלם"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5681-08",
+        "citation_id": "cit-chanukah-5681-08-s03-01",
+        "sefaria_ref": "Ramban on Genesis 49:10:1",
+        "missing_high_idf_words": [
+          "החשמונאים"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5683-06",
+        "citation_id": "cit-chanukah-5683-06-s03-06",
+        "sefaria_ref": "Vayikra Rabbah 13:5",
+        "missing_high_idf_words": [
+          "שקולה"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5684-01",
+        "citation_id": "cit-chanukah-5684-01-s03-04",
+        "sefaria_ref": "Pesikta Rabbati 2:1",
+        "missing_high_idf_words": [
+          "ואומר"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5671-02",
+        "citation_id": "cit-miketz-5671-02-01",
+        "sefaria_ref": "Bereshit Rabbah 90:3",
+        "missing_high_idf_words": [
+          "כולי"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5672-01",
+        "citation_id": "cit-mem-miketz-5672-01-s04-02",
+        "sefaria_ref": "Vayikra Rabbah 13:5",
+        "missing_high_idf_words": [
+          "לכם"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5673-01",
+        "citation_id": "cit-mem-miketz-5673-01-s06-01",
+        "sefaria_ref": "Bereshit Rabbah 89:6",
+        "missing_high_idf_words": [
+          "ואין",
+          "ואין"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5677-01",
+        "citation_id": "cit-cue-miketz-5677-01-s06-178",
+        "sefaria_ref": "Ramban on Genesis 42:9",
+        "missing_high_idf_words": [
+          "ובנימין"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5677-01",
+        "citation_id": "cit-cue-miketz-5677-01-s08-183",
+        "sefaria_ref": "Bereshit Rabbah 100:9",
+        "missing_high_idf_words": [
+          "לאחיו"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5677-05",
+        "citation_id": "cit-cue-miketz-5677-05-s01-202",
+        "sefaria_ref": "Ramban on Numbers 8:2:1",
+        "missing_high_idf_words": [
+          "חנוכה"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5680-01",
+        "citation_id": "cit-cue-miketz-5680-01-s04-249",
+        "sefaria_ref": "Bereshit Rabbah 89:6",
+        "missing_high_idf_words": [
+          "גדולה"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5680-03",
+        "citation_id": "cit-cue-miketz-5680-03-s01-266",
+        "sefaria_ref": "Ramban on Genesis 49:10:1",
+        "missing_high_idf_words": [
+          "שהחשמונאים"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5680-03",
+        "citation_id": "cit-cue-miketz-5680-03-s02-270",
+        "sefaria_ref": "Ramban on Genesis 49:10:1",
+        "missing_high_idf_words": [
+          "וזה"
+        ]
+      },
+      {
+        "maamar_id": "miketz-5681-03",
+        "citation_id": "cit-miketz-5681-03-03",
+        "sefaria_ref": "Ramban on Genesis 42:9:1",
+        "missing_high_idf_words": [
+          "לקיים"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5673-04",
+        "citation_id": "cit-cue-vayechi-5673-04-s03-099",
+        "sefaria_ref": "Zevachim 118b",
+        "missing_high_idf_words": [
+          "שלה"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5674-03",
+        "citation_id": "cit-vayechi-5674-03-05",
+        "sefaria_ref": "Vayikra Rabbah 35:1",
+        "missing_high_idf_words": [
+          "בחקותי"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5674-05",
+        "citation_id": "cit-cue-vayechi-5674-05-s01-125",
+        "sefaria_ref": "Bereshit Rabbah 98:2",
+        "missing_high_idf_words": [
+          "סימון",
+          "מפלת",
+          "גוג",
+          "הראה",
+          "להם"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5676-02",
+        "citation_id": "cit-vayechi-5676-02-18",
+        "sefaria_ref": "Bereshit Rabbah 98:3",
+        "missing_high_idf_words": [
+          "שמיעקב",
+          "זכו"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5676-03",
+        "citation_id": "cit-cue-vayechi-5676-03-s01-194",
+        "sefaria_ref": "Bereshit Rabbah 98:2",
+        "missing_high_idf_words": [
+          "סימון",
+          "מפלת",
+          "גוג",
+          "הראה",
+          "להם"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5677-02",
+        "citation_id": "cit-cue-vayechi-5677-02-s02-219",
+        "sefaria_ref": "Bereshit Rabbah 63:8",
+        "missing_high_idf_words": [
+          "כלו",
+          "כאדרת"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5679-01",
+        "citation_id": "cit-vayechi-5679-01-11",
+        "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 10:1",
+        "missing_high_idf_words": [
+          "כבר"
+        ]
+      },
+      {
+        "maamar_id": "vayechi-5683-01",
+        "citation_id": "cit-cue-vayechi-5683-01-s05-294",
+        "sefaria_ref": "Bereshit Rabbah 100",
+        "missing_high_idf_words": [
+          "אחד"
+        ]
+      },
+      {
+        "maamar_id": "vayeshev-5672-01",
+        "citation_id": "cit-vayeshev-5672-01-s08-10",
+        "sefaria_ref": "Ramban on Numbers 8:2:1",
+        "missing_high_idf_words": [
+          "שרומז"
+        ]
+      },
+      {
+        "maamar_id": "vayeshev-5673-01",
+        "citation_id": "cit-vayeshev-5673-01-s02-02",
+        "sefaria_ref": "Bereshit Rabbah 84:7",
+        "missing_high_idf_words": [
+          "עיניהם",
+          "מזלזלים"
         ]
       }
     ],
-    "girsa_variant_rare_rival_count": 1,
+    "girsa_variant_rare_rival_count": 3,
     "girsa_variant_rare_rivals": [
       {
         "maamar_id": "chanukah-5672-02",
@@ -1286,16 +1939,46 @@
         "current_ref": "Leviticus 11:43",
         "missing_rare_word": "ונטמאתם",
         "rival_refs": [
-          "Mashmia Yeshuah, The Fifth Herald (Ezekiel) 2:8",
-          "Abarbanel on Ezekiel 20:38:3",
           "Ezekiel 20:43"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5674-04",
+        "citation_id": "cit-chanukah-5674-04-s02-01",
+        "current_ref": "Shabbat 22a:6",
+        "missing_rare_word": "אמריתה",
+        "rival_refs": [
+          "Shabbat 22a:3"
+        ]
+      },
+      {
+        "maamar_id": "chanukah-5679-05",
+        "citation_id": "cit-chanukah-5679-05-s03-12",
+        "current_ref": "Nehemiah 13:15",
+        "missing_rare_word": "ההם",
+        "rival_refs": [
+          "Esther Rabbah 1:10"
         ]
       }
     ]
   },
   "nikud": {
-    "minority_bigram_outlier_count": 108,
+    "minority_bigram_outlier_count": 112,
     "minority_bigram_outliers": [
+      {
+        "maamar_id": "chanukah-5674-05",
+        "seg_index": 3,
+        "tok_idx": 85,
+        "direction": "prev",
+        "neighbor_cons": "של",
+        "raw_tok": "ישראל",
+        "minority_pointed": "יִשׂרָאֵל",
+        "dominant_pointed": "יִשְׂרָאֵל",
+        "dominant_share": 0.991,
+        "dominant_maamarim": 65,
+        "context_he": "טובה של ישראל גבר על",
+        "dicta_morph_options": []
+      },
       {
         "maamar_id": "vayechi-5673-01",
         "seg_index": 8,
@@ -1308,41 +1991,7 @@
         "dominant_share": 0.973,
         "dominant_maamarim": 51,
         "context_he": "האמור יתבארו דברי המדרש הקבצו",
-        "dicta_morph_options": [
-          {
-            "pointed": "דִּבְרֵי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דֶּבֶר"
-            }
-          },
-          {
-            "pointed": "דְּבָרַי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרָי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרִי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "3",
-              "lex": "רִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5673-04",
@@ -1356,41 +2005,7 @@
         "dominant_share": 0.973,
         "dominant_maamarim": 51,
         "context_he": "יובן כל דברי המדרש שם",
-        "dicta_morph_options": [
-          {
-            "pointed": "דִּבְרֵי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דֶּבֶר"
-            }
-          },
-          {
-            "pointed": "דְּבָרַי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרָי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרִי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "3",
-              "lex": "רִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5673-01",
@@ -1404,56 +2019,7 @@
         "dominant_share": 0.982,
         "dominant_maamarim": 48,
         "context_he": "חסדים, ומ\"מ אמרו ז\"ל ג'",
-        "dicta_morph_options": [
-          {
-            "pointed": "אָמְרוּ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אֲמָרוֹ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אִמְרוּ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אׇמְרוֹ",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אֹמֶר"
-            }
-          },
-          {
-            "pointed": "אֲמַרוּ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אֱמַרוּ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5672-06",
@@ -1467,57 +2033,7 @@
         "dominant_share": 0.985,
         "dominant_maamarim": 46,
         "context_he": "ענינים, ולא הי' ברכה פרטית",
-        "dicta_morph_options": [
-          {
-            "pointed": "הֱיֵ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "הָיָ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "הָיֹ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "הְיֵ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היה"
-            }
-          },
-          {
-            "pointed": "הַיָּ'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יָהּ"
-            }
-          },
-          {
-            "pointed": "הֲיָ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5672-01",
@@ -1531,42 +2047,7 @@
         "dominant_share": 0.97,
         "dominant_maamarim": 45,
         "context_he": "של עולם, ולא הי' חסר",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וְלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "וָלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וָלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5672-05",
@@ -1580,42 +2061,21 @@
         "dominant_share": 0.97,
         "dominant_maamarim": 45,
         "context_he": "מקניהם וכו' ולא הי' להם",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וְלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "וָלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וָלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "chanukah-5674-05",
+        "seg_index": 2,
+        "tok_idx": 4,
+        "direction": "prev",
+        "neighbor_cons": "על",
+        "raw_tok": "ישראל",
+        "minority_pointed": "יִשׂרָאֵל",
+        "dominant_pointed": "יִשְׂרָאֵל",
+        "dominant_share": 0.984,
+        "dominant_maamarim": 43,
+        "context_he": "גזרו על ישראל גזירות רעות,",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5673-03",
@@ -1629,89 +2089,7 @@
         "dominant_share": 0.982,
         "dominant_maamarim": 41,
         "context_he": "דהנה שבת הוא דעת כדכתיב",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "miketz-5674-02",
-        "seg_index": 1,
-        "tok_idx": 145,
-        "direction": "prev",
-        "neighbor_cons": "כן",
-        "raw_tok": "נמי",
-        "minority_pointed": "נַמֵּי",
-        "dominant_pointed": "נָמֵי",
-        "dominant_share": 0.981,
-        "dominant_maamarim": 38,
-        "context_he": "להתועלת, כן נמי אם הי'",
-        "dicta_morph_options": [
-          {
-            "pointed": "נַמֵּי",
-            "morph": {
-              "lex": "נַמֵּי"
-            }
-          },
-          {
-            "pointed": "נָמֵי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "נָמֵי"
-            }
-          },
-          {
-            "pointed": "נָמִי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "נום"
-            }
-          },
-          {
-            "pointed": "נָמַי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "נָם"
-            }
-          },
-          {
-            "pointed": "נָמָי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "נָם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5674-04",
@@ -1725,20 +2103,7 @@
         "dominant_share": 0.955,
         "dominant_maamarim": 37,
         "context_he": "שבעה, ע\"כ לא מהני בי'",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5680-07",
@@ -1752,20 +2117,7 @@
         "dominant_share": 0.955,
         "dominant_maamarim": 37,
         "context_he": "עלייהו ע\"כ לא כתיב יו\"ט,",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5671-01",
@@ -1779,36 +2131,7 @@
         "dominant_share": 0.955,
         "dominant_maamarim": 37,
         "context_he": "שכם, כמו כן הוא גורם",
-        "dicta_morph_options": [
-          {
-            "pointed": "כֵן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֵּן"
-            }
-          },
-          {
-            "pointed": "כֵּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          },
-          {
-            "pointed": "כַּן",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "כְּעַן"
-            }
-          },
-          {
-            "pointed": "כֶּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5675-02",
@@ -1822,28 +2145,7 @@
         "dominant_share": 0.955,
         "dominant_maamarim": 37,
         "context_he": "האדם בנפשו כן הוא רק",
-        "dicta_morph_options": [
-          {
-            "pointed": "כֵּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          },
-          {
-            "pointed": "כַּן",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "כְּעַן"
-            }
-          },
-          {
-            "pointed": "כֶּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5673-03",
@@ -1857,36 +2159,21 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 33,
         "context_he": "חכמה, וכן הוא בענין דעת",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "הֱוֵא"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "chanukah-5674-05",
+        "seg_index": 3,
+        "tok_idx": 51,
+        "direction": "prev",
+        "neighbor_cons": "את",
+        "raw_tok": "ישראל",
+        "minority_pointed": "יִשׂרָאֵל",
+        "dominant_pointed": "יִשְׂרָאֵל",
+        "dominant_share": 0.976,
+        "dominant_maamarim": 32,
+        "context_he": "מקנאים את ישראל זכו ישראל",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5676-01",
@@ -1900,36 +2187,7 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 31,
         "context_he": "ההורים בתולדות הוא רק במדות",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "הֱוֵא"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5677-01",
@@ -1943,20 +2201,7 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 31,
         "context_he": "בראשית, וע\"כ לא כתיב בו",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5672-01",
@@ -1970,20 +2215,7 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 31,
         "context_he": "קימעה כל מה שהיא הולכת",
-        "dicta_morph_options": [
-          {
-            "pointed": "מַה",
-            "morph": {
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "מֶה",
-            "morph": {
-              "lex": "מָה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5677-01",
@@ -1997,33 +2229,7 @@
         "dominant_share": 0.943,
         "dominant_maamarim": 31,
         "context_he": "לומר עפ\"י דברי הרמב\"ן בפסוק",
-        "dicta_morph_options": [
-          {
-            "pointed": "דִּבְרֵי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרַי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דֶּבֶר"
-            }
-          },
-          {
-            "pointed": "דְּבָרִי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "3",
-              "lex": "רִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5674-09",
@@ -2037,14 +2243,7 @@
         "dominant_share": 0.972,
         "dominant_maamarim": 30,
         "context_he": "הוראת שעה, כי אין הנביא",
-        "dicta_morph_options": [
-          {
-            "pointed": "כִּי",
-            "morph": {
-              "lex": "כִּי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5678-01",
@@ -2058,56 +2257,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 30,
         "context_he": "וכשגברו מלכות בית תשמונאי ונצחום",
-        "dicta_morph_options": [
-          {
-            "pointed": "בֵּית",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בַּיִת",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בָּיִת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בִּית",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "בִּית"
-            }
-          },
-          {
-            "pointed": "בְּיָת",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "יָת"
-            }
-          },
-          {
-            "pointed": "בַּיָּת",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "2",
-              "lex": "יָת"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5678-01",
@@ -2121,56 +2271,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 30,
         "context_he": "היא מלכות בית אפרים, הרי",
-        "dicta_morph_options": [
-          {
-            "pointed": "בֵּית",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בַּיִת",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בָּיִת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "בַּיִת"
-            }
-          },
-          {
-            "pointed": "בִּית",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "בִּית"
-            }
-          },
-          {
-            "pointed": "בְּיָת",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "יָת"
-            }
-          },
-          {
-            "pointed": "בַּיָּת",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "2",
-              "lex": "יָת"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5676-02",
@@ -2184,40 +2285,7 @@
         "dominant_share": 0.949,
         "dominant_maamarim": 30,
         "context_he": "שהרי יצאו כל איש מלפניו,",
-        "dicta_morph_options": [
-          {
-            "pointed": "כׇּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כֹּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כַּל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "כָּל"
-            }
-          },
-          {
-            "pointed": "כָּל",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לְ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5676-02",
@@ -2231,40 +2299,7 @@
         "dominant_share": 0.949,
         "dominant_maamarim": 30,
         "context_he": "הקריאה הוציאו כל איש מעלי,",
-        "dicta_morph_options": [
-          {
-            "pointed": "כׇּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כֹּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כַּל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "כָּל"
-            }
-          },
-          {
-            "pointed": "כָּל",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לְ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5674-09",
@@ -2278,46 +2313,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 29,
         "context_he": "שעה, כי אין הנביא רואה",
-        "dicta_morph_options": [
-          {
-            "pointed": "אֵין",
-            "morph": {
-              "lex": "אֵין"
-            }
-          },
-          {
-            "pointed": "אִין",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אִין"
-            }
-          },
-          {
-            "pointed": "אַיִן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אַיִן"
-            }
-          },
-          {
-            "pointed": "אָיִן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אַיִן"
-            }
-          },
-          {
-            "pointed": "אִיִּן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5670-03",
@@ -2331,46 +2327,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 29,
         "context_he": "השתוקקות, כי אין חוזק כחסידות",
-        "dicta_morph_options": [
-          {
-            "pointed": "אֵין",
-            "morph": {
-              "lex": "אֵין"
-            }
-          },
-          {
-            "pointed": "אִין",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אִין"
-            }
-          },
-          {
-            "pointed": "אַיִן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אַיִן"
-            }
-          },
-          {
-            "pointed": "אָיִן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אַיִן"
-            }
-          },
-          {
-            "pointed": "אִיִּן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5673-02",
@@ -2384,20 +2341,7 @@
         "dominant_share": 0.97,
         "dominant_maamarim": 29,
         "context_he": "הש\"י כי לא עביד רחמנא",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5676-03",
@@ -2411,42 +2355,7 @@
         "dominant_share": 0.974,
         "dominant_maamarim": 29,
         "context_he": "לידע ממנו למה לא קרא",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָמָּה",
-            "morph": {
-              "lex": "לָמָּה"
-            }
-          },
-          {
-            "pointed": "לְמַה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "לָמָה",
-            "morph": {
-              "lex": "לָמָּה"
-            }
-          },
-          {
-            "pointed": "לָמֶה",
-            "morph": {
-              "lex": "לָמָה"
-            }
-          },
-          {
-            "pointed": "לְמֶה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "מָה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5674-01",
@@ -2460,20 +2369,7 @@
         "dominant_share": 0.964,
         "dominant_maamarim": 26,
         "context_he": "האמור יובן מה הי' לו",
-        "dicta_morph_options": [
-          {
-            "pointed": "מֶה",
-            "morph": {
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "מָה",
-            "morph": {
-              "lex": "מָה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5684-02",
@@ -2487,49 +2383,7 @@
         "dominant_share": 0.966,
         "dominant_maamarim": 25,
         "context_he": "לגופו הקדוש שלא יהי' טומאה",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֶׁלֹּא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "שֶׁלָּא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "שַׁלָּא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁלל"
-            }
-          },
-          {
-            "pointed": "שָׁלָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁול"
-            }
-          },
-          {
-            "pointed": "שְׁלָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁלי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5678-04",
@@ -2543,40 +2397,35 @@
         "dominant_share": 0.971,
         "dominant_maamarim": 24,
         "context_he": "תכלת היא מורה על יראת",
-        "dicta_morph_options": [
-          {
-            "pointed": "מוֹרָה",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "מוֹרָה"
-            }
-          },
-          {
-            "pointed": "מוֹרֶה",
-            "morph": {
-              "pos": "ADJ,NOUN,VERB",
-              "morph": "ADJ,NOUN,VERB",
-              "lex": "מוֹרֶה"
-            }
-          },
-          {
-            "pointed": "מוֹרֵה",
-            "morph": {
-              "pos": "VERB,ADJ,NOUN",
-              "morph": "VERB,ADJ,NOUN",
-              "lex": "מוֹרֶה"
-            }
-          },
-          {
-            "pointed": "מוֹרָהּ",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "מֹר"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "vaeschanan-5676-02",
+        "seg_index": 4,
+        "tok_idx": 17,
+        "direction": "prev",
+        "neighbor_cons": "מה",
+        "raw_tok": "שלא",
+        "minority_pointed": "שֶׁלֹא",
+        "dominant_pointed": "שֶׁלֹּא",
+        "dominant_share": 0.92,
+        "dominant_maamarim": 22,
+        "context_he": "ואפי' מה שלא נאמר בפירוש,",
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "vaeschanan-5676-02",
+        "seg_index": 4,
+        "tok_idx": 91,
+        "direction": "prev",
+        "neighbor_cons": "מה",
+        "raw_tok": "שלא",
+        "minority_pointed": "שֶׁלֹא",
+        "dominant_pointed": "שֶׁלֹּא",
+        "dominant_share": 0.92,
+        "dominant_maamarim": 22,
+        "context_he": "אף מה שלא נאמר להם",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5672-01",
@@ -2590,42 +2439,21 @@
         "dominant_share": 0.96,
         "dominant_maamarim": 21,
         "context_he": "וכו' עד ולא עוד אלא",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וְלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "וָלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וָלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "vayechi-5678-01",
+        "seg_index": 3,
+        "tok_idx": 202,
+        "direction": "prev",
+        "neighbor_cons": "של",
+        "raw_tok": "עשו",
+        "minority_pointed": "עִשָׂו",
+        "dominant_pointed": "עֵשָׂו",
+        "dominant_share": 0.979,
+        "dominant_maamarim": 20,
+        "context_he": "מהותו של עשו הרשע שהי'",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5673-03",
@@ -2639,36 +2467,7 @@
         "dominant_share": 0.96,
         "dominant_maamarim": 19,
         "context_he": "השי\"ת זה הוא בחי' דעת",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5680-02",
@@ -2682,40 +2481,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 19,
         "context_he": "זו היתה פועל דמיוני על",
-        "dicta_morph_options": [
-          {
-            "pointed": "פּוֹעֵל",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "פּוֹעֵל"
-            }
-          },
-          {
-            "pointed": "פּוֹעַל",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "פֹּעַל"
-            }
-          },
-          {
-            "pointed": "פּוּעַל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "פֻּעַל"
-            }
-          },
-          {
-            "pointed": "פּוֹעָל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פעל"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5681-03",
@@ -2729,44 +2495,7 @@
         "dominant_share": 0.958,
         "dominant_maamarim": 19,
         "context_he": "ויזכור יוסף את החלומות אשר",
-        "dicta_morph_options": [
-          {
-            "pointed": "אֵת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אֵת"
-            }
-          },
-          {
-            "pointed": "אֶת",
-            "morph": {
-              "lex": "אֶת"
-            }
-          },
-          {
-            "pointed": "אַתְּ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אַן"
-            }
-          },
-          {
-            "pointed": "אָתְּ",
-            "morph": {
-              "lex": "אַתְּ"
-            }
-          },
-          {
-            "pointed": "אֹת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "אוֹת"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5677-01",
@@ -2780,35 +2509,7 @@
         "dominant_share": 0.955,
         "dominant_maamarim": 19,
         "context_he": "אלקית המתפלש בלב ישראל הגדול",
-        "dicta_morph_options": [
-          {
-            "pointed": "בְּלֵב",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "לֵב"
-            }
-          },
-          {
-            "pointed": "בְּלֶב",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "לֵב"
-            }
-          },
-          {
-            "pointed": "בַּלֵּב",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "2",
-              "lex": "לֵב"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5677-01",
@@ -2822,40 +2523,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 19,
         "context_he": "וכל אלה פועל דמיוני לענין",
-        "dicta_morph_options": [
-          {
-            "pointed": "פּוֹעֵל",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "פּוֹעֵל"
-            }
-          },
-          {
-            "pointed": "פּוֹעַל",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "פֹּעַל"
-            }
-          },
-          {
-            "pointed": "פּוּעַל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "פֻּעַל"
-            }
-          },
-          {
-            "pointed": "פּוֹעָל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פעל"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5684-03",
@@ -2869,48 +2537,21 @@
         "dominant_share": 0.947,
         "dominant_maamarim": 18,
         "context_he": "וכבר דברנו בזה אבל אין",
-        "dicta_morph_options": [
-          {
-            "pointed": "בְּזֶה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "זֶה"
-            }
-          },
-          {
-            "pointed": "בָּזֶה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "זֶה"
-            }
-          },
-          {
-            "pointed": "בָּזָה",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "בזי"
-            }
-          },
-          {
-            "pointed": "בַּזֶּה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "2",
-              "lex": "זֶה"
-            }
-          },
-          {
-            "pointed": "בִּזָּה",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "בזי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "vayechi-5683-01",
+        "seg_index": 2,
+        "tok_idx": 160,
+        "direction": "prev",
+        "neighbor_cons": "אך",
+        "raw_tok": "באשר",
+        "minority_pointed": "בְּאֲשֶׁר",
+        "dominant_pointed": "בַּאֲשֶׁר",
+        "dominant_share": 0.947,
+        "dominant_maamarim": 17,
+        "context_he": "מזה, אך באשר כל איש",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5674-01",
@@ -2924,40 +2565,7 @@
         "dominant_share": 0.957,
         "dominant_maamarim": 17,
         "context_he": "אנכי ולא יהי' לך, ועוד",
-        "dicta_morph_options": [
-          {
-            "pointed": "יִהְיֶ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "יְהַיֶּ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "יִהְיָ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          },
-          {
-            "pointed": "יְהַיָּ'",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "היי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5676-03",
@@ -2971,17 +2579,7 @@
         "dominant_share": 0.941,
         "dominant_maamarim": 16,
         "context_he": "הגדול זצללה\"ה מקאצק מהיכן לקח",
-        "dicta_morph_options": [
-          {
-            "pointed": "מִקֶּאצְק",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "קֶּאצְק"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5672-05",
@@ -2995,42 +2593,7 @@
         "dominant_share": 0.957,
         "dominant_maamarim": 16,
         "context_he": "מכפי המדה ולא יהי' כענין",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וְלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "וָלֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "וָלָא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5673-01",
@@ -3044,41 +2607,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 16,
         "context_he": "לפרש עפ\"י דברי הזוה\"ק (ד:)",
-        "dicta_morph_options": [
-          {
-            "pointed": "דִּבְרֵי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דֶּבֶר"
-            }
-          },
-          {
-            "pointed": "דְּבָרַי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרָי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דָּבָר"
-            }
-          },
-          {
-            "pointed": "דְּבָרִי",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "3",
-              "lex": "רִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5675-01",
@@ -3092,56 +2621,7 @@
         "dominant_share": 0.969,
         "dominant_maamarim": 16,
         "context_he": "נזדמן לזה פגם ברית הלשון",
-        "dicta_morph_options": [
-          {
-            "pointed": "פְּגָם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "פְּגָם"
-            }
-          },
-          {
-            "pointed": "פְּגַם",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "פְּגָם"
-            }
-          },
-          {
-            "pointed": "פָּגַם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פגם"
-            }
-          },
-          {
-            "pointed": "פִּגֵּם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פגם"
-            }
-          },
-          {
-            "pointed": "פַּגֵּם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פגם"
-            }
-          },
-          {
-            "pointed": "פָּגֵם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "פָּגֵם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5672-05",
@@ -3155,56 +2635,7 @@
         "dominant_share": 0.944,
         "dominant_maamarim": 16,
         "context_he": "הוא וידוי ולמה לא ירחם",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְלָמָּה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָמָּה"
-            }
-          },
-          {
-            "pointed": "וְלָמָה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָמָּה"
-            }
-          },
-          {
-            "pointed": "וּלְמַה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "2",
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "וְלַמַּה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "3",
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "וֶלְמָה",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "וֶלְמָה"
-            }
-          },
-          {
-            "pointed": "וּלְמֶה",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "2",
-              "lex": "מָה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5677-08",
@@ -3218,58 +2649,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 15,
         "context_he": "עליהם מן השמים רוח עוז",
-        "dicta_morph_options": [
-          {
-            "pointed": "הַשָּׁמַיִם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "שָׁמַיִם"
-            }
-          },
-          {
-            "pointed": "הַשָּׁמָיִם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "שָׁמַיִם"
-            }
-          },
-          {
-            "pointed": "הִשְׁמִים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הַשְׁמֵים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הַשְׁמִים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הֲשִׁמִּים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5680-07",
@@ -3283,43 +2663,7 @@
         "dominant_share": 0.9,
         "dominant_maamarim": 15,
         "context_he": "טפת קרי מימיו:",
-        "dicta_morph_options": [
-          {
-            "pointed": "מֵימָיו:",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מַיִם"
-            }
-          },
-          {
-            "pointed": "מִיָּמָיו:",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יוֹם"
-            }
-          },
-          {
-            "pointed": "מִיַּמָּיו:",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יָם"
-            }
-          },
-          {
-            "pointed": "מִיֵּמָיו:",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יֵם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5680-08",
@@ -3333,43 +2677,7 @@
         "dominant_share": 0.9,
         "dominant_maamarim": 15,
         "context_he": "טפת קרי מימיו, וזה עצמו",
-        "dicta_morph_options": [
-          {
-            "pointed": "מֵימָיו,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מַיִם"
-            }
-          },
-          {
-            "pointed": "מִיָּמָיו,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יוֹם"
-            }
-          },
-          {
-            "pointed": "מִיַּמָּיו,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יָם"
-            }
-          },
-          {
-            "pointed": "מִיֵּמָיו,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יֵם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5683-04",
@@ -3383,62 +2691,7 @@
         "dominant_share": 0.938,
         "dominant_maamarim": 15,
         "context_he": "חיצונית, והנה במדרש תוהו זו",
-        "dicta_morph_options": [
-          {
-            "pointed": "בְּמִדְרַשׁ",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB,PREP",
-              "prefixes": "1",
-              "lex": "מִדְרָשׁ"
-            }
-          },
-          {
-            "pointed": "בַּמִּדְרָשׁ",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "2",
-              "lex": "מִדְרָשׁ"
-            }
-          },
-          {
-            "pointed": "בְּמִדְרָשׁ",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB,PREP",
-              "prefixes": "1",
-              "lex": "מִדְרָשׁ"
-            }
-          },
-          {
-            "pointed": "בִּמְדֹרַשׁ",
-            "morph": {
-              "pos": "ADJ,VERB",
-              "morph": "ADJ,VERB,PREP",
-              "prefixes": "1",
-              "lex": "מְדֹרָשׁ"
-            }
-          },
-          {
-            "pointed": "בִּמְדֹרָשׁ",
-            "morph": {
-              "pos": "ADJ,VERB",
-              "morph": "ADJ,VERB,PREP",
-              "prefixes": "1",
-              "lex": "מְדֹרָשׁ"
-            }
-          },
-          {
-            "pointed": "בַּמְדֹרָשׁ",
-            "morph": {
-              "pos": "ADJ,VERB",
-              "morph": "ADJ,VERB,PREP",
-              "prefixes": "2",
-              "lex": "מְדֹרָשׁ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5676-03",
@@ -3452,62 +2705,21 @@
         "dominant_share": 0.941,
         "dominant_maamarim": 15,
         "context_he": "שמים וארץ, וכל מה שיש",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְכׇל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "וְכֹל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "וָכֹל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "וָכׇל",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB,PREP",
-              "prefixes": "1",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "וְכַל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "כָּל"
-            }
-          },
-          {
-            "pointed": "וָכַל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "כָּל"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "vayechi-5677-01",
+        "seg_index": 9,
+        "tok_idx": 66,
+        "direction": "next",
+        "neighbor_cons": "דפרודא",
+        "raw_tok": "עלמא",
+        "minority_pointed": "עַלְמָא",
+        "dominant_pointed": "עָלְמָא",
+        "dominant_share": 0.938,
+        "dominant_maamarim": 15,
+        "context_he": "מרשות הרבים עלמא דפרודא אוה\"ע",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5675-10",
@@ -3521,58 +2733,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 15,
         "context_he": "לחם מן השמים הרי במדבר",
-        "dicta_morph_options": [
-          {
-            "pointed": "הַשָּׁמָיִם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "שָׁמַיִם"
-            }
-          },
-          {
-            "pointed": "הַשָּׁמַיִם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "שָׁמַיִם"
-            }
-          },
-          {
-            "pointed": "הִשְׁמִים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הַשְׁמֵים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הַשְׁמִים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          },
-          {
-            "pointed": "הֲשִׁמִּים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁמם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5674-01",
@@ -3586,36 +2747,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 14,
         "context_he": "מובן שסוכות הוא זמן שמחתנו",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5681-04",
@@ -3629,48 +2761,7 @@
         "dominant_share": 0.95,
         "dominant_maamarim": 14,
         "context_he": "הי' כל ימי' ע' שנה",
-        "dicta_morph_options": [
-          {
-            "pointed": "יָמֶי'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "יוֹם"
-            }
-          },
-          {
-            "pointed": "יַמֶּי'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "יָם"
-            }
-          },
-          {
-            "pointed": "יַמֵּי'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "יַמָּא"
-            }
-          },
-          {
-            "pointed": "יַמִּיָּ'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "יַמִּיָּה"
-            }
-          },
-          {
-            "pointed": "יֵמֶי'",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "יֵם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5674-06",
@@ -3684,57 +2775,7 @@
         "dominant_share": 0.947,
         "dominant_maamarim": 14,
         "context_he": "על גביו אמר להם היו",
-        "dicta_morph_options": [
-          {
-            "pointed": "אֲמַר",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אָמַר",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אֹמֵר",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אֱמֹר",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "אמר"
-            }
-          },
-          {
-            "pointed": "אָמֹר",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מרר"
-            }
-          },
-          {
-            "pointed": "אַמַּר",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB,PREP",
-              "prefixes": "1",
-              "lex": "מַר"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5679-01",
@@ -3748,56 +2789,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 14,
         "context_he": "אז הוא זמן העומר לחם",
-        "dicta_morph_options": [
-          {
-            "pointed": "זְמַן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "זְמַן"
-            }
-          },
-          {
-            "pointed": "זְמָן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "זְמַן"
-            }
-          },
-          {
-            "pointed": "זִמֵּן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "זמן"
-            }
-          },
-          {
-            "pointed": "זַמֵּן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "זמן"
-            }
-          },
-          {
-            "pointed": "זֻמַּן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "זמן"
-            }
-          },
-          {
-            "pointed": "זֻמֵּן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "זמן"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5681-01",
@@ -3811,58 +2803,7 @@
         "dominant_share": 0.929,
         "dominant_maamarim": 13,
         "context_he": "שנתערב בהם, והוא ענין להבה",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְהוּא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "וָהוּא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "וְהִוא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "וָהִוא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "וַהֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "וֶהֱוֵא",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB,PREP",
-              "prefixes": "1",
-              "lex": "הֱוֵא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5675-03",
@@ -3876,40 +2817,7 @@
         "dominant_share": 0.9,
         "dominant_maamarim": 13,
         "context_he": "בעצבון תאכלנה כל ימי חייך,",
-        "dicta_morph_options": [
-          {
-            "pointed": "כֹּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כׇּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כַּל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "כָּל"
-            }
-          },
-          {
-            "pointed": "כָּל",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לְ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5677-01",
@@ -3923,40 +2831,7 @@
         "dominant_share": 0.9,
         "dominant_maamarim": 13,
         "context_he": "בעצבון תאכלנה כל ימי חייך,",
-        "dicta_morph_options": [
-          {
-            "pointed": "כֹּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כׇּל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֹּל"
-            }
-          },
-          {
-            "pointed": "כַּל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "כָּל"
-            }
-          },
-          {
-            "pointed": "כָּל",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לְ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5677-02",
@@ -3965,25 +2840,12 @@
         "direction": "next",
         "neighbor_cons": "ענין",
         "raw_tok": "מה",
-        "minority_pointed": "מֶה",
+        "minority_pointed": "מַה",
         "dominant_pointed": "מָה",
         "dominant_share": 0.929,
         "dominant_maamarim": 13,
         "context_he": "יש להבין מה ענין פיזור",
-        "dicta_morph_options": [
-          {
-            "pointed": "מֶה",
-            "morph": {
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "מָה",
-            "morph": {
-              "lex": "מָה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5673-04",
@@ -3997,122 +2859,7 @@
         "dominant_share": 0.929,
         "dominant_maamarim": 13,
         "context_he": "המפורשים לפרש מה חטאו בזה,",
-        "dicta_morph_options": [
-          {
-            "pointed": "מֶה",
-            "morph": {
-              "lex": "מָה"
-            }
-          },
-          {
-            "pointed": "מָה",
-            "morph": {
-              "lex": "מָה"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "vayeshev-5681-01",
-        "seg_index": 4,
-        "tok_idx": 255,
-        "direction": "next",
-        "neighbor_cons": "האדם",
-        "raw_tok": "על",
-        "minority_pointed": "עֲלֹ",
-        "dominant_pointed": "עַל",
-        "dominant_share": 0.933,
-        "dominant_maamarim": 13,
-        "context_he": "רוח מסאבא על האדם והוא",
-        "dicta_morph_options": [
-          {
-            "pointed": "עַל",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "עַל"
-            }
-          },
-          {
-            "pointed": "עָל",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "עַל"
-            }
-          },
-          {
-            "pointed": "עֹל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "עֹל"
-            }
-          },
-          {
-            "pointed": "עֵל",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "עֵיל"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5674-07",
-        "seg_index": 2,
-        "tok_idx": 94,
-        "direction": "next",
-        "neighbor_cons": "הוא",
-        "raw_tok": "גם",
-        "minority_pointed": "גַם",
-        "dominant_pointed": "גַּם",
-        "dominant_share": 0.923,
-        "dominant_maamarim": 12,
-        "context_he": "והבל הביא גם הוא, ומהות",
-        "dicta_morph_options": [
-          {
-            "pointed": "גַם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "גַּם"
-            }
-          },
-          {
-            "pointed": "גַּם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "גַּם"
-            }
-          },
-          {
-            "pointed": "גָּם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "גמם"
-            }
-          },
-          {
-            "pointed": "גֵּם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "גֵּם"
-            }
-          },
-          {
-            "pointed": "גֹּם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "גמם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5675-03",
@@ -4126,58 +2873,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 12,
         "context_he": "הזוה\"ק דמחמת שאין בה אילנא",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֶׁאֵין",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "אֵין"
-            }
-          },
-          {
-            "pointed": "שָׁאיֶן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שָׁאיֶן"
-            }
-          },
-          {
-            "pointed": "שֶׁאִין",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "אִין"
-            }
-          },
-          {
-            "pointed": "שֶׁאַיִן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "אַיִן"
-            }
-          },
-          {
-            "pointed": "שַׁאְיָן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שְׁאֵי"
-            }
-          },
-          {
-            "pointed": "שָׁאֲיָן",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שָׁאֵי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5677-02",
@@ -4191,57 +2887,7 @@
         "dominant_share": 0.938,
         "dominant_maamarim": 12,
         "context_he": "יצא זה שיש לו שני",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֶׁיֵּשׁ",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "יֵשׁ"
-            }
-          },
-          {
-            "pointed": "שֶׁיֶּשׁ",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "יֵשׁ"
-            }
-          },
-          {
-            "pointed": "שַׁיִשׁ",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "שַׁיִשׁ"
-            }
-          },
-          {
-            "pointed": "שֵׁישׁ",
-            "morph": {
-              "pos": "NOUN,NUM",
-              "morph": "NOUN,NUM",
-              "lex": "שֵׁשׁ"
-            }
-          },
-          {
-            "pointed": "שִׁיֵּשׁ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁישׁ"
-            }
-          },
-          {
-            "pointed": "שֻׁיַּשׁ",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁישׁ"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5675-02",
@@ -4255,49 +2901,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 12,
         "context_he": "יצאו, אף שלא הי' חסר",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֶׁלֹּא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "שֶׁלָּא",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "שַׁלָּא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁלל"
-            }
-          },
-          {
-            "pointed": "שְׁלָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁלי"
-            }
-          },
-          {
-            "pointed": "שָׁלָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁול"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5684-02",
@@ -4311,117 +2915,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 12,
         "context_he": "מכה שהי' במצרים היתה של",
-        "dicta_morph_options": [
-          {
-            "pointed": "בְּמִצְרַיִם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "בְּמִצְרָיִם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "בַּמִּצְרִים",
-            "morph": {
-              "pos": "NOUN,ADJ",
-              "morph": "NOUN,ADJ,PREP",
-              "prefixes": "2",
-              "lex": "מִצְרִי"
-            }
-          },
-          {
-            "pointed": "בַּמְּצָרִים",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "2",
-              "lex": "מֶצֶר"
-            }
-          },
-          {
-            "pointed": "בִּמְצָרִים",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "מֵצַר"
-            }
-          },
-          {
-            "pointed": "בְּמִצְרִים",
-            "morph": {
-              "pos": "NOUN,ADJ",
-              "morph": "NOUN,ADJ,PREP",
-              "prefixes": "1",
-              "lex": "מִצְרִי"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "vayigash-5675-02",
-        "seg_index": 1,
-        "tok_idx": 162,
-        "direction": "prev",
-        "neighbor_cons": "כמו",
-        "raw_tok": "שהוא,",
-        "minority_pointed": "שֶּׁהוּא",
-        "dominant_pointed": "שֶׁהוּא",
-        "dominant_share": 0.938,
-        "dominant_maamarim": 12,
-        "context_he": "ואחד כמו שהוא, היינו כמו",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֶׁהוּא,",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "שֶׁהִוא,",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "שְׁהוּא,",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "שֶׁהֲוָא,",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "שֶׁהֱוֵא,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "הֱוֵא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5680-01",
@@ -4435,60 +2929,21 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 12,
         "context_he": "שום שינוי, ואם הי' כה,",
-        "dicta_morph_options": [
-          {
-            "pointed": "וְאִם",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "אִם"
-            }
-          },
-          {
-            "pointed": "וְאֵם",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN,PREP",
-              "prefixes": "1",
-              "lex": "אֵם"
-            }
-          },
-          {
-            "pointed": "וָאֵם",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN,PREP",
-              "prefixes": "1",
-              "lex": "אֵם"
-            }
-          },
-          {
-            "pointed": "וְאֹם",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "אֹם"
-            }
-          },
-          {
-            "pointed": "וָאִם",
-            "morph": {
-              "morph": "PREP",
-              "prefixes": "1",
-              "lex": "אִם"
-            }
-          },
-          {
-            "pointed": "וְאֻם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "אֻם"
-            }
-          }
-        ]
+        "dicta_morph_options": []
+      },
+      {
+        "maamar_id": "chanukah-5674-05",
+        "seg_index": 3,
+        "tok_idx": 53,
+        "direction": "prev",
+        "neighbor_cons": "זכו",
+        "raw_tok": "ישראל",
+        "minority_pointed": "יִשׂרָאֵל",
+        "dominant_pointed": "יִשְׂרָאֵל",
+        "dominant_share": 0.933,
+        "dominant_maamarim": 11,
+        "context_he": "ישראל זכו ישראל להיפוך מקנאה",
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "chanukah-5677-09",
@@ -4502,57 +2957,7 @@
         "dominant_share": 0.905,
         "dominant_maamarim": 11,
         "context_he": "לה' בארץ מצרים, והנה איתא",
-        "dicta_morph_options": [
-          {
-            "pointed": "מִצְרַיִם,",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "מִצְרָיִם,",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "מִצְרִים,",
-            "morph": {
-              "pos": "NOUN,ADJ,VERB",
-              "morph": "NOUN,ADJ,VERB",
-              "lex": "מִצְרִי"
-            }
-          },
-          {
-            "pointed": "מְצָרִים,",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מֶצֶר"
-            }
-          },
-          {
-            "pointed": "מׇצְרֵים,",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מצר"
-            }
-          },
-          {
-            "pointed": "מִצָּרִים,",
-            "morph": {
-              "pos": "NOUN,ADJ",
-              "morph": "NOUN,ADJ,PREP",
-              "prefixes": "1",
-              "lex": "צָר"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5673-03",
@@ -4566,36 +2971,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 11,
         "context_he": "המילה, וחודש הוא נמי התחדשות",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vaeschanan-5678-02",
@@ -4609,56 +2985,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 11,
         "context_he": "כי לא יצא חמור מסוס",
-        "dicta_morph_options": [
-          {
-            "pointed": "יָצָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "יֵצֵא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "יֹצֵא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "יֹצָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "יָצֹא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "יִצָּא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "נצא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5683-03",
@@ -4672,49 +2999,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 11,
         "context_he": "לשני סוגי מצות נ\"ח בראי'",
-        "dicta_morph_options": [
-          {
-            "pointed": "מִצְוַת",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "מִצְוָה"
-            }
-          },
-          {
-            "pointed": "מִצְוֹת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מִצְוָה"
-            }
-          },
-          {
-            "pointed": "מַצּוֹת",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "מַצָּה"
-            }
-          },
-          {
-            "pointed": "מַצּוּת",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מַצּוּת"
-            }
-          },
-          {
-            "pointed": "מִצָּוֵת",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "צָוֵת"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5681-03",
@@ -4728,57 +3013,7 @@
         "dominant_share": 0.905,
         "dominant_maamarim": 11,
         "context_he": "מושל בארץ מצרים ובתכלית העלי'",
-        "dicta_morph_options": [
-          {
-            "pointed": "מִצְרַיִם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "מִצְרָיִם",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מִצְרַיִם"
-            }
-          },
-          {
-            "pointed": "מִצְרִים",
-            "morph": {
-              "pos": "NOUN,ADJ,VERB",
-              "morph": "NOUN,ADJ,VERB",
-              "lex": "מִצְרִי"
-            }
-          },
-          {
-            "pointed": "מְצָרִים",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "מֶצֶר"
-            }
-          },
-          {
-            "pointed": "מׇצְרֵים",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "מצר"
-            }
-          },
-          {
-            "pointed": "מִצָּרִים",
-            "morph": {
-              "pos": "NOUN,ADJ",
-              "morph": "NOUN,ADJ,PREP",
-              "prefixes": "1",
-              "lex": "צָר"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "miketz-5673-01",
@@ -4792,16 +3027,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 10,
         "context_he": "הערלה הי' ראוי' לעשות להם",
-        "dicta_morph_options": [
-          {
-            "pointed": "רְאוּיָ'",
-            "morph": {
-              "pos": "ADJ",
-              "morph": "ADJ",
-              "lex": "רָאוּי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5673-03",
@@ -4815,20 +3041,7 @@
         "dominant_share": 0.909,
         "dominant_maamarim": 10,
         "context_he": "בראובן בודאי לא הוה ידע",
-        "dicta_morph_options": [
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          },
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayechi-5677-01",
@@ -4842,44 +3055,7 @@
         "dominant_share": 0.923,
         "dominant_maamarim": 10,
         "context_he": "בזכר יצירתו כיוצא בו, אף",
-        "dicta_morph_options": [
-          {
-            "pointed": "כְּיוֹצֵא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "כַּיּוֹצֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN,PREP",
-              "prefixes": "2",
-              "lex": "יוֹצֵא"
-            }
-          },
-          {
-            "pointed": "כַּיּוֹצָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "2",
-              "lex": "יצא"
-            }
-          },
-          {
-            "pointed": "כְּיוֹצָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB,PREP",
-              "prefixes": "1",
-              "lex": "יצא"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayeshev-5678-02",
@@ -4893,56 +3069,7 @@
         "dominant_share": 0.938,
         "dominant_maamarim": 10,
         "context_he": "את בית שני שנחרב בשביל",
-        "dicta_morph_options": [
-          {
-            "pointed": "שֵׁנִי",
-            "morph": {
-              "pos": "ADJ",
-              "morph": "ADJ",
-              "lex": "שֵׁנִי"
-            }
-          },
-          {
-            "pointed": "שְׁנֵי",
-            "morph": {
-              "pos": "NOUN,NUM",
-              "morph": "NOUN,NUM",
-              "lex": "שָׁנָה"
-            }
-          },
-          {
-            "pointed": "שָׁנֵי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שָׁנֵי"
-            }
-          },
-          {
-            "pointed": "שַׁנִּי",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "שׁני"
-            }
-          },
-          {
-            "pointed": "שְׁנִי",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "שֹׁנִי"
-            }
-          },
-          {
-            "pointed": "שָׁנִי",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "שָׁנִי"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       },
       {
         "maamar_id": "vayigash-5672-01",
@@ -4956,240 +3083,7 @@
         "dominant_share": 0.933,
         "dominant_maamarim": 10,
         "context_he": "ומשיח בן דוד דצריכין שניהם,",
-        "dicta_morph_options": [
-          {
-            "pointed": "דָּוִד",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "דָּוִד"
-            }
-          },
-          {
-            "pointed": "דּוּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דּוּד"
-            }
-          },
-          {
-            "pointed": "דּוֹד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דּוֹד"
-            }
-          },
-          {
-            "pointed": "דַּוָּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דַּוָּד"
-            }
-          },
-          {
-            "pointed": "דַּוַּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דַּוָּד"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "vayigash-5672-01",
-        "seg_index": 4,
-        "tok_idx": 180,
-        "direction": "prev",
-        "neighbor_cons": "בן",
-        "raw_tok": "דוד",
-        "minority_pointed": "דָוִד",
-        "dominant_pointed": "דָּוִד",
-        "dominant_share": 0.933,
-        "dominant_maamarim": 10,
-        "context_he": "משיח בן דוד שלזה יש",
-        "dicta_morph_options": [
-          {
-            "pointed": "דָּוִד",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "דָּוִד"
-            }
-          },
-          {
-            "pointed": "דּוּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דּוּד"
-            }
-          },
-          {
-            "pointed": "דּוֹד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דּוֹד"
-            }
-          },
-          {
-            "pointed": "דַּוָּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דַּוָּד"
-            }
-          },
-          {
-            "pointed": "דַּוַּד",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "דַּוָּד"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "vayigash-5681-03",
-        "seg_index": 2,
-        "tok_idx": 13,
-        "direction": "next",
-        "neighbor_cons": "כתיב",
-        "raw_tok": "לא",
-        "minority_pointed": "לֹא",
-        "dominant_pointed": "לָא",
-        "dominant_share": 0.917,
-        "dominant_maamarim": 10,
-        "context_he": "לדקדק למה לא כתיב אשר",
-        "dicta_morph_options": [
-          {
-            "pointed": "לֹא",
-            "morph": {
-              "lex": "לֹא"
-            }
-          },
-          {
-            "pointed": "לָא",
-            "morph": {
-              "lex": "לָא"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "chanukah-5679-02",
-        "seg_index": 3,
-        "tok_idx": 89,
-        "direction": "prev",
-        "neighbor_cons": "לנוקבא",
-        "raw_tok": "דתהומא",
-        "minority_pointed": "דִתְהוֹמָא",
-        "dominant_pointed": "דִּתְהוֹמָא",
-        "dominant_share": 0.917,
-        "dominant_maamarim": 9,
-        "context_he": "ערקין לנוקבא דתהומא רבא, וא\"כ",
-        "dicta_morph_options": [
-          {
-            "pointed": "דִּתְהוֹמָא",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN,PREP",
-              "prefixes": "1",
-              "lex": "תְּהוֹמָא"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "miketz-5673-03",
-        "seg_index": 1,
-        "tok_idx": 64,
-        "direction": "prev",
-        "neighbor_cons": "הכל",
-        "raw_tok": "הוא",
-        "minority_pointed": "הִוא",
-        "dominant_pointed": "הוּא",
-        "dominant_share": 0.917,
-        "dominant_maamarim": 9,
-        "context_he": "שבקדושה הכל הוא באחדות, אבל",
-        "dicta_morph_options": [
-          {
-            "pointed": "הוּא",
-            "morph": {
-              "lex": "הוּא"
-            }
-          },
-          {
-            "pointed": "הִוא",
-            "morph": {
-              "lex": "הִיא"
-            }
-          },
-          {
-            "pointed": "הֱוֵא",
-            "morph": {
-              "pos": "VERB,NOUN",
-              "morph": "VERB,NOUN",
-              "lex": "הוה"
-            }
-          },
-          {
-            "pointed": "הֲוָא",
-            "morph": {
-              "pos": "VERB",
-              "morph": "VERB",
-              "lex": "הוה"
-            }
-          }
-        ]
-      },
-      {
-        "maamar_id": "miketz-5674-07",
-        "seg_index": 2,
-        "tok_idx": 75,
-        "direction": "next",
-        "neighbor_cons": "בכל",
-        "raw_tok": "כן",
-        "minority_pointed": "כֵן",
-        "dominant_pointed": "כֵּן",
-        "dominant_share": 0.909,
-        "dominant_maamarim": 9,
-        "context_he": "צבאם, כמו כן בכל שבת",
-        "dicta_morph_options": [
-          {
-            "pointed": "כֵן",
-            "morph": {
-              "pos": "NOUN",
-              "morph": "NOUN",
-              "lex": "כֵּן"
-            }
-          },
-          {
-            "pointed": "כֵּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          },
-          {
-            "pointed": "כַּן",
-            "morph": {
-              "pos": "NOUN,VERB",
-              "morph": "NOUN,VERB",
-              "lex": "כְּעַן"
-            }
-          },
-          {
-            "pointed": "כֶּן",
-            "morph": {
-              "lex": "כֵּן"
-            }
-          }
-        ]
+        "dicta_morph_options": []
       }
     ],
     "routed_typo_queue_count": 0
@@ -5205,6 +3099,17 @@
         "rejected": 121,
         "precision": 0.0763
       }
+    ],
+    "precision_red_flag_count": 1,
+    "precision_red_flags": [
+      "channel_precision_collapse:typo/mlm_logodds (10/131 = 7.6% < 15%)"
     ]
+  },
+  "scale_budgets": {
+    "warning_count": 0,
+    "exceeded_count": 0,
+    "bundled_corpus_chunks": [],
+    "warnings": [],
+    "exceeded": []
   }
 }

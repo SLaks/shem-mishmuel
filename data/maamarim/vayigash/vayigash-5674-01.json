@@ -419,6 +419,177 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּלִבָּם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "שאלת המפרשים בהגשת יהודה ותמיהת איחור הודאת האחים אחר המאסר",
+          "boundary_hash": "68b39de86d50",
+          "phrase_span": {
+            "word_range": [
+              5,
+              18
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              135
+            ],
+            "checksum_3cons": "ויג"
+          },
+          "role_marginals": {
+            "opening": 0.0582,
+            "kushya": 0.9248,
+            "mashal": 0.0032,
+            "yesod": 0.0081,
+            "tirutz": 0.0044,
+            "avodah": 0.0014
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              6
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הסבר אי יכולת החוטא להתחרט בגלל מלאך משחית המטמטם את הלב",
+          "boundary_hash": "84c7fdd9e7f3",
+          "phrase_span": {
+            "word_range": [
+              138,
+              146
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              135,
+              277
+            ],
+            "checksum_3cons": "ואמ"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.9693,
+            "mashal": 0.0041,
+            "yesod": 0.0155,
+            "tirutz": 0.0047,
+            "avodah": 0.0003
+          },
+          "hinge_span": {
+            "word_range": [
+              138,
+              140
+            ],
+            "checksum_3cons": "אינ"
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "התמדת השבטים במחשבתם שדנו דין אמת עד חרטת האכזריות בלבד",
+          "boundary_hash": "c2a9440cb4ec",
+          "phrase_span": {
+            "word_range": [
+              277,
+              284
+            ],
+            "checksum_3cons": "מהג"
+          },
+          "extent_span": {
+            "word_range": [
+              277,
+              411
+            ],
+            "checksum_3cons": "מהג"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.8429,
+            "mashal": 0.029,
+            "yesod": 0.1051,
+            "tirutz": 0.0168,
+            "avodah": 0.0014
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "הסבר המכירה כעונש מורד במלכות תחת הנהגת יהודה המלך",
+          "boundary_hash": "a20fce516d14",
+          "phrase_span": {
+            "word_range": [
+              411,
+              427
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              411,
+              445
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0104,
+            "kushya": 0.5637,
+            "mashal": 0.0711,
+            "yesod": 0.289,
+            "tirutz": 0.0601,
+            "avodah": 0.0058
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "kushya",
+          "summary_he": "זכות המלך למחול וקושיית רש״י בהטלת האשמה על יהודה",
+          "boundary_hash": "62dd95459de0",
+          "phrase_span": {
+            "word_range": [
+              445,
+              458
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              445,
+              521
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.8329,
+            "mashal": 0.0315,
+            "yesod": 0.1056,
+            "tirutz": 0.0231,
+            "avodah": 0.0048
+          }
+        }
       ]
     },
     {
@@ -690,6 +861,103 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "לִפְרוֹעַ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "יישוב שאלות רש״י ביהודה המלך והתלייה תחילה בגזירת גלות מצרים",
+          "boundary_hash": "2a36cdfc77f6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              175
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.2976,
+            "mashal": 0.1328,
+            "yesod": 0.4184,
+            "tirutz": 0.1369,
+            "avodah": 0.0104
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "התגלות החטא אחר השחרור וטעם תחילת הפורענות בבנימין יסוד עולם",
+          "boundary_hash": "4178821f0667",
+          "phrase_span": {
+            "word_range": [
+              175,
+              193
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              405
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0422,
+            "mashal": 0.0868,
+            "yesod": 0.518,
+            "tirutz": 0.3296,
+            "avodah": 0.0216
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "התנדבות יהודה להיות עבד עולם ככפרת כלל ישראל וכמעשה משה ודוד",
+          "boundary_hash": "4995189a062d",
+          "phrase_span": {
+            "word_range": [
+              405,
+              421
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              405,
+              524
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0234,
+            "mashal": 0.0335,
+            "yesod": 0.1844,
+            "tirutz": 0.741,
+            "avodah": 0.015
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     },
     {
@@ -790,7 +1058,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "צער יעקב בכל רגע וטעם שתיקת יוסף כל עוד יצחק קיים",
+          "boundary_hash": "568715f91ac9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              91
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.4019,
+            "mashal": 0.0492,
+            "yesod": 0.1313,
+            "tirutz": 0.3508,
+            "avodah": 0.0631
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "חיוב כיבוד אב להתגלות משנודע פטירת יצחק והיעדר השכינה מתוך עצבות",
+          "boundary_hash": "f0fe598f6c84",
+          "phrase_span": {
+            "word_range": [
+              91,
+              109
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              166
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.3364,
+            "mashal": 0.064,
+            "yesod": 0.203,
+            "tirutz": 0.3723,
+            "avodah": 0.023
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -821,7 +1155,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "צורך מירוק החטא ואיחוד הלבבות להכשרת הרמז לגאולה העתידה"
+      "step_he": "צורך מירוק החטא ואיחוד הלבבות להכשרת הרמז לגאולה העתידה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "צורך מירוק החטא ואיחוד הלבבות להכשרת הרמז לגאולה העתידה",
+          "boundary_hash": "3fb38674c966",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0309,
+            "mashal": 0.0549,
+            "yesod": 0.1777,
+            "tirutz": 0.7133,
+            "avodah": 0.0212
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -886,7 +1254,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+          "boundary_hash": "44493144f9ea",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              208
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.1556,
+            "mashal": 0.0307,
+            "yesod": 0.0902,
+            "tirutz": 0.6162,
+            "avodah": 0.1054
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -1149,6 +1551,111 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וּמִכֹּחַ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "tirutz",
+          "summary_he": "שאלת המדרש על כעס יוסף ודברי האבני נזר בעיכוב הקטרוג לחורבן",
+          "boundary_hash": "70849e7007f4",
+          "phrase_span": {
+            "word_range": [
+              5,
+              23
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              183
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.072,
+            "mashal": 0.0171,
+            "yesod": 0.3316,
+            "tirutz": 0.404,
+            "avodah": 0.1746
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              7
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "הסתר שארית החטא בתעלומות הלב עד התגלותה בשעת חורבן הבית",
+          "boundary_hash": "ff357fc0d231",
+          "phrase_span": {
+            "word_range": [
+              183,
+              201
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              183,
+              288
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0206,
+            "mashal": 0.0222,
+            "yesod": 0.0856,
+            "tirutz": 0.6378,
+            "avodah": 0.2323
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "tirutz",
+          "summary_he": "ראיית יוסף את הטינא בלבם ומוסר קבלת המניעות כדרך לתשובה",
+          "boundary_hash": "d9e6f831cb6f",
+          "phrase_span": {
+            "word_range": [
+              288,
+              306
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              288,
+              385
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0952,
+            "mashal": 0.0187,
+            "yesod": 0.0544,
+            "tirutz": 0.472,
+            "avodah": 0.357
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -1222,7 +1729,8 @@
           "one_line_note_he": "המלבי״ם מציב את שאלת כוונת הגשת יהודה ומדוע האריך כל כך בסיפור דבריו ליוסף.",
           "excerpt_he": "שאלות: מ\"ש ויגש אליו יהודה מה כוון בזה, ומ\"ש שידבר באזניו ומ\"ש כי כמוך כפרעה, ומ\"ש אדוני שאל אינו אמת כי לא שאלם ע\"ז רק הם אמרו כן מעצמם, ולמה האריך בכל הספור היל\"ל בקצור שאביו ימות מתוך הצער, ובפסוק למ\"ד היל\"ל בקצור כבואי אל עבדך אבי והנער איננו אתנו ומת, ומ\"ש בסוף כי איך אעלה הוא למותר שכבר אמר שאביו ימות מתוך הצער"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5674-01-02-010",
@@ -1295,7 +1803,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-04",
@@ -1391,7 +1900,8 @@
           "one_line_note_he": "השפתי כהן מסביר מדוע כלל יהודה את כל האחים בעבדות עם בעל הגביע מצד עוון מכירת יוסף.",
           "excerpt_he": "ויאמר יהודה מה נאמר וגו' הננו עבדים לאדוני גם אנחנו גם אשר נמצא הגביע וכו'. מאי גם אשר נמצא הגביע, זה הוא עיקר עושה אותו טפילה היל\"ל הנמצא הגביע בידו גם אנחנו נהיה עבדים לאדוני. אלא אמר יהודה האלהים מצא, אמר יש לנו עון אחר ומצא בעל חוב מקום לגבות חובו ממנו, רמז על מכירת יוסף ומדד לנו מדה כנגד מדה, אנו מכרנוהו לעבד לזה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-07",
@@ -1470,7 +1980,8 @@
           53,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-405",
@@ -1524,7 +2035,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
       "angle_id": "ang-8dae11b6",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-09",
@@ -1597,7 +2109,8 @@
           "one_line_note_he": "האלשיך מבאר שהנס נפלא בעיני בני אדם אך לפני הקב\"ה יוצר הכל אינו פלא כלל.",
           "excerpt_he": "הנה טובה כפולה זאת אין ספק כי מאת ה' היתה זאת ולא מפאת מזל או שר ולא שלפניו יתברך הוא פלא כי הלא נקל בעיני ה' אלף אלפים כיוצא בזה כ\"א היא נפלאת היא בעינינו אך לא בעיני ה' כי אין נס שיהיה פלא בעיניו יתברך כי הלא יוצר הכל הוא ובריאת כל העולמות שאין פלא גדול ממנו לא נפלא בעיניו כלל ובלא עמל ובלא יגיעה ברא העולמות כלם וכל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s02-01",
@@ -1665,7 +2178,8 @@
         ]
       ],
       "angle_id": "ang-141df03d",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5674-01-s02-01",
@@ -1744,7 +2258,8 @@
           "excerpt_he": "שוב. לכן שוב אלינו להשרות שכינתך בינינו כמאז ואם אין בנו מעשים עשה למען עבדיך הם האבות ולמען השבטים אשר הנחלתם לך לנחלה:"
         }
       ],
-      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s02-02",
@@ -1805,7 +2320,8 @@
         ]
       ],
       "angle_id": "ang-1d201d1d",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-406",
@@ -1856,7 +2372,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-407",
@@ -1909,7 +2426,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_7.15.1",
       "angle_id": "ang-a0d4a358",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-408",
@@ -1969,7 +2487,8 @@
         ]
       ],
       "angle_id": "ang-1ec134ba",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-409",
@@ -2057,7 +2576,8 @@
           "one_line_note_he": "מביא את דברי חזל על סמיכות פרשת יהודה לירידת יוסף מצרימה המהווים מקור לפירוש רשי.",
           "excerpt_he": "וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר. רַבִּי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s02-03",
@@ -2124,7 +2644,8 @@
         }
       ],
       "angle_id": "ang-8a7517f9",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5674-01-s03-01",
@@ -2183,7 +2704,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-12",
@@ -2242,7 +2764,8 @@
         ]
       ],
       "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
+      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s03-410",
@@ -2303,7 +2826,8 @@
         ]
       ],
       "angle_id": "ang-f584e113",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s03-02",
@@ -2364,7 +2888,8 @@
         ]
       ],
       "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s03-412",
@@ -2419,7 +2944,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
       "angle_id": "ang-2f690fc9",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5674-01-13",
@@ -2480,7 +3006,8 @@
         ]
       ],
       "angle_id": "ang-3a58e4ed",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות"
+      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s03-413",
@@ -2533,7 +3060,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Bo_5.2"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Bo_5.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s03-01",
@@ -2586,7 +3114,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_105.17",
       "angle_id": "ang-2656ef4d",
-      "angle_label_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה"
+      "angle_label_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s03-414",
@@ -2635,7 +3164,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-14",
@@ -2694,7 +3224,8 @@
         ]
       ],
       "angle_id": "ang-a192d70d",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s04-01",
@@ -2784,7 +3315,8 @@
           "one_line_note_he": "הרדק מבאר על פי הגמרא שרוח הקודש מסתלקת מפני העצבון ואינה שורה אלא מתוך שמחה.",
           "excerpt_he": "כי יהוה יסמכני: כי כן ראיתי בחלום. ובדרש (מדרש שוחר טוב במקומו): אני שכבתי מן הנבואה, ואישנה מרוח הקדש, הקיצותי על ידי חושי הארכי, כי יי' יסמכני על ידי נתן הנביא. רצונו לומר: כי דוד נסתלקה ממנו רוח הקדש מפני העצבון והפחד שהיה בו; ורוח הקדש אינה שורה אלא מתוך שמחה (בבלי שבת ל ב; פסחים קיז א). וכשראה חושי הארכי שמח בו"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s04-415",
@@ -2841,7 +3373,8 @@
           38,
           55
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s05-416",
@@ -2890,7 +3423,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s06-03",
@@ -2961,7 +3495,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s06-02",
@@ -3046,7 +3581,8 @@
           68,
           84
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s06-01",
@@ -3107,7 +3643,8 @@
         ]
       ],
       "angle_id": "ang-3a58e4ed",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות"
+      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5674-01-17",
@@ -3157,7 +3694,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_838"
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_838",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s06-417",
@@ -3225,7 +3763,8 @@
         ]
       ],
       "angle_id": "ang-1bc96eba",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות"
+      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5674-01-s06-01",
@@ -3300,7 +3839,8 @@
           "one_line_note_he": "חלקת מחוקק מפרש את הפסוק באיוב על חשש יהודה מפרידת בנימין בנוסף לפרידת יוסף.",
           "excerpt_he": "ופירש על מה היתה השאגה והקול הלא הוא כי נכוים בפתי אשות כי אוי לו אם יתעכב כי ליש הוא יעקב אובד מבלי טרף ביתו ואוי לו אם ילך להוליך לחם לאביו ויניח את בנימין כי הלא ובני לביא הוא יעקב כי יתפרדו שילכו קצתם ויפרדו מבנימין נוסף על פרידת יוסף:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-01-20",
@@ -3370,7 +3910,8 @@
           "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
         }
       ],
-      "source_url": "https://www.sefaria.org/Psalms_48.5"
+      "source_url": "https://www.sefaria.org/Psalms_48.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-01",
@@ -3459,7 +4000,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מוסיף נימוק וראיה מפשט הכתוב לדרשת המדרש בתיבת עברו"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-02",
@@ -3530,7 +4072,8 @@
           37,
           64
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-03",
@@ -3592,7 +4135,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s07-418",
@@ -3647,7 +4191,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
       "angle_id": "ang-2f690fc9",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5674-01-21",
@@ -3699,7 +4244,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_22.8",
       "angle_id": "ang-75033a4d",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s07-419",
@@ -3748,7 +4294,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-04",
@@ -3809,7 +4356,8 @@
         ]
       ],
       "angle_id": "ang-2a99ac2f",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5674-01-22",
@@ -3879,7 +4427,8 @@
           "one_line_note_he": "חומת אנך מפרש שרק כאשר ה בעצמו הוא המושיע התשועה מתקיימת לעולמים.",
           "excerpt_he": "ישראל נושע בה' תשועת עולמים וכו'. אמרו רז\"ל דכשה' כב יכול הוא המושיע אז היא ישועה קיימת לעד וז\"ש ישראל נושע בה' על ידו דוקא אז היא תשועת עולמים:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

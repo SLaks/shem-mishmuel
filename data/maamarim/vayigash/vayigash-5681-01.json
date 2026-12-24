@@ -123,7 +123,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיא במדרש מה הטעאה הטעה יהודה את אביו כשערב את בנימין",
+          "boundary_hash": "327f55976d3b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2209,
+            "kushya": 0.7132,
+            "mashal": 0.0122,
+            "yesod": 0.0309,
+            "tirutz": 0.0166,
+            "avodah": 0.0062
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -192,7 +225,85 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "למה תחילה יהודה קיבל עליו את הדין ואמר הננו עבדים לאדוני גם אנחנו גם",
+          "boundary_hash": "47a443c19f32",
+          "phrase_span": {
+            "word_range": [
+              4,
+              22
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0103,
+            "kushya": 0.9595,
+            "mashal": 0.0048,
+            "yesod": 0.0187,
+            "tirutz": 0.0061,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              5
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן דודאי ידעו דאין יסורין בלי חטא וא\"כ יותר נקל להציל את בנימין",
+          "boundary_hash": "ad0f59024492",
+          "phrase_span": {
+            "word_range": [
+              87,
+              105
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              82,
+              121
+            ],
+            "checksum_3cons": "לפי"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.9441,
+            "mashal": 0.0108,
+            "yesod": 0.0381,
+            "tirutz": 0.0053,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              87,
+              89
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -359,7 +470,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
+          "boundary_hash": "96d0aee15896",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              183
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0108,
+            "kushya": 0.3053,
+            "mashal": 0.1035,
+            "yesod": 0.4114,
+            "tirutz": 0.1621,
+            "avodah": 0.007
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -402,7 +547,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "ולפי האמור יובן התעוררות יהודה, דהנה יש להבין למה הי' מתיירא יעקב אבינו לשלוח",
+          "boundary_hash": "fe2caa402eea",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.008,
+            "kushya": 0.6076,
+            "mashal": 0.0543,
+            "yesod": 0.1625,
+            "tirutz": 0.1383,
+            "avodah": 0.0292
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן שרחל לא מפני טורח הדרך מתה אלא שקשתה בלדתה,",
+          "boundary_hash": "e201550d820e",
+          "phrase_span": {
+            "word_range": [
+              55,
+              66
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              79
+            ],
+            "checksum_3cons": "שהר"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.7993,
+            "mashal": 0.0286,
+            "yesod": 0.0853,
+            "tirutz": 0.0793,
+            "avodah": 0.0061
+          },
+          "hinge_span": {
+            "word_range": [
+              55,
+              57
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -481,7 +697,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "ביאור חשש יעקב שמא ייתפס בנימין לגלות בהיותו ממלא מקום יוסף",
+          "boundary_hash": "f9945bc31658",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.2567,
+            "mashal": 0.1206,
+            "yesod": 0.2649,
+            "tirutz": 0.3437,
+            "avodah": 0.0112
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -620,7 +869,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "מסירות יהודה כמלך לשאת גלות הכלל כדי לפדות את בנימין",
+          "boundary_hash": "b8895aa2912b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              199
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0227,
+            "mashal": 0.0394,
+            "yesod": 0.5911,
+            "tirutz": 0.3231,
+            "avodah": 0.0226
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -675,7 +958,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "הסבר מדוע סבר יעקב שיהודה עדיין מלך ולא ידע שהורד מגדולתו",
+          "boundary_hash": "8e529da0690f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0407,
+            "mashal": 0.1143,
+            "yesod": 0.0946,
+            "tirutz": 0.6102,
+            "avodah": 0.1391
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -714,7 +1031,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "יישוב לשון המדרש שהטעה יהודה את אביו בחשבו שעודנו במלכותו",
+          "boundary_hash": "8c5cceeba087",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0122,
+            "mashal": 0.0118,
+            "yesod": 0.0261,
+            "tirutz": 0.8684,
+            "avodah": 0.0806
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -781,7 +1132,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף",
+          "boundary_hash": "01f796b4bf92",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.1025,
+            "mashal": 0.0181,
+            "yesod": 0.0252,
+            "tirutz": 0.4576,
+            "avodah": 0.3941
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -849,7 +1234,8 @@
           301,
           503
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-01-s02-01",
@@ -923,7 +1309,8 @@
           "one_line_note_he": "מפרש את הפסוק באיוב על מצוקת יעקב ובניו בעניין הלחם והפרידה מבנימין.",
           "excerpt_he": "ופירש על מה היתה השאגה והקול הלא הוא כי נכוים בפתי אשות כי אוי לו אם יתעכב כי ליש הוא יעקב אובד מבלי טרף ביתו ואוי לו אם ילך להוליך לחם לאביו ויניח את בנימין כי הלא ובני לביא הוא יעקב כי יתפרדו שילכו קצתם ויפרדו מבנימין נוסף על פרידת יוסף:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s02-544",
@@ -972,7 +1359,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-06",
@@ -1050,7 +1438,8 @@
           "one_line_note_he": "שפתי כהן מסביר שיהודה קיבל עבדות על כולם מתוך הכרה שהשי״ת גובה חוב מכירת יוסף.",
           "excerpt_he": "ויאמר יהודה מה נאמר וגו' הננו עבדים לאדוני גם אנחנו גם אשר נמצא הגביע וכו'. מאי גם אשר נמצא הגביע, זה הוא עיקר עושה אותו טפילה היל\"ל הנמצא הגביע בידו גם אנחנו נהיה עבדים לאדוני. אלא אמר יהודה האלהים מצא, אמר יש לנו עון אחר ומצא בעל חוב מקום לגבות חובו ממנו, רמז על מכירת יוסף ומדד לנו מדה כנגד מדה, אנו מכרנוהו לעבד לזה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-08",
@@ -1122,7 +1511,8 @@
           119,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-vayigash-5681-01-03-032",
@@ -1201,7 +1591,8 @@
           550,
           558
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-09",
@@ -1259,7 +1650,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_22.1.2"
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_22.1.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5681-01-10",
@@ -1314,7 +1706,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Hosea_12.9.1",
       "angle_id": "ang-c40d8dcc",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-545",
@@ -1393,7 +1786,8 @@
           "one_line_note_he": "בראשית רבה מפרש את חשבון העוונות שהשבטים תלו בהם את צרתם כנגד שטר החוב.",
           "excerpt_he": "וַיֹּאמֶר יְהוּדָה מַה נֹּאמַר לַאדֹנִי (בראשית מד, טז): בְּכֶסֶף רִאשׁוֹן, מַה נְּדַבֵּר בְּכֶסֶף שֵׁנִי, מַה נִּצְטַדָּק בַּגָּבִיעַ. מַה נֹּאמַר לַאדֹנִי בְּמַעֲשֵׂה תָּמָר, מַה נְּדַבֵּר בְּבִלְהָה, וּמַה נִּצְטַדָּק בְּדִינָה. מַה נֹּאמַר לְאַבָּא שֶׁבְּאֶרֶץ כְּנַעַן, בְּיוֹסֵף, וּמַה נְּדַבֵּר בְּשִׁמְעוֹן"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-11",
@@ -1472,7 +1866,8 @@
           "one_line_note_he": "העמק דבר מבאר שמהחלטת יוסף לשעבד רק את בנימין הבין יהודה שאין מדובר בעונש משמים על כולם.",
           "excerpt_he": "חלילה לי מעשות זאת. אין זה כבודי ורצוני להעניש אנשים שאיני רואה בהם עול. ואשר כבר התכבדתי עמהם בחזקה כי כנים המה. ע״כ האיש אשר נמצא הגביע בידו וגו׳. והנה עתה נתודע הדבר ליהודה שאין זה עונש מן האלהים שהרי א״כ הי׳ ראוי שיהיו המה עבדים אלא רצון המושל בכך או איזה חטא של בנימין בעצמו הוא מעתה החל להעמיד את הערבות ולעשות כל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-546",
@@ -1531,7 +1926,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-17f44d3cb1"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-547",
@@ -1590,7 +1986,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-8a854ebeb1"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-01-s04-01",
@@ -1652,7 +2049,8 @@
         ]
       ],
       "angle_id": "ang-6ec2bed2",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-13",
@@ -1709,7 +2107,8 @@
           42,
           62
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-548",
@@ -1761,7 +2160,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.6"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-01-s05-02",
@@ -1818,7 +2218,8 @@
           514,
           540
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s05-549",
@@ -1917,7 +2318,8 @@
           "stance_note_he": "מקשה על פירוש רשי שהרי רחל מתה על פני יעקב ולא מחמת עזיבתו",
           "disputed_phrase_he": "אם יעזב את אביו דואגים אנו שמא ימות בדרך"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s06-550",
@@ -1966,7 +2368,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-14",
@@ -2046,7 +2449,8 @@
           "one_line_note_he": "הרלב\"ג מפרש שחשש יעקב ממוות לבנימין בדרך יביא לאבלו הנצחי כי הוא הנחמה היחידה מרחל.",
           "excerpt_he": "והורדתם את שבתי ביגון שאולה. ר\"ל כי עתה שגדל בנימן היה מתנחם בו קצת נחמה מעניין יוסף ואלו ימו' בדרך אשר ילכו בו לא יסור אבל יעקב עד יום מותו כי לא ישאר לו מרחל דבר יתנחם בו."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-01-s06-01",
@@ -2100,7 +2504,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-16",
@@ -2197,7 +2602,8 @@
           "one_line_note_he": "נפש דוד מבאר בזוהר וישב מדוע שמו הקבוע הוא נער וזיקתו להתחדשות.",
           "excerpt_he": "בגין דאית ליה חדתו דסיהרא דמתחדשא תדיר: ומאירה בו כשמתלבשת בו. וע\"כ נקרא נער - בגימטריא ש\"ך כידוע ענין נע\"ר נער\"ה. וז\"ש \"בגין דחכמה שריא ביה\" - ר\"ל חכמה זעירא, חכמת שלמה. אך לענ\"ד עיקר הגירסא צ\"ל ואמאי איקרי ילד, ור\"ל כיון ששמו המיוחד לו תמיד הוא נער בכ\"מ, וכמ\"ש התוס' שנמנה בין ע' שמות שלו (והוא באותיות דרבי עקיבא)"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-01-s07-01",
@@ -2258,7 +2664,8 @@
         }
       ],
       "angle_id": "ang-a7c1618e",
-      "angle_label_he": "מסירות יהודה כמלך לשאת גלות הכלל כדי לפדות את בנימין"
+      "angle_label_he": "מסירות יהודה כמלך לשאת גלות הכלל כדי לפדות את בנימין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-01-s07-01",
@@ -2315,7 +2722,8 @@
           73,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-01-s07-02",
@@ -2373,7 +2781,8 @@
           68,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5681-01-01",
@@ -2431,7 +2840,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "angle_id": "ang-8a7517f9",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-17",
@@ -2489,7 +2899,8 @@
           67,
           128
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-18",
@@ -2559,7 +2970,8 @@
           "one_line_note_he": "בעל הטורים מפרש שסופי תיבות ״ויגש אליו יהודה״ הן שוה ומקשר זאת למדרש המלכים נועדו.",
           "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s10-551",
@@ -2616,7 +3028,8 @@
           388,
           443
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-19",
@@ -2673,7 +3086,8 @@
           53,
           135
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -268,7 +268,164 @@
           }
         ]
       },
-      "step_he": "פירוש כפל הלשון בגזירת יוון להשכיח התורה ולהעביר מחוקי הרצון"
+      "step_he": "פירוש כפל הלשון בגזירת יוון להשכיח התורה ולהעביר מחוקי הרצון",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע נכפל בנוסח על הנסים להשכיחם תורתך ולהעבירם מחקי רצונך",
+          "boundary_hash": "d05f4b20b74d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.1084,
+            "kushya": 0.804,
+            "mashal": 0.0168,
+            "yesod": 0.0427,
+            "tirutz": 0.0175,
+            "avodah": 0.0106
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "התנגדות יוון במיוחד לחוקים הנעלמים מהשגת השכל האנושי",
+          "boundary_hash": "c4ec9c9cda97",
+          "phrase_span": {
+            "word_range": [
+              20,
+              38
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              20,
+              48
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0372,
+            "kushya": 0.6124,
+            "mashal": 0.0606,
+            "yesod": 0.2241,
+            "tirutz": 0.0561,
+            "avodah": 0.0096
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "שורש החוקים ברצון העליון שלמעלה מטעם והשגה",
+          "boundary_hash": "0f5fb6f8c79f",
+          "phrase_span": {
+            "word_range": [
+              48,
+              56
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              77
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0081,
+            "kushya": 0.5396,
+            "mashal": 0.0753,
+            "yesod": 0.3024,
+            "tirutz": 0.0601,
+            "avodah": 0.0146
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "עוררות מדת הרצון שלמעלה מהטעם על ידי קיום החוקים",
+          "boundary_hash": "06e8020bd362",
+          "phrase_span": {
+            "word_range": [
+              77,
+              95
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "extent_span": {
+            "word_range": [
+              77,
+              136
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "role_marginals": {
+            "opening": 0.0081,
+            "kushya": 0.5309,
+            "mashal": 0.0749,
+            "yesod": 0.3016,
+            "tirutz": 0.0672,
+            "avodah": 0.0172
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "kushya",
+          "summary_he": "כוונת יוון לבטל אהבת הלב לחוקים כדי שלא יעוררו הרצון",
+          "boundary_hash": "b98a57f57ec4",
+          "phrase_span": {
+            "word_range": [
+              136,
+              154
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "extent_span": {
+            "word_range": [
+              136,
+              175
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.548,
+            "mashal": 0.0901,
+            "yesod": 0.283,
+            "tirutz": 0.0553,
+            "avodah": 0.0184
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -507,6 +664,136 @@
           "phrase_he": "בחד קטירא אתקטר",
           "gloss_he": "ביטוי בזוהר שפירושו נקשר בקשר אחד בלתי נפרד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ייחוס בבל לעבודה זרה מדי לגילוי עריות ויוון לשפיכות דמים",
+          "boundary_hash": "f92879e81a2b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.2223,
+            "mashal": 0.0934,
+            "yesod": 0.6175,
+            "tirutz": 0.0458,
+            "avodah": 0.0176
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "הגדרת שפיכות דמים כהפרדה בין הגוף והנפש וסילוק הממוצע",
+          "boundary_hash": "7e0458e1837c",
+          "phrase_span": {
+            "word_range": [
+              37,
+              45
+            ],
+            "checksum_3cons": "היי"
+          },
+          "extent_span": {
+            "word_range": [
+              37,
+              69
+            ],
+            "checksum_3cons": "היי"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.041,
+            "mashal": 0.0748,
+            "yesod": 0.7543,
+            "tirutz": 0.1076,
+            "avodah": 0.0189
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "פירוד הקדושה מישראל במלכות יוון כבחינת שפיכות דמים רוחנית",
+          "boundary_hash": "7c176632507b",
+          "phrase_span": {
+            "word_range": [
+              69,
+              87
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              119
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.1555,
+            "mashal": 0.0671,
+            "yesod": 0.5741,
+            "tirutz": 0.1805,
+            "avodah": 0.0205
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "yesod",
+          "summary_he": "מידת יעקב בדביקות שלמה בלי שום פירוד כהיפוך מיוון",
+          "boundary_hash": "72fbd305c0cc",
+          "phrase_span": {
+            "word_range": [
+              119,
+              126
+            ],
+            "checksum_3cons": "והה"
+          },
+          "extent_span": {
+            "word_range": [
+              119,
+              167
+            ],
+            "checksum_3cons": "והה"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0384,
+            "mashal": 0.0652,
+            "yesod": 0.7517,
+            "tirutz": 0.1142,
+            "avodah": 0.0278
+          },
+          "resolves_step_id": "p2-m4"
+        }
       ]
     },
     {
@@ -677,7 +964,137 @@
           }
         ]
       },
-      "step_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
+      "step_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "תלות השכחה בריחוק ואי אפשרות השכחה בעת נתינת הלב",
+          "boundary_hash": "ac6cf92fea79",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              29
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0823,
+            "mashal": 0.1557,
+            "yesod": 0.3932,
+            "tirutz": 0.2975,
+            "avodah": 0.0661
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "היעדר השכחה אצל המלאכים ומשה רבינו מחמת דביקותם התמידית",
+          "boundary_hash": "b7f7c9c13fca",
+          "phrase_span": {
+            "word_range": [
+              29,
+              40
+            ],
+            "checksum_3cons": "ומל"
+          },
+          "extent_span": {
+            "word_range": [
+              29,
+              62
+            ],
+            "checksum_3cons": "ומל"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0509,
+            "mashal": 0.0988,
+            "yesod": 0.3773,
+            "tirutz": 0.3887,
+            "avodah": 0.0818
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "משל הדגים והמצוה להתמיד בדיבוק התורה להינצל משכחה",
+          "boundary_hash": "205ae9d7ea26",
+          "phrase_span": {
+            "word_range": [
+              62,
+              80
+            ],
+            "checksum_3cons": "ובכ"
+          },
+          "extent_span": {
+            "word_range": [
+              62,
+              142
+            ],
+            "checksum_3cons": "ובכ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0385,
+            "mashal": 0.0414,
+            "yesod": 0.0928,
+            "tirutz": 0.6461,
+            "avodah": 0.1794
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "כוונת יוון להחדיר פירוד כדי להשכיח את התורה מישראל",
+          "boundary_hash": "e1c17adab55e",
+          "phrase_span": {
+            "word_range": [
+              142,
+              155
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              163
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0394,
+            "mashal": 0.0394,
+            "yesod": 0.0969,
+            "tirutz": 0.5903,
+            "avodah": 0.2329
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -703,7 +1120,41 @@
           }
         ]
       },
-      "step_he": "חילוק שתי גזירות יוון בין פירוד ממטה לפירוד מלמעלה"
+      "step_he": "חילוק שתי גזירות יוון בין פירוד ממטה לפירוד מלמעלה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "חילוק שתי גזירות יוון בין פירוד ממטה לפירוד מלמעלה",
+          "boundary_hash": "75c0d6873f63",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0136,
+            "mashal": 0.0094,
+            "yesod": 0.0214,
+            "tirutz": 0.8607,
+            "avodah": 0.0926
+          },
+          "resolves_step_id": "p2-m4"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -774,6 +1225,46 @@
           "phrase_he": "לא יעצרום הגשם",
           "gloss_he": "מליצה מקראית שפירושה שטרדת החומריות והמלאכה לא תעכב את הדביקות"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "טעם היתר מלאכה בחנוכה כדי להישאר דבקים אף בעסק החול",
+          "boundary_hash": "d1369a072ad0",
+          "phrase_span": {
+            "word_range": [
+              3,
+              11
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.4378,
+            "mashal": 0.0157,
+            "yesod": 0.0256,
+            "tirutz": 0.1034,
+            "avodah": 0.4152
+          },
+          "hinge_span": {
+            "word_range": [
+              3,
+              4
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     }
   ],
@@ -836,7 +1327,8 @@
           69,
           191
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-03",
@@ -896,7 +1388,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-chanukah-5681-03-s02-02"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-02",
@@ -955,7 +1448,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-04",
@@ -1015,7 +1509,8 @@
         ]
       ],
       "angle_id": "ang-3a53e3c3",
-      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
+      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-05",
@@ -1088,7 +1583,8 @@
         }
       ],
       "angle_id": "ang-1d6dae2b",
-      "angle_label_he": "פירוש כפל הלשון בגזירת יוון להשכיח התורה ולהעביר מחוקי"
+      "angle_label_he": "פירוש כפל הלשון בגזירת יוון להשכיח התורה ולהעביר מחוקי",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-06",
@@ -1148,7 +1644,8 @@
           488,
           494
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s02-08",
@@ -1206,7 +1703,8 @@
         ]
       ],
       "angle_id": "ang-00b62a4e",
-      "angle_label_he": "ביאור המשל של קשת התפילה בראשית מלחמת החשמונאים בלחץ"
+      "angle_label_he": "ביאור המשל של קשת התפילה בראשית מלחמת החשמונאים בלחץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-03-s03-075",
@@ -1255,7 +1753,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s03-02",
@@ -1313,7 +1812,8 @@
           159,
           223
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s03-03",
@@ -1362,7 +1862,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5681-03-s03-03"
+      "unresolved_source_id": "unres-cit-chanukah-5681-03-s03-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s03-04",
@@ -1417,7 +1918,8 @@
           77,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-02",
@@ -1474,7 +1976,8 @@
         ]
       ],
       "angle_id": "ang-7bb690f4",
-      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-03",
@@ -1527,7 +2030,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_11.14",
       "angle_id": "ang-1d595e37",
-      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-04",
@@ -1578,7 +2082,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.6",
       "angle_id": "ang-74eecec1",
-      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית"
+      "angle_label_he": "מקור השכחה בריחוק ובפירוד ושמירת התורה מתוך דביקות תמידית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s04-05",
@@ -1635,7 +2140,8 @@
           135,
           172
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-03-s05-02",
@@ -1690,7 +2196,8 @@
           37,
           96
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-03-s06-01",
@@ -1748,7 +2255,8 @@
           270,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

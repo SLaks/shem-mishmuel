@@ -121,7 +121,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "פתיחה בקושיא על לשון מקרה הנאמר בגילוי הקץ ועתידות ישראל",
+          "boundary_hash": "077f8cfd6b77",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "role_marginals": {
+            "opening": 0.2207,
+            "kushya": 0.7068,
+            "mashal": 0.0211,
+            "yesod": 0.022,
+            "tirutz": 0.0205,
+            "avodah": 0.009
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -223,7 +256,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "שאלת אפשרות התשובה מתוך חולי הראש ודווי הלב",
+          "boundary_hash": "1c81c10e1fef",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0227,
+            "kushya": 0.6152,
+            "mashal": 0.0621,
+            "yesod": 0.2509,
+            "tirutz": 0.0443,
+            "avodah": 0.0048
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קושיית התועלת שבמלך כהמן מול פסוקי התוכחה בישעיהו וירמיהו",
+          "boundary_hash": "cc7fecaf4567",
+          "phrase_span": {
+            "word_range": [
+              46,
+              59
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              138
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.8248,
+            "mashal": 0.0353,
+            "yesod": 0.1137,
+            "tirutz": 0.0203,
+            "avodah": 0.0046
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -397,7 +494,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+          "boundary_hash": "55801da3dd6e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              203
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0649,
+            "mashal": 0.1283,
+            "yesod": 0.5548,
+            "tirutz": 0.2397,
+            "avodah": 0.0087
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -540,7 +671,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "ולפי האמור יש לפרש הא דכתיב אשר יקרא אתכם באחרית הימים,",
+          "boundary_hash": "050ee1226c0f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0454,
+            "mashal": 0.0781,
+            "yesod": 0.5574,
+            "tirutz": 0.2786,
+            "avodah": 0.038
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל דזהו ההפרש בין לשון מקרה בלא אלף כמ\"ש וקרהו אסון שבפ' ויגש ובין",
+          "boundary_hash": "1bd869309a0f",
+          "phrase_span": {
+            "word_range": [
+              62,
+              80
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              281
+            ],
+            "checksum_3cons": "כמו"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.006,
+            "mashal": 0.0119,
+            "yesod": 0.885,
+            "tirutz": 0.0907,
+            "avodah": 0.0061
+          },
+          "hinge_span": {
+            "word_range": [
+              62,
+              63
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -710,6 +914,72 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "שֶׁבְּעִתָּהּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בין קץ הצרות שבדניאל לקריאת התשובה שבדברי יעקב",
+          "boundary_hash": "828804803d72",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              134
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0436,
+            "mashal": 0.0135,
+            "yesod": 0.024,
+            "tirutz": 0.8891,
+            "avodah": 0.0294
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "סיוע ממניין שלושים הפעמים במסורה לכתיב יקרא בלשון קריאה",
+          "boundary_hash": "8d279df709b3",
+          "phrase_span": {
+            "word_range": [
+              134,
+              146
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              134,
+              173
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0383,
+            "mashal": 0.029,
+            "yesod": 0.0405,
+            "tirutz": 0.6686,
+            "avodah": 0.2198
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -762,7 +1032,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.1"
+      "source_version_url": "https://www.sefaria.org/Genesis_49.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s01-250",
@@ -818,7 +1089,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s02-251",
@@ -880,7 +1152,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_97b.14"
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_97b.14",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-03",
@@ -940,7 +1213,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_1.5",
       "angle_id": "ang-8776bdda",
-      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה"
+      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5678-02-02-049",
@@ -1019,7 +1293,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_9.13.2"
+      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_9.13.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5678-02-02",
@@ -1077,7 +1352,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_2.30",
       "angle_id": "ang-126bd2ca",
-      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה"
+      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-05",
@@ -1129,7 +1405,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_5.3",
       "angle_id": "ang-c3615977",
-      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה"
+      "angle_label_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s03-252",
@@ -1178,7 +1455,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-16",
@@ -1232,7 +1510,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Amos_5.2",
       "angle_id": "ang-a53b4f21",
-      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-17",
@@ -1290,7 +1569,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Song_of_Songs_5.2",
       "angle_id": "ang-b212d588",
-      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-06",
@@ -1348,7 +1628,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-19",
@@ -1397,7 +1678,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5678-02-19"
+      "unresolved_source_id": "unres-cit-vayechi-5678-02-19",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-08",
@@ -1451,7 +1733,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_4.14",
       "angle_id": "ang-96ba57c3",
-      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים"
+      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5678-02-09",
@@ -1511,7 +1794,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_31.29",
       "angle_id": "ang-8d4c48a8",
-      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים"
+      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-07",
@@ -1571,7 +1855,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_5.3",
       "angle_id": "ang-98d9845f",
-      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים"
+      "angle_label_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s04-253",
@@ -1620,7 +1905,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-10",
@@ -1683,7 +1969,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Daniel_10.14",
       "angle_id": "ang-092124c7",
-      "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה"
+      "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5678-02-s05-01",
@@ -1741,7 +2028,8 @@
         ]
       ],
       "angle_id": "ang-72b8b7ff",
-      "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה"
+      "angle_label_he": "יישוב יקרא באל״ף ביעקב מול יקרה בה״א בדניאל וראיית המסורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s05-254",
@@ -1797,7 +2085,8 @@
           120,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -135,7 +135,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור וארי",
+          "boundary_hash": "4401e3a32826",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.8109,
+            "kushya": 0.1116,
+            "mashal": 0.0188,
+            "yesod": 0.0239,
+            "tirutz": 0.0261,
+            "avodah": 0.0086
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -210,7 +243,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש",
+          "boundary_hash": "db514f0010b0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.009,
+            "kushya": 0.98,
+            "mashal": 0.0033,
+            "yesod": 0.0048,
+            "tirutz": 0.0021,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -290,6 +363,71 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הָרַחֲמִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "השוואת פני אריה ושור במרכבה למידות חסד וגבורה",
+          "boundary_hash": "6f54a473ecf4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0652,
+            "kushya": 0.3807,
+            "mashal": 0.1076,
+            "yesod": 0.3625,
+            "tirutz": 0.0767,
+            "avodah": 0.0074
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "קדימת מידת הרחמים כתכלית וייעוד הדין להגבלת הרע",
+          "boundary_hash": "4070d251273d",
+          "phrase_span": {
+            "word_range": [
+              28,
+              46
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              115
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0192,
+            "kushya": 0.329,
+            "mashal": 0.1035,
+            "yesod": 0.4277,
+            "tirutz": 0.0984,
+            "avodah": 0.0223
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     },
     {
@@ -367,7 +505,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "kushya",
+          "summary_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+          "boundary_hash": "8f71b5f0067d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              180
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0126,
+            "kushya": 0.4207,
+            "mashal": 0.1436,
+            "yesod": 0.2479,
+            "tirutz": 0.1391,
+            "avodah": 0.036
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -420,7 +591,40 @@
           "expanded_he": "בית הלל"
         }
       ],
-      "step_he": "עליונות הארי והחסד על השור והדין במלוכה ובהלכה"
+      "step_he": "עליונות הארי והחסד על השור והדין במלוכה ובהלכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "עליונות הארי והחסד על השור והדין במלוכה ובהלכה",
+          "boundary_hash": "572e68eec8ba",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0138,
+            "kushya": 0.3482,
+            "mashal": 0.175,
+            "yesod": 0.2897,
+            "tirutz": 0.1346,
+            "avodah": 0.0386
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -609,7 +813,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "yesod",
+          "summary_he": "אך הנה ידוע מ\"ש האר\"י ז\"ל שלעתיד יהי' הגבורות יותר במעלה מהחסדים וע\"כ יהי'",
+          "boundary_hash": "969b7e3017b5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              275
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.3323,
+            "mashal": 0.0761,
+            "yesod": 0.4157,
+            "tirutz": 0.1498,
+            "avodah": 0.0174
+          },
+          "resolves_step_id": "p5-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "kushya",
+          "summary_he": "למה לעתיד כשיהי' הגבורות יותר במעלה לא תסוב המלוכה לזרע יוסף,",
+          "boundary_hash": "c575adc7090a",
+          "phrase_span": {
+            "word_range": [
+              280,
+              291
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              275,
+              300
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.6065,
+            "mashal": 0.0483,
+            "yesod": 0.2496,
+            "tirutz": 0.0809,
+            "avodah": 0.0127
+          },
+          "hinge_span": {
+            "word_range": [
+              280,
+              281
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -701,7 +977,72 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "yesod",
+          "summary_he": "קושיית הראשונים ופירוש הרשב״א במילת עד בברכת יהודה",
+          "boundary_hash": "11a885e4c4bd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.079,
+            "mashal": 0.3047,
+            "yesod": 0.3301,
+            "tirutz": 0.243,
+            "avodah": 0.0379
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "mashal",
+          "summary_he": "יישוב הפסוק כפשוטו שמתנת יהודה תיפסק בהשתוות השבטים",
+          "boundary_hash": "78469daadd13",
+          "phrase_span": {
+            "word_range": [
+              55,
+              71
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              55,
+              91
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.08,
+            "mashal": 0.3171,
+            "yesod": 0.3405,
+            "tirutz": 0.2128,
+            "avodah": 0.0443
+          }
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -796,7 +1137,41 @@
           "expanded_he": "ודוק היטב"
         }
       ],
-      "step_he": "ביעור הרע בידי משיח בן יוסף והכללתו במשיח בן דוד"
+      "step_he": "ביעור הרע בידי משיח בן יוסף והכללתו במשיח בן דוד",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "ביעור הרע בידי משיח בן יוסף והכללתו במשיח בן דוד",
+          "boundary_hash": "2bea0a868d67",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              189
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.052,
+            "mashal": 0.0849,
+            "yesod": 0.4997,
+            "tirutz": 0.3276,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -877,7 +1252,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה",
+          "boundary_hash": "2b9fb6077236",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              123
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.1932,
+            "mashal": 0.084,
+            "yesod": 0.2578,
+            "tirutz": 0.4151,
+            "avodah": 0.0475
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1017,6 +1426,111 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "שֶׁהַמַּלְאָכִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "הקדמה שהמלאכים מעוררים בלב האדם סיוע כפי מהותם",
+          "boundary_hash": "be6b61c97ba4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              29
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.0665,
+            "mashal": 0.0671,
+            "yesod": 0.1022,
+            "tirutz": 0.6304,
+            "avodah": 0.1305
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "tirutz",
+          "summary_he": "מיכאל וגבריאל עושים שלום בין אש ומים במרומים",
+          "boundary_hash": "f8217747bcf4",
+          "phrase_span": {
+            "word_range": [
+              29,
+              41
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              29,
+              66
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0331,
+            "mashal": 0.0328,
+            "yesod": 0.3443,
+            "tirutz": 0.4558,
+            "avodah": 0.1331
+          },
+          "hinge_span": {
+            "word_range": [
+              29,
+              31
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p5-m1"
+        },
+        {
+          "step_id": "p11-m3",
+          "seg_index": 11,
+          "move_index": 3,
+          "sub_label_he": "יא.3",
+          "stage": "tirutz",
+          "summary_he": "ירידת המלאכים ללב יהודה ויוסף לאיחודם והקדמת הגאולה",
+          "boundary_hash": "8678e3d431d9",
+          "phrase_span": {
+            "word_range": [
+              66,
+              84
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              214
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0116,
+            "mashal": 0.0128,
+            "yesod": 0.0245,
+            "tirutz": 0.8853,
+            "avodah": 0.0653
+          },
+          "resolves_step_id": "p5-m1"
+        }
       ]
     },
     {
@@ -1098,7 +1612,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "עבודת השבת באיחוד זכור ושמור בסיוע מלאכי השלום",
+          "boundary_hash": "436ae5154ba4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              136
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0269,
+            "mashal": 0.0201,
+            "yesod": 0.0562,
+            "tirutz": 0.5077,
+            "avodah": 0.3865
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1183,7 +1731,8 @@
           224,
           610
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-02",
@@ -1283,7 +1832,8 @@
           "one_line_note_he": "מפרש שהפסוק מבטיח שמשיח בן יוסף מאפרים ומשיח בן דוד מיהודה לא יתקנאו זה בזה.",
           "excerpt_he": "אפרים וכו׳. ר״ל משיח בן יוסף הבא מאפרים ומשיח בן דוד לא יתקנאו זה בזה ולא יצורו זה לזה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s03-01",
@@ -1365,7 +1915,8 @@
           0,
           29
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s03-02",
@@ -1423,7 +1974,8 @@
           0,
           29
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-03",
@@ -1493,7 +2045,8 @@
           "one_line_note_he": "המלבי״ם מפרש כבשם משמואל שפני אריה לימין הם כנגד מידת החסד והפנים שבשמאל כנגד מידת הדין.",
           "excerpt_he": "ודמות פניהם פני אדם ופני אריה, לפניו היה לו פני אדם, ולימין הפנים ההוא היה פני אריה, ולשמאלו פני שור, ומאחוריו היה פני נשר, ולא אמר פני אדם לארבעתם כמ\"ש בכ\"א מהם, שכבר אמר (בפסוק ה') דמות אדם להנה שידענו שהיה פני אדם לכל אחד ואחד וכבר בארו חכמי חרשים כי מדת החסד משמש לימין, ומדת הפחד משמאל, ותפארת אדם באמצע ממוזג בין"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s04-01",
@@ -1544,7 +2097,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_47a.6"
+      "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-08",
@@ -1643,7 +2197,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את לשון רשי ומסביר את המשמעות הרוחנית של המחשבה הראשונה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-16",
@@ -1700,7 +2255,8 @@
           429,
           520
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-17",
@@ -1758,7 +2314,8 @@
         ]
       ],
       "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
+      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s05-430",
@@ -1830,7 +2387,8 @@
           179,
           289
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s06-01",
@@ -1888,7 +2446,8 @@
           135,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-07-013",
@@ -1947,7 +2506,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-41f2dd3557"
+      "unresolved_source_id": "unres-41f2dd3557",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-20",
@@ -2060,7 +2620,8 @@
           "stance_note_he": "חולק ומקשה על מקור דברי רשי ועל הצורך בשתי הדרשות",
           "disputed_phrase_he": "ויברך אותם כלם במשמע"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5675-01-s07-01",
@@ -2140,7 +2701,8 @@
           "one_line_note_he": "מבאר שבברכת כל אלה שבטי ישראל הושוו כל השבטים יחד ליכלל כאגודה אחת למרות השוני ביניהם.",
           "excerpt_he": "כל אלה שבטי ישראל וכו'. הנה הרואה אשר הזכיר אשמת ראובן ושמעון ולוי היה אפשר לחשוב כי לבלתי צדיקים נחשבו לו. ע\"כ אמר כל אלה שבטי ישראל מתייחסת לתואר ישראל. וגם לא לתואר יעקב. וגם לא לו' שיחשוב כל א' לצדיק בפני עצמו אך לא שיושוו יחד ליכלל בכרך אחד על ההפרש רב שבין קצתם לשאר רק ראוים לכלול ליחד כלם כאחד. וזהו אומרו שנים"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s07-432",
@@ -2210,7 +2772,8 @@
           65,
           99
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-21",
@@ -2280,7 +2843,8 @@
           175,
           209
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s07-01",
@@ -2382,7 +2946,8 @@
           "one_line_note_he": "המלבי״ם מפרש ביחזקאל את אחדות הממלכה תחת מלך אחד והקשר בין משיח בן יוסף ליהודה.",
           "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-23",
@@ -2443,7 +3008,8 @@
           494,
           509
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-25",
@@ -2504,7 +3070,8 @@
         ]
       ],
       "angle_id": "ang-ebe5e0cf",
-      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-01-27",
@@ -2576,7 +3143,8 @@
           "one_line_note_he": "הפלא יועץ מביא פסוק לא יסור שבט מיהודה כראיה לקיום ראשי ישראל הקרובים למלכות בכל דור.",
           "excerpt_he": "ממשלה - עלינו לשבח לאדון הכל שבשפלנו זכר לנו ולא השבית לנו גואל, כאשר הבטיחנו על ידי יעקב אבינו עליו השלום (בראשית מח י) לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבא שילה. ובכל דור ודור ובכל עיר נמצאים ראשי עם קדש, שהם קרובים למלכות ולשררות, ברוך שחלק מכבודו ליראיו. והן אמת ששנו חכמים ז\"ל (אבות א, י) ואל תתודע לרשות."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-29",
@@ -2635,7 +3203,8 @@
           30,
           47
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-32",
@@ -2696,7 +3265,8 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-09-001",
@@ -2762,7 +3332,8 @@
           "sefaria_url": "https://www.sefaria.org/Sha%27ar_Ma%27amarei_Rashbi%2C_Parashat_Tetzei_1",
           "note_he": "שער מאמרי רשב״י לפרשת תצא על הריגת משיח בן יוסף"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-10-001",
@@ -2829,7 +3400,8 @@
           "sefaria_url": "https://www.sefaria.org/Zohar%2C_Vayigash_2.13",
           "note_he": "הזוהר בפרשת ויגש מבאר את התאחדות יהודה ויוסף והכנתם לאחדות הגאולה"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s10-01",
@@ -2899,7 +3471,8 @@
           "one_line_note_he": "הכתב והקבלה מברר מדוע לא יכול יוסף להתאפק וביקש להוציא את המצרים לפני שהתוודע אל אחיו.",
           "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s10-02",
@@ -2970,7 +3543,8 @@
           "one_line_note_he": "האהבת יהונתן מבאר שבזמן הגלות יש פירוד משפחות וממלכות ולעתיד יתאחדו ישראל להיות גוי אחד.",
           "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s10-437",
@@ -3042,7 +3616,8 @@
         }
       ],
       "angle_id": "ang-3a5e09ef",
-      "angle_label_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה"
+      "angle_label_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s10-03",
@@ -3099,7 +3674,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-9d9327e531"
+      "unresolved_source_id": "unres-9d9327e531",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s10-438",
@@ -3157,7 +3733,8 @@
           57,
           85
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-442",
@@ -3209,7 +3786,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_25.2",
       "angle_id": "ang-863778f8",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-443",
@@ -3309,7 +3887,8 @@
         }
       ],
       "angle_id": "ang-01fb94c2",
-      "angle_label_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה"
+      "angle_label_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-441",
@@ -3366,7 +3945,8 @@
           62,
           237
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s11-01",
@@ -3425,7 +4005,8 @@
           135,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s11-02",
@@ -3482,7 +4063,8 @@
           240,
           254
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-01-35",
@@ -3539,7 +4121,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_11.13"
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.13",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-36",
@@ -3596,7 +4179,8 @@
           67,
           77
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s12-01",
@@ -3652,7 +4236,8 @@
           91,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-01-37",
@@ -3712,7 +4297,8 @@
           150,
           169
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-38",
@@ -3770,7 +4356,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.1",
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -4080,12 +4667,12 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0057",
+      "theme_id": "mashiach-ben-yosef-uben-david",
       "centrality": "core",
       "distinctive_contribution_he": "ביעור הרע והכללת המידות"
     },
     {
-      "theme_id": "auto-theme-top-0318",
+      "theme_id": "shabbat-zachor-veshamor",
       "centrality": "core",
       "distinctive_contribution_he": "איחוד מדות האדם בשבת"
     }

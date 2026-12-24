@@ -280,6 +280,134 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הִתְוַדַּע"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "שאלת אמירת בצאתכם לשלום ומלאכי הנגלה והמצפון",
+          "boundary_hash": "13abd354e57c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "role_marginals": {
+            "opening": 0.1539,
+            "kushya": 0.6727,
+            "mashal": 0.0368,
+            "yesod": 0.0406,
+            "tirutz": 0.0787,
+            "avodah": 0.0173
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "מהות השבת כעונג פנימי והסרת המסך לפני הקידוש",
+          "boundary_hash": "e344d4a1f9ba",
+          "phrase_span": {
+            "word_range": [
+              99,
+              117
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              99,
+              150
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.4032,
+            "mashal": 0.1463,
+            "yesod": 0.2651,
+            "tirutz": 0.1617,
+            "avodah": 0.0179
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "משל המלך המקפל את הווילון והתגלות האהבה לישראל",
+          "boundary_hash": "a0d5d93078ee",
+          "phrase_span": {
+            "word_range": [
+              150,
+              168
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              150,
+              220
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0459,
+            "mashal": 0.1035,
+            "yesod": 0.3883,
+            "tirutz": 0.4311,
+            "avodah": 0.0297
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "התוודעות יוסף וביאור תפקיד המלאכים בדרך בלבד",
+          "boundary_hash": "718d024ea2de",
+          "phrase_span": {
+            "word_range": [
+              220,
+              232
+            ],
+            "checksum_3cons": "מעי"
+          },
+          "extent_span": {
+            "word_range": [
+              220,
+              264
+            ],
+            "checksum_3cons": "מעי"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0162,
+            "mashal": 0.0152,
+            "yesod": 0.0224,
+            "tirutz": 0.869,
+            "avodah": 0.0753
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -360,7 +488,8 @@
           "one_line_note_he": "המלבי״ם מפרש את משמעות המאמר המוסגר ולא עמד איש אתו בהתוודע יוסף אל אחיו.",
           "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-02-03",
@@ -419,7 +548,8 @@
         ]
       ],
       "angle_id": "ang-89c5cbac",
-      "angle_label_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול"
+      "angle_label_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-02-s01-373",
@@ -478,7 +608,8 @@
         ]
       ],
       "angle_id": "ang-26351a21",
-      "angle_label_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול"
+      "angle_label_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5672-02-s01-01",
@@ -534,7 +665,8 @@
           0,
           10
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-02-04",
@@ -598,7 +730,8 @@
           "one_line_note_he": "המלבים מפרש שהמלאכים מוזהרים לשאת את הצדיק על כפים לשמרו מכל נזק.",
           "excerpt_he": "(יא-יב) כי, יאמר הגם שמלאכיו אשר יצוה ה' לך ויזהירם לשמרך בכל דרכיך הם על כפים ישאונך ולא יניחו אותך לעבור על הארץ ברגליך, כי ייראו פן תגוף באבן רגלך אף נגיפה קלה, והם מוזהרים על שמירתך ולכן ישאו אותך על כפים בל תקרב אל דבר מזיק כלל:"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

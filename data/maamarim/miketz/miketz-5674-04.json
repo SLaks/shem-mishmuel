@@ -99,7 +99,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "מטרת פתיחת כל האוצרות וההארות בזמנים מקודשים לסילוק היאוש והתחלה מחדש",
+          "boundary_hash": "626753970af8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              109
+            ],
+            "checksum_3cons": "ויפ"
+          },
+          "role_marginals": {
+            "opening": 0.1882,
+            "kushya": 0.5379,
+            "mashal": 0.0513,
+            "yesod": 0.0513,
+            "tirutz": 0.12,
+            "avodah": 0.0513
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -159,7 +192,8 @@
           45,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-04-04",
@@ -216,7 +250,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Genesis_41.56.1"
+      "source_version_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Genesis_41.56.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-04-s01-01",
@@ -275,7 +310,8 @@
         ]
       ],
       "angle_id": "ang-16c93cd7",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

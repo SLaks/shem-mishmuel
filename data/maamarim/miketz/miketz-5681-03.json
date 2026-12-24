@@ -164,7 +164,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "בהא דיוסף סיבב להביא את בנימין אליו עוד טרם בוא יעקב,",
+          "boundary_hash": "f66ab2d9a5f0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "בהא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "בהא"
+          },
+          "role_marginals": {
+            "opening": 0.1171,
+            "kushya": 0.2378,
+            "mashal": 0.1078,
+            "yesod": 0.2651,
+            "tirutz": 0.2096,
+            "avodah": 0.0626
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "וי\"ל לדעתם ז\"ל כי באשר ידע יוסף שהתאספות השבטים הוא פועל דמיוני על העתיד",
+          "boundary_hash": "a180a06f45d2",
+          "phrase_span": {
+            "word_range": [
+              57,
+              75
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              130
+            ],
+            "checksum_3cons": "השת"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0242,
+            "mashal": 0.0175,
+            "yesod": 0.2609,
+            "tirutz": 0.6421,
+            "avodah": 0.0517
+          },
+          "hinge_span": {
+            "word_range": [
+              57,
+              58
+            ],
+            "checksum_3cons": "ויל"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -223,7 +294,8 @@
           206,
           274
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5681-03-s01-01",
@@ -284,7 +356,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-03-s01-290",
@@ -339,7 +412,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_42.9.1",
       "angle_id": "ang-e61a4910",
-      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים"
+      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-03-s01-291",
@@ -388,7 +462,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-03-04",
@@ -447,7 +522,8 @@
         ]
       ],
       "angle_id": "ang-ec5956e8",
-      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים"
+      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-03-01",
@@ -500,7 +576,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_37.17",
       "angle_id": "ang-b51252ce",
-      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים"
+      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

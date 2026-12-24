@@ -126,7 +126,40 @@
           "expanded_he": "על כל פנים"
         }
       ],
-      "step_he": "שאלת הדקדוק בבניין התפעל של ואתחנן כחנינה וחמלה על הזולת"
+      "step_he": "שאלת הדקדוק בבניין התפעל של ואתחנן כחנינה וחמלה על הזולת",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "שאלת הדקדוק בבניין התפעל של ואתחנן כחנינה וחמלה על הזולת",
+          "boundary_hash": "f29c9d298a20",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "role_marginals": {
+            "opening": 0.1641,
+            "kushya": 0.7579,
+            "mashal": 0.0254,
+            "yesod": 0.0229,
+            "tirutz": 0.0194,
+            "avodah": 0.0103
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -177,7 +210,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי המקטרגים",
+          "boundary_hash": "b9172a776d97",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.3455,
+            "mashal": 0.1087,
+            "yesod": 0.4727,
+            "tirutz": 0.0553,
+            "avodah": 0.0089
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -222,7 +289,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישום העצה בתפילת משה שחמל על השכינה מול המקטרגים בביאת הארץ",
+          "boundary_hash": "ebdab18ca9b5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.2432,
+            "mashal": 0.1544,
+            "yesod": 0.2802,
+            "tirutz": 0.2855,
+            "avodah": 0.032
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -289,7 +390,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "הקבלת עשר לשונות התפילה לכוחות הנפש והגדרת הרצון שלמעלה מן הטעם",
+          "boundary_hash": "ab50ea9f9f7e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0492,
+            "mashal": 0.0948,
+            "yesod": 0.3127,
+            "tirutz": 0.5074,
+            "avodah": 0.034
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -326,7 +461,41 @@
           "expanded_he": "יתברך שמו"
         }
       ],
-      "step_he": "ביאור נוסף בואתחנן כתפילה מתוך חמלה ואהבת ה׳ להפקת רצונו"
+      "step_he": "ביאור נוסף בואתחנן כתפילה מתוך חמלה ואהבת ה׳ להפקת רצונו",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור נוסף בואתחנן כתפילה מתוך חמלה ואהבת ה׳ להפקת רצונו",
+          "boundary_hash": "cf6165c74214",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0242,
+            "mashal": 0.0391,
+            "yesod": 0.1253,
+            "tirutz": 0.7788,
+            "avodah": 0.0309
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -411,6 +580,40 @@
           "phrase_he": "שבת קביע וקיימא",
           "gloss_he": "ביטוי ארמי שיום השבת קבוע ועומד מאליו מעת הבריאה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "קדושת השבת כגילוי בחירת ישראל ורצון ה׳ שלמעלה מן הטעם",
+          "boundary_hash": "66ace07a4a7b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              133
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.1456,
+            "mashal": 0.0331,
+            "yesod": 0.0648,
+            "tirutz": 0.5005,
+            "avodah": 0.2542
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -460,7 +663,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "avodah",
+          "summary_he": "התעוררות לב ישראל בשבת להתרפק באהבה ולקבוע מידה זו לימי החול",
+          "boundary_hash": "e27b2ef72b04",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.0429,
+            "mashal": 0.0413,
+            "yesod": 0.0627,
+            "tirutz": 0.337,
+            "avodah": 0.5109
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -572,7 +808,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מבהיר את הקושי הלשוני שעמד ביסוד פירוש רש\"י"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-01",
@@ -622,7 +859,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_19.17"
+      "source_version_url": "https://www.sefaria.org/Job_19.17",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-02",
@@ -712,7 +950,8 @@
           "one_line_note_he": "אגרא דכלה מביא מתלמידי הבעל שם טוב לכוון בתפילה על צער השכינה לצורך גבוה",
           "excerpt_he": "ויש לפרש עוד אמו\"ר לה\"ם (במדבר ו כג). דהנה כתבו תלמידי הבעש\"ט מה שקיבלו מרבם הקדוש, שבהתפלל אדם על אחד מישראל על איזה חסרון שהגיע עדיו ח\"ו, אזי ישים מגמת תפילתו לצורך גבוה, כי ביש ח\"ו איזה חסרון לאיש הישראלי, אזי בודאי יש כביכול איזה פגם באם הבנים שכינה הקדושה, ושכינה מה אומרת וכו' (סנהדרין מ\"ו ע\"א). על כן ישים מגמת"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-01-s04-01",
@@ -784,7 +1023,8 @@
           "one_line_note_he": "מצודת דוד מפרש שהעברת רוח הטומאה היא ביטול יצר הרע ונביאי השקר מן הארץ",
           "excerpt_he": "אעביר מן הארץ. ר״ל היצה״ר לא יהיה עוד ולא ימצא עוד מי שינבא שקר כי תמלא הארץ דעה ויכירו השקר:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-07",
@@ -836,7 +1076,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_40.9",
       "angle_id": "ang-23accaec",
-      "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש"
+      "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-01-s07-043",
@@ -897,7 +1138,8 @@
           438,
           474
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-01-08",
@@ -962,7 +1204,8 @@
           300,
           326
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

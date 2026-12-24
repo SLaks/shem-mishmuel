@@ -269,6 +269,70 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "נִתּוֹסַף"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "קישור חי לצדיק חי עלמין והשפעת ראיית משה בארץ",
+          "boundary_hash": "fec65f5bf4bc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "רבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              103
+            ],
+            "checksum_3cons": "רבע"
+          },
+          "role_marginals": {
+            "opening": 0.324,
+            "kushya": 0.3491,
+            "mashal": 0.081,
+            "yesod": 0.1496,
+            "tirutz": 0.0631,
+            "avodah": 0.0332
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הבחנה בין ראייה לברכה לבין השקפה לרעה ומתנות עניים",
+          "boundary_hash": "8c5f8ef86133",
+          "phrase_span": {
+            "word_range": [
+              103,
+              114
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              212
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0063,
+            "kushya": 0.4016,
+            "mashal": 0.1182,
+            "yesod": 0.3942,
+            "tirutz": 0.0595,
+            "avodah": 0.0202
+          }
+        }
       ]
     },
     {
@@ -371,7 +435,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "שמירת הברית ככלי מוכשר לקבלת כל השפע האלוקי",
+          "boundary_hash": "270f2bbdc2ba",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0277,
+            "mashal": 0.0651,
+            "yesod": 0.465,
+            "tirutz": 0.426,
+            "avodah": 0.0153
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "שמירת בריתו של יוסף וכוונת יעקב לראותו בשיא דרגתו",
+          "boundary_hash": "d53a690f4838",
+          "phrase_span": {
+            "word_range": [
+              36,
+              53
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              124
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0154,
+            "mashal": 0.0145,
+            "yesod": 0.0407,
+            "tirutz": 0.8554,
+            "avodah": 0.0723
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -452,7 +582,8 @@
           "one_line_note_he": "דעת זקנים מבאר שיעקב השיב לשבטים די באמרכם שיוסף חי או שאל לרב העגלות.",
           "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-03-02",
@@ -514,7 +645,8 @@
         ]
       ],
       "angle_id": "ang-a706bb10",
-      "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק"
+      "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-03-s01-01",
@@ -573,7 +705,8 @@
         ]
       ],
       "angle_id": "ang-70f97190",
-      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה"
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-03-03",
@@ -643,7 +776,8 @@
           "one_line_note_he": "ההדר זקנים מבאר את בקשת משה לראות את הארץ הטובה לפני מותו ואת מסירות נפשו עבור ישראל.",
           "excerpt_he": "אעברה נא ואראה את הארץ הטובה. א\"ל הקב\"ה למשה כבר עשיתי לך דבר גדול שמחלתי לישראל עון העגל כי עלה במחשבתי להשמידם לולי מה שאמרת ואם אין מחני נא ועתה אם אתה רוצה שאשמידם אעלה אותך אל הארץ הטובה. השיב לו משה א\"כ ימותו כמה משה כמוני ואל תשמיד אותם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-03-01-016",
@@ -711,7 +845,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-425ee08e78"
+      "unresolved_source_id": "unres-425ee08e78",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-03-06",
@@ -778,7 +913,8 @@
           420,
           454
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-03-07",
@@ -865,7 +1001,8 @@
           "one_line_note_he": "חומת אנך מפרש את הפסוק במשלי על הקשר שבין חטא העריות לצורך במזון גשמי והשפע",
           "excerpt_he": "כי בעד אשה זונה וכו'. אפשר במ\"ש הרב המופלא עיר וקדיש כמהר\"ר חיים ן' עטר ז\"ל בספר אור החיים פרשת שלח שחקרו חכמי האמת כי הנה יש עוף ניזון בלי מזון רק באות נפשה שאפה רוח וברוח מתקיים ומדוע לא עשה ה' ככה לעם סגולתו רוח אחד להם לזונם ולכלכלם ואז היה לב ישראל פנוי לעבודתו כי רוב חטאות הצבור והיחיד נמשכים מצורך האכילה ועל פת"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-03-08",
@@ -924,7 +1061,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'arei_Orah,_Second_Gate,_Ninth_Sefirah_138"
+      "source_version_url": "https://www.sefaria.org/Sha'arei_Orah,_Second_Gate,_Ninth_Sefirah_138",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-03-s02-01",
@@ -985,7 +1123,8 @@
         ]
       ],
       "angle_id": "ang-c9c16f5f",
-      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים"
+      "angle_label_he": "מחשבת משה להשלים בעצמו שיעור הזיכוך ולהחזיר את עץ החיים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-03-10",
@@ -1055,7 +1194,8 @@
         ]
       ],
       "angle_id": "ang-e565b9c9",
-      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-03-11",
@@ -1137,7 +1277,8 @@
           "one_line_note_he": "הרשב״ם מפרש כי עיקר שמחת יעקב בבשורה היא עצם חיותו של יוסף ורצונו לראותו.",
           "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1214,7 +1355,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0162",
+      "theme_id": "shmirat-habrit",
       "centrality": "core",
       "distinctive_contribution_he": "התנאי המכשיר את יוסף לקבל ממידת יעקב"
     }

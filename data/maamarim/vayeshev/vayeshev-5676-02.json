@@ -118,7 +118,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח"
+      "step_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח",
+          "boundary_hash": "72e7b8c87c92",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.5708,
+            "kushya": 0.2491,
+            "mashal": 0.0592,
+            "yesod": 0.0524,
+            "tirutz": 0.0446,
+            "avodah": 0.0238
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -411,6 +444,167 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "מַהוּתוֹ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "מהות דוד המלך ומלך המשיח ודורו היא הכנעה גמורה להשם",
+          "boundary_hash": "79aab473356f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0615,
+            "kushya": 0.4559,
+            "mashal": 0.0641,
+            "yesod": 0.3695,
+            "tirutz": 0.0372,
+            "avodah": 0.0118
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הכנעה אינה שפלות פשוטה העלולה להביא לידי ייאוש והתרשלות",
+          "boundary_hash": "67143c24f4c6",
+          "phrase_span": {
+            "word_range": [
+              55,
+              64
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              55,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0111,
+            "kushya": 0.258,
+            "mashal": 0.0911,
+            "yesod": 0.567,
+            "tirutz": 0.0591,
+            "avodah": 0.0136
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "עיקר ההכנעה הוא תודעת עבד שאינו פטור מעבודה בכל מצב",
+          "boundary_hash": "eefd5ef7e2c3",
+          "phrase_span": {
+            "word_range": [
+              76,
+              93
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              76,
+              109
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.2503,
+            "mashal": 0.1022,
+            "yesod": 0.5579,
+            "tirutz": 0.066,
+            "avodah": 0.0194
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "המשנה והגמרא מלמדות לעבוד את השם שלא על מנת לקבל פרס",
+          "boundary_hash": "623f91d3ba5c",
+          "phrase_span": {
+            "word_range": [
+              109,
+              122
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              109,
+              133
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0694,
+            "mashal": 0.0922,
+            "yesod": 0.7127,
+            "tirutz": 0.1065,
+            "avodah": 0.0162
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "דוד ומלך המשיח כעבד נאמן הממשיך בעבודתו גם תחת עונש",
+          "boundary_hash": "42387f79be60",
+          "phrase_span": {
+            "word_range": [
+              133,
+              150
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              133,
+              212
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0272,
+            "mashal": 0.0577,
+            "yesod": 0.7725,
+            "tirutz": 0.1229,
+            "avodah": 0.0185
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -660,6 +854,168 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "תַּעֲלוּמוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "יעקב והשבטים ראו עצמם אבודים בגיהנום ונשארו בשק ובתענית",
+          "boundary_hash": "59e4397e72dc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0218,
+            "mashal": 0.0437,
+            "yesod": 0.1142,
+            "tirutz": 0.8049,
+            "avodah": 0.0143
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "מגמת אברהם והשבטים להעמיד עדה שלימה של עובדי השם",
+          "boundary_hash": "72830908efaf",
+          "phrase_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              98
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0389,
+            "mashal": 0.0594,
+            "yesod": 0.1904,
+            "tirutz": 0.6587,
+            "avodah": 0.0514
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "יהודה נשא אשה לשם שמיים מתוך תודעת עבד גם בצרה",
+          "boundary_hash": "6c3fde232b8b",
+          "phrase_span": {
+            "word_range": [
+              98,
+              108
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              141
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0294,
+            "mashal": 0.0278,
+            "yesod": 0.0546,
+            "tirutz": 0.7799,
+            "avodah": 0.1072
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "מעבדותם הנאמנה למרות אובדנם נברא אורו של מלך המשיח",
+          "boundary_hash": "66f0548661a0",
+          "phrase_span": {
+            "word_range": [
+              141,
+              154
+            ],
+            "checksum_3cons": "עכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              141,
+              164
+            ],
+            "checksum_3cons": "עכמ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0337,
+            "mashal": 0.0314,
+            "yesod": 0.0648,
+            "tirutz": 0.7222,
+            "avodah": 0.1471
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m5",
+          "seg_index": 3,
+          "move_index": 5,
+          "sub_label_he": "ג.5",
+          "stage": "tirutz",
+          "summary_he": "רק הקדוש ברוך הוא הכיר בעומק מחשבת יהודה וברא משיח",
+          "boundary_hash": "d849788d5c5a",
+          "phrase_span": {
+            "word_range": [
+              164,
+              182
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              164,
+              218
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0179,
+            "mashal": 0.0144,
+            "yesod": 0.0207,
+            "tirutz": 0.8311,
+            "avodah": 0.1139
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -727,7 +1083,8 @@
           68,
           454
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s11-02",
@@ -791,7 +1148,8 @@
           0,
           45
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-01",
@@ -854,7 +1212,8 @@
         ]
       ],
       "angle_id": "ang-1e7daae3",
-      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית"
+      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-02",
@@ -906,7 +1265,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zephaniah_3.12",
       "angle_id": "ang-43a43197",
-      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית"
+      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-03",
@@ -960,7 +1320,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Targum_Jonathan_on_Zephaniah_3.12",
       "angle_id": "ang-3bf606f0",
-      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית"
+      "angle_label_he": "מהות ההכנעה של דוד ומשיח כעבדות מוחלטת ללא פנייה עצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-04",
@@ -1018,7 +1379,8 @@
           78,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5676-02-s02-123",
@@ -1067,7 +1429,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5676-02-s02-124",
@@ -1124,7 +1487,8 @@
           506,
           533
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-01",
@@ -1197,7 +1561,8 @@
         }
       ],
       "angle_id": "ang-755c96d9",
-      "angle_label_he": "מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח"
+      "angle_label_he": "מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-02",
@@ -1295,7 +1660,8 @@
         ]
       ],
       "angle_id": "ang-c306a95c",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-06",
@@ -1358,7 +1724,8 @@
         ]
       ],
       "angle_id": "ang-36c6c8bf",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

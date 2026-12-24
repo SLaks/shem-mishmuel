@@ -128,7 +128,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+          "boundary_hash": "37ef368a9310",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.1222,
+            "kushya": 0.8017,
+            "mashal": 0.0198,
+            "yesod": 0.0343,
+            "tirutz": 0.014,
+            "avodah": 0.0081
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -331,7 +364,105 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "דברי חידושי הרי״ם שנגד גזירת השכחה זכו למדת הזכירה",
+          "boundary_hash": "c4bcf8dc1436",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0644,
+            "kushya": 0.2426,
+            "mashal": 0.0859,
+            "yesod": 0.5407,
+            "tirutz": 0.0575,
+            "avodah": 0.0089
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ביאור מידה כנגד מידה מרש״י על כאשר יענו אותו",
+          "boundary_hash": "652e17f33bd3",
+          "phrase_span": {
+            "word_range": [
+              31,
+              49
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              31,
+              72
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0561,
+            "kushya": 0.2409,
+            "mashal": 0.091,
+            "yesod": 0.4821,
+            "tirutz": 0.1027,
+            "avodah": 0.0272
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "מהות מדת הזכירה כזיכרון שורש הנשמה המביא לחיות בעבודה",
+          "boundary_hash": "6417b77d58cc",
+          "phrase_span": {
+            "word_range": [
+              72,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              72,
+              232
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0125,
+            "kushya": 0.2024,
+            "mashal": 0.0984,
+            "yesod": 0.5902,
+            "tirutz": 0.0742,
+            "avodah": 0.0224
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -440,7 +571,125 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "ויש לומר דהתגברות היוונים עליהם בענין זה עפ\"י מ\"ש הב\"ח שחטאם אז הי' התקררות",
+          "boundary_hash": "f67bff76f83d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.2412,
+            "mashal": 0.0923,
+            "yesod": 0.5675,
+            "tirutz": 0.0727,
+            "avodah": 0.0205
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר עוד שהתגברות היוונים עליהם בענין זה לא לבד לעונש הי' אלא לתועלתם,",
+          "boundary_hash": "65c2b559531c",
+          "phrase_span": {
+            "word_range": [
+              45,
+              59
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              138
+            ],
+            "checksum_3cons": "היע"
+          },
+          "role_marginals": {
+            "opening": 0.0103,
+            "kushya": 0.2222,
+            "mashal": 0.0659,
+            "yesod": 0.5924,
+            "tirutz": 0.0918,
+            "avodah": 0.0174
+          },
+          "hinge_span": {
+            "word_range": [
+              45,
+              47
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "kushya",
+          "summary_he": "למה שזכו, ולפי האמור אין הפירוש שזכו לזכירה היינו ימי החנוכה אלא בעוד היוונים",
+          "boundary_hash": "c92603f4509b",
+          "phrase_span": {
+            "word_range": [
+              143,
+              161
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              138,
+              210
+            ],
+            "checksum_3cons": "ליד"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.7446,
+            "mashal": 0.0426,
+            "yesod": 0.115,
+            "tirutz": 0.0849,
+            "avodah": 0.0105
+          },
+          "hinge_span": {
+            "word_range": [
+              143,
+              144
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -521,7 +770,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "ובמ\"ש יתישב הלשון כשעמדה מלכות יון הרשעה,",
+          "boundary_hash": "8f7f8c7547e8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0087,
+            "kushya": 0.2524,
+            "mashal": 0.1887,
+            "yesod": 0.2386,
+            "tirutz": 0.3024,
+            "avodah": 0.0093
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "למה נאמר על מלכות יון שעמדה,",
+          "boundary_hash": "1697104848f5",
+          "phrase_span": {
+            "word_range": [
+              52,
+              58
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              82
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.645,
+            "mashal": 0.1189,
+            "yesod": 0.1386,
+            "tirutz": 0.0801,
+            "avodah": 0.0153
+          },
+          "hinge_span": {
+            "word_range": [
+              52,
+              53
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -655,7 +976,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "yesod",
+          "summary_he": "נטילת מדת השכחה מן היוונים לשכוח כישלונות העבר בקדושה",
+          "boundary_hash": "574284f423f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              108
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.089,
+            "mashal": 0.1594,
+            "yesod": 0.4358,
+            "tirutz": 0.288,
+            "avodah": 0.0217
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "tirutz",
+          "summary_he": "שילוב הזכירה והשכחה בחנוכה ובשבת כאילו כל מלאכתך עשויה",
+          "boundary_hash": "74e44af87690",
+          "phrase_span": {
+            "word_range": [
+              108,
+              126
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              108,
+              227
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.1075,
+            "mashal": 0.1777,
+            "yesod": 0.3112,
+            "tirutz": 0.3481,
+            "avodah": 0.0491
+          },
+          "resolves_step_id": "p4-m3"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -722,7 +1109,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "קשר שבת לחנוכה על פי המהר״ל ומדת יעקב הכוללת שניהם",
+          "boundary_hash": "a7c29840064a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0274,
+            "mashal": 0.0485,
+            "yesod": 0.771,
+            "tirutz": 0.1202,
+            "avodah": 0.0313
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p4-m3"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -851,7 +1279,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "מהות יוסף כהתחדשות מתמדת בחיות הקדושה בדומה לנר חנוכה",
+          "boundary_hash": "dc7c8b6dc941",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              135
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0076,
+            "kushya": 0.0584,
+            "mashal": 0.0557,
+            "yesod": 0.0926,
+            "tirutz": 0.6683,
+            "avodah": 0.1174
+          },
+          "resolves_step_id": "p4-m3"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -1056,7 +1518,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "kushya",
+          "summary_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים",
+          "boundary_hash": "445c54558b09",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              217
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.3548,
+            "mashal": 0.0679,
+            "yesod": 0.0882,
+            "tirutz": 0.2848,
+            "avodah": 0.1992
+          }
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1128,6 +1623,47 @@
           "char_end": 161,
           "phrase_he": "דרגא דאית בי' שכחה",
           "gloss_he": "ארמית בזוהר מדרגה רוחנית נמוכה השולטת בה השכחה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "זכיית יוסף בפתרון החלום מכוח העלאת השכחה ובירור הניצוצות",
+          "boundary_hash": "3c5efc6460f0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              122
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0878,
+            "mashal": 0.0251,
+            "yesod": 0.5507,
+            "tirutz": 0.2556,
+            "avodah": 0.08
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p9-m1"
         }
       ]
     },
@@ -1208,7 +1744,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "פתרון קושיית שתי השנים ודברי הזוהר בחזרת השכחה לשמש לזכירה",
+          "boundary_hash": "ab4b2610d177",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0139,
+            "mashal": 0.0146,
+            "yesod": 0.0404,
+            "tirutz": 0.8069,
+            "avodah": 0.1225
+          },
+          "resolves_step_id": "p9-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1265,7 +1835,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5676-01-02",
@@ -1317,7 +1888,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_41.1"
+      "source_version_url": "https://www.sefaria.org/Genesis_41.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-146",
@@ -1407,7 +1979,8 @@
         }
       ],
       "angle_id": "ang-de3362ac",
-      "angle_label_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר"
+      "angle_label_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-147",
@@ -1484,7 +2057,8 @@
         }
       ],
       "angle_id": "ang-9d73b908",
-      "angle_label_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר"
+      "angle_label_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s02-148",
@@ -1541,7 +2115,8 @@
           327,
           343
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-06",
@@ -1598,7 +2173,8 @@
           50,
           142
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-s03-dw01",
@@ -1647,7 +2223,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_10.4"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_10.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5676-01-s03-01",
@@ -1699,7 +2276,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_1.12",
       "angle_id": "ang-08530647",
-      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-10",
@@ -1817,7 +2395,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב ומדייק את ניסוח רשי בכוונתו המתמדת של הקדוש ברוך הוא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-11",
@@ -1876,7 +2455,8 @@
         ]
       ],
       "angle_id": "ang-da0027a8",
-      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s03-149",
@@ -1925,7 +2505,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s03-150",
@@ -1974,7 +2555,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-15",
@@ -2031,7 +2613,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_44.2"
+      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_44.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s04-152",
@@ -2096,7 +2679,8 @@
         ]
       ],
       "angle_id": "ang-3c5fdc7f",
-      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s04-153",
@@ -2162,7 +2746,8 @@
           76,
           138
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-17",
@@ -2225,7 +2810,8 @@
         }
       ],
       "angle_id": "ang-6b03f8a2",
-      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-18",
@@ -2277,7 +2863,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.21",
       "angle_id": "ang-152a6624",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-20",
@@ -2343,7 +2930,8 @@
           0,
           32
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-21",
@@ -2411,7 +2999,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-24",
@@ -2483,7 +3072,8 @@
           76,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5676-01-s06-01",
@@ -2536,7 +3126,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_2.7",
       "angle_id": "ang-ee98fdc1",
-      "angle_label_he": "העלאת מדת השכחה לקדושה ושילובה עם הזכירה בשבת ובחנוכה"
+      "angle_label_he": "העלאת מדת השכחה לקדושה ושילובה עם הזכירה בשבת ובחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s06-01",
@@ -2608,7 +3199,8 @@
         }
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s07-154",
@@ -2666,7 +3258,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s07-01",
@@ -2732,7 +3325,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-miketz-5676-01-s07-154"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s08-01",
@@ -2790,7 +3384,8 @@
         ]
       ],
       "angle_id": "ang-edfb8d8e",
-      "angle_label_he": "מהות יוסף כהתחדשות מתמדת בחיות הקדושה בדומה לנר חנוכה"
+      "angle_label_he": "מהות יוסף כהתחדשות מתמדת בחיות הקדושה בדומה לנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-36",
@@ -2851,7 +3446,8 @@
         }
       ],
       "angle_id": "ang-ed2a8d13",
-      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל"
+      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-37",
@@ -2935,7 +3531,8 @@
         }
       ],
       "angle_id": "ang-48e723f5",
-      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים"
+      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-38",
@@ -3006,7 +3603,8 @@
           79,
           211
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s10-158",
@@ -3065,7 +3663,8 @@
         ]
       ],
       "angle_id": "ang-2b58476d",
-      "angle_label_he": "פשר שתי השנים בדחיית כוח השכחה והשבת הקדושה ככפליים"
+      "angle_label_he": "פשר שתי השנים בדחיית כוח השכחה והשבת הקדושה ככפליים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s10-01",
@@ -3124,7 +3723,8 @@
         ]
       ],
       "angle_id": "ang-1a0b41e8",
-      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב"
+      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s11-01",
@@ -3174,7 +3774,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_40.23"
+      "source_version_url": "https://www.sefaria.org/Genesis_40.23",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-01-s11-159",
@@ -3231,7 +3832,8 @@
           327,
           343
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

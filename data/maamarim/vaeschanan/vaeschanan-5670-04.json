@@ -121,7 +121,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "קושיא על פירוש רש״י הנראה כסתירה בין הגדלת עצמם למיעוט עצמם",
+          "boundary_hash": "92c0f45040dd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "לאמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "לאמ"
+          },
+          "role_marginals": {
+            "opening": 0.3805,
+            "kushya": 0.4271,
+            "mashal": 0.051,
+            "yesod": 0.0601,
+            "tirutz": 0.0579,
+            "avodah": 0.0234
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -393,7 +426,79 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "שילוב שפלות לפני השם ותקיפות מול אומות העולם כסור מרע ועשה טוב",
+          "boundary_hash": "7d1a7c14a4bc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              159
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.7639,
+            "mashal": 0.0586,
+            "yesod": 0.1052,
+            "tirutz": 0.0619,
+            "avodah": 0.008
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "עיקר התכלית בעשה טוב על פי המהר״ל ויישוב הסתירה בפסוק",
+          "boundary_hash": "c3f1eee00bdf",
+          "phrase_span": {
+            "word_range": [
+              159,
+              166
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              159,
+              233
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0136,
+            "mashal": 0.03,
+            "yesod": 0.5,
+            "tirutz": 0.4498,
+            "avodah": 0.0058
+          },
+          "hinge_span": {
+            "word_range": [
+              159,
+              161
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -476,7 +581,41 @@
           "expanded_he": "בבחינת"
         }
       ],
-      "step_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות"
+      "step_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות",
+          "boundary_hash": "e8dfa47aa0cc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0079,
+            "kushya": 0.0691,
+            "mashal": 0.067,
+            "yesod": 0.0888,
+            "tirutz": 0.4512,
+            "avodah": 0.316
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -567,7 +706,8 @@
           "one_line_note_he": "המלבים מבאר שאין מעלת ישראל בריבוי כמותי אלא בהיותם הפרי והסגולה המועטת מכל העמים",
           "excerpt_he": "לא מרבכם, ולא תאמר הלא טוב יותר שנקרב אותם אלינו להיות עמנו לעם אחד וברבות עם הדרת מלך ויהיו גם הם סגולה, עז\"א לא מרבכם מכל העמים חשק ה' בכם שאין ה' חפץ ברבוי עם, כי הפרי והסגולה היא מועטת, כמו שבעץ פרי העצים והעלים והקליפות הם רבים והפרי היא מעוטה, כן אתם המעט מכל העמים, כי אתם הלב והפרי והסגולה שהיא מועטת, והיא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-04-s02-01",
@@ -658,7 +798,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-04-06",
@@ -718,7 +859,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Hosea_7.11",
       "angle_id": "ang-2c3c02a3",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-04-s02-02",
@@ -791,7 +933,8 @@
         }
       ],
       "angle_id": "ang-59f448b0",
-      "angle_label_he": "חילוק בין תקיפות בסור מרע לשפלות בעשה טוב ויישוב פירוש"
+      "angle_label_he": "חילוק בין תקיפות בסור מרע לשפלות בעשה טוב ויישוב פירוש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-04-s02-008",
@@ -841,7 +984,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-04-08",
@@ -921,7 +1065,8 @@
           "one_line_note_he": "ברית משה מבאר את סוגיית ברכות המקשרת בין שמור לזכור לחיוב קידוש היום",
           "excerpt_he": "זכור (א) את יום השבת לקדשו כו'. בדברות הראשונות פ' יתרו פ\"כ פ\"ח כתיב זכור את יום השבת לקדשו ובברכות דף כ' ע\"ב הקשה הגמ' על מ\"ד ראב\"א נשים חייבות בקידוש היום דבר תורה אמאי מ\"ע. שהזמ\"ג היא ומשני רבא אמר קרא זכור ושמור כל שישנו בשמירה ישנו בזכירה כו' ומדאמר הגמ' מ\"ע ע\"פ מנה רבינו ז\"ל אותה, אלא אי המ\"ע דקידוש ביין דוקא או"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1088,7 +1233,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0318",
+      "theme_id": "shabbat-zachor-veshamor",
       "centrality": "flagship",
       "distinctive_contribution_he": "שמירה כהכנה לתכלית הזכירה בשני הלוחות"
     }

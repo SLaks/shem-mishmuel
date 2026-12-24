@@ -162,7 +162,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+          "boundary_hash": "b56857bd06d2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.2157,
+            "kushya": 0.7179,
+            "mashal": 0.0125,
+            "yesod": 0.0315,
+            "tirutz": 0.0167,
+            "avodah": 0.0058
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -215,7 +248,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+          "boundary_hash": "b2e2666adc6c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0117,
+            "kushya": 0.9231,
+            "mashal": 0.025,
+            "yesod": 0.0263,
+            "tirutz": 0.0119,
+            "avodah": 0.0021
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -423,7 +489,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "טעם אי הועלת הנשמות הגבוהות לעשו מחמת קליפת הגיאות המתגאה מן האורות",
+          "boundary_hash": "696d720fb3ff",
+          "phrase_span": {
+            "word_range": [
+              1,
+              9
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              96
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0159,
+            "kushya": 0.0667,
+            "mashal": 0.0276,
+            "yesod": 0.8683,
+            "tirutz": 0.0189,
+            "avodah": 0.0026
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "גילוי גיאות עשו והצורך בהוצאת הקדושה הבלועה בו כדי להכניעו",
+          "boundary_hash": "6db55ededee3",
+          "phrase_span": {
+            "word_range": [
+              96,
+              114
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              226
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.065,
+            "kushya": 0.2169,
+            "mashal": 0.0839,
+            "yesod": 0.4633,
+            "tirutz": 0.1395,
+            "avodah": 0.0315
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -642,7 +781,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "והנה בית יעקב אש הוא כענין שכתוב והי' אור ישראל לאש,",
+          "boundary_hash": "d30f4cf7d6ca",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              194
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0161,
+            "kushya": 0.3561,
+            "mashal": 0.1061,
+            "yesod": 0.3953,
+            "tirutz": 0.0967,
+            "avodah": 0.0297
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "mashal",
+          "summary_he": "כמשל הברזל באבן השואבת וכשהוא עולה במעלותיו מתנתקים ממקום טביעתם,",
+          "boundary_hash": "b3a1a9885797",
+          "phrase_span": {
+            "word_range": [
+              199,
+              209
+            ],
+            "checksum_3cons": "כמש"
+          },
+          "extent_span": {
+            "word_range": [
+              194,
+              361
+            ],
+            "checksum_3cons": "אתמ"
+          },
+          "role_marginals": {
+            "opening": 0.0102,
+            "kushya": 0.2368,
+            "mashal": 0.349,
+            "yesod": 0.3019,
+            "tirutz": 0.0837,
+            "avodah": 0.0184
+          },
+          "hinge_span": {
+            "word_range": [
+              199,
+              200
+            ],
+            "checksum_3cons": "כמש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -719,7 +930,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף",
+          "boundary_hash": "884e951f8f1f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              115
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.6557,
+            "mashal": 0.0567,
+            "yesod": 0.2077,
+            "tirutz": 0.0493,
+            "avodah": 0.0261
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -808,7 +1052,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "הוספת טעם לירידת יוסף לבית להוציא משם את נשמת אסנת",
+          "boundary_hash": "a2e34d9060c9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.011,
+            "kushya": 0.2766,
+            "mashal": 0.1388,
+            "yesod": 0.4563,
+            "tirutz": 0.0967,
+            "avodah": 0.0206
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1021,7 +1299,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "kushya",
+          "summary_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+          "boundary_hash": "b345879b28bc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              299
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.3663,
+            "mashal": 0.1502,
+            "yesod": 0.36,
+            "tirutz": 0.0886,
+            "avodah": 0.029
+          }
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -1072,7 +1383,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "הקבלת שתי הנרות לרוח משפט של יעקב ולרוח בער של יוסף",
+          "boundary_hash": "dd0c55fd194a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0373,
+            "mashal": 0.0695,
+            "yesod": 0.7833,
+            "tirutz": 0.0929,
+            "avodah": 0.0146
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1126,6 +1478,40 @@
           "char_end": 66,
           "phrase_he": "נתעבר",
           "gloss_he": "מושג קבלי של התלבשות נשמת צדיק באדם אחר כדי לחזקו בעבודתו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "עיבור נשמת יצחק ביוסף והדמיון בין כפיית המילה במצרים לחשמונאים",
+          "boundary_hash": "dc3e0af33194",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.0493,
+            "mashal": 0.0937,
+            "yesod": 0.4378,
+            "tirutz": 0.3856,
+            "avodah": 0.0304
+          },
+          "resolves_step_id": "p8-m1"
         }
       ]
     },
@@ -1192,7 +1578,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "חלוקת תפקידי משיח בן יוסף ומשיח בן דוד בבירור האומות",
+          "boundary_hash": "1ab69e293684",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.0713,
+            "mashal": 0.1085,
+            "yesod": 0.2812,
+            "tirutz": 0.4303,
+            "avodah": 0.1042
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1319,7 +1739,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב.1",
+          "stage": "tirutz",
+          "summary_he": "ולפי האמור יש לפרש דברי המדרש פרשה צ\"א הן יהרוס ולא יבנה משהרס הקב\"ה",
+          "boundary_hash": "7ee8d5a7e078",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0103,
+            "kushya": 0.0687,
+            "mashal": 0.1875,
+            "yesod": 0.2366,
+            "tirutz": 0.4109,
+            "avodah": 0.086
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p12-m2",
+          "seg_index": 12,
+          "move_index": 2,
+          "sub_label_he": "יב.2",
+          "stage": "kushya",
+          "summary_he": "למה לא נתקנאו על יהודה, ומלוכת יהודה הוטב בעיניהם,",
+          "boundary_hash": "ade7ffd2b189",
+          "phrase_span": {
+            "word_range": [
+              56,
+              65
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              304
+            ],
+            "checksum_3cons": "שהמ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.5527,
+            "mashal": 0.0962,
+            "yesod": 0.1088,
+            "tirutz": 0.2212,
+            "avodah": 0.0193
+          },
+          "hinge_span": {
+            "word_range": [
+              56,
+              57
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1380,7 +1872,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "yesod",
+          "summary_he": "הקבלת שלב שאול ודוד לסדר הגאולה העתידית של שני המשיחים",
+          "boundary_hash": "1ee60e7e0b67",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              87
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.074,
+            "mashal": 0.1417,
+            "yesod": 0.4503,
+            "tirutz": 0.2971,
+            "avodah": 0.0333
+          },
+          "resolves_step_id": "p12-m2"
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -1471,7 +1997,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "tirutz",
+          "summary_he": "ביאור המדרש שעצת השבטים להנהגה נוחה תתגשם רק לאחר הכנעת הרע",
+          "boundary_hash": "6af351900bf2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              106
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.0464,
+            "mashal": 0.0763,
+            "yesod": 0.1676,
+            "tirutz": 0.6806,
+            "avodah": 0.0262
+          },
+          "resolves_step_id": "p12-m2"
+        }
+      ]
     },
     {
       "seg_index": 15,
@@ -1521,7 +2081,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו.1",
+          "stage": "yesod",
+          "summary_he": "הקבלת שרי פרעה לקנה וושט וורידין לפי הארי הקדוש",
+          "boundary_hash": "6eb2df3bdf1d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0637,
+            "mashal": 0.0854,
+            "yesod": 0.4659,
+            "tirutz": 0.3162,
+            "avodah": 0.064
+          },
+          "resolves_step_id": "p8-m1"
+        },
+        {
+          "step_id": "p15-m2",
+          "seg_index": 15,
+          "move_index": 2,
+          "sub_label_he": "טו.2",
+          "stage": "tirutz",
+          "summary_he": "שליחות יוסף להכניע את שרי פרעה כהכנה להוצאת הניצוצות ממצרים",
+          "boundary_hash": "312023e0f6fe",
+          "phrase_span": {
+            "word_range": [
+              57,
+              75
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              120
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.1852,
+            "mashal": 0.0491,
+            "yesod": 0.1942,
+            "tirutz": 0.4516,
+            "avodah": 0.118
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -1790,7 +2416,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "tirutz",
+          "summary_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+          "boundary_hash": "0102f31710b2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              434
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0673,
+            "mashal": 0.017,
+            "yesod": 0.0724,
+            "tirutz": 0.7952,
+            "avodah": 0.0474
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 17,
@@ -1940,6 +2600,72 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "וּבְוַדַּאי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p17-m1",
+          "seg_index": 17,
+          "move_index": 1,
+          "sub_label_he": "יז.1",
+          "stage": "tirutz",
+          "summary_he": "הדיוק בתיבות כי אם שלכאורה הן לשון תנאי בבקשת יוסף",
+          "boundary_hash": "f2e4212d618f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0728,
+            "mashal": 0.0156,
+            "yesod": 0.0308,
+            "tirutz": 0.8171,
+            "avodah": 0.063
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p17-m2",
+          "seg_index": 17,
+          "move_index": 2,
+          "sub_label_he": "יז.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור התנאי והיפוך הקדושה שמשך יוסף להגברת גיאותו של שר המשקים",
+          "boundary_hash": "db18e884d1f0",
+          "phrase_span": {
+            "word_range": [
+              46,
+              64
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              233
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0264,
+            "mashal": 0.0245,
+            "yesod": 0.0493,
+            "tirutz": 0.7994,
+            "avodah": 0.0997
+          },
+          "resolves_step_id": "p8-m1"
+        }
       ]
     },
     {
@@ -2021,7 +2747,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p18-m1",
+          "seg_index": 18,
+          "move_index": 1,
+          "sub_label_he": "יח",
+          "stage": "tirutz",
+          "summary_he": "סיכום השגגה הכפולה של יוסף שדרשה מירוק של שתי שנים",
+          "boundary_hash": "1d8ecc9ad17e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              118
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0131,
+            "mashal": 0.0107,
+            "yesod": 0.0395,
+            "tirutz": 0.8549,
+            "avodah": 0.0807
+          },
+          "resolves_step_id": "p8-m1"
+        }
+      ]
     },
     {
       "seg_index": 19,
@@ -2062,7 +2822,40 @@
           "expanded_he": "במהרה בימינו"
         }
       ],
-      "step_he": "חתימה בטעם היות ארבע כוסות מדרבנן עד גמר תיקון שר המשקים"
+      "step_he": "חתימה בטעם היות ארבע כוסות מדרבנן עד גמר תיקון שר המשקים",
+      "blueprint_moves": [
+        {
+          "step_id": "p19-m1",
+          "seg_index": 19,
+          "move_index": 1,
+          "sub_label_he": "יט",
+          "stage": "avodah",
+          "summary_he": "חתימה בטעם היות ארבע כוסות מדרבנן עד גמר תיקון שר המשקים",
+          "boundary_hash": "d0f93fdff7d7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.1447,
+            "mashal": 0.0258,
+            "yesod": 0.0723,
+            "tirutz": 0.2656,
+            "avodah": 0.4881
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -2118,7 +2911,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-01-05",
@@ -2181,7 +2975,8 @@
         }
       ],
       "angle_id": "ang-41823400",
-      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-11",
@@ -2250,7 +3045,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s02-205",
@@ -2338,7 +3134,8 @@
         }
       ],
       "angle_id": "ang-b66416d2",
-      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5678-01-02-055",
@@ -2394,7 +3191,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah%2C_Miketz_1"
+      "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah%2C_Miketz_1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s02-01",
@@ -2455,7 +3253,8 @@
         ]
       ],
       "angle_id": "ang-6b12e961",
-      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-07",
@@ -2513,7 +3312,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_30.25",
       "angle_id": "ang-043847fe",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב"
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s03-01",
@@ -2594,7 +3394,8 @@
         }
       ],
       "angle_id": "ang-2a8fbccd",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב"
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-13",
@@ -2660,7 +3461,8 @@
           0,
           77
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-16",
@@ -2742,7 +3544,8 @@
         ]
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s04-206",
@@ -2808,7 +3611,8 @@
           187,
           565
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-18",
@@ -2861,7 +3665,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Obadiah_1.3",
       "angle_id": "ang-423fc0b2",
-      "angle_label_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות"
+      "angle_label_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s04-01",
@@ -2919,7 +3724,8 @@
         ]
       ],
       "angle_id": "ang-545d64f0",
-      "angle_label_he": "הגבלת מלכות אדום החסרת צורה רק מצד חובת החזרת המלכות"
+      "angle_label_he": "הגבלת מלכות אדום החסרת צורה רק מצד חובת החזרת המלכות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-08",
@@ -2970,7 +3776,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jeremiah_49.16"
+      "source_version_url": "https://www.sefaria.org/Jeremiah_49.16",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s04-02",
@@ -3031,7 +3838,8 @@
         ]
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-02",
@@ -3090,7 +3898,8 @@
         ]
       ],
       "angle_id": "ang-593e1d92",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-22",
@@ -3143,7 +3952,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Sukkah_28a.7.2",
       "angle_id": "ang-8da61c11",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-23",
@@ -3215,7 +4025,8 @@
         }
       ],
       "angle_id": "ang-c9713c7e",
-      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק"
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s05-01",
@@ -3269,7 +4080,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_106.18",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s05-03",
@@ -3340,7 +4152,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר ומבאר את פשט המילים הארמיות במדרש על פי הערוך"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-01-24",
@@ -3399,7 +4212,8 @@
         ]
       ],
       "angle_id": "ang-689b9a9c",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s05-02",
@@ -3457,7 +4271,8 @@
         ]
       ],
       "angle_id": "ang-16c93cd7",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-01-s06-01",
@@ -3519,7 +4334,8 @@
         }
       ],
       "angle_id": "ang-f2a6855e",
-      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף"
+      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-28",
@@ -3585,7 +4401,8 @@
           240,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s06-208",
@@ -3636,7 +4453,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_9.4"
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_9.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s06-01",
@@ -3687,7 +4505,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_39.12"
+      "source_version_url": "https://www.sefaria.org/Genesis_39.12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s07-01",
@@ -3747,7 +4566,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-32",
@@ -3804,7 +4624,8 @@
           60,
           113
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5678-01-08-026",
@@ -3861,7 +4682,8 @@
           15,
           41
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-01",
@@ -3919,7 +4741,8 @@
           29,
           48
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-02",
@@ -3978,7 +4801,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-03",
@@ -4039,7 +4863,8 @@
         }
       ],
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-04",
@@ -4092,7 +4917,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
       "angle_id": "ang-b3b68a9d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-05",
@@ -4152,7 +4978,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-01-09",
@@ -4203,7 +5030,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_4.4"
+      "source_version_url": "https://www.sefaria.org/Isaiah_4.4",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-01-38",
@@ -4255,7 +5083,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_106.18"
+      "source_version_url": "https://www.sefaria.org/Psalms_106.18",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5678-01-10-027",
@@ -4314,7 +5143,8 @@
           58,
           83
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s10-210",
@@ -4363,7 +5193,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s11-02",
@@ -4420,7 +5251,8 @@
           140,
           177
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s11-01",
@@ -4472,7 +5304,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_106.18"
+      "source_version_url": "https://www.sefaria.org/Psalms_106.18",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-44",
@@ -4522,7 +5355,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_61.5"
+      "source_version_url": "https://www.sefaria.org/Isaiah_61.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-01-s12-01",
@@ -4589,7 +5423,8 @@
         }
       ],
       "angle_id": "ang-65f162f2",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s12-211",
@@ -4662,7 +5497,8 @@
         ]
       ],
       "angle_id": "ang-93b63844",
-      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין"
+      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s12-02",
@@ -4722,7 +5558,8 @@
         }
       ],
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-48",
@@ -4774,7 +5611,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_8.6",
       "angle_id": "ang-5e07abab",
-      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין"
+      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s12-212",
@@ -4836,7 +5674,8 @@
           90,
           261
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s13-01",
@@ -4889,7 +5728,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_106.18",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s14-01",
@@ -4948,7 +5788,8 @@
         ]
       ],
       "angle_id": "ang-93b63844",
-      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין"
+      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-52",
@@ -5000,7 +5841,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_61.5",
       "angle_id": "ang-0fc2162a",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s15-213",
@@ -5066,7 +5908,8 @@
           156,
           166
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s15-01",
@@ -5120,7 +5963,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_106.18",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-04",
@@ -5179,7 +6023,8 @@
         ]
       ],
       "angle_id": "ang-bf5ede0e",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-60",
@@ -5241,7 +6086,8 @@
         ]
       ],
       "angle_id": "ang-1d1649d8",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-214",
@@ -5300,7 +6146,8 @@
           336,
           387
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s16-01",
@@ -5361,7 +6208,8 @@
         }
       ],
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s16-03",
@@ -5415,7 +6263,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "angle_id": "ang-7675c4b5",
-      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-215",
@@ -5464,7 +6313,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-01-s16-01",
@@ -5525,7 +6375,8 @@
           12,
           31
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-216",
@@ -5583,7 +6434,8 @@
           269,
           350
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-62",
@@ -5642,7 +6494,8 @@
           13,
           211
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-63",
@@ -5699,7 +6552,8 @@
           139,
           195
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s16-02",
@@ -5753,7 +6607,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_61.5",
       "angle_id": "ang-0fc2162a",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-66",
@@ -5809,7 +6664,8 @@
           91,
           217
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s17-217",
@@ -5872,7 +6728,8 @@
           99,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s18-01",
@@ -5926,7 +6783,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_106.18",
       "angle_id": "ang-4db5a25d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s18-02",
@@ -5989,7 +6847,8 @@
         }
       ],
       "angle_id": "ang-6a70c6b9",
-      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
+      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s18-218",
@@ -6049,7 +6908,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5678-01-19-030",
@@ -6099,7 +6959,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -6231,7 +7092,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0057",
+      "theme_id": "mashiach-ben-yosef-uben-david",
       "centrality": "core",
       "distinctive_contribution_he": "הכנעת הרשעה תחילה כתנאי למלכות שלום ורחמים"
     }

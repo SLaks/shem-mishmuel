@@ -293,6 +293,166 @@
           "phrase_he": "ג' צרופים",
           "gloss_he": "שלושה צירופי הוויה כנגד מדרגות נפש רוח ונשמה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "רמז פרק הזמן המדויק שבין כ\"ה באלול לכ\"ה בכסלו",
+          "boundary_hash": "b67c0ed2ab26",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "בכה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              22
+            ],
+            "checksum_3cons": "בכה"
+          },
+          "role_marginals": {
+            "opening": 0.3023,
+            "kushya": 0.3229,
+            "mashal": 0.0766,
+            "yesod": 0.0954,
+            "tirutz": 0.1596,
+            "avodah": 0.0431
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "מדרש שלושת חודשי ההבחנה במתן תורה ובגיורת לפי המהר\"ל",
+          "boundary_hash": "4212063caa42",
+          "phrase_span": {
+            "word_range": [
+              22,
+              40
+            ],
+            "checksum_3cons": "והע"
+          },
+          "extent_span": {
+            "word_range": [
+              22,
+              67
+            ],
+            "checksum_3cons": "והע"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.4202,
+            "mashal": 0.1203,
+            "yesod": 0.2598,
+            "tirutz": 0.1584,
+            "avodah": 0.0347
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "הקבלת שלושת העולמות לנפש בכבד רוח בלב ונשמה במוח",
+          "boundary_hash": "41f149a8ad99",
+          "phrase_span": {
+            "word_range": [
+              67,
+              85
+            ],
+            "checksum_3cons": "ולד"
+          },
+          "extent_span": {
+            "word_range": [
+              67,
+              96
+            ],
+            "checksum_3cons": "ולד"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0441,
+            "mashal": 0.0915,
+            "yesod": 0.3457,
+            "tirutz": 0.4908,
+            "avodah": 0.0262
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "הצורך בשלושה חודשים להשלמת זיכוך גוף נפש ושכל",
+          "boundary_hash": "7b670164156a",
+          "phrase_span": {
+            "word_range": [
+              96,
+              114
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              149
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0189,
+            "mashal": 0.0352,
+            "yesod": 0.1405,
+            "tirutz": 0.7767,
+            "avodah": 0.0281
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "התחדשות הזיכוך בסליחות בכ\"ה באלול והופעת האור בנשמה בחנוכה",
+          "boundary_hash": "b55e90758348",
+          "phrase_span": {
+            "word_range": [
+              149,
+              167
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              149,
+              253
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0177,
+            "mashal": 0.014,
+            "yesod": 0.0227,
+            "tirutz": 0.8232,
+            "avodah": 0.1206
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -355,7 +515,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-01-s02-02",
@@ -413,7 +574,8 @@
         ]
       ],
       "angle_id": "ang-0d692570",
-      "angle_label_he": "הבחנת ישועות נסים ונפלאות והתאמת כסלו לשביתת הטבע"
+      "angle_label_he": "הבחנת ישועות נסים ונפלאות והתאמת כסלו לשביתת הטבע",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-01-s02-004",
@@ -483,7 +645,8 @@
           384,
           458
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-01-s02-04",
@@ -549,7 +712,8 @@
         }
       ],
       "angle_id": "ang-232d6825",
-      "angle_label_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח"
+      "angle_label_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-01-s02-003",
@@ -606,7 +770,8 @@
           245,
           301
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-01-s02-07",
@@ -665,7 +830,8 @@
         ]
       ],
       "angle_id": "ang-3b698466",
-      "angle_label_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח"
+      "angle_label_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -150,7 +150,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף",
+          "boundary_hash": "cf18e36b30f2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              171
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0871,
+            "kushya": 0.6111,
+            "mashal": 0.0624,
+            "yesod": 0.0775,
+            "tirutz": 0.128,
+            "avodah": 0.0338
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -201,7 +234,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "ובאמת שהרמב\"ן כתב שיעקב לא ידע מן המכירה כל ימיו,",
+          "boundary_hash": "0b157066a613",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              96
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0109,
+            "kushya": 0.0616,
+            "mashal": 0.0769,
+            "yesod": 0.2627,
+            "tirutz": 0.5464,
+            "avodah": 0.0416
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה תתענו ה' מדרכך כשרצית נתת בלבם לאהוב כשרצית נתת בלבם לשנוא,",
+          "boundary_hash": "b7e7e60a0ea7",
+          "phrase_span": {
+            "word_range": [
+              101,
+              113
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              133
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.4832,
+            "mashal": 0.0212,
+            "yesod": 0.0311,
+            "tirutz": 0.2081,
+            "avodah": 0.2537
+          },
+          "hinge_span": {
+            "word_range": [
+              101,
+              102
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -295,7 +400,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-04-06",
@@ -389,7 +495,8 @@
           "one_line_note_he": "השפתי כהן מפרש מדוע נאמר על יוסף שהוא השליט והוא המשביר להורות על ענוותנותו ורחמנותו.",
           "excerpt_he": "ויוסף הוא השליט על הארץ הוא המשביר. להראות שפלותו וענותנותו שאע\"פ שהוא השליט לא נהג שררה בעצמו אלא הוא המשביר וכדי להראות רחמנותו וכדי שהם גם כן ירחמו עליהם בגלות, והם היו כולם כפויי טובה שנאמר אשר לא ידע את יוסף, וגם כדי להראות את אחיו כמו שאמר ויזכור יוסף את החלומות. ובמדרש שלש גזירות גזר יוסף, שלא יכנס עבד ויקח בר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-04-s01-02",
@@ -459,7 +566,8 @@
           "one_line_note_he": "הקדושת לוי מדייק בפסוקי יוסף בפרשת מקץ מדוע הקדים זאת עשו וחיו לאמירת את האלקים אני ירא.",
           "excerpt_he": "ויאמר אליהם יוסף ביום השלישי זאת עשו וחיו את האלהים אני ירא אם כנים אתם אחיכם כו' ואת אחיכם הקטן כו' ויעשו כן (בראשית מב, יח-יט). ויש לדקדק לפי הפשט את האלהים אני ירא, הוי ליה לומר מקודם זאת עשו וחיו. ותו מה שאמר הכתוב ויעשו כן, דמשמע שעשו מיד והלא הבאת בנימין היה אחרי כן אחר עלותם לאביהם וירידתם אחר כך למצרים בהסכמת"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-04-05",
@@ -519,7 +627,8 @@
         ]
       ],
       "angle_id": "ang-bc42cb54",
-      "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף"
+      "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-04-s02-528",
@@ -572,7 +681,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.27.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.27.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-04-s02-529",
@@ -623,7 +733,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1"
+      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-04-s02-01",
@@ -691,7 +802,8 @@
         ]
       ],
       "angle_id": "ang-141df03d",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5679-04-s02-01",
@@ -758,7 +870,8 @@
         }
       ],
       "angle_id": "ang-635f3ecf",
-      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם"
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

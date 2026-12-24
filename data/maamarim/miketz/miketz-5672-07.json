@@ -213,6 +213,71 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בִּקְרִירוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "יישוב הסתירה בחינוך על ידי הרגל להתחלה מחדש והארת חנוכה",
+          "boundary_hash": "16f1ebfbc903",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              84
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.059,
+            "kushya": 0.6558,
+            "mashal": 0.0499,
+            "yesod": 0.1551,
+            "tirutz": 0.049,
+            "avodah": 0.0311
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "מדת יוסף המוסיף והולך ככוח החיות מול התחדשות היצר בכל יום",
+          "boundary_hash": "b33eaf03af94",
+          "phrase_span": {
+            "word_range": [
+              84,
+              102
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              84,
+              193
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.0528,
+            "mashal": 0.0515,
+            "yesod": 0.1859,
+            "tirutz": 0.6483,
+            "avodah": 0.0547
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -289,7 +354,8 @@
         ]
       ],
       "angle_id": "ang-8f21baf1",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-07-03",
@@ -342,7 +408,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_22.6",
       "angle_id": "ang-1a5e7d8e",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5672-07-s02-01",
@@ -397,7 +464,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.28",
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-07-09",
@@ -455,7 +523,8 @@
         ]
       ],
       "angle_id": "ang-7f1d9c89",
-      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף"
+      "angle_label_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

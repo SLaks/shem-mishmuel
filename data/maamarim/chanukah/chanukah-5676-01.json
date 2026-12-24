@@ -325,6 +325,166 @@
           "phrase_he": "דעקימת שפתיו היה מעשה",
           "gloss_he": "כלל תלמודי שתנועת השפתיים בעת הדיבור נחשבת למעשה גמור"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "שאלת המהרש״א בדבר לשון הרגיל בנר לעומת הזהיר במזוזה",
+          "boundary_hash": "a46394aab203",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "הרג"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              19
+            ],
+            "checksum_3cons": "הרג"
+          },
+          "role_marginals": {
+            "opening": 0.2827,
+            "kushya": 0.5159,
+            "mashal": 0.0249,
+            "yesod": 0.1394,
+            "tirutz": 0.0247,
+            "avodah": 0.0125
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "דברי האריז״ל בהקבלת מחשבה הרהור דיבור ומעשה לארבעה עולמות",
+          "boundary_hash": "375e730f465c",
+          "phrase_span": {
+            "word_range": [
+              19,
+              27
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              19,
+              65
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0284,
+            "kushya": 0.6732,
+            "mashal": 0.0351,
+            "yesod": 0.2311,
+            "tirutz": 0.0256,
+            "avodah": 0.0065
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "הבדל מחשבה כהתנוצצות והרהור כהתפשטות וכוח התקשרותם כתרין רעין",
+          "boundary_hash": "64b91df64ce5",
+          "phrase_span": {
+            "word_range": [
+              65,
+              83
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              167
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.2292,
+            "mashal": 0.0877,
+            "yesod": 0.6218,
+            "tirutz": 0.0454,
+            "avodah": 0.011
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "הולדת הקול מהתעמקות ההרהור כנגד אות ואו ושלימות הדיבור והמעשה",
+          "boundary_hash": "66f9be0cbb10",
+          "phrase_span": {
+            "word_range": [
+              167,
+              179
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "extent_span": {
+            "word_range": [
+              167,
+              247
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.2029,
+            "mashal": 0.0898,
+            "yesod": 0.6207,
+            "tirutz": 0.0621,
+            "avodah": 0.0215
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "איחוד שם השם בעבודה כשהמחשבה ההרהור הקול והמעשה מחוברים יחד",
+          "boundary_hash": "7531805add33",
+          "phrase_span": {
+            "word_range": [
+              247,
+              265
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              247,
+              313
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0233,
+            "mashal": 0.0454,
+            "yesod": 0.6111,
+            "tirutz": 0.3053,
+            "avodah": 0.0134
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -366,7 +526,41 @@
           }
         ]
       },
-      "step_he": "משל נר המצוה שמן פתילה וכלי כנגד מחשבה הרהור קול ומעשה"
+      "step_he": "משל נר המצוה שמן פתילה וכלי כנגד מחשבה הרהור קול ומעשה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "משל נר המצוה שמן פתילה וכלי כנגד מחשבה הרהור קול ומעשה",
+          "boundary_hash": "dd8de0fb4aa0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.062,
+            "mashal": 0.0964,
+            "yesod": 0.269,
+            "tirutz": 0.52,
+            "avodah": 0.0472
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -439,7 +633,79 @@
           }
         ]
       },
-      "step_he": "מלחמת היוונים בצירוף הדיבור והמעשה אל השכל ורמז תיבת חנוכה"
+      "step_he": "מלחמת היוונים בצירוף הדיבור והמעשה אל השכל ורמז תיבת חנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "והנה היוונים ימ\"ש שהי' ענינם חכמה אבל חכמה חיצונית והכחישו צורך הדיבור והמעשה,",
+          "boundary_hash": "eed1432c1381",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.2322,
+            "mashal": 0.0866,
+            "yesod": 0.2346,
+            "tirutz": 0.3865,
+            "avodah": 0.0574
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "[ויש לומר שזה רומז בתיבת חנוכה חנו כה,",
+          "boundary_hash": "61672bbef082",
+          "phrase_span": {
+            "word_range": [
+              58,
+              66
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              88
+            ],
+            "checksum_3cons": "שהו"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0307,
+            "mashal": 0.0354,
+            "yesod": 0.435,
+            "tirutz": 0.3836,
+            "avodah": 0.1143
+          },
+          "hinge_span": {
+            "word_range": [
+              58,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -590,7 +856,41 @@
           }
         ]
       },
-      "step_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה"
+      "step_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה",
+          "boundary_hash": "dfcfed1a538c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              149
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.018,
+            "mashal": 0.0173,
+            "yesod": 0.0279,
+            "tirutz": 0.8182,
+            "avodah": 0.1162
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -651,7 +951,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_23b.9",
       "angle_id": "ang-341c4911",
-      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל"
+      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s02-02",
@@ -716,7 +1017,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
       "angle_id": "ang-c8f180b1",
-      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל"
+      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5676-01-02-025",
@@ -766,7 +1068,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vag-chanukah-5676-01-02-025"
+      "unresolved_source_id": "unres-cit-vag-chanukah-5676-01-02-025",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s02-03",
@@ -818,7 +1121,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_28.27",
       "angle_id": "ang-ea554271",
-      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל"
+      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5676-01-s02-034",
@@ -867,7 +1171,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s02-07",
@@ -925,7 +1230,8 @@
         ]
       ],
       "angle_id": "ang-bf44f0ae",
-      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל"
+      "angle_label_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s04-01",
@@ -983,7 +1289,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim"
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-01-s04-01",
@@ -1052,7 +1359,8 @@
         "girsa_variant_note_he": "פרפרזה מקוצרת של לשון המדרש בשינוי סגנון קל"
       },
       "angle_id": "ang-2ea82c7f",
-      "angle_label_he": "מלחמת היוונים בצירוף הדיבור והמעשה אל השכל ורמז תיבת חנוכה"
+      "angle_label_he": "מלחמת היוונים בצירוף הדיבור והמעשה אל השכל ורמז תיבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s04-03",
@@ -1108,7 +1416,8 @@
           63,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s04-04",
@@ -1157,7 +1466,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s05-01",
@@ -1215,7 +1525,8 @@
         ]
       ],
       "angle_id": "ang-6b526d1e",
-      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה"
+      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-01-s05-02",
@@ -1273,7 +1584,8 @@
         ]
       ],
       "angle_id": "ang-91535965",
-      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה"
+      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1396,7 +1708,7 @@
       "distinctive_contribution_he": "החילוק בלשון הגמרא בין 'הרגיל בנר' לבין 'הזהיר במזוזה'."
     },
     {
-      "theme_id": "auto-theme-top-0069",
+      "theme_id": "chochmat-yavan-kedushat-hatorah",
       "centrality": "flagship",
       "distinctive_contribution_he": "ארבעת חלקי נר המצוה כמייחדים את ד' אותיות הוי\"ה באדם כנגד פילוסופיית יוון שניתקה את השכל מדיבור ומעשה."
     }

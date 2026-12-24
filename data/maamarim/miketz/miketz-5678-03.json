@@ -245,7 +245,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
+          "boundary_hash": "33443478bc29",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              272
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.1371,
+            "kushya": 0.2977,
+            "mashal": 0.0849,
+            "yesod": 0.3887,
+            "tirutz": 0.0567,
+            "avodah": 0.035
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -324,7 +357,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה",
+          "boundary_hash": "8cce82504a6b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0402,
+            "mashal": 0.0695,
+            "yesod": 0.4903,
+            "tirutz": 0.3795,
+            "avodah": 0.019
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -483,7 +550,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות",
+          "boundary_hash": "063136a08457",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              197
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0146,
+            "mashal": 0.0142,
+            "yesod": 0.02,
+            "tirutz": 0.819,
+            "avodah": 0.1305
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -542,7 +643,8 @@
           285,
           315
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s01-01",
@@ -596,7 +698,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s01-224",
@@ -645,7 +748,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s01-02",
@@ -706,7 +810,8 @@
         ]
       ],
       "angle_id": "ang-11b41fa0",
-      "angle_label_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
+      "angle_label_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s02-225",
@@ -755,7 +860,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s02-01",
@@ -815,7 +921,8 @@
         }
       ],
       "angle_id": "ang-fc248754",
-      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע"
+      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-03-10",
@@ -874,7 +981,8 @@
         ]
       ],
       "angle_id": "ang-713bb91a",
-      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-03-01",
@@ -930,7 +1038,8 @@
           170,
           184
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-03-11",
@@ -982,7 +1091,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_105.26",
       "angle_id": "ang-215a110e",
-      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s03-226",
@@ -1050,7 +1160,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף הנמקה עמוקה והלכתית לדברי רש״י על נתמלא הבית אורה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5678-03-s03-01",
@@ -1105,7 +1216,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
       "angle_id": "ang-b3b68a9d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

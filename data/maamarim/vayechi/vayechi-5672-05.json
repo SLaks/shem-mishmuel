@@ -128,7 +128,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "פתיחת הקושיא בנתינת הטעם בין שכם ויוסף לזמרי וקרח",
+          "boundary_hash": "78df361723a4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "בסו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "בסו"
+          },
+          "role_marginals": {
+            "opening": 0.5759,
+            "kushya": 0.3359,
+            "mashal": 0.0259,
+            "yesod": 0.0267,
+            "tirutz": 0.0233,
+            "avodah": 0.0123
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -277,7 +310,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "וכ\"ק אבי אדומו\"ר זצללה\"ה אמר כי נראה בגמרא שזמרי נמי כוונתו הי' לשם שמים",
+          "boundary_hash": "4cd63d205acb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכק"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              128
+            ],
+            "checksum_3cons": "וכק"
+          },
+          "role_marginals": {
+            "opening": 0.2157,
+            "kushya": 0.4738,
+            "mashal": 0.0527,
+            "yesod": 0.1952,
+            "tirutz": 0.0549,
+            "avodah": 0.0078
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה נקרא כשפים שמכחישין פמליא של מעלה והוא כעין רוח רעה שהזכירו חכז\"ל שמעביר",
+          "boundary_hash": "20881216413c",
+          "phrase_span": {
+            "word_range": [
+              133,
+              151
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              128,
+              230
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.9278,
+            "mashal": 0.0121,
+            "yesod": 0.045,
+            "tirutz": 0.0102,
+            "avodah": 0.0018
+          },
+          "hinge_span": {
+            "word_range": [
+              133,
+              134
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -482,6 +586,116 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "בְּטַעֲנָתוֹ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "והנה בהא דיעק\"א ע\"ה הקפיד על שמעון ולוי,",
+          "boundary_hash": "2501c1196e89",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              192
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.6093,
+            "mashal": 0.0907,
+            "yesod": 0.2263,
+            "tirutz": 0.0669,
+            "avodah": 0.0042
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר עוד דגר שנתן דעתו להתגייר ולהטפל לכלל ישראל הרי הוא שפל רוח",
+          "boundary_hash": "a8182163e140",
+          "phrase_span": {
+            "word_range": [
+              197,
+              215
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              192,
+              343
+            ],
+            "checksum_3cons": "נעש"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0203,
+            "mashal": 0.032,
+            "yesod": 0.8281,
+            "tirutz": 0.1126,
+            "avodah": 0.0045
+          },
+          "hinge_span": {
+            "word_range": [
+              197,
+              199
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "kushya",
+          "summary_he": "מדוע לא שמו מעצור לרוחם, והם השיבוהו כי לא יכלו להתאפק מחמת כעסם על",
+          "boundary_hash": "468128b71701",
+          "phrase_span": {
+            "word_range": [
+              348,
+              366
+            ],
+            "checksum_3cons": "מדו"
+          },
+          "extent_span": {
+            "word_range": [
+              343,
+              388
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.4457,
+            "mashal": 0.046,
+            "yesod": 0.2548,
+            "tirutz": 0.2381,
+            "avodah": 0.0145
+          },
+          "hinge_span": {
+            "word_range": [
+              348,
+              349
+            ],
+            "checksum_3cons": "מדו"
+          }
+        }
       ]
     },
     {
@@ -574,7 +788,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "שורש הכעס בגאות והדמיון לכוונת פנחס וכלב ברחב",
+          "boundary_hash": "cda5e48ea2f3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0257,
+            "mashal": 0.0519,
+            "yesod": 0.1623,
+            "tirutz": 0.747,
+            "avodah": 0.0122
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "כישלון זמרי בגלל שארית התנשאות ממעשה שכם",
+          "boundary_hash": "7181f3fd735c",
+          "phrase_span": {
+            "word_range": [
+              61,
+              71
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              139
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0296,
+            "mashal": 0.0452,
+            "yesod": 0.1367,
+            "tirutz": 0.7515,
+            "avodah": 0.0359
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -699,6 +979,72 @@
           "note_he": "טעות דפוס בהחלפת ווי״ו ביו״ד בתיבת לאלקות",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "לֶאֱלֹקוּת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "העמדת מכירת יוסף על רצון קדוש ללא כעס",
+          "boundary_hash": "d336b545cc5e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0345,
+            "mashal": 0.0299,
+            "yesod": 0.1048,
+            "tirutz": 0.7013,
+            "avodah": 0.128
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "עיוות הדין מחמת רצון העובר כל חוק וגבול",
+          "boundary_hash": "5ec139f0266b",
+          "phrase_span": {
+            "word_range": [
+              56,
+              74
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              131
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0407,
+            "mashal": 0.0368,
+            "yesod": 0.1437,
+            "tirutz": 0.5578,
+            "avodah": 0.2185
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -843,6 +1189,40 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "בְּתִיאוּבְתָּא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "הקבלה בין חטא קרח ומים התחתונים לירושת מכירת יוסף",
+          "boundary_hash": "bf06f7913f11",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              194
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0963,
+            "mashal": 0.02,
+            "yesod": 0.0586,
+            "tirutz": 0.4885,
+            "avodah": 0.3338
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -908,7 +1288,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.6"
+      "source_version_url": "https://www.sefaria.org/Genesis_49.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-05-s01-056",
@@ -968,7 +1349,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.6"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-13",
@@ -1017,7 +1399,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-05-13"
+      "unresolved_source_id": "unres-cit-vayechi-5672-05-13",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-05-s02-058",
@@ -1073,7 +1456,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Horayot_10b.15"
+      "source_version_url": "https://www.sefaria.org/Horayot_10b.15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-05-s02-01",
@@ -1133,7 +1517,8 @@
         ]
       ],
       "angle_id": "ang-e036f548",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף"
+      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-05-s02-059",
@@ -1185,7 +1570,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Noach_29.8"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Noach_29.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-05-s02-060",
@@ -1237,7 +1623,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_82a.11"
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_82a.11",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-05-s03-061",
@@ -1293,7 +1680,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_34.13.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_34.13.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-14",
@@ -1342,7 +1730,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-05-14"
+      "unresolved_source_id": "unres-cit-vayechi-5672-05-14",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-07",
@@ -1396,7 +1785,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Judges_13.22",
       "angle_id": "ang-beabb0d4",
-      "angle_label_he": "טעם שתיקת יעקב ועצת הגיור לעומת חיפזון שמעון ולוי"
+      "angle_label_he": "טעם שתיקת יעקב ועצת הגיור לעומת חיפזון שמעון ולוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-08",
@@ -1450,7 +1840,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_29.23",
       "angle_id": "ang-d29a718e",
-      "angle_label_he": "טעם שתיקת יעקב ועצת הגיור לעומת חיפזון שמעון ולוי"
+      "angle_label_he": "טעם שתיקת יעקב ועצת הגיור לעומת חיפזון שמעון ולוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-05-s05-01",
@@ -1521,7 +1912,8 @@
         ]
       ],
       "angle_id": "ang-e036f548",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף"
+      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-15",
@@ -1570,7 +1962,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-05-15"
+      "unresolved_source_id": "unres-cit-vayechi-5672-05-15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-05-s05-02",
@@ -1624,7 +2017,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
       "angle_id": "ang-5fa33c96",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-09",
@@ -1683,7 +2077,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayishlach_1.2"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayishlach_1.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5672-05-12",
@@ -1753,7 +2148,8 @@
           163,
           403
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-sham-vayechi-5672-05-s06-688",
@@ -1811,7 +2207,8 @@
           67,
           236
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-05-s06-01",
@@ -1869,7 +2266,8 @@
         ]
       ],
       "angle_id": "ang-e036f548",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף"
+      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-16",
@@ -1918,7 +2316,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-05-16"
+      "unresolved_source_id": "unres-cit-vayechi-5672-05-16",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

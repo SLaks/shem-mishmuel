@@ -407,6 +407,167 @@
           "phrase_he": "טבול יום",
           "gloss_he": "מי שטבל מטומאתו וממתין להערב שמש לטהרה גמורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דברי התוספות בשבת שפך השמן היה מונח בקרקע בלי היסט",
+          "boundary_hash": "0981122799d8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "בתו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              22
+            ],
+            "checksum_3cons": "בתו"
+          },
+          "role_marginals": {
+            "opening": 0.263,
+            "kushya": 0.3149,
+            "mashal": 0.077,
+            "yesod": 0.1695,
+            "tirutz": 0.1373,
+            "avodah": 0.0384
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "קושיה מתוספות במגילה מדוע לא הקילו חכמים גם בהדלקת המנורה",
+          "boundary_hash": "5b1d360e5ff5",
+          "phrase_span": {
+            "word_range": [
+              22,
+              31
+            ],
+            "checksum_3cons": "ונש"
+          },
+          "extent_span": {
+            "word_range": [
+              22,
+              65
+            ],
+            "checksum_3cons": "ונש"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.3332,
+            "mashal": 0.1004,
+            "yesod": 0.4023,
+            "tirutz": 0.132,
+            "avodah": 0.0272
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "הקישור למנחות שבית חוניו נאמר בנבואת ישעיהו בארץ מצרים",
+          "boundary_hash": "84f8b2373933",
+          "phrase_span": {
+            "word_range": [
+              65,
+              82
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              90
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0261,
+            "mashal": 0.0555,
+            "yesod": 0.4004,
+            "tirutz": 0.5007,
+            "avodah": 0.0163
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "היתר מפורש מדברי נביא מונע גזירת חכמים מכוח סברת הטורי זהב",
+          "boundary_hash": "510413561299",
+          "phrase_span": {
+            "word_range": [
+              90,
+              103
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              90,
+              190
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0111,
+            "mashal": 0.02,
+            "yesod": 0.1483,
+            "tirutz": 0.8039,
+            "avodah": 0.0164
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "ראיות מגמרא פסחים וחגיגה שגזרו טומאה דרבנן גם לעניין מקדש",
+          "boundary_hash": "f7ce281903b6",
+          "phrase_span": {
+            "word_range": [
+              190,
+              202
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              190,
+              260
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0207,
+            "mashal": 0.0161,
+            "yesod": 0.0515,
+            "tirutz": 0.7678,
+            "avodah": 0.1418
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -463,7 +624,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.10.1",
       "angle_id": "ang-2d83c0bb",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-02",
@@ -532,7 +694,8 @@
           "char_end": 1357,
           "exact_text": "והא דמגילה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-09-s02-044",
@@ -600,7 +763,8 @@
         ]
       ],
       "angle_id": "ang-2ca69701",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-05",
@@ -667,7 +831,8 @@
         ]
       ],
       "angle_id": "ang-36946113",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-06",
@@ -723,7 +888,8 @@
           82,
           129
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-07",
@@ -783,7 +949,8 @@
         ]
       ],
       "angle_id": "ang-42044a4a",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-08",
@@ -843,7 +1010,8 @@
         ]
       ],
       "angle_id": "ang-df310f08",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-10",
@@ -901,7 +1069,8 @@
         ]
       ],
       "angle_id": "ang-d7a39f35",
-      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-11",
@@ -961,7 +1130,8 @@
           103,
           253
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

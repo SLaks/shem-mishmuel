@@ -198,7 +198,104 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "תמיהת העיכוב בליקוט הכסף ביד יוסף קודם הבאתו לפרעה",
+          "boundary_hash": "28802849f787",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0557,
+            "kushya": 0.7002,
+            "mashal": 0.0517,
+            "yesod": 0.0669,
+            "tirutz": 0.1002,
+            "avodah": 0.0253
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "יסוד האבני נזר שהכסף מסמל את ההשתוקקות שלעתידה להתקדש",
+          "boundary_hash": "88ae8df8696e",
+          "phrase_span": {
+            "word_range": [
+              47,
+              64
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              121
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0324,
+            "mashal": 0.0609,
+            "yesod": 0.2253,
+            "tirutz": 0.671,
+            "avodah": 0.0088
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "עבודת יוסף בזיכוך הרצונות המגושמים שלא ימשכו את ישראל",
+          "boundary_hash": "5ccc14a86d79",
+          "phrase_span": {
+            "word_range": [
+              121,
+              138
+            ],
+            "checksum_3cons": "לפי"
+          },
+          "extent_span": {
+            "word_range": [
+              121,
+              203
+            ],
+            "checksum_3cons": "לפי"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0713,
+            "mashal": 0.0139,
+            "yesod": 0.0198,
+            "tirutz": 0.8064,
+            "avodah": 0.0868
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -287,7 +384,8 @@
           "one_line_note_he": "העמק דבר מדגיש שהכתוב מספר בהבאת כל הכסף להראות את נאמנותו המלאה של יוסף למלוכה.",
           "excerpt_he": "וילקט יוסף וגו׳ ויבא יוסף וגו׳. הביא הכתוב אמונת יוסף כמה העשיר את המלוכה ולא העלים דבר ע״כ נתברך מעשה ידיו היינו האוצרות כי איש אמונים רב ברכות:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-06-02",
@@ -364,7 +462,8 @@
           "one_line_note_he": "סוד ישרים מביא את הגמרא בפסחים קי\"ט ומבאר שריכוז כל העושר בידי יוסף רומז לשמירת הברית",
           "excerpt_he": "ומאן דאמר מאחר הדברים האלה תוקפו של המן. ענין תוקפו של המן מורה על עשרו של המן המובא במדרש והנה כל מיני עשירות הנמצא בעולם מסתעפין מעושרו של יוסף כדאיתא בגמ' (פסחים קיט) כל כסף וזהב שבעולם יוסף לקטו וכו' והעשירות הנאמר בדברי תורה רומז על שמירת הברית וזה הי' עושרו של יוסף הנזכר בכל מקום בד\"ת כי יוסף הצדיק הוא מדוגל מאוד"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

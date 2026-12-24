@@ -169,7 +169,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "קושיא על דברי רש״י שהשבטים הלכו לשכם לרעות את עצמם"
+      "step_he": "קושיא על דברי רש״י שהשבטים הלכו לשכם לרעות את עצמם",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "קושיא על דברי רש״י שהשבטים הלכו לשכם לרעות את עצמם",
+          "boundary_hash": "75a7bbb17988",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              54
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.6529,
+            "kushya": 0.2806,
+            "mashal": 0.0165,
+            "yesod": 0.0205,
+            "tirutz": 0.0218,
+            "avodah": 0.0077
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -293,6 +326,39 @@
           "char_end": 460,
           "phrase_he": "בר חכים הוא לי'",
           "gloss_he": "תרגום אונקלוס לביטוי בן זקנים, כלומר בן חכם ותלמידו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
+          "boundary_hash": "0b6d86abe5bf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              123
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0302,
+            "kushya": 0.9232,
+            "mashal": 0.0139,
+            "yesod": 0.0209,
+            "tirutz": 0.0096,
+            "avodah": 0.0022
+          }
         }
       ]
     },
@@ -576,6 +642,172 @@
           "phrase_he": "ולא יכנף עוד מוריך",
           "gloss_he": "לא יתכסה ויתרחק ממך עוד המורה והמאיר האלקי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "בת הקול שקנסה את דוד בחלוקת המלוכה על פסקו למפיבושת",
+          "boundary_hash": "44b5f4afaf54",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.1207,
+            "kushya": 0.3655,
+            "mashal": 0.0746,
+            "yesod": 0.3387,
+            "tirutz": 0.0936,
+            "avodah": 0.0069
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "תמיהה על מידת העונש ועל יישוב מחלוקת רב ושמואל",
+          "boundary_hash": "26b097b3f1f3",
+          "phrase_span": {
+            "word_range": [
+              28,
+              35
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              54
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "role_marginals": {
+            "opening": 0.0109,
+            "kushya": 0.923,
+            "mashal": 0.0106,
+            "yesod": 0.0373,
+            "tirutz": 0.0146,
+            "avodah": 0.0036
+          },
+          "hinge_span": {
+            "word_range": [
+              28,
+              30
+            ],
+            "checksum_3cons": "ואי"
+          }
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "kushya",
+          "summary_he": "תפקיד משיח בן יוסף לכלות את עמלק וגוג ומגוג",
+          "boundary_hash": "9381c7f0b24f",
+          "phrase_span": {
+            "word_range": [
+              54,
+              66
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              54,
+              114
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0671,
+            "kushya": 0.3805,
+            "mashal": 0.1052,
+            "yesod": 0.3562,
+            "tirutz": 0.081,
+            "avodah": 0.0099
+          }
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "משיח בן יוסף מסלק את העננים המסתירים את אור האלקי",
+          "boundary_hash": "c5a5b46cf167",
+          "phrase_span": {
+            "word_range": [
+              114,
+              128
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              114,
+              153
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0172,
+            "kushya": 0.3441,
+            "mashal": 0.1158,
+            "yesod": 0.4108,
+            "tirutz": 0.0899,
+            "avodah": 0.0223
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "yesod",
+          "summary_he": "לאחר הסרת החושך מאיר משיח בן דוד וממשיך דעת אלקים",
+          "boundary_hash": "8334efec59c5",
+          "phrase_span": {
+            "word_range": [
+              153,
+              168
+            ],
+            "checksum_3cons": "ואח"
+          },
+          "extent_span": {
+            "word_range": [
+              153,
+              213
+            ],
+            "checksum_3cons": "ואח"
+          },
+          "role_marginals": {
+            "opening": 0.0182,
+            "kushya": 0.3128,
+            "mashal": 0.1049,
+            "yesod": 0.4312,
+            "tirutz": 0.1065,
+            "avodah": 0.0265
+          },
+          "resolves_step_id": "p4-m3"
+        }
       ]
     },
     {
@@ -758,6 +990,101 @@
           "note_he": "נשמטה יו״ד בציטוט המקרא מן הפסוק ויעש חיל",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "חַיִל"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "קדימת מלוכת שאול לכלות אויבים כדוגמת משיח בן יוסף",
+          "boundary_hash": "bac00826281b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0243,
+            "kushya": 0.4134,
+            "mashal": 0.1384,
+            "yesod": 0.2449,
+            "tirutz": 0.1429,
+            "avodah": 0.0361
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "אלמלא כשלון שאול היה יהונתן משנה לדוד בלא מלחמות",
+          "boundary_hash": "b0ff116c3ee1",
+          "phrase_span": {
+            "word_range": [
+              81,
+              87
+            ],
+            "checksum_3cons": "ואל"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              138
+            ],
+            "checksum_3cons": "ואל"
+          },
+          "role_marginals": {
+            "opening": 0.0203,
+            "kushya": 0.4359,
+            "mashal": 0.121,
+            "yesod": 0.2511,
+            "tirutz": 0.1411,
+            "avodah": 0.0305
+          }
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "kushya",
+          "summary_he": "קלקול שאול בעמלק העביר את המלחמות לדוד ועיכב המקדש",
+          "boundary_hash": "fed6367e18d8",
+          "phrase_span": {
+            "word_range": [
+              138,
+              156
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              138,
+              175
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0093,
+            "kushya": 0.7695,
+            "mashal": 0.0474,
+            "yesod": 0.1017,
+            "tirutz": 0.0609,
+            "avodah": 0.0113
+          }
         }
       ]
     },
@@ -1303,6 +1630,179 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "כְּדִכְתִיב"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "kushya",
+          "summary_he": "שאלה מדוע נבחר שאול משבט בנימין ולא מזרע יוסף",
+          "boundary_hash": "d303b1f256ae",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.9207,
+            "mashal": 0.0132,
+            "yesod": 0.0519,
+            "tirutz": 0.0109,
+            "avodah": 0.0016
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              3
+            ],
+            "checksum_3cons": "אךי"
+          }
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "kushya",
+          "summary_he": "תמיהה איך אדם ענק כירבעם נפל לחטא העגלים ודחה תשובה",
+          "boundary_hash": "8ddd6addf323",
+          "phrase_span": {
+            "word_range": [
+              20,
+              38
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              20,
+              160
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.7204,
+            "mashal": 0.0709,
+            "yesod": 0.1773,
+            "tirutz": 0.025,
+            "avodah": 0.0035
+          }
+        },
+        {
+          "step_id": "p6-m3",
+          "seg_index": 6,
+          "move_index": 3,
+          "sub_label_he": "ו.3",
+          "stage": "yesod",
+          "summary_he": "הסבר על פי הרמב״ן שפגם קל בשורש מתרבה בענפים",
+          "boundary_hash": "b61147112d9a",
+          "phrase_span": {
+            "word_range": [
+              160,
+              173
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              160,
+              284
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.1325,
+            "mashal": 0.0484,
+            "yesod": 0.7784,
+            "tirutz": 0.0317,
+            "avodah": 0.0055
+          },
+          "hinge_span": {
+            "word_range": [
+              160,
+              162
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p6-m4",
+          "seg_index": 6,
+          "move_index": 4,
+          "sub_label_he": "ו.4",
+          "stage": "kushya",
+          "summary_he": "הזוהר משווה שתיקה במקום חובת תוכחה לפגם דיבור ולשון הרע",
+          "boundary_hash": "132dafce7f58",
+          "phrase_span": {
+            "word_range": [
+              284,
+              302
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              284,
+              391
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0062,
+            "kushya": 0.3406,
+            "mashal": 0.1428,
+            "yesod": 0.3598,
+            "tirutz": 0.1185,
+            "avodah": 0.032
+          }
+        },
+        {
+          "step_id": "p6-m5",
+          "seg_index": 6,
+          "move_index": 5,
+          "sub_label_he": "ו.5",
+          "stage": "yesod",
+          "summary_he": "שתיקת יוסף מלהוכיח גררה את דיבתו והמשיכה את קלקול ירבעם",
+          "boundary_hash": "c092d470659a",
+          "phrase_span": {
+            "word_range": [
+              391,
+              409
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              391,
+              502
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.0933,
+            "mashal": 0.1165,
+            "yesod": 0.5698,
+            "tirutz": 0.1847,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p6-m2"
+        }
       ]
     },
     {
@@ -1404,7 +1904,41 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "העברת המלוכה הראשונה מזרע יוסף לבנימין כדי להגן על בית דוד"
+      "step_he": "העברת המלוכה הראשונה מזרע יוסף לבנימין כדי להגן על בית דוד",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "העברת המלוכה הראשונה מזרע יוסף לבנימין כדי להגן על בית דוד",
+          "boundary_hash": "5002e2de0d1c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0061,
+            "kushya": 0.0852,
+            "mashal": 0.1512,
+            "yesod": 0.3768,
+            "tirutz": 0.2818,
+            "avodah": 0.099
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1578,6 +2112,174 @@
           "note_he": "שיבוש בציטוט הפסוק זה יעצר בעמי בחילוף יו״ד בווי״ו",
           "detection_source": "sm_collocation",
           "suggested_nikud": "בְּעַמִּי"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "tirutz",
+          "summary_he": "הורדת יהודה מגדולתו בידי אחיו בטענת חובתו להשיב את יוסף",
+          "boundary_hash": "02b5a286f928",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0161,
+            "kushya": 0.0881,
+            "mashal": 0.1042,
+            "yesod": 0.2995,
+            "tirutz": 0.4472,
+            "avodah": 0.045
+          },
+          "resolves_step_id": "p6-m4"
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע האשימו האחים את יהודה יותר מאשר את עצמם",
+          "boundary_hash": "70ac46e3fb34",
+          "phrase_span": {
+            "word_range": [
+              30,
+              41
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "extent_span": {
+            "word_range": [
+              30,
+              50
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.717,
+            "mashal": 0.0503,
+            "yesod": 0.1192,
+            "tirutz": 0.089,
+            "avodah": 0.0221
+          },
+          "hinge_span": {
+            "word_range": [
+              30,
+              33
+            ],
+            "checksum_3cons": "ולכ"
+          }
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "yesod",
+          "summary_he": "שתיקת יהודה מלהוכיח נחשבה פגם דיבור המפריד בין אנשים",
+          "boundary_hash": "9e278ae6dbc2",
+          "phrase_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              69
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.1061,
+            "mashal": 0.1898,
+            "yesod": 0.4707,
+            "tirutz": 0.2007,
+            "avodah": 0.0256
+          },
+          "resolves_step_id": "p6-m4"
+        },
+        {
+          "step_id": "p8-m4",
+          "seg_index": 8,
+          "move_index": 4,
+          "sub_label_he": "ח.4",
+          "stage": "yesod",
+          "summary_he": "תפקיד המלך לאחד את העם והפירוד הוא היפוך מדת המלוכה",
+          "boundary_hash": "d2e61d43313e",
+          "phrase_span": {
+            "word_range": [
+              69,
+              87
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              105
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.0988,
+            "mashal": 0.1645,
+            "yesod": 0.3929,
+            "tirutz": 0.2842,
+            "avodah": 0.0524
+          },
+          "resolves_step_id": "p5-m1"
+        },
+        {
+          "step_id": "p8-m5",
+          "seg_index": 8,
+          "move_index": 5,
+          "sub_label_he": "ח.5",
+          "stage": "yesod",
+          "summary_he": "השוואה לחטא שאול שנגע במלוכה לעומת חטא דוד שלא נגע במלוכה",
+          "boundary_hash": "8071abe22b93",
+          "phrase_span": {
+            "word_range": [
+              105,
+              121
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              105,
+              159
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.0883,
+            "mashal": 0.1495,
+            "yesod": 0.4016,
+            "tirutz": 0.2898,
+            "avodah": 0.0652
+          },
+          "resolves_step_id": "p6-m4"
         }
       ]
     },
@@ -1771,6 +2473,136 @@
           "phrase_he": "איש מרכבה",
           "gloss_he": "צדיק שכל מציאותו בטלה ומשמשת כלי להשראת השכינה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "tirutz",
+          "summary_he": "שתיקת יהודה בשורש משכה את דוד לשגגת קבלת לשון הרע",
+          "boundary_hash": "ab6a479a4fb4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0638,
+            "mashal": 0.1068,
+            "yesod": 0.2843,
+            "tirutz": 0.4536,
+            "avodah": 0.0875
+          },
+          "resolves_step_id": "p6-m4"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "tirutz",
+          "summary_he": "דוד עצמו היה איש מרכבה ולא היה שייך לשום שגגה",
+          "boundary_hash": "45a9e80d9fb3",
+          "phrase_span": {
+            "word_range": [
+              48,
+              61
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              74
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0715,
+            "mashal": 0.109,
+            "yesod": 0.2839,
+            "tirutz": 0.4738,
+            "avodah": 0.0576
+          },
+          "resolves_step_id": "p4-m2"
+        },
+        {
+          "step_id": "p9-m3",
+          "seg_index": 9,
+          "move_index": 3,
+          "sub_label_he": "ט.3",
+          "stage": "tirutz",
+          "summary_he": "רב דיבר על גרימת השורש ושמואל דיבר על מהות דוד",
+          "boundary_hash": "2741c7cd1738",
+          "phrase_span": {
+            "word_range": [
+              74,
+              92
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              74,
+              115
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0716,
+            "mashal": 0.1089,
+            "yesod": 0.2855,
+            "tirutz": 0.4738,
+            "avodah": 0.0562
+          },
+          "resolves_step_id": "p6-m4"
+        },
+        {
+          "step_id": "p9-m4",
+          "seg_index": 9,
+          "move_index": 4,
+          "sub_label_he": "ט.4",
+          "stage": "tirutz",
+          "summary_he": "הבדל עצום בין ירבעם שנפל לחטא חמור לדוד ששגג קלות",
+          "boundary_hash": "f1f8e4898c66",
+          "phrase_span": {
+            "word_range": [
+              115,
+              133
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              115,
+              162
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.068,
+            "mashal": 0.1047,
+            "yesod": 0.2775,
+            "tirutz": 0.4864,
+            "avodah": 0.0595
+          },
+          "resolves_step_id": "p6-m4"
+        }
       ]
     },
     {
@@ -1911,7 +2743,41 @@
       "resolves_kushya_ids": [
         "k3"
       ],
-      "step_he": "ביאור גזירת פיצול הממלכה לרחבעם וירבעם כעונש לפסק דוד במפיבושת"
+      "step_he": "ביאור גזירת פיצול הממלכה לרחבעם וירבעם כעונש לפסק דוד במפיבושת",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "ביאור גזירת פיצול הממלכה לרחבעם וירבעם כעונש לפסק דוד במפיבושת",
+          "boundary_hash": "2a1cca20c0a1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              145
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0639,
+            "mashal": 0.1003,
+            "yesod": 0.2618,
+            "tirutz": 0.4557,
+            "avodah": 0.1149
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -2178,7 +3044,169 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "step_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "נביא ורוח הקודש אינם רואים עתיד שטרם בא שורשו לעולם",
+          "boundary_hash": "d306cad1bfb4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0463,
+            "mashal": 0.0837,
+            "yesod": 0.2809,
+            "tirutz": 0.4652,
+            "avodah": 0.122
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "tirutz",
+          "summary_he": "דוגמה מדין מקנה דבר שלא בא לעולם כשהעיקר קיים",
+          "boundary_hash": "a7759c906f28",
+          "phrase_span": {
+            "word_range": [
+              60,
+              78
+            ],
+            "checksum_3cons": "דומ"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              84
+            ],
+            "checksum_3cons": "דומ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0318,
+            "mashal": 0.0324,
+            "yesod": 0.0638,
+            "tirutz": 0.7492,
+            "avodah": 0.1213
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p11-m3",
+          "seg_index": 11,
+          "move_index": 3,
+          "sub_label_he": "יא.3",
+          "stage": "tirutz",
+          "summary_he": "השבטים ראו את חטא ירבעם כי פגם יוסף כבר נוצר",
+          "boundary_hash": "1f066d418ed8",
+          "phrase_span": {
+            "word_range": [
+              84,
+              98
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              84,
+              136
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0478,
+            "mashal": 0.0418,
+            "yesod": 0.0799,
+            "tirutz": 0.6242,
+            "avodah": 0.2042
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p11-m4",
+          "seg_index": 11,
+          "move_index": 4,
+          "sub_label_he": "יא.4",
+          "stage": "tirutz",
+          "summary_he": "לא ראו פסק דוד כי פגם יהודה טרם התרחש אז",
+          "boundary_hash": "053338a28aa3",
+          "phrase_span": {
+            "word_range": [
+              136,
+              142
+            ],
+            "checksum_3cons": "עכש"
+          },
+          "extent_span": {
+            "word_range": [
+              136,
+              175
+            ],
+            "checksum_3cons": "עכש"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0468,
+            "mashal": 0.0433,
+            "yesod": 0.0838,
+            "tirutz": 0.621,
+            "avodah": 0.2029
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p11-m5",
+          "seg_index": 11,
+          "move_index": 5,
+          "sub_label_he": "יא.5",
+          "stage": "tirutz",
+          "summary_he": "לכן תמהו איך יוסף הפגום ישלוט ולא יהרוס את ישראל",
+          "boundary_hash": "2eb60a9728fc",
+          "phrase_span": {
+            "word_range": [
+              175,
+              193
+            ],
+            "checksum_3cons": "ואם"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              195
+            ],
+            "checksum_3cons": "ואם"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0452,
+            "mashal": 0.045,
+            "yesod": 0.095,
+            "tirutz": 0.6211,
+            "avodah": 0.1923
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -2269,7 +3297,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול"
+      "step_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול",
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול",
+          "boundary_hash": "5c79407ed510",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              116
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0165,
+            "mashal": 0.0154,
+            "yesod": 0.0309,
+            "tirutz": 0.8647,
+            "avodah": 0.0717
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -2372,7 +3434,79 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד"
+      "step_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד",
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג.1",
+          "stage": "tirutz",
+          "summary_he": "אך רבות מחשבות בלב איש ועצת ה' היא תקום,",
+          "boundary_hash": "5b71108758f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "אךר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              107
+            ],
+            "checksum_3cons": "אךר"
+          },
+          "role_marginals": {
+            "opening": 0.008,
+            "kushya": 0.0576,
+            "mashal": 0.033,
+            "yesod": 0.0591,
+            "tirutz": 0.6754,
+            "avodah": 0.167
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p13-m2",
+          "seg_index": 13,
+          "move_index": 2,
+          "sub_label_he": "יג.2",
+          "stage": "kushya",
+          "summary_he": "למה שנזכה, וזה יהי' תכלית הנחמה שבעינינו נראה שהכל הי' כדאי,",
+          "boundary_hash": "aba92b4a3e0f",
+          "phrase_span": {
+            "word_range": [
+              112,
+              123
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              107,
+              133
+            ],
+            "checksum_3cons": "כלה"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.5386,
+            "mashal": 0.0255,
+            "yesod": 0.0485,
+            "tirutz": 0.2048,
+            "avodah": 0.1813
+          },
+          "hinge_span": {
+            "word_range": [
+              112,
+              113
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -2536,6 +3670,71 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "כֹּחוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד.1",
+          "stage": "tirutz",
+          "summary_he": "שמור בשבת מסלק את כוחות ההסתר והחושך כעבודת משיח בן יוסף",
+          "boundary_hash": "a54aa5c7a54d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              131
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0386,
+            "mashal": 0.0513,
+            "yesod": 0.2022,
+            "tirutz": 0.4268,
+            "avodah": 0.2786
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p14-m2",
+          "seg_index": 14,
+          "move_index": 2,
+          "sub_label_he": "יד.2",
+          "stage": "avodah",
+          "summary_he": "זכור בשבת משרה הארה אלקית בלב ישראל כבחינת משיח בן דוד",
+          "boundary_hash": "cb111d59bbd2",
+          "phrase_span": {
+            "word_range": [
+              131,
+              149
+            ],
+            "checksum_3cons": "וזכ"
+          },
+          "extent_span": {
+            "word_range": [
+              131,
+              176
+            ],
+            "checksum_3cons": "וזכ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.04,
+            "mashal": 0.0384,
+            "yesod": 0.1143,
+            "tirutz": 0.2433,
+            "avodah": 0.5588
+          }
+        }
       ]
     }
   ],
@@ -2593,7 +3792,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.12"
+      "source_version_url": "https://www.sefaria.org/Genesis_37.12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s02-02",
@@ -2685,7 +3885,8 @@
         }
       ],
       "angle_id": "ang-fa622a71",
-      "angle_label_he": "קושיא על דברי רש״י שהשבטים הלכו לשכם לרעות את עצמם"
+      "angle_label_he": "קושיא על דברי רש״י שהשבטים הלכו לשכם לרעות את עצמם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s03-01",
@@ -2742,7 +3943,8 @@
         ]
       ],
       "angle_id": "ang-76a93dee",
-      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s03-02",
@@ -2794,7 +3996,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Samuel_5.4",
       "angle_id": "ang-d750e805",
-      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו"
+      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s03-03",
@@ -2874,7 +4077,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את פירוש רש\"י ודוחה את ההשגה עליו מהפרש השנים הקטן"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s03-04",
@@ -2942,7 +4146,8 @@
         ]
       ],
       "angle_id": "ang-c83fb3f6",
-      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה"
+      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s03-06",
@@ -2998,7 +4203,8 @@
           148,
           321
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-01",
@@ -3050,7 +4256,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_56b.3",
       "angle_id": "ang-4cd1afe1",
-      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד"
+      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-01-s04-01",
@@ -3112,7 +4319,8 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-04",
@@ -3168,7 +4376,8 @@
           60,
           101
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-05",
@@ -3226,7 +4435,8 @@
         ]
       ],
       "angle_id": "ang-45938c97",
-      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד"
+      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-06",
@@ -3278,7 +4488,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_80.3",
       "angle_id": "ang-9ac67e73",
-      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד"
+      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-07",
@@ -3334,7 +4545,8 @@
           8,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-08",
@@ -3404,7 +4616,8 @@
         ]
       ],
       "angle_id": "ang-d1e23dfd",
-      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-09",
@@ -3456,7 +4669,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_89.37",
       "angle_id": "ang-b15d9553",
-      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד"
+      "angle_label_he": "שאלת חלוקת המלוכה וביאור תפקידי משיח בן יוסף ומשיח בן דוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s04-12",
@@ -3506,7 +4720,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_11.10"
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-01",
@@ -3575,7 +4790,8 @@
           0,
           132
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-02",
@@ -3633,7 +4849,8 @@
         ]
       ],
       "angle_id": "ang-67cb2f89",
-      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש"
+      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-04",
@@ -3683,7 +4900,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Samuel_14.48"
+      "source_version_url": "https://www.sefaria.org/I_Samuel_14.48",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-01-s05-01",
@@ -3753,7 +4971,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-05",
@@ -3811,7 +5030,8 @@
         ]
       ],
       "angle_id": "ang-faf45751",
-      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש"
+      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-06",
@@ -3867,7 +5087,8 @@
           133,
           156
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s05-07",
@@ -3925,7 +5146,8 @@
         ]
       ],
       "angle_id": "ang-30152573",
-      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש"
+      "angle_label_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-01",
@@ -3977,7 +5199,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Kings_11.29",
       "angle_id": "ang-ea9a3737",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-02",
@@ -4040,7 +5263,8 @@
           136,
           406
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-03",
@@ -4099,7 +5323,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sanhedrin_102a.9",
       "angle_id": "ang-0f2d4506",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-04",
@@ -4156,7 +5381,8 @@
         ]
       ],
       "angle_id": "ang-a2c6b280",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-05",
@@ -4216,7 +5442,8 @@
         ]
       ],
       "angle_id": "ang-0c5007b9",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-06",
@@ -4274,7 +5501,8 @@
         }
       ],
       "angle_id": "ang-045463d3",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-20",
@@ -4332,7 +5560,8 @@
         }
       ],
       "angle_id": "ang-ab18ea3d",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5677-01-s06-126",
@@ -4400,7 +5629,8 @@
           67,
           187
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-08",
@@ -4467,7 +5697,8 @@
         ]
       ],
       "angle_id": "ang-c486b735",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-16",
@@ -4524,7 +5755,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-01-s06-01",
@@ -4578,7 +5810,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-11",
@@ -4638,7 +5871,8 @@
         ]
       ],
       "angle_id": "ang-503efcae",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-12",
@@ -4695,7 +5929,8 @@
         ]
       ],
       "angle_id": "ang-02781246",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-14",
@@ -4747,7 +5982,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_21.1",
       "angle_id": "ang-3f2cdec2",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-15",
@@ -4808,7 +6044,8 @@
         }
       ],
       "angle_id": "ang-3603fb23",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5677-01-s06-01",
@@ -4868,7 +6105,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-01-s06-04",
@@ -4927,7 +6165,8 @@
         ]
       ],
       "angle_id": "ang-ec5ede93",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s07-01",
@@ -4987,7 +6226,8 @@
           203,
           233
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s08-01",
@@ -5071,7 +6311,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את דברי רש\"י בביאור הקשר בין הורדת יהודה להמשך המעשה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s08-02",
@@ -5131,7 +6372,8 @@
         ]
       ],
       "angle_id": "ang-9c54762c",
-      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s08-03",
@@ -5196,7 +6438,8 @@
         ]
       ],
       "angle_id": "ang-628d5433",
-      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5677-01-08-072",
@@ -5262,7 +6505,8 @@
           29,
           110
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s08-04",
@@ -5331,7 +6575,8 @@
         ]
       ],
       "angle_id": "ang-1e55a7b8",
-      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s09-03",
@@ -5381,7 +6626,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_109.22"
+      "source_version_url": "https://www.sefaria.org/Psalms_109.22",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5677-01-s09-127",
@@ -5439,7 +6685,8 @@
           53,
           76
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s09-05",
@@ -5497,7 +6744,8 @@
         ]
       ],
       "angle_id": "ang-9db5fe6b",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s09-07",
@@ -5550,7 +6798,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_2.13",
       "angle_id": "ang-46b229d7",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s10-04",
@@ -5621,7 +6870,8 @@
           30,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s10-02",
@@ -5680,7 +6930,8 @@
         ]
       ],
       "angle_id": "ang-cec4c651",
-      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s10-03",
@@ -5737,7 +6988,8 @@
           0,
           29
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-01",
@@ -5809,7 +7061,8 @@
         ]
       ],
       "angle_id": "ang-76a93dee",
-      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-02",
@@ -5866,7 +7119,8 @@
         ]
       ],
       "angle_id": "ang-76824f43",
-      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
+      "angle_label_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5677-01-11-081",
@@ -5920,7 +7174,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem%2C_Introduction_to_Gevurot_Hashem_5"
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem%2C_Introduction_to_Gevurot_Hashem_5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-03",
@@ -5977,7 +7232,8 @@
         ]
       ],
       "angle_id": "ang-6e5c3518",
-      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-04",
@@ -6033,7 +7289,8 @@
           459,
           495
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-05",
@@ -6104,7 +7361,8 @@
         }
       ],
       "angle_id": "ang-d433062b",
-      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-06",
@@ -6162,7 +7420,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-07",
@@ -6234,7 +7493,8 @@
         ]
       ],
       "angle_id": "ang-cec4c651",
-      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "angle_label_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s12-01",
@@ -6299,7 +7559,8 @@
         ]
       ],
       "angle_id": "ang-375faeab",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s12-02",
@@ -6357,7 +7618,8 @@
         ]
       ],
       "angle_id": "ang-1bd5b027",
-      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת"
+      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s12-03",
@@ -6414,7 +7676,8 @@
         ]
       ],
       "angle_id": "ang-1d63bbca",
-      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת"
+      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s12-04",
@@ -6465,7 +7728,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_12.6.2",
       "angle_id": "ang-32393ed1",
-      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת"
+      "angle_label_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s13-01",
@@ -6516,7 +7780,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_19.21",
       "angle_id": "ang-974316b6",
-      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד"
+      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s13-02",
@@ -6576,7 +7841,8 @@
         ]
       ],
       "angle_id": "ang-4cd1afe1",
-      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד"
+      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s13-03",
@@ -6628,7 +7894,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_74.9",
       "angle_id": "ang-8e2c46e3",
-      "angle_label_he": "הנחלת עצם הקדושה לישראל לעבודה שלא על מנת לקבל פרס"
+      "angle_label_he": "הנחלת עצם הקדושה לישראל לעבודה שלא על מנת לקבל פרס",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s13-04",
@@ -6684,7 +7951,8 @@
           73,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-02",
@@ -6755,7 +8023,8 @@
         }
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-03",
@@ -6819,7 +8088,8 @@
         ]
       ],
       "angle_id": "ang-d95159b3",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-04",
@@ -6878,7 +8148,8 @@
         ]
       ],
       "angle_id": "ang-8046996d",
-      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-05",
@@ -6937,7 +8208,8 @@
           529,
           563
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-06",
@@ -6993,7 +8265,8 @@
           425,
           438
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-07",
@@ -7051,7 +8324,8 @@
         ]
       ],
       "angle_id": "ang-d1e23dfd",
-      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-08",
@@ -7109,7 +8383,8 @@
           189,
           210
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-09",
@@ -7168,7 +8443,8 @@
         ]
       ],
       "angle_id": "ang-e791a11d",
-      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-10",
@@ -7226,7 +8502,8 @@
           45,
           123
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -7415,12 +8692,12 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0057",
+      "theme_id": "mashiach-ben-yosef-uben-david",
       "centrality": "core",
       "distinctive_contribution_he": "טעם פליאת האחים על מלוכת יוסף וסוד שני המשיחים"
     },
     {
-      "theme_id": "auto-theme-top-0318",
+      "theme_id": "shabbat-zachor-veshamor",
       "centrality": "core",
       "distinctive_contribution_he": "טעם פליאת האחים על מלוכת יוסף וסוד שני המשיחים"
     }

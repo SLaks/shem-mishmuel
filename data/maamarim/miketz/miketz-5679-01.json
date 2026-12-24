@@ -191,7 +191,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+          "boundary_hash": "3e5630708621",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              114
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.4971,
+            "kushya": 0.3855,
+            "mashal": 0.0292,
+            "yesod": 0.0363,
+            "tirutz": 0.0384,
+            "avodah": 0.0136
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -244,7 +277,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תמיהות על לשון המדרש עצתן של שבטים שעוד לא נבנתה",
+          "boundary_hash": "9af127c60cc9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0395,
+            "kushya": 0.9071,
+            "mashal": 0.0123,
+            "yesod": 0.0235,
+            "tirutz": 0.0152,
+            "avodah": 0.0024
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -400,7 +466,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "הצגת הדין שאין בשבת הלל ושמחה כיום טוב ופירוש הרמב״ן",
+          "boundary_hash": "72cb86f35c71",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0287,
+            "kushya": 0.8925,
+            "mashal": 0.0184,
+            "yesod": 0.0356,
+            "tirutz": 0.023,
+            "avodah": 0.0018
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "השאלה מדוע שבת אינה מועד הרי קדושתה שורש למועדים",
+          "boundary_hash": "a2eeb4531a30",
+          "phrase_span": {
+            "word_range": [
+              98,
+              115
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              181
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.8957,
+            "mashal": 0.036,
+            "yesod": 0.0492,
+            "tirutz": 0.0141,
+            "avodah": 0.002
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -639,7 +769,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "boundary_hash": "ba92d33a0d88",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              242
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.1625,
+            "mashal": 0.0893,
+            "yesod": 0.688,
+            "tirutz": 0.048,
+            "avodah": 0.0069
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -721,7 +885,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "yesod",
+          "summary_he": "השוואת יוסף בן רחל לשבת המושכת קדושה ממקום עליון ביותר",
+          "boundary_hash": "f9ef0c1fc596",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0095,
+            "kushya": 0.261,
+            "mashal": 0.1398,
+            "yesod": 0.3908,
+            "tirutz": 0.1322,
+            "avodah": 0.0667
+          },
+          "resolves_step_id": "p4-m2"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "yesod",
+          "summary_he": "יתרון השבטים ויהודה בראשם למשוך קדושה למטה מטה בהתגלות",
+          "boundary_hash": "b3a82a83435e",
+          "phrase_span": {
+            "word_range": [
+              68,
+              84
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              68,
+              97
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.2522,
+            "mashal": 0.1383,
+            "yesod": 0.4462,
+            "tirutz": 0.1133,
+            "avodah": 0.0434
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -794,7 +1024,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "ביאור נפילת זרע עשו ביד בני רחל מחמת בחינת ההעלם",
+          "boundary_hash": "adccf4429453",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ומט"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "ומט"
+          },
+          "role_marginals": {
+            "opening": 0.0063,
+            "kushya": 0.0918,
+            "mashal": 0.1661,
+            "yesod": 0.4224,
+            "tirutz": 0.2694,
+            "avodah": 0.044
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -889,7 +1153,41 @@
           "expanded_he": "שם שמים"
         }
       ],
-      "step_he": "התאמת קידוש השם של יוסף בסתר ושל יהודה בפרהסיה למהותם"
+      "step_he": "התאמת קידוש השם של יוסף בסתר ושל יהודה בפרהסיה למהותם",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "התאמת קידוש השם של יוסף בסתר ושל יהודה בפרהסיה למהותם",
+          "boundary_hash": "56d7b8688eff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              72
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0788,
+            "mashal": 0.1321,
+            "yesod": 0.3351,
+            "tirutz": 0.3934,
+            "avodah": 0.0554
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -954,7 +1252,41 @@
           "expanded_he": "כל כך"
         }
       ],
-      "step_he": "המחלוקת בעבודת השם בין הנהגת יוסף להנהגת השבטים ויהודה"
+      "step_he": "המחלוקת בעבודת השם בין הנהגת יוסף להנהגת השבטים ויהודה",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "המחלוקת בעבודת השם בין הנהגת יוסף להנהגת השבטים ויהודה",
+          "boundary_hash": "4d777516bf7d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              132
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0691,
+            "mashal": 0.116,
+            "yesod": 0.3305,
+            "tirutz": 0.3628,
+            "avodah": 0.1179
+          },
+          "resolves_step_id": "p4-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1061,7 +1393,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "יישום שתי הבחינות בסיפור המגילה במרדכי ואסתר כנגד המן",
+          "boundary_hash": "f67bdfef2450",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              144
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0489,
+            "mashal": 0.0774,
+            "yesod": 0.2159,
+            "tirutz": 0.5747,
+            "avodah": 0.0799
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1236,7 +1602,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
+          "boundary_hash": "dd15f883e297",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              303
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0892,
+            "mashal": 0.127,
+            "yesod": 0.2205,
+            "tirutz": 0.5027,
+            "avodah": 0.0557
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1283,7 +1683,48 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "טעם נוסף לסירוב מרדכי מפני שדבריו לא נמסרו בשלמותם לאסתר"
+      "step_he": "טעם נוסף לסירוב מרדכי מפני שדבריו לא נמסרו בשלמותם לאסתר",
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "yesod",
+          "summary_he": "טעם נוסף לסירוב מרדכי מפני שדבריו לא נמסרו בשלמותם לאסתר",
+          "boundary_hash": "50bb88e11083",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.024,
+            "mashal": 0.0433,
+            "yesod": 0.7422,
+            "tirutz": 0.1595,
+            "avodah": 0.0303
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1382,7 +1823,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "tirutz",
+          "summary_he": "תירוץ סוד עצת השבטים במכירת יוסף ובנייתה לעתיד בשני המשיחים",
+          "boundary_hash": "0a34fc3de9bf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              212
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0123,
+            "mashal": 0.0149,
+            "yesod": 0.0251,
+            "tirutz": 0.8978,
+            "avodah": 0.0492
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -1425,7 +1900,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "avodah",
+          "summary_he": "ביאור עליית לרגל וראיית פנים בשבת לעתיד לבוא על ידי המשיחים",
+          "boundary_hash": "dfadefb05b12",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0551,
+            "mashal": 0.0488,
+            "yesod": 0.0958,
+            "tirutz": 0.3113,
+            "avodah": 0.4876
+          }
+        }
+      ]
     },
     {
       "seg_index": 15,
@@ -1498,7 +2006,41 @@
           "expanded_he": "כל כך"
         }
       ],
-      "step_he": "תירוץ חטא ההשתדלות של יוסף לפי מדריגתו הנעלה מבחינת שבת"
+      "step_he": "תירוץ חטא ההשתדלות של יוסף לפי מדריגתו הנעלה מבחינת שבת",
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "tirutz",
+          "summary_he": "תירוץ חטא ההשתדלות של יוסף לפי מדריגתו הנעלה מבחינת שבת",
+          "boundary_hash": "4cbd31624ef9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              188
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0097,
+            "mashal": 0.0114,
+            "yesod": 0.0492,
+            "tirutz": 0.7674,
+            "avodah": 0.1617
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -1553,7 +2095,41 @@
           "expanded_he": "תלמוד לומר"
         }
       ],
-      "step_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף"
+      "step_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף",
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "tirutz",
+          "summary_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף",
+          "boundary_hash": "416d9d024c1f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              116
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0253,
+            "mashal": 0.0198,
+            "yesod": 0.056,
+            "tirutz": 0.5047,
+            "avodah": 0.3915
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1656,7 +2232,8 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-06",
@@ -1759,7 +2336,8 @@
         }
       ],
       "angle_id": "ang-6d8e7f17",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-09",
@@ -1836,7 +2414,8 @@
           340,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s02-02",
@@ -1895,7 +2474,8 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-11",
@@ -1952,7 +2532,8 @@
           112,
           147
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-13",
@@ -2013,7 +2594,8 @@
         }
       ],
       "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s03-227",
@@ -2081,7 +2663,8 @@
           66,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s04-228",
@@ -2139,7 +2722,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-07",
@@ -2201,7 +2785,8 @@
         }
       ],
       "angle_id": "ang-c97ad50a",
-      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש"
+      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5679-01-s04-01",
@@ -2283,7 +2868,8 @@
         }
       ],
       "angle_id": "ang-c8dbb80d",
-      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש"
+      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s04-229",
@@ -2369,7 +2955,8 @@
           66,
           507
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s04-231",
@@ -2418,7 +3005,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s04-233",
@@ -2467,7 +3055,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s05-234",
@@ -2516,7 +3105,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-22",
@@ -2569,7 +3159,8 @@
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.13",
       "attribution_note_he": "לשון הזמר שייסד האר״י ז״ל מובא במדויק בשער הכוונות דרושי קידוש ליל שבת א׳ ב׳ י״ג.",
       "angle_id": "ang-cf90e812",
-      "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+      "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-ext41",
@@ -2618,7 +3209,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s07-02",
@@ -2675,7 +3267,8 @@
           60,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s07-01",
@@ -2731,7 +3324,8 @@
           200,
           228
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s08-236",
@@ -2790,7 +3384,8 @@
           64,
           289
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-32",
@@ -2847,7 +3442,8 @@
           524,
           544
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s09-237",
@@ -2904,7 +3500,8 @@
           485,
           504
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s10-02",
@@ -2974,7 +3571,8 @@
           132,
           173
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s10-238",
@@ -3023,7 +3621,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s10-239",
@@ -3072,7 +3671,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-02",
@@ -3152,7 +3752,8 @@
         ]
       ],
       "angle_id": "ang-8eeef073",
-      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי"
+      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s11-240",
@@ -3233,7 +3834,8 @@
         ]
       ],
       "angle_id": "ang-2c4c3d70",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-34",
@@ -3286,7 +3888,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_15a.9.1",
       "angle_id": "ang-59f13a07",
-      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי"
+      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-35",
@@ -3351,7 +3954,8 @@
         }
       ],
       "angle_id": "ang-6031d777",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-04",
@@ -3410,7 +4014,8 @@
         ]
       ],
       "angle_id": "ang-bb987b56",
-      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי"
+      "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s12-01",
@@ -3469,7 +4074,8 @@
         ]
       ],
       "angle_id": "ang-2c4c3d70",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5679-01-s13-02",
@@ -3521,7 +4127,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_31.15",
       "angle_id": "ang-cf9add8e",
-      "angle_label_he": "תירוץ סוד עצת השבטים במכירת יוסף ובנייתה לעתיד בשני"
+      "angle_label_he": "תירוץ סוד עצת השבטים במכירת יוסף ובנייתה לעתיד בשני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5679-01-s13-01",
@@ -3582,7 +4189,8 @@
         }
       ],
       "angle_id": "ang-65f162f2",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s13-01",
@@ -3648,7 +4256,8 @@
           32,
           131
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s13-02",
@@ -3707,7 +4316,8 @@
           140,
           177
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s14-241",
@@ -3773,7 +4383,8 @@
           0,
           52
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-41",
@@ -3840,7 +4451,8 @@
           26,
           110
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s15-244",
@@ -3894,7 +4506,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_346.10"
+      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_346.10",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5679-01-44",
@@ -3952,7 +4565,8 @@
         ]
       ],
       "angle_id": "ang-4a5da1e3",
-      "angle_label_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף"
+      "angle_label_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-05",
@@ -4010,7 +4624,8 @@
           0,
           20
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5679-01-46",
@@ -4069,7 +4684,8 @@
           44,
           67
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s16-01",
@@ -4125,7 +4741,8 @@
           468,
           531
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s16-245",
@@ -4184,7 +4801,8 @@
           192,
           240
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

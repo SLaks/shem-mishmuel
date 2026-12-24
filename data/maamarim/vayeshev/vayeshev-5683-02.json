@@ -167,7 +167,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון יוסף"
+      "step_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון יוסף",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון יוסף",
+          "boundary_hash": "2e66290a30fa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.1158,
+            "kushya": 0.8258,
+            "mashal": 0.02,
+            "yesod": 0.0165,
+            "tirutz": 0.0135,
+            "avodah": 0.0084
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -350,6 +383,136 @@
           "phrase_he": "והורידין",
           "gloss_he": "כלי הדם הגדולים שבצוואר שיש לשחטם בקורבנות ובשחיטה שלמה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "דברי האריז״ל ששלושת שרי פרעה מקבילים לקנה וושט וורידין",
+          "boundary_hash": "5e9a5eb362eb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0111,
+            "kushya": 0.2684,
+            "mashal": 0.0893,
+            "yesod": 0.5904,
+            "tirutz": 0.035,
+            "avodah": 0.0059
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הקבלת כל שר משרי פרעה לאחד משלושת סימני החיות בגוף",
+          "boundary_hash": "529938f9689f",
+          "phrase_span": {
+            "word_range": [
+              20,
+              29
+            ],
+            "checksum_3cons": "שרה"
+          },
+          "extent_span": {
+            "word_range": [
+              20,
+              45
+            ],
+            "checksum_3cons": "שרה"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.2401,
+            "mashal": 0.0975,
+            "yesod": 0.568,
+            "tirutz": 0.0697,
+            "avodah": 0.0198
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "קליפת פרעה ושריו פעלו להפריד בין המוח ללב ובין הראש לגוף",
+          "boundary_hash": "d4c3d151177d",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "ובע"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              155
+            ],
+            "checksum_3cons": "ובע"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.1527,
+            "mashal": 0.0693,
+            "yesod": 0.6183,
+            "tirutz": 0.1423,
+            "avodah": 0.0153
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ביציאת מצרים נדחו שלושת השרים על ידי הפסח המצה וארבע הכוסות",
+          "boundary_hash": "90cec4c285d0",
+          "phrase_span": {
+            "word_range": [
+              155,
+              163
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              155,
+              250
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0271,
+            "mashal": 0.0531,
+            "yesod": 0.6081,
+            "tirutz": 0.2865,
+            "avodah": 0.0237
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -488,6 +651,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הוּבָא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים",
+          "boundary_hash": "217c83700e4f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              113
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0534,
+            "mashal": 0.066,
+            "yesod": 0.2589,
+            "tirutz": 0.4354,
+            "avodah": 0.1846
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -553,7 +750,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "יישוב הסמיכות כי כניעת שר הטבחים הקדימה כהקבלה לשחיטת הפסח לפני הלילה"
+      "step_he": "יישוב הסמיכות כי כניעת שר הטבחים הקדימה כהקבלה לשחיטת הפסח לפני הלילה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב הסמיכות כי כניעת שר הטבחים הקדימה כהקבלה לשחיטת הפסח לפני הלילה",
+          "boundary_hash": "8d3ddf5d2609",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0159,
+            "mashal": 0.0148,
+            "yesod": 0.0219,
+            "tirutz": 0.8393,
+            "avodah": 0.106
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -625,7 +856,8 @@
         }
       ],
       "angle_id": "ang-07c1b4c9",
-      "angle_label_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון"
+      "angle_label_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s08-02",
@@ -701,7 +933,8 @@
         }
       ],
       "angle_id": "ang-d934ef38",
-      "angle_label_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון"
+      "angle_label_he": "קושיא מדוע נדחה סורחן השרים לאחר פרשת אשת פוטיפר וביזיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s08-04",
@@ -759,7 +992,8 @@
           24,
           114
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5683-01-09-088",
@@ -818,7 +1052,8 @@
         ]
       ],
       "angle_id": "ang-3884bab2",
-      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים"
+      "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s09-01",
@@ -875,7 +1110,8 @@
         ]
       ],
       "angle_id": "ang-e53e7ad1",
-      "angle_label_he": "שרי פרעה כמפרידים בין מוח ללב ודחייתם בפסח מצה וארבע כוסות"
+      "angle_label_he": "שרי פרעה כמפרידים בין מוח ללב ודחייתם בפסח מצה וארבע כוסות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5683-02-s02-01",
@@ -929,7 +1165,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "angle_id": "ang-7675c4b5",
-      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s09-03",
@@ -987,7 +1224,8 @@
           63,
           103
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s09-04",
@@ -1038,7 +1276,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_182.1"
+      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_182.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-01",
@@ -1099,7 +1338,8 @@
         ]
       ],
       "angle_id": "ang-ce9a6b50",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-02",
@@ -1156,7 +1396,8 @@
           65,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-03",
@@ -1213,7 +1454,8 @@
         ]
       ],
       "angle_id": "ang-1ffee26e",
-      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים"
+      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-04",
@@ -1271,7 +1513,8 @@
           46,
           109
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5683-02-s03-332",
@@ -1320,7 +1563,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-06",
@@ -1391,7 +1635,8 @@
         }
       ],
       "angle_id": "ang-6def9109",
-      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים"
+      "angle_label_he": "יוסף הכין בדחיית שלושת שרי פרעה פתח רעיוני ליציאת מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-07",
@@ -1441,7 +1686,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis_41.13.1"
+      "source_version_url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis_41.13.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s11-01",
@@ -1511,7 +1757,8 @@
           0,
           38
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -285,6 +285,102 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "יִחוּד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "חריזת המילה וים סוף מתפרשת בפשטות משום זכות ארון יוסף",
+          "boundary_hash": "f4a6b9c5082f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "בפי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "בפי"
+          },
+          "role_marginals": {
+            "opening": 0.7181,
+            "kushya": 0.1605,
+            "mashal": 0.0349,
+            "yesod": 0.037,
+            "tirutz": 0.033,
+            "avodah": 0.0165
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הירידה לים הקנתה לישראל קיום על טבעי במקום אבדן החיים",
+          "boundary_hash": "32c75d475cae",
+          "phrase_span": {
+            "word_range": [
+              37,
+              48
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              37,
+              92
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0627,
+            "kushya": 0.6132,
+            "mashal": 0.1086,
+            "yesod": 0.1665,
+            "tirutz": 0.0364,
+            "avodah": 0.0127
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "חיותם העל טבעית של ישראל הכשירה אותם לקבלת התורה ולגדר הצניעות",
+          "boundary_hash": "4733ae771909",
+          "phrase_span": {
+            "word_range": [
+              92,
+              110
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              92,
+              182
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0108,
+            "kushya": 0.1273,
+            "mashal": 0.1668,
+            "yesod": 0.4891,
+            "tirutz": 0.186,
+            "avodah": 0.02
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -380,7 +476,41 @@
         "k1",
         "k2"
       ],
-      "step_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
+      "step_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה",
+          "boundary_hash": "4b52ab6c3ffb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              112
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0335,
+            "mashal": 0.0735,
+            "yesod": 0.2709,
+            "tirutz": 0.5949,
+            "avodah": 0.0264
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -426,7 +556,48 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "המילה מצילה מגיהנם משום שגיהנם הוא פסולת הטבע בלבד"
+      "step_he": "המילה מצילה מגיהנם משום שגיהנם הוא פסולת הטבע בלבד",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "המילה מצילה מגיהנם משום שגיהנם הוא פסולת הטבע בלבד",
+          "boundary_hash": "1205580238aa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              35
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0001,
+            "kushya": 0.0025,
+            "mashal": 0.0028,
+            "yesod": 0.0058,
+            "tirutz": 0.9698,
+            "avodah": 0.019
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -460,7 +631,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "שתי המצוות מרוממות את ישראל מעל הטבע ולכן נחרזו יחד"
+      "step_he": "שתי המצוות מרוממות את ישראל מעל הטבע ולכן נחרזו יחד",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "שתי המצוות מרוממות את ישראל מעל הטבע ולכן נחרזו יחד",
+          "boundary_hash": "dada081718e7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              21
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.02,
+            "mashal": 0.0143,
+            "yesod": 0.0195,
+            "tirutz": 0.3664,
+            "avodah": 0.5779
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -522,7 +726,8 @@
           1,
           35
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-03",
@@ -578,7 +783,8 @@
       "source_version_url": "https://www.sefaria.org/Psalms_114.3",
       "source_url": "https://www.sefaria.org/Psalms_114.3",
       "angle_id": "ang-00a87e54",
-      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-06-s01-118",
@@ -637,7 +843,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-06",
@@ -706,7 +913,8 @@
         ]
       ],
       "angle_id": "ang-b8b4d858",
-      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-07",
@@ -773,7 +981,8 @@
         ]
       ],
       "angle_id": "ang-32feaef0",
-      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-08",
@@ -835,7 +1044,8 @@
         }
       ],
       "angle_id": "ang-39568be9",
-      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-01",
@@ -893,7 +1103,8 @@
         }
       ],
       "angle_id": "ang-3c7961a5",
-      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
+      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-03",
@@ -949,7 +1160,8 @@
           78,
           130
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-04",
@@ -1007,7 +1219,8 @@
         ]
       ],
       "angle_id": "ang-9ad9269a",
-      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
+      "angle_label_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-06",
@@ -1063,7 +1276,8 @@
           165,
           305
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-06-s03-119",
@@ -1121,7 +1335,8 @@
           65,
           74
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

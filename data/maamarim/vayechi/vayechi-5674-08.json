@@ -269,6 +269,77 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "קַיֶּימֶת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "שאלת הגאולה הכפולה והבדל מציאות ישראל משאר האומות",
+          "boundary_hash": "a68b52bc1990",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              294
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.2535,
+            "kushya": 0.6075,
+            "mashal": 0.0249,
+            "yesod": 0.0707,
+            "tirutz": 0.0323,
+            "avodah": 0.011
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "יישוב תמיהת משה וביאור הכפילות ביציאה ובמתן תורה",
+          "boundary_hash": "66056cea1b98",
+          "phrase_span": {
+            "word_range": [
+              297,
+              303
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              294,
+              438
+            ],
+            "checksum_3cons": "ועד"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.9192,
+            "mashal": 0.0146,
+            "yesod": 0.0562,
+            "tirutz": 0.0071,
+            "avodah": 0.0015
+          },
+          "hinge_span": {
+            "word_range": [
+              297,
+              298
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     },
     {
@@ -400,7 +471,105 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "היפרדות ישראל מן החומריות כהכנה הכרחית לקבלת התורה",
+          "boundary_hash": "f45cf8db695e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.1313,
+            "mashal": 0.1863,
+            "yesod": 0.4974,
+            "tirutz": 0.169,
+            "avodah": 0.011
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "קריעת ים סוף כביטול החומר מפני הצורה",
+          "boundary_hash": "dceb175ebc11",
+          "phrase_span": {
+            "word_range": [
+              81,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              124
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0584,
+            "mashal": 0.114,
+            "yesod": 0.3461,
+            "tirutz": 0.4282,
+            "avodah": 0.0496
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "ארונו של יוסף כסיבת קריעת הים ומתן תורה",
+          "boundary_hash": "e691fcf97aaa",
+          "phrase_span": {
+            "word_range": [
+              124,
+              136
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              124,
+              160
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0646,
+            "mashal": 0.0755,
+            "yesod": 0.165,
+            "tirutz": 0.4716,
+            "avodah": 0.2216
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -429,7 +598,48 @@
           "expanded_he": "ועל ידי זה"
         }
       ],
-      "step_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה"
+      "step_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה",
+          "boundary_hash": "303208995ac9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.008,
+            "mashal": 0.0073,
+            "yesod": 0.0111,
+            "tirutz": 0.8574,
+            "avodah": 0.1151
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -483,7 +693,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_50.25",
       "angle_id": "ang-88f41930",
-      "angle_label_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה"
+      "angle_label_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s01-139",
@@ -533,7 +744,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s01-140",
@@ -585,7 +797,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_30.2"
+      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_30.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s01-141",
@@ -634,7 +847,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-08-s01-01",
@@ -694,7 +908,8 @@
         ]
       ],
       "angle_id": "ang-35187150",
-      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה"
+      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-08-s01-02",
@@ -752,7 +967,8 @@
         ]
       ],
       "angle_id": "ang-d07faa8e",
-      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה"
+      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-08-07",
@@ -808,7 +1024,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_146a.1"
+      "source_version_url": "https://www.sefaria.org/Shabbat_146a.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-08-08",
@@ -868,7 +1085,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Avodah_Zarah_2b.13",
       "angle_id": "ang-be4aeee9",
-      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף"
+      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s02-142",
@@ -918,7 +1136,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tiferet_Yisrael_5.6"
+      "source_version_url": "https://www.sefaria.org/Tiferet_Yisrael_5.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s02-143",
@@ -967,7 +1186,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s02-144",
@@ -1017,7 +1237,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_39.17"
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_39.17",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-08-09",
@@ -1076,7 +1297,8 @@
         ]
       ],
       "angle_id": "ang-88f41930",
-      "angle_label_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה"
+      "angle_label_he": "חתימה בתלות העלאת עצמות יוסף בגאולה הכפולה ובמתן תורה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

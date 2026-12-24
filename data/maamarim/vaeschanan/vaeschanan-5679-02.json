@@ -260,7 +260,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+          "boundary_hash": "9c135f69be92",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              230
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2936,
+            "kushya": 0.2792,
+            "mashal": 0.08,
+            "yesod": 0.08,
+            "tirutz": 0.1872,
+            "avodah": 0.08
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -319,7 +352,8 @@
           472,
           561
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-02-04",
@@ -411,7 +445,8 @@
           "one_line_note_he": "התפארת יהונתן מבאר שגשמי הבריאה תלויים בהתעוררות של שירה ועבודה מן התחתונים",
           "excerpt_he": "וכל שיח השדה טרם יהיה בארץ וכל עשב השדה טרם יצמח כי לא המטיר ה' אלקים על הארץ ואדם אין לעבוד את האדמה ואד יעלה מן הארץ והשקה את כל פני האדמה. הצמחים כשהם מתגדלים אומרים שירה כדכתיב ועמקים יעטפו בר יתרועעו אף ישירו וכשאומרים שירה הקב\"ה מוריד גשמים. ולכך כשאמר משה האזינו השמים ותשמע הארץ והיו הם דוממים משירה אמר יערוף"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-088",
@@ -496,7 +531,8 @@
         }
       ],
       "angle_id": "ang-78f4e988",
-      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-089",
@@ -545,7 +581,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-02-02",
@@ -608,7 +645,8 @@
           "one_line_note_he": "המלבים מבאר שבזריחת השמש נאספות החיות כדי שיתאפשר לאדם לצאת לפעלו ולעבודתו כסדר העולם",
           "excerpt_he": "תזרח, אולם בזרוח השמש אז יאספון וירבצון אל מעונותם כדי שאז יצא אדם לפעלו ולעבודתו עדי ערב, ולא יירא מן החיות כי הם מתחבאים ביום, באופן שקבע לכל אחד תחומו ושעתו, שהאדם ינוח בלילה והחשך טוב לו אז, והחיות ינוחו ביום מפני האדם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-02-03",
@@ -660,7 +698,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Lamentations_3.44",
       "angle_id": "ang-3f19d9c3",
-      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
@@ -734,7 +773,8 @@
           3,
           265
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5679-02-s01-01",
@@ -801,7 +841,8 @@
         ]
       ],
       "angle_id": "ang-84909bdc",
-      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5679-02-s01-02",
@@ -864,7 +905,8 @@
         }
       ],
       "angle_id": "ang-bb46da6b",
-      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -294,7 +294,134 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הבאת המדרש המדמה את יהודה לחורש ולדורך ואת יוסף לקוצר ולמושך",
+          "boundary_hash": "cd712f3e7777",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.6131,
+            "kushya": 0.2164,
+            "mashal": 0.0477,
+            "yesod": 0.0511,
+            "tirutz": 0.0457,
+            "avodah": 0.0261
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "תורת האבני נזר שיהודה החורש ריכך את לב האבן שבישראל",
+          "boundary_hash": "239b1687c758",
+          "phrase_span": {
+            "word_range": [
+              57,
+              75
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              108
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0935,
+            "kushya": 0.5687,
+            "mashal": 0.0988,
+            "yesod": 0.1707,
+            "tirutz": 0.051,
+            "avodah": 0.0174
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "תוספת המחבר שיוסף הקוצר הפריד והרים את השכל מגשמיות החומר",
+          "boundary_hash": "11a1855113e1",
+          "phrase_span": {
+            "word_range": [
+              108,
+              126
+            ],
+            "checksum_3cons": "והו"
+          },
+          "extent_span": {
+            "word_range": [
+              108,
+              154
+            ],
+            "checksum_3cons": "והו"
+          },
+          "role_marginals": {
+            "opening": 0.0156,
+            "kushya": 0.4121,
+            "mashal": 0.1602,
+            "yesod": 0.29,
+            "tirutz": 0.0952,
+            "avodah": 0.0269
+          }
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "סיכום השלמת ישראל בשכל עליון על ידי יוסף ובלב על ידי יהודה",
+          "boundary_hash": "2f8bf1376de6",
+          "phrase_span": {
+            "word_range": [
+              154,
+              162
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              154,
+              183
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0081,
+            "kushya": 0.0671,
+            "mashal": 0.1317,
+            "yesod": 0.3927,
+            "tirutz": 0.3696,
+            "avodah": 0.0307
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -395,7 +522,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם",
+          "boundary_hash": "d9f08dd6fd24",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              121
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0381,
+            "mashal": 0.0728,
+            "yesod": 0.2378,
+            "tirutz": 0.5933,
+            "avodah": 0.0564
+          },
+          "resolves_step_id": "p1-m3"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -688,7 +849,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "ויוסף נקרא מושך הזרע שמשך זרעו של אביו והורידו למצרים,",
+          "boundary_hash": "c6a4a54eee6f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              187
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0272,
+            "mashal": 0.0262,
+            "yesod": 0.084,
+            "tirutz": 0.5987,
+            "avodah": 0.2627
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "וי\"ל עוד לפי דברי מהר\"ל בהקדמתו לס' אור חדש מענין אסתר המלכה שכל דבר",
+          "boundary_hash": "c091ae407822",
+          "phrase_span": {
+            "word_range": [
+              192,
+              210
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              187,
+              339
+            ],
+            "checksum_3cons": "דאפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0185,
+            "mashal": 0.0157,
+            "yesod": 0.2264,
+            "tirutz": 0.3955,
+            "avodah": 0.3416
+          },
+          "hinge_span": {
+            "word_range": [
+              192,
+              193
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -772,7 +1006,8 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-552",
@@ -851,7 +1086,8 @@
           198,
           250
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-02-s01-01",
@@ -920,7 +1156,8 @@
           98,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-02-s01-02",
@@ -978,7 +1215,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-06",
@@ -1048,7 +1286,8 @@
           "one_line_note_he": "אברבנאל מפרש את פסוק כי דרכתי לי יהודה כנבואה על מלחמת החשמונאים ביוונים.",
           "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-04",
@@ -1108,7 +1347,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Moed_Katan_2b.4",
       "angle_id": "ang-1df8d15a",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-07",
@@ -1166,7 +1406,8 @@
         ]
       ],
       "angle_id": "ang-3fe18811",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-14",
@@ -1218,7 +1459,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_38.28",
       "angle_id": "ang-297dfd1c",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-553",
@@ -1270,7 +1512,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Judges_17.1.6"
+      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Judges_17.1.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s01-554",
@@ -1319,7 +1562,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-02-s02-01",
@@ -1399,7 +1643,8 @@
         }
       ],
       "angle_id": "ang-3f23034c",
-      "angle_label_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם"
+      "angle_label_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-02-s02-01",
@@ -1466,7 +1711,8 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-09",
@@ -1548,7 +1794,8 @@
           "one_line_note_he": "חנוכת התורה דן בסוגיית סוטה ל״ו ומקשר את אבני האפוד לקידוש השם של יוסף בסתר.",
           "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא רועה זונות דכתיב רועה זונות יאבד הון וכו' עיין שם. ותמוה איך נשמע דהון קאי על אבני אפוד. ויש לפרש דהנה איתא עוד שם בגמרא יוסף שקידש שם שמים בסתר ניתוסף לו אות ה\"א ונקרא יהוסף עיין"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-08",
@@ -1605,7 +1852,8 @@
           126,
           158
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-10",
@@ -1675,7 +1923,8 @@
           "one_line_note_he": "מתנות כהונה מבאר מדוע נקראו השבטים הרים ושהיו דבריהם נוחים ולא מיהרו לריב.",
           "excerpt_he": "אלו השבטים. שבכל מקום הגדולים נקראים בשם הרים כדכתיב שמעו הרים את ריב ה' ודרשו חז\"ל אין הרים אלא אבות ונטפו שפתותיהם עסיס כלומר דברים נוחים וטובים כיין עסים ולא היה נפתים לצאת לריב מהר:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-02-s03-01",
@@ -1764,7 +2013,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את לשון המדרש בביאור חסד הורדת ישראל בידי יוסף"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s03-555",
@@ -1813,7 +2063,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-11",
@@ -1882,7 +2133,8 @@
           116,
           162
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s03-557",
@@ -1931,7 +2183,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-02-s03-02",
@@ -1986,7 +2239,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Obadiah_1.18",
       "angle_id": "ang-c9713c7e",
-      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק"
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-12",
@@ -2055,7 +2309,8 @@
           "one_line_note_he": "שד\"ל מפרש את דברי השבח בישעיהו כ\"ה:ט על גילוי ישועת ה' בגאולה מן הגלות",
           "excerpt_he": "הנה אלהינו זה קוינו לו ויושיענו, הנה עתה הראה כחו אלהינו שהיינו מקוים לו שיושיענו. והנה המקרא הזה שהוא השיר והשבח אשר יושר בעת ההיא, איננו מתיחס אלא לגאולת בבל, ואין בו רמז כלל לתקון העולם ולהסרת המות, כדעת גיז' ושאר המפרשים."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-13",
@@ -2125,7 +2380,8 @@
           "one_line_note_he": "מצודת דוד מבאר את פשט הכתוב שמושך הזרע הוא המוליך תבואה לזריעה ופוגש את דורך הענבים.",
           "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

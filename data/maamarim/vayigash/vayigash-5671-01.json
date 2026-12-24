@@ -247,7 +247,72 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "תמיהת הזוהר והסבר ההכרח להכניע את יהודה והשבטים לקבלת השפע",
+          "boundary_hash": "421acc01b2ef",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              151
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "role_marginals": {
+            "opening": 0.0539,
+            "kushya": 0.6644,
+            "mashal": 0.0487,
+            "yesod": 0.1201,
+            "tirutz": 0.09,
+            "avodah": 0.023
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "גילוי ההכנעה הפנימית שהיתה טמונה בעומק לב יהודה בתחבולות יוסף",
+          "boundary_hash": "ac47061d8c59",
+          "phrase_span": {
+            "word_range": [
+              151,
+              160
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              151,
+              227
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0221,
+            "mashal": 0.0438,
+            "yesod": 0.3025,
+            "tirutz": 0.6209,
+            "avodah": 0.0096
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -392,7 +457,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון לב",
+          "boundary_hash": "8db63adc9db6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              156
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0296,
+            "mashal": 0.026,
+            "yesod": 0.0726,
+            "tirutz": 0.5238,
+            "avodah": 0.3447
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -462,7 +561,8 @@
           0,
           116
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5671-01-s02-01",
@@ -554,7 +654,8 @@
           "one_line_note_he": "מפרש כי איש תבונה מדובב את בעל העצה ומקשר דבר לדבר עד שדולה את פנימיות לבו.",
           "excerpt_he": "הנה בהתיעץ איש עצת דבר על הנוגע אליו ויצפון הדבר בלבו לבל יודע הנה הן אמת שכמים עמוקים עצה בלב איש בלתי מושגת לזולת אמנם איש תבונה בהתחברו עמו ידלנה מרור לבו בהמשיך דברים עמו יקשר דבר בדבר עד ידלה פנימיות עצתו ויצר לו בהגלותה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-01-s02-334",
@@ -624,7 +725,8 @@
         ]
       ],
       "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s02-01",
@@ -696,7 +798,8 @@
           "one_line_note_he": "האלשיך מפרש בפסוק כ\"ה שצדיק אחד קיים לעולם כי הוא יסוד עולם לעומת הרשעים החולפים.",
           "excerpt_he": "(כה) ולא תבונה בו לדעת כי טוב וקיים צדיק אחד מרשעים אין מספר כי הלא רשעים רבים אין צריך התמדת רעה לכלותם כי כעבור סופה מיד ואין רשע אך צדיק הוא יסוד עולם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5671-01-04",
@@ -753,7 +856,8 @@
           533,
           550
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5671-01-05",
@@ -810,7 +914,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s02-02",
@@ -864,7 +969,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_22.7",
       "angle_id": "ang-638aec36",
-      "angle_label_he": "זכיית אהרן יוסף ודוד במעלות החיבור הפך הכעס"
+      "angle_label_he": "זכיית אהרן יוסף ודוד במעלות החיבור הפך הכעס",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5671-01-07",
@@ -951,7 +1057,8 @@
           "one_line_note_he": "תפארת יהונתן דן מדוע לא התרצה יוסף לקחת את יהודה הגבור לעבד במקום בנימין.",
           "excerpt_he": "כי איך אעלה אל אבי והנער איננו אתי פן אראה ברעה אשר ימצא את אבי. נראה לפרש כי קודם לזה אמר יהודה ליוסף שהוא ישאר אצלו עבד תחת בנימין ובודאי היה ראוי ליוסף להתרצה בזה וכי לא היה טוב היות הוא לו לעבד יותר מבנימין שהיה רך בשנים ואין לו כח וגבורה ויהודה היה גבור אשר לא היה כמוהו רק שחשב יהודה פן יאמר יוסף אשר אם יברח יהודה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-01-s03-336",
@@ -1000,7 +1107,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s03-01",
@@ -1059,7 +1167,8 @@
         ]
       ],
       "angle_id": "ang-2966d985",
-      "angle_label_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון"
+      "angle_label_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-01-s03-337",
@@ -1133,7 +1242,8 @@
           "one_line_note_he": "המאור עיניים מבאר ששבת היא עולם האחדות שבה כל העולמות מתעלים והרפואה קרובה.",
           "excerpt_he": "שבת הוא מלזעוק ורפואה קרובה לבא. (שבת יב א) וצריך להבין מהו הלשון מלזעוק הוה ליה למימר מלהתפלל גם מהו רפואה קרובה לבא. אך דהנה לרפאות איזה דבר צריך לאסוף סממנים מכאן ומכאן ויש סמנים שצריך לאסוף ממדינות רחוקות והנה שבת הוא עולם האחדות וכל העולמות מתעלים ולכן אינו צריך לאסוף סממנים מכאן ומכאן מפני שהוא עולם האחדות נמצא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-01-s03-02",
@@ -1188,7 +1298,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_12",
       "angle_id": "ang-f365c345",
-      "angle_label_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון"
+      "angle_label_he": "יישום עיקרון ההכנעה להכנת השבת ולהחזרת הנשמה על ידי שברון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5671-01-08",
@@ -1260,7 +1371,8 @@
           "one_line_note_he": "מפרש שהתואר המעט נאמר על ישראל הממעטים ומנמיכים עצמם בענווה כדוגמת האבות ומשה.",
           "excerpt_he": "כי אתם המעט – הַמְמַעֲטִין עַצְמְכֶם, כְּגוֹן אַבְרָהָם שֶׁאָמַר (בראשית י\"ח) \"וְאָנֹכִי עָפָר וָאֵפֶר\", וּכְגוֹן מֹשֶׁה וְאַהֲרֹן שֶׁאָמְרוּ (שמות ט\"ז) \"וְנַחְנוּ מָה\", לֹא כִנְבוּכַדְנֶאצַּר שֶׁאָמַר (ישעיהו י\"ד) \"אֶדַּמֶּה לְעֶלְיוֹן\", וְסַנְחֵרִיב (שם ל\"ו) שֶׁאָמַר \"מִי בְּכָל אֱלֹהֵי הָאֲרָצוֹת\", וְחִירָם שֶׁאָמַר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

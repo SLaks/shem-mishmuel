@@ -378,6 +378,101 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "וְאֵינִי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דרשת המדרש על שלושת המלאכים שפגש יוסף בדרכו לשכם",
+          "boundary_hash": "f87f2c367fef",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              19
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "role_marginals": {
+            "opening": 0.3217,
+            "kushya": 0.3041,
+            "mashal": 0.0882,
+            "yesod": 0.1853,
+            "tirutz": 0.0625,
+            "avodah": 0.0382
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "מידת היסוד הכלולה ביוסף והשמירה העליונה שניתנה לו לניסיונו",
+          "boundary_hash": "043d2b4ab1de",
+          "phrase_span": {
+            "word_range": [
+              19,
+              29
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "extent_span": {
+            "word_range": [
+              19,
+              171
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0118,
+            "kushya": 0.0665,
+            "mashal": 0.0762,
+            "yesod": 0.472,
+            "tirutz": 0.3574,
+            "avodah": 0.0162
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "הקבלה בין שלושת המלאכים לשלושת הקווים המתאחדים במידת היסוד",
+          "boundary_hash": "82c2384b6f66",
+          "phrase_span": {
+            "word_range": [
+              171,
+              180
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              171,
+              311
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0136,
+            "kushya": 0.0485,
+            "mashal": 0.0468,
+            "yesod": 0.1331,
+            "tirutz": 0.5668,
+            "avodah": 0.1913
+          }
+        }
       ]
     }
   ],
@@ -460,7 +555,8 @@
         }
       ],
       "angle_id": "ang-9eb1317c",
-      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו"
+      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-04-s01-01",
@@ -521,7 +617,8 @@
         }
       ],
       "angle_id": "ang-c5c82729",
-      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים"
+      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5679-04-s01-01",
@@ -575,7 +672,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-03",
@@ -631,7 +729,8 @@
           357,
           512
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-04",
@@ -689,7 +788,8 @@
         ]
       ],
       "angle_id": "ang-de8a42fd",
-      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו"
+      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-05",
@@ -765,7 +865,8 @@
         }
       ],
       "angle_id": "ang-b8374f0f",
-      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו"
+      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-04-s01-02",
@@ -826,7 +927,8 @@
         }
       ],
       "angle_id": "ang-466e5013",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה"
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-06",
@@ -886,7 +988,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayera_1.14"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayera_1.14",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-07",
@@ -951,7 +1054,8 @@
           317,
           410
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-08",
@@ -1007,7 +1111,8 @@
           367,
           456
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1088,7 +1193,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0248",
+      "theme_id": "maasar-yosef-yesod",
       "centrality": "core",
       "distinctive_contribution_he": "מידת היסוד שביוסף ככונס כל האורות זיכתה אותו בשמירה כוללת שנועדה לכל השבטים יחד"
     }

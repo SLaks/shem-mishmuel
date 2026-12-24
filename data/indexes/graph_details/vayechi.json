@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T19:59:48.509603+00:00",
+  "generated_at": "2026-12-24T11:56:12.208176+00:00",
   "section_id": "vayechi",
   "section_title_he": "פרשת ויחי",
   "maamar_cards": [
@@ -1496,7 +1496,7 @@
       "display_a_he": "בראשית רבה ס״ג:ח׳",
       "ref_b": "Genesis 25:25",
       "display_b_he": "בראשית כ״ה:כ״ה",
-      "pair_idf_score": 7.624,
+      "pair_idf_score": 8.699,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5676-06",
@@ -1555,7 +1555,43 @@
           "seg_index_b": 6
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Aggadat Bereshit 59:1",
+          "target_work_he": "אגדת בראשית",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Amos 9:6",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 73:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 89:6",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 90:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-41-51-genesis-41-e312c6598a",
@@ -1563,7 +1599,7 @@
       "display_a_he": "בראשית מ״א:נ״א",
       "ref_b": "Genesis 41:52",
       "display_b_he": "בראשית מ״א:נ״ב",
-      "pair_idf_score": 8.085,
+      "pair_idf_score": 8.959,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5681-01",
@@ -1606,7 +1642,43 @@
           "seg_index_b": 17
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 79:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 97:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 37:7",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 48:15",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 48:19",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-84-3-job-42f7cfb2a0",
@@ -1614,7 +1686,7 @@
       "display_a_he": "בראשית רבה פ״ד:ג׳",
       "ref_b": "Job 3:26",
       "display_b_he": "איוב ג׳:כ״ו",
-      "pair_idf_score": 7.263,
+      "pair_idf_score": 8.105,
       "maamar_occurrences": [
         {
           "maamar_id": "vayechi-5673-01",
@@ -1657,7 +1729,43 @@
           "seg_index_b": 5
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Abarbanel on Torah, Genesis 33:18:17",
+          "target_work_he": "אברבנאל",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Berakhot 19b:2",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 100:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 68:13",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 99:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-84-10-ge-40f98220e2",
@@ -1665,7 +1773,7 @@
       "display_a_he": "בראשית רבה פ״ד:י׳",
       "ref_b": "Genesis 37:7",
       "display_b_he": "בראשית ל״ז:ז׳",
-      "pair_idf_score": 6.993,
+      "pair_idf_score": 7.927,
       "maamar_occurrences": [
         {
           "maamar_id": "vayechi-5675-02",
@@ -1708,7 +1816,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 34:10",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י׳ ובראשית ל״ז:ז׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:12",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י׳ ובראשית ל״ז:ז׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י׳ ובראשית ל״ז:ז׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:9",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י׳ ובראשית ל״ז:ז׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 97:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י׳ ובראשית ל״ז:ז׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-47-28-job-3-26-f65cbfc0a5",
@@ -1716,7 +1860,7 @@
       "display_a_he": "בראשית מ״ז:כ״ח",
       "ref_b": "Job 3:26",
       "display_b_he": "איוב ג׳:כ״ו",
-      "pair_idf_score": 6.985,
+      "pair_idf_score": 7.611,
       "maamar_occurrences": [
         {
           "maamar_id": "vayechi-5673-01",
@@ -1759,7 +1903,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 79:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 96:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 37:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 45:27",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 47:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-37-2-job-3-26-3a6d1b5286",
@@ -1767,7 +1947,7 @@
       "display_a_he": "בראשית ל״ז:ב׳",
       "ref_b": "Job 3:26",
       "display_b_he": "איוב ג׳:כ״ו",
-      "pair_idf_score": 6.651,
+      "pair_idf_score": 7.426,
       "maamar_occurrences": [
         {
           "maamar_id": "vayechi-5676-01",
@@ -1810,7 +1990,43 @@
           "seg_index_b": 5
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 79:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Exodus 21:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Ezekiel 23:20",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 45:27",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 47:28",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ואיוב ג׳:כ״ו)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-15-13-rashi-on-g-42ce76323a",
@@ -1818,7 +2034,7 @@
       "display_a_he": "בראשית ט״ו:י״ג",
       "ref_b": "Rashi on Genesis 47:28:1",
       "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 6.343,
+      "pair_idf_score": 7.154,
       "maamar_occurrences": [
         {
           "maamar_id": "vayechi-5672-01",
@@ -1861,7 +2077,43 @@
           "seg_index_b": 13
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Abarbanel on Ezekiel 4:7:1",
+          "target_work_he": "אברבנאל",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ורש\"י על בראשית מ״ז:כ״ח:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 60:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ורש\"י על בראשית מ״ז:כ״ח:א׳)."
+        },
+        {
+          "target_ref": "Exodus 1:6",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ורש\"י על בראשית מ״ז:כ״ח:א׳)."
+        },
+        {
+          "target_ref": "Exodus 21:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ורש\"י על בראשית מ״ז:כ״ח:א׳)."
+        },
+        {
+          "target_ref": "Genesis 37:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ורש\"י על בראשית מ״ז:כ״ח:א׳)."
+        }
+      ]
     }
   ],
   "mashal_index": [

@@ -252,6 +252,101 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "הַכְנָסָתָם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הקבלת שבעת הנרות ושמונת ימי חנוכה לשבעה רועים ושמונה נסיכי אדם",
+          "boundary_hash": "b29fd72cab01",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.1948,
+            "kushya": 0.742,
+            "mashal": 0.0151,
+            "yesod": 0.0205,
+            "tirutz": 0.0172,
+            "avodah": 0.0104
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "תפקיד שבעת הרועים בהשרשת אמונה פשוטה בלב ישראל כצאן אחרי הרועה",
+          "boundary_hash": "5e5a4043fb83",
+          "phrase_span": {
+            "word_range": [
+              66,
+              84
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              114
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0825,
+            "kushya": 0.6724,
+            "mashal": 0.058,
+            "yesod": 0.1185,
+            "tirutz": 0.0591,
+            "avodah": 0.0095
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "ביאור מספר שבעה ברועים כביטול שבע המידות מתוך אמונה תמימה",
+          "boundary_hash": "ce36baf2f057",
+          "phrase_span": {
+            "word_range": [
+              114,
+              132
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              114,
+              152
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.6512,
+            "mashal": 0.1028,
+            "yesod": 0.1725,
+            "tirutz": 0.0521,
+            "avodah": 0.0157
+          }
+        }
       ]
     },
     {
@@ -333,6 +428,40 @@
           "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת להכניס",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "לְהַכְנִיס"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות",
+          "boundary_hash": "17fba1ef0725",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "אךת"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.1726,
+            "mashal": 0.1126,
+            "yesod": 0.6085,
+            "tirutz": 0.0769,
+            "avodah": 0.0262
+          },
+          "resolves_step_id": "p2-m3"
         }
       ]
     },
@@ -503,6 +632,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "נִקְרָא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
+          "boundary_hash": "0e4b5b0c9be5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              122
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0446,
+            "mashal": 0.0854,
+            "yesod": 0.2499,
+            "tirutz": 0.5596,
+            "avodah": 0.0576
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -630,6 +793,136 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "שֶׁבַּחַיּוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "מידת העזות והחוצפה של מלכות יוון בדמות נמר שבחזון דניאל",
+          "boundary_hash": "c6176f4f9bd1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              25
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0705,
+            "mashal": 0.1045,
+            "yesod": 0.2956,
+            "tirutz": 0.4462,
+            "avodah": 0.0796
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "ניצחון המעטים בהפיכת עזות הנמר להגבהת הנפש ועוז בקדושה",
+          "boundary_hash": "63e07b89bb21",
+          "phrase_span": {
+            "word_range": [
+              25,
+              36
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              25,
+              72
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0445,
+            "mashal": 0.0842,
+            "yesod": 0.3378,
+            "tirutz": 0.4581,
+            "avodah": 0.0741
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "tirutz",
+          "summary_he": "שמונת ימי הנס כהוראה על מדרגה שמעל הטבע כשמונת הנסיכים",
+          "boundary_hash": "dc9860359f74",
+          "phrase_span": {
+            "word_range": [
+              72,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              72,
+              108
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.013,
+            "mashal": 0.0141,
+            "yesod": 0.034,
+            "tirutz": 0.8654,
+            "avodah": 0.073
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m4",
+          "seg_index": 5,
+          "move_index": 4,
+          "sub_label_he": "ה.4",
+          "stage": "tirutz",
+          "summary_he": "עבודת האדם בחנוכה ללבוש עוז בדרכי השם מול כל מניעה",
+          "boundary_hash": "ab84b3997a2b",
+          "phrase_span": {
+            "word_range": [
+              108,
+              122
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              108,
+              152
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0293,
+            "mashal": 0.022,
+            "yesod": 0.0357,
+            "tirutz": 0.6648,
+            "avodah": 0.2451
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -690,7 +983,8 @@
         ]
       ],
       "angle_id": "ang-d31eba4a",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-03",
@@ -743,7 +1037,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_37.3",
       "angle_id": "ang-3d63faa5",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-04",
@@ -801,7 +1096,8 @@
         ]
       ],
       "angle_id": "ang-af5c8bc9",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-05",
@@ -854,7 +1150,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_131.2",
       "angle_id": "ang-50bb49d7",
-      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
+      "angle_label_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s02-06",
@@ -910,7 +1207,8 @@
           0,
           68
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-01",
@@ -961,7 +1259,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_16.32",
       "angle_id": "ang-13ef9202",
-      "angle_label_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות"
+      "angle_label_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-02",
@@ -1017,7 +1316,8 @@
           19,
           158
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s03-03",
@@ -1072,7 +1372,8 @@
           22,
           98
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-01",
@@ -1130,7 +1431,8 @@
           22,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-04",
@@ -1188,7 +1490,8 @@
         ]
       ],
       "angle_id": "ang-d5af981a",
-      "angle_label_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה"
+      "angle_label_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s04-05",
@@ -1246,7 +1549,8 @@
           222,
           238
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-01",
@@ -1304,7 +1608,8 @@
         ]
       ],
       "angle_id": "ang-a42f5f35",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-02",
@@ -1374,7 +1679,8 @@
           29,
           48
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-04",
@@ -1430,7 +1736,8 @@
           121,
           155
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

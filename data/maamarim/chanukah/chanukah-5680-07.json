@@ -191,6 +191,39 @@
           "phrase_he": "אנרות קאי",
           "gloss_he": "מוסב ומכוון כלפי מצוות הדלקת הנרות"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+          "boundary_hash": "8791e760d252",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.2149,
+            "kushya": 0.5428,
+            "mashal": 0.056,
+            "yesod": 0.1138,
+            "tirutz": 0.0415,
+            "avodah": 0.031
+          }
+        }
       ]
     },
     {
@@ -430,6 +463,136 @@
           "char_end": 585,
           "phrase_he": "יעקב כלול הוה",
           "gloss_he": "במידת התפארת של יעקב כלולות יחד מידות החסד והגבורה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ייחוס חושך בראשית למלכות יוון ופירוט מעשי שלושת ימי הבריאה",
+          "boundary_hash": "4e1a9d8c81a7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              39
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0592,
+            "kushya": 0.3231,
+            "mashal": 0.071,
+            "yesod": 0.4768,
+            "tirutz": 0.0519,
+            "avodah": 0.0181
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "רמז ראשי תיבות חשך לשלוש הקליפות חמור שור וכלב",
+          "boundary_hash": "d0358fc3bcc9",
+          "phrase_span": {
+            "word_range": [
+              39,
+              45
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              39,
+              56
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0101,
+            "kushya": 0.2381,
+            "mashal": 0.085,
+            "yesod": 0.5852,
+            "tirutz": 0.0603,
+            "avodah": 0.0214
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "מידות שלושת האבות אברהם יצחק ויעקב המכניעות את שלוש הקליפות",
+          "boundary_hash": "ad4b5273595a",
+          "phrase_span": {
+            "word_range": [
+              56,
+              71
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              124
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.2274,
+            "mashal": 0.0877,
+            "yesod": 0.5866,
+            "tirutz": 0.0678,
+            "avodah": 0.0253
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "yesod",
+          "summary_he": "הקבלת מדרגות האבות לתיקון השכל הנפש והגוף שבאדם",
+          "boundary_hash": "e4a7f02ec756",
+          "phrase_span": {
+            "word_range": [
+              124,
+              142
+            ],
+            "checksum_3cons": "והם"
+          },
+          "extent_span": {
+            "word_range": [
+              124,
+              173
+            ],
+            "checksum_3cons": "והם"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.2121,
+            "mashal": 0.0872,
+            "yesod": 0.6046,
+            "tirutz": 0.0649,
+            "avodah": 0.0276
+          },
+          "resolves_step_id": "p2-m1"
         }
       ]
     },
@@ -724,6 +887,104 @@
           "phrase_he": "שני בדיחי מלכא",
           "gloss_he": "שינה את סדרי המשמחים לפני המלך כלומר הלויים המנגנים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "מלחמת הכהנים החשמונאים במידת הגבורה מכוח מסירות נפש שמעל הקווים",
+          "boundary_hash": "ebeeac906cd7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0644,
+            "mashal": 0.1213,
+            "yesod": 0.5894,
+            "tirutz": 0.1841,
+            "avodah": 0.0365
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "ביאור זמרו לה׳ חסידיו המייחס כריתת הרע והשיר לאנשי החסד",
+          "boundary_hash": "6584a3f4fdd0",
+          "phrase_span": {
+            "word_range": [
+              50,
+              60
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              103
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0615,
+            "mashal": 0.1045,
+            "yesod": 0.4673,
+            "tirutz": 0.3205,
+            "avodah": 0.0421
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "ראיית הזוהר מדוד המלך ששינה סדר המשמחים מכוח ביטולו העליון",
+          "boundary_hash": "65f4738e4db2",
+          "phrase_span": {
+            "word_range": [
+              103,
+              117
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              211
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0718,
+            "mashal": 0.1179,
+            "yesod": 0.5551,
+            "tirutz": 0.1905,
+            "avodah": 0.0605
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -882,6 +1143,104 @@
           "phrase_he": "דכלול היא",
           "gloss_he": "מידת התפארת הכוללת וממזגת יחד את החסד ואת הגבורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "בריאת האור ביום הראשון כהכנת חסד אברהם כנגד קליפת חמור",
+          "boundary_hash": "031806652cda",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0416,
+            "mashal": 0.0813,
+            "yesod": 0.5126,
+            "tirutz": 0.3055,
+            "avodah": 0.0565
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "בריאת הרקיע המבדיל ביום השני כמידת גבורת יצחק כנגד השור",
+          "boundary_hash": "29ee6873a99e",
+          "phrase_span": {
+            "word_range": [
+              38,
+              50
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              38,
+              105
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0465,
+            "mashal": 0.0521,
+            "yesod": 0.209,
+            "tirutz": 0.501,
+            "avodah": 0.1891
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "tirutz",
+          "summary_he": "שני מאמרי היום השלישי הכלולים מחסד וגבורה כנגד יעקב וקליפת כלב",
+          "boundary_hash": "deff0f3c4c7b",
+          "phrase_span": {
+            "word_range": [
+              105,
+              119
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              105,
+              186
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0294,
+            "mashal": 0.0325,
+            "yesod": 0.1611,
+            "tirutz": 0.5631,
+            "avodah": 0.2129
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -1005,7 +1364,41 @@
           }
         ]
       },
-      "step_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "step_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+          "boundary_hash": "0d517e11c8d8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              116
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0139,
+            "mashal": 0.0121,
+            "yesod": 0.0203,
+            "tirutz": 0.7049,
+            "avodah": 0.2471
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1068,7 +1461,8 @@
         }
       ],
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s02-02",
@@ -1125,7 +1519,8 @@
           308,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-07-s02-065",
@@ -1177,7 +1572,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_335"
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_335",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s02-05",
@@ -1237,7 +1633,8 @@
           524,
           535
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-01",
@@ -1297,7 +1694,8 @@
         ]
       ],
       "angle_id": "ang-e161dfe3",
-      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-07-s03-01",
@@ -1370,7 +1768,8 @@
         }
       ],
       "angle_id": "ang-a4f7ed1a",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-03",
@@ -1424,7 +1823,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_1.3",
       "angle_id": "ang-197c2eaa",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-04",
@@ -1476,7 +1876,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_1.6",
       "angle_id": "ang-981a3630",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-05",
@@ -1536,7 +1937,8 @@
         ]
       ],
       "angle_id": "ang-59fe3d2a",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-06",
@@ -1595,7 +1997,8 @@
         ]
       ],
       "angle_id": "ang-fd15bff0",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-07",
@@ -1655,7 +2058,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
       "angle_id": "ang-185e89b8",
-      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-07-s03-066",
@@ -1716,7 +2120,8 @@
           256,
           372
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-07-s03-02",
@@ -1776,7 +2181,8 @@
         ]
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-09",
@@ -1833,7 +2239,8 @@
         ]
       ],
       "angle_id": "ang-d1d1b45c",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-10",
@@ -1891,7 +2298,8 @@
         ]
       ],
       "angle_id": "ang-e7e4919c",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-11",
@@ -1950,7 +2358,8 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-12",
@@ -2008,7 +2417,8 @@
         ]
       ],
       "angle_id": "ang-ff696eb5",
-      "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון"
+      "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-13",
@@ -2066,7 +2476,8 @@
         ]
       ],
       "angle_id": "ang-9559b851",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-14",
@@ -2121,7 +2532,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_43.3",
       "angle_id": "ang-aff612a6",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-15",
@@ -2178,7 +2590,8 @@
         ]
       ],
       "angle_id": "ang-b9eea521",
-      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש"
+      "angle_label_he": "רמז שלוש קליפות חושך והכנעתן בידי שלושת האבות בשכל נפש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s03-16",
@@ -2236,7 +2649,8 @@
         ]
       ],
       "angle_id": "ang-1a03ecb7",
-      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים"
+      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s04-02",
@@ -2288,7 +2702,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_30.1",
       "angle_id": "ang-fef5202a",
-      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח"
+      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s04-03",
@@ -2359,7 +2774,8 @@
         }
       ],
       "angle_id": "ang-a69aea67",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s04-04",
@@ -2418,7 +2834,8 @@
         ]
       ],
       "angle_id": "ang-81518233",
-      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח"
+      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s04-06",
@@ -2502,7 +2919,8 @@
           395,
           554
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s04-08",
@@ -2569,7 +2987,8 @@
         }
       ],
       "angle_id": "ang-575f25db",
-      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח"
+      "angle_label_he": "זכיית החשמונאים ודוד להארה שלמעלה מהתחלקות הקווים מכוח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s05-01",
@@ -2645,7 +3064,8 @@
           189,
           208
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s05-02",
@@ -2702,7 +3122,8 @@
         ]
       ],
       "angle_id": "ang-ff696eb5",
-      "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון"
+      "angle_label_he": "הקבלת מזוזה בימין נגד החמור ונר חנוכה בשמאל נגד יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s05-03",
@@ -2760,7 +3181,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s05-04",
@@ -2826,7 +3248,8 @@
           121,
           215
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s05-07",
@@ -2879,7 +3302,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "angle_id": "ang-350015b1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s06-01",
@@ -2937,7 +3361,8 @@
         ]
       ],
       "angle_id": "ang-e7e4919c",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s06-03",
@@ -2988,7 +3413,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_146.1",
       "angle_id": "ang-8fa567f1",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s06-04",
@@ -3041,7 +3467,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-05-s06-06",
@@ -3109,7 +3536,8 @@
         }
       ],
       "angle_id": "ang-a69aea67",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -3190,12 +3618,12 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0099",
+      "theme_id": "kevaum-hallel-hodaah",
       "centrality": "core",
       "distinctive_contribution_he": "שלוש תקנות החשמונאים כמכוונות לקידוש שכל, נפש וגוף בזכות אברהם, יצחק ויעקב."
     },
     {
-      "theme_id": "auto-theme-top-0010",
+      "theme_id": "tumah-dechuyah-pach-chasum",
       "centrality": "core",
       "distinctive_contribution_he": "עליית הכהנים החשמונאים מכוח ביטולם אל מעל ההבחנה בין חסד לדין, בסוד מאמר הזוהר על 'וחסידיך ירננו'."
     }

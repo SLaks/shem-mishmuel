@@ -158,7 +158,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
+          "boundary_hash": "0701a17f104d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              170
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0836,
+            "kushya": 0.8348,
+            "mashal": 0.0234,
+            "yesod": 0.0279,
+            "tirutz": 0.0194,
+            "avodah": 0.0109
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -249,7 +282,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+          "boundary_hash": "5fc436fa9ff6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              110
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.1838,
+            "mashal": 0.0964,
+            "yesod": 0.2966,
+            "tirutz": 0.4133,
+            "avodah": 0.0059
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -359,7 +433,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ריפוי שיתוק הלב מן השמחה הפתאומית על ידי מעט עצב",
+          "boundary_hash": "673a4f900869",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.063,
+            "mashal": 0.0991,
+            "yesod": 0.504,
+            "tirutz": 0.2929,
+            "avodah": 0.0376
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "דין שומר לפרי בהפיכת העצב הנצרך לרפואה לכוח מחיה",
+          "boundary_hash": "babaf591d4f3",
+          "phrase_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              102
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0416,
+            "mashal": 0.0795,
+            "yesod": 0.4572,
+            "tirutz": 0.3588,
+            "avodah": 0.0603
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -376,7 +516,47 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול"
+      "step_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול",
+          "boundary_hash": "224887fe0ba2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              23
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0383,
+            "mashal": 0.039,
+            "yesod": 0.2709,
+            "tirutz": 0.2533,
+            "avodah": 0.3939
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -472,7 +652,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב ומחיל את דברי המדרש ישירות על מעשה האחים ויעקב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s01-01",
@@ -585,7 +766,8 @@
           "one_line_note_he": "הישמח משה דן בטעם סימן העגלה ערופה ובשייכותו לתחיית רוח יעקב אביהם.",
           "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-04-03",
@@ -651,7 +833,8 @@
           "one_line_note_he": "דעת זקנים מפרש את דברי יעקב רב עוד יוסף בני חי כביטוי לבחינת האמונה בדבריהם.",
           "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5673-04-s01-399",
@@ -708,7 +891,8 @@
           68,
           179
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5673-04-s01-400",
@@ -757,7 +941,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-04-04",
@@ -812,7 +997,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_19.47",
       "angle_id": "ang-821aac8e",
-      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5673-04-05",
@@ -876,7 +1062,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
       "angle_id": "ang-a596b5d0",
-      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s02-01",
@@ -956,7 +1143,8 @@
           89,
           130
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-04-02-009",
@@ -1006,7 +1194,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5673-04-s02-01",
@@ -1066,7 +1255,8 @@
         ]
       ],
       "angle_id": "ang-004b68c6",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-04-07",
@@ -1144,7 +1334,8 @@
           "one_line_note_he": "מביא את הפסוק והמדרש שיעקב לא האמין עד שהזכירו לו את פרשת עגלה ערופה.",
           "excerpt_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, ויפג לבו כי לא האמין להם, וידברו אליו את כל דברי יוסף אשר דבר אליהם וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם (מ\"ה, כ\"ו). מדרש: אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה ערופה הייתי עוסק, הדא הוא דכתיב וירא את"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5673-04-s03-401",
@@ -1201,7 +1392,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.26.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.26.1",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

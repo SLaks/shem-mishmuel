@@ -134,7 +134,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "בזוה\"ק (ר\"א:) מים עמוקים בלב איש זה יהודה ואיש תבונות ידלנה זה יוסף ולכאורה",
+          "boundary_hash": "8bfbfb70c23a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "role_marginals": {
+            "opening": 0.2214,
+            "kushya": 0.7136,
+            "mashal": 0.0121,
+            "yesod": 0.0308,
+            "tirutz": 0.0167,
+            "avodah": 0.0055
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה ציער יוסף את אחיו אחר שקבלו עליהם את הדין יותר ממה שענש אותם",
+          "boundary_hash": "b797a8a27031",
+          "phrase_span": {
+            "word_range": [
+              51,
+              69
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              149
+            ],
+            "checksum_3cons": "דבר"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.9696,
+            "mashal": 0.0046,
+            "yesod": 0.0159,
+            "tirutz": 0.0042,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              51,
+              52
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -208,7 +279,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "הפרדת עיוות הדין מן האכזריות על פי דברי הרמב״ן",
+          "boundary_hash": "cabe1b38237a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0976,
+            "kushya": 0.3781,
+            "mashal": 0.1476,
+            "yesod": 0.2411,
+            "tirutz": 0.1232,
+            "avodah": 0.0124
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "שיוך חטא עיוות הדין לשכל והאכזריות למידות הלב",
+          "boundary_hash": "c2a1bd69b532",
+          "phrase_span": {
+            "word_range": [
+              61,
+              68
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              92
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0279,
+            "kushya": 0.3599,
+            "mashal": 0.1571,
+            "yesod": 0.2878,
+            "tirutz": 0.1321,
+            "avodah": 0.0352
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -263,7 +398,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "בירור שתשובת האחים ואף טענת ראובן נסובו רק על האכזריות",
+          "boundary_hash": "2fc844c83ec4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0218,
+            "kushya": 0.3501,
+            "mashal": 0.1418,
+            "yesod": 0.2857,
+            "tirutz": 0.1635,
+            "avodah": 0.0372
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -371,7 +539,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "הקושי בתמיהת האחים במציאת הכסף אחר הודאתם באשמה",
+          "boundary_hash": "dffa6d54e997",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.6864,
+            "mashal": 0.0763,
+            "yesod": 0.1376,
+            "tirutz": 0.0712,
+            "avodah": 0.0218
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "הבנתם שהעלילה נובעת מחוסר כפרה על עיוות הדין",
+          "boundary_hash": "d678b9e28726",
+          "phrase_span": {
+            "word_range": [
+              42,
+              60
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              157
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0084,
+            "kushya": 0.3514,
+            "mashal": 0.1829,
+            "yesod": 0.3243,
+            "tirutz": 0.1063,
+            "avodah": 0.0266
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -402,7 +634,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "mashal",
+          "summary_he": "דיוק בלשון מציאה בפרשת הגביע כרמז להכרת עיוות הדין",
+          "boundary_hash": "ae9ae9afc5ad",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.0825,
+            "mashal": 0.3496,
+            "yesod": 0.3442,
+            "tirutz": 0.1889,
+            "avodah": 0.0295
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -477,7 +742,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "ביאור מדוע תשובת הלב אינה מועילה לתקן פגם שבמוח",
+          "boundary_hash": "ec2c4a98bb4b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0569,
+            "mashal": 0.0966,
+            "yesod": 0.5432,
+            "tirutz": 0.2674,
+            "avodah": 0.0319
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -507,6 +806,40 @@
           "char_end": 44,
           "phrase_he": "פועל דמיוני",
           "gloss_he": "מעשה סמלי במציאות הפועל רושם רוחני ומכוון לדוגמת העתיד לבוא"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "עיכוב התוודעות יוסף כפועל דמיוני לעתיד עד כפרת העוון",
+          "boundary_hash": "52234a931fa3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.0801,
+            "mashal": 0.1316,
+            "yesod": 0.3299,
+            "tirutz": 0.4021,
+            "avodah": 0.0509
+          },
+          "resolves_step_id": "p5-m2"
         }
       ]
     },
@@ -687,6 +1020,111 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "לִהְיוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "tirutz",
+          "summary_he": "פירוש הספורנו שמסירות יהודה נבעה ממניעת צער אביו",
+          "boundary_hash": "775014aefab1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0919,
+            "mashal": 0.1441,
+            "yesod": 0.27,
+            "tirutz": 0.4385,
+            "avodah": 0.0503
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "yesod",
+          "summary_he": "כוח כיבוד אב ששורשו בחכמה לתקן פגם שבמוח",
+          "boundary_hash": "5dc4221c55f0",
+          "phrase_span": {
+            "word_range": [
+              73,
+              80
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              73,
+              110
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0269,
+            "mashal": 0.0451,
+            "yesod": 0.688,
+            "tirutz": 0.2143,
+            "avodah": 0.0246
+          },
+          "hinge_span": {
+            "word_range": [
+              73,
+              75
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p9-m3",
+          "seg_index": 9,
+          "move_index": 3,
+          "sub_label_he": "ט.3",
+          "stage": "tirutz",
+          "summary_he": "התאפקות יוסף שפקעה מיד כשנתכפר העוון על ידי יהודה",
+          "boundary_hash": "e6e2729cdf1b",
+          "phrase_span": {
+            "word_range": [
+              110,
+              118
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              110,
+              167
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0306,
+            "mashal": 0.0564,
+            "yesod": 0.1191,
+            "tirutz": 0.7703,
+            "avodah": 0.0218
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -756,7 +1194,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "קישור הכנעת יהודה לפני יוסף להולדת הענווה מן החכמה",
+          "boundary_hash": "2ade37fbc64b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0412,
+            "mashal": 0.0381,
+            "yesod": 0.3746,
+            "tirutz": 0.3803,
+            "avodah": 0.1646
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -817,7 +1296,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "הסבר לשון הזוהר שיוסף דלה את כיבוד האב מלב יהודה",
+          "boundary_hash": "602dd961f013",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0175,
+            "mashal": 0.0173,
+            "yesod": 0.0451,
+            "tirutz": 0.8022,
+            "avodah": 0.1169
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -914,7 +1427,85 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב.1",
+          "stage": "avodah",
+          "summary_he": "ויש לומר עפ\"י דרכנו שכיבוד אב של יהודה באשר הוא מצוה ששורשה בחכמה הי'",
+          "boundary_hash": "fa72f4a32a86",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0323,
+            "mashal": 0.0264,
+            "yesod": 0.363,
+            "tirutz": 0.2471,
+            "avodah": 0.3296
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        },
+        {
+          "step_id": "p12-m2",
+          "seg_index": 12,
+          "move_index": 2,
+          "sub_label_he": "יב.2",
+          "stage": "avodah",
+          "summary_he": "ויש לומר דכן הוא בעונג שבת,",
+          "boundary_hash": "9dc6d663b23a",
+          "phrase_span": {
+            "word_range": [
+              109,
+              115
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              128
+            ],
+            "checksum_3cons": "אות"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0218,
+            "mashal": 0.0228,
+            "yesod": 0.3188,
+            "tirutz": 0.2981,
+            "avodah": 0.3354
+          },
+          "hinge_span": {
+            "word_range": [
+              109,
+              111
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -975,7 +1566,8 @@
         ]
       ],
       "angle_id": "ang-1f8a60f4",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s02-455",
@@ -1032,7 +1624,8 @@
           513,
           565
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-04",
@@ -1104,7 +1697,8 @@
           "one_line_note_he": "האלשיך מבאר את כפל דברי יהודה מה נאמר מה נדבר מה נצטדק כמענה לטענת יוסף בענין הניחוש בגביע.",
           "excerpt_he": "וע\"פ דרכנו נשית לב אל כפל מאמרם. מה נאמר מה נדבר מה נצטדק. אך הנה יוסף אמר אליהם מה המעשה הזה אשר עשיתם לומר הנה ידעתי כי לא על שווי כסף הגביע לגנוב היתה הכוונה כי הלא השבתם כסף הנמצא באמתחותיכם אך אין ספק כי על סגולת הניחוש שבו חמדתם אותו. ומה המעשה הזה בלי דעת כי הלא ידעתם כי נחש ינחש איש אשר כמוני בחכמה אך לא אתם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s03-01",
@@ -1164,7 +1758,8 @@
           224,
           234
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s03-458",
@@ -1232,7 +1827,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-06",
@@ -1328,7 +1924,8 @@
           "one_line_note_he": "מדייק בלשון אבל אשמים ומבאר שהאחים חטאו בכך שלא ריחמו על אחיהם בעת צרתו.",
           "excerpt_he": "ויאמרו איש כו'. הנה טבע לשון אבל יורה שדוחה דבר אחד ומקיים דבר אחר זולתו מה שאין צודק בזה. ואם אמרנו שעל ראות' כי ריחם עליהם האיש אדוני ארץ שהוציאם מהסוהר ואמר ויאמנו דבריכם ולא תמותו שעל זה אמרו אבל אשמים אנחנו על אחינו כלומר ולא האיש הזה כי הוא שאינו אחינו ריחם עלינו משא\"כ אנחנו שלא ריחמנו על אחינו היה זר כי ראינו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s04-01",
@@ -1386,7 +1983,8 @@
           176,
           187
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5676-01-08",
@@ -1458,7 +2056,8 @@
           "one_line_note_he": "תולדות יצחק מברר מה הוסיף ראובן על וידוי האחים באמרו אבל אשמים אנחנו.",
           "excerpt_he": "ויען ראובן אותם לאמר הלא אמרתי אליכם לאמר אל תחטאו בילד וגו' יש להקשות מה תשובה היא זאת זה עצמו היו הם אומרים שהאשימו עצמם ונחשבו לחוטאים מאד. ועוד מה זה שאמר וגם דמו מהו גם ועוד שגם הם אמרו כן שבעבור דמו באה הצרה הזאת. התשובה להראשון שהם אמרו אשמים אנחנו כלומר עון עשינו אבל אין אנו חייבים מיתה אלא אשם יש לנו שבלא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-09",
@@ -1515,7 +2114,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.21.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-02",
@@ -1585,7 +2185,8 @@
           "one_line_note_he": "הדר זקנים מזהה את האחד כלוי ומבאר מדוע פתח שקו ומצא את הכסף לפני שאר אחיו.",
           "excerpt_he": "ויפתח האחד את שקו וכו'. פי' זה לוי ולפיכך מצא הכסף יותר מכל אחיו לפי שהנהיג חמור שמעון ולכל אחיו נותן הוא ממספא של אמתחת שמעון להקל המשא מעל חמורו לפי שנוהג חמורו וחמור שמעון:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-10",
@@ -1664,7 +2265,8 @@
           77,
           263
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-13",
@@ -1757,7 +2359,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מאשר ומבאר את כוונת לשון רשי בפשט הפסוק"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-12",
@@ -1855,7 +2458,8 @@
           "one_line_note_he": "המלבי\"ם מתרץ שאף שהבינו שעונשם על המכירה תמהו לאיזה חטא לייחס את השבת הכסף.",
           "excerpt_he": "מה זאת עשה אלהים לנו. כי על הראשונות כבר החליטו שהוא עונש מאת ה' על מכרם בכסף צדיק, אבל זאת מענין הכסף שהוא עלילה חדשה לא ידעו ליחס לו עון שבעבורו קרה להם זאת, ושאלו מה זאת לאיזה חטא ניחס דבר זה שעשה אלהים לנו בעבורו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-14",
@@ -1935,7 +2539,8 @@
           79,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s07-459",
@@ -1987,7 +2592,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Achrei_Mot_54.5"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Achrei_Mot_54.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-30",
@@ -2039,7 +2645,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_38.28",
       "angle_id": "ang-297dfd1c",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s07-01",
@@ -2108,7 +2715,8 @@
           "one_line_note_he": "מצודת דוד מפרש כי התשובה והסליחה נובעות מהבנת הלב ולכן היצר מטמטם אותו.",
           "excerpt_he": "פן יראה. כי היצר חושב פן כשיראה בעיניו וישמע באזניו ויבין בלבבו שלא עשה את הטוב ויעשה א״כ תשובה ויבוא לו בזה רפואת הנפש והיא הסליחה ואין דעת היצר נוחה מזה כי איננו דורש אליו לשלום ולזה מטמטם את הלב למען ישאר חייב:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s08-01",
@@ -2167,7 +2775,8 @@
           224,
           234
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5676-01-17",
@@ -2233,7 +2842,8 @@
           261,
           289
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-18",
@@ -2335,7 +2945,8 @@
           0,
           37
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-01-s09-460",
@@ -2386,7 +2997,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sforno_on_Genesis_44.32.1"
+      "source_version_url": "https://www.sefaria.org/Sforno_on_Genesis_44.32.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-20",
@@ -2442,7 +3054,8 @@
           504,
           523
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s09-01",
@@ -2501,7 +3114,8 @@
           224,
           234
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5676-01-21",
@@ -2583,7 +3197,8 @@
           "one_line_note_he": "התפארת יהונתן מבאר מדוע הוסיף יהודה את הטעם של צער אביו לאחר שכבר הציע עצמו כעבד תחת בנימין.",
           "excerpt_he": "כי איך אעלה אל אבי והנער איננו אתי פן אראה ברעה אשר ימצא את אבי. נראה לפרש כי קודם לזה אמר יהודה ליוסף שהוא ישאר אצלו עבד תחת בנימין ובודאי היה ראוי ליוסף להתרצה בזה וכי לא היה טוב היות הוא לו לעבד יותר מבנימין שהיה רך בשנים ואין לו כח וגבורה ויהודה היה גבור אשר לא היה כמוהו רק שחשב יהודה פן יאמר יוסף אשר אם יברח יהודה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s09-02",
@@ -2641,7 +3256,8 @@
         ]
       ],
       "angle_id": "ang-5d659455",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-23",
@@ -2711,7 +3327,8 @@
           "one_line_note_he": "המגלה עמוקות מבאר שתכלית המידות היא הענוה העולה על החכמה ומציין את מקור המאמר בירושלמי ובמדרש.",
           "excerpt_he": "אופן קעט הנה רצה משה ליכנס לארץ ישראל לקיים קרא (תהלים לז כט) וענוים ירשו ארץ ישכנו לעד עליה, לפי שראה משה שתכלית כל המדות היא ענוה, ומה שעשתה חכמה עטרה לראשה עשתה ענוה עקב לסוליתה ירושלמי בפרק קמא דשבת (ירושלמי שבת פ\"א ה\"ג), ותנחומא פרשת עקב (תנחומא בראשית סי' א'), וראייה לדבר מי היה גדול שבחכמים בעולם שלמה, והוא אמר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-27",
@@ -2790,7 +3407,8 @@
           43,
           77
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-01",
@@ -2880,7 +3498,8 @@
           "one_line_note_he": "מצודת דוד מבאר כיצד איש תבונה חוקר את הדברים המסתעפים עד שדולה ומבין את העצה הטמונה בעומק הלב.",
           "excerpt_he": "מים עמוקים. דרך החכם להסתיר עצתו בעומק הלב ויקשה לזולתו להשיגה הרי היא כמים עמוקים שאי אפשר לשאוב המים התחתונים אבל איש תבונה ידלנה כי מתחלה ישאוב העליוני׳ ויוכל לשאוב אח״ז את התחתוני׳ ור״ל מתחלה יחקור הדברים המסתעפי׳ עד אשר יבין את העצה הטמונה בלב:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s12-01",
@@ -2939,7 +3558,8 @@
           285,
           300
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5676-01-29",
@@ -2992,7 +3612,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.10",
-      "attribution_note_he": "הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת."
+      "attribution_note_he": "הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת.",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -3150,7 +3771,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0042",
+      "theme_id": "yosef-veechav",
       "centrality": "core",
       "distinctive_contribution_he": "התגלות יוסף כפועל דמיוני התלוי בכפרת העוון"
     }

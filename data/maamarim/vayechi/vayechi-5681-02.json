@@ -185,7 +185,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים,",
+          "boundary_hash": "607beef90b4e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "האס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "האס"
+          },
+          "role_marginals": {
+            "opening": 0.8101,
+            "kushya": 0.1108,
+            "mashal": 0.0191,
+            "yesod": 0.0241,
+            "tirutz": 0.0259,
+            "avodah": 0.01
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין הלא גם בתחילה ידע אשר עיניו יתב\"ש על כל דרכי איש וכל",
+          "boundary_hash": "51c022c94eb8",
+          "phrase_span": {
+            "word_range": [
+              68,
+              84
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              115
+            ],
+            "checksum_3cons": "היו"
+          },
+          "role_marginals": {
+            "opening": 0.0497,
+            "kushya": 0.9344,
+            "mashal": 0.004,
+            "yesod": 0.0072,
+            "tirutz": 0.0038,
+            "avodah": 0.0009
+          },
+          "hinge_span": {
+            "word_range": [
+              68,
+              70
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -276,7 +347,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ונראה עוד לומר דהנה מה שיעק\"א ביקש לגלות להם את הקץ,",
+          "boundary_hash": "11b633f05b88",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.8956,
+            "mashal": 0.0238,
+            "yesod": 0.0524,
+            "tirutz": 0.0193,
+            "avodah": 0.0014
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה נקרא זה מסתורין של מלך כאלו הדבר צריך להיות בסוד,",
+          "boundary_hash": "62c0cc2ccf1b",
+          "phrase_span": {
+            "word_range": [
+              88,
+              99
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              83,
+              160
+            ],
+            "checksum_3cons": "המע"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.9783,
+            "mashal": 0.0085,
+            "yesod": 0.0098,
+            "tirutz": 0.0027,
+            "avodah": 0.0005
+          },
+          "hinge_span": {
+            "word_range": [
+              88,
+              89
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -480,7 +622,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "אמרת הרבי מקוצק על דרך התורה הבטוחה משאר דרכים",
+          "boundary_hash": "495ecaa60a5e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.07,
+            "mashal": 0.0309,
+            "yesod": 0.8874,
+            "tirutz": 0.0094,
+            "avodah": 0.0013
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ריבוי המזיקים והצורך בשמירה יתירה קודם מתן תורה",
+          "boundary_hash": "58231ab08627",
+          "phrase_span": {
+            "word_range": [
+              34,
+              49
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              34,
+              226
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0372,
+            "mashal": 0.0591,
+            "yesod": 0.7558,
+            "tirutz": 0.1294,
+            "avodah": 0.0174
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -517,7 +732,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "הטעם שגילוי המעשים הטובים קודם מתן תורה נקרא מסטורין"
+      "step_he": "הטעם שגילוי המעשים הטובים קודם מתן תורה נקרא מסטורין",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "הטעם שגילוי המעשים הטובים קודם מתן תורה נקרא מסטורין",
+          "boundary_hash": "2a86259d8eb0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0282,
+            "mashal": 0.0519,
+            "yesod": 0.1079,
+            "tirutz": 0.7939,
+            "avodah": 0.0163
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -570,7 +819,41 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "ריחוק כוחות החיצונים מאדם בעל יראת הכבוד והקדושה"
+      "step_he": "ריחוק כוחות החיצונים מאדם בעל יראת הכבוד והקדושה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "ריחוק כוחות החיצונים מאדם בעל יראת הכבוד והקדושה",
+          "boundary_hash": "7eec6d778a76",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.068,
+            "mashal": 0.0849,
+            "yesod": 0.4082,
+            "tirutz": 0.375,
+            "avodah": 0.0604
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -765,6 +1048,78 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "מַלְכוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "tirutz",
+          "summary_he": "והנה במדרש ריש פרשה צ\"ז א\"ר עזרי' בשעה שבירך יעק\"א את יוסף יצא ופניו",
+          "boundary_hash": "7e207c043d6c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              116
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0064,
+            "kushya": 0.051,
+            "mashal": 0.1525,
+            "yesod": 0.3144,
+            "tirutz": 0.444,
+            "avodah": 0.0317
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "kushya",
+          "summary_he": "למה לא אמרו בפירוש בלשון ברכה,",
+          "boundary_hash": "a3d472e6ee44",
+          "phrase_span": {
+            "word_range": [
+              121,
+              127
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              116,
+              293
+            ],
+            "checksum_3cons": "נינ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.4586,
+            "mashal": 0.0913,
+            "yesod": 0.2663,
+            "tirutz": 0.1544,
+            "avodah": 0.0283
+          },
+          "hinge_span": {
+            "word_range": [
+              121,
+              122
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     },
     {
@@ -800,7 +1155,41 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "ביטחון יעקב לגלות לשבטים את הסוד מחמת יראת שמים שלהם"
+      "step_he": "ביטחון יעקב לגלות לשבטים את הסוד מחמת יראת שמים שלהם",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "ביטחון יעקב לגלות לשבטים את הסוד מחמת יראת שמים שלהם",
+          "boundary_hash": "8da51e645746",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.0645,
+            "mashal": 0.0746,
+            "yesod": 0.1035,
+            "tirutz": 0.6789,
+            "avodah": 0.0752
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -872,6 +1261,47 @@
           "char_end": 324,
           "phrase_he": "לא ישדי דחילו",
           "gloss_he": "אם אין היראה מוטלת עליו בדבר זה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "yesod",
+          "summary_he": "תלות הגלות ואחיזת החיצונים במידת יראת שמים ושמירת הברית",
+          "boundary_hash": "358f29180005",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              84
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0228,
+            "mashal": 0.023,
+            "yesod": 0.4601,
+            "tirutz": 0.3133,
+            "avodah": 0.1797
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p6-m2"
         }
       ]
     },
@@ -962,7 +1392,41 @@
           "expanded_he": "אפילו"
         }
       ],
-      "step_he": "הצבת יראת השם כתכלית החכמה וכמטהרת השכל משקר החן"
+      "step_he": "הצבת יראת השם כתכלית החכמה וכמטהרת השכל משקר החן",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "הצבת יראת השם כתכלית החכמה וכמטהרת השכל משקר החן",
+          "boundary_hash": "8359889d598a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              168
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0213,
+            "mashal": 0.0294,
+            "yesod": 0.0586,
+            "tirutz": 0.4828,
+            "avodah": 0.4069
+          },
+          "resolves_step_id": "p6-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1025,6 +1489,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "נִיכָּר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "avodah",
+          "summary_he": "ראיית השכינה הזכירה ליעקב שיראת הכבוד מביאה את הגאולה",
+          "boundary_hash": "238f19dc3810",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0152,
+            "mashal": 0.0137,
+            "yesod": 0.0207,
+            "tirutz": 0.338,
+            "avodah": 0.6103
+          }
+        }
       ]
     }
   ],
@@ -1085,7 +1582,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5681-02-s01-01",
@@ -1144,7 +1642,8 @@
         ]
       ],
       "angle_id": "ang-b2cbfd06",
-      "angle_label_he": "קושיית המדרש על ראיית יעקב את השכינה בעת גילוי הקץ"
+      "angle_label_he": "קושיית המדרש על ראיית יעקב את השכינה בעת גילוי הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-06",
@@ -1213,7 +1712,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-10",
@@ -1272,7 +1772,8 @@
           339,
           359
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-11",
@@ -1330,7 +1831,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s02-277",
@@ -1382,7 +1884,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yevamot_77a.1"
+      "source_version_url": "https://www.sefaria.org/Yevamot_77a.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5681-02-13",
@@ -1440,7 +1943,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_20.11",
       "angle_id": "ang-ea13ffb6",
-      "angle_label_he": "מדוע נחשבים מעשים המקרבים את הגאולה כסוד מוצנע"
+      "angle_label_he": "מדוע נחשבים מעשים המקרבים את הגאולה כסוד מוצנע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s03-278",
@@ -1496,7 +2000,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.64"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.64",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-14",
@@ -1554,7 +2059,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_32.29",
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-15",
@@ -1610,7 +2116,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_30.3"
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_30.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5681-02-s04-01",
@@ -1669,7 +2176,8 @@
           343,
           359
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5681-02-22",
@@ -1718,7 +2226,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5681-02-22"
+      "unresolved_source_id": "unres-cit-vayechi-5681-02-22",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s06-280",
@@ -1792,7 +2301,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5681-02-16",
@@ -1862,7 +2372,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s06-281",
@@ -1920,7 +2431,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-03",
@@ -1994,7 +2506,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vayechi-5681-02-s06-281"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s06-282",
@@ -2050,7 +2563,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Noach_1.3"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Noach_1.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5681-02-08-057",
@@ -2108,7 +2622,8 @@
           45,
           68
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s08-283",
@@ -2157,7 +2672,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-17",
@@ -2215,7 +2731,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vaera_8.4"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vaera_8.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-18",
@@ -2266,7 +2783,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_31.30",
-      "source_url": "https://www.sefaria.org/Proverbs_31.30"
+      "source_url": "https://www.sefaria.org/Proverbs_31.30",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-20",
@@ -2324,7 +2842,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_1.1.9",
       "angle_id": "ang-c77fc35f",
-      "angle_label_he": "הצבת יראת השם כתכלית החכמה וכמטהרת השכל משקר החן"
+      "angle_label_he": "הצבת יראת השם כתכלית החכמה וכמטהרת השכל משקר החן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-02-s09-284",
@@ -2373,7 +2892,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-02-21",
@@ -2429,7 +2949,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

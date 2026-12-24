@@ -303,6 +303,101 @@
           "phrase_he": "מוטעם בשלשלת ופסיק",
           "gloss_he": "סימני טעמי המקרא המורים על הארכה והפסקה מוחלטת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "טענות יוסף במדרש החושש להפסל מקרבן ומנבואה בגלל הטומאה",
+          "boundary_hash": "a987f28029a8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "במר"
+          },
+          "role_marginals": {
+            "opening": 0.3892,
+            "kushya": 0.2748,
+            "mashal": 0.0765,
+            "yesod": 0.1667,
+            "tirutz": 0.0588,
+            "avodah": 0.034
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "מיאון יוסף בא מעצם הנפש ואהבת הקדושה ביטלה אהבה חיצונית",
+          "boundary_hash": "2f7ee084a009",
+          "phrase_span": {
+            "word_range": [
+              49,
+              61
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              135
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0121,
+            "kushya": 0.2417,
+            "mashal": 0.0625,
+            "yesod": 0.3613,
+            "tirutz": 0.3078,
+            "avodah": 0.0145
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "ביאור הרמב\"ם שאהבת התורה מושכת את הלב מאהבה חיצונית",
+          "boundary_hash": "ef2916bd2bdc",
+          "phrase_span": {
+            "word_range": [
+              135,
+              153
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              135,
+              193
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0197,
+            "kushya": 0.0726,
+            "mashal": 0.0746,
+            "yesod": 0.2191,
+            "tirutz": 0.3882,
+            "avodah": 0.2258
+          }
+        }
       ]
     }
   ],
@@ -399,7 +494,8 @@
         }
       ],
       "angle_id": "ang-9e8a1f83",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-02",
@@ -484,7 +580,8 @@
         ]
       ],
       "angle_id": "ang-96abf5c4",
-      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5671-06-s01-01",
@@ -552,7 +649,8 @@
         ]
       ],
       "angle_id": "ang-c1fbfc4f",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
@@ -610,7 +708,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-04",
@@ -681,7 +780,8 @@
           106,
           158
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-05",
@@ -754,7 +854,8 @@
           215,
           537
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s09-06",
@@ -814,7 +915,8 @@
         }
       ],
       "angle_id": "ang-5fa33c96",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

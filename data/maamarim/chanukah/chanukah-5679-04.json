@@ -160,7 +160,40 @@
           }
         ]
       },
-      "step_he": "תמיהה מדוע נס חנוכה מיוחס במיוחד למידת ההוד וההודאה"
+      "step_he": "תמיהה מדוע נס חנוכה מיוחס במיוחד למידת ההוד וההודאה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע נס חנוכה מיוחס במיוחד למידת ההוד וההודאה",
+          "boundary_hash": "a288141ce2ee",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "בזו"
+          },
+          "role_marginals": {
+            "opening": 0.1144,
+            "kushya": 0.7671,
+            "mashal": 0.0252,
+            "yesod": 0.0578,
+            "tirutz": 0.0219,
+            "avodah": 0.0137
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -246,6 +279,39 @@
           "note_he": "חילוף יו״ד בווי״ו בתיבת עליהם",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "עֲלֵיהֶם"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תוקף היוונים על ישראל נבע ממידת העזות והחוצפה שמחוץ לשכל",
+          "boundary_hash": "acd9f098639a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              122
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0435,
+            "kushya": 0.397,
+            "mashal": 0.0974,
+            "yesod": 0.3721,
+            "tirutz": 0.0752,
+            "avodah": 0.0147
+          }
         }
       ]
     },
@@ -472,6 +538,167 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וְהִכְנִיסוּהָ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "כל מידה רעה בבריאה יכולה להצמיח מתוכה גם תועלת וטובה",
+          "boundary_hash": "9eb699de0ac5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.3216,
+            "mashal": 0.1107,
+            "yesod": 0.4467,
+            "tirutz": 0.0864,
+            "avodah": 0.0257
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "התעוררות החשמונאים להילחם בגבורי יוון הרבים והחמושים נבעה מאותה עזות",
+          "boundary_hash": "ca3ceeaf820f",
+          "phrase_span": {
+            "word_range": [
+              30,
+              41
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              30,
+              82
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.3095,
+            "mashal": 0.1251,
+            "yesod": 0.446,
+            "tirutz": 0.0828,
+            "avodah": 0.0314
+          }
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "החשמונאים קידשו את רוח העזות שריחפה בעולם למלחמת מעטים מול רבים",
+          "boundary_hash": "3ee88eb8f6c6",
+          "phrase_span": {
+            "word_range": [
+              82,
+              97
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              82,
+              142
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.0663,
+            "mashal": 0.1201,
+            "yesod": 0.63,
+            "tirutz": 0.1509,
+            "avodah": 0.0282
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "הרפואה צמחה מתוך המכה עצמה והמידה הרעה התווספה לגבול הקדושה",
+          "boundary_hash": "105d96931ebd",
+          "phrase_span": {
+            "word_range": [
+              142,
+              153
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              179
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0615,
+            "mashal": 0.1133,
+            "yesod": 0.6087,
+            "tirutz": 0.1754,
+            "avodah": 0.0374
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "yesod",
+          "summary_he": "ייחוד הנס בהפיכת החיצונים לאור ולכן מדליקים מבחוץ גם בגלות",
+          "boundary_hash": "dcdfc0410c5d",
+          "phrase_span": {
+            "word_range": [
+              179,
+              195
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              179,
+              240
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0289,
+            "mashal": 0.061,
+            "yesod": 0.5257,
+            "tirutz": 0.3524,
+            "avodah": 0.0308
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -593,6 +820,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "יָמִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "ביאור נוסח על הניסים בהדלקה בחצרות קודשך כהתפשטות הקדושה לחוץ",
+          "boundary_hash": "ff4bef7de2fd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              141
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.0453,
+            "mashal": 0.0127,
+            "yesod": 0.0596,
+            "tirutz": 0.8301,
+            "avodah": 0.052
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -638,7 +899,41 @@
           }
         ]
       },
-      "step_he": "ייחוד מידת ההודאה בחנוכה מפני שנטלו ישראל יותר מחלק הקדושה"
+      "step_he": "ייחוד מידת ההודאה בחנוכה מפני שנטלו ישראל יותר מחלק הקדושה",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ייחוד מידת ההודאה בחנוכה מפני שנטלו ישראל יותר מחלק הקדושה",
+          "boundary_hash": "35f8fd825124",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0127,
+            "mashal": 0.0124,
+            "yesod": 0.0278,
+            "tirutz": 0.69,
+            "avodah": 0.2565
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -669,7 +964,40 @@
           }
         ]
       },
-      "step_he": "עבודת ימי החנוכה לאזור עוז ולהתקדש מעבר למדרגתו הרגילה"
+      "step_he": "עבודת ימי החנוכה לאזור עוז ולהתקדש מעבר למדרגתו הרגילה",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "avodah",
+          "summary_he": "עבודת ימי החנוכה לאזור עוז ולהתקדש מעבר למדרגתו הרגילה",
+          "boundary_hash": "05e459d970ff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              41
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0322,
+            "mashal": 0.026,
+            "yesod": 0.0435,
+            "tirutz": 0.2667,
+            "avodah": 0.6279
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -728,7 +1056,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_57.2",
       "angle_id": "ang-fbdfa263",
-      "angle_label_he": "תמיהה מדוע נס חנוכה מיוחס במיוחד למידת ההוד וההודאה"
+      "angle_label_he": "תמיהה מדוע נס חנוכה מיוחס במיוחד למידת ההוד וההודאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s02-02",
@@ -784,7 +1113,8 @@
           0,
           25
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s02-04",
@@ -833,7 +1163,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-04-s02-04"
+      "unresolved_source_id": "unres-cit-chanukah-5679-04-s02-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s03-01",
@@ -889,7 +1220,8 @@
           134,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s03-02",
@@ -949,7 +1281,8 @@
         ]
       ],
       "angle_id": "ang-2971c9dd",
-      "angle_label_he": "תוקף היוונים על ישראל נבע ממידת העזות והחוצפה שמחוץ לשכל"
+      "angle_label_he": "תוקף היוונים על ישראל נבע ממידת העזות והחוצפה שמחוץ לשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s04-01",
@@ -1002,7 +1335,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_14.4",
       "angle_id": "ang-679cd13e",
-      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום"
+      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s04-02",
@@ -1054,7 +1388,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_3.5",
       "angle_id": "ang-5d21a729",
-      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום"
+      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s04-03",
@@ -1112,7 +1447,8 @@
         ]
       ],
       "angle_id": "ang-af9268cd",
-      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום"
+      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s04-04",
@@ -1172,7 +1508,8 @@
         ]
       ],
       "angle_id": "ang-3ce4071d",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s04-05",
@@ -1230,7 +1567,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s05-01",
@@ -1291,7 +1629,8 @@
           439,
           482
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s05-02",
@@ -1349,7 +1688,8 @@
           90,
           151
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s05-03",
@@ -1408,7 +1748,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s05-05",
@@ -1463,7 +1804,8 @@
           108,
           159
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-04-s06-01",
@@ -1520,7 +1862,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

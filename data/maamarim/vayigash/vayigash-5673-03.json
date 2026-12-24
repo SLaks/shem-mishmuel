@@ -181,7 +181,71 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הצגת דברי האבני נזר שהמקדש ממוצע כצואר ושלושת כליו לפי הארי",
+          "boundary_hash": "23313ad20d7b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.6493,
+            "kushya": 0.1805,
+            "mashal": 0.0423,
+            "yesod": 0.0777,
+            "tirutz": 0.0327,
+            "avodah": 0.0174
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הקבלת הקנה והוושט והוורידין לתורה למאכל ולרצון הלב העולה למוח",
+          "boundary_hash": "064686f8d3f9",
+          "phrase_span": {
+            "word_range": [
+              88,
+              98
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              88,
+              125
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0248,
+            "kushya": 0.4932,
+            "mashal": 0.0949,
+            "yesod": 0.3362,
+            "tirutz": 0.0381,
+            "avodah": 0.0126
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -222,7 +286,41 @@
           "expanded_he": "קודש הקדשים"
         }
       ],
-      "step_he": "הקבלת שלושת כלי הצואר לתפילה לקרבנות ולוידוי במקדש"
+      "step_he": "הקבלת שלושת כלי הצואר לתפילה לקרבנות ולוידוי במקדש",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "הקבלת שלושת כלי הצואר לתפילה לקרבנות ולוידוי במקדש",
+          "boundary_hash": "394c4da693fc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.0877,
+            "mashal": 0.1602,
+            "yesod": 0.3291,
+            "tirutz": 0.3982,
+            "avodah": 0.0194
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -253,6 +351,40 @@
           "note_he": "שיבוש דפוס בפסוק עד ישקיף וירא השם",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "יַשְׁקִיף"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "חיבור יוסף ויהודה כמוח ולב ורמז הבכיה לטהרת העתיד",
+          "boundary_hash": "32648a3f3159",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0454,
+            "mashal": 0.0845,
+            "yesod": 0.5925,
+            "tirutz": 0.2161,
+            "avodah": 0.0595
+          },
+          "resolves_step_id": "p1-m2"
         }
       ]
     },
@@ -326,6 +458,47 @@
           "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת המוציא",
           "detection_source": "corpus_hapax",
           "suggested_nikud": "הַמּוֹצִיא"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "השלכת מדרגת הממוצע לשבת בזמן בתפילותיה ובסעודותיה כעולם שנה נפש",
+          "boundary_hash": "4d955f20c0be",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0217,
+            "mashal": 0.0233,
+            "yesod": 0.162,
+            "tirutz": 0.5814,
+            "avodah": 0.209
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m2"
         }
       ]
     }
@@ -426,7 +599,8 @@
           "one_line_note_he": "מבאר שבמדרש נקרא בית המקדש צואר על סמך הטעמים שבמדרש חזית לפסוק כמגדל דוד צוארך.",
           "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-03-s01-01",
@@ -498,7 +672,8 @@
           "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
           "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-007",
@@ -603,7 +778,8 @@
           473,
           488
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-008",
@@ -668,7 +844,8 @@
           156,
           166
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-03-05",
@@ -726,7 +903,8 @@
           290,
           323
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-03-07",
@@ -787,7 +965,8 @@
           362,
           376
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

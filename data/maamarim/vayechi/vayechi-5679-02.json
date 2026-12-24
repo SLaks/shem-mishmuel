@@ -131,7 +131,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "ברכת יעקב כשבת בלי מידה מול תורת האבות",
+          "boundary_hash": "14a2f560ee8c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ברכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "ברכ"
+          },
+          "role_marginals": {
+            "opening": 0.3459,
+            "kushya": 0.3414,
+            "mashal": 0.0997,
+            "yesod": 0.1016,
+            "tirutz": 0.0689,
+            "avodah": 0.0425
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -254,7 +287,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "בניין קדושת השבת על יסוד התורה שבאדם",
+          "boundary_hash": "b8f5eff1ea45",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              161
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0529,
+            "mashal": 0.065,
+            "yesod": 0.5355,
+            "tirutz": 0.3276,
+            "avodah": 0.016
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -303,7 +369,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ביאור הפסוק בהתגברות מעלת שבת על התורה",
+          "boundary_hash": "62f46851b91b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0267,
+            "mashal": 0.0271,
+            "yesod": 0.038,
+            "tirutz": 0.6579,
+            "avodah": 0.247
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -374,7 +473,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-07",
@@ -434,7 +534,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_71.2"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_71.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-08",
@@ -492,7 +593,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
       "angle_id": "ang-9ed2f79d",
-      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
+      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-09",
@@ -548,7 +650,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1"
+      "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5679-02-10",
@@ -604,7 +707,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh"
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-02",
@@ -662,7 +766,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.26"
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

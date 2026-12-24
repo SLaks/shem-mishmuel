@@ -110,7 +110,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הבאת מאמר הילקוט על חטא עונש ונחמה בכפלים בירושלים",
+          "boundary_hash": "e5e1bcf0eb31",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "role_marginals": {
+            "opening": 0.6464,
+            "kushya": 0.2054,
+            "mashal": 0.0496,
+            "yesod": 0.0432,
+            "tirutz": 0.0355,
+            "avodah": 0.0198
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -166,6 +199,39 @@
           "char_end": 296,
           "phrase_he": "כמאן דשחרר",
           "gloss_he": "ביטוי תלמודי שפירושו כאילו כבר שוחרר בפועל"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "יסוד עבירה גוררת עבירה על פי תוספות חגיגה בדין עומד לשחרור",
+          "boundary_hash": "b6eccf8940c2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "הפי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              152
+            ],
+            "checksum_3cons": "הפי"
+          },
+          "role_marginals": {
+            "opening": 0.0127,
+            "kushya": 0.4125,
+            "mashal": 0.1083,
+            "yesod": 0.416,
+            "tirutz": 0.0372,
+            "avodah": 0.0131
+          }
         }
       ]
     },
@@ -246,7 +312,41 @@
           "expanded_he": "שאחר כך"
         }
       ],
-      "step_he": "ביאור העונש הכפול שאבדון מנוחת העולם הזה מנע גם חיי עולם הבא"
+      "step_he": "ביאור העונש הכפול שאבדון מנוחת העולם הזה מנע גם חיי עולם הבא",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "ביאור העונש הכפול שאבדון מנוחת העולם הזה מנע גם חיי עולם הבא",
+          "boundary_hash": "fe0df9188bbd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              118
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0749,
+            "mashal": 0.1495,
+            "yesod": 0.4009,
+            "tirutz": 0.3436,
+            "avodah": 0.027
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -349,6 +449,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "עִנִּיתָנוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "ביאור הנחמה הכפולה בקבלת שכר על ימי הגלות כחישב לעשות מצוה ונאנס",
+          "boundary_hash": "18608f87c129",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              120
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0419,
+            "mashal": 0.0865,
+            "yesod": 0.2948,
+            "tirutz": 0.4897,
+            "avodah": 0.0846
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -374,7 +508,40 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "חתימה שהשלימות לעתיד לבוא מוכיחה שהעיכוב בגלות היה אונס ומצמיחה כפל נחמה"
+      "step_he": "חתימה שהשלימות לעתיד לבוא מוכיחה שהעיכוב בגלות היה אונס ומצמיחה כפל נחמה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "חתימה שהשלימות לעתיד לבוא מוכיחה שהעיכוב בגלות היה אונס ומצמיחה כפל נחמה",
+          "boundary_hash": "275115dada13",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0418,
+            "mashal": 0.0399,
+            "yesod": 0.0592,
+            "tirutz": 0.392,
+            "avodah": 0.4622
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -442,7 +609,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_442.4-447.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-04",
@@ -523,7 +691,8 @@
           "one_line_note_he": "המלבים מבאר שכפילות הנחמה מורה שהגאולה תבוא בין בזכות קודם הזמן ובין בזמן הקבוע",
           "excerpt_he": "נחמו נחמו, אתם הנביאים נחמו את עמי, ויען שהגאולה תבוא או קודם הזמן מצד הזכות, או אם יקבלו ענשם, או עכ\"פ גם אם לא יזכו, יגאלנו בזמן הקבוע לכן אמר נחמה כפולה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-05",
@@ -606,7 +775,8 @@
           "one_line_note_he": "עיקר תוספות יום טוב מבאר שעבירה גוררת עבירה בכך שהשם מניח האדם לטבעו הרע",
           "excerpt_he": "עֲבֵרָה. שֶׁהַשֵּׁם יִתְבָּרַךְ מַנִּיחוֹ בְּיַד טִבְעוֹ הָרַע. אֲבָל לֹא שֶׁיְּסַיְּעֵהוּ מִן הַשָּׁמַיִם כְּמוֹ שֶׁכָּתַב הָרַב בִּשְׂכַר מִצְוָה, דְּהָא אָמְרִינַן [יוֹמָא לח] הַבָּא לִטָּהֵר מְסַיְּעִין לוֹ, הַבָּא לִטָּמֵא פּוֹתְחִין לוֹ. רַבֵּנוּ יוֹנָה: (עיקר תוי\"ט)."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-02-s02-004",
@@ -655,7 +825,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-02-s03-005",
@@ -712,7 +883,8 @@
           204,
           315
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-08",
@@ -786,7 +958,8 @@
           149,
           377
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-02-09",
@@ -873,7 +1046,8 @@
           "one_line_note_he": "החידא מבאר שלעתיד לבוא יזכו כולם לידיעת התורה ומי שטרח בגלות יזכה לפנימיותה",
           "excerpt_he": "כמים לים מכסים. פירשו הראשונים דבים יש מקומות עמוקים ויש שאינם עמוקים ובחינות בחינות יש והים מכסה הכל ונראה שהכל שוה. כן לעת\"ל הת\"ח שעסקו בתורה בגלות וטרחו מאד יזכו לתורה הפנימית רזין עילאין. ואשר לא טרח בתורה בגלות יהיה להם ידיעה בתורה בפשטיה ורמזיה ויהיו ת\"ח אבל לא יגיעו למדרגת הת\"ח שבגלות טרחו מאד בתורה. אך דרך כלל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
@@ -971,7 +1145,8 @@
           "one_line_note_he": "המלבי״ם מבאר שבהסרת לב האבן יתוקנו הלב והרוח כך שינטו רק אל הטוב",
           "excerpt_he": "ונתתי לכם לב חדש, שעד עתה היו הסבות אל החטא, הלב והרוח, הלב מצייר כח המושל שנוטה אל התאוה, והרוח מצייר הציורים הרעים שמעלה ציורים אל הלב לרוע, ועי\"ז הלב מושל וגומר הרע, ואני אתן לכם לב חדש שיהיה נוטה רק אל הטוב וכן הציורים שיעלו ברוח יהיו רק טובים, וכן עד עתה היה הלב קשה מלקבל המוסר והתוכחה כמו האבן שקשה לחקוק בו אסיר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

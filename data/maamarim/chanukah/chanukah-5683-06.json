@@ -223,6 +223,39 @@
           "phrase_he": "מדמא לערוד בבני אנשא",
           "gloss_he": "יהיה דומה לחמור הבר בהתנהגותו הפראית בין בני האדם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+          "boundary_hash": "60393e5ca675",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              130
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.6767,
+            "kushya": 0.153,
+            "mashal": 0.0334,
+            "yesod": 0.083,
+            "tirutz": 0.0321,
+            "avodah": 0.0217
+          }
+        }
       ]
     },
     {
@@ -341,6 +374,39 @@
           "char_end": 537,
           "phrase_he": "כלבין דחציפין",
           "gloss_he": "כינוי בזוהר לכוחות הטומאה של עמלק העזים ככלבים חצופים"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון",
+          "boundary_hash": "ab9a064651fd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              133
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0376,
+            "kushya": 0.6207,
+            "mashal": 0.1055,
+            "yesod": 0.1746,
+            "tirutz": 0.0434,
+            "avodah": 0.0182
+          }
         }
       ]
     },
@@ -645,6 +711,104 @@
           "phrase_he": "משוח מלחמה",
           "gloss_he": "כינוי במדרש למשיח בן יוסף העומד בראש מערכות ישראל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "הכנעת דוד המלך ותשוקתו בקדושה כמידת החמור מול קליפת ישמעאל",
+          "boundary_hash": "997b67d78168",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.2958,
+            "mashal": 0.1213,
+            "yesod": 0.4954,
+            "tirutz": 0.0619,
+            "avodah": 0.0212
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "רוממות הלב של יוסף הצדיק המחייה את העולם כנגד קליפת השור",
+          "boundary_hash": "fb2240a24bb7",
+          "phrase_span": {
+            "word_range": [
+              67,
+              79
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              67,
+              141
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.0497,
+            "mashal": 0.0976,
+            "yesod": 0.5643,
+            "tirutz": 0.2595,
+            "avodah": 0.026
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "ישרותו ואמיתתו של יעקב אבינו כהיפוך לשקר ועקלקלות עמלק",
+          "boundary_hash": "e383e82a89a1",
+          "phrase_span": {
+            "word_range": [
+              141,
+              159
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              141,
+              201
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0289,
+            "mashal": 0.06,
+            "yesod": 0.4981,
+            "tirutz": 0.3558,
+            "avodah": 0.0559
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     },
     {
@@ -733,7 +897,41 @@
           }
         ]
       },
-      "step_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב"
+      "step_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב",
+          "boundary_hash": "c3fbcad4a7c0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0298,
+            "mashal": 0.0357,
+            "yesod": 0.0836,
+            "tirutz": 0.5749,
+            "avodah": 0.2751
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -876,6 +1074,40 @@
           "phrase_he": "פלך הודאה",
           "gloss_he": "תכונת השבח וההודאה שנטלה לאה אמנו והורישה לבני יהודה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "שלוש מצוות חנוכה נרות הלל והודאה כנגד אורות יעקב יוסף ודוד",
+          "boundary_hash": "2ebc5298eb1e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              117
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0158,
+            "mashal": 0.0136,
+            "yesod": 0.0233,
+            "tirutz": 0.7926,
+            "avodah": 0.1527
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     }
   ],
@@ -935,7 +1167,8 @@
           538,
           594
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-02",
@@ -1009,7 +1242,8 @@
         }
       ],
       "angle_id": "ang-db97ccfd",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-03",
@@ -1067,7 +1301,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18"
+      "source_version_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-04",
@@ -1125,7 +1360,8 @@
         ]
       ],
       "angle_id": "ang-7eadb0c2",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-05",
@@ -1185,7 +1421,8 @@
           0,
           42
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-06",
@@ -1237,7 +1474,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah_3a.3.2",
       "angle_id": "ang-1c3144f1",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-07",
@@ -1290,7 +1528,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_23.20",
       "angle_id": "ang-67cc90e7",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-08",
@@ -1341,7 +1580,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_75.11",
       "angle_id": "ang-88d9fc16",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-09",
@@ -1393,7 +1633,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Kamma_2a.1",
       "angle_id": "ang-54066eb5",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-10",
@@ -1443,7 +1684,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach_32.5"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach_32.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s03-01",
@@ -1498,7 +1740,8 @@
           30,
           51
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s03-086",
@@ -1565,7 +1808,8 @@
         }
       ],
       "angle_id": "ang-738ceed7",
-      "angle_label_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
+      "angle_label_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s03-04",
@@ -1624,7 +1868,8 @@
         ]
       ],
       "angle_id": "ang-316045e3",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s03-087",
@@ -1684,7 +1929,8 @@
           583,
           602
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s03-06",
@@ -1740,7 +1986,8 @@
           3,
           76
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-01",
@@ -1797,7 +2044,8 @@
         ]
       ],
       "angle_id": "ang-bee87ff1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-02",
@@ -1859,7 +2107,8 @@
         ]
       ],
       "angle_id": "ang-25cd923d",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-03",
@@ -1942,7 +2191,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את לשון המדרש בטעם אמירת יעקב שנתברך משור אחד ומחמור אחד"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-04",
@@ -2001,7 +2251,8 @@
         ]
       ],
       "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
+      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-05",
@@ -2052,7 +2303,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_75.11",
       "angle_id": "ang-88d9fc16",
-      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+      "angle_label_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s04-089",
@@ -2112,7 +2364,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Kamma_17a.10",
       "angle_id": "ang-043e4be2",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-08",
@@ -2165,7 +2418,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_14.4",
       "angle_id": "ang-98519a18",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-09",
@@ -2216,7 +2470,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "angle_id": "ang-350015b1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s04-10",
@@ -2276,7 +2531,8 @@
         ]
       ],
       "angle_id": "ang-4725801f",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s05-01",
@@ -2333,7 +2589,8 @@
           285,
           347
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s05-02",
@@ -2388,7 +2645,8 @@
           60,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5683-06-s05-01",
@@ -2446,7 +2704,8 @@
           118,
           159
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s06-01",
@@ -2495,7 +2754,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.9-11"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.9-11",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s06-02",
@@ -2551,7 +2811,8 @@
           0,
           58
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-06-s06-091",
@@ -2600,7 +2861,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s06-04",
@@ -2657,7 +2919,8 @@
         ]
       ],
       "angle_id": "ang-93532ca9",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s06-05",
@@ -2715,7 +2978,8 @@
           66,
           108
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2907,7 +3171,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0099",
+      "theme_id": "kevaum-hallel-hodaah",
       "centrality": "core",
       "distinctive_contribution_he": "תקנת נרות, הלל והודאה משיבה לישראל את אורות יעקב, יוסף ודוד שנלחמו בהם היוונים בגזירות שבת, מילה וחודש."
     }

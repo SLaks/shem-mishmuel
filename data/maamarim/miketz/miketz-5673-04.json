@@ -109,7 +109,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "תמיהה על לשון המדרש עוד לא נבנה ומהות עצת השבטים",
+          "boundary_hash": "bb3ecb3a7b9d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1481,
+            "kushya": 0.7909,
+            "mashal": 0.0183,
+            "yesod": 0.0183,
+            "tirutz": 0.016,
+            "avodah": 0.0083
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -204,7 +237,40 @@
           "expanded_he": "האות ה׳"
         }
       ],
-      "step_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא"
+      "step_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+          "boundary_hash": "292bbd2fed6c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              94
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0573,
+            "kushya": 0.413,
+            "mashal": 0.0888,
+            "yesod": 0.3513,
+            "tirutz": 0.0795,
+            "avodah": 0.0102
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -388,6 +454,78 @@
           "detection_source": "sm_collocation",
           "suggested_nikud": "יָסוּר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "התגלות כבוד השם בעולם כתכלית הבריאה שהחלו בה האבות",
+          "boundary_hash": "ffc73554ec8b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0183,
+            "kushya": 0.4616,
+            "mashal": 0.1685,
+            "yesod": 0.2205,
+            "tirutz": 0.1044,
+            "avodah": 0.0267
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "מעמדו של משיח בן דוד כרגל הרביעי במרכבה ומקור המלכות",
+          "boundary_hash": "6437876f7333",
+          "phrase_span": {
+            "word_range": [
+              79,
+              92
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              79,
+              152
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.2088,
+            "mashal": 0.0742,
+            "yesod": 0.6445,
+            "tirutz": 0.0521,
+            "avodah": 0.0167
+          },
+          "hinge_span": {
+            "word_range": [
+              79,
+              81
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -411,7 +549,40 @@
           "expanded_he": "על שם"
         }
       ],
-      "step_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות"
+      "step_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "mashal",
+          "summary_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות",
+          "boundary_hash": "ffad402437cc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.0784,
+            "mashal": 0.3197,
+            "yesod": 0.33,
+            "tirutz": 0.2352,
+            "avodah": 0.0313
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -480,7 +651,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+          "boundary_hash": "fda7bf2e3216",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.0654,
+            "mashal": 0.2585,
+            "yesod": 0.3214,
+            "tirutz": 0.311,
+            "avodah": 0.0394
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -656,6 +861,72 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "תַּחַת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "tirutz",
+          "summary_he": "חשש השבטים שמלוכת יוסף תגרום למרד עתידי במלכות בית דוד",
+          "boundary_hash": "d49a0db0fe67",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0709,
+            "mashal": 0.1187,
+            "yesod": 0.3337,
+            "tirutz": 0.4235,
+            "avodah": 0.049
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "tirutz",
+          "summary_he": "עצתם להפוך החלום לממשלה כפופה תחת יהודה ודברי הזוהר הקדוש",
+          "boundary_hash": "c1e1f376f6fb",
+          "phrase_span": {
+            "word_range": [
+              63,
+              81
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              225
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0538,
+            "mashal": 0.0958,
+            "yesod": 0.3088,
+            "tirutz": 0.473,
+            "avodah": 0.066
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -748,7 +1019,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "tirutz",
+          "summary_he": "הבטחת יהונתן לדוד להיות לו למשנה שתתקיים לעתיד לבוא",
+          "boundary_hash": "b122c8aa4ce3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.0501,
+            "mashal": 0.0488,
+            "yesod": 0.0885,
+            "tirutz": 0.6298,
+            "avodah": 0.18
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "הקשר בין שם יהונתן ובני בנימין לבני רחל החסרים הא אחרונה",
+          "boundary_hash": "af388ee64ae0",
+          "phrase_span": {
+            "word_range": [
+              45,
+              59
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              98
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0621,
+            "mashal": 0.0638,
+            "yesod": 0.137,
+            "tirutz": 0.4228,
+            "avodah": 0.3123
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -794,7 +1131,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "יישוב המדרש בהריסת עצת השבטים בעבר ובניינה מחדש בימות המשיח",
+          "boundary_hash": "439b5dfc592f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0145,
+            "mashal": 0.0136,
+            "yesod": 0.0208,
+            "tirutz": 0.7511,
+            "avodah": 0.1982
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -869,7 +1240,8 @@
           66,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5673-04-s01-01",
@@ -936,7 +1308,8 @@
         }
       ],
       "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-04-s02-100",
@@ -1010,7 +1383,8 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-10",
@@ -1067,7 +1441,8 @@
           275,
           344
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-13",
@@ -1125,7 +1500,8 @@
         ]
       ],
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-14",
@@ -1182,7 +1558,8 @@
           63,
           150
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s03-02",
@@ -1241,7 +1618,8 @@
         ]
       ],
       "angle_id": "ang-3fddc416",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s03-01",
@@ -1299,7 +1677,8 @@
         ]
       ],
       "angle_id": "ang-44b206a9",
-      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית"
+      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s05-01",
@@ -1358,7 +1737,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-01",
@@ -1429,7 +1809,8 @@
         }
       ],
       "angle_id": "ang-76a93dee",
-      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-27",
@@ -1483,7 +1864,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_57.1.10"
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_57.1.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s06-01",
@@ -1544,7 +1926,8 @@
         ]
       ],
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-34",
@@ -1601,7 +1984,8 @@
           77,
           151
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-04-s08-103",
@@ -1658,7 +2042,8 @@
           61,
           131
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-38",
@@ -1710,7 +2095,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_31.2"
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_31.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s08-01",
@@ -1771,7 +2157,8 @@
         ]
       ],
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

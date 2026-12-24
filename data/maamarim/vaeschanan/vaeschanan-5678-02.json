@@ -140,7 +140,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים",
+          "boundary_hash": "826b9f29b46e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              25
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "role_marginals": {
+            "opening": 0.7663,
+            "kushya": 0.131,
+            "mashal": 0.0273,
+            "yesod": 0.0319,
+            "tirutz": 0.0299,
+            "avodah": 0.0136
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -219,7 +252,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ונראה לפרש עפימ\"ש המהר\"ל בס' הנצח פ\"ב שיצא לחקור היות המוליד מוליד בדומה לו",
+          "boundary_hash": "fe1a77de42aa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.127,
+            "kushya": 0.7201,
+            "mashal": 0.0377,
+            "yesod": 0.0698,
+            "tirutz": 0.0381,
+            "avodah": 0.0072
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה הי' נמצא בישראל חטא ע\"ז יותר משאר חטאים והאריך לתת סיבה לזה עיי\"ש:",
+          "boundary_hash": "f11796c14cf7",
+          "phrase_span": {
+            "word_range": [
+              82,
+              96
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              77,
+              96
+            ],
+            "checksum_3cons": "יתמ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.9685,
+            "mashal": 0.0099,
+            "yesod": 0.0151,
+            "tirutz": 0.0049,
+            "avodah": 0.0009
+          },
+          "hinge_span": {
+            "word_range": [
+              82,
+              83
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -290,7 +394,41 @@
           "expanded_he": "סימן"
         }
       ],
-      "step_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה"
+      "step_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+          "boundary_hash": "227a3f2e6c73",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ובע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ובע"
+          },
+          "role_marginals": {
+            "opening": 0.0082,
+            "kushya": 0.2339,
+            "mashal": 0.1228,
+            "yesod": 0.5598,
+            "tirutz": 0.0684,
+            "avodah": 0.007
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -363,7 +501,40 @@
           "expanded_he": "וגומר"
         }
       ],
-      "step_he": "יישוב קושיית המהר״ל שהחטא גורם לסילוק השכינה בהתגלות מישראל"
+      "step_he": "יישוב קושיית המהר״ל שהחטא גורם לסילוק השכינה בהתגלות מישראל",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "יישוב קושיית המהר״ל שהחטא גורם לסילוק השכינה בהתגלות מישראל",
+          "boundary_hash": "110b476cfa9e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.3165,
+            "mashal": 0.1902,
+            "yesod": 0.2075,
+            "tirutz": 0.2472,
+            "avodah": 0.0318
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -468,6 +639,47 @@
           "phrase_he": "בית הסתרים",
           "gloss_he": "מושג הלכתי לאיברים הפנימיים הנסתרים בגוף שאין מקבלים טומאה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "הסבר עוצמת כוח הרע הנשתאב במקום הקדושה כטומאת מת הבוקעת",
+          "boundary_hash": "89d28464ec20",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              161
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0215,
+            "mashal": 0.0343,
+            "yesod": 0.8711,
+            "tirutz": 0.0583,
+            "avodah": 0.0134
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p4-m1"
+        }
       ]
     },
     {
@@ -505,7 +717,41 @@
           "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
         }
       ],
-      "step_he": "ביאור ריבוי עבודה זרה והתגרות היצר בתלמידי חכמים ובבית ראשון"
+      "step_he": "ביאור ריבוי עבודה זרה והתגרות היצר בתלמידי חכמים ובבית ראשון",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "yesod",
+          "summary_he": "ביאור ריבוי עבודה זרה והתגרות היצר בתלמידי חכמים ובבית ראשון",
+          "boundary_hash": "5cbfa8d15118",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.006,
+            "kushya": 0.0843,
+            "mashal": 0.1604,
+            "yesod": 0.323,
+            "tirutz": 0.3277,
+            "avodah": 0.0986
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -528,7 +774,41 @@
           "expanded_he": "זכרונם לברכה"
         }
       ],
-      "step_he": "אזהרה לאנשי מעלה להישמר יותר מפני חומרת הפגם בגדלותם"
+      "step_he": "אזהרה לאנשי מעלה להישמר יותר מפני חומרת הפגם בגדלותם",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "אזהרה לאנשי מעלה להישמר יותר מפני חומרת הפגם בגדלותם",
+          "boundary_hash": "7fb8cb408bf0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ומכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              27
+            ],
+            "checksum_3cons": "ומכ"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.0708,
+            "mashal": 0.1248,
+            "yesod": 0.3986,
+            "tirutz": 0.2605,
+            "avodah": 0.1407
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -603,7 +883,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה והשתאבות כוחות הטומאה",
+          "boundary_hash": "4ffbe1b416b8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              114
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0959,
+            "mashal": 0.0404,
+            "yesod": 0.1326,
+            "tirutz": 0.7037,
+            "avodah": 0.0258
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -628,7 +942,79 @@
           "expanded_he": "אחר כך"
         }
       ],
-      "step_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול"
+      "step_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "tirutz",
+          "summary_he": "ומתנחמת בכפלים היינו דהנה תנחומין הם הגדלת טובה עד שכל הצרות שעברו עליו שוה",
+          "boundary_hash": "df8005f1d119",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ומת"
+          },
+          "role_marginals": {
+            "opening": 0.0102,
+            "kushya": 0.0739,
+            "mashal": 0.1082,
+            "yesod": 0.0856,
+            "tirutz": 0.5508,
+            "avodah": 0.1714
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "kushya",
+          "summary_he": "למה זה דומה לאדם העוסק בסחורה ועובר ארחות ימים גם בלילה לא שכב לבו",
+          "boundary_hash": "d267a5c1a3d4",
+          "phrase_span": {
+            "word_range": [
+              65,
+              83
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              102
+            ],
+            "checksum_3cons": "תגי"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.5291,
+            "mashal": 0.0547,
+            "yesod": 0.0466,
+            "tirutz": 0.208,
+            "avodah": 0.159
+          },
+          "hinge_span": {
+            "word_range": [
+              65,
+              66
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -793,7 +1179,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "kushya",
+          "summary_he": "ביאור הנחמה בכפליים מתוך מעלת סור מרע והזכייה לטובה העתידה",
+          "boundary_hash": "132385a533ed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              225
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.006,
+            "kushya": 0.2237,
+            "mashal": 0.0596,
+            "yesod": 0.1899,
+            "tirutz": 0.2238,
+            "avodah": 0.297
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -852,7 +1271,8 @@
           59,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-03",
@@ -909,7 +1329,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2"
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-04",
@@ -991,7 +1412,8 @@
           "one_line_note_he": "המלבים מבאר שכפל הנחמה מורה על הבטחת הגאולה בין בזכות ובין בעתה הקבוע",
           "excerpt_he": "נחמו נחמו, אתם הנביאים נחמו את עמי, ויען שהגאולה תבוא או קודם הזמן מצד הזכות, או אם יקבלו ענשם, או עכ\"פ גם אם לא יזכו, יגאלנו בזמן הקבוע לכן אמר נחמה כפולה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s02-080",
@@ -1048,7 +1470,8 @@
           70,
           362
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s03-083",
@@ -1097,7 +1520,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-07",
@@ -1181,7 +1605,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר שהשכינה מסבבת את מחנה ישראל מלפנים ומאחור ומסתלקת כשנמצא דבר בלתי ראוי",
           "excerpt_he": "ושב מאחריך משום שיקשה כי הלא אמרו כשמפנין אין מפנין אלא מאחורי המחנה וא\"כ למה צריך כיסוי לזה קאמר כי השכינה מסבב המחנה מלפנים ומלאחור כדכתיב חונה מלאך ה' סביב ליראיו. ולכך ישוב השכינה מאחריך כי שם מלא צואה ולכך אף שם תכסה וגם השכינה מהלכת לפני ישראל שיסתכנו בה אבל כאשר נמצא בם ערוה אין להסתכל בשכינה אז תשוב השכינה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-10",
@@ -1230,7 +1655,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5678-02-10"
+      "unresolved_source_id": "unres-cit-vaeschanan-5678-02-10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-08",
@@ -1287,7 +1713,8 @@
           0,
           68
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-09",
@@ -1342,7 +1769,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_30.23",
       "angle_id": "ang-edd31e22",
-      "angle_label_he": "ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה והשתאבות כוחות"
+      "angle_label_he": "ביאור הכפליים בחטא ובלקיה כהסתלקות הקדושה והשתאבות כוחות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-11",
@@ -1391,7 +1819,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5678-02-11"
+      "unresolved_source_id": "unres-cit-vaeschanan-5678-02-11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s10-086",
@@ -1440,7 +1869,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-02",
@@ -1503,7 +1933,8 @@
           "one_line_note_he": "הבעל שם טוב לומד מהפסוק שאף זכות ההימנעות מעבודה זרה לבדה מזכה את ישראל בחיים",
           "excerpt_he": "כתיב (בפ' בהר) וכי ימוך אחיך ומטה ידו עמך והחזקת בו גר ותושב וחי עמך, אף אם הוא גר או תושב, ואיזהו תושב כשקיבל עליו שלא לעבוד עבודה זרה, ואוכל נבלות, אף על פי כן מצווין להחיותו, אם כן גם אנחנו אם אין בנו כי אם שאין אנחנו עובדים עבודה זרה, כמו שכתוב (תהילים מ״ד:כ״א-כ״ב) אם שכחנו שם אלהינו ונפרוש כפינו לאל זר הלא אלהים"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -382,6 +382,165 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "חַיִּים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דקדוק אביו מדוע גזרו היוונים על החודש ותירוצו שהטבע כפוף לתורה",
+          "boundary_hash": "0207e1dccb4a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.2083,
+            "kushya": 0.5973,
+            "mashal": 0.0283,
+            "yesod": 0.0767,
+            "tirutz": 0.0738,
+            "avodah": 0.0157
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קושית שם חודש במהלך קבוע ותירוץ שהתחדשות ישראל באה מדבקות בהשם",
+          "boundary_hash": "65c0e944d318",
+          "phrase_span": {
+            "word_range": [
+              81,
+              99
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              129
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0194,
+            "kushya": 0.7163,
+            "mashal": 0.0391,
+            "yesod": 0.1375,
+            "tirutz": 0.0784,
+            "avodah": 0.0093
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "דברי האור החיים בחידוש הבריאה בשבת וההקבלה לחידוש כח הלבנה בחודש",
+          "boundary_hash": "9e00ba221075",
+          "phrase_span": {
+            "word_range": [
+              129,
+              147
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              182
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0119,
+            "kushya": 0.2945,
+            "mashal": 0.1089,
+            "yesod": 0.4167,
+            "tirutz": 0.1513,
+            "avodah": 0.0168
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "התדמות ישראל ללבנה בשאיבת חיות חדש מדי חודש מתוך דבקותם בהשם",
+          "boundary_hash": "254fa285f475",
+          "phrase_span": {
+            "word_range": [
+              182,
+              189
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              182,
+              213
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.2742,
+            "mashal": 0.11,
+            "yesod": 0.3894,
+            "tirutz": 0.1892,
+            "avodah": 0.0328
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "שייכות ראש חודש לדוד המלך בשירות דבקותו וקנאת היוונים שגזרו עליו",
+          "boundary_hash": "c6cb9c340ed5",
+          "phrase_span": {
+            "word_range": [
+              213,
+              231
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              213,
+              287
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0756,
+            "mashal": 0.0923,
+            "yesod": 0.4794,
+            "tirutz": 0.3181,
+            "avodah": 0.031
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -469,6 +628,79 @@
           "char_end": 425,
           "phrase_he": "המליך אות עין ברוגז",
           "gloss_he": "ביטוי בספר יצירה שהשם מינה את האות לשלוט בתכונה זו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ולפי האמור יש לפרש דברי ספר יצירה המליך אות ע' ברוגז וכו' עד טבת",
+          "boundary_hash": "19923fc80c1a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              54
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0705,
+            "mashal": 0.1166,
+            "yesod": 0.4431,
+            "tirutz": 0.2839,
+            "avodah": 0.0819
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "והנה ידוע שעיקר הרוגז נמשך מקנאה,",
+          "boundary_hash": "8c945b572062",
+          "phrase_span": {
+            "word_range": [
+              59,
+              65
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              54,
+              95
+            ],
+            "checksum_3cons": "להי"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0179,
+            "mashal": 0.0299,
+            "yesod": 0.7859,
+            "tirutz": 0.1472,
+            "avodah": 0.0178
+          },
+          "hinge_span": {
+            "word_range": [
+              59,
+              61
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m1"
         }
       ]
     },
@@ -668,6 +900,133 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "מִתְיַחֵס"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "יחוס חודש טבת לשבט דן ושאלת אזכור דנני וחייבני בדברי רחל",
+          "boundary_hash": "017a42ebba6f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "לפי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              24
+            ],
+            "checksum_3cons": "לפי"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.1033,
+            "mashal": 0.0559,
+            "yesod": 0.3536,
+            "tirutz": 0.3803,
+            "avodah": 0.1055
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "avodah",
+          "summary_he": "החיוב והסרת הסמיכה מבשר ודם עוררו ברחל תפילה מעומק הלב",
+          "boundary_hash": "6db44c3c1d59",
+          "phrase_span": {
+            "word_range": [
+              24,
+              41
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              24,
+              79
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0278,
+            "mashal": 0.0331,
+            "yesod": 0.1351,
+            "tirutz": 0.4079,
+            "avodah": 0.3945
+          }
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "avodah",
+          "summary_he": "תפילתה המרירה העפילה כחץ לעומק רום למזל העליון והולידה את דן",
+          "boundary_hash": "eaf0a6c17a37",
+          "phrase_span": {
+            "word_range": [
+              79,
+              97
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              79,
+              140
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0251,
+            "mashal": 0.0285,
+            "yesod": 0.1306,
+            "tirutz": 0.2416,
+            "avodah": 0.5727
+          }
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "avodah",
+          "summary_he": "תפילת ישראל ממצוקת יון הצמיחה הנס והארת ראש חודש טבת",
+          "boundary_hash": "583427b9e8bb",
+          "phrase_span": {
+            "word_range": [
+              140,
+              157
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              140,
+              194
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0214,
+            "mashal": 0.022,
+            "yesod": 0.0784,
+            "tirutz": 0.3524,
+            "avodah": 0.5224
+          }
+        }
       ]
     }
   ],
@@ -726,7 +1085,8 @@
           387,
           444
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-05-s02-030",
@@ -785,7 +1145,8 @@
         ]
       ],
       "angle_id": "ang-66ebf683",
-      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך"
+      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-05-s02-018",
@@ -834,7 +1195,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s02-04",
@@ -894,7 +1256,8 @@
         ]
       ],
       "angle_id": "ang-84d4427c",
-      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך"
+      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s02-05",
@@ -948,7 +1311,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Song_of_Songs_4.15",
       "angle_id": "ang-9093565f",
-      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך"
+      "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s03-01",
@@ -1024,7 +1388,8 @@
           541,
           550
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s04-01",
@@ -1120,7 +1485,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את רשי בהצגת המקור המלא ובחלוקה המבנית של הכתוב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s04-02",
@@ -1177,7 +1543,8 @@
         ]
       ],
       "angle_id": "ang-f1392597",
-      "angle_label_he": "סוד שבט דן בתפילה מעומק תחת לעומק רום בימי רחל וביון"
+      "angle_label_he": "סוד שבט דן בתפילה מעומק תחת לעומק רום בימי רחל וביון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s04-03",
@@ -1231,7 +1598,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_64.7",
       "angle_id": "ang-016bd10d",
-      "angle_label_he": "סוד שבט דן בתפילה מעומק תחת לעומק רום בימי רחל וביון"
+      "angle_label_he": "סוד שבט דן בתפילה מעומק תחת לעומק רום בימי רחל וביון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-05-s04-04",
@@ -1287,7 +1655,8 @@
           156,
           222
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

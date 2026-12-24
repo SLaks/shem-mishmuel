@@ -207,7 +207,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "ענין יום השמיני דחנוכה הנקרא בפי כל זאת חנוכה דהנה בכתבי האר\"י לקרות בכל",
+          "boundary_hash": "879d94deb111",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "עני"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "עני"
+          },
+          "role_marginals": {
+            "opening": 0.0901,
+            "kushya": 0.2519,
+            "mashal": 0.1108,
+            "yesod": 0.2728,
+            "tirutz": 0.2183,
+            "avodah": 0.056
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "ויש לומר דהנה בכל מקום השלמה מאיר ובא ברכה ושירה על דבר הנשלם כמ\"ש",
+          "boundary_hash": "29c992042b90",
+          "phrase_span": {
+            "word_range": [
+              42,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              246
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0813,
+            "mashal": 0.0156,
+            "yesod": 0.2344,
+            "tirutz": 0.6222,
+            "avodah": 0.044
+          },
+          "hinge_span": {
+            "word_range": [
+              42,
+              44
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -275,7 +346,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-06-02",
@@ -335,7 +407,8 @@
         ]
       ],
       "angle_id": "ang-21e99dd2",
-      "angle_label_he": "ביאור זאת חנוכה והארת י״ג מידות כהתכללות הפרטים לכלל אחד"
+      "angle_label_he": "ביאור זאת חנוכה והארת י״ג מידות כהתכללות הפרטים לכלל אחד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-06-s01-01",
@@ -392,7 +465,8 @@
           274,
           298
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

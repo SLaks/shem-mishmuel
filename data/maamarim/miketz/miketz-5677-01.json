@@ -164,7 +164,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "במדרש אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י",
+          "boundary_hash": "84f1ea439a79",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2265,
+            "kushya": 0.7234,
+            "mashal": 0.0121,
+            "yesod": 0.0155,
+            "tirutz": 0.017,
+            "avodah": 0.0055
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן הלא כך הוא מנהגו של עולם לעשות כל מה שבכחו של אדם",
+          "boundary_hash": "3279a40215b1",
+          "phrase_span": {
+            "word_range": [
+              71,
+              89
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              156
+            ],
+            "checksum_3cons": "ובע"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.9835,
+            "mashal": 0.0053,
+            "yesod": 0.0057,
+            "tirutz": 0.0025,
+            "avodah": 0.0004
+          },
+          "hinge_span": {
+            "word_range": [
+              71,
+              73
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -299,7 +370,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+          "boundary_hash": "ea2be677eea2",
+          "phrase_span": {
+            "word_range": [
+              1,
+              8
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              193
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0141,
+            "kushya": 0.0817,
+            "mashal": 0.0229,
+            "yesod": 0.8609,
+            "tirutz": 0.0185,
+            "avodah": 0.0019
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -384,7 +496,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "העונג בקדושת השבת נחשב מעשה וכלי לחול בו הברכה",
+          "boundary_hash": "854fb5432197",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0205,
+            "kushya": 0.2919,
+            "mashal": 0.1642,
+            "yesod": 0.2681,
+            "tirutz": 0.2065,
+            "avodah": 0.0488
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -447,7 +593,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "ליוסף שבמדרגת שבת נחשבה ההשתדלות החיצונית כחוסר ביטחון וכחילול שבת",
+          "boundary_hash": "7eba7d9bc260",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0215,
+            "kushya": 0.2833,
+            "mashal": 0.0979,
+            "yesod": 0.2149,
+            "tirutz": 0.3221,
+            "avodah": 0.0604
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -598,7 +778,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין",
+          "boundary_hash": "772af94cd0d3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              228
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.9523,
+            "mashal": 0.0072,
+            "yesod": 0.028,
+            "tirutz": 0.0086,
+            "avodah": 0.0027
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              3
+            ],
+            "checksum_3cons": "אךי"
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -831,6 +1051,141 @@
           "note_he": "חילוף דפוס בין ו לי בקיצור המילה אפילו",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אֲפִי'"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "kushya",
+          "summary_he": "התעלות היין בשבת וביום טוב לעומת ימי החול",
+          "boundary_hash": "20d2a04ee6f9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "וכש"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.6588,
+            "mashal": 0.156,
+            "yesod": 0.1602,
+            "tirutz": 0.0201,
+            "avodah": 0.0028
+          }
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "yesod",
+          "summary_he": "חשש השבטים מהגשמת היין בהיעדר יוסף בחינת השבת",
+          "boundary_hash": "2a9c10667e0a",
+          "phrase_span": {
+            "word_range": [
+              98,
+              104
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              136
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0275,
+            "mashal": 0.0834,
+            "yesod": 0.8478,
+            "tirutz": 0.0364,
+            "avodah": 0.0036
+          },
+          "hinge_span": {
+            "word_range": [
+              98,
+              100
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p7-m1"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "yesod",
+          "summary_he": "הרגשת קדושת השבת ועילוי היין בשבתם בסעודת יוסף",
+          "boundary_hash": "1199bfeda0f3",
+          "phrase_span": {
+            "word_range": [
+              136,
+              147
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              136,
+              175
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0139,
+            "kushya": 0.0647,
+            "mashal": 0.1905,
+            "yesod": 0.4341,
+            "tirutz": 0.2764,
+            "avodah": 0.0205
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p7-m4",
+          "seg_index": 7,
+          "move_index": 4,
+          "sub_label_he": "ז.4",
+          "stage": "kushya",
+          "summary_he": "הקושי מדוע לא שתה יוסף עצמו יין בשבתות רגילות",
+          "boundary_hash": "9645439490c5",
+          "phrase_span": {
+            "word_range": [
+              175,
+              188
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              233
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.8868,
+            "mashal": 0.0279,
+            "yesod": 0.0596,
+            "tirutz": 0.0214,
+            "avodah": 0.0037
+          }
         }
       ]
     },
@@ -1252,6 +1607,104 @@
           "detection_source": "dittography",
           "suggested_nikud": "יְמֵי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "yesod",
+          "summary_he": "שאלת אי הזכרת שבת של יוסף עד עתה ומשמעות הגוף והראש",
+          "boundary_hash": "2a8e8c7aa2c9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.1897,
+            "mashal": 0.0902,
+            "yesod": 0.5117,
+            "tirutz": 0.1996,
+            "avodah": 0.006
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "tirutz",
+          "summary_he": "הכרח חיבור הראש לגוף להשלמת השבת והמשוואת הזבח לקרבן",
+          "boundary_hash": "48bf491c23cf",
+          "phrase_span": {
+            "word_range": [
+              49,
+              55
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              342
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.119,
+            "mashal": 0.0533,
+            "yesod": 0.2907,
+            "tirutz": 0.5204,
+            "avodah": 0.0152
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "tirutz",
+          "summary_he": "רמיזת השלמת הלב והמוח בצירוף טבוח טבח והכן כזכור ושמור",
+          "boundary_hash": "c9acb1b8f92a",
+          "phrase_span": {
+            "word_range": [
+              342,
+              351
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              342,
+              506
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0434,
+            "mashal": 0.0632,
+            "yesod": 0.239,
+            "tirutz": 0.6271,
+            "avodah": 0.0249
+          },
+          "resolves_step_id": "p6-m1"
+        }
       ]
     },
     {
@@ -1313,7 +1766,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "רמז חנוכה בתיבות טבח והכן כתיקון פגם הלב והמוח",
+          "boundary_hash": "753fa9e4948d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0533,
+            "mashal": 0.0893,
+            "yesod": 0.5776,
+            "tirutz": 0.2127,
+            "avodah": 0.0655
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1503,7 +1990,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י.1",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בין גלות שהחלה מיצחק לשליטת אומות שנדחתה בזכות השבת",
+          "boundary_hash": "4435aa40c732",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              107
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.02,
+            "mashal": 0.0247,
+            "yesod": 0.0503,
+            "tirutz": 0.8476,
+            "avodah": 0.0568
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p10-m2",
+          "seg_index": 10,
+          "move_index": 2,
+          "sub_label_he": "י.2",
+          "stage": "tirutz",
+          "summary_he": "מעלת הקדמת שמירת שבת ראשונה להקל מעל זרעם את הגלות",
+          "boundary_hash": "1262e7ba639f",
+          "phrase_span": {
+            "word_range": [
+              107,
+              118
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              107,
+              386
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0211,
+            "mashal": 0.0188,
+            "yesod": 0.0366,
+            "tirutz": 0.8355,
+            "avodah": 0.0874
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1773,6 +2326,72 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "מֵאֶחָיו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "הצדקת יוסף את ההשתדלות בפירודו מאחיו משום שנמנע מלהוכיחם",
+          "boundary_hash": "573bd07ef1ba",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              255
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0158,
+            "mashal": 0.0142,
+            "yesod": 0.0564,
+            "tirutz": 0.7788,
+            "avodah": 0.1345
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "tirutz",
+          "summary_he": "התמדת ענוות יוסף במלכותו מול טענת התורה שאחראי לפירוד",
+          "boundary_hash": "5cc0a2adb79f",
+          "phrase_span": {
+            "word_range": [
+              255,
+              262
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              255,
+              348
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0111,
+            "mashal": 0.0114,
+            "yesod": 0.0471,
+            "tirutz": 0.8224,
+            "avodah": 0.1076
+          },
+          "resolves_step_id": "p6-m1"
+        }
       ]
     },
     {
@@ -1860,7 +2479,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "avodah",
+          "summary_he": "כפל הלשון זכרתני והזכרתני פגם במוח ובלב ולכן נדרש מירוק כפול",
+          "boundary_hash": "e1a33d1f8964",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              129
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0192,
+            "mashal": 0.0149,
+            "yesod": 0.0208,
+            "tirutz": 0.3749,
+            "avodah": 0.5682
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1916,7 +2568,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-01-02",
@@ -2006,7 +2659,8 @@
         }
       ],
       "angle_id": "ang-dc82f9fe",
-      "angle_label_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים"
+      "angle_label_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-04",
@@ -2083,7 +2737,8 @@
           340,
           473
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-03",
@@ -2184,7 +2839,8 @@
         }
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s02-172",
@@ -2242,7 +2898,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s02-01",
@@ -2311,7 +2968,8 @@
         }
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-03-020",
@@ -2371,7 +3029,8 @@
           613,
           632
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s03-174",
@@ -2442,7 +3101,8 @@
         }
       ],
       "angle_id": "ang-87ea3432",
-      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-03",
@@ -2494,7 +3154,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_2.1",
       "angle_id": "ang-e997ca35",
-      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
+      "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s03-175",
@@ -2543,7 +3204,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-01",
@@ -2611,7 +3273,8 @@
         ]
       ],
       "angle_id": "ang-fafc55ec",
-      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s03-01",
@@ -2678,7 +3341,8 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-02",
@@ -2732,7 +3396,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-08",
@@ -2791,7 +3456,8 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s04-176",
@@ -2840,7 +3506,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s04-177",
@@ -2897,7 +3564,8 @@
           431,
           451
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s05-01",
@@ -2958,7 +3626,8 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s06-178",
@@ -3024,7 +3693,8 @@
           279,
           393
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s06-01",
@@ -3093,7 +3763,8 @@
         }
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-11",
@@ -3152,7 +3823,8 @@
         ]
       ],
       "angle_id": "ang-0a4078ab",
-      "angle_label_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין"
+      "angle_label_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-12",
@@ -3209,7 +3881,8 @@
           334,
           532
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-13",
@@ -3265,7 +3938,8 @@
           228,
           258
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s06-179",
@@ -3314,7 +3988,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s06-180",
@@ -3366,7 +4041,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_12.6"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_12.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-01-15",
@@ -3424,7 +4100,8 @@
         ]
       ],
       "angle_id": "ang-9e7c8cd7",
-      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר"
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-16",
@@ -3512,7 +4189,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף ראיה מפסוק וישימו לו לבדו לטעם שפירש רשי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-181",
@@ -3569,7 +4247,8 @@
           208,
           225
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-182",
@@ -3618,7 +4297,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-17",
@@ -3678,7 +4358,8 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-19",
@@ -3734,7 +4415,8 @@
           414,
           425
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s08-01",
@@ -3817,7 +4499,8 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-20",
@@ -3875,7 +4558,8 @@
         ]
       ],
       "angle_id": "ang-cd1dbdb2",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-08-021",
@@ -3928,7 +4612,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_19.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_19.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s08-183",
@@ -4001,7 +4686,8 @@
           436,
           545
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s08-01",
@@ -4071,7 +4757,8 @@
         }
       ],
       "angle_id": "ang-a72a3f5c",
-      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל"
+      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5677-01-s08-02",
@@ -4138,7 +4825,8 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s08-184",
@@ -4219,7 +4907,8 @@
         ]
       ],
       "angle_id": "ang-11c47bdf",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-21",
@@ -4288,7 +4977,8 @@
         ]
       ],
       "angle_id": "ang-fd977c7a",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-23",
@@ -4355,7 +5045,8 @@
         ]
       ],
       "angle_id": "ang-354324e3",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s09-02",
@@ -4415,7 +5106,8 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5677-01-09-022",
@@ -4477,7 +5169,8 @@
           476,
           488
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s09-01",
@@ -4534,7 +5227,8 @@
           254,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-01-28",
@@ -4594,7 +5288,8 @@
           30,
           67
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-31",
@@ -4651,7 +5346,8 @@
           64,
           81
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s10-01",
@@ -4706,7 +5402,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_1.6",
       "angle_id": "ang-b0459c73",
-      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
+      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-33",
@@ -4765,7 +5462,8 @@
         ]
       ],
       "angle_id": "ang-61c6c886",
-      "angle_label_he": "הקדמת איחוד השבטים לפני ירידת יעקב מנעה והמתיקה את שעבוד"
+      "angle_label_he": "הקדמת איחוד השבטים לפני ירידת יעקב מנעה והמתיקה את שעבוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-01",
@@ -4824,7 +5522,8 @@
         ]
       ],
       "angle_id": "ang-75c12fa1",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s11-188",
@@ -4883,7 +5582,8 @@
           134,
           231
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-03",
@@ -4941,7 +5641,8 @@
         ]
       ],
       "angle_id": "ang-02781246",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-04",
@@ -4999,7 +5700,8 @@
         ]
       ],
       "angle_id": "ang-43f27c54",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s11-189",
@@ -5048,7 +5750,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-35",
@@ -5109,7 +5812,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-05",
@@ -5183,7 +5887,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מעמיק בדברי רש״י בביאור עיוני על מהות השם העצמי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-06",
@@ -5237,7 +5942,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s12-190",
@@ -5309,7 +6015,8 @@
           524,
           553
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-38",
@@ -5362,7 +6069,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_40.23",
       "source_url": "https://www.sefaria.org/Genesis_40.23",
       "angle_id": "ang-6a70c6b9",
-      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
+      "angle_label_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-01-40",
@@ -5422,7 +6130,8 @@
           377,
           410
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

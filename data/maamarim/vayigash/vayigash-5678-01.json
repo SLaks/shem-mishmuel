@@ -165,7 +165,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
+          "boundary_hash": "9e3ca5519073",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויג"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              35
+            ],
+            "checksum_3cons": "ויג"
+          },
+          "role_marginals": {
+            "opening": 0.811,
+            "kushya": 0.1116,
+            "mashal": 0.0188,
+            "yesod": 0.0239,
+            "tirutz": 0.0261,
+            "avodah": 0.0085
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -175,7 +208,47 @@
       "source_raw": "ויש להבין מה זה ענין יהודה לדריכת ענבים, ועוד שמביא קרא מדריכת הקשת לדריכת ענבים שאין ענין זה לזה כלל:",
       "source_nikud": "וְיֵשׁ לְהָבִין מַה זֶה עִנְיַן יְהוּדָה לִדְרִיכַת עֲנָבִים, וְעוֹד שֶׁמֵּבִיא קְרָא מִדְּרִיכַת הַקֶּשֶׁת לִדְרִיכַת עֲנָבִים שֶׁאֵין עִנְיָן זֶה לָזֶה כְּלָל:",
       "rashei_tevos": [],
-      "step_he": "הקושיא בזיקת יהודה לדריכת ענבים וקשרה לפסוק דריכת הקשת"
+      "step_he": "הקושיא בזיקת יהודה לדריכת ענבים וקשרה לפסוק דריכת הקשת",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "הקושיא בזיקת יהודה לדריכת ענבים וקשרה לפסוק דריכת הקשת",
+          "boundary_hash": "00bd11a920b3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.008,
+            "kushya": 0.9818,
+            "mashal": 0.0026,
+            "yesod": 0.0047,
+            "tirutz": 0.0025,
+            "avodah": 0.0005
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -370,7 +443,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "ונראה לפרש דהנה כתיב לכולם נתן לאיש חליפות שמלות ולבנימין נתן שלש מאות כסף",
+          "boundary_hash": "6eb92816e6dd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              127
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0295,
+            "kushya": 0.8916,
+            "mashal": 0.0181,
+            "yesod": 0.0362,
+            "tirutz": 0.0231,
+            "avodah": 0.0014
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן התירוץ, שע\"ז עצמו שייך קנאה,",
+          "boundary_hash": "025c12bb874a",
+          "phrase_span": {
+            "word_range": [
+              132,
+              139
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              127,
+              282
+            ],
+            "checksum_3cons": "בלב"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.9768,
+            "mashal": 0.0078,
+            "yesod": 0.011,
+            "tirutz": 0.0032,
+            "avodah": 0.0004
+          },
+          "hinge_span": {
+            "word_range": [
+              132,
+              134
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -649,7 +793,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר",
+          "boundary_hash": "378635dfba14",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0169,
+            "kushya": 0.2265,
+            "mashal": 0.0665,
+            "yesod": 0.6379,
+            "tirutz": 0.0489,
+            "avodah": 0.0033
+          },
+          "resolves_step_id": "p4-m2"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין בשלמא יוסף ניתוסף לו אות אחת הא אחר שקידש שם שמים,",
+          "boundary_hash": "057dfe410280",
+          "phrase_span": {
+            "word_range": [
+              47,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              411
+            ],
+            "checksum_3cons": "כול"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.8721,
+            "mashal": 0.0163,
+            "yesod": 0.0949,
+            "tirutz": 0.0127,
+            "avodah": 0.0031
+          },
+          "hinge_span": {
+            "word_range": [
+              47,
+              49
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -702,7 +918,48 @@
           "expanded_he": "חס ושלום"
         }
       ],
-      "step_he": "שורש מחלוקת יוסף והשבטים על הנהגת העבודה בגלוי ובסתר"
+      "step_he": "שורש מחלוקת יוסף והשבטים על הנהגת העבודה בגלוי ובסתר",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "yesod",
+          "summary_he": "שורש מחלוקת יוסף והשבטים על הנהגת העבודה בגלוי ובסתר",
+          "boundary_hash": "7447f3beac10",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              117
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.2158,
+            "mashal": 0.0651,
+            "yesod": 0.6514,
+            "tirutz": 0.0534,
+            "avodah": 0.0054
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -853,7 +1110,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "kushya",
+          "summary_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום",
+          "boundary_hash": "801b5859697b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              221
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.7587,
+            "mashal": 0.072,
+            "yesod": 0.0952,
+            "tirutz": 0.0558,
+            "avodah": 0.015
+          }
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -900,7 +1190,41 @@
           "expanded_he": "עיין שם"
         }
       ],
-      "step_he": "דוגמה מתפילה בלחש מול חזרת השליח ציבור בקול רם"
+      "step_he": "דוגמה מתפילה בלחש מול חזרת השליח ציבור בקול רם",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "yesod",
+          "summary_he": "דוגמה מתפילה בלחש מול חזרת השליח ציבור בקול רם",
+          "boundary_hash": "cbc65ce2e2c0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0904,
+            "mashal": 0.1728,
+            "yesod": 0.6015,
+            "tirutz": 0.1161,
+            "avodah": 0.0141
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -1107,7 +1431,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+          "boundary_hash": "584a90463c4e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              265
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0207,
+            "mashal": 0.0371,
+            "yesod": 0.8625,
+            "tirutz": 0.0676,
+            "avodah": 0.0107
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1165,6 +1530,40 @@
           "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת באלקות",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "בֶּאֱלֹקוּת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "הופעת משיח בן דוד בגילוי אלקות שלם כדרכו של יהודה",
+          "boundary_hash": "5e8f84d510a6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0693,
+            "mashal": 0.139,
+            "yesod": 0.3227,
+            "tirutz": 0.427,
+            "avodah": 0.0379
+          },
+          "resolves_step_id": "p5-m2"
         }
       ]
     },
@@ -1391,7 +1790,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "ולפי דרכנו יש לפרש ענין החליפות שמלות עפ\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בהענין",
+          "boundary_hash": "d26242d630ad",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              224
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.0522,
+            "mashal": 0.0799,
+            "yesod": 0.2796,
+            "tirutz": 0.5585,
+            "avodah": 0.0268
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל שמספר חמשה הוא לעומת חמשה הרגשות שבנפש שכולם הי' בכח פנימי נסתר,",
+          "boundary_hash": "68f14aab81dd",
+          "phrase_span": {
+            "word_range": [
+              229,
+              242
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              224,
+              287
+            ],
+            "checksum_3cons": "חמש"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0256,
+            "mashal": 0.0344,
+            "yesod": 0.7705,
+            "tirutz": 0.1492,
+            "avodah": 0.0186
+          },
+          "hinge_span": {
+            "word_range": [
+              229,
+              230
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1628,7 +2100,104 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב.1",
+          "stage": "tirutz",
+          "summary_he": "שאלת שליחת הבגדים של אסתר למרדכי",
+          "boundary_hash": "07f94a723e9e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0113,
+            "kushya": 0.0992,
+            "mashal": 0.1543,
+            "yesod": 0.3379,
+            "tirutz": 0.3485,
+            "avodah": 0.0488
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p12-m2",
+          "seg_index": 12,
+          "move_index": 2,
+          "sub_label_he": "יב.2",
+          "stage": "kushya",
+          "summary_he": "כוונת אסתר שמרדכי יפעל בכוחו הנעלם נגד המן",
+          "boundary_hash": "2dcde3d92122",
+          "phrase_span": {
+            "word_range": [
+              51,
+              69
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              204
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.332,
+            "mashal": 0.1235,
+            "yesod": 0.2866,
+            "tirutz": 0.2041,
+            "avodah": 0.0488
+          }
+        },
+        {
+          "step_id": "p12-m3",
+          "seg_index": 12,
+          "move_index": 3,
+          "sub_label_he": "יב.3",
+          "stage": "yesod",
+          "summary_he": "סירוב מרדכי עד שיתעוררו ישראל תחילה בתשובה",
+          "boundary_hash": "329296fc0133",
+          "phrase_span": {
+            "word_range": [
+              204,
+              215
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "extent_span": {
+            "word_range": [
+              204,
+              282
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0638,
+            "mashal": 0.1339,
+            "yesod": 0.4828,
+            "tirutz": 0.2659,
+            "avodah": 0.0506
+          },
+          "resolves_step_id": "p12-m2"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1877,7 +2446,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג.1",
+          "stage": "tirutz",
+          "summary_he": "ולפי האמור יתפרש לנו דברי המדרש הנצב פתח דברינו שדורך ענבים זה יהודה שנאמר",
+          "boundary_hash": "262332a4d5da",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              174
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0639,
+            "mashal": 0.0136,
+            "yesod": 0.0278,
+            "tirutz": 0.8312,
+            "avodah": 0.0615
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p13-m2",
+          "seg_index": 13,
+          "move_index": 2,
+          "sub_label_he": "יג.2",
+          "stage": "tirutz",
+          "summary_he": "למה מתייחס מלחמה ההוא לקשת עפ\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה אהא דבחרבי ובקשתי",
+          "boundary_hash": "57330007dc80",
+          "phrase_span": {
+            "word_range": [
+              179,
+              196
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              174,
+              397
+            ],
+            "checksum_3cons": "הנא"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.3978,
+            "mashal": 0.0175,
+            "yesod": 0.0357,
+            "tirutz": 0.4733,
+            "avodah": 0.0752
+          },
+          "hinge_span": {
+            "word_range": [
+              179,
+              180
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -1968,6 +2610,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הַזְּרִיעָה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "tirutz",
+          "summary_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+          "boundary_hash": "d63e6d6435ee",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              140
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0162,
+            "mashal": 0.0189,
+            "yesod": 0.0372,
+            "tirutz": 0.8713,
+            "avodah": 0.0558
+          },
+          "resolves_step_id": "p5-m2"
+        }
       ]
     },
     {
@@ -2027,7 +2703,40 @@
           "expanded_he": "הזוהר הקדוש"
         }
       ],
-      "step_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+      "step_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "avodah",
+          "summary_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+          "boundary_hash": "bbffc0234a86",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0255,
+            "mashal": 0.0234,
+            "yesod": 0.0888,
+            "tirutz": 0.4436,
+            "avodah": 0.4174
+          }
+        }
+      ]
     },
     {
       "seg_index": 16,
@@ -2080,7 +2789,40 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "לימוד אהבת ישראל מהכרת הערך והמקום של כל מידה"
+      "step_he": "לימוד אהבת ישראל מהכרת הערך והמקום של כל מידה",
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "avodah",
+          "summary_he": "לימוד אהבת ישראל מהכרת הערך והמקום של כל מידה",
+          "boundary_hash": "57fce29f6c1f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0292,
+            "mashal": 0.0317,
+            "yesod": 0.0611,
+            "tirutz": 0.277,
+            "avodah": 0.599
+          }
+        }
+      ]
     },
     {
       "seg_index": 17,
@@ -2149,7 +2891,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p17-m1",
+          "seg_index": 17,
+          "move_index": 1,
+          "sub_label_he": "יז",
+          "stage": "avodah",
+          "summary_he": "אחדות מידות יהודה ויוסף בשבת וביתרון אורה על החיצונים",
+          "boundary_hash": "f2857a2117f0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.0275,
+            "mashal": 0.0275,
+            "yesod": 0.0864,
+            "tirutz": 0.2765,
+            "avodah": 0.5777
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -2231,7 +3006,8 @@
           "one_line_note_he": "בעל הטורים מקשר את ואל יחר שבגישת יהודה לאל יחר בהתוודעות יוסף ומשמעותו שינוי פנים",
           "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-14",
@@ -2301,7 +3077,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-15",
@@ -2371,7 +3148,8 @@
           228,
           259
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-16",
@@ -2440,7 +3218,8 @@
           "one_line_note_he": "האברבנאל מבאר על פי רשי שהפסוק עוסק ביהודה כקשת מלחמה בימי החשמונאים.",
           "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-07",
@@ -2521,7 +3300,8 @@
           "one_line_note_he": "הריבא בשם רת מבאר שיוסף נתן להם חליפות שמלות תחת בגדיהם שקרעו כשנמצא הגביע.",
           "excerpt_he": "לכלם נתן לאיש חליפות שמלות. אומ' ר\"ת לפי בגדיהם כשנמצא הגביע באמתחותם נתן להם יוסף עתה חליפות שמלות ולא המתין עד שישוב מדרכם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s04-484",
@@ -2578,7 +3358,8 @@
           66,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-19",
@@ -2651,7 +3432,8 @@
           "one_line_note_he": "הפרי צדיק שואל בדומה לשם משמואל מדוע הוצרכו למנותיו ומתנותיו של יוסף ומבאר שהיה בו סוד סעודת שבת.",
           "excerpt_he": "וזה שנא' לכולם נתן לאיש חליפות שמלות ולבנימן וגו' וחמש חליפות שמלות. והוא ע\"ד מה שאמרנו במש\"נ וישא משאת מאת פניו אליהם ותרב משאת בנימן ממשאת כולם חמש ידות. שבודאי לא הוצרכו למנות מחלקי יוסף וכדומה דכלום חסר מבית המלך אלא מפני שהיה אז סעודת שבת כמ\"ש (ב\"ר פ' צב) ואין והכן אלא שבת והאכילם יוסף משירי סעודת שבת שלו להכניס"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-20",
@@ -2710,7 +3492,8 @@
         ]
       ],
       "angle_id": "ang-4d76fb64",
-      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי"
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-21",
@@ -2793,7 +3576,8 @@
           62,
           319
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-25",
@@ -2851,7 +3635,8 @@
         ]
       ],
       "angle_id": "ang-630e03b1",
-      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי"
+      "angle_label_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s04-486",
@@ -2900,7 +3685,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-28",
@@ -2969,7 +3755,8 @@
           0,
           402
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-09",
@@ -3065,7 +3852,8 @@
           "one_line_note_he": "התפארת יהונתן מבאר מדוע הודה יהודה לתמר ואמר צדקה ממני אף שלא השיאה לשלה.",
           "excerpt_he": "ויכר יהודה ויאמר צדקה ממני כי על כן לא נתתיה לשלה בני. נראה לבאר דהא כתבתי לעיל דעל כן לא נתן אותה לשלה אף שגדל משום שהיא היתה עדיין קטנה וקטנה משמשת במוך שמא תתעבר ותמות והיא שמשה כדרכה ונתעברה והיה עפ\"י נס באמת שלא מתה ולכך אמר שפיר צדקה והא ראיה שממני נתעברה בשימוש כדרכה ולא מתה ולא נתעברה מקודם והוי כי על כן לא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s05-02",
@@ -3123,7 +3911,8 @@
         ]
       ],
       "angle_id": "ang-54ad6a2d",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-488",
@@ -3175,7 +3964,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.7"
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.7",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-489",
@@ -3233,7 +4023,8 @@
         ]
       ],
       "angle_id": "ang-dcfb7437",
-      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
+      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s05-01",
@@ -3302,7 +4093,8 @@
           "one_line_note_he": "אגרא דכלה מבאר את מדרש בראשית רבה על לשון העבדות שנקט רבי יהודה כדרכו של יעקב.",
           "excerpt_he": "ויצו אתם לאמר. ענין הלאמר יובן, על פי מה שאמרו רז\"ל (ב\"ר פע\"ה ה') שרבינו הקדוש במכתבו לאנטונינוס, כתב למרן מלכא אנטונינוס ממני עבדך יהודא, וא\"ל אנטונינוס הלואי אהיה עבדך לעלמא דאתי, וא\"ל לא טוב אנכי מאבותי, היינו יעקב שאמר כה תאמרון לאדוני לעשו כה אמר עבדך יעקב. והנה יוצדק לפי זה הלאמ\"ר, לאמר לדורות שינהגו כזה כל ימי"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-32",
@@ -3354,7 +4146,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.8",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-33",
@@ -3412,7 +4205,8 @@
         ]
       ],
       "angle_id": "ang-0a549a8b",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s05-490",
@@ -3469,7 +4263,8 @@
           436,
           466
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s06-01",
@@ -3527,7 +4322,8 @@
         ]
       ],
       "angle_id": "ang-64a79c8d",
-      "angle_label_he": "שורש מחלוקת יוסף והשבטים על הנהגת העבודה בגלוי ובסתר"
+      "angle_label_he": "שורש מחלוקת יוסף והשבטים על הנהגת העבודה בגלוי ובסתר",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-34",
@@ -3585,7 +4381,8 @@
         ]
       ],
       "angle_id": "ang-0b87ac2a",
-      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה"
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-36",
@@ -3637,7 +4434,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_21.2",
       "angle_id": "ang-be93071f",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s07-01",
@@ -3697,7 +4495,8 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-11",
@@ -3778,7 +4577,8 @@
           "one_line_note_he": "המפרש מבאר שכאשר הרשע עומד לנגדו לא די בשמירת הדרך אלא יש לשים מחסום מפורש לפה.",
           "excerpt_he": "אמרתי וכו' לומר בראותי דבר שלבי בא להרהר אמרתי בלבי אשמרה דרכי מחטא בלשוני פן אטיח דברים חלילה בראות רשע וטוב לו ודי לו שמור דרכי בעוד שאין רשע לנגדי אך בעודו לפני אין די זה כי אם כאלו כבר החטא בלשוני ובא לדבר וצריך לשים מחסום בפי אל יצאו הדברים מפי כי בראותי אותו לפני אין מעצור לרוחי לעכב מלדבר תלונותי וזהו אשמרה לפי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-10",
@@ -3860,7 +4660,8 @@
           "one_line_note_he": "מצודת דוד מבאר כי המשכיל שותק בעת רעה ואינו מהרהר אחר מידת הדין",
           "excerpt_he": "לכן. בעבור המשפטים האלה הנה המשכיל ידום בעת בוא הפורעניות ולא יהרהר אחר מדת הדין כי בא העת שיקבלו הרעה כי נתמלאה הסאה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s07-491",
@@ -3909,7 +4710,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-38",
@@ -3970,7 +4772,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Sanhedrin_93a.6.2",
       "angle_id": "ang-a17859d9",
-      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום"
+      "angle_label_he": "הבחנה בין עת שליטת הרע לעת גילוי הקדושה בפרסום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-12",
@@ -4048,7 +4851,8 @@
           "one_line_note_he": "מבאר את קושיית הגמרא מדוע נעלמו חנניה מישאל ועזריה ולא נתמנו לשררה כדניאל אחר הנס.",
           "excerpt_he": "ורבנן להיכן אזלו כו'. ר\"ל כיון שהיו רבנים וחשובים כדקאמר לעולם אל ישנה מן הרבנות שלו להיכן אזלו דלא מדכר להו תו. והיה ראוי לו למלך נבוכדנצר אחר מעשה זה להשליטן ולמנותן במינוי יותר חשוב מאשר היה להם כבר כמו שמצינו בדניאל:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-39",
@@ -4111,7 +4915,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר את פסוק התפילין של שם ה' בהקבלה של ארבע הפרשיות לארבע היסודות שבאדם.",
           "excerpt_he": "וראו כל עמי הארץ כי שם ה' נקרא עליך ויראו ממך. הביאור הוא כך דעיקר הטעם שמניחין ארבע פרשיות אלו בתפילין הוא דארבע פרשיות הם נגד ד' יסודות עפר אש מים רוח וזהו ד' מדות שבאדם היוצא מבחינת הרופאים דהוא נגד ד' יסודות דהיינו מרה שחורה מרה לבנה מרה אדומה מרה ירוקה מרה שחורה הוא נגד עפר מרה אדומה היא נגד אש מרה לבינה היא נגד"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-02",
@@ -4174,7 +4979,8 @@
           "one_line_note_he": "מצודת דוד מפרש את החשש מגילוי חיבה בפומבי בשוק מפני הבוז, כנגד הצורך בצניעות.",
           "excerpt_he": "מי יתנך כאח לי. גם זה מדברי החשוקה, תשלח אמריה לומר אל החשוק הן אתאוה לנשק אותך בשוק בפומבי, אבל בוש אני פן אהיה לבוז ומי יתן אותך שתהיה למולי כאח קטן שעדיין יונק שדי אמי, שאין בושה אחותו לנשקו בשוקים, כי אם כן היית למולי הייתי מנשק אותך כאשר מצאתיך בשוק, והייתי אם כן ממלא תאותי, וגם לא היה מי מבזה אותי. והנמשל הוא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s07-492",
@@ -4223,7 +5029,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s08-493",
@@ -4280,7 +5087,8 @@
           530,
           546
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-40",
@@ -4342,7 +5150,8 @@
         ]
       ],
       "angle_id": "ang-ae29dfa8",
-      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-494",
@@ -4395,7 +5204,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19"
+      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s09-01",
@@ -4456,7 +5266,8 @@
         ]
       ],
       "angle_id": "ang-9990d5c6",
-      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
+      "angle_label_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-495",
@@ -4521,7 +5332,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-496",
@@ -4588,7 +5400,8 @@
           63,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s09-01",
@@ -4669,7 +5482,8 @@
           "one_line_note_he": "משכיל לדוד מפרש את דברי רשי שדוקא בלוחות השניות נאסר לעמוד אף בתחתית ההר.",
           "excerpt_he": "ואיש וכו׳ הראשונות וכו׳ דליכא למימר דלא אתא אלא לאסור שלא יעלו העם לראש ההר שזה כבר אמור וגם איש אל ירא בכל ההר אלא ע״כ יתורא דקרא קמ״ל דאפי׳ במקום המותר להם דהיינו בתחתית ההר ששם עמדו בלוחות הראשונות השתא מיהא יהיה הוא לבדו:"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s10-01",
@@ -4725,7 +5539,8 @@
           140,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-04",
@@ -4780,7 +5595,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_8.7",
       "angle_id": "ang-62f27c47",
-      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
+      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s11-497",
@@ -4837,7 +5653,8 @@
           68,
           83
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-01",
@@ -4897,7 +5714,8 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-02",
@@ -4968,7 +5786,8 @@
         ]
       ],
       "angle_id": "ang-4f316768",
-      "angle_label_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר"
+      "angle_label_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-03",
@@ -5047,7 +5866,8 @@
           26,
           60
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s11-499",
@@ -5096,7 +5916,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-46",
@@ -5166,7 +5987,8 @@
           "one_line_note_he": "שערי אורה מבאר שהצדיק המטיל שלום בין שני חולקים הוא סוד הכרעת שני כתובים.",
           "excerpt_he": "ולפיכך כשמסתלק ונפרד ונבדל 'כי טוב', שהוא סוד אל ח\"י, ממידת אדנ\"י אזי העולם כולו חרב ואין טוב מצוי בעולם, שנאמר כי מפני הרעה נאסף הצדיק (ישעיהו נז, א) ואמר: אמרו צדיק כי טוב (שם ג, י). ולפיכך כשהצדיק נמצא בעולם אז מטיל שלום בין שני חולקים, נמצא צדיק מכריע. וזהו סוד שני כתובים המכחישים זה את זה עד שיבוא הכתוב השלישי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-03",
@@ -5235,7 +6057,8 @@
           "one_line_note_he": "מנות הלוי מבאר שמרדכי ידע את פנימיות הגזרה וכי כוונתה נגלה גם למלך.",
           "excerpt_he": "ומרדכי ידע, המפרשי' אשר בחרו בדרכ' באומרם כי המן גנב לבב המלך ולא הגיד לו היות העם הנדרש היהודי' וכמו שקדם ישמחו בכתוב הזה אשר הוא מורה כי על פנימיות הדבר הבלתי נודע למלך דבר ומרדכי ידע כי פתגם הרעה נודע למלך ומפורסם וכרוזא קרי בחיל ומהו ומרדכי ידע ומי לא ידע רק שביאורו שידע הוא מה שלא ידע המלך. ובאמת הנם שמחי' ללא דבר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-49",
@@ -5319,7 +6142,8 @@
           "one_line_note_he": "מגילת סתרים מבאר שמרדכי לא קיבל את הבגדים לרמוז לה שסיבות חיצוניות לא יועילו.",
           "excerpt_he": "ולא קיבל. רימז שסיבות לא יועילו ולכך שלחה להתך שהי' נאמן ביתה לגלות לה על ידו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-50",
@@ -5378,7 +6202,8 @@
         ]
       ],
       "angle_id": "ang-e5380172",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-52",
@@ -5436,7 +6261,8 @@
         ]
       ],
       "angle_id": "ang-2c4c3d70",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-53",
@@ -5488,7 +6314,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_15a.9.3",
       "angle_id": "ang-6031d777",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-54",
@@ -5560,7 +6387,8 @@
           "one_line_note_he": "ישע אלהים מבאר שאסתר הבינה שזעקת מרדכי וסירובו לבגדים אינם מצער פרטי אלא צער הכלל.",
           "excerpt_he": "ותקרא. הנה אסתר בטוב שכלה הבינה שהצער הזה אשר היה הולך וסוער עליו לא היה בשבילו כי אין מדרך הצדיקים להתפעל כ״כ ולהיותם בועטים ביסורים אדרבה מצינו שהיו אומרים (בבא מציעא פד:) בואו אחי בואו ריעי וכן הלל כששמע קול צוחה בעיר אמר מובטח אני שאין זה בתוך ביתי (ברכות ס.) וכונתו שהוא היה יודע בבני ביתו שאינם מתפעלים על היסורים"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-55",
@@ -5621,7 +6449,8 @@
         ]
       ],
       "angle_id": "ang-01c9aeb2",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-04",
@@ -5679,7 +6508,8 @@
         ]
       ],
       "angle_id": "ang-3f785f58",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s12-01",
@@ -5737,7 +6567,8 @@
         ]
       ],
       "angle_id": "ang-dce4d1b0",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-01",
@@ -5833,7 +6664,8 @@
           189,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-03",
@@ -5900,7 +6732,8 @@
           0,
           40
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-02",
@@ -5967,7 +6800,8 @@
         ]
       ],
       "angle_id": "ang-c5ccf652",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-01",
@@ -6019,7 +6853,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zechariah_9.17"
+      "source_version_url": "https://www.sefaria.org/Zechariah_9.17",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-58",
@@ -6071,7 +6906,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Yoma_76b.3.3"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Yoma_76b.3.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s13-501",
@@ -6120,7 +6956,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-59",
@@ -6172,7 +7009,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Samuel_1.18",
       "angle_id": "ang-8514185c",
-      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-60",
@@ -6228,7 +7066,8 @@
           104,
           173
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-03",
@@ -6297,7 +7136,8 @@
         }
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-61",
@@ -6365,7 +7205,8 @@
         ]
       ],
       "angle_id": "ang-20103900",
-      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
+      "angle_label_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s13-01",
@@ -6419,7 +7260,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.8",
       "angle_id": "ang-747eef25",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-02",
@@ -6474,7 +7316,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_28.10",
       "angle_id": "ang-c94eb135",
-      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
+      "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-63",
@@ -6542,7 +7385,8 @@
         ]
       ],
       "angle_id": "ang-6ad6b3a5",
-      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים"
+      "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s14-01",
@@ -6620,7 +7464,8 @@
           "one_line_note_he": "מצודת דוד מפרש שמושך הזרע הוא המוליך תבואה לזריעה מתוך ריבוי הצמיחה.",
           "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s15-502",
@@ -6705,7 +7550,8 @@
           "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
         }
       ],
-      "source_url": "https://www.sefaria.org/Proverbs_20.5"
+      "source_url": "https://www.sefaria.org/Proverbs_20.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s15-503",
@@ -6789,7 +7635,8 @@
         ]
       ],
       "angle_id": "ang-1f8a60f4",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-67",
@@ -6846,7 +7693,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_19.2"
+      "source_version_url": "https://www.sefaria.org/Exodus_19.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s17-01",
@@ -6903,7 +7751,8 @@
           102,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5678-01-68",
@@ -6956,7 +7805,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.9",
-      "attribution_note_he": "נוסח הזמר שייסד האריז״ל לליל שבת מובא במדויק בשער הכוונות דרושי קידוש ליל שבת."
+      "attribution_note_he": "נוסח הזמר שייסד האריז״ל לליל שבת מובא במדויק בשער הכוונות דרושי קידוש ליל שבת.",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

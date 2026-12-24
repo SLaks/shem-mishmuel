@@ -151,7 +151,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "דברי הזוהר על ריבוי ימי ישראל הקרבים בחשבון למלך",
+          "boundary_hash": "f31a080f6b20",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "role_marginals": {
+            "opening": 0.7685,
+            "kushya": 0.1014,
+            "mashal": 0.0294,
+            "yesod": 0.059,
+            "tirutz": 0.0286,
+            "avodah": 0.0131
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -222,7 +255,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו",
+          "boundary_hash": "eb239ffc852b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.8109,
+            "mashal": 0.0169,
+            "yesod": 0.1608,
+            "tirutz": 0.0071,
+            "avodah": 0.003
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -321,7 +394,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "חישת אור החוזר ופרידת הנשמה מגופו של יעקב כמלבוש",
+          "boundary_hash": "fa9a794467db",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              138
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0354,
+            "mashal": 0.0893,
+            "yesod": 0.3044,
+            "tirutz": 0.5548,
+            "avodah": 0.0144
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -352,7 +459,40 @@
           "expanded_he": "שעל כן"
         }
       ],
-      "step_he": "יישוב ריבוי ימי ישראל כרומזים למעלת ימי עולם העליון"
+      "step_he": "יישוב ריבוי ימי ישראל כרומזים למעלת ימי עולם העליון",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "יישוב ריבוי ימי ישראל כרומזים למעלת ימי עולם העליון",
+          "boundary_hash": "5390a93d2683",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              23
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0319,
+            "mashal": 0.0294,
+            "yesod": 0.0865,
+            "tirutz": 0.4596,
+            "avodah": 0.3891
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -413,7 +553,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_47.29"
+      "source_version_url": "https://www.sefaria.org/Genesis_47.29",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-01-s02-273",
@@ -478,7 +619,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-01-04",
@@ -543,7 +685,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-01-06",
@@ -621,7 +764,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5681-01-s03-03",
@@ -688,7 +832,8 @@
           55,
           84
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5681-01-s03-01",
@@ -746,7 +891,8 @@
         ]
       ],
       "angle_id": "ang-a1ee8f0e",
-      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו"
+      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5681-01-s03-02",
@@ -800,7 +946,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.30",
       "angle_id": "ang-a86414d5",
-      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו"
+      "angle_label_he": "קושיא מלשון המדרש המדגיש את אמירת יעקב על פטירתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-01-s04-274",
@@ -856,7 +1003,8 @@
           "char_end": 508,
           "exact_text": "וברמב\"ן שיעקב לא ידע מזה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-01-13",
@@ -921,7 +1069,8 @@
           20,
           61
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5681-01-12",
@@ -988,7 +1137,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_181.1",
       "angle_id": "ang-86b85054",
-      "angle_label_he": "ביאור מאמר יעקב אבינו לא מת והקושיא מן החניטה וההספד"
+      "angle_label_he": "ביאור מאמר יעקב אבינו לא מת והקושיא מן החניטה וההספד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5681-01-s05-276",
@@ -1038,7 +1188,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [],

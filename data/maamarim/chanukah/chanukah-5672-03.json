@@ -261,6 +261,166 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אֶל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הצגת קושית הבית יוסף מדוע חוגגים שמונה ימים ולא שבעה",
+          "boundary_hash": "de88abc86476",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "role_marginals": {
+            "opening": 0.1503,
+            "kushya": 0.6302,
+            "mashal": 0.0358,
+            "yesod": 0.0891,
+            "tirutz": 0.0742,
+            "avodah": 0.0202
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הגבלת כל חומר גשמי בשישה קצוות וגדרי מידה קבועים",
+          "boundary_hash": "b9d88c060263",
+          "phrase_span": {
+            "word_range": [
+              36,
+              53
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              53
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0427,
+            "kushya": 0.373,
+            "mashal": 0.0865,
+            "yesod": 0.3039,
+            "tirutz": 0.1736,
+            "avodah": 0.0204
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "הגבהת הנס המפשיטה מן השמן את צורתו הגשמית המוגבלת",
+          "boundary_hash": "f2d689a8caaf",
+          "phrase_span": {
+            "word_range": [
+              53,
+              68
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              89
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.3015,
+            "mashal": 0.1052,
+            "yesod": 0.3749,
+            "tirutz": 0.1811,
+            "avodah": 0.0305
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ראיה מדברי הר\"ן בנר המערבי שהשמן היה דולק ללא סוף",
+          "boundary_hash": "d60592a937f6",
+          "phrase_span": {
+            "word_range": [
+              89,
+              103
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "extent_span": {
+            "word_range": [
+              89,
+              139
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.2206,
+            "mashal": 0.0986,
+            "yesod": 0.4472,
+            "tirutz": 0.1946,
+            "avodah": 0.0366
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "פתרון הקושיא שכל שמונת הימים דלק שמן ניסי ולא טבעי",
+          "boundary_hash": "c04e93a4f545",
+          "phrase_span": {
+            "word_range": [
+              139,
+              157
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              139,
+              170
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0263,
+            "mashal": 0.0391,
+            "yesod": 0.2363,
+            "tirutz": 0.6817,
+            "avodah": 0.0133
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -364,6 +524,39 @@
           "char_end": 120,
           "phrase_he": "צוואת הזקן",
           "gloss_he": "ברכת יעקב אבינו שייחדה את המלוכה לשבט יהודה בלבד"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "קושית הרמב\"ן כיצד מלכו החשמונאים הצדיקים כנגד לא יסור שבט מיהודה",
+          "boundary_hash": "011e05067e72",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              102
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.4537,
+            "mashal": 0.0687,
+            "yesod": 0.2104,
+            "tirutz": 0.2153,
+            "avodah": 0.05
+          }
         }
       ]
     },
@@ -543,6 +736,104 @@
           "phrase_he": "שכלים נבדלים",
           "gloss_he": "מציאויות רוחניות טהורות כמלאכים המשוחררות מהגבלות החומר והגוף"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "התעלות גוף החשמונאים למדרגת שכלים נבדלים בזכות מסירות נפשם",
+          "boundary_hash": "3aa30b5e20b4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0335,
+            "mashal": 0.0725,
+            "yesod": 0.2924,
+            "tirutz": 0.5712,
+            "avodah": 0.0292
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "ראיה ממשה רבנו שהיה לוי כהן ומלך בהיותו למעלה מהפכים",
+          "boundary_hash": "223e5801adda",
+          "phrase_span": {
+            "word_range": [
+              56,
+              70
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              137
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0274,
+            "mashal": 0.0275,
+            "yesod": 0.0625,
+            "tirutz": 0.7372,
+            "avodah": 0.1441
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "התכללות חשמונאי ובניו בחכמה לעומת חטא זרעם שלא עמד במעלתם",
+          "boundary_hash": "1181bf27d855",
+          "phrase_span": {
+            "word_range": [
+              137,
+              155
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              137,
+              211
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.0438,
+            "mashal": 0.0351,
+            "yesod": 0.0585,
+            "tirutz": 0.5284,
+            "avodah": 0.3293
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     }
   ],
@@ -601,7 +892,8 @@
           415,
           519
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-03-s02-006",
@@ -658,7 +950,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_670.1.1"
+      "source_version_url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_670.1.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s02-03",
@@ -720,7 +1013,8 @@
         ]
       ],
       "angle_id": "ang-5d5d6c02",
-      "angle_label_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה"
+      "angle_label_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s02-04",
@@ -783,7 +1077,8 @@
         ]
       ],
       "angle_id": "ang-dbd438ea",
-      "angle_label_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה"
+      "angle_label_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s02-05",
@@ -847,7 +1142,8 @@
           224,
           254
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s03-01",
@@ -916,7 +1212,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s03-02",
@@ -995,7 +1292,8 @@
         ]
       ],
       "angle_id": "ang-44b206a9",
-      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית"
+      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s03-04",
@@ -1053,7 +1351,8 @@
           63,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-03-s03-004",
@@ -1105,7 +1404,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_6a.12"
+      "source_version_url": "https://www.sefaria.org/Megillah_6a.12",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-01",
@@ -1155,7 +1455,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Tazria_8.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Tazria_8.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-02",
@@ -1206,7 +1507,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zevachim_102a",
       "angle_id": "ang-73f96c5b",
-      "angle_label_he": "הצדקת מלכות החשמונאים בהתעלותם מעל גבולי הטבע וחיוב זרעם"
+      "angle_label_he": "הצדקת מלכות החשמונאים בהתעלותם מעל גבולי הטבע וחיוב זרעם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-03",
@@ -1259,7 +1561,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_33.5",
       "angle_id": "ang-bfdb246a",
-      "angle_label_he": "הצדקת מלכות החשמונאים בהתעלותם מעל גבולי הטבע וחיוב זרעם"
+      "angle_label_he": "הצדקת מלכות החשמונאים בהתעלותם מעל גבולי הטבע וחיוב זרעם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-04",
@@ -1311,7 +1614,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_104.24",
       "angle_id": "ang-fc248754",
-      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע"
+      "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-05",
@@ -1369,7 +1673,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Kingdom_of_David"
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Kingdom_of_David",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

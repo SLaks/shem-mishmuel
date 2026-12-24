@@ -283,6 +283,103 @@
           "phrase_he": "אי איכא אינש דאית בי' מילתא מידע הוה ידע בי' ומהדר לי' בתשובה",
           "gloss_he": "אם יש אדם שדבר פגם בו היה יודע ומחזירו בתשובה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "התמיהה מדוע נאסר יוסף רק לאחר תיקונו הגדול במדת היסוד",
+          "boundary_hash": "70e000e3d0ab",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "להב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "להב"
+          },
+          "role_marginals": {
+            "opening": 0.1599,
+            "kushya": 0.678,
+            "mashal": 0.0472,
+            "yesod": 0.0553,
+            "tirutz": 0.0372,
+            "avodah": 0.0224
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "הדבה נחשבה חטא דוקא משעלה בפועל למדרגת צדיק יסוד עולם",
+          "boundary_hash": "92c889dd0fb9",
+          "phrase_span": {
+            "word_range": [
+              34,
+              52
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              34,
+              143
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0085,
+            "kushya": 0.064,
+            "mashal": 0.1019,
+            "yesod": 0.3587,
+            "tirutz": 0.454,
+            "avodah": 0.013
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "עליית הנשמה ביום השנה ובמועדים מעוררת דין להבדיל משבת",
+          "boundary_hash": "1539b6814ebe",
+          "phrase_span": {
+            "word_range": [
+              143,
+              161
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              143,
+              221
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0109,
+            "kushya": 0.0401,
+            "mashal": 0.0368,
+            "yesod": 0.0542,
+            "tirutz": 0.69,
+            "avodah": 0.168
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -358,7 +455,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את לשון המדרש בחשבון כרונולוגי מבוסס"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-02",
@@ -411,7 +509,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-03",
@@ -469,7 +568,8 @@
         ]
       ],
       "angle_id": "ang-93412fa3",
-      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו"
+      "angle_label_he": "כנגד אדום נזדמן ליוסף שמץ לשון הרע באי הוכחת אחיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-04",
@@ -520,7 +620,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_50.3",
       "angle_id": "ang-2651dd2a",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-06",
@@ -578,7 +679,8 @@
           255,
           273
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-07",
@@ -630,7 +732,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.22",
       "angle_id": "ang-39106b57",
-      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-08",
@@ -686,7 +789,8 @@
           140,
           183
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-09",
@@ -743,7 +847,8 @@
         ]
       ],
       "angle_id": "ang-dab62efe",
-      "angle_label_he": "התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד"
+      "angle_label_he": "התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -787,7 +892,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0248",
+      "theme_id": "maasar-yosef-yesod",
       "centrality": "flagship",
       "distinctive_contribution_he": "עיתוי מאסר יוסף והתעוררות הדין מתוך עליית המדרגה"
     }

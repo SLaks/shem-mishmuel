@@ -276,6 +276,135 @@
           "phrase_he": "אי טב לית טב מיני'",
           "gloss_he": "ביטוי ארמי מהמדרש שאם תכונה זו לטובה אין נעלה ממנה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה על פירוש רש״י שהשבטים הלכו לשכם לרעות את עצמם",
+          "boundary_hash": "21b6064c5518",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              19
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "role_marginals": {
+            "opening": 0.2945,
+            "kushya": 0.5782,
+            "mashal": 0.0316,
+            "yesod": 0.0582,
+            "tirutz": 0.0245,
+            "avodah": 0.013
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "ביאור האבני נזר שמשמעות שכם היא חלק והתנשאות",
+          "boundary_hash": "ea3a9b958c7d",
+          "phrase_span": {
+            "word_range": [
+              19,
+              34
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              19,
+              49
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0134,
+            "kushya": 0.3841,
+            "mashal": 0.1215,
+            "yesod": 0.4199,
+            "tirutz": 0.0499,
+            "avodah": 0.0112
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "השבטים הלכו לשכם להחליף כוח ולהינצל מן הייאוש המפיל",
+          "boundary_hash": "febefcfe69bf",
+          "phrase_span": {
+            "word_range": [
+              49,
+              61
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              109
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0286,
+            "mashal": 0.0638,
+            "yesod": 0.4314,
+            "tirutz": 0.4577,
+            "avodah": 0.0154
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "יעקב שלח את יוסף לשכם כדי שירכוש עוז להוכיח אחיו",
+          "boundary_hash": "3e1ca2945d23",
+          "phrase_span": {
+            "word_range": [
+              109,
+              127
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "extent_span": {
+            "word_range": [
+              109,
+              178
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "role_marginals": {
+            "opening": 0.0082,
+            "kushya": 0.0306,
+            "mashal": 0.0283,
+            "yesod": 0.0795,
+            "tirutz": 0.7111,
+            "avodah": 0.1423
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -378,7 +507,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מאשר ומסביר את פשטות דרכי הדרש שבלשון רש\"י"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s13-02",
@@ -427,7 +557,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5673-01-s13-02"
+      "unresolved_source_id": "unres-cit-vayeshev-5673-01-s13-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s13-03",
@@ -487,7 +618,8 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s13-04",
@@ -543,7 +675,8 @@
           59,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s13-05",
@@ -599,7 +732,8 @@
           124,
           132
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s13-06",
@@ -657,7 +791,8 @@
         ]
       ],
       "angle_id": "ang-7c89d8a7",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

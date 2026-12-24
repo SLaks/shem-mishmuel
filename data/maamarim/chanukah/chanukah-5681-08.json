@@ -399,6 +399,167 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּחִי'"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "דקדוק לשון עשאום ותורת האבני נזר בהתנגדות יוון לחוקים נעלמים",
+          "boundary_hash": "fcd52b7a5e40",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ועש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              86
+            ],
+            "checksum_3cons": "ועש"
+          },
+          "role_marginals": {
+            "opening": 0.1501,
+            "kushya": 0.6734,
+            "mashal": 0.0367,
+            "yesod": 0.0905,
+            "tirutz": 0.0287,
+            "avodah": 0.0206
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "קיום המצוות והשגת טעמן מתוך עול מלכות שמים כמשל העבד",
+          "boundary_hash": "d26cb48b7686",
+          "phrase_span": {
+            "word_range": [
+              86,
+              104
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              86,
+              157
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0111,
+            "kushya": 0.3518,
+            "mashal": 0.1209,
+            "yesod": 0.4509,
+            "tirutz": 0.0496,
+            "avodah": 0.0157
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "לימוד מאברהם אבינו שהלך כאשר דבר השם אף להנאת עצמו",
+          "boundary_hash": "4d34af5ddc68",
+          "phrase_span": {
+            "word_range": [
+              157,
+              171
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              157,
+              250
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0829,
+            "mashal": 0.1126,
+            "yesod": 0.6331,
+            "tirutz": 0.1417,
+            "avodah": 0.0263
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ביאור הקדמת נעשה לנשמע שגם ההבנה עצמה כלולה בקבלת הציווי",
+          "boundary_hash": "02952b6a8c18",
+          "phrase_span": {
+            "word_range": [
+              250,
+              259
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "extent_span": {
+            "word_range": [
+              250,
+              306
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0305,
+            "mashal": 0.0669,
+            "yesod": 0.5462,
+            "tirutz": 0.3164,
+            "avodah": 0.0387
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "השבת מדרגת נעשה ונשמע בניצחון יוון והפיכת הלל והודאה לבחינת עשייה",
+          "boundary_hash": "9b737216843a",
+          "phrase_span": {
+            "word_range": [
+              306,
+              316
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "extent_span": {
+            "word_range": [
+              306,
+              394
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0163,
+            "mashal": 0.0202,
+            "yesod": 0.1069,
+            "tirutz": 0.7296,
+            "avodah": 0.1263
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -543,6 +704,39 @@
           "phrase_he": "לא יעדי עביד שולטן",
           "gloss_he": "תרגום אונקלוס: לא יסור עושה שלטון מבית יהודה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "avodah",
+          "summary_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים בהיותם מרכבה למלכות שמים",
+          "boundary_hash": "5c7f56bead14",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              136
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0309,
+            "mashal": 0.0252,
+            "yesod": 0.0413,
+            "tirutz": 0.3845,
+            "avodah": 0.5147
+          }
+        }
       ]
     }
   ],
@@ -608,7 +802,8 @@
           547,
           594
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-02",
@@ -671,7 +866,8 @@
         ]
       ],
       "angle_id": "ang-c6e33775",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-03",
@@ -732,7 +928,8 @@
           54,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-04",
@@ -802,7 +999,8 @@
         ]
       ],
       "angle_id": "ang-416034d0",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-05",
@@ -884,7 +1082,8 @@
         ]
       ],
       "angle_id": "ang-635fdb3c",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-06",
@@ -951,7 +1150,8 @@
         }
       ],
       "angle_id": "ang-2eb3707a",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-09",
@@ -1009,7 +1209,8 @@
         ]
       ],
       "angle_id": "ang-b352a2e7",
-      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s02-11",
@@ -1066,7 +1267,8 @@
           105,
           126
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-01",
@@ -1136,7 +1338,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-02",
@@ -1194,7 +1397,8 @@
           3,
           18
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-03",
@@ -1252,7 +1456,8 @@
           0,
           45
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1300,7 +1505,7 @@
       "distinctive_contribution_he": "מדוע נאמר 'עשאום' כבנין חדש שנעשה בידי ישראל עצמם."
     },
     {
-      "theme_id": "auto-theme-top-0152",
+      "theme_id": "kabalat-ol-malchut-shamayim",
       "centrality": "core",
       "distinctive_contribution_he": "עיקר מעלת ישראל מתגלה בקיום המצווה מפאת הציווי עצמו ולא מחמת תועלתה וטעמה"
     }

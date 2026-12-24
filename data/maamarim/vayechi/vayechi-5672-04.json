@@ -307,6 +307,78 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "מַחֲלוֹקוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "במד\"ר אקרא לאלקים עליון לאל גומר עלי,",
+          "boundary_hash": "0741cc213f67",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              199
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2595,
+            "kushya": 0.2886,
+            "mashal": 0.0709,
+            "yesod": 0.3019,
+            "tirutz": 0.0521,
+            "avodah": 0.0269
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "למה הצדיקים דומין בעוה\"ז לאילן שהוא עומד במקום טהרה ונופו נוטה למקום טומאה,",
+          "boundary_hash": "1551fa8dd102",
+          "phrase_span": {
+            "word_range": [
+              204,
+              217
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              199,
+              369
+            ],
+            "checksum_3cons": "הוא"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.3849,
+            "mashal": 0.0288,
+            "yesod": 0.4372,
+            "tirutz": 0.1386,
+            "avodah": 0.0092
+          },
+          "hinge_span": {
+            "word_range": [
+              204,
+              205
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -349,6 +421,40 @@
           "char_end": 352,
           "phrase_he": "רזא דאחד",
           "gloss_he": "סוד האחדות העליונה המתגלה ביום השבת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "הקבלה לשבת כחזרת הנשמה למקורה וסוד האחדות",
+          "boundary_hash": "887ce9255ac4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              72
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0079,
+            "kushya": 0.0695,
+            "mashal": 0.08,
+            "yesod": 0.117,
+            "tirutz": 0.5747,
+            "avodah": 0.151
+          },
+          "resolves_step_id": "p1-m1"
         }
       ]
     }
@@ -462,7 +568,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.1-2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.1-2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-04-02",
@@ -524,7 +631,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-04-s01-01",
@@ -583,7 +691,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-04-08",
@@ -632,7 +741,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5672-04-08"
+      "unresolved_source_id": "unres-cit-vayechi-5672-04-08",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-04-s01-055",
@@ -681,7 +791,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-04-06",
@@ -739,7 +850,8 @@
           61,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

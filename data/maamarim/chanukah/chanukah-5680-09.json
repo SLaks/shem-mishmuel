@@ -201,6 +201,39 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "בְּפֵירוּשׁ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון שבמצפון",
+          "boundary_hash": "93160aac1663",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "להש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              135
+            ],
+            "checksum_3cons": "להש"
+          },
+          "role_marginals": {
+            "opening": 0.0903,
+            "kushya": 0.2178,
+            "mashal": 0.1046,
+            "yesod": 0.4009,
+            "tirutz": 0.1016,
+            "avodah": 0.0848
+          }
+        }
       ]
     },
     {
@@ -298,6 +331,39 @@
           "phrase_he": "על קרן השור",
           "gloss_he": "גזירת יוון לכפור בחיבור הפנימי של ישראל לאלוקיהם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בין להשכיחם בדיבור המפורש לבין להעבירם מכוונת הרצון",
+          "boundary_hash": "731ddd8a22f9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.0293,
+            "mashal": 0.0218,
+            "yesod": 0.0761,
+            "tirutz": 0.8027,
+            "avodah": 0.0657
+          }
+        }
       ]
     }
   ],
@@ -357,7 +423,8 @@
         ]
       ],
       "angle_id": "ang-96f0b28e",
-      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה"
+      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-02",
@@ -419,7 +486,8 @@
         }
       ],
       "angle_id": "ang-fb551048",
-      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון"
+      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-03",
@@ -478,7 +546,8 @@
           215,
           232
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-04",
@@ -536,7 +605,8 @@
           191,
           232
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-05",
@@ -596,7 +666,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13"
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-07",
@@ -651,7 +722,8 @@
           66,
           86
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-08",
@@ -716,7 +788,8 @@
           0,
           30
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-09",
@@ -784,7 +857,8 @@
         ]
       ],
       "angle_id": "ang-8c700e90",
-      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון"
+      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s10-10",
@@ -870,7 +944,8 @@
         }
       ],
       "angle_id": "ang-23ce88b6",
-      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון"
+      "angle_label_he": "הבדל מלאכים עושי דברו מישראל היורדים לפנימיות הרצון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s11-01",
@@ -927,7 +1002,8 @@
           107,
           147
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s11-02",
@@ -976,7 +1052,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s11-02"
+      "unresolved_source_id": "unres-cit-chanukah-5680-06-s11-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s11-03",
@@ -1033,7 +1110,8 @@
           69,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s11-05",
@@ -1089,7 +1167,8 @@
           125,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

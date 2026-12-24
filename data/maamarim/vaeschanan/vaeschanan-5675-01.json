@@ -132,7 +132,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיא על לימוד תפילה בלחש מחנה נגד תמיהת עלי הכהן",
+          "boundary_hash": "7255c461ac5b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1021,
+            "kushya": 0.8404,
+            "mashal": 0.0215,
+            "yesod": 0.016,
+            "tirutz": 0.0125,
+            "avodah": 0.0075
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -155,7 +188,48 @@
           "expanded_he": "מכל מקום"
         }
       ],
-      "step_he": "חילוק שני אופני התפילה הבאים מהתעוררות הלב או מהתבוננות המוח"
+      "step_he": "חילוק שני אופני התפילה הבאים מהתעוררות הלב או מהתבוננות המוח",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "חילוק שני אופני התפילה הבאים מהתעוררות הלב או מהתבוננות המוח",
+          "boundary_hash": "90183fbdfe19",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0287,
+            "kushya": 0.1527,
+            "mashal": 0.0566,
+            "yesod": 0.7292,
+            "tirutz": 0.0283,
+            "avodah": 0.0045
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -287,6 +361,47 @@
           "note_he": "החלפת וי״ו ביו״ד בתיבת תנועות",
           "detection_source": "corpus_hapax",
           "suggested_nikud": "תְּנוּעוֹת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "ההבדל בין חמימות הלב לתנועה וקול לבין קרירות המוח בלחש",
+          "boundary_hash": "e643bee67e56",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.1257,
+            "mashal": 0.0703,
+            "yesod": 0.7379,
+            "tirutz": 0.0494,
+            "avodah": 0.013
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
         }
       ]
     },
@@ -430,6 +545,78 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הִתְבּוֹנְנוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "תפילה סדורה יסודה בהתבוננות המוח ובהשגת השכל בכל ברכה",
+          "boundary_hash": "9802cfa1d4b1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.1461,
+            "mashal": 0.0514,
+            "yesod": 0.728,
+            "tirutz": 0.0566,
+            "avodah": 0.0135
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "תפילת מצוקה שבקול וחיבור מוח ולב בחזרת השליח ציבור ובזוהר",
+          "boundary_hash": "22ff357a5781",
+          "phrase_span": {
+            "word_range": [
+              77,
+              94
+            ],
+            "checksum_3cons": "אךת"
+          },
+          "extent_span": {
+            "word_range": [
+              77,
+              166
+            ],
+            "checksum_3cons": "אךת"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.3701,
+            "mashal": 0.1581,
+            "yesod": 0.3321,
+            "tirutz": 0.1024,
+            "avodah": 0.0314
+          }
+        }
       ]
     },
     {
@@ -473,7 +660,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "yesod",
+          "summary_he": "טעם עיקר תפילת ציבור בקול מפני אחדות הלב של ישראל",
+          "boundary_hash": "3c57884d681f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0264,
+            "mashal": 0.0549,
+            "yesod": 0.8153,
+            "tirutz": 0.0882,
+            "avodah": 0.0141
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -620,7 +848,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "tirutz",
+          "summary_he": "ולפי האמור יובן הא דחנה, דהנה עלי ידע דחנה לאו תפילה הסדורה התפללה אז,",
+          "boundary_hash": "81fa69e86855",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0201,
+            "mashal": 0.0341,
+            "yesod": 0.1767,
+            "tirutz": 0.7465,
+            "avodah": 0.0201
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "למה נתיחד שם זה כאן אמרה לפניו רבש\"ע שני צבאות בראת בעולמך העליונים לא",
+          "boundary_hash": "8927e969e066",
+          "phrase_span": {
+            "word_range": [
+              87,
+              105
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              82,
+              168
+            ],
+            "checksum_3cons": "השכ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.4085,
+            "mashal": 0.0246,
+            "yesod": 0.14,
+            "tirutz": 0.4089,
+            "avodah": 0.0165
+          },
+          "hinge_span": {
+            "word_range": [
+              87,
+              88
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -689,6 +990,40 @@
           "phrase_he": "לרוח ממללא",
           "gloss_he": "תרגום אונקלוס המבאר שכוח הדיבור באדם נובע מן הרוח"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "ביאור מענת חנה אשה קשת רוח והסכמת עלי לתפילה בלחש",
+          "boundary_hash": "7531137aedff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.2518,
+            "mashal": 0.0959,
+            "yesod": 0.1551,
+            "tirutz": 0.4734,
+            "avodah": 0.0206
+          },
+          "resolves_step_id": "p5-m2"
+        }
       ]
     },
     {
@@ -706,7 +1041,48 @@
           "expanded_he": "דבזוהר הקדוש"
         }
       ],
-      "step_he": "קושיא מדברי הזוהר בשמור וזכור בשבת מול קידוש בליל שבת"
+      "step_he": "קושיא מדברי הזוהר בשמור וזכור בשבת מול קידוש בליל שבת",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "קושיא מדברי הזוהר בשמור וזכור בשבת מול קידוש בליל שבת",
+          "boundary_hash": "c1fa675d55de",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0325,
+            "mashal": 0.0254,
+            "yesod": 0.8694,
+            "tirutz": 0.056,
+            "avodah": 0.0163
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -763,7 +1139,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת",
+          "boundary_hash": "933687c5beee",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0138,
+            "mashal": 0.0195,
+            "yesod": 0.0338,
+            "tirutz": 0.8698,
+            "avodah": 0.0623
+          },
+          "resolves_step_id": "p5-m2"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -871,6 +1281,70 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וְהַיְינוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "avodah",
+          "summary_he": "אמירת ישמח משה ביום השבת מצד בחינת משה כמוח ישראל",
+          "boundary_hash": "c73526b01694",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0352,
+            "mashal": 0.0326,
+            "yesod": 0.0647,
+            "tirutz": 0.2874,
+            "avodah": 0.5786
+          }
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "avodah",
+          "summary_he": "מעלת לשון ואתחנן ככוח העשירי שבעומק הדעת וביטול האדם",
+          "boundary_hash": "c7505abfa7fc",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              109
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0252,
+            "mashal": 0.0251,
+            "yesod": 0.0392,
+            "tirutz": 0.391,
+            "avodah": 0.5156
+          }
+        }
       ]
     }
   ],
@@ -939,7 +1413,8 @@
           21,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5675-01-s02-01",
@@ -1028,7 +1503,8 @@
           "one_line_note_he": "האהבת יהונתן מבאר מדוע דווקא חשב עלי את חנה לשיכורה מצד רוח הקודש החלקית",
           "excerpt_he": "ויחשבה עלי לשיכורה. נרא' טעם למה חשבה עלי דוקא לשיכורה מפני דאי' כל הרואה סוטה בקלקולה יזיר עצמו מן היין ולכך נסמכה פ' נזיר לפ' סוטה לפי דיין הוא סרסור לעבירה ואי' דאמרה חנה לעלי לא אדון אתה בדבר זה כלומר שאין עליך רה\"ק בשלימות כי לפעמים השיג דבר מועט ולא כולו ועלי השיג דאמרה חנה ומורה לא יעלה על ראשו הכוונה שנדרה בנה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s02-019",
@@ -1081,7 +1557,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel_1.13.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel_1.13.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-04",
@@ -1152,7 +1629,8 @@
           "one_line_note_he": "האלון בכות מבאר שצעקת הלב נובעת ממצוקת הגלות המשתקת את הדיבור ומתיקון שנאת חינם",
           "excerpt_he": "צעק לבם אל ה'. כבר הקדמנו דבגלות המר הזה אשתקל מילולא ונאלמתי דומיה ולכך צעק לבם אל ה' כי אין להם פה. או יאמר דהנה בבית שני לא היה ע\"ג וג\"ע וש\"ד ונחרב ע\"י שנאת חנם שהיה ביניהם והיינו דנקטי טינא בלבם ולכך צעק לבם אל ה'. הורידי כנחל דמעה לטהר מטומאתך בנחל דמעה. יומם ולילה אל תתני פוגת לך. יובן עפ\"י מ\"ד בזוהר רזא דפורקנא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s04-020",
@@ -1201,7 +1679,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-11",
@@ -1278,7 +1757,8 @@
           "one_line_note_he": "היערות דבש מעורר לעבודת הלב בתפילה בכוונה שלמה ולא כמצות אנשים מלומדה מתוך הרגל",
           "excerpt_he": "ומזה הדור אתם ראו הוא הדבר אשר תמיד אקרא יומם ולילה לא דומיה להיות איש הישראלי עובד מצות ה' בלב ובכונה שלימה לא בדרך מצות אנשים מלומדה כפי ההרגל וטבעו בלי כונה לקיים רצון הבורא לשמוח בעבודתו ובמצות וביחוד בעמוד התפלה אשר היא עיקר עבודת הלב ובעו\"ה מרוב פיטפוטי הדברים ואמירת תהלים ותחינות ובקשות לא יכלה הספר ההרגל בו הוא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-12",
@@ -1337,7 +1817,8 @@
           9,
           132
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-13",
@@ -1394,7 +1875,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_14a.17"
+      "source_version_url": "https://www.sefaria.org/Megillah_14a.17",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-14",
@@ -1453,7 +1935,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Chayei_Sara_23.6",
       "angle_id": "ang-c2bb8695",
-      "angle_label_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר"
+      "angle_label_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-06",
@@ -1512,7 +1995,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Samuel_1.13",
       "angle_id": "ang-185ec3f0",
-      "angle_label_he": "קושיא על לימוד תפילה בלחש מחנה נגד תמיהת עלי הכהן"
+      "angle_label_he": "קושיא על לימוד תפילה בלחש מחנה נגד תמיהת עלי הכהן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-15",
@@ -1571,7 +2055,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel_1.11.1",
       "angle_id": "ang-dc013490",
-      "angle_label_he": "יישוב תמיהת עלי על חנה שהתפללה בלחש מתוך התבוננות השכל"
+      "angle_label_he": "יישוב תמיהת עלי על חנה שהתפללה בלחש מתוך התבוננות השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-16",
@@ -1638,7 +2123,8 @@
           128,
           289
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s07-021",
@@ -1708,7 +2194,8 @@
           0,
           62
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-08",
@@ -1796,7 +2283,8 @@
           "one_line_note_he": "מראות הצובאות מבאר שחנה דחתה חשד השכרות בהיותה קשת רוח ועצובה ההפך מן השכור",
           "excerpt_he": "ותען חנה כו'. השיבה על ראשון ראשון מה שחשדתני לשכורה לא אדני והראיה כי אשה קשת רוח אנכי ועצובה הפך השכור כי היין ישמחני עד אם לא בכיתי לקשה יום שהוא רע המזל כן הוא רע וקשה רוחה ורצונה וגם על השנית שמא אני שתויית יין אף שלא היה הרבה שתספיק לשמח לאשר היא עצובת רוח לא כן הוא גם זה כי ויין ושכר לא שתיתי כלל ומה שראיתני"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s08-023",
@@ -1854,7 +2342,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-18",
@@ -1927,7 +2416,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5675-01-s08-023"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s09-024",
@@ -1985,7 +2475,8 @@
           77,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-01-s09-01",
@@ -2042,7 +2533,8 @@
           74,
           120
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s10-025",
@@ -2100,7 +2592,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-01-02",
@@ -2191,7 +2684,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vaeschanan-5675-01-s10-025"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-01-s10-01",
@@ -2281,7 +2775,8 @@
         }
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s11-027",
@@ -2330,7 +2825,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2419,7 +2915,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0318",
+      "theme_id": "shabbat-zachor-veshamor",
       "centrality": "core",
       "distinctive_contribution_he": "זיקת הלב והשכל בלילה וביום"
     }

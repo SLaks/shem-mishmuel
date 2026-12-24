@@ -248,7 +248,110 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "זיווג יוסף כראש ויהודה כלב בהשפעת השבת לכלל ישראל",
+          "boundary_hash": "762d85aa5f54",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בזמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "בזמ"
+          },
+          "role_marginals": {
+            "opening": 0.3314,
+            "kushya": 0.3358,
+            "mashal": 0.0758,
+            "yesod": 0.1653,
+            "tirutz": 0.0608,
+            "avodah": 0.0309
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "סדר מצות ארץ ישראל ומלך ועמלק כהקדמה לבית הבחירה",
+          "boundary_hash": "dfb52809be6a",
+          "phrase_span": {
+            "word_range": [
+              83,
+              101
+            ],
+            "checksum_3cons": "כבמ"
+          },
+          "extent_span": {
+            "word_range": [
+              83,
+              207
+            ],
+            "checksum_3cons": "כבמ"
+          },
+          "role_marginals": {
+            "opening": 0.0074,
+            "kushya": 0.4419,
+            "mashal": 0.1268,
+            "yesod": 0.3577,
+            "tirutz": 0.0489,
+            "avodah": 0.0173
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "הקבלת שלש המצוות לגוף נפש ושכל ורמזן בהפטרת יחזקאל",
+          "boundary_hash": "f4196ceea3e4",
+          "phrase_span": {
+            "word_range": [
+              207,
+              223
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              207,
+              276
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0109,
+            "mashal": 0.0234,
+            "yesod": 0.8094,
+            "tirutz": 0.1504,
+            "avodah": 0.0053
+          },
+          "hinge_span": {
+            "word_range": [
+              207,
+              209
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -354,7 +457,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "שלש סעודות שבת כתיקון גוף נפש ושכל כנגד עמלק",
+          "boundary_hash": "53900ad05cff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.023,
+            "mashal": 0.0538,
+            "yesod": 0.1622,
+            "tirutz": 0.6844,
+            "avodah": 0.0757
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "עבודת כל יחיד להיעשות מקדש פרטי להשראת השכינה",
+          "boundary_hash": "4d09547aaf40",
+          "phrase_span": {
+            "word_range": [
+              71,
+              89
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              71,
+              111
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.027,
+            "mashal": 0.0226,
+            "yesod": 0.0327,
+            "tirutz": 0.5625,
+            "avodah": 0.3524
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -422,7 +591,8 @@
           362,
           531
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-05",
@@ -484,7 +654,8 @@
         }
       ],
       "angle_id": "ang-e9f04e4f",
-      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-06",
@@ -543,7 +714,8 @@
         ]
       ],
       "angle_id": "ang-fafc55ec",
-      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-420",
@@ -597,7 +769,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
       "angle_id": "ang-8dae11b6",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-08",
@@ -666,7 +839,8 @@
           "one_line_note_he": "עבודת הקודש מביא את מדרש תנחומא שביד בני רחל עשו נופל ועד מחייתו אין השם שלם.",
           "excerpt_he": "ובמדרש ילמדנו מסורת אגדה הוא שביד בניה של רחל עשו נופל, שנאמר אם לא יסחבום צעירי הצאן שהם קטניהם של שבטים, וזו שורת הדין שהבנים יקחו נקמת אמן, ורז\"ל אמרו אין הכסא שלם ואין השם שלם עד שימחה שמו של עמלק ומשימחה שמו יהיה השם שלם והכסא שלם שנאמר האויב תמו חרבות. וכתיב אחריו ויי' לעולם ישב כונן למשפט כסאו. והכוונה כי עמלק"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-11",
@@ -724,7 +898,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Kings_8.48",
       "angle_id": "ang-d2c8cbef",
-      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-421",
@@ -773,7 +948,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-422",
@@ -822,7 +998,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-13",
@@ -880,7 +1057,8 @@
           517,
           560
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-14",
@@ -961,7 +1139,8 @@
           "one_line_note_he": "האדרת אליהו מבאר את סמיכות ההבטחה והרביתי אותם להשראת השכינה במקדש בהפטרת ויגש.",
           "excerpt_he": "הפטרת ויגש והרביתי אותם ונתתי את מקדשי בתוכם. יובן בס\"ד קישור הדבדים דידוע דע\"י גילוי שכינה יהיה חרדה וידוע דחרדה מסלקת הדמים וידוע דכל אשה שדמיה מרובים בניה מרובים וא\"כ יש לחוש שמן גילוי שכינ' לא יהיה רבוי ח\"ו ולזה הבטיחם הקב\"ה והרביתי אותם ונתתי את מקדשי וכו' שיהיה גילוי שכינה ויהיה רבוי בנים:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-15",
@@ -1018,7 +1197,8 @@
           255,
           281
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-16",
@@ -1090,7 +1270,8 @@
           "one_line_note_he": "האלשיך ברוממות אל מפרש את השפעת הטוב האלקי בפסוק כהשקיה ושובע לנפש ולרוח בגן עדן.",
           "excerpt_he": "כי האנשים ההם ירויון מדשן ביתך בע\"ה ומנחל עדניך בג\"ע עליון וג\"ע של מטה תשקם שהוא לנפשם ולרוחם ומי בער לא ימיר טובות העה\"ז ומאכליו ומשקיו באלה אשר לאוהבי יסורין:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

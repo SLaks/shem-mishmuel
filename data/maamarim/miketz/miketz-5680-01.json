@@ -175,7 +175,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב",
+          "boundary_hash": "a77913f300ce",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.2156,
+            "kushya": 0.7308,
+            "mashal": 0.0132,
+            "yesod": 0.0163,
+            "tirutz": 0.017,
+            "avodah": 0.0071
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -252,7 +285,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "ראיה מן הרמב״ן שטעו החרטומים מעצמם וחיזוק השאלה",
+          "boundary_hash": "1554d71e6543",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0335,
+            "kushya": 0.8701,
+            "mashal": 0.0265,
+            "yesod": 0.043,
+            "tirutz": 0.0237,
+            "avodah": 0.0032
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -329,7 +395,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "kushya",
+          "summary_he": "ונראה דהנה במדרש ד\"א וישלח ויקרא להודיעך שכל אומה ואומה שעומדת בעולם מעמדת לה",
+          "boundary_hash": "7625a1eed0a5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0205,
+            "kushya": 0.5687,
+            "mashal": 0.0646,
+            "yesod": 0.2843,
+            "tirutz": 0.0565,
+            "avodah": 0.0055
+          }
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "למה כדי שיבוא באחרונה יוסף ויטול גדולה,",
+          "boundary_hash": "1ec965618588",
+          "phrase_span": {
+            "word_range": [
+              49,
+              56
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              120
+            ],
+            "checksum_3cons": "וחת"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.965,
+            "mashal": 0.0063,
+            "yesod": 0.0215,
+            "tirutz": 0.0055,
+            "avodah": 0.001
+          },
+          "hinge_span": {
+            "word_range": [
+              49,
+              50
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -539,6 +676,78 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּחִי'"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "הבחנת חסרון הדעת באומות כהיעדר התכללות המוח והלב",
+          "boundary_hash": "33aece6114d4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              128
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.5946,
+            "mashal": 0.0621,
+            "yesod": 0.3219,
+            "tirutz": 0.017,
+            "avodah": 0.0026
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "yesod",
+          "summary_he": "תלות הדעת בשמירת הברית ובהבדלת הטומאה מן הטהרה",
+          "boundary_hash": "34fd7e718696",
+          "phrase_span": {
+            "word_range": [
+              128,
+              146
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              128,
+              289
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0117,
+            "mashal": 0.0162,
+            "yesod": 0.9453,
+            "tirutz": 0.0233,
+            "avodah": 0.0029
+          },
+          "hinge_span": {
+            "word_range": [
+              128,
+              130
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p5-m1"
+        }
       ]
     },
     {
@@ -628,7 +837,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור מאמר חז״ל יש חכמה באומות ואין תורה",
+          "boundary_hash": "5d43cb3dfaf6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0659,
+            "mashal": 0.1334,
+            "yesod": 0.2949,
+            "tirutz": 0.4227,
+            "avodah": 0.0789
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -739,7 +982,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "חילוק דעת לאדם ובינה לאנוש בנוסח התפילה",
+          "boundary_hash": "4f29b9bfebd8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0609,
+            "mashal": 0.099,
+            "yesod": 0.2927,
+            "tirutz": 0.4864,
+            "avodah": 0.0571
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -895,7 +1172,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "tirutz",
+          "summary_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+          "boundary_hash": "65cb6a3891f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              261
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.1169,
+            "mashal": 0.0391,
+            "yesod": 0.1838,
+            "tirutz": 0.6369,
+            "avodah": 0.0212
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 9,
@@ -1082,7 +1393,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "yesod",
+          "summary_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית",
+          "boundary_hash": "019efde4f0ce",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              264
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.1991,
+            "mashal": 0.0706,
+            "yesod": 0.3606,
+            "tirutz": 0.3069,
+            "avodah": 0.0603
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1135,7 +1480,41 @@
           "expanded_he": "לבחינת"
         }
       ],
-      "step_he": "ביטול הקטרוג במסירות נפש והשבת הדעת לישראל"
+      "step_he": "ביטול הקטרוג במסירות נפש והשבת הדעת לישראל",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "ביטול הקטרוג במסירות נפש והשבת הדעת לישראל",
+          "boundary_hash": "1e1229989bd7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0581,
+            "mashal": 0.0699,
+            "yesod": 0.2874,
+            "tirutz": 0.3952,
+            "avodah": 0.1873
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1197,7 +1576,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא",
+          "stage": "tirutz",
+          "summary_he": "תירוץ הצורך בנס השמן שגילה דחיית הטומאה לגמרי",
+          "boundary_hash": "5979696cb6d6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              86
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0243,
+            "mashal": 0.0268,
+            "yesod": 0.0509,
+            "tirutz": 0.7423,
+            "avodah": 0.1543
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1306,7 +1719,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "avodah",
+          "summary_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול",
+          "boundary_hash": "d42d6d2043ef",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              149
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0063,
+            "kushya": 0.0395,
+            "mashal": 0.0248,
+            "yesod": 0.0955,
+            "tirutz": 0.3883,
+            "avodah": 0.4456
+          }
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1371,7 +1817,47 @@
           "expanded_he": "אחר כך"
         }
       ],
-      "step_he": "הזכייה לעזות כנמר ולשקידת עבודה בלא ייאוש מנפילות"
+      "step_he": "הזכייה לעזות כנמר ולשקידת עבודה בלא ייאוש מנפילות",
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "avodah",
+          "summary_he": "הזכייה לעזות כנמר ולשקידת עבודה בלא ייאוש מנפילות",
+          "boundary_hash": "e65c4b15ec63",
+          "phrase_span": {
+            "word_range": [
+              4,
+              22
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              136
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.4074,
+            "mashal": 0.0187,
+            "yesod": 0.0283,
+            "tirutz": 0.1212,
+            "avodah": 0.4214
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              5
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1427,7 +1913,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5680-01-03",
@@ -1511,7 +1998,8 @@
         ]
       ],
       "angle_id": "ang-0867ceee",
-      "angle_label_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב"
+      "angle_label_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s02-246",
@@ -1610,7 +2098,8 @@
         }
       ],
       "angle_id": "ang-15b0af30",
-      "angle_label_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב"
+      "angle_label_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5680-01-s02-01",
@@ -1677,7 +2166,8 @@
           "char_end": 353,
           "exact_text": "ודעת לנבון נקל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s03-248",
@@ -1747,7 +2237,8 @@
           403,
           511
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s03-01",
@@ -1801,7 +2292,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.23",
       "angle_id": "ang-f1c8d9c0",
-      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s04-249",
@@ -1883,7 +2375,8 @@
         }
       ],
       "angle_id": "ang-80f85654",
-      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם"
+      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5680-01-s04-01",
@@ -1950,7 +2443,8 @@
         ]
       ],
       "angle_id": "ang-a3a43fe0",
-      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם"
+      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-14",
@@ -2017,7 +2511,8 @@
           41,
           137
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s04-01",
@@ -2073,7 +2568,8 @@
           56,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s04-250",
@@ -2126,7 +2622,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_89.6.8"
+      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_89.6.8",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s05-01",
@@ -2187,7 +2684,8 @@
           416,
           445
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5680-01-05-034",
@@ -2237,7 +2735,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s05-252",
@@ -2305,7 +2804,8 @@
           186,
           229
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5680-01-s05-01",
@@ -2366,7 +2866,8 @@
         }
       ],
       "angle_id": "ang-e59ae7fe",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s05-253",
@@ -2425,7 +2926,8 @@
         ]
       ],
       "angle_id": "ang-3de4fd23",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s05-254",
@@ -2483,7 +2985,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-06",
@@ -2547,7 +3050,8 @@
         }
       ],
       "angle_id": "ang-3c75e769",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-20",
@@ -2604,7 +3108,8 @@
           286,
           300
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s06-01",
@@ -2654,7 +3159,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Obadiah_1.8"
+      "source_version_url": "https://www.sefaria.org/Obadiah_1.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-22",
@@ -2724,7 +3230,8 @@
           137,
           194
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s07-256",
@@ -2773,7 +3280,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s07-01",
@@ -2830,7 +3338,8 @@
           397,
           445
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s08-01",
@@ -2888,7 +3397,8 @@
         ]
       ],
       "angle_id": "ang-1e7fb692",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s08-258",
@@ -2951,7 +3461,8 @@
         ]
       ],
       "angle_id": "ang-7b4842b6",
-      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול"
+      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5680-01-s08-01",
@@ -3005,7 +3516,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_14.6",
       "angle_id": "ang-184591f0",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-27",
@@ -3062,7 +3574,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Deuteronomy_3.23.5"
+      "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Deuteronomy_3.23.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-01",
@@ -3113,7 +3626,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s09-01",
@@ -3174,7 +3688,8 @@
         ]
       ],
       "angle_id": "ang-6944d8ce",
-      "angle_label_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית"
+      "angle_label_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s09-02",
@@ -3233,7 +3748,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s10-01",
@@ -3291,7 +3807,8 @@
           419,
           446
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s11-263",
@@ -3348,7 +3865,8 @@
           57,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s11-01",
@@ -3404,7 +3922,8 @@
           64,
           98
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s12-264",
@@ -3458,7 +3977,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_2.12",
       "angle_id": "ang-7b4842b6",
-      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול"
+      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s12-01",
@@ -3510,7 +4030,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-34",
@@ -3563,7 +4084,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_1.52",
       "angle_id": "ang-f85f8c2e",
-      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול"
+      "angle_label_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5680-01-12-035",
@@ -3614,7 +4136,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/The_Gate_of_Unity_21.25"
+      "source_version_url": "https://www.sefaria.org/The_Gate_of_Unity_21.25",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s13-01",
@@ -3674,7 +4197,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -91,7 +91,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "דיוק הטעמים בקול קורא במדבר ורמז ללימוד התורה בלב השומם לעתיד",
+          "boundary_hash": "57152a9b05b1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קול"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "קול"
+          },
+          "role_marginals": {
+            "opening": 0.2936,
+            "kushya": 0.2792,
+            "mashal": 0.08,
+            "yesod": 0.1872,
+            "tirutz": 0.08,
+            "avodah": 0.08
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -159,7 +192,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Aggadat_Bereshit_68.1"
+      "source_version_url": "https://www.sefaria.org/Aggadat_Bereshit_68.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-05-01",
@@ -231,7 +265,8 @@
           "one_line_note_he": "המצודת דוד מפרש כדברי השם משמואל שהקול מכריז לפנות את דרך ה׳ בתוך המדבר",
           "excerpt_he": "קול קורא. כאלו קול מכריז ואומר פנו במדבר דרך ה׳ להשיב בו בני הגולה:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

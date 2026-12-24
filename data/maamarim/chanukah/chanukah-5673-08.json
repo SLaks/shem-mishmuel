@@ -376,6 +376,166 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "וְלַשִּׂיחִין"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו",
+          "boundary_hash": "2776d2608535",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "כקא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "כקא"
+          },
+          "role_marginals": {
+            "opening": 0.2608,
+            "kushya": 0.2769,
+            "mashal": 0.0666,
+            "yesod": 0.3151,
+            "tirutz": 0.0488,
+            "avodah": 0.0319
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע",
+          "boundary_hash": "7f3bfdbaab0a",
+          "phrase_span": {
+            "word_range": [
+              101,
+              110
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              101,
+              183
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.0408,
+            "kushya": 0.3479,
+            "mashal": 0.0712,
+            "yesod": 0.451,
+            "tirutz": 0.0663,
+            "avodah": 0.0229
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה",
+          "boundary_hash": "eed91464c8f8",
+          "phrase_span": {
+            "word_range": [
+              183,
+              201
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              183,
+              237
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0056,
+            "kushya": 0.237,
+            "mashal": 0.086,
+            "yesod": 0.5918,
+            "tirutz": 0.0599,
+            "avodah": 0.0197
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "הסבר מזל גדי כתחילת הוויית הבהמה הנכללת עדיין בקדושה",
+          "boundary_hash": "fba2f2bc8673",
+          "phrase_span": {
+            "word_range": [
+              237,
+              255
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              237,
+              291
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.2221,
+            "mashal": 0.0942,
+            "yesod": 0.5963,
+            "tirutz": 0.0613,
+            "avodah": 0.0227
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "yesod",
+          "summary_he": "פירוש מדרש תנחומא על היטהרות החוטא בגיהנם כגדי רך",
+          "boundary_hash": "c6e07ead9ff6",
+          "phrase_span": {
+            "word_range": [
+              291,
+              309
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              291,
+              356
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0364,
+            "mashal": 0.0677,
+            "yesod": 0.7124,
+            "tirutz": 0.1622,
+            "avodah": 0.0188
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -605,6 +765,136 @@
           "phrase_he": "בחדא מחתא",
           "gloss_he": "ארמית: בשיטה אחת ובחיבור רעיוני אחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "הבאת דברי ספר יצירה על המלכת אות עין ברוגז בחודש טבת",
+          "boundary_hash": "7a429220e0f2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              25
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0663,
+            "mashal": 0.1205,
+            "yesod": 0.5292,
+            "tirutz": 0.1965,
+            "avodah": 0.0834
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "דברי הזוהר על אות עין ששורשה ענוה והתפשטותה עון",
+          "boundary_hash": "67c9d7301181",
+          "phrase_span": {
+            "word_range": [
+              25,
+              43
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              25,
+              72
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0413,
+            "mashal": 0.0813,
+            "yesod": 0.5277,
+            "tirutz": 0.2966,
+            "avodah": 0.0509
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו",
+          "boundary_hash": "1ff0b17b7e78",
+          "phrase_span": {
+            "word_range": [
+              72,
+              84
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              72,
+              118
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.038,
+            "mashal": 0.0442,
+            "yesod": 0.1933,
+            "tirutz": 0.572,
+            "avodah": 0.1508
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "ייחוד גדי בעולם טבת בשנה וכבד בנפש בבירור שורש עשו",
+          "boundary_hash": "03525e6bea35",
+          "phrase_span": {
+            "word_range": [
+              118,
+              136
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              118,
+              261
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0297,
+            "mashal": 0.0259,
+            "yesod": 0.0873,
+            "tirutz": 0.6409,
+            "avodah": 0.2127
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     }
   ],
@@ -664,7 +954,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s04-02",
@@ -726,7 +1017,8 @@
         ]
       ],
       "angle_id": "ang-7c5ebafd",
-      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה"
+      "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s04-03",
@@ -775,7 +1067,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-06-s04-03"
+      "unresolved_source_id": "unres-cit-chanukah-5673-06-s04-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-08-s01-015",
@@ -834,7 +1127,8 @@
         ]
       ],
       "angle_id": "ang-0068b15d",
-      "angle_label_he": "בליעת ראשית טבת ומזל גדי בקדושה מכוח נצחון היוונים כקשת"
+      "angle_label_he": "בליעת ראשית טבת ומזל גדי בקדושה מכוח נצחון היוונים כקשת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s04-05",
@@ -894,7 +1188,8 @@
         ]
       ],
       "angle_id": "ang-914b3398",
-      "angle_label_he": "בליעת ראשית טבת ומזל גדי בקדושה מכוח נצחון היוונים כקשת"
+      "angle_label_he": "בליעת ראשית טבת ומזל גדי בקדושה מכוח נצחון היוונים כקשת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-01",
@@ -996,7 +1291,8 @@
         ]
       ],
       "angle_id": "ang-3f194ef4",
-      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש"
+      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-02",
@@ -1062,7 +1358,8 @@
           80,
           198
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-03",
@@ -1120,7 +1417,8 @@
           138,
           167
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-07",
@@ -1180,7 +1478,8 @@
         ]
       ],
       "angle_id": "ang-c9d7724a",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-10",
@@ -1235,7 +1534,8 @@
           40,
           54
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-08-s02-016",
@@ -1292,7 +1592,8 @@
           148,
           161
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

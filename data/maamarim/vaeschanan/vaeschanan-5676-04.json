@@ -129,7 +129,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך ואדם",
+          "boundary_hash": "e11b1880dc73",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.6282,
+            "kushya": 0.2202,
+            "mashal": 0.0547,
+            "yesod": 0.043,
+            "tirutz": 0.0342,
+            "avodah": 0.0197
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -185,6 +218,39 @@
           "char_end": 78,
           "phrase_he": "כד הוינא טליא",
           "gloss_he": "ביטוי ארמי תלמודי שמשמעותו כאשר הייתי נער צעיר"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "תשובת האבני נזר שעול המלאכים הוא איפוק מלהתקרב לפנים ממחיצתם",
+          "boundary_hash": "19b235f8280e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0104,
+            "kushya": 0.3331,
+            "mashal": 0.0857,
+            "yesod": 0.5378,
+            "tirutz": 0.0243,
+            "avodah": 0.0088
+          }
         }
       ]
     },
@@ -300,7 +366,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ההבדל בין עול האדם ההולך לפנים לעול המלאך העומד במקומו",
+          "boundary_hash": "0b16e25d92d0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.062,
+            "mashal": 0.1265,
+            "yesod": 0.6041,
+            "tirutz": 0.182,
+            "avodah": 0.0221
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "קריאת השם עומד למלאך ומהלך לאדם לפי צורת עבודתם",
+          "boundary_hash": "215cdf95b7cb",
+          "phrase_span": {
+            "word_range": [
+              63,
+              73
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              105
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0277,
+            "mashal": 0.0565,
+            "yesod": 0.3669,
+            "tirutz": 0.5231,
+            "avodah": 0.0247
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -397,7 +529,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "ביאור קבלת עול מלכות שמים ברבי על ידי כיסוי פניו",
+          "boundary_hash": "49fc0b351d3e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              170
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0258,
+            "mashal": 0.0656,
+            "yesod": 0.0571,
+            "tirutz": 0.7455,
+            "avodah": 0.1053
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -452,7 +618,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "יישוב רמז המדרש שמי שכבר טעם מתיקות העבודה עולו הוא בעמידה",
+          "boundary_hash": "2db51b9840f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              109
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0162,
+            "mashal": 0.013,
+            "yesod": 0.0192,
+            "tirutz": 0.7499,
+            "avodah": 0.1999
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -537,7 +737,8 @@
           "one_line_note_he": "עץ יוסף מבאר במדרש את פסיקת ההלכה והמחלוקת עד היכן צריך לעמוד בקבלת עול מלכות שמים",
           "excerpt_he": "ואי זהו מ\"ש ה' אלהינו כו'. וכן פסק בש\"ע א\"ח סי' ס\"ג סעי' ג' וכן אי' בתנחומא ריש סדר לך לך. אבל הראב\"ד והרא\"ש והב\"ח ס\"ל דעד על לבבך צריך לעמוד:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-08",
@@ -591,7 +792,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.4"
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-01",
@@ -660,7 +862,8 @@
           "one_line_note_he": "מצודת דוד מפרש שהעומדים הם המלאכים ושהקדוש ברוך הוא נותן לאדם מהלכים ביניהם בעולם הנשמות",
           "excerpt_he": "ונתתי לך מהלכים. ר״ל ומלבד זאת לא יקופח שכרם בעולם הנשמות כי אתן להם מהלכים וטיולים בין המלאכים האלה העומדים פה כמ״ש למעלה ויאמר אל העומדים לפניו:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-12",
@@ -709,7 +912,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5676-04-12"
+      "unresolved_source_id": "unres-cit-vaeschanan-5676-04-12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-04-s03-054",
@@ -766,7 +970,8 @@
           205,
           259
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-04-s03-055",
@@ -817,7 +1022,8 @@
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5676-04-s04-056",
@@ -876,7 +1082,8 @@
         ]
       ],
       "angle_id": "ang-3e57f863",
-      "angle_label_he": "ביאור קבלת עול מלכות שמים ברבי על ידי כיסוי פניו"
+      "angle_label_he": "ביאור קבלת עול מלכות שמים ברבי על ידי כיסוי פניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-03",
@@ -934,7 +1141,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_63.2",
       "angle_id": "ang-bee87ff1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-05",
@@ -1006,7 +1214,8 @@
           "one_line_note_he": "חומת אנך מבאר שהטעימה היא השגת חכמת האמת שבה מתיישבים ענייני התורה וגדולת השם",
           "excerpt_he": "טעמו וראו כי טוב ה' אשרי הגבר יחסה בו. אפשר דמי שלא ידע כלום בחכמת האמת כמעט שאינו מבין כלל בתורה מכמה חקירות וענינים ולא ידע גדולתו יתברך. ועל פי הסוד יתישב הכל. וז\"ש טעמו כי טעמים באצילות כמ\"ש הרב בסוד טנת\"א. וזה טעם שטעמים הם באצילות שמי שזכה לחכמת האמת שהיא בסוד האצילות ימצא טעם לכל הדברים ואם לא יהיה בפרטות יהיה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-04-s05-01",
@@ -1078,7 +1287,8 @@
           57,
           115
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

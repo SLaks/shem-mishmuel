@@ -134,7 +134,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+          "boundary_hash": "652ff638016d",
+          "phrase_span": {
+            "word_range": [
+              3,
+              21
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "role_marginals": {
+            "opening": 0.0476,
+            "kushya": 0.9345,
+            "mashal": 0.0037,
+            "yesod": 0.0084,
+            "tirutz": 0.0041,
+            "avodah": 0.0017
+          },
+          "hinge_span": {
+            "word_range": [
+              3,
+              4
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -337,7 +377,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו,",
+          "boundary_hash": "980f988db878",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              471
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0242,
+            "kushya": 0.6964,
+            "mashal": 0.0484,
+            "yesod": 0.1906,
+            "tirutz": 0.0365,
+            "avodah": 0.0039
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ומעתה יובן דברי ר' יהודה שבא לפרש דברי ר' יעקב שאמר שנסתם עיניהם של",
+          "boundary_hash": "0df8b6955a75",
+          "phrase_span": {
+            "word_range": [
+              476,
+              491
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              471,
+              513
+            ],
+            "checksum_3cons": "אין"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.2562,
+            "mashal": 0.0968,
+            "yesod": 0.3479,
+            "tirutz": 0.2823,
+            "avodah": 0.0111
+          },
+          "hinge_span": {
+            "word_range": [
+              476,
+              478
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -409,6 +521,40 @@
           "char_end": 117,
           "phrase_he": "ואתעברו מינה",
           "gloss_he": "ביטוי ארמי שפירושו ומסתלקים ועוברים מן המקום"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "פתיחת שערי הלב בשבת ובראש חודש בהסתלק החיצונים",
+          "boundary_hash": "ab07f12dfb95",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.2323,
+            "mashal": 0.1308,
+            "yesod": 0.4408,
+            "tirutz": 0.1047,
+            "avodah": 0.087
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -557,7 +703,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
+          "boundary_hash": "aac69ea97c8a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              232
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0419,
+            "mashal": 0.0749,
+            "yesod": 0.3737,
+            "tirutz": 0.4837,
+            "avodah": 0.0221
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -652,7 +832,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "kushya",
+          "summary_he": "הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה",
+          "boundary_hash": "18c26e70eede",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              181
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.1862,
+            "mashal": 0.068,
+            "yesod": 0.3261,
+            "tirutz": 0.3403,
+            "avodah": 0.0771
+          }
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -746,7 +959,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "yesod",
+          "summary_he": "מנשה כהסרת המונע ואפרים כהתפשטות הארה אלוקית",
+          "boundary_hash": "944d99a945e6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0519,
+            "mashal": 0.1029,
+            "yesod": 0.3343,
+            "tirutz": 0.3809,
+            "avodah": 0.1277
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "סברת יוסף כגואל לעומת סברת יעקב כמשפיע",
+          "boundary_hash": "3bcb4fdd36d0",
+          "phrase_span": {
+            "word_range": [
+              68,
+              81
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              68,
+              125
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0313,
+            "mashal": 0.0371,
+            "yesod": 0.0777,
+            "tirutz": 0.651,
+            "avodah": 0.2011
+          },
+          "resolves_step_id": "p6-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -883,7 +1162,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "avodah",
+          "summary_he": "מנשה כנושה בעבודה ויעקב המקדים פעולה לצמאון",
+          "boundary_hash": "c3e6fbb5dd4c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              213
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0355,
+            "mashal": 0.03,
+            "yesod": 0.0441,
+            "tirutz": 0.3713,
+            "avodah": 0.5149
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -943,7 +1255,8 @@
           0,
           17
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-02",
@@ -1010,7 +1323,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-03",
@@ -1083,7 +1397,8 @@
           271,
           299
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-05",
@@ -1148,7 +1463,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.110",
       "angle_id": "ang-92f27c38",
-      "angle_label_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה"
+      "angle_label_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s03-01",
@@ -1208,7 +1524,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-06",
@@ -1260,7 +1577,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.6",
       "angle_id": "ang-d7175fa2",
-      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע"
+      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s03-109",
@@ -1309,7 +1627,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s04-110",
@@ -1361,7 +1680,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.110"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.110",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s04-111",
@@ -1410,7 +1730,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s04-01",
@@ -1466,7 +1787,8 @@
           88,
           133
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-07",
@@ -1519,7 +1841,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_11",
-      "attribution_note_he": "סדר אתקינו סעודתא של האר\"י ז\"ל לסעודת שבת כולל את המילים נזמין לה השתא בפתורא חדתא ובמנרתא טבתא."
+      "attribution_note_he": "סדר אתקינו סעודתא של האר\"י ז\"ל לסעודת שבת כולל את המילים נזמין לה השתא בפתורא חדתא ובמנרתא טבתא.",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s05-01",
@@ -1580,7 +1903,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-08",
@@ -1644,7 +1968,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_14",
       "angle_id": "ang-b8d43fe9",
-      "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב"
+      "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-17",
@@ -1693,7 +2018,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5674-01-17"
+      "unresolved_source_id": "unres-cit-vayechi-5674-01-17",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s05-112",
@@ -1744,7 +2070,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Yoma_59a.16.3"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Yoma_59a.16.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-09",
@@ -1802,7 +2129,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_36.26",
       "angle_id": "ang-3fe18811",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s06-01",
@@ -1858,7 +2186,8 @@
           35,
           102
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5674-01-06-016",
@@ -1933,7 +2262,8 @@
           180,
           200
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-10",
@@ -1989,7 +2319,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_Dayenu_7.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_Dayenu_7.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s06-113",
@@ -2047,7 +2378,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_39.17"
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_39.17",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s06-114",
@@ -2105,7 +2437,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-c452ac0cb9"
+      "unresolved_source_id": "unres-c452ac0cb9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5674-01-s07-01",
@@ -2159,7 +2492,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_26.28",
       "angle_id": "ang-e3f59721",
-      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב"
+      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-15",
@@ -2219,7 +2553,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Numbers_1.10.1",
       "angle_id": "ang-9dac7450",
-      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב"
+      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-12",
@@ -2275,7 +2610,8 @@
           29,
           47
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s07-115",
@@ -2340,7 +2676,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-13",
@@ -2409,7 +2746,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-14",
@@ -2463,7 +2801,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.52",
       "angle_id": "ang-5c6a32fa",
-      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים"
+      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s07-01",
@@ -2521,7 +2860,8 @@
         ]
       ],
       "angle_id": "ang-a2da02d0",
-      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב"
+      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s07-116",
@@ -2577,7 +2917,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-01",
@@ -2635,7 +2976,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Samuel_22.2",
       "angle_id": "ang-eebc92bf",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-01-16",
@@ -2685,7 +3027,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_34.9"
+      "source_version_url": "https://www.sefaria.org/Psalms_34.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s08-01",
@@ -2745,13 +3088,14 @@
         ]
       ],
       "angle_id": "ang-9dac7450",
-      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב"
+      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0663",
+      "theme_id": "efrayim-umenasheh",
       "centrality": "core",
       "distinctive_contribution_he": "הקדמת ההשפעה והעבודה על הסרת המונע"
     }

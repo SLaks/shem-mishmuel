@@ -225,6 +225,39 @@
           "phrase_he": "קריי'",
           "gloss_he": "הכתוב והפסוק בלשון ארמית של המדרש"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
+          "boundary_hash": "2e58a2d6e463",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "במר"
+          },
+          "role_marginals": {
+            "opening": 0.3015,
+            "kushya": 0.5225,
+            "mashal": 0.0351,
+            "yesod": 0.0707,
+            "tirutz": 0.0351,
+            "avodah": 0.0351
+          }
+        }
       ]
     }
   ],
@@ -299,7 +332,8 @@
           67,
           476
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5671-05-s01-01",
@@ -366,7 +400,8 @@
         ]
       ],
       "angle_id": "ang-8a7517f9",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5671-05-s01-02",
@@ -435,7 +470,8 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s08-02",
@@ -494,7 +530,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s08-03",
@@ -563,7 +600,8 @@
         }
       ],
       "angle_id": "ang-157f5dff",
-      "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי"
+      "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

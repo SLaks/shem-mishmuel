@@ -205,6 +205,39 @@
           "phrase_he": "צווחין אף עקתין בטלין ושביתין",
           "gloss_he": "מכריזים בשבת שכל הצרות והדחקים בטלים ושובתים בה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הבדל ההכנעה בין עליה רגילה לבין העליה הרציפה של בחינת שבת",
+          "boundary_hash": "edbf517e0d57",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "קמה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              109
+            ],
+            "checksum_3cons": "קמה"
+          },
+          "role_marginals": {
+            "opening": 0.534,
+            "kushya": 0.2171,
+            "mashal": 0.0622,
+            "yesod": 0.0622,
+            "tirutz": 0.0622,
+            "avodah": 0.0622
+          }
+        }
       ]
     }
   ],
@@ -294,7 +327,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s04-02",
@@ -353,7 +387,8 @@
           23,
           55
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s04-05",
@@ -404,7 +439,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_14",
       "angle_id": "ang-b8d43fe9",
-      "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב"
+      "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s04-06",
@@ -460,7 +496,8 @@
           103,
           134
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

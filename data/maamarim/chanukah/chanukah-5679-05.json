@@ -155,7 +155,47 @@
           }
         ]
       },
-      "step_he": "טעם הנס במנורה דווקא כשכר לבריחה מחכמת יוון לזכות בחכמת התורה"
+      "step_he": "טעם הנס במנורה דווקא כשכר לבריחה מחכמת יוון לזכות בחכמת התורה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "טעם הנס במנורה דווקא כשכר לבריחה מחכמת יוון לזכות בחכמת התורה",
+          "boundary_hash": "a38e57ab1847",
+          "phrase_span": {
+            "word_range": [
+              2,
+              17
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              83
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.9796,
+            "mashal": 0.0052,
+            "yesod": 0.004,
+            "tirutz": 0.0026,
+            "avodah": 0.0019
+          },
+          "hinge_span": {
+            "word_range": [
+              2,
+              3
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -778,6 +818,175 @@
           "detection_source": "sm_collocation",
           "suggested_nikud": "יָסוּר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "תמיהה מאין באה התרשלות בעבודה מיד אחר דור שמעון הצדיק",
+          "boundary_hash": "a56fd3f9fce1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.061,
+            "mashal": 0.0242,
+            "yesod": 0.9023,
+            "tirutz": 0.0091,
+            "avodah": 0.0012
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "פגם הנשים הנכריות גרם קטרוג הערלה שרישל את העבודה והביא פירוד",
+          "boundary_hash": "1bbced251667",
+          "phrase_span": {
+            "word_range": [
+              64,
+              82
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              206
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.2245,
+            "mashal": 0.0986,
+            "yesod": 0.5756,
+            "tirutz": 0.0737,
+            "avodah": 0.024
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "מחמת פירוד ישראל נטלו היוונים את כוח הקיבוץ ופרצו בחומת האחדות",
+          "boundary_hash": "daca9ca4f6e6",
+          "phrase_span": {
+            "word_range": [
+              206,
+              222
+            ],
+            "checksum_3cons": "וככ"
+          },
+          "extent_span": {
+            "word_range": [
+              206,
+              356
+            ],
+            "checksum_3cons": "וככ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0388,
+            "mashal": 0.0732,
+            "yesod": 0.6912,
+            "tirutz": 0.1775,
+            "avodah": 0.0169
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "yesod",
+          "summary_he": "הכהנים ממשיכי שלום אהרן ביטלו את הערלה והשיבו לישראל כוח האחדות",
+          "boundary_hash": "ecaffa9cfe8e",
+          "phrase_span": {
+            "word_range": [
+              356,
+              363
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              356,
+              412
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0316,
+            "mashal": 0.0606,
+            "yesod": 0.6931,
+            "tirutz": 0.1858,
+            "avodah": 0.0271
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m5",
+          "seg_index": 3,
+          "move_index": 5,
+          "sub_label_he": "ג.5",
+          "stage": "yesod",
+          "summary_he": "נימוק נטילת המלוכה בידי החשמונאים ופגם המשכתה בדורות הבאים",
+          "boundary_hash": "57aa2d67c886",
+          "phrase_span": {
+            "word_range": [
+              412,
+              429
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "extent_span": {
+            "word_range": [
+              412,
+              519
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.028,
+            "mashal": 0.0372,
+            "yesod": 0.3945,
+            "tirutz": 0.424,
+            "avodah": 0.1153
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -848,7 +1057,41 @@
           }
         ]
       },
-      "step_he": "יישוב הקושיה שהנס בנרות מורה על ריצוי האחדות בישראל"
+      "step_he": "יישוב הקושיה שהנס בנרות מורה על ריצוי האחדות בישראל",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב הקושיה שהנס בנרות מורה על ריצוי האחדות בישראל",
+          "boundary_hash": "abbd3c2d550b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0138,
+            "mashal": 0.013,
+            "yesod": 0.0211,
+            "tirutz": 0.7688,
+            "avodah": 0.1816
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -908,7 +1151,8 @@
         ]
       ],
       "angle_id": "ang-b3b68a9d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-01",
@@ -964,7 +1208,8 @@
           "char_end": 616,
           "exact_text": "לדברי הב\"ח"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-03",
@@ -1037,7 +1282,8 @@
           278,
           445
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-04",
@@ -1097,7 +1343,8 @@
         ]
       ],
       "angle_id": "ang-7282b47d",
-      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-06",
@@ -1151,7 +1398,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Song_of_Songs_8.10",
       "angle_id": "ang-6512cbfb",
-      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-05-s03-055",
@@ -1209,7 +1457,8 @@
           38,
           147
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-08",
@@ -1267,7 +1516,8 @@
         ]
       ],
       "angle_id": "ang-c2c85fc0",
-      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-09",
@@ -1328,7 +1578,8 @@
           "char_end": 1674,
           "exact_text": "ופירש הוא זצללה\"ה דטענת המלאכים הי' מאחר שבהמ\"ק שהוא משוש כל הארץ חרוב מאין נמצא מנוחה ושלוה בעולם עד שהרשע יהי' יושב ועושה מרזיחין, והשיב להם הקב\"ה שהוא בשביל חילול שבת שהוא מנוחה ושלוה לקחו האומות את המנוחה והשלוה מישראל עכ\"ד"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-11",
@@ -1395,7 +1646,8 @@
           62,
           414
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-12",
@@ -1462,7 +1714,8 @@
         ]
       ],
       "angle_id": "ang-e393a32a",
-      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-14",
@@ -1521,7 +1774,8 @@
         ]
       ],
       "angle_id": "ang-fd91c456",
-      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-15",
@@ -1580,7 +1834,8 @@
         ]
       ],
       "angle_id": "ang-aaf033b3",
-      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל"
+      "angle_label_he": "פגם הברית שהעניק ליוונים כוח קיבוץ לפרוץ חומת אחדות ישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-17",
@@ -1639,7 +1894,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
       "angle_id": "ang-343af236",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-18",
@@ -1697,7 +1953,8 @@
         ]
       ],
       "angle_id": "ang-adaf6a29",
-      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-19",
@@ -1754,7 +2011,8 @@
         ]
       ],
       "angle_id": "ang-628d5433",
-      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-20",
@@ -1812,7 +2070,8 @@
         }
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-21",
@@ -1879,7 +2138,8 @@
         ]
       ],
       "angle_id": "ang-44b206a9",
-      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית"
+      "angle_label_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-22",
@@ -1937,7 +2197,8 @@
         ]
       ],
       "angle_id": "ang-6ea34f54",
-      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות"
+      "angle_label_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s04-01",
@@ -1988,7 +2249,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Judges_20.11"
+      "source_version_url": "https://www.sefaria.org/Judges_20.11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s04-02",
@@ -2046,7 +2308,8 @@
           209,
           232
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

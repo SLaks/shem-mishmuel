@@ -420,6 +420,171 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "תְּזָזִית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הצגת דברי רש״י שעמק חברון הוא עצה עמוקה של אברהם",
+          "boundary_hash": "d6b487c614f5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              21
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.72,
+            "kushya": 0.1647,
+            "mashal": 0.0282,
+            "yesod": 0.0356,
+            "tirutz": 0.0385,
+            "avodah": 0.013
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע מכונה גזירת הגלות עצה עמוקה ולא עונש גרידא",
+          "boundary_hash": "90456468526b",
+          "phrase_span": {
+            "word_range": [
+              21,
+              35
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              21,
+              46
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0198,
+            "kushya": 0.959,
+            "mashal": 0.0058,
+            "yesod": 0.0092,
+            "tirutz": 0.0048,
+            "avodah": 0.0014
+          },
+          "hinge_span": {
+            "word_range": [
+              21,
+              23
+            ],
+            "checksum_3cons": "ויש"
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "מדרש ארבעה דברים ובחירת אברהם בשעבוד מלכיות במקום גיהנם",
+          "boundary_hash": "f8ed2e61c1dd",
+          "phrase_span": {
+            "word_range": [
+              46,
+              63
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              106
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0285,
+            "kushya": 0.4406,
+            "mashal": 0.1559,
+            "yesod": 0.2821,
+            "tirutz": 0.0845,
+            "avodah": 0.0083
+          }
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "kushya",
+          "summary_he": "משל הגעלת וליבון כלים לדרגות חומרת הבלוע שיש להסיר",
+          "boundary_hash": "3395e6997a4c",
+          "phrase_span": {
+            "word_range": [
+              106,
+              114
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              106,
+              144
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0144,
+            "kushya": 0.3898,
+            "mashal": 0.161,
+            "yesod": 0.2913,
+            "tirutz": 0.1128,
+            "avodah": 0.0307
+          }
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "yesod",
+          "summary_he": "מצוות ומקדשים כהגעלה המרחיקה הרע ותורה כליבון השורף אותו",
+          "boundary_hash": "435cc23ea1ce",
+          "phrase_span": {
+            "word_range": [
+              144,
+              162
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              144,
+              392
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.008,
+            "kushya": 0.0667,
+            "mashal": 0.1299,
+            "yesod": 0.3965,
+            "tirutz": 0.3705,
+            "avodah": 0.0284
+          },
+          "resolves_step_id": "p1-m4"
+        }
       ]
     },
     {
@@ -663,6 +828,111 @@
           "phrase_he": "קים לי' בדרבה מיני'",
           "gloss_he": "כלל הלכתי שאין דנים בשני עונשים ודי בעונש החמור"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "גיהנם כליבון ושעבוד מלכיות כהגעלה השואבת את הרע בהתגברות האדם",
+          "boundary_hash": "fa30f808813c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              152
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0422,
+            "mashal": 0.0728,
+            "yesod": 0.213,
+            "tirutz": 0.6379,
+            "avodah": 0.0323
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "אברהם בחר במלכיות כדי להפחית הרע ולעורר תשוקת ליבון התורה",
+          "boundary_hash": "7673a8e20635",
+          "phrase_span": {
+            "word_range": [
+              152,
+              168
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              152,
+              242
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0302,
+            "mashal": 0.0531,
+            "yesod": 0.1857,
+            "tirutz": 0.6936,
+            "avodah": 0.0366
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "יישוב מחלוקת האמוראים האם חדר אברהם מראש לעומק עצה זו",
+          "boundary_hash": "e1adab83744f",
+          "phrase_span": {
+            "word_range": [
+              242,
+              260
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              242,
+              334
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0001,
+            "kushya": 0.0027,
+            "mashal": 0.0027,
+            "yesod": 0.0056,
+            "tirutz": 0.9731,
+            "avodah": 0.0158
+          },
+          "hinge_span": {
+            "word_range": [
+              242,
+              244
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -778,6 +1048,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "חָתְרוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "עומק עצת אברהם שהמלכיות יעוררו לתורה גם בדור ירוד במצרים",
+          "boundary_hash": "ae423ddce788",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0283,
+            "mashal": 0.0202,
+            "yesod": 0.0275,
+            "tirutz": 0.519,
+            "avodah": 0.4022
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     }
   ],
@@ -839,7 +1143,8 @@
         ]
       ],
       "angle_id": "ang-e82b3021",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-02",
@@ -925,7 +1230,8 @@
           "stance_note_he": "חולק על הראיה הראשונה שבפירוש ומקיים את ההנחה בעזרת ראיה אחרת",
           "disputed_phrase_he": "שנאמר ויעלו בנגב ויבא עד חברון"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-03",
@@ -992,7 +1298,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-05",
@@ -1045,7 +1352,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_15.8",
       "angle_id": "ang-12484f2f",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-06",
@@ -1095,7 +1403,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.21"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-07",
@@ -1146,7 +1455,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_23.29",
       "angle_id": "ang-645ab41f",
-      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף"
+      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-08",
@@ -1197,7 +1507,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_51.9",
       "angle_id": "ang-0524933a",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-09",
@@ -1255,7 +1566,8 @@
         ]
       ],
       "angle_id": "ang-cede54be",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-10",
@@ -1315,7 +1627,8 @@
         ]
       ],
       "angle_id": "ang-23cb437e",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s16-11",
@@ -1367,7 +1680,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_50.16",
       "angle_id": "ang-e49f60ae",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-03",
@@ -1425,7 +1739,8 @@
           184,
           384
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-04",
@@ -1527,7 +1842,8 @@
         ]
       ],
       "angle_id": "ang-3f39ca2e",
-      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
+      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-06",
@@ -1587,7 +1903,8 @@
         ]
       ],
       "angle_id": "ang-9d8e9880",
-      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
+      "angle_label_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-08",
@@ -1643,7 +1960,8 @@
           88,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-01",
@@ -1712,7 +2030,8 @@
           361,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-02",
@@ -1774,7 +2093,8 @@
         }
       ],
       "angle_id": "ang-12484f2f",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5673-04-03-071",
@@ -1834,7 +2154,8 @@
           490,
           497
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-03",
@@ -1890,7 +2211,8 @@
           57,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-04",
@@ -1946,7 +2268,8 @@
           59,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-05",
@@ -2002,7 +2325,8 @@
           137,
           166
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-07",
@@ -2058,7 +2382,8 @@
           111,
           169
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

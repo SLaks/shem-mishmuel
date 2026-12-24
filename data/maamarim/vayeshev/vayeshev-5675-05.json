@@ -423,6 +423,166 @@
           "phrase_he": "תרין גזירין בישין",
           "gloss_he": "שתי קליפות רעות המתאחדות לגזור ולהזיק יחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "פגם הברית פוגע בכפליים הן בגוף והן בדעת שבמוח",
+          "boundary_hash": "07127cf4cfe4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.3482,
+            "kushya": 0.2667,
+            "mashal": 0.0555,
+            "yesod": 0.2561,
+            "tirutz": 0.0516,
+            "avodah": 0.022
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "חיתוך הערלה משלים את צורת הגוף והפריעה מתקנת את השכל",
+          "boundary_hash": "7b11d84bf0f9",
+          "phrase_span": {
+            "word_range": [
+              51,
+              58
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              143
+            ],
+            "checksum_3cons": "ולע"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.6641,
+            "mashal": 0.0458,
+            "yesod": 0.2573,
+            "tirutz": 0.0224,
+            "avodah": 0.0074
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "עשו וישמעאל התחברו כשור וחמור שהוא צירוף שני כוחות רעים",
+          "boundary_hash": "80b1d2d438a7",
+          "phrase_span": {
+            "word_range": [
+              143,
+              161
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              143,
+              192
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0438,
+            "mashal": 0.0867,
+            "yesod": 0.7735,
+            "tirutz": 0.0766,
+            "avodah": 0.017
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "שור הוא פגם השכל המורד וחמור הוא פגם התאווה הגופנית",
+          "boundary_hash": "107792cf71b9",
+          "phrase_span": {
+            "word_range": [
+              192,
+              210
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              192,
+              306
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.024,
+            "mashal": 0.0527,
+            "yesod": 0.6612,
+            "tirutz": 0.2418,
+            "avodah": 0.0192
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "יוסף שומר הברית מתקן גוף ושכל ומקדש את השור והחמור",
+          "boundary_hash": "5754171e00c8",
+          "phrase_span": {
+            "word_range": [
+              306,
+              319
+            ],
+            "checksum_3cons": "שיו"
+          },
+          "extent_span": {
+            "word_range": [
+              306,
+              360
+            ],
+            "checksum_3cons": "שיו"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0249,
+            "mashal": 0.0262,
+            "yesod": 0.1652,
+            "tirutz": 0.6764,
+            "avodah": 0.1044
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -485,7 +645,8 @@
         ]
       ],
       "angle_id": "ang-c113bb50",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-116",
@@ -534,7 +695,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-03",
@@ -591,7 +753,8 @@
         ]
       ],
       "angle_id": "ang-98c901c3",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-04",
@@ -651,7 +814,8 @@
         ]
       ],
       "angle_id": "ang-76e5f97f",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-117",
@@ -723,7 +887,8 @@
         }
       ],
       "angle_id": "ang-0d34b2db",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
@@ -804,7 +969,8 @@
           204,
           294
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-07",
@@ -884,7 +1050,8 @@
         ]
       ],
       "angle_id": "ang-2049354b",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-302",
@@ -941,7 +1108,8 @@
           569,
           580
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-10",
@@ -998,7 +1166,8 @@
         ]
       ],
       "angle_id": "ang-47d23144",
-      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד"
+      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-11",
@@ -1055,7 +1224,8 @@
           63,
           106
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-12",
@@ -1117,7 +1287,8 @@
         ]
       ],
       "angle_id": "ang-25cd923d",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב"
+      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-15",
@@ -1182,7 +1353,8 @@
         ]
       ],
       "angle_id": "ang-3c7265b9",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1231,7 +1403,7 @@
       "distinctive_contribution_he": "חיתוך ופריעה במצות מילה כנגד כפילות פגם הברית והסרת ערלת הלב."
     },
     {
-      "theme_id": "auto-theme-top-0162",
+      "theme_id": "shmirat-habrit",
       "centrality": "core",
       "distinctive_contribution_he": "תיקון הגוף והשכל במילת הברית ובפריעה"
     }

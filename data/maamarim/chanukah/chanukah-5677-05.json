@@ -321,6 +321,134 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "שֶׁגַּשְׁמִיּוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "פתיחה בגמרא בראש השנה ושאלת אביי מדוע לא בטלה חנוכה",
+          "boundary_hash": "df279d1dd1f4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.3004,
+            "kushya": 0.3346,
+            "mashal": 0.0788,
+            "yesod": 0.1892,
+            "tirutz": 0.059,
+            "avodah": 0.0379
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "נצחיות התורה כמקור הטבע שאינו יכול לשכוח ולבטל אותה",
+          "boundary_hash": "c5c1c987e999",
+          "phrase_span": {
+            "word_range": [
+              28,
+              38
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              109
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0062,
+            "kushya": 0.3714,
+            "mashal": 0.1093,
+            "yesod": 0.4363,
+            "tirutz": 0.0541,
+            "avodah": 0.0227
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "הבנת שאלת אביי שתקנות ומנהגים עלולים להשתכח באיברי הגוף",
+          "boundary_hash": "be5ebcd071b0",
+          "phrase_span": {
+            "word_range": [
+              109,
+              122
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              109,
+              143
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0286,
+            "mashal": 0.0651,
+            "yesod": 0.5684,
+            "tirutz": 0.3148,
+            "avodah": 0.0218
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "תירוץ רבי יוסף שפרסום הנס בחנוכה משאיר רושם קבוע בחומר",
+          "boundary_hash": "27712014562e",
+          "phrase_span": {
+            "word_range": [
+              143,
+              150
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              143,
+              187
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0271,
+            "mashal": 0.0274,
+            "yesod": 0.1027,
+            "tirutz": 0.6984,
+            "avodah": 0.1412
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     }
   ],
@@ -391,7 +519,8 @@
         }
       ],
       "angle_id": "ang-e3c70739",
-      "angle_label_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים"
+      "angle_label_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-04-s05-02",
@@ -464,7 +593,8 @@
         }
       ],
       "angle_id": "ang-9a4c907c",
-      "angle_label_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף"
+      "angle_label_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-04-s05-03",
@@ -521,7 +651,8 @@
         ]
       ],
       "angle_id": "ang-d51a7094",
-      "angle_label_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף"
+      "angle_label_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-05-s01-041",
@@ -593,7 +724,8 @@
       "angle_id": "ang-8f30e30b",
       "angle_label_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_31.21.2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_31.21.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-05-s01-042",
@@ -642,7 +774,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

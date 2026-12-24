@@ -371,7 +371,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "שאלת הכעס של יוסף, עיכוב ההתגלות ומחשבת יעקב על תחיית המתים",
+          "boundary_hash": "e66a0aedcc93",
+          "phrase_span": {
+            "word_range": [
+              1,
+              17
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              175
+            ],
+            "checksum_3cons": "במר"
+          },
+          "role_marginals": {
+            "opening": 0.0396,
+            "kushya": 0.4066,
+            "mashal": 0.0309,
+            "yesod": 0.4351,
+            "tirutz": 0.0701,
+            "avodah": 0.0177
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "כיה"
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "תירוץ היסוד שיוסף כצדיק הדור בירר ניצוצות בהכנעת האחים ורצה להשלים התיקון",
+          "boundary_hash": "35428177866b",
+          "phrase_span": {
+            "word_range": [
+              175,
+              193
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              571
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.089,
+            "mashal": 0.0211,
+            "yesod": 0.0623,
+            "tirutz": 0.7911,
+            "avodah": 0.0338
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -501,7 +572,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מבהיר ומבסס את פשט לשון המדרש בפירוש המלה עברו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5671-02-s01-01",
@@ -564,7 +636,8 @@
         }
       ],
       "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין"
+      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-338",
@@ -643,7 +716,8 @@
           "one_line_note_he": "המאור ושמש דורש את המדרש על כי הנה המלכים נועדו שיהודה ייחד יחודים לקרב דעתו לדעת יוסף.",
           "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5671-02-s01-02",
@@ -737,7 +811,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-344",
@@ -809,7 +884,8 @@
           191,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-340",
@@ -870,7 +946,8 @@
         ]
       ],
       "angle_id": "ang-b7b51e09",
-      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים"
+      "angle_label_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-342",
@@ -926,7 +1003,8 @@
           "char_end": 1131,
           "exact_text": "הזוהר חדש הוא דאם לא הי' מכירת יוסף הי' די במה שיוסף לבד יסבול עבדות ועינוי עבור כל ישראל וכמו משיח צדקינו שהוא מחולל מפשעינו"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-343",
@@ -975,7 +1053,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5671-02-s01-02",
@@ -1028,7 +1107,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.36",
       "angle_id": "ang-8a473e56",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-346",
@@ -1077,7 +1157,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

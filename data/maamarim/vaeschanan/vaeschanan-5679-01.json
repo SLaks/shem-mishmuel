@@ -151,6 +151,39 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "קְרִיאָה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "הבאת המדרש והקושיא כיצד מוכח שביצור הוא לשון תפילה",
+          "boundary_hash": "a482203b6d78",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.052,
+            "kushya": 0.8713,
+            "mashal": 0.0241,
+            "yesod": 0.0248,
+            "tirutz": 0.0176,
+            "avodah": 0.0102
+          }
+        }
       ]
     },
     {
@@ -267,7 +300,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "הבדל בין ייאוש קין לקיבוץ כוחות הנפש בצרה",
+          "boundary_hash": "7b179ab8c8de",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              94
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.1404,
+            "mashal": 0.0701,
+            "yesod": 0.4881,
+            "tirutz": 0.2937,
+            "avodah": 0.0064
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור ביצור כחיבור כוחות האדם השקול לתפילת ציבור",
+          "boundary_hash": "3e73b934dacb",
+          "phrase_span": {
+            "word_range": [
+              94,
+              111
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              94,
+              160
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0325,
+            "mashal": 0.0338,
+            "yesod": 0.0974,
+            "tirutz": 0.7159,
+            "avodah": 0.1167
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -330,7 +429,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.1"
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-01-03",
@@ -386,7 +486,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/II_Samuel_22.7"
+      "source_version_url": "https://www.sefaria.org/II_Samuel_22.7",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5679-01-s03-01",
@@ -450,7 +551,8 @@
           "one_line_note_he": "רב סעדיה גאון מבאר שנפילת פני קין היתה מתוך חרטה וייסורי לב בשונה מהבנת היאוש",
           "excerpt_he": "ויחר לקין, בלבבו פנימה. ויפלו פניו, בחיצוניות גופו, וזה נאמר לשבחו ולא לגנותו, כי מי שלא מילא חובתו ובאו עליו תוצאות מדאיגות ולבו נוקפו על כך והוא מתחרט על מעשיו, הוא יותר משובח ממי שאין הנזיפה מעוררת אותו ולא מעציבתו. וקרוב לפרש \"ויחר לקין\", שנוח היה לו לו היה חולה או לקוי ביסורים, ולא נדחה קרבנו. ולו הוסיף ואמר ויחר"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5679-01-04",
@@ -551,7 +653,8 @@
           31,
           110
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5679-01-s03-087",
@@ -600,7 +703,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -193,6 +193,70 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "טְהוֹרִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הבחנה בין קרבנות ההווה לתיקון האדם וקרבנות העתיד לתיקון החי",
+          "boundary_hash": "49c835e6ff61",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.196,
+            "kushya": 0.6122,
+            "mashal": 0.0538,
+            "yesod": 0.0584,
+            "tirutz": 0.055,
+            "avodah": 0.0244
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "עסק התינוקות הטהורים בתורת עולה כדוגמת עבודת העתיד",
+          "boundary_hash": "ff3938bbb2ad",
+          "phrase_span": {
+            "word_range": [
+              58,
+              65
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              58,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.6113,
+            "mashal": 0.1044,
+            "yesod": 0.2136,
+            "tirutz": 0.0538,
+            "avodah": 0.014
+          }
+        }
       ]
     },
     {
@@ -351,7 +415,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "הכרעת האדמו״ר מסוכטשוב בין שיטות קוצק וגור בטהרת המחשבה בקדשים",
+          "boundary_hash": "8d8c52dc358d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0201,
+            "mashal": 0.0448,
+            "yesod": 0.3236,
+            "tirutz": 0.6033,
+            "avodah": 0.0071
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "התאמת תורת כהנים לתינוקות הטהורים ולימוד ההלכות הפסוקות בילדות",
+          "boundary_hash": "f44110f596df",
+          "phrase_span": {
+            "word_range": [
+              55,
+              73
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              55,
+              129
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0937,
+            "mashal": 0.019,
+            "yesod": 0.0527,
+            "tirutz": 0.7198,
+            "avodah": 0.1124
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -412,7 +542,8 @@
         ]
       ],
       "angle_id": "ang-d2759d41",
-      "angle_label_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא"
+      "angle_label_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-08-ext02",
@@ -461,7 +592,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

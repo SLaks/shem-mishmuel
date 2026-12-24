@@ -247,6 +247,77 @@
           "phrase_he": "וכי עקר אינש כרעא דימינא עקר ברישא",
           "gloss_he": "כשאדם מתחיל לצעוד ולהיכנס לביתו הוא עוקר תחילה את רגלו הימנית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "מזוזה בימין ונ\"ח בשמאל, נראה בטעמו של דבר עפ\"י מאמרם ז\"ל שמאל דוחה ימין",
+          "boundary_hash": "db07e0254a67",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "role_marginals": {
+            "opening": 0.2764,
+            "kushya": 0.6115,
+            "mashal": 0.0252,
+            "yesod": 0.0369,
+            "tirutz": 0.0346,
+            "avodah": 0.0154
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין הלא בעה\"ב עומד בפנים א\"כ למה צותה התורה דרך ביאתך ולא דרך",
+          "boundary_hash": "c78bcdd8ea91",
+          "phrase_span": {
+            "word_range": [
+              62,
+              77
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              133
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "role_marginals": {
+            "opening": 0.0002,
+            "kushya": 0.9658,
+            "mashal": 0.008,
+            "yesod": 0.0205,
+            "tirutz": 0.0042,
+            "avodah": 0.0013
+          },
+          "hinge_span": {
+            "word_range": [
+              62,
+              64
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
       ]
     },
     {
@@ -351,7 +422,80 @@
           }
         ]
       },
-      "step_he": "נר חנוכה בשמאל השכינה לדחות החיצונים וכימין ביחס לבעל הבית"
+      "step_he": "נר חנוכה בשמאל השכינה לדחות החיצונים וכימין ביחס לבעל הבית",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "אבל נ\"ח שהכוונה להאיר את רה\"ר לדחות את כחות החיצונים שברה\"ר ולזה נצרך שמאל",
+          "boundary_hash": "a503553ac8a2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0301,
+            "mashal": 0.0697,
+            "yesod": 0.2466,
+            "tirutz": 0.6466,
+            "avodah": 0.0057
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "והנה ידוע שכמו בכלל כן בכל אדם בפרט כי האדם עולם קטן ויש בו",
+          "boundary_hash": "7890e8cea2ac",
+          "phrase_span": {
+            "word_range": [
+              61,
+              79
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              92
+            ],
+            "checksum_3cons": "לשמ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0278,
+            "mashal": 0.0236,
+            "yesod": 0.192,
+            "tirutz": 0.5613,
+            "avodah": 0.1924
+          },
+          "hinge_span": {
+            "word_range": [
+              61,
+              63
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -405,7 +549,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_22a.4",
       "angle_id": "ang-a96a7174",
-      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת"
+      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-05-s02-02",
@@ -458,7 +603,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
       "angle_id": "ang-dfc84f61",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5683-05-s02-01",
@@ -510,7 +656,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.5",
       "angle_id": "ang-b303d030",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-05-s02-04",
@@ -568,7 +715,8 @@
           186,
           271
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5683-05-s02-085",
@@ -617,7 +765,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-05-s03-01",
@@ -676,7 +825,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -281,6 +281,132 @@
           "phrase_he": "מיגו דאתקצי למצותה",
           "gloss_he": "מתוך שהוקצה החפץ לצורך קיום המצוה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "ציטוט הסוגיא באיסור הנאה מנר חנוכה ודמיון רב יוסף מכיסוי הדם",
+          "boundary_hash": "00a6841167bd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אמר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "אמר"
+          },
+          "role_marginals": {
+            "opening": 0.4516,
+            "kushya": 0.4042,
+            "mashal": 0.0353,
+            "yesod": 0.0477,
+            "tirutz": 0.0397,
+            "avodah": 0.0215
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קושיית תוספות הראשונה בסתירה בין טעם ביזוי מצוה לטעם הקצאה למצוה",
+          "boundary_hash": "0b9accbecaff",
+          "phrase_span": {
+            "word_range": [
+              69,
+              87
+            ],
+            "checksum_3cons": "ובת"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              87
+            ],
+            "checksum_3cons": "ובת"
+          },
+          "role_marginals": {
+            "opening": 0.1108,
+            "kushya": 0.6862,
+            "mashal": 0.0462,
+            "yesod": 0.0952,
+            "tirutz": 0.0494,
+            "avodah": 0.0122
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "קושיות תוספות בחילוק תנאי בנויי סוכה מול איסור היקש עצי סוכה",
+          "boundary_hash": "eeed8e65856a",
+          "phrase_span": {
+            "word_range": [
+              87,
+              103
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              87,
+              143
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0872,
+            "kushya": 0.6376,
+            "mashal": 0.06,
+            "yesod": 0.1268,
+            "tirutz": 0.0741,
+            "avodah": 0.0143
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "תמיהת תוספות מדוע נקבע כיסוי הדם כאב לכולם ולא עצי סוכה",
+          "boundary_hash": "9c1771e2bb10",
+          "phrase_span": {
+            "word_range": [
+              143,
+              151
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              143,
+              160
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0943,
+            "kushya": 0.6406,
+            "mashal": 0.0527,
+            "yesod": 0.1173,
+            "tirutz": 0.0811,
+            "avodah": 0.014
+          }
+        }
       ]
     },
     {
@@ -364,7 +490,40 @@
           }
         ]
       },
-      "step_he": "קושית השוואת ספירת מעות לכיסוי דם ברגל שאין דימוי בין הבזיונות"
+      "step_he": "קושית השוואת ספירת מעות לכיסוי דם ברגל שאין דימוי בין הבזיונות",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "קושית השוואת ספירת מעות לכיסוי דם ברגל שאין דימוי בין הבזיונות",
+          "boundary_hash": "af14614e1dfa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.887,
+            "mashal": 0.0306,
+            "yesod": 0.0555,
+            "tirutz": 0.018,
+            "avodah": 0.0048
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -557,6 +716,167 @@
           "phrase_he": "איסורא מיהא איכא",
           "gloss_he": "איסור מדרבנן מכל מקום קיים בדבר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "הנאה מחפץ קדושה אסורה תמיד אף במקום שאין חיוב מעילה ממונית",
+          "boundary_hash": "7fca1b69bc09",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.3066,
+            "mashal": 0.1172,
+            "yesod": 0.5001,
+            "tirutz": 0.0588,
+            "avodah": 0.0098
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "הנאה מחפץ מצוה מורה שהוא פחות מקדושה ובערך זה נחשב בזיון",
+          "boundary_hash": "3a2be1ca4d38",
+          "phrase_span": {
+            "word_range": [
+              30,
+              41
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              30,
+              69
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0127,
+            "kushya": 0.3055,
+            "mashal": 0.0961,
+            "yesod": 0.4489,
+            "tirutz": 0.112,
+            "avodah": 0.0248
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "kushya",
+          "summary_he": "חלות שם שמים בתשמישי מצוה משווה כבודם לקדושה כסוד כנסת ישראל",
+          "boundary_hash": "814f13544f19",
+          "phrase_span": {
+            "word_range": [
+              69,
+              82
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              150
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.6555,
+            "mashal": 0.0552,
+            "yesod": 0.2214,
+            "tirutz": 0.0478,
+            "avodah": 0.0158
+          }
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "שימוש האדם בחפץ אינו בזיון אלא מחמת חלות שם שמים עליו",
+          "boundary_hash": "e8d60bad51fd",
+          "phrase_span": {
+            "word_range": [
+              150,
+              168
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              150,
+              222
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.3095,
+            "mashal": 0.119,
+            "yesod": 0.4725,
+            "tirutz": 0.0726,
+            "avodah": 0.0193
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "yesod",
+          "summary_he": "כיסוי הדם מלמד עצם שייכות ביזוי במצות ומסברא נקבע יחסן לקדושה",
+          "boundary_hash": "f92273a5f02a",
+          "phrase_span": {
+            "word_range": [
+              222,
+              237
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              222,
+              284
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.2496,
+            "mashal": 0.1088,
+            "yesod": 0.5062,
+            "tirutz": 0.0964,
+            "avodah": 0.0351
+          },
+          "resolves_step_id": "p4-m3"
+        }
       ]
     },
     {
@@ -708,6 +1028,167 @@
           "phrase_he": "כל תלתא טעמא צריכא",
           "gloss_he": "כל שלושת הטעמים נצרכים ואינם מיותרים זה לזה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "שילוב הטעמים שההקצאה מחילה שם שמים וממילא נוצר איסור ביזוי מצוה",
+          "boundary_hash": "d1ef06ebdda9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0567,
+            "mashal": 0.1106,
+            "yesod": 0.3427,
+            "tirutz": 0.4212,
+            "avodah": 0.0652
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "הקצאה לבדה היתה אוסרת רק משום דין מוקצה בשבת ויום טוב",
+          "boundary_hash": "6f7d8070e419",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              78
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0126,
+            "kushya": 0.0698,
+            "mashal": 0.0758,
+            "yesod": 0.2636,
+            "tirutz": 0.5331,
+            "avodah": 0.0451
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "kushya",
+          "summary_he": "לימוד מעצי סוכה מחיל שם שמים ואינו אוסר בהנאה כחגיגה",
+          "boundary_hash": "f11201f64277",
+          "phrase_span": {
+            "word_range": [
+              78,
+              89
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "extent_span": {
+            "word_range": [
+              78,
+              127
+            ],
+            "checksum_3cons": "אלא"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.7676,
+            "mashal": 0.0175,
+            "yesod": 0.0541,
+            "tirutz": 0.1497,
+            "avodah": 0.0107
+          }
+        },
+        {
+          "step_id": "p5-m4",
+          "seg_index": 5,
+          "move_index": 4,
+          "sub_label_he": "ה.4",
+          "stage": "yesod",
+          "summary_he": "חיבור ההיקש ואיסור הביזוי מולידים איסור הנאה בהפחתת כבוד המצוה",
+          "boundary_hash": "6dc7066d6f14",
+          "phrase_span": {
+            "word_range": [
+              127,
+              145
+            ],
+            "checksum_3cons": "דרכ"
+          },
+          "extent_span": {
+            "word_range": [
+              127,
+              172
+            ],
+            "checksum_3cons": "דרכ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0526,
+            "mashal": 0.1087,
+            "yesod": 0.3891,
+            "tirutz": 0.4289,
+            "avodah": 0.0184
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p5-m5",
+          "seg_index": 5,
+          "move_index": 5,
+          "sub_label_he": "ה.5",
+          "stage": "tirutz",
+          "summary_he": "יישוב שאלת התנאי בעצי סוכה ומדוע מקור הביזוי הוא מכיסוי הדם",
+          "boundary_hash": "6909b1443264",
+          "phrase_span": {
+            "word_range": [
+              172,
+              180
+            ],
+            "checksum_3cons": "ומי"
+          },
+          "extent_span": {
+            "word_range": [
+              172,
+              234
+            ],
+            "checksum_3cons": "ומי"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0352,
+            "mashal": 0.0542,
+            "yesod": 0.1819,
+            "tirutz": 0.693,
+            "avodah": 0.033
+          },
+          "resolves_step_id": "p2-m3"
+        }
       ]
     },
     {
@@ -770,7 +1251,41 @@
           }
         ]
       },
-      "step_he": "יישוב קושיית הרן בהיתר הדלקת נר מנר מול איסור תשמיש מצוה"
+      "step_he": "יישוב קושיית הרן בהיתר הדלקת נר מנר מול איסור תשמיש מצוה",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "יישוב קושיית הרן בהיתר הדלקת נר מנר מול איסור תשמיש מצוה",
+          "boundary_hash": "ded05c468884",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              108
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.1963,
+            "mashal": 0.0538,
+            "yesod": 0.1466,
+            "tirutz": 0.5207,
+            "avodah": 0.0781
+          },
+          "resolves_step_id": "p4-m3"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -961,6 +1476,167 @@
           "phrase_he": "דלתוכו עשוי",
           "gloss_he": "שההיכל נועד להשתמש בתוכו ולא בצילו החיצוני"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "kushya",
+          "summary_he": "קושיית משנת תמיד בהליכת הכהן לאור המערכה הקדושה שעל המזבח",
+          "boundary_hash": "062b047db5e1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "איב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "איב"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.3371,
+            "mashal": 0.1124,
+            "yesod": 0.2984,
+            "tirutz": 0.1802,
+            "avodah": 0.0666
+          }
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "yesod",
+          "summary_he": "תירוץ ראשון שהליכת הכהן לקידוש ידיו היא צורך עבודת המזבח",
+          "boundary_hash": "582435c75b4a",
+          "phrase_span": {
+            "word_range": [
+              28,
+              46
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              59
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "role_marginals": {
+            "opening": 0.0059,
+            "kushya": 0.0915,
+            "mashal": 0.1614,
+            "yesod": 0.4474,
+            "tirutz": 0.2362,
+            "avodah": 0.0575
+          },
+          "resolves_step_id": "p5-m3"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "yesod",
+          "summary_he": "תירוץ שני שאש המערכה מיועדת לשריפה ואין איסור בהנאת אורה הנלוית",
+          "boundary_hash": "a419d7516c86",
+          "phrase_span": {
+            "word_range": [
+              59,
+              75
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              59,
+              89
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0627,
+            "mashal": 0.1189,
+            "yesod": 0.4153,
+            "tirutz": 0.3131,
+            "avodah": 0.0859
+          },
+          "resolves_step_id": "p5-m3"
+        },
+        {
+          "step_id": "p7-m4",
+          "seg_index": 7,
+          "move_index": 4,
+          "sub_label_he": "ז.4",
+          "stage": "tirutz",
+          "summary_he": "הבחנה בין חלק השריפה המקודש שבאש לבין חלק ההארה שאינו נאסר",
+          "boundary_hash": "27e88414dbd0",
+          "phrase_span": {
+            "word_range": [
+              89,
+              102
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              89,
+              151
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0643,
+            "mashal": 0.0716,
+            "yesod": 0.1609,
+            "tirutz": 0.4552,
+            "avodah": 0.2446
+          },
+          "resolves_step_id": "p4-m3"
+        },
+        {
+          "step_id": "p7-m5",
+          "seg_index": 7,
+          "move_index": 5,
+          "sub_label_he": "ז.5",
+          "stage": "tirutz",
+          "summary_he": "ראיה מהיתר הרחת אתרוג שמצוה וקדושה נאסרות רק במה שיועד להן",
+          "boundary_hash": "58f64688c1c8",
+          "phrase_span": {
+            "word_range": [
+              151,
+              162
+            ],
+            "checksum_3cons": "וכי"
+          },
+          "extent_span": {
+            "word_range": [
+              151,
+              217
+            ],
+            "checksum_3cons": "וכי"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0476,
+            "mashal": 0.0458,
+            "yesod": 0.1078,
+            "tirutz": 0.5696,
+            "avodah": 0.2256
+          },
+          "resolves_step_id": "p5-m3"
+        }
       ]
     },
     {
@@ -1095,6 +1771,104 @@
           "phrase_he": "באימורין",
           "gloss_he": "בחלבים ובאברים של הקרבן המוקטרים על המזבח"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "tirutz",
+          "summary_he": "תמיהה מדוע הנאת קדשים קלים אסורה מדרבנן ולא מדין ביזוי דאורייתא",
+          "boundary_hash": "efabd32ad7c0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.1332,
+            "mashal": 0.0307,
+            "yesod": 0.0711,
+            "tirutz": 0.59,
+            "avodah": 0.1737
+          },
+          "resolves_step_id": "p5-m3"
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "tirutz",
+          "summary_he": "חילוק בין בזיון ממש דאורייתא להפחתה מקדושה שהוא דין ביזוי דרבנן",
+          "boundary_hash": "c93bedd41b7e",
+          "phrase_span": {
+            "word_range": [
+              43,
+              58
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              43,
+              98
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0361,
+            "mashal": 0.0362,
+            "yesod": 0.0873,
+            "tirutz": 0.6608,
+            "avodah": 0.1779
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "tirutz",
+          "summary_he": "שלילת לימוד סרך מעילה מקדשים קלים וחזרת מקור הביזוי לכיסוי הדם",
+          "boundary_hash": "f74c5793ee7e",
+          "phrase_span": {
+            "word_range": [
+              98,
+              109
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              201
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.073,
+            "mashal": 0.0177,
+            "yesod": 0.0414,
+            "tirutz": 0.6766,
+            "avodah": 0.1903
+          },
+          "resolves_step_id": "p5-m3"
+        }
       ]
     },
     {
@@ -1173,7 +1947,40 @@
           }
         ]
       },
-      "step_he": "השכל כתשמיש קדושה והלב כתשמיש מצוה בהקצאת האדם עצמו לעבודת השם"
+      "step_he": "השכל כתשמיש קדושה והלב כתשמיש מצוה בהקצאת האדם עצמו לעבודת השם",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "avodah",
+          "summary_he": "השכל כתשמיש קדושה והלב כתשמיש מצוה בהקצאת האדם עצמו לעבודת השם",
+          "boundary_hash": "c6e1a5bae020",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              123
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0367,
+            "mashal": 0.0317,
+            "yesod": 0.0539,
+            "tirutz": 0.2871,
+            "avodah": 0.5865
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1227,7 +2034,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_22a.6"
+      "source_version_url": "https://www.sefaria.org/Shabbat_22a.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-05",
@@ -1296,7 +2104,8 @@
         }
       ],
       "angle_id": "ang-20152a03",
-      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות"
+      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-03",
@@ -1361,7 +2170,8 @@
           142,
           428
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-06",
@@ -1433,7 +2243,8 @@
         ]
       ],
       "angle_id": "ang-6c201da2",
-      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות"
+      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-14",
@@ -1505,7 +2316,8 @@
           29,
           127
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-11",
@@ -1556,7 +2368,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_16.13",
       "angle_id": "ang-26997eea",
-      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות"
+      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s02-12",
@@ -1612,7 +2425,8 @@
           188,
           219
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s03-02",
@@ -1680,7 +2494,8 @@
         }
       ],
       "angle_id": "ang-20152a03",
-      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות"
+      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-04-s03-011",
@@ -1747,7 +2562,8 @@
           250,
           428
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s03-03",
@@ -1805,7 +2621,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Milchemet_Hashem_on_Shabbat_9a.1"
+      "source_version_url": "https://www.sefaria.org/Milchemet_Hashem_on_Shabbat_9a.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-04-s04-013",
@@ -1854,7 +2671,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s04-02",
@@ -1916,7 +2734,8 @@
           166,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s04-04",
@@ -1982,7 +2801,8 @@
         }
       ],
       "angle_id": "ang-950502f2",
-      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל"
+      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-04-s04-014",
@@ -2042,7 +2862,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2"
+      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s05-01",
@@ -2113,7 +2934,8 @@
         ]
       ],
       "angle_id": "ang-1977bd53",
-      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים"
+      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s05-06",
@@ -2172,7 +2994,8 @@
         ]
       ],
       "angle_id": "ang-d55cef6e",
-      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים"
+      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s06-01",
@@ -2232,7 +3055,8 @@
           376,
           387
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s06-03",
@@ -2288,7 +3112,8 @@
           67,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-04-s07-029",
@@ -2342,7 +3167,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_6.1.6",
       "angle_id": "ang-f76a7e68",
-      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג"
+      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s07-03",
@@ -2396,7 +3222,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_26a.3",
       "angle_id": "ang-ed92d730",
-      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג"
+      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s07-04",
@@ -2445,7 +3272,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5674-04-s07-04"
+      "unresolved_source_id": "unres-cit-chanukah-5674-04-s07-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s07-05",
@@ -2503,7 +3331,8 @@
         ]
       ],
       "angle_id": "ang-4e2aa083",
-      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג"
+      "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s08-03",
@@ -2575,7 +3404,8 @@
         ]
       ],
       "angle_id": "ang-20152a03",
-      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות"
+      "angle_label_he": "דברי הגמרא באיסור תשמיש בנר חנוכה וארבע קושיות תוספות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-04-s08-017",
@@ -2656,7 +3486,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_22a.4.3",
       "angle_id": "ang-d55cef6e",
-      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים"
+      "angle_label_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s08-06",
@@ -2722,7 +3553,8 @@
           535,
           562
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s09-01",
@@ -2779,7 +3611,8 @@
           325,
           361
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s09-02",
@@ -2830,7 +3663,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_3.6",
       "angle_id": "ang-aa846218",
-      "angle_label_he": "השכל כתשמיש קדושה והלב כתשמיש מצוה בהקצאת האדם עצמו לעבודת"
+      "angle_label_he": "השכל כתשמיש קדושה והלב כתשמיש מצוה בהקצאת האדם עצמו לעבודת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-04-s09-03",
@@ -2883,7 +3717,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.5",
       "angle_id": "ang-20124867",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-04-s09-01",
@@ -2942,7 +3777,8 @@
           99,
           133
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

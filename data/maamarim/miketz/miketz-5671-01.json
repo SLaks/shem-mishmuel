@@ -122,7 +122,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+          "boundary_hash": "ded05a691d44",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1163,
+            "kushya": 0.8237,
+            "mashal": 0.0167,
+            "yesod": 0.0185,
+            "tirutz": 0.0176,
+            "avodah": 0.0072
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -566,7 +599,111 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "שבת כעבודת המוח והנשמה בעונג פנימי ושקט בלא התלהבות חיצונית",
+          "boundary_hash": "af6e2c80df5d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              115
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.6732,
+            "mashal": 0.0617,
+            "yesod": 0.2014,
+            "tirutz": 0.0574,
+            "avodah": 0.0039
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "יום טוב כעבודת הלב בשמחה ובהתלהבות ושתי מעלות הצדיקים",
+          "boundary_hash": "686a61a8457e",
+          "phrase_span": {
+            "word_range": [
+              115,
+              126
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              115,
+              266
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0652,
+            "mashal": 0.1309,
+            "yesod": 0.534,
+            "tirutz": 0.2543,
+            "avodah": 0.0124
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "מחלוקת יוסף והשבטים בהנהגת העולם ועצת השבטים שתיבנה לימות המשיח",
+          "boundary_hash": "56bdd8275b83",
+          "phrase_span": {
+            "word_range": [
+              266,
+              284
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              266,
+              443
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.009,
+            "mashal": 0.0192,
+            "yesod": 0.6353,
+            "tirutz": 0.3239,
+            "avodah": 0.0123
+          },
+          "hinge_span": {
+            "word_range": [
+              266,
+              268
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -709,7 +846,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+          "boundary_hash": "041430f3b8c8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              134
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0226,
+            "mashal": 0.023,
+            "yesod": 0.0298,
+            "tirutz": 0.7191,
+            "avodah": 0.2028
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -765,7 +936,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
       "angle_id": "ang-4c393989",
-      "angle_label_he": "מקץ ושבת חנוכה"
+      "angle_label_he": "מקץ ושבת חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-01-04",
@@ -833,7 +1005,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5671-01-s02-01",
@@ -894,7 +1067,8 @@
         }
       ],
       "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-ps19",
@@ -948,7 +1122,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_19.4",
       "angle_id": "ang-90f83775",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5671-01-s03-01",
@@ -1007,7 +1182,8 @@
         ]
       ],
       "angle_id": "ang-e0082672",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-09",
@@ -1068,7 +1244,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pirkei_Avot_4.17",
       "angle_id": "ang-55db89c1",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-isa65",
@@ -1126,7 +1303,8 @@
           17,
           40
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-song8",
@@ -1185,7 +1363,8 @@
         ]
       ],
       "angle_id": "ang-cc50be85",
-      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+      "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-chag5",
@@ -1244,7 +1423,8 @@
         ]
       ],
       "angle_id": "ang-0ad95275",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-yd",
@@ -1310,7 +1490,8 @@
           99,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-job25a",
@@ -1378,7 +1559,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_25.2",
       "angle_id": "ang-863778f8",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-ym",
@@ -1437,7 +1619,8 @@
           65,
           174
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-tz",
@@ -1488,7 +1671,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_108.7"
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_108.7",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5671-01-s03-048",
@@ -1554,7 +1738,8 @@
           436,
           508
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5671-01-s03-01",
@@ -1621,7 +1806,8 @@
         ]
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-prov21",
@@ -1673,7 +1859,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_21.2",
       "angle_id": "ang-be93071f",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-01-12",
@@ -1731,7 +1918,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
       "angle_id": "ang-0ceeb169",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-rashi",
@@ -1792,7 +1980,8 @@
         ]
       ],
       "angle_id": "ang-a8c23ab8",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-1chr4",
@@ -1852,7 +2041,8 @@
         ]
       ],
       "angle_id": "ang-ad8a49df",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5671-01-s04-049",
@@ -1955,7 +2145,8 @@
         }
       ],
       "angle_id": "ang-2edd0034",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-02",
@@ -2035,7 +2226,8 @@
         ]
       ],
       "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-01-s04-gen40",
@@ -2098,7 +2290,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_40.14",
       "angle_id": "ang-40863fc8",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5671-01-s04-01",
@@ -2157,7 +2350,8 @@
         ]
       ],
       "angle_id": "ang-e82e16e3",
-      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5671-01-s04-ps50",
@@ -2215,7 +2409,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_50.3",
       "angle_id": "ang-2651dd2a",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

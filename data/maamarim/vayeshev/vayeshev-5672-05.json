@@ -324,6 +324,165 @@
           "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בראשי התיבות יש לומר",
           "detection_source": "sefaria_berel"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "מדרש הסומך את וירד יהודה לפרשת ויוסף הורד מצרימה",
+          "boundary_hash": "e33471b2313a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              20
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.6482,
+            "kushya": 0.1826,
+            "mashal": 0.0356,
+            "yesod": 0.0791,
+            "tirutz": 0.0389,
+            "avodah": 0.0156
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "תמיהה שמכירת יוסף קדמה בזמן להורדת יהודה בידי אחיו",
+          "boundary_hash": "c809b2d65e22",
+          "phrase_span": {
+            "word_range": [
+              20,
+              38
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "extent_span": {
+            "word_range": [
+              20,
+              65
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "role_marginals": {
+            "opening": 0.0288,
+            "kushya": 0.8055,
+            "mashal": 0.0348,
+            "yesod": 0.1085,
+            "tirutz": 0.0174,
+            "avodah": 0.005
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "יסוד האבני נזר שעיקר העונש הוא על העבירה הראשונה הגוררת",
+          "boundary_hash": "e00910af7311",
+          "phrase_span": {
+            "word_range": [
+              65,
+              83
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              108
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0132,
+            "kushya": 0.3522,
+            "mashal": 0.1438,
+            "yesod": 0.4174,
+            "tirutz": 0.0621,
+            "avodah": 0.0111
+          }
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "רמז השל\"ה שראשי תיבות קש הם קנאה ושנאה של עשו",
+          "boundary_hash": "4c9915973fe0",
+          "phrase_span": {
+            "word_range": [
+              108,
+              126
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              108,
+              128
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0107,
+            "kushya": 0.0712,
+            "mashal": 0.1333,
+            "yesod": 0.5896,
+            "tirutz": 0.1719,
+            "avodah": 0.0234
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "yesod",
+          "summary_he": "עונש השבטים היה בעיקר על הקנאה שקדמה לשנאה ולמכירה",
+          "boundary_hash": "84b0063052de",
+          "phrase_span": {
+            "word_range": [
+              128,
+              141
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              128,
+              175
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0093,
+            "kushya": 0.0487,
+            "mashal": 0.0883,
+            "yesod": 0.494,
+            "tirutz": 0.3239,
+            "avodah": 0.0357
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -438,6 +597,40 @@
           "char_end": 121,
           "phrase_he": "למקולין",
           "gloss_he": "לבית המטבחיים, מקום שחיטת הבהמות"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה",
+          "boundary_hash": "1c63ba662b99",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              86
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.1527,
+            "mashal": 0.0423,
+            "yesod": 0.175,
+            "tirutz": 0.5198,
+            "avodah": 0.109
+          },
+          "resolves_step_id": "p1-m3"
         }
       ]
     },
@@ -645,6 +838,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וַיֵּרֶד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת יוסף",
+          "boundary_hash": "7170a41bcc74",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              140
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0183,
+            "mashal": 0.0169,
+            "yesod": 0.0249,
+            "tirutz": 0.8476,
+            "avodah": 0.0902
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     }
   ],
@@ -726,7 +953,8 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-01",
@@ -836,7 +1064,8 @@
         }
       ],
       "angle_id": "ang-b324c77e",
-      "angle_label_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה"
+      "angle_label_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-04",
@@ -919,7 +1148,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב בביאור הצורך ההכרחי בשני הטעמים שהביא רש\"י"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-05",
@@ -977,7 +1207,8 @@
         ]
       ],
       "angle_id": "ang-9db5fe6b",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-06",
@@ -1043,7 +1274,8 @@
         }
       ],
       "angle_id": "ang-c9713c7e",
-      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק"
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-05-s01-295",
@@ -1109,7 +1341,8 @@
           126,
           161
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-08",
@@ -1167,7 +1400,8 @@
           69,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-01",
@@ -1216,7 +1450,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5672-01-s13-01"
+      "unresolved_source_id": "unres-cit-vayeshev-5672-01-s13-01",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-02",
@@ -1272,7 +1507,8 @@
           65,
           187
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-04",
@@ -1326,7 +1562,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_55a.17",
       "angle_id": "ang-11e1a5a0",
-      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
+      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-05-s02-296",
@@ -1377,7 +1614,8 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%92%D7%91%D7%95%D7%A8%D7%95%D7%AA_%D7%94%27"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%92%D7%91%D7%95%D7%A8%D7%95%D7%AA_%D7%94%27",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-06",
@@ -1426,7 +1664,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.11"
+      "source_version_url": "https://www.sefaria.org/Genesis_37.11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-07",
@@ -1481,7 +1720,8 @@
           65,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5672-05-s03-01",
@@ -1547,7 +1787,8 @@
           22,
           37
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-01",
@@ -1640,7 +1881,8 @@
         }
       ],
       "angle_id": "ang-196bbfb0",
-      "angle_label_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת"
+      "angle_label_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-02",
@@ -1696,7 +1938,8 @@
           125,
           135
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-03",
@@ -1752,7 +1995,8 @@
           65,
           131
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-04",
@@ -1809,7 +2053,8 @@
         ]
       ],
       "angle_id": "ang-628d5433",
-      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-08",
@@ -1901,7 +2146,8 @@
         ]
       ],
       "angle_id": "ang-8a7517f9",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-07",
@@ -1970,7 +2216,8 @@
           0,
           30
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

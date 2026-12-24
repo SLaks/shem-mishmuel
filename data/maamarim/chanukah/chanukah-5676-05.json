@@ -321,6 +321,173 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "זָרוּעַ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "מחלוקת הראשונים בתענית האם ישרים עדיפים מצדיקים או להפך",
+          "boundary_hash": "bfef916eab7c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "בשס"
+          },
+          "role_marginals": {
+            "opening": 0.2433,
+            "kushya": 0.3415,
+            "mashal": 0.0888,
+            "yesod": 0.1627,
+            "tirutz": 0.1256,
+            "avodah": 0.0381
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הגדרת מידת הצדיק כיוסף שומר הברית והישר כיעקב בישרות השכל",
+          "boundary_hash": "3dc12b4a8110",
+          "phrase_span": {
+            "word_range": [
+              33,
+              40
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              33,
+              68
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0263,
+            "kushya": 0.2012,
+            "mashal": 0.0372,
+            "yesod": 0.6307,
+            "tirutz": 0.0886,
+            "avodah": 0.016
+          },
+          "hinge_span": {
+            "word_range": [
+              33,
+              35
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "הדבקים במידת יוסף זוכים לאורה והדבקים במידת יעקב זוכים לשמחה",
+          "boundary_hash": "e521df46ffcf",
+          "phrase_span": {
+            "word_range": [
+              68,
+              83
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "extent_span": {
+            "word_range": [
+              68,
+              98
+            ],
+            "checksum_3cons": "ומו"
+          },
+          "role_marginals": {
+            "opening": 0.0127,
+            "kushya": 0.2827,
+            "mashal": 0.1022,
+            "yesod": 0.3455,
+            "tirutz": 0.2257,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "עליונות יעקב בכלל אך ליוסף יתרון כשלהבת השולטת למרחוק כנגד עשו",
+          "boundary_hash": "0c3641d4850c",
+          "phrase_span": {
+            "word_range": [
+              98,
+              111
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              148
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.2825,
+            "mashal": 0.1096,
+            "yesod": 0.3821,
+            "tirutz": 0.1834,
+            "avodah": 0.0381
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "יישוב המחלוקת שכל חכם מדבר מיתרון מעלה פרטית שבכל מידה",
+          "boundary_hash": "a3d52bd2d972",
+          "phrase_span": {
+            "word_range": [
+              148,
+              154
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              148,
+              172
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0662,
+            "mashal": 0.0778,
+            "yesod": 0.508,
+            "tirutz": 0.317,
+            "avodah": 0.0275
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -367,7 +534,41 @@
           }
         ]
       },
-      "step_he": "יישוב הקושיה מדוע לא זכה סוג אחד גם לאורה וגם לשמחה"
+      "step_he": "יישוב הקושיה מדוע לא זכה סוג אחד גם לאורה וגם לשמחה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "יישוב הקושיה מדוע לא זכה סוג אחד גם לאורה וגם לשמחה",
+          "boundary_hash": "18c515aa6b72",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.1504,
+            "mashal": 0.1501,
+            "yesod": 0.1993,
+            "tirutz": 0.4677,
+            "avodah": 0.0309
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -639,6 +840,175 @@
           "phrase_he": "דרגין עלאין",
           "gloss_he": "מדרגות קדושה עליונות בארמית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "קושיה מפסוק האור לישרים בחושך וביאור החושך כשלוש קליפות יוון",
+          "boundary_hash": "740147be5ea1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0312,
+            "mashal": 0.0463,
+            "yesod": 0.255,
+            "tirutz": 0.6433,
+            "avodah": 0.022
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "תמיהה על מאמר הזוהר שבעלי תשובה מתעלים ברגע יותר מצדיקים גמורים",
+          "boundary_hash": "85b59724c3d9",
+          "phrase_span": {
+            "word_range": [
+              48,
+              66
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              92
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.1593,
+            "mashal": 0.0598,
+            "yesod": 0.4022,
+            "tirutz": 0.3244,
+            "avodah": 0.0528
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "ההבדל בין התקרבות בקדושה במעשים טובים לבין עלייה כללית בבריחה מהטומאה",
+          "boundary_hash": "666772fccbd9",
+          "phrase_span": {
+            "word_range": [
+              92,
+              100
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              92,
+              169
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0323,
+            "mashal": 0.0359,
+            "yesod": 0.1526,
+            "tirutz": 0.6807,
+            "avodah": 0.0971
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "מסירות נפש ישראל נגד שלוש הקליפות הקנתה להם מדרגת שלושת האבות",
+          "boundary_hash": "32193402aafa",
+          "phrase_span": {
+            "word_range": [
+              169,
+              180
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              169,
+              207
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0368,
+            "mashal": 0.0335,
+            "yesod": 0.1321,
+            "tirutz": 0.6493,
+            "avodah": 0.147
+          },
+          "resolves_step_id": "p2-m4"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "tirutz",
+          "summary_he": "פתרון הפסוק שבזכות הבריחה מקליפת עשו זכו הישרים גם לאור הצדיק",
+          "boundary_hash": "913e42d6575f",
+          "phrase_span": {
+            "word_range": [
+              207,
+              220
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              207,
+              258
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.014,
+            "mashal": 0.0116,
+            "yesod": 0.1913,
+            "tirutz": 0.6763,
+            "avodah": 0.1053
+          },
+          "hinge_span": {
+            "word_range": [
+              207,
+              209
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -699,7 +1069,8 @@
         ]
       ],
       "angle_id": "ang-47a5fbaf",
-      "angle_label_he": "יישוב מחלוקת הראשונים במעלת צדיקים וישרים על פי מידות יוסף"
+      "angle_label_he": "יישוב מחלוקת הראשונים במעלת צדיקים וישרים על פי מידות יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5676-05-s02-036",
@@ -768,7 +1139,8 @@
           149,
           169
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-03",
@@ -817,7 +1189,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5676-05-s02-03"
+      "unresolved_source_id": "unres-cit-chanukah-5676-05-s02-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-04",
@@ -870,7 +1243,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-05",
@@ -919,7 +1293,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5676-05-s02-05"
+      "unresolved_source_id": "unres-cit-chanukah-5676-05-s02-05",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-06",
@@ -977,7 +1352,8 @@
         }
       ],
       "angle_id": "ang-6d3d0f45",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-08",
@@ -1035,7 +1411,8 @@
           78,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-09",
@@ -1089,7 +1466,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Metzia_11a.4",
       "angle_id": "ang-9850abf9",
-      "angle_label_he": "העמדת קושיית המדרש והזוהר וביסוס מידות החרישה והקצירה"
+      "angle_label_he": "העמדת קושיית המדרש והזוהר וביסוס מידות החרישה והקצירה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s03-01",
@@ -1150,7 +1528,8 @@
           50,
           142
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-01",
@@ -1208,7 +1587,8 @@
         }
       ],
       "angle_id": "ang-e2cdc372",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-02",
@@ -1281,7 +1661,8 @@
         ]
       ],
       "angle_id": "ang-d985e0ce",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-03",
@@ -1341,7 +1722,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
       "angle_id": "ang-185e89b8",
-      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-05-s04-01",
@@ -1402,7 +1784,8 @@
         ]
       ],
       "angle_id": "ang-401fb9c9",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-05-s04-02",
@@ -1460,7 +1843,8 @@
           0,
           225
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-06",
@@ -1530,7 +1914,8 @@
         ]
       ],
       "angle_id": "ang-f95dc173",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-09",
@@ -1587,7 +1972,8 @@
           92,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-10",
@@ -1638,7 +2024,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_97.11",
       "angle_id": "ang-6d3d0f45",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

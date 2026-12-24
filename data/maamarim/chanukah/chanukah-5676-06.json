@@ -349,6 +349,163 @@
           "phrase_he": "קטרוגא דערלה",
           "gloss_he": "תביעה וקיטרוג עליון בעוון פגם הברית בארמית"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "דברי אביו שהבלעת תחילת טבת בחנוכה היא מחיצת ראש של עשו",
+          "boundary_hash": "1d31c64516e8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "כקא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              26
+            ],
+            "checksum_3cons": "כקא"
+          },
+          "role_marginals": {
+            "opening": 0.2462,
+            "kushya": 0.2334,
+            "mashal": 0.0822,
+            "yesod": 0.3514,
+            "tirutz": 0.0512,
+            "avodah": 0.0355
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "חטא פגם הברית בבית שני הוא שגרם לקרירות והתרשלות בעבודת השם",
+          "boundary_hash": "596f5af7e4a1",
+          "phrase_span": {
+            "word_range": [
+              26,
+              40
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              26,
+              90
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0107,
+            "kushya": 0.2325,
+            "mashal": 0.0961,
+            "yesod": 0.5941,
+            "tirutz": 0.047,
+            "avodah": 0.0195
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "אובדן חיות הנפש פיזר את ישראל והעביר את כוח האחדות לאומות",
+          "boundary_hash": "1b82366dd4c4",
+          "phrase_span": {
+            "word_range": [
+              90,
+              108
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              90,
+              170
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0376,
+            "mashal": 0.0731,
+            "yesod": 0.7723,
+            "tirutz": 0.0981,
+            "avodah": 0.0167
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "שנאת חינם ופגם האחדות הורידו חומת ישראל ונתנו ליוונים כוח להיקבץ",
+          "boundary_hash": "4bd5d8353d33",
+          "phrase_span": {
+            "word_range": [
+              170,
+              188
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              170,
+              237
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0245,
+            "mashal": 0.0489,
+            "yesod": 0.5478,
+            "tirutz": 0.3587,
+            "avodah": 0.0186
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "ניצחון החשמונאים השיב לישראל אחדות וחיות נפשית המתבטאת בנרות ובהלל",
+          "boundary_hash": "278222ac5594",
+          "phrase_span": {
+            "word_range": [
+              237,
+              247
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              237,
+              272
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0325,
+            "mashal": 0.0382,
+            "yesod": 0.4035,
+            "tirutz": 0.3969,
+            "avodah": 0.1279
+          }
+        }
       ]
     },
     {
@@ -488,6 +645,39 @@
           "phrase_he": "בתר רישא גופא גריר",
           "gloss_he": "אחרי הראש נמשך כל הגוף כלומר הכול נגרר אחר ההתחלה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+          "boundary_hash": "54c01a4e724f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              125
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0151,
+            "mashal": 0.0144,
+            "yesod": 0.0234,
+            "tirutz": 0.8451,
+            "avodah": 0.1002
+          }
+        }
       ]
     }
   ],
@@ -555,7 +745,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-02",
@@ -622,7 +813,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-03",
@@ -680,7 +872,8 @@
         ]
       ],
       "angle_id": "ang-628baeec",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-04",
@@ -731,7 +924,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yereim_301.1",
       "angle_id": "ang-c506f534",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-06",
@@ -790,7 +984,8 @@
         ]
       ],
       "angle_id": "ang-d0b395a5",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-07",
@@ -853,7 +1048,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
       "angle_id": "ang-343af236",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-08",
@@ -911,7 +1107,8 @@
         ]
       ],
       "angle_id": "ang-90aa3825",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-09",
@@ -970,7 +1167,8 @@
         ]
       ],
       "angle_id": "ang-48fbd3d1",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-10",
@@ -1023,7 +1221,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_24.18",
       "angle_id": "ang-4086c78a",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-01",
@@ -1075,7 +1274,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_25.25",
       "angle_id": "ang-e59ae7fe",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-02",
@@ -1133,7 +1333,8 @@
         ]
       ],
       "angle_id": "ang-a3bb1653",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-03",
@@ -1204,7 +1405,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את המדרש בתיקון גירסה ובביאור טעמו וראיותיו ההיסטוריות"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-05",
@@ -1263,7 +1465,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-06",
@@ -1321,7 +1524,8 @@
         ]
       ],
       "angle_id": "ang-ab1e2ddb",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-07",
@@ -1380,7 +1584,8 @@
         ]
       ],
       "angle_id": "ang-42710e7b",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

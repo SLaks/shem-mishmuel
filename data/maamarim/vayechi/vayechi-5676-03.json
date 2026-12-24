@@ -233,7 +233,102 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הבאת פסוק האסיפה ומחלוקת רבי סימון ורבי יהודה במדרש",
+          "boundary_hash": "cf96af45bd40",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "האס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "האס"
+          },
+          "role_marginals": {
+            "opening": 0.7723,
+            "kushya": 0.1249,
+            "mashal": 0.0282,
+            "yesod": 0.0313,
+            "tirutz": 0.028,
+            "avodah": 0.0152
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "opening",
+          "summary_he": "הבחנה לשונית בין אסיפה פנימית מאוחדת לבין קיבוץ חיצוני",
+          "boundary_hash": "11bb0afe8483",
+          "phrase_span": {
+            "word_range": [
+              38,
+              44
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              38,
+              123
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.3579,
+            "kushya": 0.4672,
+            "mashal": 0.0496,
+            "yesod": 0.0794,
+            "tirutz": 0.036,
+            "avodah": 0.0099
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "שיוך לשון אסיפה לטהרת הנפש ורצון מאוחד לכבוד שמים",
+          "boundary_hash": "e1e7cc414ae5",
+          "phrase_span": {
+            "word_range": [
+              123,
+              130
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              123,
+              277
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0264,
+            "kushya": 0.5679,
+            "mashal": 0.1614,
+            "yesod": 0.1814,
+            "tirutz": 0.0505,
+            "avodah": 0.0125
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -366,7 +461,112 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "התאחדות הגופים הנפרדים באמצעות הנשמות העומדות למעלה מן הגוף",
+          "boundary_hash": "0e167e8c290b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0745,
+            "mashal": 0.0295,
+            "yesod": 0.8774,
+            "tirutz": 0.0137,
+            "avodah": 0.0038
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הצורך ברגש נפש עצום כדי לעורר את כח הנשמה",
+          "boundary_hash": "cbf725f71bab",
+          "phrase_span": {
+            "word_range": [
+              45,
+              58
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              73
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0459,
+            "mashal": 0.092,
+            "yesod": 0.711,
+            "tirutz": 0.1311,
+            "avodah": 0.0172
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "פירוש מקוה ישראל וטהרת ההשתוקקות כהשקת מים במקוה",
+          "boundary_hash": "62bbc8603130",
+          "phrase_span": {
+            "word_range": [
+              73,
+              88
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              73,
+              137
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0268,
+            "mashal": 0.053,
+            "yesod": 0.6386,
+            "tirutz": 0.2629,
+            "avodah": 0.0173
+          },
+          "resolves_step_id": "p1-m3"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -515,6 +715,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וַיִּקַּח"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת",
+          "boundary_hash": "9aeb62908f17",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              254
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0331,
+            "mashal": 0.0675,
+            "yesod": 0.2072,
+            "tirutz": 0.6564,
+            "avodah": 0.0345
+          },
+          "resolves_step_id": "p1-m3"
+        }
       ]
     },
     {
@@ -591,7 +825,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "הראה יעקב את בנין בית המקדש שלעתיד ולא ראשון ושני",
+          "boundary_hash": "92abda961407",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ורי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "ורי"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0291,
+            "mashal": 0.0283,
+            "yesod": 0.056,
+            "tirutz": 0.7574,
+            "avodah": 0.128
+          },
+          "resolves_step_id": "p1-m3"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "התהוות מקדש האש היורד משמים מן התאספות רגש נפש ישראל",
+          "boundary_hash": "0bdc029828af",
+          "phrase_span": {
+            "word_range": [
+              28,
+              38
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0305,
+            "mashal": 0.0294,
+            "yesod": 0.0576,
+            "tirutz": 0.5993,
+            "avodah": 0.2813
+          },
+          "resolves_step_id": "p1-m3"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -646,7 +946,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "עצת ההתרגשות העצומה של הנפש מול התגברות חוצפת גוג ומגוג",
+          "boundary_hash": "4c8a5fc19b6e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.0416,
+            "mashal": 0.036,
+            "yesod": 0.0533,
+            "tirutz": 0.2254,
+            "avodah": 0.6385
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -706,7 +1039,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-03-s01-194",
@@ -768,7 +1102,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-04",
@@ -826,7 +1161,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-03-s01-195",
@@ -875,7 +1211,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-06",
@@ -940,7 +1277,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_5.74"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_5.74",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-05",
@@ -1007,7 +1345,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_9.10",
       "angle_id": "ang-87005980",
-      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
+      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-08",
@@ -1065,7 +1404,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_17.13",
       "angle_id": "ang-3d66fb49",
-      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
+      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-03-s02-197",
@@ -1117,7 +1457,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-03",
@@ -1190,7 +1531,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת"
+      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-09",
@@ -1261,7 +1603,8 @@
         }
       ],
       "angle_id": "ang-fb047a35",
-      "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
+      "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-10",
@@ -1319,7 +1662,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_9.23",
       "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-sham-vayechi-5676-03-s03-432",
@@ -1375,7 +1719,8 @@
           5,
           239
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-11",
@@ -1437,7 +1782,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_15.39",
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-12",
@@ -1495,7 +1841,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-13",
@@ -1553,7 +1900,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_10a.11"
+      "source_version_url": "https://www.sefaria.org/Berakhot_10a.11",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

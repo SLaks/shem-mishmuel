@@ -304,7 +304,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "תמיהה על דברי הזוהר שלא נקראו ימי יעקב חיים בגלל צער",
+          "boundary_hash": "24f583881092",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "role_marginals": {
+            "opening": 0.1676,
+            "kushya": 0.7619,
+            "mashal": 0.0155,
+            "yesod": 0.0329,
+            "tirutz": 0.0155,
+            "avodah": 0.0066
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קשר שמירת הברית לשמחה והשלמת תיקון יעקב לפני ירידתו למצרים",
+          "boundary_hash": "d04338f46485",
+          "phrase_span": {
+            "word_range": [
+              105,
+              123
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              105,
+              271
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.6186,
+            "mashal": 0.0974,
+            "yesod": 0.2409,
+            "tirutz": 0.0304,
+            "avodah": 0.0052
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -525,6 +589,47 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "לְפִי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "ביאור צער יעקב כפגם בשלמות צורתו הנבדלת לפי יסוד המהר״ל",
+          "boundary_hash": "fe94b46e3c1c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              272
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0644,
+            "mashal": 0.0313,
+            "yesod": 0.8143,
+            "tirutz": 0.0853,
+            "avodah": 0.004
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -580,7 +685,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "השפעת שמחת יעקב במצרים להכנת ישראל לשמירת חיותם בימי הגלות",
+          "boundary_hash": "0e78c207870d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0221,
+            "mashal": 0.0523,
+            "yesod": 0.3187,
+            "tirutz": 0.5822,
+            "avodah": 0.0237
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -661,7 +800,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "והנה כבר הגדנו הרבה פעמים ששבת הוא תיקון פגם ברית,",
+          "boundary_hash": "944fd300a688",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              96
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.0317,
+            "mashal": 0.0217,
+            "yesod": 0.0402,
+            "tirutz": 0.662,
+            "avodah": 0.2393
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "למה נברא האדם בע\"ש כדי שיכנס למצוה מיד,",
+          "boundary_hash": "d8a4f5b72e3d",
+          "phrase_span": {
+            "word_range": [
+              101,
+              109
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              120
+            ],
+            "checksum_3cons": "ימי"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.4659,
+            "mashal": 0.0186,
+            "yesod": 0.0273,
+            "tirutz": 0.12,
+            "avodah": 0.3656
+          },
+          "hinge_span": {
+            "word_range": [
+              101,
+              102
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -734,7 +945,8 @@
         ]
       ],
       "angle_id": "ang-4c522f58",
-      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים"
+      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-01-06",
@@ -821,7 +1033,8 @@
         }
       ],
       "angle_id": "ang-d74d8285",
-      "angle_label_he": "קושיא על דברי הזוהר בחיי יעקב ותיקון ק״ל שנות פגם הברית"
+      "angle_label_he": "קושיא על דברי הזוהר בחיי יעקב ותיקון ק״ל שנות פגם הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-01-09",
@@ -870,7 +1083,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5676-01-09"
+      "unresolved_source_id": "unres-cit-vayechi-5676-01-09",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s02-02",
@@ -928,7 +1142,8 @@
         ]
       ],
       "angle_id": "ang-0eeb5275",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5676-01-03",
@@ -980,7 +1195,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_3.26",
       "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-01-s03-178",
@@ -1029,7 +1245,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-01-01",
@@ -1096,7 +1313,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5676-01-s03-01",
@@ -1159,7 +1377,8 @@
         }
       ],
       "angle_id": "ang-606fbcc1",
-      "angle_label_he": "ביאור צער יעקב כפגם בשלמות צורתו הנבדלת לפי יסוד המהר״ל"
+      "angle_label_he": "ביאור צער יעקב כפגם בשלמות צורתו הנבדלת לפי יסוד המהר״ל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-01-s03-179",
@@ -1215,7 +1434,8 @@
           63,
           268
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s04-01",
@@ -1273,7 +1493,8 @@
           216,
           286
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s05-01",
@@ -1331,7 +1552,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-01-s05-180",
@@ -1387,7 +1609,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_38a.13"
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_38a.13",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

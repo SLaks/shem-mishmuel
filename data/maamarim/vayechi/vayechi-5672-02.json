@@ -362,7 +362,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם אפרים",
+          "boundary_hash": "f5ec2028cfea",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "ועת"
+          },
+          "role_marginals": {
+            "opening": 0.2939,
+            "kushya": 0.3071,
+            "mashal": 0.0816,
+            "yesod": 0.2527,
+            "tirutz": 0.0396,
+            "avodah": 0.0251
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "וי\"ל עפי\"מ שידוע שעפ\"י רוב טבע המולידים בעת שהולידו הוא בהנולדים,",
+          "boundary_hash": "43f130f42fa1",
+          "phrase_span": {
+            "word_range": [
+              85,
+              96
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              80,
+              315
+            ],
+            "checksum_3cons": "שלא"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.0974,
+            "mashal": 0.0228,
+            "yesod": 0.8531,
+            "tirutz": 0.0165,
+            "avodah": 0.005
+          },
+          "hinge_span": {
+            "word_range": [
+              85,
+              86
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -399,7 +471,41 @@
           "expanded_he": "מכל מקום"
         }
       ],
-      "step_he": "טעם שלא העמידו אברהם ויצחק שבטים בעלי ברית פרטית"
+      "step_he": "טעם שלא העמידו אברהם ויצחק שבטים בעלי ברית פרטית",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "טעם שלא העמידו אברהם ויצחק שבטים בעלי ברית פרטית",
+          "boundary_hash": "9955cb7f62a7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.2356,
+            "mashal": 0.1683,
+            "yesod": 0.3115,
+            "tirutz": 0.1854,
+            "avodah": 0.0957
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -492,7 +598,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "השוואת פרישות יוסף במצרים ליעקב וזכות אפרים ומנשה בברית",
+          "boundary_hash": "524dbb19fd5a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.031,
+            "mashal": 0.051,
+            "yesod": 0.148,
+            "tirutz": 0.7515,
+            "avodah": 0.016
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -541,7 +681,41 @@
           "expanded_he": "חס ושלום"
         }
       ],
-      "step_he": "ביאור גודל המתנה בחלוקת שני שבטים להבטחתם מהיעדר"
+      "step_he": "ביאור גודל המתנה בחלוקת שני שבטים להבטחתם מהיעדר",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "ביאור גודל המתנה בחלוקת שני שבטים להבטחתם מהיעדר",
+          "boundary_hash": "e7d5e22b83f4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.1814,
+            "mashal": 0.1539,
+            "yesod": 0.2171,
+            "tirutz": 0.3937,
+            "avodah": 0.0521
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -667,7 +841,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "תמיהת המפרשים על מולדתך והקשר לעשר טיפות יוסף",
+          "boundary_hash": "eca4eb08e3a9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0773,
+            "mashal": 0.0183,
+            "yesod": 0.0395,
+            "tirutz": 0.8114,
+            "avodah": 0.052
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "טעם שרק אפרים ומנשה זכו לצורה פרטית ולא הטיפות",
+          "boundary_hash": "d237d709ed5a",
+          "phrase_span": {
+            "word_range": [
+              104,
+              113
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              144
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.1844,
+            "mashal": 0.0345,
+            "yesod": 0.049,
+            "tirutz": 0.4871,
+            "avodah": 0.2406
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -734,7 +974,8 @@
         }
       ],
       "angle_id": "ang-17bb8f8f",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-038",
@@ -790,7 +1031,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.5"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-039",
@@ -848,7 +1090,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.5.5"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.5.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-041",
@@ -904,7 +1147,8 @@
           "char_end": 1229,
           "exact_text": "דאתעברת מבנימין בחו\"ל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-02-01",
@@ -958,7 +1202,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.2",
       "angle_id": "ang-ba388e19",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-042",
@@ -1007,7 +1252,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-02-s03-01",
@@ -1063,7 +1309,8 @@
           108,
           144
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-02-08",
@@ -1126,7 +1373,8 @@
         ]
       ],
       "angle_id": "ang-17bb8f8f",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s04-044",
@@ -1182,7 +1430,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.6.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.6.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-02-03",
@@ -1234,7 +1483,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_48.6",
       "angle_id": "ang-350d43b4",
-      "angle_label_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף"
+      "angle_label_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s05-046",
@@ -1290,7 +1540,8 @@
           30,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

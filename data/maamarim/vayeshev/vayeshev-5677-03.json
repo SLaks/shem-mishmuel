@@ -468,6 +468,166 @@
           "phrase_he": "ברית המעור וברית הלשון",
           "gloss_he": "המקבילה הקבלית בין טהרת היסוד לטהרת הדיבור המכוונות זו לזו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דקדוק תיבת ויקחהו ופירוש האבני נזר שלקיחה היא הגבהה ועליה",
+          "boundary_hash": "4a0c3db3aacc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              78
+            ],
+            "checksum_3cons": "ויק"
+          },
+          "role_marginals": {
+            "opening": 0.3178,
+            "kushya": 0.5585,
+            "mashal": 0.0298,
+            "yesod": 0.0569,
+            "tirutz": 0.0244,
+            "avodah": 0.0126
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הקבלת נחשים ועקרבים לאש ומים כמירוק למדת הברית וצלם אלקים",
+          "boundary_hash": "d3e9637db07d",
+          "phrase_span": {
+            "word_range": [
+              78,
+              95
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              78,
+              168
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.0375,
+            "kushya": 0.4323,
+            "mashal": 0.1214,
+            "yesod": 0.3521,
+            "tirutz": 0.0464,
+            "avodah": 0.0103
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "פגם שתיקת יוסף כפגם ברית הלשון שמיעט הארת צלם אלקים",
+          "boundary_hash": "65a4f3ab3a4f",
+          "phrase_span": {
+            "word_range": [
+              168,
+              186
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              168,
+              257
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.012,
+            "kushya": 0.1079,
+            "mashal": 0.1344,
+            "yesod": 0.5701,
+            "tirutz": 0.1555,
+            "avodah": 0.0199
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "צער יעקב וחששו מפגם מדת יוסף שהובע ברמז אשת פוטיפר",
+          "boundary_hash": "7eefa879d5c1",
+          "phrase_span": {
+            "word_range": [
+              257,
+              275
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              257,
+              312
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0082,
+            "kushya": 0.056,
+            "mashal": 0.1069,
+            "yesod": 0.5491,
+            "tirutz": 0.236,
+            "avodah": 0.0439
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "tirutz",
+          "summary_he": "מירוק החטא בפחד מהנחשים והעקרבים והחזרת אור צלם אלקים לפניו",
+          "boundary_hash": "471f01ba2e93",
+          "phrase_span": {
+            "word_range": [
+              312,
+              324
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              312,
+              364
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.0515,
+            "mashal": 0.065,
+            "yesod": 0.2717,
+            "tirutz": 0.4396,
+            "avodah": 0.1681
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -521,6 +681,40 @@
           "char_end": 176,
           "phrase_he": "עילה אותו",
           "gloss_he": "ביטוי מדרשי שמשמעותו רומם והגביה אותו למדרגה נעלית"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "השלכת יוסף לבור כעליה והגבהה שבה נתמרק וחזר צלם אלקים",
+          "boundary_hash": "7dbe5935d573",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0152,
+            "mashal": 0.0139,
+            "yesod": 0.0205,
+            "tirutz": 0.7784,
+            "avodah": 0.1701
+          },
+          "resolves_step_id": "p1-m2"
         }
       ]
     }
@@ -581,7 +775,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.24",
       "angle_id": "ang-fc20546a",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-02",
@@ -643,7 +838,8 @@
         ]
       ],
       "angle_id": "ang-656b8849",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-03",
@@ -704,7 +900,8 @@
         ]
       ],
       "angle_id": "ang-4a067164",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-04",
@@ -756,7 +953,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_2.15",
       "angle_id": "ang-3b7ec59f",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-05",
@@ -837,7 +1035,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר ומנמק את דרשות רבי יהודה ורבי נחמיה בלשון לקיחה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-06",
@@ -895,7 +1094,8 @@
         ]
       ],
       "angle_id": "ang-2f091829",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-08",
@@ -953,7 +1153,8 @@
         ]
       ],
       "angle_id": "ang-3b18a449",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-10",
@@ -1003,7 +1204,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-11",
@@ -1074,7 +1276,8 @@
         ]
       ],
       "angle_id": "ang-10aaed11",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-12",
@@ -1132,7 +1335,8 @@
         ]
       ],
       "angle_id": "ang-46e61218",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-14",
@@ -1190,7 +1394,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-15",
@@ -1248,7 +1453,8 @@
         ]
       ],
       "angle_id": "ang-f6e49fff",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-16",
@@ -1308,7 +1514,8 @@
         ]
       ],
       "angle_id": "ang-eab66882",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-17",
@@ -1361,7 +1568,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.33",
       "angle_id": "ang-768f644d",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-19",
@@ -1418,7 +1626,8 @@
         ]
       ],
       "angle_id": "ang-004b68c6",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5677-03-s01-304",
@@ -1467,7 +1676,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-21",
@@ -1527,7 +1737,8 @@
         ]
       ],
       "angle_id": "ang-6a1c21e7",
-      "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות"
+      "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-22",
@@ -1585,7 +1796,8 @@
           48,
           114
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s22-01",
@@ -1634,7 +1846,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.24"
+      "source_version_url": "https://www.sefaria.org/Genesis_37.24",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s22-02",
@@ -1684,7 +1897,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_2.15"
+      "source_version_url": "https://www.sefaria.org/Genesis_2.15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s22-03",
@@ -1739,7 +1953,8 @@
           67,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

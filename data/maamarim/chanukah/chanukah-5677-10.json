@@ -326,6 +326,134 @@
           "phrase_he": "איצטריך קרא לאשמעינן חשבנא",
           "gloss_he": "האם הוצרך הכתוב לחזור רק כדי להשמיע לנו את סיכום המספר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "פתיחת הקושיות על שם היום זאת חנוכה וזיקתו לקריאה",
+          "boundary_hash": "b501e27504b7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              39
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.3259,
+            "kushya": 0.2588,
+            "mashal": 0.0548,
+            "yesod": 0.2858,
+            "tirutz": 0.0491,
+            "avodah": 0.0256
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הבחנה בין לשון זה על הפרט ללשון זאת על הכלל המקבל",
+          "boundary_hash": "1a01392776a2",
+          "phrase_span": {
+            "word_range": [
+              39,
+              47
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              39,
+              163
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.6319,
+            "mashal": 0.0449,
+            "yesod": 0.2903,
+            "tirutz": 0.0217,
+            "avodah": 0.0086
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "מעלת הנשיאים שבכתר והצורך באמצעי כדי שפשוטי העם יקבלו מהם",
+          "boundary_hash": "dcf1f6e49e5f",
+          "phrase_span": {
+            "word_range": [
+              163,
+              174
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              163,
+              198
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0346,
+            "mashal": 0.0704,
+            "yesod": 0.7785,
+            "tirutz": 0.1057,
+            "avodah": 0.009
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "כללות המעשה השווה כאמצעי המכיל את דעת הנשיאים בלשון נקבה",
+          "boundary_hash": "c05203d8594b",
+          "phrase_span": {
+            "word_range": [
+              198,
+              212
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              198,
+              290
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0139,
+            "mashal": 0.0331,
+            "yesod": 0.5727,
+            "tirutz": 0.3616,
+            "avodah": 0.0182
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -396,7 +524,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "היום השמיני ככוח כולל הממשיך את אורות חנוכה לכל השנה"
+      "step_he": "היום השמיני ככוח כולל הממשיך את אורות חנוכה לכל השנה",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "היום השמיני ככוח כולל הממשיך את אורות חנוכה לכל השנה",
+          "boundary_hash": "49ec26912167",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0134,
+            "mashal": 0.0132,
+            "yesod": 0.0205,
+            "tirutz": 0.8017,
+            "avodah": 0.1497
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -487,7 +649,8 @@
         ]
       ],
       "angle_id": "ang-d1f637b6",
-      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים"
+      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s03-02",
@@ -538,7 +701,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_8.1",
       "angle_id": "ang-e521458e",
-      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים"
+      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s03-04",
@@ -595,7 +759,8 @@
         ]
       ],
       "angle_id": "ang-a1021ed1",
-      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים"
+      "angle_label_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-10-s01-045",
@@ -652,7 +817,8 @@
           72,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-10-s01-046",
@@ -701,7 +867,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s04-01",
@@ -750,7 +917,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_23.36.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_23.36.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s04-02",
@@ -800,7 +968,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_8.9"
+      "source_version_url": "https://www.sefaria.org/Proverbs_8.9",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

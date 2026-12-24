@@ -159,7 +159,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "התמיהה על דברי האחים והגדרת מהות הגלות כפיזור ברוח ובדעה",
+          "boundary_hash": "a62eab52f17e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              94
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.4485,
+            "kushya": 0.4117,
+            "mashal": 0.0356,
+            "yesod": 0.0421,
+            "tirutz": 0.0413,
+            "avodah": 0.0208
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ביאור סברת יוסף בסדר הישיבה לעומת ביטול גמור של עבד",
+          "boundary_hash": "9a145c843849",
+          "phrase_span": {
+            "word_range": [
+              94,
+              112
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              94,
+              233
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0737,
+            "kushya": 0.7165,
+            "mashal": 0.0544,
+            "yesod": 0.0894,
+            "tirutz": 0.0512,
+            "avodah": 0.0148
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -229,6 +293,71 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הִתְוַודְּעוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "התוודעות יוסף לאחיו כפועל דמיוני לעתיד קיבוץ גלויות",
+          "boundary_hash": "3f7581efe52b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0125,
+            "kushya": 0.3619,
+            "mashal": 0.1766,
+            "yesod": 0.3011,
+            "tirutz": 0.1017,
+            "avodah": 0.0462
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "הצורך בלקיחת בנימין לעבד כדי לחבר את כולם יחד",
+          "boundary_hash": "68292cdb93dc",
+          "phrase_span": {
+            "word_range": [
+              28,
+              45
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              116
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.2498,
+            "mashal": 0.1683,
+            "yesod": 0.3818,
+            "tirutz": 0.1438,
+            "avodah": 0.0525
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -268,7 +397,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים",
+          "boundary_hash": "9fe99d6ff22d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0275,
+            "mashal": 0.051,
+            "yesod": 0.1558,
+            "tirutz": 0.7483,
+            "avodah": 0.0157
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -287,7 +450,41 @@
           "expanded_he": "כל כך"
         }
       ],
-      "step_he": "הסברת דברי המדרש שהצעת העבדות נועדה לבטל את כוח הפיזור"
+      "step_he": "הסברת דברי המדרש שהצעת העבדות נועדה לבטל את כוח הפיזור",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "הסברת דברי המדרש שהצעת העבדות נועדה לבטל את כוח הפיזור",
+          "boundary_hash": "bf9847222254",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              37
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0826,
+            "mashal": 0.1084,
+            "yesod": 0.1827,
+            "tirutz": 0.5619,
+            "avodah": 0.0602
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -311,7 +508,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "yesod",
+          "summary_he": "כוונת תשובת יוסף שכלכלתם ממנו מספיקה להכנעה וביטול אליו",
+          "boundary_hash": "d71880a9b5fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0248,
+            "mashal": 0.0442,
+            "yesod": 0.7244,
+            "tirutz": 0.1448,
+            "avodah": 0.0606
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -368,7 +606,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "tirutz",
+          "summary_he": "והנה זה לימוד לדורות עצה נכונה להנצל מפרי הגלות וממה שכח הגלות רודף ומכניס",
+          "boundary_hash": "cb82d3290e60",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0305,
+            "mashal": 0.0392,
+            "yesod": 0.0619,
+            "tirutz": 0.5774,
+            "avodah": 0.2893
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "avodah",
+          "summary_he": "ויש לומר שזה נמי מועיל שיהי' שבת רזא דאחד קולטתו אפי' בגלות:",
+          "boundary_hash": "e245d963aaaa",
+          "phrase_span": {
+            "word_range": [
+              53,
+              65
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              65
+            ],
+            "checksum_3cons": "התו"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0249,
+            "mashal": 0.0214,
+            "yesod": 0.1572,
+            "tirutz": 0.3377,
+            "avodah": 0.4557
+          },
+          "hinge_span": {
+            "word_range": [
+              53,
+              55
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -422,7 +732,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_50.18",
       "angle_id": "ang-a3891636",
-      "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו"
+      "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5683-01-06",
@@ -478,7 +789,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5683-01-09",
@@ -537,7 +849,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s02-290",
@@ -593,7 +906,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s02-291",
@@ -642,7 +956,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s02-292",
@@ -707,7 +1022,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5683-01-s02-01",
@@ -774,7 +1090,8 @@
           61,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s04-293",
@@ -852,7 +1169,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5683-01-11",
@@ -930,7 +1248,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5683-01-s04-01",
@@ -996,7 +1315,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5683-01-s04-01",
@@ -1054,7 +1374,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s05-294",
@@ -1112,7 +1433,8 @@
           65,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5683-01-04",
@@ -1168,7 +1490,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_50.21"
+      "source_version_url": "https://www.sefaria.org/Genesis_50.21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s07-295",
@@ -1224,7 +1547,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21"
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

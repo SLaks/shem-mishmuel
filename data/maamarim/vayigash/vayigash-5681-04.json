@@ -108,7 +108,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
+          "boundary_hash": "0ba3dccbf8e6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "אמו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "אמו"
+          },
+          "role_marginals": {
+            "opening": 0.1309,
+            "kushya": 0.77,
+            "mashal": 0.0275,
+            "yesod": 0.0432,
+            "tirutz": 0.017,
+            "avodah": 0.0113
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -189,7 +222,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "מעמדו של יוסף כאמצעי המחבר את יעקב והשבטים כשמים וארץ",
+          "boundary_hash": "0d11bdcbfff8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0086,
+            "kushya": 0.1855,
+            "mashal": 0.0885,
+            "yesod": 0.6708,
+            "tirutz": 0.0385,
+            "avodah": 0.0081
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -256,7 +323,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות",
+          "boundary_hash": "effddc4d9cbe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.1017,
+            "mashal": 0.1559,
+            "yesod": 0.4224,
+            "tirutz": 0.2772,
+            "avodah": 0.0396
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -299,7 +400,41 @@
           "expanded_he": "כנסת ישראל"
         }
       ],
-      "step_he": "יישוב קושיית הזוהר שאין מרחק המקום מפריד בין יעקב ליוסף"
+      "step_he": "יישוב קושיית הזוהר שאין מרחק המקום מפריד בין יעקב ליוסף",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב קושיית הזוהר שאין מרחק המקום מפריד בין יעקב ליוסף",
+          "boundary_hash": "28c8af0e7e89",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0158,
+            "mashal": 0.0325,
+            "yesod": 0.2311,
+            "tirutz": 0.7005,
+            "avodah": 0.0195
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -360,7 +495,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "פירוש הכתוב במאור פני יוסף כשומר הברית הראוי להיות אמצעי",
+          "boundary_hash": "50f79e52cb49",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0221,
+            "mashal": 0.0217,
+            "yesod": 0.0396,
+            "tirutz": 0.7532,
+            "avodah": 0.1623
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -390,6 +559,39 @@
           "char_end": 286,
           "phrase_he": "בי רב דיתבי בתעניתא",
           "gloss_he": "תלמידי בית המדרש שישבו והתענו בערב שבת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "avodah",
+          "summary_he": "הקשר בין שמירת הברית בערב שבת להארת השבת וקדושתה",
+          "boundary_hash": "ae55c0384340",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0323,
+            "mashal": 0.0257,
+            "yesod": 0.0743,
+            "tirutz": 0.3246,
+            "avodah": 0.5395
+          }
         }
       ]
     }
@@ -471,7 +673,8 @@
           35,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-04-s01-559",
@@ -528,7 +731,8 @@
           287,
           308
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-04-05",
@@ -587,7 +791,8 @@
           0,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s02-01",
@@ -678,7 +883,8 @@
           "one_line_note_he": "מפרש כיצד יתאחדו שני הפלגים בארץ לגוי אחד תחת מלכות אחת המתחילה במשיח בן יוסף.",
           "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s02-02",
@@ -743,7 +949,8 @@
           "one_line_note_he": "האלשיך מפרש שצדיק אחד מועמד להיות יסוד עולם ואינו נלקה עם הרשעים.",
           "excerpt_he": "(כה) עוד חסד שני שלא יבטל צדיק אחד בין רשעים רבים ללקותו אגבן כי הלא כעבור סופה כוללת ואין רשע אז וצדיק אחד העמיד ליסוד עולם:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-04-06",
@@ -800,7 +1007,8 @@
           455,
           488
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s03-02",
@@ -852,7 +1060,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_39.12",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5681-04-s03-01",
@@ -923,7 +1132,8 @@
         }
       ],
       "angle_id": "ang-f7bfb547",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-04-08",
@@ -1004,7 +1214,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את דברי המדרש בביאור הנחת השאלה ומענה רבי יוסי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s03-01",
@@ -1065,7 +1276,8 @@
         ]
       ],
       "angle_id": "ang-2a7bcee4",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-04-s04-560",
@@ -1122,7 +1334,8 @@
           217,
           288
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-04-03",
@@ -1180,7 +1393,8 @@
           35,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-04-s05-561",
@@ -1230,7 +1444,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-04-s06-562",
@@ -1283,7 +1498,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Addenda%2C_Volume_II_9.6"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Addenda%2C_Volume_II_9.6",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -336,6 +336,165 @@
           "phrase_he": "לרקחות ולטבחות",
           "gloss_he": "לשמש כעזר וכלי שרת ללימוד התורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "הצגת מחלוקת בית שמאי ובית הלל וטעמיהם מפרי החג ומעלין בקודש",
+          "boundary_hash": "29e6769ef5ac",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "בפל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              21
+            ],
+            "checksum_3cons": "בפל"
+          },
+          "role_marginals": {
+            "opening": 0.4204,
+            "kushya": 0.2698,
+            "mashal": 0.0535,
+            "yesod": 0.0762,
+            "tirutz": 0.1489,
+            "avodah": 0.0312
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קושיא על הדמיון מפרי החג המוקרבים עבור האומות לנרות חנוכה",
+          "boundary_hash": "f7d43125c604",
+          "phrase_span": {
+            "word_range": [
+              21,
+              39
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "extent_span": {
+            "word_range": [
+              21,
+              52
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.0266,
+            "kushya": 0.7833,
+            "mashal": 0.032,
+            "yesod": 0.0624,
+            "tirutz": 0.0805,
+            "avodah": 0.0151
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "ביאור מעלת החכמה כשלעצמה לעומת פגם גסות הרוח של היוונים",
+          "boundary_hash": "cb03e5a2e301",
+          "phrase_span": {
+            "word_range": [
+              52,
+              60
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              111
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0158,
+            "kushya": 0.3616,
+            "mashal": 0.1307,
+            "yesod": 0.2836,
+            "tirutz": 0.1886,
+            "avodah": 0.0197
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "הצורך בביעור קליפת החוצפה לבדה כדי להאיר את החכמה באור התורה",
+          "boundary_hash": "e0b738dc5691",
+          "phrase_span": {
+            "word_range": [
+              111,
+              123
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "extent_span": {
+            "word_range": [
+              111,
+              154
+            ],
+            "checksum_3cons": "ואכ"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.3216,
+            "mashal": 0.1261,
+            "yesod": 0.2718,
+            "tirutz": 0.2337,
+            "avodah": 0.0415
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "טעמי בית שמאי ובית הלל לפי התמעטות הקליפה והתגלות האור",
+          "boundary_hash": "c8523c5bb4e6",
+          "phrase_span": {
+            "word_range": [
+              154,
+              161
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              154,
+              262
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.1047,
+            "mashal": 0.1258,
+            "yesod": 0.3177,
+            "tirutz": 0.4031,
+            "avodah": 0.0439
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -608,6 +767,168 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "כּוֹנַנְתָּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "העצה הראשונה להסרת הגסות על ידי התבוננות בשפלות האדם וחולשת שכלו",
+          "boundary_hash": "a9ea4f953be7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              56
+            ],
+            "checksum_3cons": "עוד"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0681,
+            "mashal": 0.1054,
+            "yesod": 0.5101,
+            "tirutz": 0.1782,
+            "avodah": 0.1339
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "העצה השניה להכניע הגסות מתוך התבוננות בגדלות הבורא ונפלאות מעשיו",
+          "boundary_hash": "c0409d402b2d",
+          "phrase_span": {
+            "word_range": [
+              56,
+              74
+            ],
+            "checksum_3cons": "עצה"
+          },
+          "extent_span": {
+            "word_range": [
+              56,
+              80
+            ],
+            "checksum_3cons": "עצה"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0569,
+            "mashal": 0.1045,
+            "yesod": 0.5055,
+            "tirutz": 0.1959,
+            "avodah": 0.1334
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "הבאת דברי הרמב\"ם על יראת האדם מתמים דעות בהכרת אפסיותו",
+          "boundary_hash": "8715d5d0b824",
+          "phrase_span": {
+            "word_range": [
+              80,
+              98
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              80,
+              109
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0352,
+            "mashal": 0.0744,
+            "yesod": 0.4769,
+            "tirutz": 0.2363,
+            "avodah": 0.1749
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "סכנת היאוש שבהכרת השפלות לעומת השמחה והחשק שבהתבוננות בגדלות",
+          "boundary_hash": "62d256faeff5",
+          "phrase_span": {
+            "word_range": [
+              109,
+              127
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              109,
+              176
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0325,
+            "mashal": 0.0422,
+            "yesod": 0.1918,
+            "tirutz": 0.3167,
+            "avodah": 0.4154
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p3-m5",
+          "seg_index": 3,
+          "move_index": 5,
+          "sub_label_he": "ג.5",
+          "stage": "tirutz",
+          "summary_he": "שורש מחלוקת בית שמאי ובית הלל בין מידת הדין לגדלות הבורא",
+          "boundary_hash": "964b0b5d52ae",
+          "phrase_span": {
+            "word_range": [
+              176,
+              194
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              176,
+              237
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0116,
+            "mashal": 0.0143,
+            "yesod": 0.0694,
+            "tirutz": 0.5521,
+            "avodah": 0.3518
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -681,7 +1002,40 @@
           }
         ]
       },
-      "step_he": "פירוש שמן זית זך לפי בית הלל כדרך טהורה מחשש יאוש"
+      "step_he": "פירוש שמן זית זך לפי בית הלל כדרך טהורה מחשש יאוש",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "פירוש שמן זית זך לפי בית הלל כדרך טהורה מחשש יאוש",
+          "boundary_hash": "64d908583def",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0302,
+            "mashal": 0.0261,
+            "yesod": 0.0442,
+            "tirutz": 0.2705,
+            "avodah": 0.6252
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -769,7 +1123,8 @@
           459,
           572
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-02",
@@ -825,7 +1180,8 @@
           180,
           268
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-03",
@@ -881,7 +1237,8 @@
           74,
           121
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-05-s02-009",
@@ -939,7 +1296,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-04",
@@ -1000,7 +1358,8 @@
         }
       ],
       "angle_id": "ang-cb02ecfd",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-05",
@@ -1060,7 +1419,8 @@
           553,
           568
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-06",
@@ -1120,7 +1480,8 @@
         ]
       ],
       "angle_id": "ang-aca92f98",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s02-09",
@@ -1172,7 +1533,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_60.2",
       "angle_id": "ang-f15096bc",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-01",
@@ -1231,7 +1593,8 @@
         ]
       ],
       "angle_id": "ang-2812684d",
-      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-02",
@@ -1283,7 +1646,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_18.17",
       "angle_id": "ang-b770d50d",
-      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-03",
@@ -1335,7 +1699,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_8.4",
       "angle_id": "ang-7730a31c",
-      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-04",
@@ -1404,7 +1769,8 @@
           249,
           450
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-05",
@@ -1453,7 +1819,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-05-s03-05"
+      "unresolved_source_id": "unres-cit-chanukah-5672-05-s03-05",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-07",
@@ -1511,7 +1878,8 @@
         ]
       ],
       "angle_id": "ang-d9d1ef7c",
-      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל"
+      "angle_label_he": "שתי העצות להסרת הגסות ומקומן במחלוקת בית שמאי ובית הלל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s03-08",
@@ -1571,7 +1939,8 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-05-s04-01",
@@ -1634,7 +2003,8 @@
         ]
       ],
       "angle_id": "ang-a0ce7bbc",
-      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+      "angle_label_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

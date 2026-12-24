@@ -198,7 +198,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הנה בחנוכה תקנו שלש מצות הדלקת הנרות,",
+          "boundary_hash": "683532b50128",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              157
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.4779,
+            "kushya": 0.2646,
+            "mashal": 0.0456,
+            "yesod": 0.1313,
+            "tirutz": 0.0604,
+            "avodah": 0.0202
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "למה לפי שהיא בת מלכים כך כל מה שפעל אדם עם נפשו אינו יוצא",
+          "boundary_hash": "693433de66e8",
+          "phrase_span": {
+            "word_range": [
+              162,
+              180
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              157,
+              221
+            ],
+            "checksum_3cons": "עול"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.9471,
+            "mashal": 0.0124,
+            "yesod": 0.0327,
+            "tirutz": 0.0046,
+            "avodah": 0.0016
+          },
+          "hinge_span": {
+            "word_range": [
+              162,
+              163
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -319,7 +390,87 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "ויש לומר שזכו לזה מחמת שהיוונים הי' כל ענינם חכמות חיצוניות,",
+          "boundary_hash": "7ce84691dbab",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              131
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0329,
+            "mashal": 0.0466,
+            "yesod": 0.8885,
+            "tirutz": 0.0289,
+            "avodah": 0.0019
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר עוד כי היוונים גזרו על חודש מילה ושבת,",
+          "boundary_hash": "0e0ed45eff06",
+          "phrase_span": {
+            "word_range": [
+              136,
+              146
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              131,
+              262
+            ],
+            "checksum_3cons": "בחי"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.0397,
+            "mashal": 0.023,
+            "yesod": 0.6967,
+            "tirutz": 0.2323,
+            "avodah": 0.0079
+          },
+          "hinge_span": {
+            "word_range": [
+              136,
+              138
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -475,7 +626,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "טעם הימנעות מקביעת זכר לקרבנות בגבולים מחמת חשש אחיזת החיצונים",
+          "boundary_hash": "1b1c6fdc05da",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0117,
+            "mashal": 0.0144,
+            "yesod": 0.027,
+            "tirutz": 0.8747,
+            "avodah": 0.0717
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "כוחה של הארת חנוכה והתורה לדחות את החיצונים אף בפתח הבית",
+          "boundary_hash": "e75429a5c036",
+          "phrase_span": {
+            "word_range": [
+              73,
+              91
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "extent_span": {
+            "word_range": [
+              73,
+              185
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0315,
+            "mashal": 0.0235,
+            "yesod": 0.0328,
+            "tirutz": 0.7124,
+            "avodah": 0.1965
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -526,7 +743,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s01-122",
@@ -578,7 +796,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_18.23"
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_18.23",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-03",
@@ -639,7 +858,8 @@
         ]
       ],
       "angle_id": "ang-93532ca9",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s01-123",
@@ -698,7 +918,8 @@
         }
       ],
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s01-124",
@@ -747,7 +968,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s01-125",
@@ -813,7 +1035,8 @@
           12,
           304
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-04",
@@ -875,7 +1098,8 @@
         }
       ],
       "angle_id": "ang-b66b3269",
-      "angle_label_he": "הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף"
+      "angle_label_he": "הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s02-126",
@@ -938,7 +1162,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-03-s02-01",
@@ -991,7 +1216,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_6.23",
       "angle_id": "ang-a839b325",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s02-127",
@@ -1040,7 +1266,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-03-s02-02",
@@ -1099,7 +1326,8 @@
         ]
       ],
       "angle_id": "ang-6944d8ce",
-      "angle_label_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית"
+      "angle_label_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-03-s02-03",
@@ -1151,7 +1379,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.38",
       "angle_id": "ang-5ebbbf6a",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-08",
@@ -1208,7 +1437,8 @@
           73,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5674-03-s03-01",
@@ -1268,7 +1498,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5674-03-s03-02",
@@ -1328,7 +1559,8 @@
         ]
       ],
       "angle_id": "ang-f15096bc",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית"
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-10",
@@ -1380,7 +1612,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_104.22",
       "angle_id": "ang-b6f08f51",
-      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-11",
@@ -1439,7 +1672,8 @@
         ]
       ],
       "angle_id": "ang-7cd7a92a",
-      "angle_label_he": "הבדל קרבנות המקדש מנר חנוכה המאיר בפתח הבית מבלי אחיזת"
+      "angle_label_he": "הבדל קרבנות המקדש מנר חנוכה המאיר בפתח הבית מבלי אחיזת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5674-03-13",
@@ -1497,7 +1731,8 @@
         ]
       ],
       "angle_id": "ang-7763542e",
-      "angle_label_he": "הבדל קרבנות המקדש מנר חנוכה המאיר בפתח הבית מבלי אחיזת"
+      "angle_label_he": "הבדל קרבנות המקדש מנר חנוכה המאיר בפתח הבית מבלי אחיזת",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

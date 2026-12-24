@@ -520,6 +520,166 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּכָל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "מזל גדי שטבעו הקפיצה ורמז חכמי האמת על קין והבל וחנוכה",
+          "boundary_hash": "5f39095ac44c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "הנה"
+          },
+          "role_marginals": {
+            "opening": 0.2783,
+            "kushya": 0.305,
+            "mashal": 0.0733,
+            "yesod": 0.1679,
+            "tirutz": 0.1378,
+            "avodah": 0.0376
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הבחנת מהות קין כישות וקנין מול מהות הבל כביטול עצמי גמור",
+          "boundary_hash": "3fb033ffa390",
+          "phrase_span": {
+            "word_range": [
+              45,
+              58
+            ],
+            "checksum_3cons": "שקי"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              96
+            ],
+            "checksum_3cons": "שקי"
+          },
+          "role_marginals": {
+            "opening": 0.0177,
+            "kushya": 0.3772,
+            "mashal": 0.0965,
+            "yesod": 0.3466,
+            "tirutz": 0.1364,
+            "avodah": 0.0256
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "מעלת שתי המדות כשהן במידה ראויה והנפילה מהן בקפיצה שלא בהדרגה",
+          "boundary_hash": "85b78b3e19f7",
+          "phrase_span": {
+            "word_range": [
+              96,
+              106
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "extent_span": {
+            "word_range": [
+              96,
+              230
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.2314,
+            "mashal": 0.103,
+            "yesod": 0.4493,
+            "tirutz": 0.1824,
+            "avodah": 0.0313
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "מעלת הקפיצה הנכבדת ממטה למעלה מעבר למדרגתו כדוגמת אברהם ויוסף",
+          "boundary_hash": "1b58d72e06ed",
+          "phrase_span": {
+            "word_range": [
+              230,
+              248
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              230,
+              381
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0212,
+            "mashal": 0.043,
+            "yesod": 0.2892,
+            "tirutz": 0.6308,
+            "avodah": 0.0149
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "קפיצת החשמונאים למעלה מהטבע ההופכת את נפילת קין והבל לכוח לדורות",
+          "boundary_hash": "e2cf7f2d70ce",
+          "phrase_span": {
+            "word_range": [
+              381,
+              392
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              381,
+              511
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0153,
+            "mashal": 0.0268,
+            "yesod": 0.2007,
+            "tirutz": 0.724,
+            "avodah": 0.0327
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -610,6 +770,78 @@
           "char_end": 368,
           "phrase_he": "רישא דעשו בעטפי' דיצחק",
           "gloss_he": "ראשו של עשו מונח בחיקו של יצחק רמז לשורשו העליון"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "והנה כ\"ק אבי אדמו\"ר זצללה\"ה אמר רמז לר\"ח טבת מחצת ראש מבית רשע,",
+          "boundary_hash": "54179f49ee0c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0243,
+            "mashal": 0.0212,
+            "yesod": 0.0395,
+            "tirutz": 0.6056,
+            "avodah": 0.3078
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "avodah",
+          "summary_he": "דהנה ידוע שעשו בראשו הי' לו נשמות גבוהות מאד כי ראשו הי' מושרש בקדושה",
+          "boundary_hash": "e1c93f7b50d5",
+          "phrase_span": {
+            "word_range": [
+              47,
+              65
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              101
+            ],
+            "checksum_3cons": "דרכ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0918,
+            "mashal": 0.0182,
+            "yesod": 0.153,
+            "tirutz": 0.291,
+            "avodah": 0.4433
+          },
+          "hinge_span": {
+            "word_range": [
+              47,
+              49
+            ],
+            "checksum_3cons": "דהנ"
+          }
         }
       ]
     }
@@ -708,7 +940,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מאשר ומבאר את כוונת המדרש בקישור מקץ ימים לחנוכה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-03",
@@ -779,7 +1012,8 @@
         ]
       ],
       "angle_id": "ang-088d75df",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-04",
@@ -836,7 +1070,8 @@
         ]
       ],
       "angle_id": "ang-528dc17b",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-05",
@@ -892,7 +1127,8 @@
           29,
           145
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-06",
@@ -951,7 +1187,8 @@
         ]
       ],
       "angle_id": "ang-64d15c1e",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-07",
@@ -1009,7 +1246,8 @@
         ]
       ],
       "angle_id": "ang-4f03646b",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-09",
@@ -1068,7 +1306,8 @@
         ]
       ],
       "angle_id": "ang-a7201d3a",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-11",
@@ -1128,7 +1367,8 @@
         ]
       ],
       "angle_id": "ang-6637b51a",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-13",
@@ -1197,7 +1437,8 @@
           294,
           448
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-01",
@@ -1260,7 +1501,8 @@
         }
       ],
       "angle_id": "ang-04076049",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-07-s02-031",
@@ -1317,7 +1559,8 @@
           29,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-15",
@@ -1384,7 +1627,8 @@
           63,
           173
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-02",
@@ -1444,7 +1688,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-16",
@@ -1518,7 +1763,8 @@
           33,
           157
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-03",
@@ -1579,7 +1825,8 @@
         }
       ],
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5674-07-s02-04",
@@ -1648,7 +1895,8 @@
         ]
       ],
       "angle_id": "ang-f7bfb547",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-17",
@@ -1704,7 +1952,8 @@
           231,
           375
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-18",
@@ -1763,7 +2012,8 @@
         ]
       ],
       "angle_id": "ang-86724436",
-      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים"
+      "angle_label_he": "לקיחת כוח העזות של מלכות יוון לקדושה כמקור נצחון החשמונאים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s02-21",
@@ -1815,7 +2065,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.5",
       "angle_id": "ang-b303d030",
-      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+      "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s03-01",
@@ -1872,7 +2123,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-07-s03-02",
@@ -1928,7 +2180,8 @@
           203,
           220
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -2011,7 +2264,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0034",
+      "theme_id": "rosh-chodesh-tevet-avnei-nezer",
       "centrality": "core",
       "distinctive_contribution_he": "נטילת ראשית חודש טבת ושורש ראשו העליון של עשו אל הקדושה מכוח קפיצת החשמונאים בחנוכה."
     }

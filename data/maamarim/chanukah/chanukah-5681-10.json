@@ -190,6 +190,39 @@
           "phrase_he": "תבעל לטפסר",
           "gloss_he": "גזירת יוון שכל כלה תימסר תחילה לשליט המקומי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קטרוג הערלה וגזירות יוון כעונש מדה במדה על פגם הברית",
+          "boundary_hash": "316afcb8f13b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "עני"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              119
+            ],
+            "checksum_3cons": "עני"
+          },
+          "role_marginals": {
+            "opening": 0.1786,
+            "kushya": 0.4905,
+            "mashal": 0.0668,
+            "yesod": 0.16,
+            "tirutz": 0.0612,
+            "avodah": 0.0429
+          }
+        }
       ]
     },
     {
@@ -281,6 +314,39 @@
           "char_end": 255,
           "phrase_he": "השנוים באהלות",
           "gloss_he": "מניין מאתיים ארבעים ושמונה איברי האדם המפורש במשנת מסכת אהלות"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תיקון רמ\"ח האיברים ושתי העיניים בגימטריית נר והתרצות העוון במנורה",
+          "boundary_hash": "7f20191f6b0c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0074,
+            "kushya": 0.4234,
+            "mashal": 0.1468,
+            "yesod": 0.301,
+            "tirutz": 0.0859,
+            "avodah": 0.0356
+          }
         }
       ]
     },
@@ -443,6 +509,136 @@
           "phrase_he": "משוך מהול הוא מדאורייתא",
           "gloss_he": "מי שמשכו ערלתו לכסות המילה עדיין נחשב מהול גמור מן התורה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "סוד שמונת הימים כהתעלות של מצוות מילה למעלה מטבע הבריאה",
+          "boundary_hash": "b674109cb3e0",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "ונע"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0784,
+            "mashal": 0.1135,
+            "yesod": 0.396,
+            "tirutz": 0.3779,
+            "avodah": 0.0315
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "מלחמת החשמונאים במסירות נפש למעלה מחשבון הטבע כהוראת נס השמונה",
+          "boundary_hash": "bd4ba0f184f9",
+          "phrase_span": {
+            "word_range": [
+              51,
+              68
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              51,
+              102
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0306,
+            "mashal": 0.0587,
+            "yesod": 0.2272,
+            "tirutz": 0.6366,
+            "avodah": 0.0458
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "שבעת ימי חנוכה כהכנה ליום השמיני כתכלית הברית וההוספה בנרות",
+          "boundary_hash": "80306d6b410f",
+          "phrase_span": {
+            "word_range": [
+              102,
+              120
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              102,
+              167
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0248,
+            "mashal": 0.025,
+            "yesod": 0.0596,
+            "tirutz": 0.753,
+            "avodah": 0.1369
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "נצחיות זאת חנוכה כחותם אות הברית הקיים לעולם בלי שינוי",
+          "boundary_hash": "390c42d4ab5b",
+          "phrase_span": {
+            "word_range": [
+              167,
+              177
+            ],
+            "checksum_3cons": "ואז"
+          },
+          "extent_span": {
+            "word_range": [
+              167,
+              212
+            ],
+            "checksum_3cons": "ואז"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0205,
+            "mashal": 0.0162,
+            "yesod": 0.0269,
+            "tirutz": 0.7575,
+            "avodah": 0.1766
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -501,7 +697,8 @@
           323,
           367
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s02-02",
@@ -556,7 +753,8 @@
           58,
           311
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-10-s03-01",
@@ -615,7 +813,8 @@
           270,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s03-01",
@@ -665,7 +864,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Menachot_37a.6.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Menachot_37a.6.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s03-02",
@@ -715,7 +915,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.24"
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.24",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s04-02",
@@ -774,7 +975,8 @@
           18,
           27
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s04-03",
@@ -832,7 +1034,8 @@
         ]
       ],
       "angle_id": "ang-f50ec3e3",
-      "angle_label_he": "זאת חנוכה כחותם היום השמיני למילה המקיים את האורות לעולם"
+      "angle_label_he": "זאת חנוכה כחותם היום השמיני למילה המקיים את האורות לעולם",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

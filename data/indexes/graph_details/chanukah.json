@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T19:59:48.509603+00:00",
+  "generated_at": "2026-12-24T11:56:12.208176+00:00",
   "section_id": "chanukah",
   "section_title_he": "חנוכה",
   "maamar_cards": [
@@ -3301,7 +3301,7 @@
       "display_a_he": "בראשית רבה ס״ג:ח׳",
       "ref_b": "Genesis 25:25",
       "display_b_he": "בראשית כ״ה:כ״ה",
-      "pair_idf_score": 7.624,
+      "pair_idf_score": 8.699,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5676-06",
@@ -3360,7 +3360,43 @@
           "seg_index_b": 6
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Aggadat Bereshit 59:1",
+          "target_work_he": "אגדת בראשית",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Amos 9:6",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 73:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 89:6",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 90:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-2-4-sidd-5eed2ea96f",
@@ -3368,7 +3404,7 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
       "display_b_he": "תפילת על הנסים לחנוכה (נוסח אשכנז)",
-      "pair_idf_score": 6.06,
+      "pair_idf_score": 6.728,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-01",
@@ -3427,7 +3463,43 @@
           "seg_index_b": 1
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Amos 5:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ותפילת על הנסים לחנוכה (נוסח אשכנז))."
+        },
+        {
+          "target_ref": "Deuteronomy 25:1",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ותפילת על הנסים לחנוכה (נוסח אשכנז))."
+        },
+        {
+          "target_ref": "Esther 9:1",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ותפילת על הנסים לחנוכה (נוסח אשכנז))."
+        },
+        {
+          "target_ref": "Exodus 20:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ותפילת על הנסים לחנוכה (נוסח אשכנז))."
+        },
+        {
+          "target_ref": "Exodus 27:20",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ותפילת על הנסים לחנוכה (נוסח אשכנז))."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-rashi-on-genesis-29-35-1-96c1983495",
@@ -3435,7 +3507,7 @@
       "display_a_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
       "ref_b": "Shabbat 21b:11",
       "display_b_he": "שבת כ״א ע״ב",
-      "pair_idf_score": 6.836,
+      "pair_idf_score": 7.685,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -3486,7 +3558,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 3:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (רש\"י על בראשית כ״ט:ל״ה:א׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Exodus 20:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (רש\"י על בראשית כ״ט:ל״ה:א׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Exodus 20:3",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (רש\"י על בראשית כ״ט:ל״ה:א׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Genesis 1:4",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (רש\"י על בראשית כ״ט:ל״ה:א׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Machzor Vitry, Order of Chanukah 237:1",
+          "target_work_he": "מחזור ויטרי",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (רש\"י על בראשית כ״ט:ל״ה:א׳ ושבת כ״א ע״ב)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-9-22-genesis-9-2-1061c2844e",
@@ -3494,7 +3602,7 @@
       "display_a_he": "בראשית ט׳:כ״ב",
       "ref_b": "Genesis 9:23",
       "display_b_he": "בראשית ט׳:כ״ג",
-      "pair_idf_score": 7.905,
+      "pair_idf_score": 9.046,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-10",
@@ -3537,7 +3645,43 @@
           "seg_index_b": 1
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Berakhot 5a:18",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט׳:כ״ב ובראשית ט׳:כ״ג)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 36:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט׳:כ״ב ובראשית ט׳:כ״ג)."
+        },
+        {
+          "target_ref": "Exodus 21:26-27",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט׳:כ״ב ובראשית ט׳:כ״ג)."
+        },
+        {
+          "target_ref": "Genesis 9:25",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט׳:כ״ב ובראשית ט׳:כ״ג)."
+        },
+        {
+          "target_ref": "Jeremiah 9:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט׳:כ״ב ובראשית ט׳:כ״ג)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-29-35-rashi-on-g-071b0030f7",
@@ -3545,7 +3689,7 @@
       "display_a_he": "בראשית כ״ט:ל״ה",
       "ref_b": "Rashi on Genesis 29:35:1",
       "display_b_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-      "pair_idf_score": 7.66,
+      "pair_idf_score": 8.68,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -3588,7 +3732,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Amos 9:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bamidbar Rabbah 18:23",
+          "target_work_he": "במדבר רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Berakhot 58a:16",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:16",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 98:20",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-2-4-rash-369511b185",
@@ -3596,7 +3776,7 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Rashi on Genesis 29:35:1",
       "display_b_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-      "pair_idf_score": 6.06,
+      "pair_idf_score": 6.844,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -3639,7 +3819,36 @@
           "seg_index_b": 3
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Exodus 20:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "I Samuel 2:1",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Proverbs 6:23",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+          "target_work_he": "סידור ותפילה",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-2-4-shab-2f391743f3",
@@ -3647,7 +3856,7 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Shabbat 21b:11",
       "display_b_he": "שבת כ״א ע״ב",
-      "pair_idf_score": 5.633,
+      "pair_idf_score": 6.352,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -3690,7 +3899,36 @@
           "seg_index_b": 1
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Exodus 20:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Shabbat 21b:10",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Shabbat 21b:8",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+          "target_work_he": "סידור ותפילה",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ושבת כ״א ע״ב)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-41-21-zohar-pinc-b68aaddd73",
@@ -3698,7 +3936,7 @@
       "display_a_he": "בראשית מ״א:כ״א",
       "ref_b": "Zohar, Pinchas 105:37",
       "display_b_he": "זוהר הקדוש, פינחס ק״ה:ל״ז",
-      "pair_idf_score": 8.636,
+      "pair_idf_score": 9.822,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-09",
@@ -3733,7 +3971,122 @@
           "seg_index_b": 12
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 2:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 44:17",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+          "target_work_he": "חובות הלבבות",
+          "target_stream": "mussar_machshavah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Exodus 10:23",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Genesis 15:12",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-bamidbar-rabbah-15-6-ram-2ae1bb1c33",
+      "ref_a": "Bamidbar Rabbah 15:6",
+      "display_a_he": "במדבר רבה ט״ו:ו׳",
+      "ref_b": "Ramban on Numbers 8:2:1",
+      "display_b_he": "רמב\"ן על במדבר ח׳:ב׳:א׳",
+      "pair_idf_score": 9.468,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "chanukah-5678-01",
+          "title_he": "חנוכה כעצרת של תשרי: נצחיות הנרות מכוח קיום התורה",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "chanukah-5684-02",
+          "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"ד",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "miketz-5673-07",
+          "title_he": "שרידות נרות חנוכה בגבולין מכוח פתיחת אהרן הכהן",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-05",
+          "title_he": "קיום כהונת אהרן בגלות בנרות חנוכה לעומת כריתת מלכות דוד",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereishit Rabbah 22:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Bnei Yissaschar, Kislev and Tevet 4:105:1",
+          "target_work_he": "בני יששכר",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Ezekiel 37:25",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Numbers 8:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Song of Songs 5:1:2",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        }
+      ]
     }
   ],
   "mashal_index": [

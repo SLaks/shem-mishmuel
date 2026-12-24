@@ -298,7 +298,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "ויהי ימי יעקב שני חייו וגו' יש לדקדק שהי' צריך לכתוב ויהיו,",
+          "boundary_hash": "ff0e72e441b4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              256
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.1879,
+            "kushya": 0.2587,
+            "mashal": 0.1023,
+            "yesod": 0.3527,
+            "tirutz": 0.0586,
+            "avodah": 0.0398
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר שבשבת יש הארה מענין זה לכל איש ישראל כל אחד לפי ערכו,",
+          "boundary_hash": "d04e7ebef27a",
+          "phrase_span": {
+            "word_range": [
+              261,
+              275
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              256,
+              293
+            ],
+            "checksum_3cons": "עכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0294,
+            "mashal": 0.0233,
+            "yesod": 0.7864,
+            "tirutz": 0.1053,
+            "avodah": 0.0512
+          },
+          "hinge_span": {
+            "word_range": [
+              261,
+              263
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -363,7 +434,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "angle_id": "ang-4c522f58",
-      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים"
+      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-02-03",
@@ -421,7 +493,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Idra_Zuta_1.9",
       "angle_id": "ang-5fa24ee2",
-      "angle_label_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד"
+      "angle_label_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-02-04",
@@ -473,7 +546,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_3.26",
       "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -348,7 +348,166 @@
           }
         ]
       },
-      "step_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
+      "step_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "דיוק האבני נזר על מלחמת הפילוסופים היוונים בחוקים שלמעלה מהטעם",
+          "boundary_hash": "66445483f82c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "בימ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "בימ"
+          },
+          "role_marginals": {
+            "opening": 0.3157,
+            "kushya": 0.3239,
+            "mashal": 0.0763,
+            "yesod": 0.1882,
+            "tirutz": 0.0588,
+            "avodah": 0.0371
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הבחנה במהות הרצון שבלב הפועל למעלה מן השכל והסברה",
+          "boundary_hash": "363ec135f15d",
+          "phrase_span": {
+            "word_range": [
+              57,
+              73
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              57,
+              104
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0334,
+            "kushya": 0.3985,
+            "mashal": 0.0841,
+            "yesod": 0.3971,
+            "tirutz": 0.0682,
+            "avodah": 0.0187
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "יישוב עדיפות הרצון כמאיר ממקור נעלם שמעל תפיסת השכל עצמו",
+          "boundary_hash": "70bbedf4e734",
+          "phrase_span": {
+            "word_range": [
+              104,
+              110
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              141
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.6431,
+            "mashal": 0.0627,
+            "yesod": 0.2386,
+            "tirutz": 0.0395,
+            "avodah": 0.0137
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "בחינת דוד המלך כלב ישראל שיעמוד בראש האבות בזכות הרצון",
+          "boundary_hash": "2874da1d7561",
+          "phrase_span": {
+            "word_range": [
+              141,
+              155
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              141,
+              207
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0488,
+            "mashal": 0.0996,
+            "yesod": 0.6353,
+            "tirutz": 0.1999,
+            "avodah": 0.014
+          },
+          "resolves_step_id": "p2-m3"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "קשר החוקים לשורש הרצון המעורר בישראל מסירות נפש ודביקות",
+          "boundary_hash": "933d10729604",
+          "phrase_span": {
+            "word_range": [
+              207,
+              220
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              207,
+              247
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0222,
+            "mashal": 0.049,
+            "yesod": 0.4386,
+            "tirutz": 0.4635,
+            "avodah": 0.026
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -393,7 +552,41 @@
           }
         ]
       },
-      "step_he": "איחוד להשכיחם תורתך והעברת החוקים כשורש אחד של ניתוק הדביקות"
+      "step_he": "איחוד להשכיחם תורתך והעברת החוקים כשורש אחד של ניתוק הדביקות",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "איחוד להשכיחם תורתך והעברת החוקים כשורש אחד של ניתוק הדביקות",
+          "boundary_hash": "53ab42efb94c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              57
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0088,
+            "mashal": 0.01,
+            "yesod": 0.0225,
+            "tirutz": 0.8875,
+            "avodah": 0.0707
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -506,7 +699,40 @@
           }
         ]
       },
-      "step_he": "משמעות טומאת השמנים כטמטום הלב והארת הרצון שבנס המלחמה"
+      "step_he": "משמעות טומאת השמנים כטמטום הלב והארת הרצון שבנס המלחמה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "משמעות טומאת השמנים כטמטום הלב והארת הרצון שבנס המלחמה",
+          "boundary_hash": "066911906bcf",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0335,
+            "mashal": 0.025,
+            "yesod": 0.0404,
+            "tirutz": 0.3223,
+            "avodah": 0.5755
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -575,7 +801,8 @@
           82,
           209
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s02-02",
@@ -640,7 +867,8 @@
           553,
           568
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s02-03",
@@ -699,7 +927,8 @@
         ]
       ],
       "angle_id": "ang-3a53e3c3",
-      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
+      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s02-04",
@@ -751,7 +980,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_27.8"
+      "source_version_url": "https://www.sefaria.org/Psalms_27.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s02-05",
@@ -810,7 +1040,8 @@
         ]
       ],
       "angle_id": "ang-55c0b2bf",
-      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל"
+      "angle_label_he": "ביאור חוקי רצונך כרצון הלב המאיר משורש שלמעלה מהשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s02-06",
@@ -883,7 +1114,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את יסוד המדרש בהסבר פילוסופי לשני סוגי הקדימה"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s03-01",
@@ -939,7 +1171,8 @@
           67,
           104
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-01-s03-01",
@@ -995,7 +1228,8 @@
           69,
           130
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s04-01",
@@ -1056,7 +1290,8 @@
           213,
           252
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s04-02",
@@ -1108,7 +1343,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Song_of_Songs_3.10.3"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Song_of_Songs_3.10.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-01-s04-03",
@@ -1166,7 +1402,8 @@
           132,
           183
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5673-01-s04-01",
@@ -1225,7 +1462,8 @@
           52,
           76
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

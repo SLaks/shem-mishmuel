@@ -180,7 +180,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+          "boundary_hash": "7c4118ccafa2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ביו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              224
+            ],
+            "checksum_3cons": "ביו"
+          },
+          "role_marginals": {
+            "opening": 0.2936,
+            "kushya": 0.2792,
+            "mashal": 0.08,
+            "yesod": 0.08,
+            "tirutz": 0.1872,
+            "avodah": 0.08
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -236,7 +269,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.21",
       "angle_id": "ang-152a6624",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-05-s01-01",
@@ -310,7 +344,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את יסוד דרשת רבי שמעון בן לקיש בקישור מעשה בראשית לגלויות ולגאולה"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5673-05-s01-02",
@@ -365,7 +400,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

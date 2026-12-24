@@ -156,7 +156,40 @@
         "k1",
         "k2"
       ],
-      "step_he": "ניצחון החשמונאים בהמשכת חסדים ולא בגבורה כטעם נר חנוכה בשמאל"
+      "step_he": "ניצחון החשמונאים בהמשכת חסדים ולא בגבורה כטעם נר חנוכה בשמאל",
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "ניצחון החשמונאים בהמשכת חסדים ולא בגבורה כטעם נר חנוכה בשמאל",
+          "boundary_hash": "f6909c4a7eb1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "נחב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              103
+            ],
+            "checksum_3cons": "נחב"
+          },
+          "role_marginals": {
+            "opening": 0.1443,
+            "kushya": 0.5852,
+            "mashal": 0.0393,
+            "yesod": 0.092,
+            "tirutz": 0.092,
+            "avodah": 0.0471
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -209,7 +242,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_22a.4",
       "angle_id": "ang-a96a7174",
-      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת"
+      "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5671-05-s01-001",
@@ -260,7 +294,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Idra_Rabba_16.3"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Idra_Rabba_16.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s08-04",
@@ -310,7 +345,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Samuel_2.9"
+      "source_version_url": "https://www.sefaria.org/I_Samuel_2.9",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -428,7 +464,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0305",
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "flagship",
       "distinctive_contribution_he": "קביעת הנר בשמאל רומזת שמתוך המשכת אור החכמה נובע הניצחון המתייחס לשמאל הדוחה"
     }

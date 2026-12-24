@@ -148,7 +148,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "מאמר הילקוט על הכפילות ושמחת הטהרה והכפרה בירושלים",
+          "boundary_hash": "77404aa81392",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "ביל"
+          },
+          "role_marginals": {
+            "opening": 0.361,
+            "kushya": 0.5074,
+            "mashal": 0.0297,
+            "yesod": 0.0635,
+            "tirutz": 0.0248,
+            "avodah": 0.0138
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -201,7 +234,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "ביאור חטאה בכפלים בעושק שמחת המצווה לשמחה חיצונית של הוללות",
+          "boundary_hash": "029479099a87",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.3457,
+            "mashal": 0.1464,
+            "yesod": 0.3234,
+            "tirutz": 0.1624,
+            "avodah": 0.0151
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -237,7 +304,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים",
+          "boundary_hash": "557c4f96aea3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0656,
+            "mashal": 0.0354,
+            "yesod": 0.1306,
+            "tirutz": 0.7528,
+            "avodah": 0.0148
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -282,7 +383,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות לזכויות",
+          "boundary_hash": "a1c775139c73",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0329,
+            "mashal": 0.0276,
+            "yesod": 0.0394,
+            "tirutz": 0.5112,
+            "avodah": 0.3855
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -368,7 +503,8 @@
           "one_line_note_he": "האלשיך מבאר שמירושלים נשפע שפע רב לכל העולם כולו ולכן נקראה משוש כל הארץ",
           "excerpt_he": "ופירש ואמר הנה יכה נוף משוש כל הארץ כי מתמציתה היה נשפע בעולם שובע שפע גדול מאד כנמצא ברז\"ל שאלו ידעו האומות מה חסרו לא החריבוה ויהיה נוף כד\"א נופו של אילן והוא כי עיר אלהינו בערך כללות העולם הוא כערך סעיף א' מכללות האילן ואמר הנה יופי של נוף אחד היה משוש כל הארץ כי מתמצית יופי נוף שפע הנוף ההוא מתברכת כל הארץ הוא מיפי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-05-s01-041",
@@ -426,7 +562,8 @@
           166,
           437
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-10",
@@ -475,7 +612,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5675-05-10"
+      "unresolved_source_id": "unres-cit-vaeschanan-5675-05-10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-02",
@@ -544,7 +682,8 @@
           "one_line_note_he": "מצודת דוד מפרש שהנביא מוכיח את ישראל על ששמחו בעת עשיית הרעות במקום לדאוג",
           "excerpt_he": "כי רעתכי. בעת תעשי הרעות אז תשמחי ולא תדאג עליהם ומה לי א״כ בהקרבנות ולמה תבואו בבה״מ:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-09",
@@ -628,7 +767,8 @@
           0,
           68
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-03",
@@ -699,7 +839,8 @@
         }
       ],
       "angle_id": "ang-551861f7",
-      "angle_label_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים"
+      "angle_label_he": "ביאור לקתה בכפלים במעבר השמחה והקרן אל האויבים המצירים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5675-05-04",
@@ -758,7 +899,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
       "angle_id": "ang-4e9d5671",
-      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות"
+      "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-05-s04-01",
@@ -832,7 +974,8 @@
           "one_line_note_he": "רש״י מבאר שהשב מאהבה זוכה לחיות אף מכוח העבירות עצמן שנהפכו לזכויות",
           "excerpt_he": "עליהם (חיו) [הוא] יחיה - על כל מה שעשה ואף על העבירות:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

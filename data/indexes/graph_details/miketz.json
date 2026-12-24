@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T19:59:48.509603+00:00",
+  "generated_at": "2026-12-24T11:56:12.208176+00:00",
   "section_id": "miketz",
   "section_title_he": "פרשת מקץ",
   "maamar_cards": [
@@ -1441,7 +1441,7 @@
       "display_a_he": "בראשית ל״ז:ב׳",
       "ref_b": "Proverbs 10:25",
       "display_b_he": "משלי י׳:כ״ה",
-      "pair_idf_score": 5.341,
+      "pair_idf_score": 5.926,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5677-01",
@@ -1508,7 +1508,43 @@
           "seg_index_b": 11
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Arakhin 15b:18",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bava Metzia 11a:4",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bava Metzia 58b:12",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
+          "target_work_he": "באר מים חיים",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:13",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ומשלי י׳:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-63-8-gen-4c4fda45fa",
@@ -1516,7 +1552,7 @@
       "display_a_he": "בראשית רבה ס״ג:ח׳",
       "ref_b": "Genesis 25:25",
       "display_b_he": "בראשית כ״ה:כ״ה",
-      "pair_idf_score": 7.624,
+      "pair_idf_score": 8.699,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5676-06",
@@ -1575,7 +1611,43 @@
           "seg_index_b": 6
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Aggadat Bereshit 59:1",
+          "target_work_he": "אגדת בראשית",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Amos 9:6",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 73:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 89:6",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 90:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ס״ג:ח׳ ובראשית כ״ה:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-proverbs-10-25-yoma-18a--3902a1baea",
@@ -1583,7 +1655,7 @@
       "display_a_he": "משלי י׳:כ״ה",
       "ref_b": "Yoma 18a:12",
       "display_b_he": "יומא י״ח ע״א",
-      "pair_idf_score": 6.199,
+      "pair_idf_score": 6.918,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5672-01",
@@ -1642,7 +1714,43 @@
           "seg_index_b": 11
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Abarbanel on Torah, Genesis 33:18:17",
+          "target_work_he": "אברבנאל",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        },
+        {
+          "target_ref": "Abarbanel on Torah, Genesis 33:1:1",
+          "target_work_he": "אברבנאל",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        },
+        {
+          "target_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
+          "target_work_he": "באר מים חיים",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        },
+        {
+          "target_ref": "Berakhot 19b:2",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 100:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-37-2-numbers-32--62d7b9243c",
@@ -1650,7 +1758,7 @@
       "display_a_he": "בראשית ל״ז:ב׳",
       "ref_b": "Numbers 32:22",
       "display_b_he": "במדבר ל״ב:כ״ב",
-      "pair_idf_score": 7.047,
+      "pair_idf_score": 7.854,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5677-01",
@@ -1701,7 +1809,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Arakhin 15b:18",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ובמדבר ל״ב:כ״ב)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:18",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ובמדבר ל״ב:כ״ב)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ובמדבר ל״ב:כ״ב)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 86:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ובמדבר ל״ב:כ״ב)."
+        },
+        {
+          "target_ref": "Deuteronomy 15:18",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ובמדבר ל״ב:כ״ב)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-numbers-32-22-proverbs-1-12ca8d05fa",
@@ -1709,7 +1853,7 @@
       "display_a_he": "במדבר ל״ב:כ״ב",
       "ref_b": "Proverbs 10:25",
       "display_b_he": "משלי י׳:כ״ה",
-      "pair_idf_score": 6.35,
+      "pair_idf_score": 7.064,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5677-01",
@@ -1760,7 +1904,43 @@
           "seg_index_b": 11
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Arakhin 15b:18",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר ל״ב:כ״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:18",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר ל״ב:כ״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר ל״ב:כ״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 86:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר ל״ב:כ״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Deuteronomy 15:18",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר ל״ב:כ״ב ומשלי י׳:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-37-7-proverbs-10-b6a0528e22",
@@ -1768,7 +1948,7 @@
       "display_a_he": "בראשית ל״ז:ז׳",
       "ref_b": "Proverbs 10:25",
       "display_b_he": "משלי י׳:כ״ה",
-      "pair_idf_score": 5.287,
+      "pair_idf_score": 5.976,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5677-01",
@@ -1819,58 +1999,43 @@
           "seg_index_b": 4
         }
       ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-bereshit-rabbah-89-3-psa-6ee1efad48",
-      "ref_a": "Bereshit Rabbah 89:3",
-      "display_a_he": "בראשית רבה פ״ט:ג׳",
-      "ref_b": "Psalms 40:5",
-      "display_b_he": "תהלים מ׳:ה׳",
-      "pair_idf_score": 8.085,
-      "maamar_occurrences": [
+      "external_bridges": [
         {
-          "maamar_id": "miketz-5671-01",
-          "title_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"א",
-          "seg_index_a": 4,
-          "seg_index_b": 4
+          "target_ref": "Abarbanel on Torah, Genesis 33:1:1",
+          "target_work_he": "אברבנאל",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ומשלי י׳:כ״ה)."
         },
         {
-          "maamar_id": "miketz-5672-01",
-          "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ב",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "target_ref": "Bava Metzia 11a:4",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ומשלי י׳:כ״ה)."
         },
         {
-          "maamar_id": "miketz-5675-01",
-          "title_he": "סוד חטא השתדלות יוסף במידת הביטחון ושתי שנות התיקון",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ה",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "target_ref": "Bereshit Rabbah 75:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ומשלי י׳:כ״ה)."
         },
         {
-          "maamar_id": "miketz-5677-01",
-          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "target_ref": "Bereshit Rabbah 84:13",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ומשלי י׳:כ״ה)."
         },
         {
-          "maamar_id": "miketz-5679-01",
-          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "target_ref": "Bereshit Rabbah 84:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ומשלי י׳:כ״ה)."
         }
-      ],
-      "external_bridges": []
+      ]
     },
     {
       "bridge_id": "rpb-genesis-41-51-genesis-41-e312c6598a",
@@ -1878,7 +2043,7 @@
       "display_a_he": "בראשית מ״א:נ״א",
       "ref_b": "Genesis 41:52",
       "display_b_he": "בראשית מ״א:נ״ב",
-      "pair_idf_score": 8.085,
+      "pair_idf_score": 8.959,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5681-01",
@@ -1921,7 +2086,130 @@
           "seg_index_b": 17
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 79:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 97:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 37:7",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 48:15",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        },
+        {
+          "target_ref": "Genesis 48:19",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:נ״א ובראשית מ״א:נ״ב)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-89-3-psa-6ee1efad48",
+      "ref_a": "Bereshit Rabbah 89:3",
+      "display_a_he": "בראשית רבה פ״ט:ג׳",
+      "ref_b": "Psalms 40:5",
+      "display_b_he": "תהלים מ׳:ה׳",
+      "pair_idf_score": 8.887,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "miketz-5671-01",
+          "title_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"א",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "miketz-5672-01",
+          "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ב",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5675-01",
+          "title_he": "סוד חטא השתדלות יוסף במידת הביטחון ושתי שנות התיקון",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ה",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-01",
+          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5679-01",
+          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ט",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 88:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 99:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Chagigah 4a:10",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Deuteronomy 15:18",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Deuteronomy 32:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-29-35-rashi-on-g-071b0030f7",
@@ -1929,7 +2217,7 @@
       "display_a_he": "בראשית כ״ט:ל״ה",
       "ref_b": "Rashi on Genesis 29:35:1",
       "display_b_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-      "pair_idf_score": 7.66,
+      "pair_idf_score": 8.68,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -1972,7 +2260,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Amos 9:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bamidbar Rabbah 18:23",
+          "target_work_he": "במדבר רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Berakhot 58a:16",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:16",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 98:20",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית כ״ט:ל״ה ורש\"י על בראשית כ״ט:ל״ה:א׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-37-7-rashi-on-ex-a0deeabc17",
@@ -1980,7 +2304,7 @@
       "display_a_he": "בראשית ל״ז:ז׳",
       "ref_b": "Rashi on Exodus 1:5:1",
       "display_b_he": "רש\"י על שמות א׳:ה׳:א׳",
-      "pair_idf_score": 6.842,
+      "pair_idf_score": 7.751,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5677-01",
@@ -2023,7 +2347,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 34:10",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:10",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:9",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 98:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ז׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-genesis-39-12-proverbs-1-2a31304774",
@@ -2031,7 +2391,7 @@
       "display_a_he": "בראשית ל״ט:י״ב",
       "ref_b": "Proverbs 10:25",
       "display_b_he": "משלי י׳:כ״ה",
-      "pair_idf_score": 6.199,
+      "pair_idf_score": 7.035,
       "maamar_occurrences": [
         {
           "maamar_id": "miketz-5678-01",
@@ -2074,7 +2434,43 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 73:7",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ט:י״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 75:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ט:י״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:14",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ט:י״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 85:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ט:י״ב ומשלי י׳:כ״ה)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 89:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ט:י״ב ומשלי י׳:כ״ה)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-2-4-rash-369511b185",
@@ -2082,7 +2478,7 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Rashi on Genesis 29:35:1",
       "display_b_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-      "pair_idf_score": 6.06,
+      "pair_idf_score": 6.844,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -2125,93 +2521,36 @@
           "seg_index_b": 3
         }
       ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-bereshit-rabbah-91-1-job-b9a8a7b1d5",
-      "ref_a": "Bereshit Rabbah 91:1",
-      "display_a_he": "בראשית רבה צ״א:א׳",
-      "ref_b": "Job 12:14",
-      "display_b_he": "איוב י״ב:י״ד",
-      "pair_idf_score": 8.856,
-      "maamar_occurrences": [
+      "external_bridges": [
         {
-          "maamar_id": "miketz-5671-01",
-          "title_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"א",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "target_ref": "Exodus 20:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
         },
         {
-          "maamar_id": "miketz-5673-04",
-          "title_he": "עצת השבטים במכירת יוסף ובנייתה בימות המשיח",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 1,
-          "seg_index_b": 1
+          "target_ref": "I Samuel 2:1",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
         },
         {
-          "maamar_id": "miketz-5678-01",
-          "title_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ח",
-          "seg_index_a": 12,
-          "seg_index_b": 12
+          "target_ref": "Proverbs 6:23",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
         },
         {
-          "maamar_id": "miketz-5679-01",
-          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 3,
-          "seg_index_b": 3
+          "target_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+          "target_work_he": "סידור ותפילה",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה ב׳:ד׳ ורש\"י על בראשית כ״ט:ל״ה:א׳)."
         }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-deuteronomy-15-18-psalms-f4ed569c76",
-      "ref_a": "Deuteronomy 15:18",
-      "display_a_he": "דברים ט״ו:י״ח",
-      "ref_b": "Psalms 40:5",
-      "display_b_he": "תהלים מ׳:ה׳",
-      "pair_idf_score": 8.636,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "miketz-5672-01",
-          "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ב",
-          "seg_index_a": 5,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "miketz-5675-01",
-          "title_he": "סוד חטא השתדלות יוסף במידת הביטחון ושתי שנות התיקון",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ה",
-          "seg_index_a": 4,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "miketz-5677-01",
-          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "miketz-5679-01",
-          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": []
+      ]
     },
     {
       "bridge_id": "rpb-genesis-41-21-zohar-pinc-b68aaddd73",
@@ -2219,7 +2558,7 @@
       "display_a_he": "בראשית מ״א:כ״א",
       "ref_b": "Zohar, Pinchas 105:37",
       "display_b_he": "זוהר הקדוש, פינחס ק״ה:ל״ז",
-      "pair_idf_score": 8.636,
+      "pair_idf_score": 9.822,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-09",
@@ -2254,7 +2593,280 @@
           "seg_index_b": 12
         }
       ],
-      "external_bridges": []
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 2:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 44:17",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+          "target_work_he": "חובות הלבבות",
+          "target_stream": "mussar_machshavah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Exodus 10:23",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        },
+        {
+          "target_ref": "Genesis 15:12",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״א:כ״א וזוהר הקדוש, פינחס ק״ה:ל״ז)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-91-1-job-b9a8a7b1d5",
+      "ref_a": "Bereshit Rabbah 91:1",
+      "display_a_he": "בראשית רבה צ״א:א׳",
+      "ref_b": "Job 12:14",
+      "display_b_he": "איוב י״ב:י״ד",
+      "pair_idf_score": 9.732,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "miketz-5671-01",
+          "title_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"א",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5673-04",
+          "title_he": "עצת השבטים במכירת יוסף ובנייתה בימות המשיח",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "miketz-5678-01",
+          "title_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 12,
+          "seg_index_b": 12
+        },
+        {
+          "maamar_id": "miketz-5679-01",
+          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ט",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Isaiah 8:6",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:א׳ ואיוב י״ב:י״ד)."
+        },
+        {
+          "target_ref": "Proverbs 31:15",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:א׳ ואיוב י״ב:י״ד)."
+        },
+        {
+          "target_ref": "Psalms 106:18",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:א׳ ואיוב י״ב:י״ד)."
+        },
+        {
+          "target_ref": "Sanhedrin 94b:5",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:א׳ ואיוב י״ב:י״ד)."
+        },
+        {
+          "target_ref": "Sukkah 52b:11",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:א׳ ואיוב י״ב:י״ד)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-deuteronomy-15-18-psalms-f4ed569c76",
+      "ref_a": "Deuteronomy 15:18",
+      "display_a_he": "דברים ט״ו:י״ח",
+      "ref_b": "Psalms 40:5",
+      "display_b_he": "תהלים מ׳:ה׳",
+      "pair_idf_score": 9.475,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "miketz-5672-01",
+          "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ב",
+          "seg_index_a": 5,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5675-01",
+          "title_he": "סוד חטא השתדלות יוסף במידת הביטחון ושתי שנות התיקון",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ה",
+          "seg_index_a": 4,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-01",
+          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5679-01",
+          "title_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ט",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 88:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (דברים ט״ו:י״ח ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 89:3",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (דברים ט״ו:י״ח ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Deuteronomy 32:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (דברים ט״ו:י״ח ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Midrash Tehillim 23:2",
+          "target_work_he": "מדרש תהלים",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (דברים ט״ו:י״ח ותהלים מ׳:ה׳)."
+        },
+        {
+          "target_ref": "Proverbs 10:25",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (דברים ט״ו:י״ח ותהלים מ׳:ה׳)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-bamidbar-rabbah-15-6-ram-2ae1bb1c33",
+      "ref_a": "Bamidbar Rabbah 15:6",
+      "display_a_he": "במדבר רבה ט״ו:ו׳",
+      "ref_b": "Ramban on Numbers 8:2:1",
+      "display_b_he": "רמב\"ן על במדבר ח׳:ב׳:א׳",
+      "pair_idf_score": 9.468,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "chanukah-5678-01",
+          "title_he": "חנוכה כעצרת של תשרי: נצחיות הנרות מכוח קיום התורה",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "chanukah-5684-02",
+          "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"ד",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "miketz-5673-07",
+          "title_he": "שרידות נרות חנוכה בגבולין מכוח פתיחת אהרן הכהן",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-05",
+          "title_he": "קיום כהונת אהרן בגלות בנרות חנוכה לעומת כריתת מלכות דוד",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereishit Rabbah 22:4",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Bnei Yissaschar, Kislev and Tevet 4:105:1",
+          "target_work_he": "בני יששכר",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Ezekiel 37:25",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Numbers 8:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Song of Songs 5:1:2",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        }
+      ]
     }
   ],
   "mashal_index": [

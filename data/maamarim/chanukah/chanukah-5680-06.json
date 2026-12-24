@@ -280,6 +280,101 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "חַיּוּתָם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "קדימת נר חנוכה לנר שבת והבדלה ודיוק לשון רבת את ריבם",
+          "boundary_hash": "a691ae062e0a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "הענ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "הענ"
+          },
+          "role_marginals": {
+            "opening": 0.3848,
+            "kushya": 0.4254,
+            "mashal": 0.0386,
+            "yesod": 0.0919,
+            "tirutz": 0.0368,
+            "avodah": 0.0224
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "הגבהת נפש ישראל מייאוש וכניעה למעמד בעלי ריב מול היוונים",
+          "boundary_hash": "4a42d4378e0e",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              125
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.0207,
+            "kushya": 0.6324,
+            "mashal": 0.0587,
+            "yesod": 0.2392,
+            "tirutz": 0.0384,
+            "avodah": 0.0105
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "פירוש שלושת שלבי רבת את ריבם דנת דינם ונקמת נקמתם",
+          "boundary_hash": "e6edebc7fc06",
+          "phrase_span": {
+            "word_range": [
+              125,
+              133
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              161
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.5699,
+            "mashal": 0.1043,
+            "yesod": 0.2677,
+            "tirutz": 0.0409,
+            "avodah": 0.0138
+          }
+        }
       ]
     },
     {
@@ -411,6 +506,47 @@
           "char_end": 259,
           "phrase_he": "עון זוטרא משתכח",
           "gloss_he": "נמצא ומתגלה אפילו חטא קטן בחיפוש מדוקדק"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
+          "boundary_hash": "9f85045e74da",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0134,
+            "mashal": 0.0272,
+            "yesod": 0.9198,
+            "tirutz": 0.0332,
+            "avodah": 0.0056
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -619,7 +755,105 @@
           }
         ]
       },
-      "step_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+      "step_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "נר שבת מורה על הכנעת הגוף לנשמה והשכנת שלום בתוך האדם",
+          "boundary_hash": "3eca44c32589",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0289,
+            "mashal": 0.0624,
+            "yesod": 0.332,
+            "tirutz": 0.5537,
+            "avodah": 0.0216
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "הרחקת זיכרון החטאים בשבת בבחינת כל מלאכתך עשויה להשכנת שלום",
+          "boundary_hash": "a710c961fbe3",
+          "phrase_span": {
+            "word_range": [
+              61,
+              78
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              61,
+              118
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0198,
+            "mashal": 0.0359,
+            "yesod": 0.2757,
+            "tirutz": 0.6337,
+            "avodah": 0.0345
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "ניגוד נר שבת לנר חנוכה המבאר קדימת נר חנוכה והבדלה",
+          "boundary_hash": "7532076f3588",
+          "phrase_span": {
+            "word_range": [
+              118,
+              135
+            ],
+            "checksum_3cons": "אכה"
+          },
+          "extent_span": {
+            "word_range": [
+              118,
+              178
+            ],
+            "checksum_3cons": "אכה"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.0057,
+            "mashal": 0.0071,
+            "yesod": 0.0333,
+            "tirutz": 0.8536,
+            "avodah": 0.0999
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -670,7 +904,40 @@
           }
         ]
       },
-      "step_he": "יישוב קושיית התוספות מדוע כבתה בשבת אינו זקוק להדליק מחדש"
+      "step_he": "יישוב קושיית התוספות מדוע כבתה בשבת אינו זקוק להדליק מחדש",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "יישוב קושיית התוספות מדוע כבתה בשבת אינו זקוק להדליק מחדש",
+          "boundary_hash": "5c911fa6ff48",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              19
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0197,
+            "mashal": 0.015,
+            "yesod": 0.0243,
+            "tirutz": 0.1551,
+            "avodah": 0.7838
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -733,7 +1000,8 @@
           68,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s02-04",
@@ -793,7 +1061,8 @@
         ]
       ],
       "angle_id": "ang-7feb23ef",
-      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם"
+      "angle_label_he": "ביאור רבת את ריבם כהתעוררות משמים שהקימה את ישראל מייאושם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-06-s02-01",
@@ -854,7 +1123,8 @@
         ]
       ],
       "angle_id": "ang-14bc0bc3",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s02-05",
@@ -923,7 +1193,8 @@
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "הקדמת ייחוס הדברים והבאת הפסוק במלואו"
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s02-06",
@@ -995,7 +1266,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s02-09",
@@ -1045,7 +1317,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_109.7"
+      "source_version_url": "https://www.sefaria.org/Psalms_109.7",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-01",
@@ -1110,7 +1383,8 @@
         ]
       ],
       "angle_id": "ang-09e42d19",
-      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-02",
@@ -1170,7 +1444,8 @@
         ]
       ],
       "angle_id": "ang-2146b441",
-      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-03",
@@ -1228,7 +1503,8 @@
           249,
           317
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-04",
@@ -1278,7 +1554,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1"
+      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-06",
@@ -1343,7 +1620,8 @@
           160,
           257
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-05",
@@ -1409,7 +1687,8 @@
         }
       ],
       "angle_id": "ang-0eae16c5",
-      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s04-02",
@@ -1459,7 +1738,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-04-s04-02"
+      "unresolved_source_id": "unres-cit-chanukah-5680-04-s04-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s04-04",
@@ -1510,7 +1790,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_38.4",
       "angle_id": "ang-22b36856",
-      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s04-05",
@@ -1570,7 +1851,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
       "angle_id": "ang-e82e16e3",
-      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה"
+      "angle_label_he": "טעם שוני נר שבת המשכין שלום מנר חנוכה המעורר מריבה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s05-01",
@@ -1622,7 +1904,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1667,7 +1950,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0002",
+      "theme_id": "kavah-ein-zakuk-lah",
       "centrality": "core",
       "distinctive_contribution_he": "יישוב קושיית התוספות בשבת כ\"א ע\"ב על פי חוסר השייכות של עבודת נר חנוכה בעיצומה של שבת."
     }

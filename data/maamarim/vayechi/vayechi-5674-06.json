@@ -187,6 +187,70 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הַנְּבִיאִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הצגת משל המדרש והתמיהה על כיסוי הקץ מיעקב",
+          "boundary_hash": "504a3eb5e4f1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0962,
+            "kushya": 0.7198,
+            "mashal": 0.039,
+            "yesod": 0.043,
+            "tirutz": 0.0838,
+            "avodah": 0.0183
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "יישוב הדברים על פי תרגום יונתן בשל התגלות השכינה",
+          "boundary_hash": "6dd188a8c1a6",
+          "phrase_span": {
+            "word_range": [
+              85,
+              102
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              202
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.3899,
+            "mashal": 0.1555,
+            "yesod": 0.2681,
+            "tirutz": 0.1634,
+            "avodah": 0.0181
+          }
+        }
       ]
     },
     {
@@ -246,7 +310,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "התאמת המשל לנמשל וסילוק קושיית בעל יפה תואר",
+          "boundary_hash": "d7c87f9ec796",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              92
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0282,
+            "mashal": 0.0627,
+            "yesod": 0.4617,
+            "tirutz": 0.4281,
+            "avodah": 0.0184
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -315,7 +413,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
+          "boundary_hash": "b45cf139111b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              103
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0154,
+            "mashal": 0.0145,
+            "yesod": 0.0406,
+            "tirutz": 0.8548,
+            "avodah": 0.0728
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -375,7 +507,8 @@
         ]
       ],
       "angle_id": "ang-b2cbfd06",
-      "angle_label_he": "קושיית המדרש על ראיית יעקב את השכינה בעת גילוי הקץ"
+      "angle_label_he": "קושיית המדרש על ראיית יעקב את השכינה בעת גילוי הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-06-01",
@@ -431,7 +564,8 @@
           69,
           99
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s01-130",
@@ -487,7 +621,8 @@
           "char_end": 1054,
           "exact_text": "התרגום יונתן שבשביל התגלות איקר שכינתא דה' קיצא דעתיד מלכא משיחא למיתי אתכסי מיני'"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-06-s01-02",
@@ -546,7 +681,8 @@
           255,
           304
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-06-05",
@@ -615,7 +751,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s02-131",
@@ -665,7 +802,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yefeh_To%27ar_on_Bereshit_Rabbah_98.2.6"
+      "source_version_url": "https://www.sefaria.org/Yefeh_To%27ar_on_Bereshit_Rabbah_98.2.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-06-07",
@@ -738,7 +876,8 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah%2C_Genesis_49.1.1",
-      "unresolved_source_id": "unres-db298a6d0c"
+      "unresolved_source_id": "unres-db298a6d0c",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-06-06",
@@ -814,7 +953,8 @@
           45,
           111
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-06-09",
@@ -901,7 +1041,8 @@
           255,
           304
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s03-132",
@@ -950,7 +1091,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-06-s03-01",
@@ -1011,7 +1153,8 @@
         ]
       ],
       "angle_id": "ang-0914bda8",
-      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק"
+      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s03-133",
@@ -1076,7 +1219,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-06-s03-02",
@@ -1137,7 +1281,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

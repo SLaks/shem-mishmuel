@@ -237,6 +237,181 @@
           "phrase_he": "דבעתיקא תליא מילתא",
           "gloss_he": "שהדבר תלוי במדרגת עתיקא העליונה הנעתקת מהשגת התעוררות האדם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "קושית כבתה אין זקוק לה ותורת האבני נזר בפירוש עתיקא",
+          "boundary_hash": "f6557672ee1b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "להב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "להב"
+          },
+          "role_marginals": {
+            "opening": 0.1542,
+            "kushya": 0.5641,
+            "mashal": 0.0466,
+            "yesod": 0.1885,
+            "tirutz": 0.0281,
+            "avodah": 0.0185
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "תמיהה כיצד מעוררת הדלקתנו אור עליון ונעלה מעבודת האדם",
+          "boundary_hash": "563d50a0f772",
+          "phrase_span": {
+            "word_range": [
+              50,
+              59
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.271,
+            "mashal": 0.0215,
+            "yesod": 0.6777,
+            "tirutz": 0.0163,
+            "avodah": 0.0047
+          },
+          "hinge_span": {
+            "word_range": [
+              50,
+              52
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "האור העליון שופע תמיד מן המנורה ורק מסכים מסתירים אותו",
+          "boundary_hash": "5055dc9158bd",
+          "phrase_span": {
+            "word_range": [
+              68,
+              83
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              68,
+              91
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.1752,
+            "mashal": 0.0982,
+            "yesod": 0.626,
+            "tirutz": 0.074,
+            "avodah": 0.0212
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "yesod",
+          "summary_he": "תפקיד ההדלקה לגולל המסכים ולהתיר השפעת האור מאליו",
+          "boundary_hash": "dbf4bdb20480",
+          "phrase_span": {
+            "word_range": [
+              91,
+              101
+            ],
+            "checksum_3cons": "ובה"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              112
+            ],
+            "checksum_3cons": "ובה"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.1898,
+            "mashal": 0.1141,
+            "yesod": 0.6027,
+            "tirutz": 0.0638,
+            "avodah": 0.0257
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "yesod",
+          "summary_he": "זכיית הדורות להסרת החיצוניות בזכות מסירת גופם של החשמונאים",
+          "boundary_hash": "a3f514e34a1c",
+          "phrase_span": {
+            "word_range": [
+              112,
+              129
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              112,
+              163
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0084,
+            "mashal": 0.0162,
+            "yesod": 0.9444,
+            "tirutz": 0.0257,
+            "avodah": 0.0046
+          },
+          "hinge_span": {
+            "word_range": [
+              112,
+              114
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -527,6 +702,188 @@
           "phrase_he": "בני בקתא חדא נינהו",
           "gloss_he": "נרות וקטורת שרויים יחד ומאירים משורש רוחני אחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "מדרש הרמב\"ן על נצחיות נרות אהרן הרמוזים בחנוכה",
+          "boundary_hash": "7368ac31c3e2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.0482,
+            "mashal": 0.0793,
+            "yesod": 0.3938,
+            "tirutz": 0.4491,
+            "avodah": 0.0229
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "קושית לשון המדרש אל מול פני המנורה בנרות חנוכה",
+          "boundary_hash": "46adec952673",
+          "phrase_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "ולכ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.4767,
+            "mashal": 0.0395,
+            "yesod": 0.2504,
+            "tirutz": 0.2055,
+            "avodah": 0.0269
+          },
+          "hinge_span": {
+            "word_range": [
+              52,
+              54
+            ],
+            "checksum_3cons": "ולכ"
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "ביאור הנרות הדולקים לעולם במנורה העליונה משעת הדלקת אהרן",
+          "boundary_hash": "3419fcb964b4",
+          "phrase_span": {
+            "word_range": [
+              70,
+              88
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              70,
+              99
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0438,
+            "mashal": 0.0575,
+            "yesod": 0.2889,
+            "tirutz": 0.5268,
+            "avodah": 0.082
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "הסבר כבתה אין זקוק לה כהסרת המסך ברגע ההדלקה",
+          "boundary_hash": "673482931d5b",
+          "phrase_span": {
+            "word_range": [
+              99,
+              117
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              99,
+              121
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0087,
+            "mashal": 0.0075,
+            "yesod": 0.0349,
+            "tirutz": 0.917,
+            "avodah": 0.0311
+          },
+          "hinge_span": {
+            "word_range": [
+              99,
+              101
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "חילוק בין הדלקת המקדש בדרגת מלאך לבין הדלקתנו בגבולין",
+          "boundary_hash": "0fce75a3da89",
+          "phrase_span": {
+            "word_range": [
+              126,
+              140
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              121,
+              226
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.2795,
+            "mashal": 0.0097,
+            "yesod": 0.0312,
+            "tirutz": 0.5819,
+            "avodah": 0.0964
+          },
+          "hinge_span": {
+            "word_range": [
+              126,
+              127
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -594,7 +951,8 @@
           372,
           443
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s09-03",
@@ -652,7 +1010,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s09-04",
@@ -701,7 +1060,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5671-01-s09-04"
+      "unresolved_source_id": "unres-cit-chanukah-5671-01-s09-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s09-05",
@@ -759,7 +1119,8 @@
         ]
       ],
       "angle_id": "ang-8d6c7fb7",
-      "angle_label_he": "הסרת המסכים בהדלקה בכח מסירות הנפש לגילוי אור עתיקא השופע"
+      "angle_label_he": "הסרת המסכים בהדלקה בכח מסירות הנפש לגילוי אור עתיקא השופע",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s09-06",
@@ -817,7 +1178,8 @@
         ]
       ],
       "angle_id": "ang-de269c3c",
-      "angle_label_he": "הסרת המסכים בהדלקה בכח מסירות הנפש לגילוי אור עתיקא השופע"
+      "angle_label_he": "הסרת המסכים בהדלקה בכח מסירות הנפש לגילוי אור עתיקא השופע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s09-07",
@@ -868,7 +1230,8 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%A1%D7%99%D7%A4%D7%95%D7%9F/%D7%A7%D7%99%D7%A0%D7%AA_%D7%99%D7%95%D7%A1%D7%A3/%D7%98%D7%A2%D7%9E%D7%99%D7%9D",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s10-03",
@@ -954,7 +1317,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s10-02",
@@ -1035,7 +1399,8 @@
         ]
       ],
       "angle_id": "ang-fde78242",
-      "angle_label_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה"
+      "angle_label_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s10-09",
@@ -1091,7 +1456,8 @@
           0,
           45
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s10-10",
@@ -1140,7 +1506,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_27.9"
+      "source_version_url": "https://www.sefaria.org/Proverbs_27.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5671-06-s02-003",
@@ -1190,7 +1557,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Beha%27alotcha_2.11"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Beha%27alotcha_2.11",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1308,7 +1676,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0178",
+      "theme_id": "kavah-zakuk-lah",
       "centrality": "flagship",
       "distinctive_contribution_he": "ההדלקה מסלקת את המסך המבדיל ומגלה את המנורה העליונה הדולקת לעולם"
     }

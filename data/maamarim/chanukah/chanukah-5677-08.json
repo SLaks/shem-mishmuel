@@ -412,6 +412,166 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וְאֵיכוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "מפלת יוון למעלה מן הטבע בכוח מסירות הנפש של החשמונאים",
+          "boundary_hash": "53b091a8b0c9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "עני"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              142
+            ],
+            "checksum_3cons": "עני"
+          },
+          "role_marginals": {
+            "opening": 0.3106,
+            "kushya": 0.3189,
+            "mashal": 0.0749,
+            "yesod": 0.0943,
+            "tirutz": 0.1588,
+            "avodah": 0.0424
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "משמעות שמונה הימים שלמעלה משבעת ימי הבריאה וביאור פיוט מעוז צור",
+          "boundary_hash": "90e355e7af12",
+          "phrase_span": {
+            "word_range": [
+              142,
+              149
+            ],
+            "checksum_3cons": "וכד"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              211
+            ],
+            "checksum_3cons": "וכד"
+          },
+          "role_marginals": {
+            "opening": 0.0141,
+            "kushya": 0.4375,
+            "mashal": 0.1193,
+            "yesod": 0.2415,
+            "tirutz": 0.1541,
+            "avodah": 0.0335
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "הנחת הנרות מבחוץ כי עצם ההארה העליונה היא השמירה מפני החיצונים",
+          "boundary_hash": "110caf05ae49",
+          "phrase_span": {
+            "word_range": [
+              211,
+              219
+            ],
+            "checksum_3cons": "ומט"
+          },
+          "extent_span": {
+            "word_range": [
+              211,
+              284
+            ],
+            "checksum_3cons": "ומט"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0809,
+            "mashal": 0.1128,
+            "yesod": 0.4015,
+            "tirutz": 0.3708,
+            "avodah": 0.0314
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "הארת חכמה ברשות הרבים והנרות הנקראים קודש כהתכללות השמונה ימים",
+          "boundary_hash": "4d45ba1c0633",
+          "phrase_span": {
+            "word_range": [
+              284,
+              290
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              284,
+              382
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0252,
+            "mashal": 0.0502,
+            "yesod": 0.2017,
+            "tirutz": 0.6875,
+            "avodah": 0.0346
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "מדת נוצר חסד בליל שמיני כשמירת הכלל כולו מפני כוחות חיצוניים",
+          "boundary_hash": "5602b2c9fa79",
+          "phrase_span": {
+            "word_range": [
+              382,
+              400
+            ],
+            "checksum_3cons": "וככ"
+          },
+          "extent_span": {
+            "word_range": [
+              382,
+              445
+            ],
+            "checksum_3cons": "וככ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0137,
+            "mashal": 0.014,
+            "yesod": 0.0319,
+            "tirutz": 0.8105,
+            "avodah": 0.1292
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -460,6 +620,39 @@
           "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת והיא",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "וְהִיא"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "avodah",
+          "summary_he": "הדרכת עבודה להתעורר בהתלהבות מעל הטבע המגנה ממחשבות רעות",
+          "boundary_hash": "394c0bf528de",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0349,
+            "mashal": 0.0271,
+            "yesod": 0.0445,
+            "tirutz": 0.276,
+            "avodah": 0.6138
+          }
         }
       ]
     }
@@ -520,7 +713,8 @@
           290,
           344
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-03",
@@ -569,7 +763,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5677-07-s02-03"
+      "unresolved_source_id": "unres-cit-chanukah-5677-07-s02-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-04",
@@ -627,7 +822,8 @@
           538,
           594
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-05",
@@ -687,7 +883,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5677-08-s02-01",
@@ -745,7 +942,8 @@
           122,
           144
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-07",
@@ -803,7 +1001,8 @@
         ]
       ],
       "angle_id": "ang-549c8258",
-      "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת"
+      "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-08",
@@ -854,7 +1053,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_1.20",
       "angle_id": "ang-35e5492a",
-      "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת"
+      "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-08-s02-028",
@@ -911,7 +1111,8 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-d8ea872cd9"
+      "unresolved_source_id": "unres-d8ea872cd9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-10",
@@ -978,7 +1179,8 @@
         }
       ],
       "angle_id": "ang-5a4b8bfa",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-07-s02-13",
@@ -1038,7 +1240,8 @@
         ]
       ],
       "angle_id": "ang-b661a4e4",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

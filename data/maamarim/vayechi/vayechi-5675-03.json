@@ -223,6 +223,39 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "וּפַרְנָסָה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
+          "boundary_hash": "ea78e5c773ca",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.5316,
+            "kushya": 0.4033,
+            "mashal": 0.0188,
+            "yesod": 0.0195,
+            "tirutz": 0.0193,
+            "avodah": 0.0076
+          }
+        }
       ]
     },
     {
@@ -406,7 +439,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "ביאור מקור קושי הלידה והפרנסה מהתגשמות הגוף והמזון אחר החטא",
+          "boundary_hash": "3c5762a1aeac",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              289
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.7846,
+            "mashal": 0.0219,
+            "yesod": 0.1771,
+            "tirutz": 0.0093,
+            "avodah": 0.0019
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -449,6 +515,40 @@
           "phrase_he": "הרכבה שכניות",
           "gloss_he": "צירוף שבו הרוח והגוף סמוכים אך נבדלים במהותם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "הסבר יתרון קושי הפרנסה על הלידה מחמת איחוד הרוחני בחומר המאכל",
+          "boundary_hash": "395d00da9997",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.2113,
+            "mashal": 0.3496,
+            "yesod": 0.3283,
+            "tirutz": 0.0925,
+            "avodah": 0.0153
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -466,7 +566,48 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "הקבלה בין גאולת הגוף והנפש לבין פרנסה גשמית ורוחנית כפולה"
+      "step_he": "הקבלה בין גאולת הגוף והנפש לבין פרנסה גשמית ורוחנית כפולה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "הקבלה בין גאולת הגוף והנפש לבין פרנסה גשמית ורוחנית כפולה",
+          "boundary_hash": "71ea9cbc69b3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0336,
+            "mashal": 0.0645,
+            "yesod": 0.1546,
+            "tirutz": 0.7342,
+            "avodah": 0.011
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -531,7 +672,41 @@
           "expanded_he": "דאם לא הכי"
         }
       ],
-      "step_he": "ביאור גאולה בכל יום מתוך צמצום הבריאה והגבלת התגשמות העולם"
+      "step_he": "ביאור גאולה בכל יום מתוך צמצום הבריאה והגבלת התגשמות העולם",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "yesod",
+          "summary_he": "ביאור גאולה בכל יום מתוך צמצום הבריאה והגבלת התגשמות העולם",
+          "boundary_hash": "eb19d26d6b34",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ואמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              89
+            ],
+            "checksum_3cons": "ואמ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0317,
+            "mashal": 0.0433,
+            "yesod": 0.5716,
+            "tirutz": 0.3173,
+            "avodah": 0.034
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -793,7 +968,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "tirutz",
+          "summary_he": "הקושיא מדוע הבוקר של חסד הוא עת משפט לרשעים",
+          "boundary_hash": "aa8e6eac171d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.1387,
+            "mashal": 0.0387,
+            "yesod": 0.1488,
+            "tirutz": 0.5727,
+            "avodah": 0.1
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "tirutz",
+          "summary_he": "יישוב הדין מצד הצמצום וביאור עליונות הפרנסה במדרגת עתיקא",
+          "boundary_hash": "737728f7fe6d",
+          "phrase_span": {
+            "word_range": [
+              65,
+              81
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              283
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.018,
+            "mashal": 0.0161,
+            "yesod": 0.0475,
+            "tirutz": 0.8246,
+            "avodah": 0.0917
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -868,7 +1109,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-03-s01-01",
@@ -948,7 +1190,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-03-s01-02",
@@ -1013,7 +1256,8 @@
           70,
           98
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-07",
@@ -1080,7 +1324,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-03-s01-02",
@@ -1132,7 +1377,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_145.16",
       "angle_id": "ang-e7270727",
-      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
+      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-03-s01-03",
@@ -1188,7 +1434,8 @@
           67,
           101
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-03-02-037",
@@ -1262,7 +1509,8 @@
           69,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s02-170",
@@ -1318,7 +1566,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Kedoshim_8.1"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Kedoshim_8.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-08",
@@ -1387,7 +1636,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s02-171",
@@ -1445,7 +1695,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-10",
@@ -1513,7 +1764,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vayechi-5675-03-s02-171"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-03-02-038",
@@ -1581,7 +1833,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-11",
@@ -1649,7 +1902,8 @@
         }
       ],
       "angle_id": "ang-b70b66c9",
-      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
+      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s02-173",
@@ -1703,7 +1957,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Likkutei_Torah%2C_Tzav_7.11"
+      "source_version_url": "https://www.sefaria.org/Likkutei_Torah%2C_Tzav_7.11",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-03-s04-01",
@@ -1759,7 +2014,8 @@
           88,
           133
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5675-03-13",
@@ -1819,7 +2075,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_20.9.2"
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_20.9.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-14",
@@ -1875,7 +2132,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_8.1"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_8.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-20",
@@ -1924,7 +2182,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5675-03-20"
+      "unresolved_source_id": "unres-cit-vayechi-5675-03-20",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-03-05-039",
@@ -1977,7 +2236,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohev_Yisrael%2C_Vayakhel_3.2"
+      "source_version_url": "https://www.sefaria.org/Ohev_Yisrael%2C_Vayakhel_3.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5675-03-16",
@@ -2044,7 +2304,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Mishlei_10.1",
       "angle_id": "ang-68e4055d",
-      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא"
+      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-03",
@@ -2106,7 +2367,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_5.4"
+      "source_version_url": "https://www.sefaria.org/Psalms_5.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-17",
@@ -2173,7 +2435,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Psalms_5.4.1",
       "angle_id": "ang-beee23f0",
-      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא"
+      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-18",
@@ -2240,7 +2503,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_101.8",
       "angle_id": "ang-ae81139b",
-      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא"
+      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s06-174",
@@ -2307,7 +2571,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_20.9"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_20.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-03-s06-01",
@@ -2366,7 +2631,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s06-175",
@@ -2418,7 +2684,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Likkutei_Torah%2C_Tzav_7.11"
+      "source_version_url": "https://www.sefaria.org/Likkutei_Torah%2C_Tzav_7.11",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-03-s06-01",
@@ -2474,7 +2741,8 @@
           67,
           101
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-03-s06-176",
@@ -2530,7 +2798,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash%2C_Chukat_78"
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash%2C_Chukat_78",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-03-21",
@@ -2579,7 +2848,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5675-03-21"
+      "unresolved_source_id": "unres-cit-vayechi-5675-03-21",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

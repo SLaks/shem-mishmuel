@@ -154,7 +154,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "ציטוט פסוקי ברכת בני יוסף ודברי רש״י על סילוק השכינה",
+          "boundary_hash": "e15aec8e1428",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "role_marginals": {
+            "opening": 0.8368,
+            "kushya": 0.0818,
+            "mashal": 0.0196,
+            "yesod": 0.0248,
+            "tirutz": 0.0271,
+            "avodah": 0.01
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -211,7 +244,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "הקושיא כיצד הועילה תפילת יוסף כשסיבת סילוק השכינה לא נשתנתה",
+          "boundary_hash": "67816b0588fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              78
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.985,
+            "mashal": 0.004,
+            "yesod": 0.007,
+            "tirutz": 0.0016,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -276,7 +349,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "mashal",
+          "summary_he": "דיוק לשון לקחם על זרועותיו וקושיא על דין בשביל צאצאים",
+          "boundary_hash": "9c2d5f3141ed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.2986,
+            "mashal": 0.3221,
+            "yesod": 0.2806,
+            "tirutz": 0.0892,
+            "avodah": 0.0056
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -325,6 +431,40 @@
           "phrase_he": "סטרא דמסאבא",
           "gloss_he": "כינוי בזוהר לצד הטומאה והכוחות החיצוניים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "יסוד מיתת בית דין לביעור אחיזת כוחות חיצוניים מן הכלל",
+          "boundary_hash": "c954799810a2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0394,
+            "mashal": 0.0867,
+            "yesod": 0.7019,
+            "tirutz": 0.1471,
+            "avodah": 0.0234
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -345,7 +485,48 @@
           "expanded_he": "ואם כן"
         }
       ],
-      "step_he": "יישוב שמניעת הברכה ותפילת יוסף נועדו להגן על כלל השבט"
+      "step_he": "יישוב שמניעת הברכה ותפילת יוסף נועדו להגן על כלל השבט",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "יישוב שמניעת הברכה ותפילת יוסף נועדו להגן על כלל השבט",
+          "boundary_hash": "ce3322b478cb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              84
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.011,
+            "mashal": 0.0146,
+            "yesod": 0.1472,
+            "tirutz": 0.7956,
+            "avodah": 0.0313
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -412,7 +593,48 @@
           "expanded_he": "כולי"
         }
       ],
-      "step_he": "ביאור לשון קיחה כהגבהה רוחנית אל מעבר לזרועות אברהם ויצחק"
+      "step_he": "ביאור לשון קיחה כהגבהה רוחנית אל מעבר לזרועות אברהם ויצחק",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור לשון קיחה כהגבהה רוחנית אל מעבר לזרועות אברהם ויצחק",
+          "boundary_hash": "7a9cff1075fe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              136
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0052,
+            "mashal": 0.004,
+            "yesod": 0.011,
+            "tirutz": 0.9452,
+            "avodah": 0.0341
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -468,7 +690,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_48.8",
       "angle_id": "ang-199f4ae2",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-02-03",
@@ -526,7 +749,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
       "angle_id": "ang-3dd582fb",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-02-05",
@@ -591,7 +815,8 @@
         }
       ],
       "angle_id": "ang-67e8459a",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5682-02-s01-288",
@@ -641,7 +866,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s02-01",
@@ -699,7 +925,8 @@
           43,
           78
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5682-02-02",
@@ -757,7 +984,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_15.1",
       "angle_id": "ang-3f785f58",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה"
+      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-02-06",
@@ -826,7 +1054,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-02-07",
@@ -893,7 +1122,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -965,7 +1195,8 @@
           92,
           123
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s03-02",
@@ -1017,7 +1248,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
       "angle_id": "ang-c1c9fc91",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5682-02-08",
@@ -1067,7 +1299,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5682-02-08"
+      "unresolved_source_id": "unres-cit-vayechi-5682-02-08",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5682-02-s06-289",
@@ -1116,7 +1349,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s06-01",
@@ -1177,7 +1411,8 @@
         ]
       ],
       "angle_id": "ang-67e8459a",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -148,6 +148,39 @@
           "phrase_he": "משקל שני סלעים מילת",
           "gloss_he": "צמר רך ומשובח במשקל מועט של שני מטבעות סלע"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף",
+          "boundary_hash": "299122a7a66d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ועש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ועש"
+          },
+          "role_marginals": {
+            "opening": 0.3977,
+            "kushya": 0.5187,
+            "mashal": 0.0292,
+            "yesod": 0.024,
+            "tirutz": 0.0197,
+            "avodah": 0.0107
+          }
+        }
       ]
     },
     {
@@ -316,6 +349,72 @@
           "phrase_he": "מקורא דכל שייפי גופא",
           "gloss_he": "שורש ומקור החיות של כל איברי הגוף הרוחניים והגשמיים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "בגד מצויר כסמל למהות יוסף המאחדת את כל האורות",
+          "boundary_hash": "29d63c3da94d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0124,
+            "kushya": 0.3559,
+            "mashal": 0.0883,
+            "yesod": 0.5128,
+            "tirutz": 0.0248,
+            "avodah": 0.0058
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הצורך של מדת יוסף הכוללת במירוק ארבע צרות ובניסיון הברית",
+          "boundary_hash": "ac42ea060097",
+          "phrase_span": {
+            "word_range": [
+              53,
+              59
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              158
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0631,
+            "mashal": 0.0848,
+            "yesod": 0.7361,
+            "tirutz": 0.1008,
+            "avodah": 0.0122
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -478,6 +577,47 @@
           "phrase_he": "פס ידא די כתבא על הכותל",
           "gloss_he": "כף היד שנראתה בארמון בלשצר וכתבה את גזר דינו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
+          "boundary_hash": "2c022221ce2d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              106
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0736,
+            "mashal": 0.04,
+            "yesod": 0.6315,
+            "tirutz": 0.2397,
+            "avodah": 0.0146
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     },
     {
@@ -554,7 +694,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "יישוב הקושיא שהכתונת סימנה את מינוי יוסף המצריך ארבע צרות"
+      "step_he": "יישוב הקושיא שהכתונת סימנה את מינוי יוסף המצריך ארבע צרות",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב הקושיא שהכתונת סימנה את מינוי יוסף המצריך ארבע צרות",
+          "boundary_hash": "e6e80e4a80d6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0157,
+            "mashal": 0.0176,
+            "yesod": 0.0245,
+            "tirutz": 0.8998,
+            "avodah": 0.0416
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -652,6 +826,46 @@
           "phrase_he": "ד' בגדי לבן",
           "gloss_he": "ארבעה מלבושים לבנים שנהג האריז״ל ללבוש לכבוד קדושת השבת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "avodah",
+          "summary_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב",
+          "boundary_hash": "a776289c9610",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.0262,
+            "mashal": 0.0194,
+            "yesod": 0.2683,
+            "tirutz": 0.3134,
+            "avodah": 0.3701
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "והנ"
+          }
+        }
       ]
     }
   ],
@@ -711,7 +925,8 @@
         ]
       ],
       "angle_id": "ang-c83fb3f6",
-      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה"
+      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s20-02",
@@ -794,7 +1009,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף עומק בביאור מניין המוכרים והקדמת פוטיפר בראשי התיבות"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s20-03",
@@ -850,7 +1066,8 @@
           124,
           306
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-01",
@@ -906,7 +1123,8 @@
           102,
           135
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-02",
@@ -959,7 +1177,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-04",
@@ -1041,7 +1260,8 @@
         }
       ],
       "angle_id": "ang-1031831b",
-      "angle_label_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות"
+      "angle_label_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-07",
@@ -1097,7 +1317,8 @@
           106,
           150
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-08",
@@ -1150,7 +1371,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_39.12",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s21-09",
@@ -1208,7 +1430,8 @@
         ]
       ],
       "angle_id": "ang-f3c8fbff",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-01",
@@ -1279,7 +1502,8 @@
         }
       ],
       "angle_id": "ang-d65bd53c",
-      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-02",
@@ -1335,7 +1559,8 @@
           172,
           199
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-03",
@@ -1388,7 +1613,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Daniel_5.25",
       "angle_id": "ang-007a1cc0",
-      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-04",
@@ -1441,7 +1667,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Daniel_5.28",
       "angle_id": "ang-6702cc53",
-      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-02-s03-01",
@@ -1498,7 +1725,8 @@
           86,
           102
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-05",
@@ -1554,7 +1782,8 @@
           172,
           188
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-06",
@@ -1611,7 +1840,8 @@
           132,
           207
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s22-07",
@@ -1662,7 +1892,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_6.19"
+      "source_version_url": "https://www.sefaria.org/Proverbs_6.19",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s23-01",
@@ -1727,7 +1958,8 @@
           0,
           135
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-02-s04-01",
@@ -1794,7 +2026,8 @@
           0,
           33
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s23-02",
@@ -1847,7 +2080,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5678-02-s05-315",
@@ -1937,7 +2171,8 @@
         }
       ],
       "angle_id": "ang-2589d28a",
-      "angle_label_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב"
+      "angle_label_he": "הקבלת בגדי לבן בשבת לכתונת פסים ברחמים בלא עצב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s24-02",
@@ -1997,7 +2232,8 @@
         }
       ],
       "angle_id": "ang-39106b57",
-      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-02-s05-01",
@@ -2063,7 +2299,8 @@
           182,
           223
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5678-01-24-076",
@@ -2120,7 +2357,8 @@
           167,
           179
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2237,7 +2475,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0248",
+      "theme_id": "maasar-yosef-yesod",
       "centrality": "core",
       "distinctive_contribution_he": "סוד כתונת הפסים ביוסף כהקבלה לארבע גלויות ולבגדי לבן בשבת"
     }

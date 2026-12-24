@@ -181,7 +181,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "וימאן אביו ויאמר ידעתי בני ידעתי וגו' במדרש ידעתי מעשה ראובן ובלהה מעשה יהודה",
+          "boundary_hash": "be892eb2dfbe",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "role_marginals": {
+            "opening": 0.5956,
+            "kushya": 0.3472,
+            "mashal": 0.0141,
+            "yesod": 0.0177,
+            "tirutz": 0.019,
+            "avodah": 0.0065
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין דמשמע שיוסף לא ידע והלוא כולם היו בעלי רוח הקודש וראו את",
+          "boundary_hash": "b8911e01a04e",
+          "phrase_span": {
+            "word_range": [
+              70,
+              85
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              133
+            ],
+            "checksum_3cons": "האר"
+          },
+          "role_marginals": {
+            "opening": 0.0447,
+            "kushya": 0.9332,
+            "mashal": 0.0054,
+            "yesod": 0.0101,
+            "tirutz": 0.0058,
+            "avodah": 0.0007
+          },
+          "hinge_span": {
+            "word_range": [
+              70,
+              72
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -435,7 +506,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "תיאור זכות גדעון לעומת עונש עכן ותמיהה על סנגורייתו",
+          "boundary_hash": "2d927655a34a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              209
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.895,
+            "mashal": 0.0274,
+            "yesod": 0.0546,
+            "tirutz": 0.0181,
+            "avodah": 0.0015
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "יישוב הסנגוריא לפי הכלל מוטב שיעקר דבר לקידוש השם",
+          "boundary_hash": "c20e4b8ba83c",
+          "phrase_span": {
+            "word_range": [
+              209,
+              225
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              209,
+              395
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.004,
+            "kushya": 0.6681,
+            "mashal": 0.123,
+            "yesod": 0.156,
+            "tirutz": 0.0422,
+            "avodah": 0.0067
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -567,7 +702,73 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "תורת אביו שהטבע כסדר התורה והנס כהוראת שעה",
+          "boundary_hash": "b07f96697477",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0424,
+            "mashal": 0.0828,
+            "yesod": 0.7936,
+            "tirutz": 0.0707,
+            "avodah": 0.0082
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "חילוק בין ניסי מצרים המפורשים לניסים הנוספים שדרשו חכמים",
+          "boundary_hash": "48c2c14fe11a",
+          "phrase_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              189
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0236,
+            "mashal": 0.0504,
+            "yesod": 0.6377,
+            "tirutz": 0.2714,
+            "avodah": 0.0158
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -586,7 +787,41 @@
           "expanded_he": "ומכל מקום"
         }
       ],
-      "step_he": "יישוב תמיהת סנגוריית גדעון בכח סילוק חילול שם שמים"
+      "step_he": "יישוב תמיהת סנגוריית גדעון בכח סילוק חילול שם שמים",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב תמיהת סנגוריית גדעון בכח סילוק חילול שם שמים",
+          "boundary_hash": "87398b4f7332",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0274,
+            "mashal": 0.0525,
+            "yesod": 0.1506,
+            "tirutz": 0.7171,
+            "avodah": 0.0511
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -749,6 +984,79 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הַתּוֹרָה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "tirutz",
+          "summary_he": "אך יהושע תלמיד משרע\"ה שהי' נביא החורה שקבוע לעד ולעולמי עולמים,",
+          "boundary_hash": "2cd56bd965aa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              151
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0517,
+            "mashal": 0.042,
+            "yesod": 0.1071,
+            "tirutz": 0.6747,
+            "avodah": 0.122
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "yesod",
+          "summary_he": "[ויש לומר הטעם שלא הרגיש כי יוסף בעצמו הוא מדריגת התורה שקיים לעולם ולא",
+          "boundary_hash": "d363df8638f6",
+          "phrase_span": {
+            "word_range": [
+              156,
+              174
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              151,
+              200
+            ],
+            "checksum_3cons": "סבר"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.026,
+            "mashal": 0.0239,
+            "yesod": 0.478,
+            "tirutz": 0.3674,
+            "avodah": 0.1036
+          },
+          "hinge_span": {
+            "word_range": [
+              156,
+              158
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -888,7 +1196,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
+          "boundary_hash": "a0a3bc107bef",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              232
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0597,
+            "mashal": 0.0136,
+            "yesod": 0.0372,
+            "tirutz": 0.8125,
+            "avodah": 0.0753
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -961,7 +1303,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_48.19",
       "angle_id": "ang-14af3138",
-      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה"
+      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-02",
@@ -1017,7 +1360,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s01-163",
@@ -1069,7 +1413,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.19.2-3"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.19.2-3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s01-164",
@@ -1134,7 +1479,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-02-s01-01",
@@ -1201,7 +1547,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-02-s01-02",
@@ -1255,7 +1602,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_45.14",
       "angle_id": "ang-9084576f",
-      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה"
+      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-02-s01-03",
@@ -1313,7 +1661,8 @@
           110,
           157
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5675-02-09",
@@ -1371,7 +1720,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Judges_6.1",
       "angle_id": "ang-0c49a648",
-      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר"
+      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-10",
@@ -1451,7 +1801,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-02-s02-01",
@@ -1512,7 +1863,8 @@
         }
       ],
       "angle_id": "ang-7675c4b5",
-      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-12",
@@ -1570,7 +1922,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Judges_6.14.2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Judges_6.14.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s02-165",
@@ -1619,7 +1972,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-03",
@@ -1679,7 +2033,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25b.1",
       "angle_id": "ang-c344b2fb",
-      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר"
+      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-15",
@@ -1744,7 +2099,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Torah_Readings,_Torah_Reading_for_Shabbat_Mincha_&_Monday,_Thursday_104"
+      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Torah_Readings,_Torah_Reading_for_Shabbat_Mincha_&_Monday,_Thursday_104",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-16",
@@ -1807,7 +2163,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_29.23",
       "angle_id": "ang-7274e27b",
-      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר"
+      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-02-s02-01",
@@ -1865,7 +2222,8 @@
         ]
       ],
       "angle_id": "ang-2cb3038c",
-      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה"
+      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-25",
@@ -1914,7 +2272,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5675-02-25"
+      "unresolved_source_id": "unres-cit-vayechi-5675-02-25",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-17",
@@ -1970,7 +2329,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1"
+      "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-02-03-033",
@@ -2053,7 +2413,8 @@
           138,
           178
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-18",
@@ -2109,7 +2470,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_18.25.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_18.25.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5675-02-20",
@@ -2167,7 +2529,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.7",
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-26",
@@ -2216,7 +2579,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5675-02-26"
+      "unresolved_source_id": "unres-cit-vayechi-5675-02-26",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s06-168",
@@ -2302,7 +2666,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-02-s06-01",
@@ -2384,7 +2749,8 @@
         }
       ],
       "angle_id": "ang-14af3138",
-      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה"
+      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-02-06-035",
@@ -2450,7 +2816,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-23",
@@ -2525,7 +2892,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-vag-vayechi-5675-02-06-035"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-24",
@@ -2600,7 +2968,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_137.1"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_137.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s06-166",
@@ -2656,7 +3025,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.8"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-02-s06-167",
@@ -2705,7 +3075,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

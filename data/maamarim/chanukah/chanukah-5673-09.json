@@ -244,6 +244,167 @@
           "phrase_he": "עננין חשוכין",
           "gloss_he": "ארמית זוהרית: קליפות סתומות הבולעות ומונעות התגלות האור"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הקבלת מזוזה בימין ונר חנוכה בשמאל לימין מקרבת ושמאל דוחה",
+          "boundary_hash": "a555d0a05d14",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "מזו"
+          },
+          "role_marginals": {
+            "opening": 0.2113,
+            "kushya": 0.447,
+            "mashal": 0.0624,
+            "yesod": 0.1372,
+            "tirutz": 0.1109,
+            "avodah": 0.0311
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "קליפת עננים חשוכים הבולעת את האור כפרות הרעות בחלום פרעה",
+          "boundary_hash": "094407491176",
+          "phrase_span": {
+            "word_range": [
+              40,
+              58
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              40,
+              67
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.3133,
+            "mashal": 0.1025,
+            "yesod": 0.4266,
+            "tirutz": 0.1298,
+            "avodah": 0.0232
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "קושי דחיית קליפת הגאוה והעזות של יוון באמצעות האור לבדו",
+          "boundary_hash": "68170e7017d5",
+          "phrase_span": {
+            "word_range": [
+              67,
+              84
+            ],
+            "checksum_3cons": "וכת"
+          },
+          "extent_span": {
+            "word_range": [
+              67,
+              104
+            ],
+            "checksum_3cons": "וכת"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0342,
+            "mashal": 0.0635,
+            "yesod": 0.3631,
+            "tirutz": 0.5205,
+            "avodah": 0.0165
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "תיקון מידת העזות בשימוש הקדושה שביטל את בליעת האור",
+          "boundary_hash": "48591b8f8346",
+          "phrase_span": {
+            "word_range": [
+              104,
+              122
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              104,
+              161
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.1154,
+            "mashal": 0.0481,
+            "yesod": 0.3455,
+            "tirutz": 0.4484,
+            "avodah": 0.0416
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "כוח הנר לדורות לדחות גאוה פסולה ולקרב עוז לקדושה",
+          "boundary_hash": "daeffbce6a93",
+          "phrase_span": {
+            "word_range": [
+              161,
+              175
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              161,
+              191
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0274,
+            "mashal": 0.0263,
+            "yesod": 0.0876,
+            "tirutz": 0.7103,
+            "avodah": 0.1454
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -304,7 +465,8 @@
         ]
       ],
       "angle_id": "ang-63d582da",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-02",
@@ -357,7 +519,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
       "angle_id": "ang-dfc84f61",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-03",
@@ -415,7 +578,8 @@
         ]
       ],
       "angle_id": "ang-07d62edc",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני"
+      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-04",
@@ -475,7 +639,8 @@
         ]
       ],
       "angle_id": "ang-11805a6b",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-09-s02-017",
@@ -545,7 +710,8 @@
           359,
           398
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-06",
@@ -613,7 +779,8 @@
         ]
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -732,7 +899,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0305",
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "core",
       "distinctive_contribution_he": "ימין מקרבת במזוזה לעומת שמאל דוחה בנר חנוכה הדוחה את קליפת יוון."
     }

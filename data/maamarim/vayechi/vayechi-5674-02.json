@@ -207,7 +207,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "וירא ישראל את בני יוסף ויאמר מי אלה פירש\"י שנסתלקה הימנו שכינה לפי שעתיד",
+          "boundary_hash": "3660e91361c9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              91
+            ],
+            "checksum_3cons": "ויר"
+          },
+          "role_marginals": {
+            "opening": 0.1212,
+            "kushya": 0.6088,
+            "mashal": 0.0397,
+            "yesod": 0.1112,
+            "tirutz": 0.0973,
+            "avodah": 0.0219
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "למה חזרה הרוה\"ק אליו ונתפייס לברכם,",
+          "boundary_hash": "436afce575e4",
+          "phrase_span": {
+            "word_range": [
+              96,
+              102
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              218
+            ],
+            "checksum_3cons": "יצא"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.3821,
+            "mashal": 0.0174,
+            "yesod": 0.054,
+            "tirutz": 0.522,
+            "avodah": 0.0222
+          },
+          "hinge_span": {
+            "word_range": [
+              96,
+              97
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -263,7 +335,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_48.8",
       "angle_id": "ang-199f4ae2",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-02-02",
@@ -330,7 +403,8 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Bartenura_on_Torah,_Genesis_48.8.1",
-      "unresolved_source_id": "unres-8286d04d25"
+      "unresolved_source_id": "unres-8286d04d25",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-02-03",
@@ -398,7 +472,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.1",
       "angle_id": "ang-3dd582fb",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-02-05",
@@ -465,7 +540,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_61.6",
       "angle_id": "ang-2e43564f",
-      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת"
+      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5674-02-s01-01",
@@ -534,7 +610,8 @@
         ]
       ],
       "angle_id": "ang-1c303f71",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים"
+      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-02-s01-01",
@@ -595,7 +672,8 @@
         ]
       ],
       "angle_id": "ang-1d080d7c",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-02-s01-02",
@@ -656,7 +734,8 @@
         ]
       ],
       "angle_id": "ang-67e8459a",
-      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש"
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-02-06",
@@ -705,7 +784,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5674-02-06"
+      "unresolved_source_id": "unres-cit-vayechi-5674-02-06",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-02-s01-117",
@@ -755,7 +835,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sukkah_42a.1"
+      "source_version_url": "https://www.sefaria.org/Sukkah_42a.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-02-s01-118",
@@ -811,7 +892,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

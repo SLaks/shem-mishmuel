@@ -149,6 +149,39 @@
           "phrase_he": "בקדושה דלעילא",
           "gloss_he": "בקדושה העליונה השורה בעולמות הפנימיים של מעלה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים",
+          "boundary_hash": "f67b60bddeea",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.0263,
+            "kushya": 0.9027,
+            "mashal": 0.0251,
+            "yesod": 0.0222,
+            "tirutz": 0.0134,
+            "avodah": 0.0103
+          }
+        }
       ]
     },
     {
@@ -324,6 +357,47 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "חִיצוֹנִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+          "boundary_hash": "85a298afa263",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              147
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0004,
+            "kushya": 0.0301,
+            "mashal": 0.0172,
+            "yesod": 0.8284,
+            "tirutz": 0.1204,
+            "avodah": 0.0035
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -348,7 +422,41 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "לימוד לכל אדם כעולם קטן לתקן כל כוחותיו בימי החנוכה"
+      "step_he": "לימוד לכל אדם כעולם קטן לתקן כל כוחותיו בימי החנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "לימוד לכל אדם כעולם קטן לתקן כל כוחותיו בימי החנוכה",
+          "boundary_hash": "ad5f724fbf9b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              23
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0388,
+            "mashal": 0.0449,
+            "yesod": 0.0669,
+            "tirutz": 0.4712,
+            "avodah": 0.3734
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -405,7 +513,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5675-02-s02-020",
@@ -466,7 +575,8 @@
         ]
       ],
       "angle_id": "ang-e3c70739",
-      "angle_label_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים"
+      "angle_label_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s02-03",
@@ -524,7 +634,8 @@
           17,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-01",
@@ -598,7 +709,8 @@
         ]
       ],
       "angle_id": "ang-c9b6ed4e",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-02",
@@ -650,7 +762,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Chronicles_8.4",
       "angle_id": "ang-327e2565",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-03",
@@ -706,7 +819,8 @@
           374,
           396
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-04",
@@ -766,7 +880,8 @@
         ]
       ],
       "angle_id": "ang-a3238b1c",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-05",
@@ -835,7 +950,8 @@
         ]
       ],
       "angle_id": "ang-b1071d6f",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5675-02-s03-01",
@@ -902,7 +1018,8 @@
         ]
       ],
       "angle_id": "ang-451b4aab",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5675-02-s03-033",
@@ -957,7 +1074,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Kings_3.16",
       "angle_id": "ang-c3748703",
-      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

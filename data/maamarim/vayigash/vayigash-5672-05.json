@@ -205,7 +205,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "חקירת הוכחת יעקב בצדקת יוסף ויסוד ההכרה שגם ההסתר הוא אלקות",
+          "boundary_hash": "0594c648be05",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              174
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "role_marginals": {
+            "opening": 0.0208,
+            "kushya": 0.8625,
+            "mashal": 0.0297,
+            "yesod": 0.0437,
+            "tirutz": 0.0273,
+            "avodah": 0.0159
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -307,7 +340,48 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
+          "boundary_hash": "be53d92ab356",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              160
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0279,
+            "mashal": 0.0071,
+            "yesod": 0.0223,
+            "tirutz": 0.9369,
+            "avodah": 0.005
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -383,7 +457,8 @@
           "one_line_note_he": "הדעת זקנים מבאר את משמעות הלשון רב בפסוק כפנייה אל הממונה על העגלות או כקיצור דברי בניו.",
           "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-05-02",
@@ -462,7 +537,8 @@
           330,
           510
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5672-05-s01-01",
@@ -543,7 +619,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-05-06",
@@ -614,7 +691,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-05-10",
@@ -684,7 +762,8 @@
           "one_line_note_he": "השפת אמת בשם הרב מפרשיסחא מבאר שהמחשבה שאין ה' בקרבו היא עצמה החטא שמעמיק את ההסתר.",
           "excerpt_he": "אא\"ז מו\"ר ז\"ל הגיד בשם הרב מפרשיסחא עמ\"ש ואמר כו' על כי אין אלקי בקרבי מצאוני כו'. כי נחשב לחטא. שצריך כל איש ישראל להאמין כי השי\"ת בקרבו כו'. ומ\"מ אמת הוא כי כשיש השראת השכינה אין מגע נכרי לאדם כדכ' וראו כו' כי שם ה' נקרא עליך ויראו ממך. אך כי [*אין] אלקי בקרבי כו' כשאדם נופל מבטחונו בהשי\"ת ואומר כי [*אין] אלקי בקרבי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-05-12",
@@ -756,7 +835,8 @@
           "one_line_note_he": "עומד על אותה קושיה מדוע מוסיף ה׳ להסתיר פניו אחר הודאתם ומדייק שלא נאמר מהם.",
           "excerpt_he": "ואנכי הסתר. כ' רע\"פ כבר צוחו ע\"ז, אם הם מודים ואומרים הלא על כי אין אלהי וגו' שהוא החלק העיקרי בתשובה, איך בשכר זה אמר ואנכי הסתר אסתיר פני מהם וגו', ויראה במה שיש לדייק, אמרו הסתר אסתיר פני ביום ההוא, ולא אמר ממי תהיה הסתירה זו, כי לעיל אמר והסתרתי פני מהם שפי' ההסתרה תהיה מהם, אבל כאן סתם לדבר, לכן נראה שהכתוב פי'"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5672-05-02-005",
@@ -844,7 +924,8 @@
           127,
           138
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5672-05-14",
@@ -909,7 +990,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Isaiah_8.18.2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Isaiah_8.18.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5672-05-15",
@@ -977,7 +1059,8 @@
           72,
           96
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5672-05-16",
@@ -1030,7 +1113,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_8.17",
       "angle_id": "ang-7646aa82",
-      "angle_label_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף"
+      "angle_label_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

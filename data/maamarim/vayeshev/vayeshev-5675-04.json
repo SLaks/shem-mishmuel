@@ -257,6 +257,101 @@
           "phrase_he": "אקשוי לא הוי מקשי",
           "gloss_he": "לא היה מתעורר בהם כוח התאווה כלל מחמת אימת ה׳ ופחדם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "הפסוק מלמד שיוסף הורד ממדרגתו כדי לאפשר לו ניסיון",
+          "boundary_hash": "599b0ccf601b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "יוס"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "יוס"
+          },
+          "role_marginals": {
+            "opening": 0.3309,
+            "kushya": 0.3301,
+            "mashal": 0.0982,
+            "yesod": 0.1158,
+            "tirutz": 0.078,
+            "avodah": 0.047
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "אבי אדומו״ר מבאר שהניסיון הוא הפסקת חיבור הדביקות",
+          "boundary_hash": "4998ba76bbc5",
+          "phrase_span": {
+            "word_range": [
+              85,
+              94
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              154
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0143,
+            "kushya": 0.087,
+            "mashal": 0.0993,
+            "yesod": 0.3363,
+            "tirutz": 0.4426,
+            "avodah": 0.0206
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "השוואת ירידת יהודה מגדולתו לירידת יוסף ממדרגתו במדרש",
+          "boundary_hash": "0346fa24d6ec",
+          "phrase_span": {
+            "word_range": [
+              154,
+              163
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              154,
+              174
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0135,
+            "kushya": 0.0484,
+            "mashal": 0.0443,
+            "yesod": 0.0654,
+            "tirutz": 0.6367,
+            "avodah": 0.1918
+          }
+        }
       ]
     }
   ],
@@ -332,7 +427,8 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-02",
@@ -389,7 +485,8 @@
         ]
       ],
       "angle_id": "ang-f8111573",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-03",
@@ -442,7 +539,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.36",
       "angle_id": "ang-8a473e56",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-04",
@@ -499,7 +597,8 @@
         ]
       ],
       "angle_id": "ang-44308c61",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-04-s01-115",
@@ -559,7 +658,8 @@
           64,
           75
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s16-08",
@@ -635,7 +735,8 @@
         }
       ],
       "angle_id": "ang-2d7d134a",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

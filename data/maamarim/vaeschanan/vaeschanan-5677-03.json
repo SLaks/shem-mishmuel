@@ -127,7 +127,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים",
+          "boundary_hash": "9fc8bc0a2f85",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              100
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.1384,
+            "kushya": 0.7815,
+            "mashal": 0.0275,
+            "yesod": 0.0232,
+            "tirutz": 0.0187,
+            "avodah": 0.0107
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -184,7 +217,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "ביאור על לבבך שהציווי יעמוד למעלה מן הרצון והעריבות",
+          "boundary_hash": "8573464e6c7a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              132
+            ],
+            "checksum_3cons": "ולי"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.2195,
+            "mashal": 0.1182,
+            "yesod": 0.5882,
+            "tirutz": 0.0591,
+            "avodah": 0.0101
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -203,7 +270,48 @@
           "expanded_he": "שבקריאת שמע"
         }
       ],
-      "step_he": "טעם קריאת פרשת ואהבת בשם קבלת עול מלכות שמים"
+      "step_he": "טעם קריאת פרשת ואהבת בשם קבלת עול מלכות שמים",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "טעם קריאת פרשת ואהבת בשם קבלת עול מלכות שמים",
+          "boundary_hash": "c784d84633a9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.0937,
+            "mashal": 0.0527,
+            "yesod": 0.1763,
+            "tirutz": 0.6567,
+            "avodah": 0.0195
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -268,7 +376,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "הקבלה לדברי האבני נזר בהליכת אברהם לשם הציווי לבדו",
+          "boundary_hash": "f7a6a359506a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "וכי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "וכי"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0282,
+            "mashal": 0.0248,
+            "yesod": 0.0726,
+            "tirutz": 0.561,
+            "avodah": 0.3104
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -351,7 +493,8 @@
           "one_line_note_he": "מדרש תנאים דורש מלשון על לבבך שעל האדם להשביע את יצרו ולכפות את לבו",
           "excerpt_he": "על לב' מיכן היה ר' יאשיה אומ' צריך אדם להשביע את יצרו וכן אתה מוצא בכל מקום שהצדיקים משביעין את יצרם באברהם הוא אומ' (בר' י״ד כ״ב) הרימותי ידי אל ה' אל עליון:"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-02",
@@ -414,7 +557,8 @@
           "excerpt_he": "כי קרוב אליך הדבר מאד. אמר להם משה אתם הרחקתם שאי אפשר לעסוק בה אלא ע\"י פלא, לפי שאתם עסוקים בצרכיכם, כנגד זה אמר בפיך, כשיהיה עסק התורה שגור בפיך ואתה מהרהר בה בשעה שאתה עסיק בצרכיך הוה ליה כאלו אתה עוסק בתורה, כמו שארז\"ל בכל דרכיך דעהו. ועל מה שאמרתם שצריך שיהיה האדם כמלאך שיהיו אבריו רוחניים, לזה אמר בלבבך, אינך"
         }
       ],
-      "angle_label_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים"
+      "angle_label_he": "קושיא בלשון על לבבך ודברי הרבי מקוצק בהנחת הדברים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5677-03-s02-01",
@@ -466,7 +610,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.6",
       "angle_id": "ang-d7175fa2",
-      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע"
+      "angle_label_he": "מדרגת השמירה על פתח הלב מול התגברות אור הנשמה המזכך הרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-03",
@@ -525,7 +670,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Samuel_23.1",
       "angle_id": "ang-a0001f77",
-      "angle_label_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה"
+      "angle_label_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-06",
@@ -597,7 +743,8 @@
           "one_line_note_he": "המלבים מבאר שבניין הבית נצרך להיות לשם השם לבד בלא מחשבת תועלת חיצונית",
           "excerpt_he": "ויהי עם לבב דוד אבי לבנות בית לשם ה' אלהי ישראל, כבר בארתי למעלה (סימן ד') שתנאי העקרי בבנין הבית היה שיבנהו לשם ה' לבד בלא שום פניה חצונית ושזה היה נמנע בימי דוד, כיון שהיה לו מלחמות רבות, וה' הבטיח אותו שע\"י בנין הבית ימצא מנוחה מן האויבים, וא\"כ בהכרח היה עולה במחשבתו התועלת שישיג מן הבנין, וקשה שיבנהו לשם ה', הגם"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-03-s02-074",
@@ -646,7 +793,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-08",
@@ -703,7 +851,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5"
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-09",
@@ -752,7 +901,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vaeschanan-5677-03-09"
+      "unresolved_source_id": "unres-cit-vaeschanan-5677-03-09",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-03-04",
@@ -843,7 +993,8 @@
           "one_line_note_he": "השפתי כהן מבאר שאברהם הלך מיד תיכף לדיבור השם להודיע את גודל זריזותו",
           "excerpt_he": "וילך אברם כאשר דבר אליו ה'. להגיד זריזותו שלא המתין עד שימצא שיירא או מי שיורהו בדרך או עד. שימכור חפציו ויקנה מה שהוא צריך, בפרט אם יש לו אנשים שהולכים בחברתו שצריך להכין לכל אחד ואחד די ספוקו ולהכין להם צדה לדרך, לז\"א וילך כאשר דבר אליו ה' תיכף לדבור הלך מיד להודיעך זרוזו ובטחונו בה', ושמא תאמר שהלך הוא לבדו או הוא"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

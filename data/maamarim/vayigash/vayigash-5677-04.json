@@ -221,6 +221,102 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "שָׂרִיתָ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "תכלית ישיבת הצדיקים בעולם הזה להשלים עצמם וזולתם",
+          "boundary_hash": "b9497bba325e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "אמו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "אמו"
+          },
+          "role_marginals": {
+            "opening": 0.6001,
+            "kushya": 0.228,
+            "mashal": 0.0495,
+            "yesod": 0.0525,
+            "tirutz": 0.0468,
+            "avodah": 0.0232
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הגעת יעקב לשלמות צורת אדם הראשון בשם ישראל",
+          "boundary_hash": "c564ca3f8a4f",
+          "phrase_span": {
+            "word_range": [
+              71,
+              78
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              71,
+              160
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0294,
+            "kushya": 0.5932,
+            "mashal": 0.1237,
+            "yesod": 0.1899,
+            "tirutz": 0.0469,
+            "avodah": 0.0169
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "הישארות יעקב בחיים כדי לחזק את בניו לפני הגלות",
+          "boundary_hash": "324ea6dd9825",
+          "phrase_span": {
+            "word_range": [
+              160,
+              178
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              160,
+              201
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.0673,
+            "mashal": 0.1457,
+            "yesod": 0.5355,
+            "tirutz": 0.2191,
+            "avodah": 0.0248
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -394,7 +490,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו במצרים",
+          "boundary_hash": "f1d2af289e60",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              273
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0615,
+            "mashal": 0.0149,
+            "yesod": 0.045,
+            "tirutz": 0.8234,
+            "avodah": 0.0534
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -474,7 +604,8 @@
           35,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-02",
@@ -529,7 +660,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kuzari_1.73",
       "angle_id": "ang-cd5740aa",
-      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות"
+      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s01-479",
@@ -587,7 +719,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-03",
@@ -680,7 +813,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר שהשם ישראל מורה על מעבר מדרכי הסתר ועקמימות להנהגה גלויה של תוקף.",
           "excerpt_he": "ויאמר לא יעקב יאמר עוד שמך כי אם ישראל כי שרית עם אלהים ועם אנשים ותוכל וגו'. נראה לבאר כי עד עתה כל מה שהיה יעקב מבקש הן הבכורה הן ברכה והן צאן לבן הוצרך ללכת בשבילן בעקמימות וערמה להכי נקרא שמו יעקב אבל מכאן והלאה תקח הכל בחזקה דאל הוא לשון חוזק כדכתיב ואת אילי הארץ לקח כי שרית עם אלקים וגו' ולכך יהיה נקרא שמך ישראל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s01-478",
@@ -739,7 +873,8 @@
         ]
       ],
       "angle_id": "ang-4883802f",
-      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות"
+      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-04-s01-01",
@@ -792,7 +927,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_34.29"
+      "source_version_url": "https://www.sefaria.org/Ezekiel_34.29",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-04",
@@ -851,7 +987,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_30.5",
       "angle_id": "ang-1d010441",
-      "angle_label_he": "מחלוקת יוסף ואחיו כעימות בין קדושת שבת לבירור ששת הימים"
+      "angle_label_he": "מחלוקת יוסף ואחיו כעימות בין קדושת שבת לבירור ששת הימים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-05",
@@ -938,7 +1075,8 @@
           "one_line_note_he": "מבאר כי ירידת יעקב והשכינה עמו נועדה להציל את בניו משקיעה בטומאת מצרים.",
           "excerpt_he": "ועל הב' למה לא השלים יעקב הגרות בארץ כיצחק ויונח שקט על שמריו ובגולה לא ילך כי אם זרעו אחרי מות אביהם אמר אליו אנכי ארד עמך כו' לו' אם אינך הולך עם זרעך הלא תאבד תקות גאולת בניך חלילה כי ישקעו בטומאת מצרים ואין מקומם ע\"כ צריך שכינה עמהם מחופפת עליהם כנשר יעיר קנו על גוזליו ירחף בל תשלוט בם טומאת מצרים והוא מאמר חז\"ל כי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s02-481",
@@ -987,7 +1125,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-06",
@@ -1076,7 +1215,8 @@
           "excerpt_he": "אנכי ארד עמך מצרימה ואנכי אעלך גם עלה. ירדו למצרים נמנה הקב\"ה עמהם בעצמו ובכבודו שהרי בפרטן לא תמצא רק ס\"ט וכתיב בשבעים נפש וגו' הרי שנמנה הקב\"ה עמהם והיו שבעים וגם בעלותם עלו ששים רבוא חסר אחד ונמנה הקב\"ה עמהם ועלה והיו שלמים. ד\"א ואנכי אעלך גם עלה. לא תעלה על דעתך שתהיה שם ירוד כי אם גדול ומעולה תהיה שם:"
         }
       ],
-      "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו"
+      "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s02-482",
@@ -1125,7 +1265,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-04-07",
@@ -1183,7 +1324,8 @@
           35,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s02-483",
@@ -1240,7 +1382,8 @@
           397,
           428
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

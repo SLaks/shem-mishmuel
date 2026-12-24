@@ -206,6 +206,39 @@
           "phrase_he": "מידן דיינוהו",
           "gloss_he": "דנו אותו בפסק דין גמור על פי שורת הדין"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים",
+          "boundary_hash": "ebe0875edc94",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              135
+            ],
+            "checksum_3cons": "שםב"
+          },
+          "role_marginals": {
+            "opening": 0.1142,
+            "kushya": 0.676,
+            "mashal": 0.0531,
+            "yesod": 0.0745,
+            "tirutz": 0.051,
+            "avodah": 0.0313
+          }
+        }
       ]
     },
     {
@@ -257,7 +290,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "שירת הלויים בערי מקלט מעניקה חיים חדשים כמעשה הצלת ראובן"
+      "step_he": "שירת הלויים בערי מקלט מעניקה חיים חדשים כמעשה הצלת ראובן",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "שירת הלויים בערי מקלט מעניקה חיים חדשים כמעשה הצלת ראובן",
+          "boundary_hash": "631cb4a7ccda",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.0469,
+            "mashal": 0.0377,
+            "yesod": 0.1162,
+            "tirutz": 0.7582,
+            "avodah": 0.0345
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -333,7 +400,8 @@
           359,
           555
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
@@ -394,7 +462,8 @@
         }
       ],
       "angle_id": "ang-00c4aaca",
-      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים"
+      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-02",
@@ -463,7 +532,8 @@
         ]
       ],
       "angle_id": "ang-4cf15f92",
-      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
+      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5679-05-s01-320",
@@ -522,7 +592,8 @@
         ]
       ],
       "angle_id": "ang-048e4314",
-      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
+      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s19-03",
@@ -582,7 +653,8 @@
           159,
           235
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s19-04",
@@ -638,7 +710,8 @@
           52,
           173
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s20-01",
@@ -688,7 +761,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5679-01-s20-01"
+      "unresolved_source_id": "unres-cit-vayeshev-5679-01-s20-01",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

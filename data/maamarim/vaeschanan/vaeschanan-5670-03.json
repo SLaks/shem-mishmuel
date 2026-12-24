@@ -105,7 +105,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה",
+          "boundary_hash": "d13118dcafb2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "היו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "היו"
+          },
+          "role_marginals": {
+            "opening": 0.1204,
+            "kushya": 0.7907,
+            "mashal": 0.025,
+            "yesod": 0.0282,
+            "tirutz": 0.0239,
+            "avodah": 0.0118
+          }
+        }
+      ]
     },
     {
       "seg_index": 2,
@@ -234,7 +267,111 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "מאמר הש״ס ביציאת נשמת ישראל בכל דיבור ותחייתם בטל",
+          "boundary_hash": "50c55a02d3e3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "ויו"
+          },
+          "role_marginals": {
+            "opening": 0.0065,
+            "kushya": 0.4482,
+            "mashal": 0.1717,
+            "yesod": 0.2302,
+            "tirutz": 0.1328,
+            "avodah": 0.0106
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "הצורך בהתעוררות התחתונים ושתשוקת ישראל היא שעוררה את טל התחיה",
+          "boundary_hash": "46b3789bf2a5",
+          "phrase_span": {
+            "word_range": [
+              36,
+              54
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              93
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.029,
+            "mashal": 0.0541,
+            "yesod": 0.7312,
+            "tirutz": 0.1724,
+            "avodah": 0.0117
+          },
+          "hinge_span": {
+            "word_range": [
+              36,
+              38
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "חשש ישראל שמתוך הרגל תיחלש התשוקה ולא יתעורר שוב טל התחיה",
+          "boundary_hash": "5ab3dd4caef4",
+          "phrase_span": {
+            "word_range": [
+              93,
+              104
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              93,
+              157
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0406,
+            "mashal": 0.0909,
+            "yesod": 0.2879,
+            "tirutz": 0.5399,
+            "avodah": 0.0394
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -301,7 +438,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "תירוץ שני מחשש למסירות נפש על מנת שייעשה להם נס",
+          "boundary_hash": "00c7a885bf9e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אוי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "אוי"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0169,
+            "mashal": 0.015,
+            "yesod": 0.022,
+            "tirutz": 0.8589,
+            "avodah": 0.0853
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -390,7 +561,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-03",
@@ -447,7 +619,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_88b.6"
+      "source_version_url": "https://www.sefaria.org/Shabbat_88b.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-07",
@@ -536,7 +709,8 @@
           "one_line_note_he": "תפארת יהונתן מבאר שהקדוש ברוך הוא מוריד גשמים בעקבות שירת התחתונים והתעוררותם",
           "excerpt_he": "וכל שיח השדה טרם יהיה בארץ וכל עשב השדה טרם יצמח כי לא המטיר ה' אלקים על הארץ ואדם אין לעבוד את האדמה ואד יעלה מן הארץ והשקה את כל פני האדמה. הצמחים כשהם מתגדלים אומרים שירה כדכתיב ועמקים יעטפו בר יתרועעו אף ישירו וכשאומרים שירה הקב\"ה מוריד גשמים. ולכך כשאמר משה האזינו השמים ותשמע הארץ והיו הם דוממים משירה אמר יערוף"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-03-s02-01",
@@ -621,7 +795,8 @@
         }
       ],
       "angle_id": "ang-8987278e",
-      "angle_label_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש"
+      "angle_label_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-08",
@@ -678,7 +853,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4"
+      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-10",
@@ -767,7 +943,8 @@
           "one_line_note_he": "המלבי״ם מבאר שמעמד הר סיני והורדת טל של תחיה היו נסים שאין לסמוך עליהם תמיד",
           "excerpt_he": "ותאמרו, ר\"ל כי באשר ידוע שהשי\"ת לא יעשה נסים לבטלה אם לא לצורך גדול, ומעמד זה שזכו הכל לנבואה אף שלא היו מוכנים אליה הוא נס גדול כבריאת יש מאין כמ\"ש בפ' יתרו, וכן מה שלא נשרפו מן האש הגדול הבוער היה מעשה נסים, ובאמת אמרו חז\"ל שעל כל דבור ודבור יצאה נשמתן רק שהקב\"ה הזיל טל של תחיה, ר\"ל שלפי הטבע היה ראוי שתצא נשמתם"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-11",
@@ -825,7 +1002,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8"
+      "source_version_url": "https://www.sefaria.org/Ritva_on_Taanit_12b.8",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

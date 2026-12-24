@@ -298,7 +298,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ויהי יעקב בארץ מצרים שבע עשרה שנה,",
+          "boundary_hash": "fd44803529b9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              48
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.1534,
+            "kushya": 0.4866,
+            "mashal": 0.0742,
+            "yesod": 0.2255,
+            "tirutz": 0.035,
+            "avodah": 0.0254
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר שהי' זה לתועלת עצום לישראל,",
+          "boundary_hash": "77eca5b5b605",
+          "phrase_span": {
+            "word_range": [
+              53,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              48,
+              360
+            ],
+            "checksum_3cons": "רוג"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0569,
+            "mashal": 0.02,
+            "yesod": 0.9045,
+            "tirutz": 0.0134,
+            "avodah": 0.0044
+          },
+          "hinge_span": {
+            "word_range": [
+              53,
+              55
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -391,6 +463,40 @@
           "phrase_he": "כנישו דכל נהורין",
           "gloss_he": "כינוס וריכוז של כל האורות הרוחניים במקום אחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ביסוס מספר שבע עשרה כגימטריא טוב וכינוס אורות נגד הערווה",
+          "boundary_hash": "7b3af51ff44f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              71
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0316,
+            "mashal": 0.0747,
+            "yesod": 0.1818,
+            "tirutz": 0.6733,
+            "avodah": 0.0367
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -415,6 +521,46 @@
           "char_end": 327,
           "phrase_he": "קולמסא דלבא",
           "gloss_he": "כינוי לשירה וניגון הנובעים מעומק הלב"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "avodah",
+          "summary_he": "דימוי ששת ימי המעשה כהכנה להארת השבת והשירה שבלב",
+          "boundary_hash": "92f1339ddc14",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0307,
+            "mashal": 0.0262,
+            "yesod": 0.1885,
+            "tirutz": 0.3302,
+            "avodah": 0.421
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
         }
       ]
     }
@@ -476,7 +622,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "angle_id": "ang-4c522f58",
-      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים"
+      "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-01-s02-01",
@@ -534,7 +681,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-01-02",
@@ -594,7 +742,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.9",
       "angle_id": "ang-2499fd21",
-      "angle_label_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף"
+      "angle_label_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5682-01-03",
@@ -646,7 +795,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_3.26",
       "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-01-s02-02",
@@ -704,7 +854,8 @@
         ]
       ],
       "angle_id": "ang-1a0b41e8",
-      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב"
+      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5682-01-04",
@@ -753,7 +904,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5682-01-04"
+      "unresolved_source_id": "unres-cit-vayechi-5682-01-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-01-s02-03",
@@ -813,7 +965,8 @@
         ]
       ],
       "angle_id": "ang-d3b8a83a",
-      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות"
+      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5682-01-s02-287",
@@ -871,7 +1024,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-01-s02-04",
@@ -952,7 +1106,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vayechi-5682-01-s02-287"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

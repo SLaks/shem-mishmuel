@@ -274,6 +274,167 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "הַפְסָקַת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "טומאת השמנים כרמז לזוהמה הרוחנית שהטילו היוונים בנפשות ישראל",
+          "boundary_hash": "9f0c2d689471",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "כשנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "כשנ"
+          },
+          "role_marginals": {
+            "opening": 0.2627,
+            "kushya": 0.3149,
+            "mashal": 0.077,
+            "yesod": 0.1696,
+            "tirutz": 0.1373,
+            "avodah": 0.0384
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "רתיחת תורת חכמי המשנה הדוחה את הזוהמה אל החוץ כקלחת",
+          "boundary_hash": "04b68580f761",
+          "phrase_span": {
+            "word_range": [
+              40,
+              56
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "extent_span": {
+            "word_range": [
+              40,
+              81
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "role_marginals": {
+            "opening": 0.0049,
+            "kushya": 0.3324,
+            "mashal": 0.0999,
+            "yesod": 0.4031,
+            "tirutz": 0.1324,
+            "avodah": 0.0272
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "הלידה בזמן מפלת יוון וביטול הלימוד כרמז לניתוק החיבור לתורה",
+          "boundary_hash": "718930f7b9a0",
+          "phrase_span": {
+            "word_range": [
+              81,
+              97
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              119
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0289,
+            "mashal": 0.0592,
+            "yesod": 0.3916,
+            "tirutz": 0.5024,
+            "avodah": 0.0166
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "עונש צואה רותחת כמידה כנגד פסולת החכמה והמושכלות של יוון",
+          "boundary_hash": "0399a22aa396",
+          "phrase_span": {
+            "word_range": [
+              119,
+              125
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              119,
+              178
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0172,
+            "mashal": 0.0309,
+            "yesod": 0.2259,
+            "tirutz": 0.6994,
+            "avodah": 0.0259
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "tirutz",
+          "summary_he": "תיקון מעט הטוב שנשאר מזרע ישראל על ידי הפרדת הפסולת",
+          "boundary_hash": "18a37a98edd2",
+          "phrase_span": {
+            "word_range": [
+              178,
+              187
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              178,
+              212
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0237,
+            "mashal": 0.0194,
+            "yesod": 0.0625,
+            "tirutz": 0.7359,
+            "avodah": 0.156
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -336,7 +497,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-05-s02-03",
@@ -388,7 +550,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ketubot_3b.5",
       "angle_id": "ang-39723e80",
-      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם"
+      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-05-s02-06",
@@ -445,7 +608,8 @@
         ]
       ],
       "angle_id": "ang-0e278505",
-      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם"
+      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-05-s02-07",
@@ -496,7 +660,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_1.18",
       "angle_id": "ang-ae00f18c",
-      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם"
+      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-05-s02-08",
@@ -552,7 +717,8 @@
           431,
           504
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-05-s02-09",
@@ -601,7 +767,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5677-05-s02-09"
+      "unresolved_source_id": "unres-cit-chanukah-5677-05-s02-09",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -159,7 +159,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע"
+      "step_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
+          "boundary_hash": "e2e80fbfb44a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "היו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              51
+            ],
+            "checksum_3cons": "היו"
+          },
+          "role_marginals": {
+            "opening": 0.1299,
+            "kushya": 0.62,
+            "mashal": 0.0463,
+            "yesod": 0.1307,
+            "tirutz": 0.0432,
+            "avodah": 0.03
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -273,6 +306,39 @@
           "note_he": "שיבוש בציטוט הפסוק ישיש כגבור בחילוף יו״ד בווי״ו",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "יָשִׂישׂ"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+          "boundary_hash": "2b055d622fa6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0199,
+            "kushya": 0.4258,
+            "mashal": 0.1405,
+            "yesod": 0.2956,
+            "tirutz": 0.0904,
+            "avodah": 0.0278
+          }
         }
       ]
     },
@@ -497,7 +563,169 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה"
+      "step_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "הבחנה בין מסלול החמה הקבוע בלא חידוש לבין התחדשות הלבנה",
+          "boundary_hash": "11d4440b2182",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.286,
+            "mashal": 0.13,
+            "yesod": 0.3112,
+            "tirutz": 0.2302,
+            "avodah": 0.0392
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "חכמת ישראל המתחדשת בכל עת מדבקותה במקור החכמה העליונה",
+          "boundary_hash": "4c69a910a7ea",
+          "phrase_span": {
+            "word_range": [
+              31,
+              49
+            ],
+            "checksum_3cons": "דוג"
+          },
+          "extent_span": {
+            "word_range": [
+              31,
+              90
+            ],
+            "checksum_3cons": "דוג"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0344,
+            "mashal": 0.0678,
+            "yesod": 0.246,
+            "tirutz": 0.6224,
+            "avodah": 0.0279
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "מצוות קידוש החודש וגילוי בת קול כהנהגה שמעל הטבע",
+          "boundary_hash": "a4df66d81608",
+          "phrase_span": {
+            "word_range": [
+              90,
+              102
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "extent_span": {
+            "word_range": [
+              90,
+              130
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0245,
+            "mashal": 0.0423,
+            "yesod": 0.1649,
+            "tirutz": 0.7258,
+            "avodah": 0.0419
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "מהות יוון כחמה ללא התחדשות והתנגדותה לקידוש החודש ואלוקי ישראל",
+          "boundary_hash": "a098897dd9c5",
+          "phrase_span": {
+            "word_range": [
+              130,
+              147
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              130,
+              197
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0144,
+            "mashal": 0.0136,
+            "yesod": 0.0316,
+            "tirutz": 0.8514,
+            "avodah": 0.0885
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "tirutz",
+          "summary_he": "שליטת ישראל בהתחדשותם על סדר הטבע כביאור השבח ברה כחמה",
+          "boundary_hash": "87ee46dabc38",
+          "phrase_span": {
+            "word_range": [
+              197,
+              215
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              197,
+              238
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0291,
+            "mashal": 0.022,
+            "yesod": 0.0357,
+            "tirutz": 0.6635,
+            "avodah": 0.2466
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -555,7 +783,8 @@
           484,
           495
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s03-01",
@@ -656,7 +885,8 @@
         }
       ],
       "angle_id": "ang-c09c1f75",
-      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה"
+      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-11-s03-01",
@@ -730,7 +960,8 @@
         }
       ],
       "angle_id": "ang-e8a79323",
-      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה"
+      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-11-s03-02",
@@ -791,7 +1022,8 @@
         }
       ],
       "angle_id": "ang-440bdad4",
-      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה"
+      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-11-s03-03",
@@ -852,7 +1084,8 @@
         }
       ],
       "angle_id": "ang-fc52d149",
-      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה"
+      "angle_label_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-01",
@@ -903,7 +1136,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_2.6",
       "angle_id": "ang-b948a466",
-      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-03",
@@ -972,7 +1206,8 @@
         ]
       ],
       "angle_id": "ang-fe342548",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה"
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-02",
@@ -1030,7 +1265,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-11-s04-081",
@@ -1079,7 +1315,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-05",
@@ -1131,7 +1368,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_1.5",
       "angle_id": "ang-8d14bb31",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה"
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-06",
@@ -1194,7 +1432,8 @@
           46,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-07",
@@ -1250,7 +1489,8 @@
           125,
           193
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-11-s04-01",
@@ -1311,7 +1551,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s04-09",
@@ -1360,7 +1601,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_37.21"
+      "source_version_url": "https://www.sefaria.org/Job_37.21",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -161,6 +161,39 @@
           "phrase_he": "אחיזה להחיצונים",
           "gloss_he": "יניקת כוחות הטומאה מן ההנאה הגשמית הנמשכת מן האור"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "טעם היות סעודת חנוכה רשות להרחיק חיצונים ולהראות חביבות התורה",
+          "boundary_hash": "9b2da9c4178a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "ישל"
+          },
+          "role_marginals": {
+            "opening": 0.1483,
+            "kushya": 0.2444,
+            "mashal": 0.07,
+            "yesod": 0.3834,
+            "tirutz": 0.07,
+            "avodah": 0.0838
+          }
+        }
       ]
     }
   ],
@@ -221,7 +254,8 @@
           399,
           416
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s06-02",
@@ -290,7 +324,8 @@
           462,
           499
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s06-03",
@@ -348,7 +383,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [],

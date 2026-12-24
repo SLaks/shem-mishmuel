@@ -222,6 +222,78 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "דִּזְמִינִין"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "יתר שאת ויתר עז, ובתרגום לך הוה חזי למיסב תלתא חולקין בכרותא כהונתא ומלכותא,",
+          "boundary_hash": "916f9579bae7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "יתר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              77
+            ],
+            "checksum_3cons": "יתר"
+          },
+          "role_marginals": {
+            "opening": 0.1405,
+            "kushya": 0.3068,
+            "mashal": 0.089,
+            "yesod": 0.3699,
+            "tirutz": 0.0568,
+            "avodah": 0.037
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר דהני תלתא הי' לו לראובן לזכות בהם בשביל שלשה מעלות שנכתבו בו,",
+          "boundary_hash": "cdcbbf1cec09",
+          "phrase_span": {
+            "word_range": [
+              82,
+              96
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              77,
+              305
+            ],
+            "checksum_3cons": "הםש"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0221,
+            "mashal": 0.0181,
+            "yesod": 0.6161,
+            "tirutz": 0.3039,
+            "avodah": 0.0366
+          },
+          "hinge_span": {
+            "word_range": [
+              82,
+              84
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -295,7 +367,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.3",
       "angle_id": "ang-f4f758c2",
-      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף"
+      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-134",
@@ -344,7 +417,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5674-07-01-020",
@@ -400,7 +474,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1"
+      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-135",
@@ -456,7 +531,8 @@
           13,
           26
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-07-s01-01",
@@ -514,7 +590,8 @@
         ]
       ],
       "angle_id": "ang-0eeb5275",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-07-s01-03",
@@ -566,7 +643,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
       "angle_id": "ang-01412cd8",
-      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף"
+      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-136",
@@ -627,7 +705,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_56.5"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_56.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-137",
@@ -683,7 +762,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_55b.8.2"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_55b.8.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-138",
@@ -734,7 +814,8 @@
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F.txt",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-07-s01-04",
@@ -790,7 +871,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.4.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.4.1",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

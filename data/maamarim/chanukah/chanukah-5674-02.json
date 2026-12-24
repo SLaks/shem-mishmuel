@@ -281,6 +281,102 @@
           "phrase_he": "לטפסר",
           "gloss_he": "לשר ולשליט הנוכרי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "קושית המפרשים מדוע הוצרך הנס וכוונת היוונים להחדיר טומאה אל הקדושה",
+          "boundary_hash": "4e2ae44827cb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "בקו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              28
+            ],
+            "checksum_3cons": "בקו"
+          },
+          "role_marginals": {
+            "opening": 0.1915,
+            "kushya": 0.5819,
+            "mashal": 0.0279,
+            "yesod": 0.1568,
+            "tirutz": 0.0278,
+            "avodah": 0.014
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "דברי הארי בסוד המיתה וגזירות יון לסלק הקדושה באמצעות הטומאה",
+          "boundary_hash": "a23b90d18721",
+          "phrase_span": {
+            "word_range": [
+              28,
+              39
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              28,
+              129
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0155,
+            "kushya": 0.6614,
+            "mashal": 0.0384,
+            "yesod": 0.2491,
+            "tirutz": 0.0282,
+            "avodah": 0.0073
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "השבת בריחת הטומאה בנצחון החשמונאים וגילוי אור דוחה חושך בנרות",
+          "boundary_hash": "6f77d2fb0a84",
+          "phrase_span": {
+            "word_range": [
+              129,
+              142
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              226
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0083,
+            "kushya": 0.1988,
+            "mashal": 0.0752,
+            "yesod": 0.6557,
+            "tirutz": 0.0502,
+            "avodah": 0.0118
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -420,6 +516,103 @@
           "char_end": 960,
           "phrase_he": "כלהו ערקין ואתעברו מינה",
           "gloss_he": "כל כוחות הטומאה בורחים ומסתלקים מפני השבת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "סוד טומאה דחויה בציבור שהקדושה סובלת הפסול מחמת חביבות הציבור",
+          "boundary_hash": "e40cd12f3546",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.2691,
+            "mashal": 0.116,
+            "yesod": 0.371,
+            "tirutz": 0.2094,
+            "avodah": 0.0304
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "הסתמכות על שמן טמא היתה סותרת את הניצוח ולכן נצרך הנס",
+          "boundary_hash": "f6a2b33b7df6",
+          "phrase_span": {
+            "word_range": [
+              47,
+              65
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              86
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0586,
+            "mashal": 0.0798,
+            "yesod": 0.5279,
+            "tirutz": 0.3029,
+            "avodah": 0.0291
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "כח חנוכה לדורות להבריח חיצונים ולהעלות גם נפשות פסולות הבאות להטהר",
+          "boundary_hash": "4f4eb6168b4e",
+          "phrase_span": {
+            "word_range": [
+              86,
+              103
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              86,
+              213
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0251,
+            "mashal": 0.0419,
+            "yesod": 0.2221,
+            "tirutz": 0.6889,
+            "avodah": 0.0206
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -589,6 +782,173 @@
           "phrase_he": "אותו האיש",
           "gloss_he": "כינוי מקובל בספרות התורנית למייסד הנצרות"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "כזוהמת הנחש שנותרה בחוה נשארו שיירי זוהמת יון לבירור ממושך",
+          "boundary_hash": "0854624167c6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "נרא"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.0661,
+            "mashal": 0.0896,
+            "yesod": 0.342,
+            "tirutz": 0.3803,
+            "avodah": 0.1186
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "תמיהת מעשה הורקנוס על פי הסנהדרין בגיור האדומים והפקדתם בשערי ירושלים",
+          "boundary_hash": "9034213aa052",
+          "phrase_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              89
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0483,
+            "mashal": 0.0218,
+            "yesod": 0.7313,
+            "tirutz": 0.134,
+            "avodah": 0.0641
+          },
+          "hinge_span": {
+            "word_range": [
+              52,
+              54
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "tirutz",
+          "summary_he": "הסבר הענין לפי הארי במשיכת האדומים ושיירי זוהמת יון להתנתק מישראל",
+          "boundary_hash": "05d682f23e2e",
+          "phrase_span": {
+            "word_range": [
+              89,
+              105
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              89,
+              125
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0268,
+            "mashal": 0.0371,
+            "yesod": 0.152,
+            "tirutz": 0.4751,
+            "avodah": 0.3076
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "avodah",
+          "summary_he": "משל צירוף הכסף בהוספת בדיל לשאיבת סיגי זוהמת יון מעם ישראל",
+          "boundary_hash": "c403295406f8",
+          "phrase_span": {
+            "word_range": [
+              125,
+              138
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              197
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0171,
+            "mashal": 0.0186,
+            "yesod": 0.08,
+            "tirutz": 0.4421,
+            "avodah": 0.441
+          }
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "avodah",
+          "summary_he": "טעם המנהג לבטל מתורה בעת לידתו כדי שהקליפה תשאב את הזוהמא",
+          "boundary_hash": "f94b841b2a79",
+          "phrase_span": {
+            "word_range": [
+              197,
+              212
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "extent_span": {
+            "word_range": [
+              197,
+              261
+            ],
+            "checksum_3cons": "ואו"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0303,
+            "mashal": 0.0278,
+            "yesod": 0.0962,
+            "tirutz": 0.1821,
+            "avodah": 0.6595
+          }
+        }
       ]
     }
   ],
@@ -673,7 +1033,8 @@
           124,
           137
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-02",
@@ -734,7 +1095,8 @@
         }
       ],
       "angle_id": "ang-270bf9ef",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-03",
@@ -783,7 +1145,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5674-02-s02-03"
+      "unresolved_source_id": "unres-cit-chanukah-5674-02-s02-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5674-02-02-020",
@@ -842,7 +1205,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-05",
@@ -910,7 +1274,8 @@
         ]
       ],
       "angle_id": "ang-eaf30b57",
-      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים"
+      "angle_label_he": "ביאור צרת הכניסה להיכל כסילוק חיות הלב ושפיכות דמים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-06",
@@ -967,7 +1332,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-08",
@@ -1025,7 +1391,8 @@
         ]
       ],
       "angle_id": "ang-e26dfbaa",
-      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-09",
@@ -1081,7 +1448,8 @@
           63,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-02-s02-02",
@@ -1141,7 +1509,8 @@
         ]
       ],
       "angle_id": "ang-63726c89",
-      "angle_label_he": "הקבלת שלוש המלכויות לשלוש עבירות חמורות וייחוס יוון לפירוד"
+      "angle_label_he": "הקבלת שלוש המלכויות לשלוש עבירות חמורות וייחוס יוון לפירוד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-11",
@@ -1198,7 +1567,8 @@
         ]
       ],
       "angle_id": "ang-3b6f74c5",
-      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות"
+      "angle_label_he": "הפוך נס חנוכה ותקנותיו לזיכוך המוח וטהרת הלב עם התעוררות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-12",
@@ -1256,7 +1626,8 @@
           447,
           456
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-13",
@@ -1313,7 +1684,8 @@
         ]
       ],
       "angle_id": "ang-29e05994",
-      "angle_label_he": "יישוב קושית הנס בכוונת יון לטמא ובהשבת בריחת הטומאה באור"
+      "angle_label_he": "יישוב קושית הנס בכוונת יון לטמא ובהשבת בריחת הטומאה באור",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-14",
@@ -1371,7 +1743,8 @@
         ]
       ],
       "angle_id": "ang-31d4e0cf",
-      "angle_label_he": "יישוב קושית הנס בכוונת יון לטמא ובהשבת בריחת הטומאה באור"
+      "angle_label_he": "יישוב קושית הנס בכוונת יון לטמא ובהשבת בריחת הטומאה באור",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s02-15",
@@ -1425,7 +1798,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_2.4",
       "angle_id": "ang-564bd1de",
-      "angle_label_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע"
+      "angle_label_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s03-01",
@@ -1477,7 +1851,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
       "angle_id": "ang-270bf9ef",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-02-s03-01",
@@ -1537,7 +1912,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s03-06",
@@ -1591,7 +1967,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-c93a9f2c",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s03-07",
@@ -1640,7 +2017,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5674-02-s03-07"
+      "unresolved_source_id": "unres-cit-chanukah-5674-02-s03-07",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s03-08",
@@ -1700,7 +2078,8 @@
         ]
       ],
       "angle_id": "ang-d95159b3",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s03-09",
@@ -1759,7 +2138,8 @@
         ]
       ],
       "angle_id": "ang-1070af95",
-      "angle_label_he": "רמז הלכות פתילות ושמנים בהבדל שבין התעוררות שבת לחנוכה"
+      "angle_label_he": "רמז הלכות פתילות ושמנים בהבדל שבין התעוררות שבת לחנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s04-01",
@@ -1821,7 +2201,8 @@
         ]
       ],
       "angle_id": "ang-d2db3b28",
-      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף"
+      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s04-02",
@@ -1879,7 +2260,8 @@
           168,
           179
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s04-04",
@@ -1928,7 +2310,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5674-02-s04-04"
+      "unresolved_source_id": "unres-cit-chanukah-5674-02-s04-04",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s04-07",
@@ -1986,7 +2369,8 @@
         ]
       ],
       "angle_id": "ang-0e278505",
-      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם"
+      "angle_label_he": "דחיית זוהמת יוון מתוך ישראל בכוח רתיחת התורה וגמר בירורם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-02-s04-08",
@@ -2038,7 +2422,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_23.29",
       "angle_id": "ang-645ab41f",
-      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף"
+      "angle_label_he": "בירור שיירי זוהמת יון על ידי גיור האדומים ומשל צירוף הכסף",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

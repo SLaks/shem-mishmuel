@@ -127,7 +127,40 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "קושיא על אריכות הלשון להשכיחם תורתך ולהעבירם מחוקי רצונך"
+      "step_he": "קושיא על אריכות הלשון להשכיחם תורתך ולהעבירם מחוקי רצונך",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "קושיא על אריכות הלשון להשכיחם תורתך ולהעבירם מחוקי רצונך",
+          "boundary_hash": "cd4a7f4a4337",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "כשע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "כשע"
+          },
+          "role_marginals": {
+            "opening": 0.3668,
+            "kushya": 0.425,
+            "mashal": 0.0523,
+            "yesod": 0.0676,
+            "tirutz": 0.0553,
+            "avodah": 0.033
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -221,7 +254,78 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "דיוק האבני נזר בחוקים וקושיא על גזירת השכחת כל התורה"
+      "step_he": "דיוק האבני נזר בחוקים וקושיא על גזירת השכחת כל התורה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "kushya",
+          "summary_he": "והנה כ\"ק אבי אדמו\"ר זצללה\"ה דקדק בלשון מחוקי רצונך למה פרט החוקים הלא נכלל",
+          "boundary_hash": "a9b0dc66a52b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              69
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0868,
+            "kushya": 0.6497,
+            "mashal": 0.0733,
+            "yesod": 0.1373,
+            "tirutz": 0.0424,
+            "avodah": 0.0105
+          }
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "אינו מובן שהרי כתיב להשכיחם תורתך הרי שהיו מתנגדים לכל התורה כולה ורצו להשכיחם",
+          "boundary_hash": "6bce238cb5df",
+          "phrase_span": {
+            "word_range": [
+              74,
+              89
+            ],
+            "checksum_3cons": "אינ"
+          },
+          "extent_span": {
+            "word_range": [
+              69,
+              89
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.8635,
+            "mashal": 0.0501,
+            "yesod": 0.0702,
+            "tirutz": 0.0108,
+            "avodah": 0.003
+          },
+          "hinge_span": {
+            "word_range": [
+              74,
+              76
+            ],
+            "checksum_3cons": "אינ"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -608,6 +712,104 @@
           "phrase_he": "פרוזביון",
           "gloss_he": "מילת חכמים מלשון יוונית שפירושה מתווך או שליח המביא דברים בין צדדים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "מדרש חזית על ביטול השכחה והיצר הרע במעמד הר סיני",
+          "boundary_hash": "02afc339a827",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              75
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.215,
+            "mashal": 0.086,
+            "yesod": 0.6497,
+            "tirutz": 0.0375,
+            "avodah": 0.0075
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "ביאור קביעת האלקות בלב בדיבור אנכי ועקירת היצר הרע בדיבור לא יהיה",
+          "boundary_hash": "18f1bb81f8ba",
+          "phrase_span": {
+            "word_range": [
+              75,
+              83
+            ],
+            "checksum_3cons": "והט"
+          },
+          "extent_span": {
+            "word_range": [
+              75,
+              173
+            ],
+            "checksum_3cons": "והט"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.2149,
+            "mashal": 0.0945,
+            "yesod": 0.6009,
+            "tirutz": 0.0624,
+            "avodah": 0.0241
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "השארת רשימו משני הדיברות בישראל המצילם משכחה גמורה ומשליטת היצר הרע",
+          "boundary_hash": "0448e6db0b2d",
+          "phrase_span": {
+            "word_range": [
+              173,
+              185
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              173,
+              268
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0222,
+            "mashal": 0.0464,
+            "yesod": 0.7016,
+            "tirutz": 0.2122,
+            "avodah": 0.0165
+          },
+          "resolves_step_id": "p3-m2"
+        }
       ]
     },
     {
@@ -678,6 +880,40 @@
           "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בציטוט המדרש כתבו",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "כִּתְבוּ"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "ביאור להשכיחם תורתך כפגיעה ברשימו של אנכי והתגברות השכחה",
+          "boundary_hash": "4f2807984f24",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0342,
+            "mashal": 0.0623,
+            "yesod": 0.1701,
+            "tirutz": 0.7008,
+            "avodah": 0.0306
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -750,7 +986,41 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "הוכחה שנטישת החוקים מגלה שגם קיום המצוות השכליות אינו לשם שמים"
+      "step_he": "הוכחה שנטישת החוקים מגלה שגם קיום המצוות השכליות אינו לשם שמים",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "הוכחה שנטישת החוקים מגלה שגם קיום המצוות השכליות אינו לשם שמים",
+          "boundary_hash": "2eccdca89f21",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              80
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.051,
+            "mashal": 0.0804,
+            "yesod": 0.2771,
+            "tirutz": 0.5151,
+            "avodah": 0.0748
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -835,7 +1105,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "זיהוי העובד לפי שכלו כעובד עצמו ותיאום הגזירה לדיבור לא יהיה"
+      "step_he": "זיהוי העובד לפי שכלו כעובד עצמו ותיאום הגזירה לדיבור לא יהיה",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "זיהוי העובד לפי שכלו כעובד עצמו ותיאום הגזירה לדיבור לא יהיה",
+          "boundary_hash": "16a7b1667202",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              92
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0091,
+            "mashal": 0.0191,
+            "yesod": 0.1428,
+            "tirutz": 0.7824,
+            "avodah": 0.0461
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1059,6 +1363,101 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בֶּאֱלֹקוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "avodah",
+          "summary_he": "פירוש הסמ\"ג שקביעות ימי חנוכה תלויה בקיום מצוות הדלקת הנרות לדורות",
+          "boundary_hash": "a94dabf4bdb5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0015,
+            "kushya": 0.0197,
+            "mashal": 0.0176,
+            "yesod": 0.0686,
+            "tirutz": 0.158,
+            "avodah": 0.7346
+          }
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "avodah",
+          "summary_he": "הארת אור יום ראשון בנרות חנוכה כהופעת זיו אלקותו בתוך לבוש",
+          "boundary_hash": "af98c3e644b2",
+          "phrase_span": {
+            "word_range": [
+              44,
+              53
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              121
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0708,
+            "mashal": 0.0218,
+            "yesod": 0.1092,
+            "tirutz": 0.1828,
+            "avodah": 0.6142
+          }
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "avodah",
+          "summary_he": "הקבלת הנרות לדיבור אנכי והלל והודאה לדיבור לא יהיה לך לדורות",
+          "boundary_hash": "e463b9526a8c",
+          "phrase_span": {
+            "word_range": [
+              121,
+              130
+            ],
+            "checksum_3cons": "והו"
+          },
+          "extent_span": {
+            "word_range": [
+              121,
+              183
+            ],
+            "checksum_3cons": "והו"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0172,
+            "mashal": 0.0185,
+            "yesod": 0.0671,
+            "tirutz": 0.4311,
+            "avodah": 0.4632
+          }
+        }
       ]
     }
   ],
@@ -1116,7 +1515,8 @@
           69,
           196
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s03-01",
@@ -1195,7 +1595,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s03-02",
@@ -1278,7 +1679,8 @@
           69,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s03-03",
@@ -1348,7 +1750,8 @@
         ]
       ],
       "angle_id": "ang-08045b32",
-      "angle_label_he": "דיוק האבני נזר בחוקים וקושיא על גזירת השכחת כל התורה"
+      "angle_label_he": "דיוק האבני נזר בחוקים וקושיא על גזירת השכחת כל התורה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s03-04",
@@ -1413,7 +1816,8 @@
           68,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s03-05",
@@ -1474,7 +1878,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-chanukah-5680-03-s03-01"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-04-s04-062",
@@ -1584,7 +1989,8 @@
         }
       ],
       "angle_id": "ang-30de0b31",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-02",
@@ -1651,7 +2057,8 @@
         }
       ],
       "angle_id": "ang-86763033",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-03",
@@ -1731,7 +2138,8 @@
         ]
       ],
       "angle_id": "ang-81f983da",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-04",
@@ -1806,7 +2214,8 @@
         }
       ],
       "angle_id": "ang-701b3a18",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-11",
@@ -1866,7 +2275,8 @@
         }
       ],
       "angle_id": "ang-feb7127b",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-10",
@@ -1924,7 +2334,8 @@
           490,
           561
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-13",
@@ -1984,7 +2395,8 @@
         ]
       ],
       "angle_id": "ang-136a7d7f",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-14",
@@ -2033,7 +2445,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-03-s04-14"
+      "unresolved_source_id": "unres-cit-chanukah-5680-03-s04-14",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-04-s05-01",
@@ -2090,7 +2503,8 @@
           52,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s05-01",
@@ -2146,7 +2560,8 @@
           62,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s05-02",
@@ -2204,7 +2619,8 @@
           "char_end": 252,
           "exact_text": "אנכי ה' אלקיך"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s05-03",
@@ -2261,7 +2677,8 @@
           69,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s06-01",
@@ -2316,7 +2733,8 @@
           54,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s06-02",
@@ -2372,7 +2790,8 @@
           16,
           30
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s07-06",
@@ -2433,7 +2852,8 @@
         }
       ],
       "angle_id": "ang-701b3a18",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s07-03",
@@ -2489,7 +2909,8 @@
           499,
           536
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s07-07",
@@ -2550,7 +2971,8 @@
           69,
           130
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s07-05",
@@ -2599,7 +3021,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-03-s07-05"
+      "unresolved_source_id": "unres-cit-chanukah-5680-03-s07-05",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-01",
@@ -2660,7 +3083,8 @@
         }
       ],
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-02",
@@ -2709,7 +3133,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-03-s08-02"
+      "unresolved_source_id": "unres-cit-chanukah-5680-03-s08-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-04-s08-063",
@@ -2768,7 +3193,8 @@
           142,
           154
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-04-s08-035",
@@ -2826,7 +3252,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-06",
@@ -2893,7 +3320,8 @@
         }
       ],
       "angle_id": "ang-981d86d8",
-      "angle_label_he": "קבלת האור הגנוז בחנוכה מכח ההלל וההודאה בהיעדר קדושת היום"
+      "angle_label_he": "קבלת האור הגנוז בחנוכה מכח ההלל וההודאה בהיעדר קדושת היום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-07",
@@ -2988,7 +3416,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את לשון המדרש בביאור מהות עיטוף האור ומאשר הנוסח לפי העקידה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-08",
@@ -3048,7 +3477,8 @@
         }
       ],
       "angle_id": "ang-5224dd07",
-      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה"
+      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-09",
@@ -3099,7 +3529,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_20.2",
       "angle_id": "ang-86763033",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-10",
@@ -3151,7 +3582,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
       "angle_id": "ang-054c3af5",
-      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף"
+      "angle_label_he": "תקנת נרות הלל והודאה כנגד שלושת האבות ושכל נפש וגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-11",
@@ -3206,7 +3638,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_20.3",
       "angle_id": "ang-701b3a18",
-      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+      "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-12",
@@ -3264,7 +3697,8 @@
         ]
       ],
       "angle_id": "ang-96f0b28e",
-      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה"
+      "angle_label_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

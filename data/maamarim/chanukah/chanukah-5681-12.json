@@ -300,6 +300,135 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "טוֹבַת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "זיווג אות עין ברוגז בטבת כרוגז המבורך על היצר הרע",
+          "boundary_hash": "1d2ab14a7363",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "role_marginals": {
+            "opening": 0.229,
+            "kushya": 0.2982,
+            "mashal": 0.0738,
+            "yesod": 0.3161,
+            "tirutz": 0.0468,
+            "avodah": 0.0361
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "חובת הכעס על היצר הגוזל חיי האדם כדברי המדרש",
+          "boundary_hash": "54adfdf20b4c",
+          "phrase_span": {
+            "word_range": [
+              45,
+              63
+            ],
+            "checksum_3cons": "ובנ"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              110
+            ],
+            "checksum_3cons": "ובנ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.2567,
+            "mashal": 0.0815,
+            "yesod": 0.5953,
+            "tirutz": 0.043,
+            "avodah": 0.0194
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "הבדלת רוגז של קדושה מכעס פשוט על ידי שמירת טובת עין",
+          "boundary_hash": "beb195383479",
+          "phrase_span": {
+            "word_range": [
+              110,
+              124
+            ],
+            "checksum_3cons": "וכפ"
+          },
+          "extent_span": {
+            "word_range": [
+              110,
+              172
+            ],
+            "checksum_3cons": "וכפ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0179,
+            "mashal": 0.0402,
+            "yesod": 0.6099,
+            "tirutz": 0.3152,
+            "avodah": 0.0159
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "המלכת עין ימין שהוא טובת עין על הרוגז לבניין חודש טבת",
+          "boundary_hash": "3c8951c4816f",
+          "phrase_span": {
+            "word_range": [
+              172,
+              182
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              172,
+              212
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.024,
+            "mashal": 0.0242,
+            "yesod": 0.1761,
+            "tirutz": 0.6305,
+            "avodah": 0.1424
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -378,7 +507,8 @@
         ]
       ],
       "angle_id": "ang-3f194ef4",
-      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש"
+      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s05-02",
@@ -440,7 +570,8 @@
         ]
       ],
       "angle_id": "ang-23005a55",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s05-03",
@@ -500,7 +631,8 @@
           68,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-12-s01-082",
@@ -566,7 +698,8 @@
           67,
           110
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5681-12-s01-01",
@@ -635,7 +768,8 @@
         ]
       ],
       "angle_id": "ang-0eae16c5",
-      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום"
+      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-chanukah-5681-10-05-044",
@@ -695,7 +829,8 @@
           48,
           68
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

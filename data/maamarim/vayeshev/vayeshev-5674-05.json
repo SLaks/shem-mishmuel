@@ -114,6 +114,39 @@
           "phrase_he": "ורידין",
           "gloss_he": "צינורות הדם בצואר המובילים דם מהלב אל המוח"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "הקבלת שרי פרעה לורידין קנה וושט בצואר האדם",
+          "boundary_hash": "8f6cb0fabe85",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "אית"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "אית"
+          },
+          "role_marginals": {
+            "opening": 0.4652,
+            "kushya": 0.2295,
+            "mashal": 0.0722,
+            "yesod": 0.1413,
+            "tirutz": 0.0613,
+            "avodah": 0.0305
+          }
+        }
       ]
     },
     {
@@ -482,6 +515,174 @@
           "phrase_he": "ברירי וצחיחי דדמא",
           "gloss_he": "החלקים הזכים שבדם העולים מן הלב לפרנס את כח המחשבה במוח"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "הקבלת שלשת השרים בטומאה כנגד שלשת האבות בקדושה",
+          "boundary_hash": "d92db963d4df",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              147
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.022,
+            "kushya": 0.5144,
+            "mashal": 0.1182,
+            "yesod": 0.2816,
+            "tirutz": 0.0472,
+            "avodah": 0.0166
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "שיוך השרים למחשבה דיבור ומעשה והכנעת שר הטבחים בבית פוטיפר",
+          "boundary_hash": "2ac866bd08ea",
+          "phrase_span": {
+            "word_range": [
+              147,
+              155
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              147,
+              273
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.1369,
+            "mashal": 0.0546,
+            "yesod": 0.7656,
+            "tirutz": 0.0318,
+            "avodah": 0.0087
+          },
+          "hinge_span": {
+            "word_range": [
+              147,
+              149
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "בירור שתיקת יוסף במאסר מדוע לא הודיע ליעקב אביו",
+          "boundary_hash": "3d5707e37fe4",
+          "phrase_span": {
+            "word_range": [
+              273,
+              290
+            ],
+            "checksum_3cons": "אחכ"
+          },
+          "extent_span": {
+            "word_range": [
+              273,
+              397
+            ],
+            "checksum_3cons": "אחכ"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0697,
+            "mashal": 0.1349,
+            "yesod": 0.545,
+            "tirutz": 0.2175,
+            "avodah": 0.0284
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "תיקון כח הדיבור בשתיקה והכנעת שר המשקים בצער שנתיים",
+          "boundary_hash": "399063f76017",
+          "phrase_span": {
+            "word_range": [
+              397,
+              412
+            ],
+            "checksum_3cons": "עככ"
+          },
+          "extent_span": {
+            "word_range": [
+              397,
+              513
+            ],
+            "checksum_3cons": "עככ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0607,
+            "mashal": 0.1038,
+            "yesod": 0.4548,
+            "tirutz": 0.3427,
+            "avodah": 0.0342
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "השארת תיקון המעשה לישראל במצרים והשלמתו באכילת מצה",
+          "boundary_hash": "6093c77cba6a",
+          "phrase_span": {
+            "word_range": [
+              513,
+              531
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "extent_span": {
+            "word_range": [
+              513,
+              597
+            ],
+            "checksum_3cons": "ובו"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0605,
+            "mashal": 0.1057,
+            "yesod": 0.435,
+            "tirutz": 0.3372,
+            "avodah": 0.0581
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -581,7 +782,80 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "הקבלת יוסף לשבת המתקנת מחשבה ודיבור עבור ששת ימי המעשה"
+      "step_he": "הקבלת יוסף לשבת המתקנת מחשבה ודיבור עבור ששת ימי המעשה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ייחוד השבת במצות מחשבה ודיבור ללא מצות עשה שבמעשה",
+          "boundary_hash": "e09e43318ee2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0217,
+            "mashal": 0.0257,
+            "yesod": 0.4787,
+            "tirutz": 0.2182,
+            "avodah": 0.2545
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "הוכחה מסעודת שבת שעניינה עונג הנותן כח למעשה ימי החול",
+          "boundary_hash": "f0483ffbb28f",
+          "phrase_span": {
+            "word_range": [
+              59,
+              68
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              59,
+              178
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0308,
+            "mashal": 0.0332,
+            "yesod": 0.0918,
+            "tirutz": 0.4363,
+            "avodah": 0.4036
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -653,7 +927,8 @@
           31,
           62
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-01",
@@ -717,7 +992,8 @@
         ]
       ],
       "angle_id": "ang-ccbf0f1f",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-04",
@@ -769,7 +1045,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_27.3",
       "angle_id": "ang-6c404071",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-05",
@@ -828,7 +1105,8 @@
         }
       ],
       "angle_id": "ang-766cc6e5",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-07",
@@ -886,7 +1164,8 @@
         ]
       ],
       "angle_id": "ang-1c387969",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-08",
@@ -946,7 +1225,8 @@
         ]
       ],
       "angle_id": "ang-3c518153",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-09",
@@ -1005,7 +1285,8 @@
         ]
       ],
       "angle_id": "ang-ede53f0b",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-10",
@@ -1062,7 +1343,8 @@
           355,
           373
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-11",
@@ -1119,7 +1401,8 @@
         ]
       ],
       "angle_id": "ang-28555c80",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-12",
@@ -1176,7 +1459,8 @@
         ]
       ],
       "angle_id": "ang-98c901c3",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-13",
@@ -1248,7 +1532,8 @@
         ]
       ],
       "angle_id": "ang-ce9a6b50",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-14",
@@ -1306,7 +1591,8 @@
         ]
       ],
       "angle_id": "ang-e203c553",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-15",
@@ -1358,7 +1644,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9",
       "angle_id": "ang-b2e5cb98",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-16",
@@ -1415,7 +1702,8 @@
         ]
       ],
       "angle_id": "ang-4e43ac32",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-17",
@@ -1469,7 +1757,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_41.12.4",
       "angle_id": "ang-42bc6d26",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-18",
@@ -1527,7 +1816,8 @@
         ]
       ],
       "angle_id": "ang-14a0f9bb",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-19",
@@ -1603,7 +1893,8 @@
         ]
       ],
       "angle_id": "ang-40863fc8",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-20",
@@ -1659,7 +1950,8 @@
           211,
           235
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-21",
@@ -1717,7 +2009,8 @@
         ]
       ],
       "angle_id": "ang-ff0e14d4",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-24",
@@ -1777,7 +2070,8 @@
         ]
       ],
       "angle_id": "ang-b661a4e4",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-01",
@@ -1837,7 +2131,8 @@
         ]
       ],
       "angle_id": "ang-10d5631a",
-      "angle_label_he": "הקבלת יוסף לשבת המתקנת מחשבה ודיבור עבור ששת ימי המעשה"
+      "angle_label_he": "הקבלת יוסף לשבת המתקנת מחשבה ודיבור עבור ששת ימי המעשה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-02",
@@ -1908,7 +2203,8 @@
         }
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1"
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-03",
@@ -1964,7 +2260,8 @@
           109,
           238
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-04",
@@ -2013,13 +2310,14 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0176",
+      "theme_id": "yosef-hatzadik",
       "centrality": "core",
       "distinctive_contribution_he": "שורש דיבת יוסף בענווה יתירה שמנעה תוכחה וגרמה להפסקת צינור ההשפעה, שליחותו לשכם לקנות אומץ לב דקדושה בבחינת 'זה', ותיקון המחשבה והדיבור בבית פוטיפר ובבית האסורים."
     }

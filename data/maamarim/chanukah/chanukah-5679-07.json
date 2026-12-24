@@ -330,6 +330,166 @@
           "phrase_he": "נובלות חכמה שלמעלה",
           "gloss_he": "ניצוצות ופרי הנמשך מחכמת התורה העליונה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "מאמר אביו על הפרדת ראש חודש טבת מבית רשע לקדושה",
+          "boundary_hash": "dae65d2249ed",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "כתי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "כתי"
+          },
+          "role_marginals": {
+            "opening": 0.3753,
+            "kushya": 0.2334,
+            "mashal": 0.0562,
+            "yesod": 0.2666,
+            "tirutz": 0.0413,
+            "avodah": 0.0272
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "פריצת הכפירה בתורה שבעל פה גרמה לשליטת יוון בישראל",
+          "boundary_hash": "d10b010b4aac",
+          "phrase_span": {
+            "word_range": [
+              36,
+              52
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              67
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0747,
+            "kushya": 0.367,
+            "mashal": 0.0661,
+            "yesod": 0.4163,
+            "tirutz": 0.0564,
+            "avodah": 0.0196
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "פגימה בחכמת התורה שבעל פה העניקה ליוונים כוח ושליטה בחיצוניות",
+          "boundary_hash": "17bfe8a64076",
+          "phrase_span": {
+            "word_range": [
+              67,
+              85
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              67,
+              137
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0104,
+            "kushya": 0.2441,
+            "mashal": 0.0842,
+            "yesod": 0.5866,
+            "tirutz": 0.0567,
+            "avodah": 0.0179
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "ניצחון החשמונאים בירר והשיב לישראל את החכמות והנשמות השבויות ביוון",
+          "boundary_hash": "c86bd182347e",
+          "phrase_span": {
+            "word_range": [
+              137,
+              155
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "extent_span": {
+            "word_range": [
+              137,
+              173
+            ],
+            "checksum_3cons": "וכא"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.2329,
+            "mashal": 0.0974,
+            "yesod": 0.5837,
+            "tirutz": 0.0602,
+            "avodah": 0.0221
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "התעצמות לימוד תורה שבעל פה ותקנות חכמים מאז ימי החשמונאים",
+          "boundary_hash": "374881b2dc14",
+          "phrase_span": {
+            "word_range": [
+              173,
+              182
+            ],
+            "checksum_3cons": "ומא"
+          },
+          "extent_span": {
+            "word_range": [
+              173,
+              210
+            ],
+            "checksum_3cons": "ומא"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0444,
+            "mashal": 0.0596,
+            "yesod": 0.7794,
+            "tirutz": 0.0981,
+            "avodah": 0.0167
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -474,7 +634,41 @@
           }
         ]
       },
-      "step_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
+      "step_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה",
+          "boundary_hash": "bc65c127a346",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              105
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.034,
+            "mashal": 0.1462,
+            "yesod": 0.3027,
+            "tirutz": 0.4896,
+            "avodah": 0.0251
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -546,7 +740,41 @@
           }
         ]
       },
-      "step_he": "תיקון פגם המוח בנרות חנוכה השייכים לספירת החכמה שמעל הלב"
+      "step_he": "תיקון פגם המוח בנרות חנוכה השייכים לספירת החכמה שמעל הלב",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "תיקון פגם המוח בנרות חנוכה השייכים לספירת החכמה שמעל הלב",
+          "boundary_hash": "cb0ffef89e4f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              43
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.0767,
+            "mashal": 0.1228,
+            "yesod": 0.3851,
+            "tirutz": 0.2381,
+            "avodah": 0.1735
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -579,7 +807,41 @@
           }
         ]
       },
-      "step_he": "בירור הנשמות והניצוצות מכל האומות בכל שנה בימי חנוכה"
+      "step_he": "בירור הנשמות והניצוצות מכל האומות בכל שנה בימי חנוכה",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "בירור הנשמות והניצוצות מכל האומות בכל שנה בימי חנוכה",
+          "boundary_hash": "9139ae63cff3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              54
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.038,
+            "mashal": 0.0738,
+            "yesod": 0.2724,
+            "tirutz": 0.5532,
+            "avodah": 0.0604
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -681,7 +943,41 @@
           }
         ]
       },
-      "step_he": "בירור ניצוצות הקדושה והנשמות הגבוהות הטמונים בבית עשו עד התכלית"
+      "step_he": "בירור ניצוצות הקדושה והנשמות הגבוהות הטמונים בבית עשו עד התכלית",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "בירור ניצוצות הקדושה והנשמות הגבוהות הטמונים בבית עשו עד התכלית",
+          "boundary_hash": "fa006897598b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0477,
+            "mashal": 0.05,
+            "yesod": 0.1176,
+            "tirutz": 0.5855,
+            "avodah": 0.1979
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -792,6 +1088,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "מִתְעוֹרֵר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "tirutz",
+          "summary_he": "יציאת ניצוצות הקדושה מראש עשו בחנוכה כפירוש המגיד ואביו",
+          "boundary_hash": "a809a4cec05f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              130
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0005,
+            "kushya": 0.0102,
+            "mashal": 0.0108,
+            "yesod": 0.0529,
+            "tirutz": 0.8324,
+            "avodah": 0.0933
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -871,7 +1201,40 @@
           }
         ]
       },
-      "step_he": "מחיצת ראש עשו בחנוכה הכינה את ישראל לעמוד בגלות אדום"
+      "step_he": "מחיצת ראש עשו בחנוכה הכינה את ישראל לעמוד בגלות אדום",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "avodah",
+          "summary_he": "מחיצת ראש עשו בחנוכה הכינה את ישראל לעמוד בגלות אדום",
+          "boundary_hash": "97f496d39fd3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.0278,
+            "mashal": 0.0213,
+            "yesod": 0.0344,
+            "tirutz": 0.432,
+            "avodah": 0.4816
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -930,7 +1293,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-02",
@@ -986,7 +1350,8 @@
           "char_end": 592,
           "exact_text": "כ\"ק אבי אדומו\"ר זצללה\"ה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-03",
@@ -1044,7 +1409,8 @@
         ]
       ],
       "angle_id": "ang-33036595",
-      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
+      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-04",
@@ -1097,7 +1463,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_3.19",
       "angle_id": "ang-54ee4755",
-      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
+      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-06",
@@ -1157,7 +1524,8 @@
           278,
           307
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-07-s02-01",
@@ -1217,7 +1585,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-07",
@@ -1277,7 +1646,8 @@
         ]
       ],
       "angle_id": "ang-55596559",
-      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל"
+      "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-08",
@@ -1335,7 +1705,8 @@
         ]
       ],
       "angle_id": "ang-fb528e29",
-      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
+      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-10",
@@ -1384,7 +1755,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_13b"
+      "source_version_url": "https://www.sefaria.org/Shabbat_13b",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s03-01",
@@ -1442,7 +1814,8 @@
         ]
       ],
       "angle_id": "ang-dac6b3b3",
-      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
+      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s03-02",
@@ -1502,7 +1875,8 @@
         ]
       ],
       "angle_id": "ang-e621ad5d",
-      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
+      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-07-s03-057",
@@ -1551,7 +1925,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-07-s04-058",
@@ -1606,7 +1981,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menorat_HaMaor%2C_iii%3B_On_Repentance%2C_The_Quality_of_the_Repenter_40"
+      "source_version_url": "https://www.sefaria.org/Menorat_HaMaor%2C_iii%3B_On_Repentance%2C_The_Quality_of_the_Repenter_40",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s04-02",
@@ -1661,7 +2037,8 @@
           119,
           159
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s06-01",
@@ -1730,7 +2107,8 @@
           108,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s06-02",
@@ -1791,7 +2169,8 @@
           213,
           242
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s06-03",
@@ -1846,7 +2225,8 @@
           147,
           188
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s07-02",
@@ -1899,7 +2279,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_25.28",
       "angle_id": "ang-2d7e7ad4",
-      "angle_label_he": "יציאת ניצוצות הקדושה מראש עשו בחנוכה כפירוש המגיד ואביו"
+      "angle_label_he": "יציאת ניצוצות הקדושה מראש עשו בחנוכה כפירוש המגיד ואביו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s07-04",
@@ -1956,7 +2337,8 @@
         ]
       ],
       "angle_id": "ang-046be1f8",
-      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות"
+      "angle_label_he": "מחיצת ראש עשו בראש חודש טבת בכוח הקפיצה לשורש הנשמות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s07-05",
@@ -2005,7 +2387,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-07-s07-05"
+      "unresolved_source_id": "unres-cit-chanukah-5679-07-s07-05",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s08-01",
@@ -2062,7 +2445,8 @@
           88,
           112
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -2180,7 +2564,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0034",
+      "theme_id": "rosh-chodesh-tevet-avnei-nezer",
       "centrality": "core",
       "distinctive_contribution_he": "היבלעות ראש חודש טבת בחנוכה שולפת מעשו את ניצוצות הקדושה שבראשו ומכניעה את כוח אדום."
     }

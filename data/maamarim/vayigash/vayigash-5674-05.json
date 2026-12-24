@@ -320,7 +320,78 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "tirutz",
+          "summary_he": "ואת יהודה שלח לפניו אל יוסף,",
+          "boundary_hash": "7ede1a4c5d70",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              225
+            ],
+            "checksum_3cons": "ואת"
+          },
+          "role_marginals": {
+            "opening": 0.1182,
+            "kushya": 0.2654,
+            "mashal": 0.1239,
+            "yesod": 0.165,
+            "tirutz": 0.2596,
+            "avodah": 0.0678
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "דהנה ידוע שהתאחדות השבטים הי' פועל דמיוני על העתיד שכל ישראל יהי' כאיש אחד,",
+          "boundary_hash": "dbc72da4fab2",
+          "phrase_span": {
+            "word_range": [
+              230,
+              244
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              225,
+              329
+            ],
+            "checksum_3cons": "עלה"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0311,
+            "mashal": 0.0215,
+            "yesod": 0.1621,
+            "tirutz": 0.7257,
+            "avodah": 0.055
+          },
+          "hinge_span": {
+            "word_range": [
+              230,
+              232
+            ],
+            "checksum_3cons": "דהנ"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -433,7 +504,8 @@
           "one_line_note_he": "אגדת בראשית ממשיכה את הדרשה על זאב וטלה ומפרשת שבנימין והשבטים התאחדו בהתוודעות יוסף.",
           "excerpt_he": "[ו] ד\"א זאב וטלה [ירעו כאחד], משעה שנמכר יוסף לא יצא בנימין שנמשל כזאב עם השבטים שנמשלו כטלה, שנאמר שה פזורה ישראל (ירמי' נ יז), שנאמר לא ירד בני עמכם וגומר (בראשית מב לח), וכיון שנתודע יוסף ירד עמהם, שנאמר וישא עיניו וירא את בנימין וגו' (שם מג כט), וארי' כבקר יאכל תבן (ישעי' שם), בכור שור הדר לו (דברים לג יז), ונשתלח"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-05-03",
@@ -512,7 +584,8 @@
           "one_line_note_he": "שד\"ל מפרש בישעיהו שפסוק השלום בין החיות מכוון לבני אדם שלא יזיקו זה לזה לעתיד.",
           "excerpt_he": "לא ירעו ולא ישחיתו, החיות, והכוונה על בני אדם שלא יזיקו זה לזה."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-05-s01-01",
@@ -570,7 +643,8 @@
         ]
       ],
       "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב"
+      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-05-s01-427",
@@ -638,7 +712,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5674-05-s01-01",
@@ -705,7 +780,8 @@
         ]
       ],
       "angle_id": "ang-ddb02b45",
-      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב"
+      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-05-04",
@@ -769,7 +845,8 @@
           "one_line_note_he": "החיד\"א מבאר שההבטחה לא ירעו ולא ישחיתו מתייחסת לביטול הקטרוג למעלה והפורענות למטה מכוח הדעה.",
           "excerpt_he": "ולא ירעו ולא ישחיתו. אפשר לא ירעו המקטרגים וסטרא אוחרא למעלה ולכן לא ישחיתו אומות העולם למטה. ונתן טעם כי מלאה הארץ דעה ואמרו רז\"ל פ\"ק דבתרא אין פורענות בא לעולם אלא בשביל עמי הארץ ואתיא כי הא דאמרו בתנא דבי אליהו דכל הצרות לכלל ופרט הן בעון ביטול תורה כמ\"ש בפשע יעקב כל זאת. וא\"ש מ\"ש אין פורענות בא אלא בשביל עמי הארץ."
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-05-s01-428",
@@ -829,7 +906,8 @@
           75,
           103
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

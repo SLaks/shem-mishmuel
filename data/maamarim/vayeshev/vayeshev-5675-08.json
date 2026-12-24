@@ -191,7 +191,40 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
+      "step_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט",
+          "boundary_hash": "b2253030e79f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              93
+            ],
+            "checksum_3cons": "ברש"
+          },
+          "role_marginals": {
+            "opening": 0.3428,
+            "kushya": 0.5687,
+            "mashal": 0.0349,
+            "yesod": 0.0241,
+            "tirutz": 0.0183,
+            "avodah": 0.0112
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -387,6 +420,150 @@
           "phrase_he": "לשיצאה תדיר ולמעבד כלי' בעלמא",
           "gloss_he": "לכלות תמיד ולעשות הרס וכליה בעולם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "לעומת הבריאה נבראו כוחות חיצוניים שמגמתם להשחית את העולם",
+          "boundary_hash": "46ade0628e51",
+          "phrase_span": {
+            "word_range": [
+              4,
+              10
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0325,
+            "kushya": 0.1567,
+            "mashal": 0.0266,
+            "yesod": 0.7668,
+            "tirutz": 0.0145,
+            "avodah": 0.0029
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              6
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "אף לכוחות החיצוניים יש צורך בעולמות כשומר החופף לפרי",
+          "boundary_hash": "b54f39352614",
+          "phrase_span": {
+            "word_range": [
+              50,
+              66
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              84
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0117,
+            "kushya": 0.2566,
+            "mashal": 0.0947,
+            "yesod": 0.5358,
+            "tirutz": 0.0824,
+            "avodah": 0.0188
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "משפט השמים מגביל את פעולת החיצונים אך לצורך שלם ומתוקן",
+          "boundary_hash": "78514881bf40",
+          "phrase_span": {
+            "word_range": [
+              84,
+              90
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "extent_span": {
+            "word_range": [
+              84,
+              114
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.2705,
+            "mashal": 0.1129,
+            "yesod": 0.5322,
+            "tirutz": 0.0602,
+            "avodah": 0.02
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "yesod",
+          "summary_he": "משפט אמת של הדיין מעורר למעלה להגביל את כוח הסטרא אחרא",
+          "boundary_hash": "34c1ab3f68ab",
+          "phrase_span": {
+            "word_range": [
+              114,
+              122
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              114,
+              156
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0154,
+            "mashal": 0.0201,
+            "yesod": 0.9284,
+            "tirutz": 0.0307,
+            "avodah": 0.0046
+          },
+          "hinge_span": {
+            "word_range": [
+              114,
+              116
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -454,6 +631,40 @@
           "char_end": 212,
           "phrase_he": "טרם אתישב בי' חילא דהאי עלמא",
           "gloss_he": "בטרם נתיישב בגוף התינוק כוח החיים של העולם הזה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "עד שבעה ימים הערלה נחוצה לאבר כקליפה ואחר כך היא מום",
+          "boundary_hash": "c5b58994f683",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.0663,
+            "mashal": 0.1321,
+            "yesod": 0.5008,
+            "tirutz": 0.2265,
+            "avodah": 0.0702
+          },
+          "resolves_step_id": "p2-m1"
         }
       ]
     },
@@ -592,6 +803,79 @@
           "phrase_he": "לימהלי'",
           "gloss_he": "שנמול אותו (לשון ארמית)"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "והנה בזוה\"ק ח\"ג (מ\"ד.) דהא בההוא זימנא דמתכנשי עמא קדישא לאעברא ההוא ערלה מקמי",
+          "boundary_hash": "f855657bdaf8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0418,
+            "mashal": 0.0798,
+            "yesod": 0.4678,
+            "tirutz": 0.3755,
+            "avodah": 0.0328
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "tirutz",
+          "summary_he": "ובזה מיושב קושית השאג\"א דלמ\"ד מל תוך זמנו אין צריך להטיף דם ברית א\"כ",
+          "boundary_hash": "5243bb3fa524",
+          "phrase_span": {
+            "word_range": [
+              81,
+              99
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              76,
+              139
+            ],
+            "checksum_3cons": "כוו"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.0596,
+            "mashal": 0.026,
+            "yesod": 0.1659,
+            "tirutz": 0.7327,
+            "avodah": 0.0151
+          },
+          "hinge_span": {
+            "word_range": [
+              81,
+              83
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -670,7 +954,41 @@
       "resolves_kushya_ids": [
         "k3"
       ],
-      "step_he": "האבני נזר מתרץ מדוע לא מל אברהם קודם שעת הציווי"
+      "step_he": "האבני נזר מתרץ מדוע לא מל אברהם קודם שעת הציווי",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "האבני נזר מתרץ מדוע לא מל אברהם קודם שעת הציווי",
+          "boundary_hash": "68b2689a6b6e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              81
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0693,
+            "mashal": 0.0171,
+            "yesod": 0.0677,
+            "tirutz": 0.7247,
+            "avodah": 0.1205
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -729,6 +1047,78 @@
           "note_he": "שיבוש בהחלפת תי״ו בחי״ת בסוף תיבת להדחות",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "לְהַדְחוֹת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "avodah",
+          "summary_he": "ולפי האמור מובן אשר מצות מילה וביותר מילת אברהם שלא הי' זמנה קבוע מקודם",
+          "boundary_hash": "387b8015893d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0212,
+            "mashal": 0.022,
+            "yesod": 0.0457,
+            "tirutz": 0.375,
+            "avodah": 0.5353
+          }
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "tirutz",
+          "summary_he": "ובזה יובן דברי המדרש אם אמאס משפט עבדי דקאי על מילת עבדיו של אאע\"ה",
+          "boundary_hash": "11ce4a34d1c7",
+          "phrase_span": {
+            "word_range": [
+              67,
+              85
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              62,
+              86
+            ],
+            "checksum_3cons": "ומק"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.018,
+            "mashal": 0.017,
+            "yesod": 0.0261,
+            "tirutz": 0.5528,
+            "avodah": 0.3834
+          },
+          "hinge_span": {
+            "word_range": [
+              67,
+              69
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "resolves_step_id": "p2-m1"
         }
       ]
     }
@@ -821,7 +1211,8 @@
         }
       ],
       "angle_id": "ang-c77547e6",
-      "angle_label_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
+      "angle_label_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-02",
@@ -883,7 +1274,8 @@
         }
       ],
       "angle_id": "ang-ea0a4d7c",
-      "angle_label_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
+      "angle_label_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-03",
@@ -939,7 +1331,8 @@
           260,
           434
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-04",
@@ -997,7 +1390,8 @@
           13,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-05",
@@ -1053,7 +1447,8 @@
           276,
           287
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s02-06",
@@ -1104,7 +1499,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_29.4"
+      "source_version_url": "https://www.sefaria.org/Proverbs_29.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-01",
@@ -1156,7 +1552,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_36.2"
+      "source_version_url": "https://www.sefaria.org/Job_36.2",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-02",
@@ -1214,7 +1611,8 @@
         ]
       ],
       "angle_id": "ang-bb58ec76",
-      "angle_label_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד"
+      "angle_label_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-03",
@@ -1279,7 +1677,8 @@
           344,
           476
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-04",
@@ -1339,7 +1738,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-05",
@@ -1421,7 +1821,8 @@
         }
       ],
       "angle_id": "ang-516c957d",
-      "angle_label_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד"
+      "angle_label_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-06",
@@ -1485,7 +1886,8 @@
           45,
           66
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-07",
@@ -1534,7 +1936,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_19.20"
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_19.20",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s03-08",
@@ -1590,7 +1993,8 @@
           265,
           305
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s04-03",
@@ -1646,7 +2050,8 @@
           39,
           104
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s04-04",
@@ -1728,7 +2133,8 @@
         }
       ],
       "angle_id": "ang-b77cab64",
-      "angle_label_he": "עד שבעה ימים הערלה נחוצה לאבר כקליפה ואחר כך היא מום"
+      "angle_label_he": "עד שבעה ימים הערלה נחוצה לאבר כקליפה ואחר כך היא מום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s05-01",
@@ -1786,7 +2192,8 @@
           122,
           560
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s05-02",
@@ -1844,7 +2251,8 @@
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A9%D7%90%D7%92%D7%AA%20%D7%90%D7%A8%D7%99%D7%94.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A9%D7%90%D7%92%D7%AA%20%D7%90%D7%A8%D7%99%D7%94.txt",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s06-02",
@@ -1893,7 +2301,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5675-03-s06-02"
+      "unresolved_source_id": "unres-cit-vayeshev-5675-03-s06-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5675-08-06-076",
@@ -1966,7 +2375,8 @@
           151,
           160
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s06-05",
@@ -2035,7 +2445,8 @@
           299,
           315
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s07-01",
@@ -2092,7 +2503,8 @@
           265,
           305
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s07-02",
@@ -2159,7 +2571,8 @@
           39,
           69
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s07-03",
@@ -2217,7 +2630,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

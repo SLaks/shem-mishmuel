@@ -242,7 +242,111 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "תמיהת האבני נזר בחסרון סעודה וביאור העינוי כהארה מרוממה",
+          "boundary_hash": "7b197e895bde",
+          "phrase_span": {
+            "word_range": [
+              5,
+              16
+            ],
+            "checksum_3cons": "מדו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              78
+            ],
+            "checksum_3cons": "כקא"
+          },
+          "role_marginals": {
+            "opening": 0.0134,
+            "kushya": 0.9019,
+            "mashal": 0.0185,
+            "yesod": 0.0227,
+            "tirutz": 0.0347,
+            "avodah": 0.0089
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              6
+            ],
+            "checksum_3cons": "מדו"
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "טעם אכילת שבת להמשכת ברכה ופרנסה לששת ימי המעשה",
+          "boundary_hash": "fb4edbd16825",
+          "phrase_span": {
+            "word_range": [
+              78,
+              95
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              78,
+              129
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0358,
+            "mashal": 0.0837,
+            "yesod": 0.3097,
+            "tirutz": 0.5621,
+            "avodah": 0.0076
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "ייחוד העולמות בהתאחדות יוסף ואחיו וייתור הסעודה בדבקות רוחנית",
+          "boundary_hash": "b9f5e733da0e",
+          "phrase_span": {
+            "word_range": [
+              129,
+              143
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              175
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0246,
+            "mashal": 0.0217,
+            "yesod": 0.0314,
+            "tirutz": 0.7998,
+            "avodah": 0.1198
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -314,7 +418,8 @@
           "one_line_note_he": "מבאר בספרא את ההבדל בין שבתון לעניין מלאכה ובין שבתון לעניין עינויי אכילה ושתייה.",
           "excerpt_he": "שבת שבתון היא לכם ועניתם את נפשותיכם: השביתה היא ההפסק והביטול מעסק שהתמיד בו, ויצויר שיפסוק ושיבות ממלאכתו ועסקיו שעסק בהם בחול, ויצויר שיפסק וישבות מעסקי הגוף – אכילה ושתיה רחיצה תשמיש – שהם עניני חול. וכשאמר \"שבתון\" אצל מלאכה הוא שביתה ממלאכה, וכשאמר זה אצל \"עינוי\" הוא השביתה מעסקי גופו וצרכיו. וכבר אמרנו (בסימן עג)"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -434,7 +539,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0042",
+      "theme_id": "yosef-veechav",
       "centrality": "flagship",
       "distinctive_contribution_he": "ייחוד העולמות והשפעת חיות עליונה"
     }

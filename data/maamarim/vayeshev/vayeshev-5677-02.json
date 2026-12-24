@@ -435,6 +435,163 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "דִּנְבִיאוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "קושית הרמב״ן מה הועיל רמז המלאך אם יוסף לא הבינו",
+          "boundary_hash": "82e95b81d157",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "ויא"
+          },
+          "role_marginals": {
+            "opening": 0.5552,
+            "kushya": 0.3718,
+            "mashal": 0.02,
+            "yesod": 0.0221,
+            "tirutz": 0.0197,
+            "avodah": 0.0112
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "opening",
+          "summary_he": "הבחנת המהר״ל בין נבואת כה לשעה לנבואת זה הנצחית",
+          "boundary_hash": "228ea2db11c4",
+          "phrase_span": {
+            "word_range": [
+              66,
+              84
+            ],
+            "checksum_3cons": "וכק"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              113
+            ],
+            "checksum_3cons": "וכק"
+          },
+          "role_marginals": {
+            "opening": 0.3656,
+            "kushya": 0.4023,
+            "mashal": 0.0637,
+            "yesod": 0.1067,
+            "tirutz": 0.0513,
+            "avodah": 0.0104
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "opening",
+          "summary_he": "השבטים ביקשו לדון את יוסף בהוראת שעה מחוץ לדין תורה",
+          "boundary_hash": "4cb728c4bae4",
+          "phrase_span": {
+            "word_range": [
+              113,
+              120
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              171
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.2777,
+            "kushya": 0.4213,
+            "mashal": 0.0772,
+            "yesod": 0.1271,
+            "tirutz": 0.0797,
+            "avodah": 0.0171
+          }
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "kushya",
+          "summary_he": "רמז המלאך שהאחים נסעו ממדת זה הנצחית של יוסף",
+          "boundary_hash": "6c2a223d05a8",
+          "phrase_span": {
+            "word_range": [
+              171,
+              184
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              171,
+              232
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0763,
+            "kushya": 0.4815,
+            "mashal": 0.1181,
+            "yesod": 0.2184,
+            "tirutz": 0.0854,
+            "avodah": 0.0202
+          }
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "kushya",
+          "summary_he": "יוסף הבין את הרמז למפרע והתחזק בבטחונו בצדקת מדרגתו",
+          "boundary_hash": "3e3961c6841b",
+          "phrase_span": {
+            "word_range": [
+              232,
+              238
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              232,
+              265
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0317,
+            "kushya": 0.4603,
+            "mashal": 0.1553,
+            "yesod": 0.2293,
+            "tirutz": 0.1001,
+            "avodah": 0.0233
+          }
+        }
       ]
     },
     {
@@ -719,6 +876,142 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "תַּעֲלוּמוֹת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "יוסף הבין מיד ובטח בהגנת שומר מצוה ודבקותו בנצחיות",
+          "boundary_hash": "4d2c9cfc19a5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.3734,
+            "mashal": 0.031,
+            "yesod": 0.5311,
+            "tirutz": 0.0557,
+            "avodah": 0.0065
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m4"
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "יוסף סבר שהשבטים מסורים ביד אלקים ואינם מוסתים לבחירה רעה",
+          "boundary_hash": "7aef1f832c16",
+          "phrase_span": {
+            "word_range": [
+              62,
+              71
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              62,
+              162
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.2863,
+            "mashal": 0.1245,
+            "yesod": 0.3593,
+            "tirutz": 0.2025,
+            "avodah": 0.0231
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "בשל צדקת אחיו סמך יוסף על הבטחת שומר מצוה",
+          "boundary_hash": "10086fc03cd9",
+          "phrase_span": {
+            "word_range": [
+              162,
+              180
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              162,
+              181
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0515,
+            "mashal": 0.0942,
+            "yesod": 0.4947,
+            "tirutz": 0.331,
+            "avodah": 0.0258
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "tirutz",
+          "summary_he": "המכירה הועילה לכל העולם והעלתה את יוסף למדרגת יסוד עולם",
+          "boundary_hash": "d08113411b1b",
+          "phrase_span": {
+            "word_range": [
+              181,
+              187
+            ],
+            "checksum_3cons": "והא"
+          },
+          "extent_span": {
+            "word_range": [
+              181,
+              267
+            ],
+            "checksum_3cons": "והא"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0465,
+            "mashal": 0.0729,
+            "yesod": 0.3044,
+            "tirutz": 0.5466,
+            "avodah": 0.0267
+          },
+          "resolves_step_id": "p1-m4"
+        }
       ]
     },
     {
@@ -977,6 +1270,136 @@
           "phrase_he": "גבולי אלכסון",
           "gloss_he": "מושג קבלי מספר יצירה: שנים עשר קצוות המרחב הכוללים את הבריאה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "י״ב חלות בשבת מורות על נצחיות ישראל בגלות כיוסף",
+          "boundary_hash": "dc33f6f3ea6a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.0844,
+            "mashal": 0.1156,
+            "yesod": 0.4538,
+            "tirutz": 0.2881,
+            "avodah": 0.053
+          },
+          "resolves_step_id": "p1-m4"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "משה ויוסף שבבחינת זה מפרנסים ומשפיעים חיים לכל ימות השבוע",
+          "boundary_hash": "2756eb2bcc93",
+          "phrase_span": {
+            "word_range": [
+              52,
+              62
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              103
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.0839,
+            "mashal": 0.1328,
+            "yesod": 0.5267,
+            "tirutz": 0.2046,
+            "avodah": 0.0463
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "yesod",
+          "summary_he": "לחם הפנים מסודר בשבת במספר י״ב להמשיך שובע לעולם",
+          "boundary_hash": "177bf1c6c952",
+          "phrase_span": {
+            "word_range": [
+              103,
+              115
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              125
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.0742,
+            "mashal": 0.1297,
+            "yesod": 0.5457,
+            "tirutz": 0.2047,
+            "avodah": 0.041
+          },
+          "resolves_step_id": "p1-m4"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "yesod",
+          "summary_he": "סעודת שבת ביום רומזת לעתיקא הכולל את י״ב גבולי אלכסון",
+          "boundary_hash": "5b6ffe106a37",
+          "phrase_span": {
+            "word_range": [
+              125,
+              135
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              198
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0062,
+            "kushya": 0.0488,
+            "mashal": 0.0781,
+            "yesod": 0.4935,
+            "tirutz": 0.3384,
+            "avodah": 0.035
+          },
+          "resolves_step_id": "p1-m4"
+        }
       ]
     },
     {
@@ -1146,6 +1569,40 @@
           "phrase_he": "בקילוס הי' בא",
           "gloss_he": "בדברי שבח, פיוס ומאור פנים היה מתקרב אליהם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן תחנוניו",
+          "boundary_hash": "cfa182242a92",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ובט"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              142
+            ],
+            "checksum_3cons": "ובט"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.3484,
+            "mashal": 0.0285,
+            "yesod": 0.0482,
+            "tirutz": 0.5001,
+            "avodah": 0.07
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -1285,7 +1742,78 @@
       "resolves_kushya_ids": [
         "k3"
       ],
-      "step_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם"
+      "step_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "kushya",
+          "summary_he": "ובזה יש לפרש הא דכתיב ויפשיטו את יוסף את כתנתו את כתונת הפסים אשר",
+          "boundary_hash": "ee00b3373c33",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.4802,
+            "mashal": 0.0371,
+            "yesod": 0.1431,
+            "tirutz": 0.2266,
+            "avodah": 0.1063
+          }
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "ואינו מובן מהירות זו למה, וגנאי הוא לפני אנשים רמי המעלה כמוהם כמו שאמרו",
+          "boundary_hash": "66399e048197",
+          "phrase_span": {
+            "word_range": [
+              54,
+              71
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              49,
+              134
+            ],
+            "checksum_3cons": "אתכ"
+          },
+          "role_marginals": {
+            "opening": 0.0007,
+            "kushya": 0.5283,
+            "mashal": 0.0207,
+            "yesod": 0.0973,
+            "tirutz": 0.2295,
+            "avodah": 0.1235
+          },
+          "hinge_span": {
+            "word_range": [
+              54,
+              56
+            ],
+            "checksum_3cons": "ואי"
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -1359,7 +1887,47 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "לימוד מוסרי להזדרז לכל מצוה פן תתעוות הבחירה על ידי עצלות"
+      "step_he": "לימוד מוסרי להזדרז לכל מצוה פן תתעוות הבחירה על ידי עצלות",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "avodah",
+          "summary_he": "לימוד מוסרי להזדרז לכל מצוה פן תתעוות הבחירה על ידי עצלות",
+          "boundary_hash": "3ede12cacf49",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.0436,
+            "mashal": 0.0516,
+            "yesod": 0.0803,
+            "tirutz": 0.17,
+            "avodah": 0.6497
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              3
+            ],
+            "checksum_3cons": "וזה"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1419,7 +1987,8 @@
         ]
       ],
       "angle_id": "ang-f6672050",
-      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה"
+      "angle_label_he": "ניתוח טעות האחים שראו ביוסף מידת שופט בלבד ולא מלוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-02",
@@ -1528,7 +2097,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את הבנת הזיקה ההכרחית בין שני פירושי רשי בפסוק"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-03",
@@ -1646,7 +2216,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף הנמקה תחבירית לפירושו של רש״י"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-04",
@@ -1706,7 +2277,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.17.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.17.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-02-s01-01",
@@ -1765,7 +2337,8 @@
         ]
       ],
       "angle_id": "ang-b565c58b",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5677-02-s01-128",
@@ -1823,7 +2396,8 @@
           169,
           181
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-07",
@@ -1885,7 +2459,8 @@
         ]
       ],
       "angle_id": "ang-3eee7ec1",
-      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+      "angle_label_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-08",
@@ -1943,7 +2518,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s15-09",
@@ -1999,7 +2575,8 @@
           68,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-01",
@@ -2057,7 +2634,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.17.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.17.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-02",
@@ -2116,7 +2694,8 @@
         }
       ],
       "angle_id": "ang-20124867",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-03",
@@ -2174,7 +2753,8 @@
         ]
       ],
       "angle_id": "ang-a89d76d4",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-04",
@@ -2232,7 +2812,8 @@
         ]
       ],
       "angle_id": "ang-277a67d3",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-05",
@@ -2281,7 +2862,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ibn_Ezra_on_Ecclesiastes_9.1.1"
+      "source_version_url": "https://www.sefaria.org/Ibn_Ezra_on_Ecclesiastes_9.1.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-06",
@@ -2333,7 +2915,8 @@
       "source_license": "JewishBooks Personal / Non-Commercial Study",
       "source_license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
       "source_version_title": "אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il)",
-      "source_version_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%AA%D7%A2%D7%9C%D7%95%D7%9E%D7%95%D7%AA_%D7%97%D7%9B%D7%9E%D7%94/%D7%A7%D7%94%D7%9C%D7%AA/%D7%98"
+      "source_version_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%AA%D7%A2%D7%9C%D7%95%D7%9E%D7%95%D7%AA_%D7%97%D7%9B%D7%9E%D7%94/%D7%A7%D7%94%D7%9C%D7%AA/%D7%98",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayeshev-5677-02-s02-01",
@@ -2400,7 +2983,8 @@
         ]
       ],
       "angle_id": "ang-4411452c",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-08",
@@ -2471,7 +3055,8 @@
         ]
       ],
       "angle_id": "ang-a67cf3c8",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-09",
@@ -2529,7 +3114,8 @@
         ]
       ],
       "angle_id": "ang-a5d4c64f",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-10",
@@ -2580,7 +3166,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_77.16",
       "angle_id": "ang-2e1efd93",
-      "angle_label_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף"
+      "angle_label_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s17-01",
@@ -2639,7 +3226,8 @@
         ]
       ],
       "angle_id": "ang-ca178f6a",
-      "angle_label_he": "טעם עשיית י״ב חלות בשבת וסוד לחם הפנים כבחינת זה הנצחית"
+      "angle_label_he": "טעם עשיית י״ב חלות בשבת וסוד לחם הפנים כבחינת זה הנצחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s17-02",
@@ -2695,7 +3283,8 @@
           77,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s17-04",
@@ -2754,7 +3343,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s18-01",
@@ -2818,7 +3408,8 @@
         }
       ],
       "angle_id": "ang-d7b359f5",
-      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן"
+      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s18-02",
@@ -2894,7 +3485,8 @@
         }
       ],
       "angle_id": "ang-fb8cb26b",
-      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן"
+      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s18-03",
@@ -2954,7 +3546,8 @@
         ]
       ],
       "angle_id": "ang-0a82e456",
-      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן"
+      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s18-04",
@@ -3016,7 +3609,8 @@
         ]
       ],
       "angle_id": "ang-8e2515f0",
-      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון"
+      "angle_label_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s18-05",
@@ -3073,7 +3667,8 @@
         ]
       ],
       "angle_id": "ang-86d9c433",
-      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן"
+      "angle_label_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-01",
@@ -3134,7 +3729,8 @@
           46,
           133
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-02",
@@ -3222,7 +3818,8 @@
           "stance_note_he": "דוחה את פירוש הראם הממעט לבגד אחד ומבסס את שיטת רשי בשני בגדים",
           "disputed_phrase_he": "דאין לומר שהיה לו שני כתונות זה על גב זה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-03",
@@ -3277,7 +3874,8 @@
           97,
           134
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-04",
@@ -3335,7 +3933,8 @@
           174,
           200
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-05",
@@ -3391,7 +3990,8 @@
           93,
           109
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-06",
@@ -3449,7 +4049,8 @@
         ]
       ],
       "angle_id": "ang-8f32fc2a",
-      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם"
+      "angle_label_he": "השבטים הפשיטו את שני בגדי יוסף בבת אחת פן יתעוררו רחמיהם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s20-01",
@@ -3520,7 +4121,8 @@
           68,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s20-04",
@@ -3576,7 +4178,8 @@
           195,
           207
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s20-05",
@@ -3625,7 +4228,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_23.8"
+      "source_version_url": "https://www.sefaria.org/Exodus_23.8",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

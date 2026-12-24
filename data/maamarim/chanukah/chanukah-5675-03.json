@@ -267,6 +267,134 @@
           "detection_source": "corpus_hapax",
           "suggested_nikud": "הִתְעוֹרְרוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דברי המדרש המשווים את יחס חנוכה לתשרי ליחס עצרת לניסן",
+          "boundary_hash": "112107f18a82",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2968,
+            "kushya": 0.3364,
+            "mashal": 0.0797,
+            "yesod": 0.1899,
+            "tirutz": 0.059,
+            "avodah": 0.0382
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "הקבלה בין שלימות הלב ביציאת מצרים לשלימות המוח בקבלת התורה",
+          "boundary_hash": "a0bca293a517",
+          "phrase_span": {
+            "word_range": [
+              36,
+              54
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              78
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.3598,
+            "mashal": 0.1073,
+            "yesod": 0.4492,
+            "tirutz": 0.055,
+            "avodah": 0.0229
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "עוררות פנימיות הלב בשופר ראש השנה והארת השכל בנרות חנוכה",
+          "boundary_hash": "d56e19d06048",
+          "phrase_span": {
+            "word_range": [
+              78,
+              94
+            ],
+            "checksum_3cons": "בדו"
+          },
+          "extent_span": {
+            "word_range": [
+              78,
+              126
+            ],
+            "checksum_3cons": "בדו"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0269,
+            "mashal": 0.0606,
+            "yesod": 0.518,
+            "tirutz": 0.3723,
+            "avodah": 0.0209
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "טעם קביעת שמונת ימי חנוכה בחודש השלישי לתשרי בדוגמת עצרת",
+          "boundary_hash": "41669dafaf2c",
+          "phrase_span": {
+            "word_range": [
+              126,
+              144
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              126,
+              166
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0321,
+            "mashal": 0.0316,
+            "yesod": 0.1179,
+            "tirutz": 0.6419,
+            "avodah": 0.1728
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     }
   ],
@@ -362,7 +490,8 @@
         }
       ],
       "angle_id": "ang-675eca23",
-      "angle_label_he": "הקבלת חנוכה לתשרי כעצרת לניסן במעבר משלימות הלב לאור המוח"
+      "angle_label_he": "הקבלת חנוכה לתשרי כעצרת לניסן במעבר משלימות הלב לאור המוח",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s05-02",
@@ -418,7 +547,8 @@
           77,
           199
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s05-03",
@@ -474,7 +604,8 @@
           13,
           128
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s05-05",
@@ -534,7 +665,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur"
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

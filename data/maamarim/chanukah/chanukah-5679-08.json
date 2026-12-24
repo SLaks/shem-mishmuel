@@ -320,7 +320,167 @@
           }
         ]
       },
-      "step_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "step_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "opening",
+          "summary_he": "הקדמת האבני נזר בחלוקת מצוות חנוכה לעין ופה כנגד שן ועין",
+          "boundary_hash": "ef40a5f007ff",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "כשע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              63
+            ],
+            "checksum_3cons": "כשע"
+          },
+          "role_marginals": {
+            "opening": 0.3753,
+            "kushya": 0.2334,
+            "mashal": 0.0562,
+            "yesod": 0.2666,
+            "tirutz": 0.0413,
+            "avodah": 0.0272
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "שייכות השיעבוד לחומר ורוחניות העין והדיבור המעלים את האדם משאר הנבראים",
+          "boundary_hash": "d1fc8bbb3916",
+          "phrase_span": {
+            "word_range": [
+              63,
+              71
+            ],
+            "checksum_3cons": "ביא"
+          },
+          "extent_span": {
+            "word_range": [
+              63,
+              103
+            ],
+            "checksum_3cons": "ביא"
+          },
+          "role_marginals": {
+            "opening": 0.0746,
+            "kushya": 0.3671,
+            "mashal": 0.0661,
+            "yesod": 0.4163,
+            "tirutz": 0.0563,
+            "avodah": 0.0196
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "yesod",
+          "summary_he": "חטא חם בראייה והגדה שגרם לשיעבוד ויציאת עבד לחירות במירוק שן ועין",
+          "boundary_hash": "bbb1c203a8e0",
+          "phrase_span": {
+            "word_range": [
+              103,
+              113
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              103,
+              172
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0103,
+            "kushya": 0.2434,
+            "mashal": 0.0845,
+            "yesod": 0.5872,
+            "tirutz": 0.0566,
+            "avodah": 0.0179
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "yesod",
+          "summary_he": "זכיית שם ויפת במעלת הפה והעין ואחיזת יפת שהכשירה לשון יוונית לתורה",
+          "boundary_hash": "bfcebda85aa6",
+          "phrase_span": {
+            "word_range": [
+              172,
+              185
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              172,
+              233
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.2287,
+            "mashal": 0.0881,
+            "yesod": 0.5886,
+            "tirutz": 0.0676,
+            "avodah": 0.0218
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "yesod",
+          "summary_he": "ניצחון החשמונאים בלקיחת האחיזה ותיקון שני סוגי המצוות בעין ובפה",
+          "boundary_hash": "c805d438fdf0",
+          "phrase_span": {
+            "word_range": [
+              233,
+              243
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              233,
+              252
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.215,
+            "mashal": 0.0888,
+            "yesod": 0.6045,
+            "tirutz": 0.0642,
+            "avodah": 0.0239
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -434,6 +594,40 @@
           "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בשם הכת צדוק ובייתוס",
           "detection_source": "corpus_hapax",
           "suggested_nikud": "וּבַיְיתוֹס"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "הקבלת פגם המוח והלב שבישראל לאחיזת היוונים בעין ולשון",
+          "boundary_hash": "a98b5390a1e4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              99
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.06,
+            "mashal": 0.1121,
+            "yesod": 0.6128,
+            "tirutz": 0.1808,
+            "avodah": 0.0307
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -689,7 +883,169 @@
           }
         ]
       },
-      "step_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "step_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "דיוק האבני נזר בהתנגדות הפילוסופים היוונים דווקא לחוקים שאין טעמם מושג בשכל",
+          "boundary_hash": "9edd47247367",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              64
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0421,
+            "mashal": 0.1609,
+            "yesod": 0.3364,
+            "tirutz": 0.433,
+            "avodah": 0.0247
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "מדרש יונתי תמתי כתיאומתי על הקשר והרגש ההדדי שבין ישראל לבוראם",
+          "boundary_hash": "a528e76ee6de",
+          "phrase_span": {
+            "word_range": [
+              64,
+              82
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              93
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.063,
+            "mashal": 0.2077,
+            "yesod": 0.4541,
+            "tirutz": 0.2268,
+            "avodah": 0.0445
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "תחושת ישראל ברצון העליון בקיום החוקים מתוך דבקות הדדית כתיאומים",
+          "boundary_hash": "ce1027112a64",
+          "phrase_span": {
+            "word_range": [
+              93,
+              109
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              93,
+              157
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.054,
+            "mashal": 0.2094,
+            "yesod": 0.4726,
+            "tirutz": 0.2247,
+            "avodah": 0.0359
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "הבחנה בין מלאכים עושי דברו לישראל עושי רצונו בלב אחד לאביהם",
+          "boundary_hash": "5aa9d4537334",
+          "phrase_span": {
+            "word_range": [
+              157,
+              175
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              157,
+              199
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.0348,
+            "mashal": 0.1547,
+            "yesod": 0.4774,
+            "tirutz": 0.2942,
+            "avodah": 0.0371
+          },
+          "resolves_step_id": "p2-m2"
+        },
+        {
+          "step_id": "p4-m5",
+          "seg_index": 4,
+          "move_index": 5,
+          "sub_label_he": "ד.5",
+          "stage": "tirutz",
+          "summary_he": "תיאור גזירת היוונים להפר את אחדות הלב ולהעבירם מחוקי הרצון",
+          "boundary_hash": "ccc8bc650a22",
+          "phrase_span": {
+            "word_range": [
+              199,
+              205
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              199,
+              261
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0284,
+            "mashal": 0.0767,
+            "yesod": 0.1566,
+            "tirutz": 0.6347,
+            "avodah": 0.1024
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -774,6 +1130,40 @@
           "phrase_he": "תבעל לטפסר תחילה",
           "gloss_he": "גזירת שמד של מלכות יון שכל כלה תימסר תחילה למושל הנוכרי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "התאמת גזירות היוונים בטומאת השמנים ובגוף כנגד פגם המוח והלב",
+          "boundary_hash": "05f8cdb3e6f9",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0292,
+            "mashal": 0.0294,
+            "yesod": 0.0728,
+            "tirutz": 0.7203,
+            "avodah": 0.1474
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -818,7 +1208,41 @@
           }
         ]
       },
-      "step_he": "הפרדת מצוות חנוכה לראיית הנרות לשכל והלל והודאה בפה ללב"
+      "step_he": "הפרדת מצוות חנוכה לראיית הנרות לשכל והלל והודאה בפה ללב",
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "הפרדת מצוות חנוכה לראיית הנרות לשכל והלל והודאה בפה ללב",
+          "boundary_hash": "a434756ce95c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              67
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0173,
+            "mashal": 0.0139,
+            "yesod": 0.0233,
+            "tirutz": 0.8109,
+            "avodah": 0.1327
+          },
+          "resolves_step_id": "p2-m2"
+        }
+      ]
     }
   ],
   "citations": [
@@ -875,7 +1299,8 @@
           69,
           196
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-02",
@@ -934,7 +1359,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-03",
@@ -1001,7 +1427,8 @@
         ]
       ],
       "angle_id": "ang-e621ad5d",
-      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
+      "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-08-s02-059",
@@ -1069,7 +1496,8 @@
         ]
       ],
       "angle_id": "ang-6dc23fd5",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-05",
@@ -1129,7 +1557,8 @@
         }
       ],
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-06",
@@ -1193,7 +1622,8 @@
         ]
       ],
       "angle_id": "ang-32e56c5e",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-07",
@@ -1251,7 +1681,8 @@
         ]
       ],
       "angle_id": "ang-b585666a",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-08",
@@ -1313,7 +1744,8 @@
         ]
       ],
       "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-09",
@@ -1372,7 +1804,8 @@
         ]
       ],
       "angle_id": "ang-101b39c1",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s02-10",
@@ -1436,7 +1869,8 @@
         ]
       ],
       "angle_id": "ang-cd81f839",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת"
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s02-01",
@@ -1497,7 +1931,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-01",
@@ -1555,7 +1990,8 @@
           278,
           368
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-02",
@@ -1614,7 +2050,8 @@
           166,
           253
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-03",
@@ -1663,7 +2100,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_7.10"
+      "source_version_url": "https://www.sefaria.org/Ezekiel_7.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s03-04",
@@ -1719,7 +2157,8 @@
           275,
           373
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-01",
@@ -1780,7 +2219,8 @@
           54,
           115
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-02",
@@ -1830,7 +2270,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-08-s04-02"
+      "unresolved_source_id": "unres-cit-chanukah-5679-08-s04-02",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-04",
@@ -1907,7 +2348,8 @@
           346,
           527
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-05",
@@ -1981,7 +2423,8 @@
         ]
       ],
       "angle_id": "ang-950502f2",
-      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל"
+      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-06",
@@ -2043,7 +2486,8 @@
         }
       ],
       "angle_id": "ang-0e2d3b05",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-07",
@@ -2095,7 +2539,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_28.23",
       "angle_id": "ang-a8f24f3b",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-08",
@@ -2153,7 +2598,8 @@
         ]
       ],
       "angle_id": "ang-32055112",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-09",
@@ -2224,7 +2670,8 @@
         ]
       ],
       "angle_id": "ang-fb490b59",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s04-01",
@@ -2281,7 +2728,8 @@
           54,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-11",
@@ -2339,7 +2787,8 @@
         ]
       ],
       "angle_id": "ang-c6443724",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל"
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s05-01",
@@ -2398,7 +2847,8 @@
         }
       ],
       "angle_id": "ang-a1d21ad4",
-      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s05-03",
@@ -2455,7 +2905,8 @@
           69,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s05-02",
@@ -2512,7 +2963,8 @@
           188,
           227
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-08-s06-01",
@@ -2570,7 +3022,8 @@
           270,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s06-02",
@@ -2637,7 +3090,8 @@
           "relation_to_primary": "originator",
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

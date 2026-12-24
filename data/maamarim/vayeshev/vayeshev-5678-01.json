@@ -178,6 +178,39 @@
           "phrase_he": "וכוברו בכברה",
           "gloss_he": "מסנן ומנפה אותו בנפה עד להוצאת הפסולת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו",
+          "boundary_hash": "8f4ea8123c98",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              76
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.8384,
+            "kushya": 0.0814,
+            "mashal": 0.0195,
+            "yesod": 0.0248,
+            "tirutz": 0.027,
+            "avodah": 0.0089
+          }
+        }
       ]
     },
     {
@@ -222,7 +255,47 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "תמיהה על משל המרגליות כיצד עשו מהווה סיבה לישיבת יעקב"
+      "step_he": "תמיהה על משל המרגליות כיצד עשו מהווה סיבה לישיבת יעקב",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תמיהה על משל המרגליות כיצד עשו מהווה סיבה לישיבת יעקב",
+          "boundary_hash": "398582d92b18",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0071,
+            "kushya": 0.9826,
+            "mashal": 0.0028,
+            "yesod": 0.0047,
+            "tirutz": 0.0023,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -306,6 +379,39 @@
           "phrase_he": "דאכלי תרי עלמי",
           "gloss_he": "האוכלים וזוכים לשני עולמות, גם בעולם הזה וגם בעולם הבא"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "קושיא מדוע נתבע יעקב על בקשת השלוה המיועדת לעבודת ה׳",
+          "boundary_hash": "23e2350663b2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              49
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.0536,
+            "kushya": 0.6819,
+            "mashal": 0.0625,
+            "yesod": 0.1219,
+            "tirutz": 0.0752,
+            "avodah": 0.0049
+          }
+        }
       ]
     },
     {
@@ -380,7 +486,40 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "תמיהה על השימוש בלשון רוגזו של יוסף במקום עצב ואבילות"
+      "step_he": "תמיהה על השימוש בלשון רוגזו של יוסף במקום עצב ואבילות",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "kushya",
+          "summary_he": "תמיהה על השימוש בלשון רוגזו של יוסף במקום עצב ואבילות",
+          "boundary_hash": "57f77ae19dc1",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.026,
+            "kushya": 0.8859,
+            "mashal": 0.0211,
+            "yesod": 0.0365,
+            "tirutz": 0.026,
+            "avodah": 0.0045
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -587,6 +726,108 @@
           "phrase_he": "חבר הנאה",
           "gloss_he": "כינוי מדרשי לאברהם אבינו שנכרתה עמו הברית בין הבתרים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "kushya",
+          "summary_he": "דברי המדרש שיוסף נשלח להשלים גזירת ועבדום וענו אותם",
+          "boundary_hash": "c741c2482ae4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              30
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0858,
+            "kushya": 0.5896,
+            "mashal": 0.0501,
+            "yesod": 0.2003,
+            "tirutz": 0.0684,
+            "avodah": 0.0058
+          }
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "kushya",
+          "summary_he": "שאלת לשון להשלים כאשר שלוש מארבע הגזירות טרם החלו כלל",
+          "boundary_hash": "bfa7b87d9973",
+          "phrase_span": {
+            "word_range": [
+              30,
+              46
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              30,
+              119
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.9692,
+            "mashal": 0.0045,
+            "yesod": 0.0145,
+            "tirutz": 0.0057,
+            "avodah": 0.001
+          },
+          "hinge_span": {
+            "word_range": [
+              30,
+              32
+            ],
+            "checksum_3cons": "ויש"
+          }
+        },
+        {
+          "step_id": "p6-m3",
+          "seg_index": 6,
+          "move_index": 3,
+          "sub_label_he": "ו.3",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע השמיט המדרש גזירת בארץ לא להם והזכיר האחרונות",
+          "boundary_hash": "9ade6561c770",
+          "phrase_span": {
+            "word_range": [
+              119,
+              136
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "extent_span": {
+            "word_range": [
+              119,
+              151
+            ],
+            "checksum_3cons": "ועו"
+          },
+          "role_marginals": {
+            "opening": 0.0092,
+            "kushya": 0.5605,
+            "mashal": 0.093,
+            "yesod": 0.2916,
+            "tirutz": 0.0412,
+            "avodah": 0.0045
+          }
+        }
       ]
     },
     {
@@ -771,7 +1012,168 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע"
+      "step_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע",
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "yesod",
+          "summary_he": "שורש משותף ליעקב ועשו כעץ החיים וכעץ הדעת טוב ורע",
+          "boundary_hash": "ce1f0d2cfdf5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              21
+            ],
+            "checksum_3cons": "אךנ"
+          },
+          "role_marginals": {
+            "opening": 0.0152,
+            "kushya": 0.253,
+            "mashal": 0.1363,
+            "yesod": 0.4848,
+            "tirutz": 0.0915,
+            "avodah": 0.0192
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "yesod",
+          "summary_he": "עץ החיים הוא עשה טוב ועץ הדעת הוא סור מרע",
+          "boundary_hash": "107b1947f9eb",
+          "phrase_span": {
+            "word_range": [
+              21,
+              28
+            ],
+            "checksum_3cons": "והי"
+          },
+          "extent_span": {
+            "word_range": [
+              21,
+              59
+            ],
+            "checksum_3cons": "והי"
+          },
+          "role_marginals": {
+            "opening": 0.0146,
+            "kushya": 0.2583,
+            "mashal": 0.1142,
+            "yesod": 0.4541,
+            "tirutz": 0.1306,
+            "avodah": 0.0282
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "kushya",
+          "summary_he": "יתרון וקלות השגת הקדושה על ידי בריחה וסור מרע",
+          "boundary_hash": "2e3bdca6119d",
+          "phrase_span": {
+            "word_range": [
+              59,
+              71
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "extent_span": {
+            "word_range": [
+              59,
+              91
+            ],
+            "checksum_3cons": "ולא"
+          },
+          "role_marginals": {
+            "opening": 0.0051,
+            "kushya": 0.597,
+            "mashal": 0.0716,
+            "yesod": 0.2465,
+            "tirutz": 0.0614,
+            "avodah": 0.0185
+          }
+        },
+        {
+          "step_id": "p7-m4",
+          "seg_index": 7,
+          "move_index": 4,
+          "sub_label_he": "ז.4",
+          "stage": "yesod",
+          "summary_he": "תעודת יעקב לזכות בעשה טוב ותעודת עשו להתקדש בסור מרע",
+          "boundary_hash": "46cb9d96a417",
+          "phrase_span": {
+            "word_range": [
+              91,
+              105
+            ],
+            "checksum_3cons": "וכך"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              129
+            ],
+            "checksum_3cons": "וכך"
+          },
+          "role_marginals": {
+            "opening": 0.0085,
+            "kushya": 0.2567,
+            "mashal": 0.1387,
+            "yesod": 0.4858,
+            "tirutz": 0.089,
+            "avodah": 0.0214
+          },
+          "resolves_step_id": "p7-m3"
+        },
+        {
+          "step_id": "p7-m5",
+          "seg_index": 7,
+          "move_index": 5,
+          "sub_label_he": "ז.5",
+          "stage": "yesod",
+          "summary_he": "מעבר בחינת סור מרע ליעקב ברדיפת לבן ועשו אחריו",
+          "boundary_hash": "97dd68af81a4",
+          "phrase_span": {
+            "word_range": [
+              129,
+              139
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "extent_span": {
+            "word_range": [
+              129,
+              194
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "role_marginals": {
+            "opening": 0.0117,
+            "kushya": 0.2402,
+            "mashal": 0.1154,
+            "yesod": 0.4746,
+            "tirutz": 0.1269,
+            "avodah": 0.0313
+          },
+          "resolves_step_id": "p3-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1006,6 +1408,133 @@
           "note_he": "השמטת וי״ו בציטוט מאמר חז״ל בדיני ממונות",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "מָמוֹנוֹת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "kushya",
+          "summary_he": "טעם הסתתרות יעקב בבית עבר ללמוד דרך עבודת סור מרע",
+          "boundary_hash": "8d0044a924d5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0199,
+            "kushya": 0.4247,
+            "mashal": 0.1207,
+            "yesod": 0.2333,
+            "tirutz": 0.1662,
+            "avodah": 0.0352
+          }
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "kushya",
+          "summary_he": "פירוש דברי הגמרא בברכות ונזיקין כדרכי עשה טוב וסור מרע",
+          "boundary_hash": "984687ed8cd5",
+          "phrase_span": {
+            "word_range": [
+              60,
+              78
+            ],
+            "checksum_3cons": "וכפ"
+          },
+          "extent_span": {
+            "word_range": [
+              60,
+              113
+            ],
+            "checksum_3cons": "וכפ"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.7599,
+            "mashal": 0.0579,
+            "yesod": 0.1073,
+            "tirutz": 0.0537,
+            "avodah": 0.0155
+          }
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "kushya",
+          "summary_he": "עליית לימוד דיני ממונות מכוח העדיפות של דרך סור מרע",
+          "boundary_hash": "7a2ba890512b",
+          "phrase_span": {
+            "word_range": [
+              113,
+              127
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              149
+            ],
+            "checksum_3cons": "ויד"
+          },
+          "role_marginals": {
+            "opening": 0.0076,
+            "kushya": 0.4274,
+            "mashal": 0.1668,
+            "yesod": 0.2867,
+            "tirutz": 0.0916,
+            "avodah": 0.02
+          }
+        },
+        {
+          "step_id": "p8-m4",
+          "seg_index": 8,
+          "move_index": 4,
+          "sub_label_he": "ח.4",
+          "stage": "yesod",
+          "summary_he": "התעלות יעקב ושלימותו בשם ישראל הכולל את שתי הבחינות",
+          "boundary_hash": "55c4e1b0d0e5",
+          "phrase_span": {
+            "word_range": [
+              149,
+              157
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "extent_span": {
+            "word_range": [
+              149,
+              199
+            ],
+            "checksum_3cons": "ולז"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.1242,
+            "mashal": 0.2298,
+            "yesod": 0.4021,
+            "tirutz": 0.2053,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p8-m1"
         }
       ]
     },
@@ -1264,6 +1793,111 @@
           "detection_source": "citation_compare",
           "suggested_nikud": "וַעֲבָדוּם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט.1",
+          "stage": "yesod",
+          "summary_he": "גרות וארץ טמאה כהיפוך וכמירוק למדרגת עץ החיים",
+          "boundary_hash": "ab06a43be794",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.025,
+            "mashal": 0.0408,
+            "yesod": 0.858,
+            "tirutz": 0.062,
+            "avodah": 0.0124
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              1
+            ],
+            "checksum_3cons": "ויל"
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p9-m2",
+          "seg_index": 9,
+          "move_index": 2,
+          "sub_label_he": "ט.2",
+          "stage": "yesod",
+          "summary_he": "סור מרע דורש נפש מוגבהת והסתערות כעוסה כנגד הרע",
+          "boundary_hash": "9b578ebf39b7",
+          "phrase_span": {
+            "word_range": [
+              98,
+              116
+            ],
+            "checksum_3cons": "ועב"
+          },
+          "extent_span": {
+            "word_range": [
+              98,
+              142
+            ],
+            "checksum_3cons": "ועב"
+          },
+          "role_marginals": {
+            "opening": 0.0074,
+            "kushya": 0.0767,
+            "mashal": 0.1338,
+            "yesod": 0.5006,
+            "tirutz": 0.2494,
+            "avodah": 0.0321
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p9-m3",
+          "seg_index": 9,
+          "move_index": 3,
+          "sub_label_he": "ט.3",
+          "stage": "yesod",
+          "summary_he": "עבדות ועינוי מביאים להכנעה ושפלות רוח הממרקות את עץ הדעת",
+          "boundary_hash": "188a4d170c63",
+          "phrase_span": {
+            "word_range": [
+              142,
+              149
+            ],
+            "checksum_3cons": "ועב"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              171
+            ],
+            "checksum_3cons": "ועב"
+          },
+          "role_marginals": {
+            "opening": 0.0035,
+            "kushya": 0.2302,
+            "mashal": 0.0924,
+            "yesod": 0.4653,
+            "tirutz": 0.1742,
+            "avodah": 0.0343
+          },
+          "resolves_step_id": "p4-m1"
+        }
       ]
     },
     {
@@ -1342,7 +1976,41 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "מעבר גזירות עבדות ועינוי של עשו אל שכמו של יעקב"
+      "step_he": "מעבר גזירות עבדות ועינוי של עשו אל שכמו של יעקב",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "מעבר גזירות עבדות ועינוי של עשו אל שכמו של יעקב",
+          "boundary_hash": "0a5e76ffa839",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              73
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0699,
+            "mashal": 0.1255,
+            "yesod": 0.3238,
+            "tirutz": 0.436,
+            "avodah": 0.0401
+          },
+          "resolves_step_id": "p6-m2"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1543,7 +2211,105 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "step_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "לולא תפקיד סור מרע היה יעקב לוקח זיווגו בכבוד",
+          "boundary_hash": "59cf903c8194",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              85
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0057,
+            "kushya": 0.0815,
+            "mashal": 0.1182,
+            "yesod": 0.2776,
+            "tirutz": 0.4096,
+            "avodah": 0.1075
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "yesod",
+          "summary_he": "שירות יעקב כשכיר יום ותלאותיו בבית לבן לקיום עבדות ועינוי",
+          "boundary_hash": "9873e970c976",
+          "phrase_span": {
+            "word_range": [
+              85,
+              93
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              85,
+              156
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0079,
+            "kushya": 0.104,
+            "mashal": 0.155,
+            "yesod": 0.3778,
+            "tirutz": 0.2778,
+            "avodah": 0.0775
+          },
+          "resolves_step_id": "p5-m1"
+        },
+        {
+          "step_id": "p11-m3",
+          "seg_index": 11,
+          "move_index": 3,
+          "sub_label_he": "יא.3",
+          "stage": "tirutz",
+          "summary_he": "קיום כל ארבע הגזירות ביעקב כדוגמה והכנה לכל זרעו",
+          "boundary_hash": "ea6a1a73f98c",
+          "phrase_span": {
+            "word_range": [
+              156,
+              169
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              156,
+              176
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0196,
+            "kushya": 0.1047,
+            "mashal": 0.1219,
+            "yesod": 0.3605,
+            "tirutz": 0.3434,
+            "avodah": 0.0499
+          },
+          "resolves_step_id": "p5-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1679,6 +2445,39 @@
           "char_end": 179,
           "phrase_he": "שטנו של אותו איש",
           "gloss_he": "כינוי מדרשי לכוח שכנגד המבטל ומכניע את כוחו של עשו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "kushya",
+          "summary_he": "יוסף כממלא מקום עשו בקדושה ובזכייתו על ידי הבריחה מהרע",
+          "boundary_hash": "66f4697721dc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              114
+            ],
+            "checksum_3cons": "אךע"
+          },
+          "role_marginals": {
+            "opening": 0.0017,
+            "kushya": 0.744,
+            "mashal": 0.0422,
+            "yesod": 0.0942,
+            "tirutz": 0.103,
+            "avodah": 0.0149
+          }
         }
       ]
     },
@@ -1850,6 +2649,40 @@
           "char_end": 209,
           "phrase_he": "כל זינא אזיל בתר זיני'",
           "gloss_he": "ביטוי מהזוהר שכל מין נמשך אחר הדומה לשורשו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "yesod",
+          "summary_he": "עיבור נשמת יצחק ביוסף כבעל מדת היראה וסור מרע",
+          "boundary_hash": "8a3d34e57a86",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              119
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "role_marginals": {
+            "opening": 0.0067,
+            "kushya": 0.0686,
+            "mashal": 0.1124,
+            "yesod": 0.5877,
+            "tirutz": 0.2096,
+            "avodah": 0.0151
+          },
+          "resolves_step_id": "p12-m1"
         }
       ]
     },
@@ -2082,6 +2915,103 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בִּבְרִיחָתוֹ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד.1",
+          "stage": "tirutz",
+          "summary_he": "תמיהה על פירש״י מדוע לא מסר יעקב תורתו לשאר בניו",
+          "boundary_hash": "20006fc96989",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.007,
+            "kushya": 0.2989,
+            "mashal": 0.1132,
+            "yesod": 0.2959,
+            "tirutz": 0.2471,
+            "avodah": 0.0379
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p14-m2",
+          "seg_index": 14,
+          "move_index": 2,
+          "sub_label_he": "יד.2",
+          "stage": "kushya",
+          "summary_he": "הערה על תירוץ הרמב״ן שגם שאר השבטים היו גדולים וצדיקים",
+          "boundary_hash": "e4ff9ff2426d",
+          "phrase_span": {
+            "word_range": [
+              40,
+              48
+            ],
+            "checksum_3cons": "והר"
+          },
+          "extent_span": {
+            "word_range": [
+              40,
+              101
+            ],
+            "checksum_3cons": "והר"
+          },
+          "role_marginals": {
+            "opening": 0.0041,
+            "kushya": 0.2644,
+            "mashal": 0.1029,
+            "yesod": 0.2423,
+            "tirutz": 0.3572,
+            "avodah": 0.0291
+          }
+        },
+        {
+          "step_id": "p14-m3",
+          "seg_index": 14,
+          "move_index": 3,
+          "sub_label_he": "יד.3",
+          "stage": "yesod",
+          "summary_he": "חילוק בין התורה הקדומה ללימוד סור מרע שנמסר ליוסף לבדו",
+          "boundary_hash": "ed24bf43f7e3",
+          "phrase_span": {
+            "word_range": [
+              101,
+              117
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              101,
+              179
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0034,
+            "kushya": 0.0844,
+            "mashal": 0.154,
+            "yesod": 0.4447,
+            "tirutz": 0.2538,
+            "avodah": 0.0597
+          },
+          "resolves_step_id": "p8-m1"
+        }
       ]
     },
     {
@@ -2265,6 +3195,40 @@
           "phrase_he": "קנה יוסף בחריקאי'",
           "gloss_he": "נטל יוסף את מקומו והמשיך את דרכו כשליחו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p15-m1",
+          "seg_index": 15,
+          "move_index": 1,
+          "sub_label_he": "טו",
+          "stage": "tirutz",
+          "summary_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה",
+          "boundary_hash": "61ea586ec23e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              148
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0157,
+            "mashal": 0.0325,
+            "yesod": 0.2316,
+            "tirutz": 0.6857,
+            "avodah": 0.0339
+          },
+          "resolves_step_id": "p12-m1"
+        }
       ]
     },
     {
@@ -2422,7 +3386,41 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "תביעת חז״ל שיישאר עם בניו בגלות ופירוש רוגזו של יוסף"
+      "step_he": "תביעת חז״ל שיישאר עם בניו בגלות ופירוש רוגזו של יוסף",
+      "blueprint_moves": [
+        {
+          "step_id": "p16-m1",
+          "seg_index": 16,
+          "move_index": 1,
+          "sub_label_he": "טז",
+          "stage": "tirutz",
+          "summary_he": "תביעת חז״ל שיישאר עם בניו בגלות ופירוש רוגזו של יוסף",
+          "boundary_hash": "39d29a788cdc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "אךח"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              143
+            ],
+            "checksum_3cons": "אךח"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0249,
+            "mashal": 0.02,
+            "yesod": 0.0356,
+            "tirutz": 0.8008,
+            "avodah": 0.1164
+          },
+          "resolves_step_id": "p12-m1"
+        }
+      ]
     },
     {
       "seg_index": 17,
@@ -2793,6 +3791,165 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "אֵיךְ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p17-m1",
+          "seg_index": 17,
+          "move_index": 1,
+          "sub_label_he": "יז.1",
+          "stage": "avodah",
+          "summary_he": "תמיהה על מאמר חז״ל שנאמר ביוסף לעשות צרכיו נכנס",
+          "boundary_hash": "de05b39d066e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.1981,
+            "mashal": 0.0393,
+            "yesod": 0.0725,
+            "tirutz": 0.2613,
+            "avodah": 0.4266
+          }
+        },
+        {
+          "step_id": "p17-m2",
+          "seg_index": 17,
+          "move_index": 2,
+          "sub_label_he": "יז.2",
+          "stage": "tirutz",
+          "summary_he": "קדושת יוסף הטבעית המצריכה גירוי חיצוני כדי לייצר ניסיון",
+          "boundary_hash": "6ffdb05c325e",
+          "phrase_span": {
+            "word_range": [
+              33,
+              51
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              33,
+              141
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0498,
+            "mashal": 0.0588,
+            "yesod": 0.1242,
+            "tirutz": 0.5156,
+            "avodah": 0.2488
+          },
+          "resolves_step_id": "p12-m1"
+        },
+        {
+          "step_id": "p17-m3",
+          "seg_index": 17,
+          "move_index": 3,
+          "sub_label_he": "יז.3",
+          "stage": "tirutz",
+          "summary_he": "תקיפת מלאך התאוה וניצחון יוסף בסיוע דמות דיוקנו של אביו",
+          "boundary_hash": "810bad473a57",
+          "phrase_span": {
+            "word_range": [
+              141,
+              157
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "extent_span": {
+            "word_range": [
+              141,
+              226
+            ],
+            "checksum_3cons": "אבל"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.0385,
+            "mashal": 0.0379,
+            "yesod": 0.0738,
+            "tirutz": 0.5983,
+            "avodah": 0.2489
+          },
+          "resolves_step_id": "p12-m1"
+        },
+        {
+          "step_id": "p17-m4",
+          "seg_index": 17,
+          "move_index": 4,
+          "sub_label_he": "יז.4",
+          "stage": "avodah",
+          "summary_he": "השוואת כוח יוסף מול המלאך לכוח האדם הפשוט מול יצרו",
+          "boundary_hash": "3622b96649c1",
+          "phrase_span": {
+            "word_range": [
+              226,
+              244
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              226,
+              313
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0062,
+            "kushya": 0.0608,
+            "mashal": 0.0479,
+            "yesod": 0.0869,
+            "tirutz": 0.3277,
+            "avodah": 0.4705
+          }
+        },
+        {
+          "step_id": "p17-m5",
+          "seg_index": 17,
+          "move_index": 5,
+          "sub_label_he": "יז.5",
+          "stage": "avodah",
+          "summary_he": "דברי החידושי הרי״ם על דחיית היצר כחוט השערה בכל רגע",
+          "boundary_hash": "ddbf22c58bb4",
+          "phrase_span": {
+            "word_range": [
+              313,
+              331
+            ],
+            "checksum_3cons": "והו"
+          },
+          "extent_span": {
+            "word_range": [
+              313,
+              396
+            ],
+            "checksum_3cons": "והו"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.2101,
+            "mashal": 0.0562,
+            "yesod": 0.1229,
+            "tirutz": 0.3356,
+            "avodah": 0.2729
+          }
+        }
       ]
     },
     {
@@ -2979,7 +4136,73 @@
       "resolves_kushya_ids": [
         "k3"
       ],
-      "step_he": "יישוב המדרש שהשעבוד והעינוי הם תשלומין עבור קלקול עשו"
+      "step_he": "יישוב המדרש שהשעבוד והעינוי הם תשלומין עבור קלקול עשו",
+      "blueprint_moves": [
+        {
+          "step_id": "p18-m1",
+          "seg_index": 18,
+          "move_index": 1,
+          "sub_label_he": "יח.1",
+          "stage": "tirutz",
+          "summary_he": "שעבוד ועינוי מצרים אינם עונש עצמי אלא תשלומין בעד עשו",
+          "boundary_hash": "f519821b03e3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              102
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0227,
+            "mashal": 0.0272,
+            "yesod": 0.0603,
+            "tirutz": 0.8006,
+            "avodah": 0.0885
+          },
+          "resolves_step_id": "p6-m1"
+        },
+        {
+          "step_id": "p18-m2",
+          "seg_index": 18,
+          "move_index": 2,
+          "sub_label_he": "יח.2",
+          "stage": "tirutz",
+          "summary_he": "מיקוד המדרש בגזירות התשלומין בלבד שהצריכו ירידת יעקב והמאורעות",
+          "boundary_hash": "b97f5b834a20",
+          "phrase_span": {
+            "word_range": [
+              102,
+              120
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              102,
+              235
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.014,
+            "mashal": 0.0143,
+            "yesod": 0.0296,
+            "tirutz": 0.8139,
+            "avodah": 0.1276
+          },
+          "resolves_step_id": "p6-m2"
+        }
+      ]
     },
     {
       "seg_index": 19,
@@ -3049,6 +4272,39 @@
           "phrase_he": "מקום שם הרגיעה לילית",
           "gloss_he": "מושג קבלי למקום אחיזת כוחות הטומאה והקליפות"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p19-m1",
+          "seg_index": 19,
+          "move_index": 1,
+          "sub_label_he": "יט",
+          "stage": "avodah",
+          "summary_he": "יישוב משל המרגלית בחול שהרי מרידת עשו סיבבה את המאורעות",
+          "boundary_hash": "49ea64047051",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              95
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0191,
+            "mashal": 0.0148,
+            "yesod": 0.021,
+            "tirutz": 0.3703,
+            "avodah": 0.5728
+          }
+        }
       ]
     }
   ],
@@ -3100,7 +4356,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.1"
+      "source_version_url": "https://www.sefaria.org/Genesis_37.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s02-02",
@@ -3165,7 +4422,8 @@
         }
       ],
       "angle_id": "ang-306a61a2",
-      "angle_label_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו"
+      "angle_label_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-01",
@@ -3226,7 +4484,8 @@
           435,
           505
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-02",
@@ -3282,7 +4541,8 @@
           20,
           56
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-03",
@@ -3342,7 +4602,8 @@
           398,
           443
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s05-01",
@@ -3414,7 +4675,8 @@
           436,
           562
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-01-s05-01",
@@ -3475,7 +4737,8 @@
         }
       ],
       "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-01",
@@ -3548,7 +4811,8 @@
           242,
           564
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-01-s06-01",
@@ -3615,7 +4879,8 @@
         ]
       ],
       "angle_id": "ang-e82b3021",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-02",
@@ -3762,7 +5027,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s06-06",
@@ -3811,7 +5077,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5678-01-s06-06"
+      "unresolved_source_id": "unres-cit-vayeshev-5678-01-s06-06",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s07-01",
@@ -3869,7 +5136,8 @@
         ]
       ],
       "angle_id": "ang-a5775f6a",
-      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s07-02",
@@ -3925,7 +5193,8 @@
           0,
           29
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-01",
@@ -3979,7 +5248,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Kamma_30a.18",
       "angle_id": "ang-489fcc23",
-      "angle_label_he": "ישיבת יעקב י״ד שנה בבית עבר ללימוד מסכת סור מרע"
+      "angle_label_he": "ישיבת יעקב י״ד שנה בבית עבר ללימוד מסכת סור מרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-02",
@@ -4035,7 +5305,8 @@
           28,
           129
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-03",
@@ -4092,7 +5363,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-01",
@@ -4150,7 +5422,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-02",
@@ -4210,7 +5483,8 @@
           487,
           502
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-03",
@@ -4259,7 +5533,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5678-01-s09-03"
+      "unresolved_source_id": "unres-cit-vayeshev-5678-01-s09-03",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-05",
@@ -4312,7 +5587,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_15.4",
       "angle_id": "ang-36ed6615",
-      "angle_label_he": "הקבלת ארבע גזירות בין הבתרים למירוק עץ החיים ועץ הדעת"
+      "angle_label_he": "הקבלת ארבע גזירות בין הבתרים למירוק עץ החיים ועץ הדעת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-06",
@@ -4372,7 +5648,8 @@
           68,
           119
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-07",
@@ -4429,7 +5706,8 @@
         ]
       ],
       "angle_id": "ang-d2e37272",
-      "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים"
+      "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-01",
@@ -4503,7 +5781,8 @@
         }
       ],
       "angle_id": "ang-2bd00df2",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-02",
@@ -4563,7 +5842,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-03",
@@ -4620,7 +5900,8 @@
         ]
       ],
       "angle_id": "ang-56e7740c",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-04",
@@ -4671,7 +5952,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Metzia_77b",
       "angle_id": "ang-45066be0",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-05",
@@ -4722,7 +6004,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_31.40",
       "angle_id": "ang-6538b7ab",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-06",
@@ -4781,7 +6064,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-01",
@@ -4852,7 +6136,8 @@
         }
       ],
       "angle_id": "ang-1dd5b459",
-      "angle_label_he": "יוסף כממלא מקום עשו בקדושה ובזכייתו על ידי הבריחה מהרע"
+      "angle_label_he": "יוסף כממלא מקום עשו בקדושה ובזכייתו על ידי הבריחה מהרע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-02",
@@ -4921,7 +6206,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-03",
@@ -4974,7 +6260,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-04",
@@ -5027,7 +6314,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_39.12",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-05",
@@ -5082,7 +6370,8 @@
           200,
           228
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-02",
@@ -5140,7 +6429,8 @@
           26,
           44
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-03",
@@ -5198,7 +6488,8 @@
           256,
           269
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-04",
@@ -5254,7 +6545,8 @@
           64,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-01",
@@ -5364,7 +6656,8 @@
         ]
       ],
       "angle_id": "ang-3013b646",
-      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-02",
@@ -5421,7 +6714,8 @@
           296,
           358
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-03",
@@ -5477,7 +6771,8 @@
         ]
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.3.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.3.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-04",
@@ -5533,7 +6828,8 @@
           66,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-05",
@@ -5590,7 +6886,8 @@
         ]
       ],
       "angle_id": "ang-462e9c8e",
-      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-06",
@@ -5645,7 +6942,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_31.46.1",
       "angle_id": "ang-87097c27",
-      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
+      "angle_label_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-07",
@@ -5701,7 +6999,8 @@
           429,
           482
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-01-s15-01",
@@ -5761,7 +7060,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-01",
@@ -5821,7 +7121,8 @@
           232,
           315
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-03",
@@ -5889,7 +7190,8 @@
           12,
           180
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-02",
@@ -5956,7 +7258,8 @@
         }
       ],
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-04",
@@ -6013,7 +7316,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-05",
@@ -6070,7 +7374,8 @@
         ]
       ],
       "angle_id": "ang-c83fb3f6",
-      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה"
+      "angle_label_he": "טעם מחשבת יעקב שהשלים תיקונו והגיע עת ישיבת השלוה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-01",
@@ -6121,7 +7426,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_33.30",
       "angle_id": "ang-a15be90a",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-02",
@@ -6180,7 +7486,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-03",
@@ -6256,7 +7563,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-04",
@@ -6314,7 +7622,8 @@
         ]
       ],
       "angle_id": "ang-c9d7724a",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-01",
@@ -6388,7 +7697,8 @@
         ]
       ],
       "angle_id": "ang-1e7835de",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-02",
@@ -6441,7 +7751,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-04",
@@ -6498,7 +7809,8 @@
         ]
       ],
       "angle_id": "ang-1248b8ae",
-      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-05",
@@ -6554,7 +7866,8 @@
           315,
           380
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-07",
@@ -6612,7 +7925,8 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-08",
@@ -6672,7 +7986,8 @@
         ]
       ],
       "angle_id": "ang-71fa6f61",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-09",
@@ -6725,7 +8040,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_39.12",
       "angle_id": "ang-bdecbe80",
-      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-10",
@@ -6783,7 +8099,8 @@
         ]
       ],
       "angle_id": "ang-f5601f3a",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-11",
@@ -6849,7 +8166,8 @@
         ]
       ],
       "angle_id": "ang-4fab4d19",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-01",
@@ -6964,7 +8282,8 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5678-01-s18-01",
@@ -7023,7 +8342,8 @@
         ]
       ],
       "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-05",
@@ -7082,7 +8402,8 @@
           382,
           564
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-06",
@@ -7139,7 +8460,8 @@
         ]
       ],
       "angle_id": "ang-efc1c296",
-      "angle_label_he": "יישוב המדרש שהשעבוד והעינוי הם תשלומין עבור קלקול עשו"
+      "angle_label_he": "יישוב המדרש שהשעבוד והעינוי הם תשלומין עבור קלקול עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5678-01-s19-314",
@@ -7198,7 +8520,8 @@
           66,
           96
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-02",
@@ -7255,7 +8578,8 @@
           72,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-03",
@@ -7326,7 +8650,8 @@
         }
       ],
       "angle_id": "ang-58d53c4a",
-      "angle_label_he": "יישוב משל המרגלית בחול שהרי מרידת עשו סיבבה את המאורעות"
+      "angle_label_he": "יישוב משל המרגלית בחול שהרי מרידת עשו סיבבה את המאורעות",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -204,6 +204,39 @@
           "phrase_he": "פלטיא",
           "gloss_he": "רחבה פתוחה ושוק מרכזי בעיר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "opening",
+          "summary_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו",
+          "boundary_hash": "0be43978ed03",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.8118,
+            "kushya": 0.1112,
+            "mashal": 0.0187,
+            "yesod": 0.0238,
+            "tirutz": 0.0261,
+            "avodah": 0.0084
+          }
+        }
       ]
     },
     {
@@ -286,6 +319,46 @@
           "char_end": 242,
           "phrase_he": "משפטא דלישנא",
           "gloss_he": "הוראת הלשון ומשמעותה הפשוטה בדברי המדרש"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "kushya",
+          "summary_he": "תמיהה מדוע נמשל יעקב לנפח ויוסף לזהבי ורק יוסף שטן לעשו",
+          "boundary_hash": "2aff84a5298b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              91
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.9875,
+            "mashal": 0.002,
+            "yesod": 0.0034,
+            "tirutz": 0.0017,
+            "avodah": 0.0004
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          }
         }
       ]
     },
@@ -478,6 +551,39 @@
           "phrase_he": "מי סני להו לצדיקים דאכלו תרי עלמא",
           "gloss_he": "כיצד גרוע לצדיקים שיזכו לטובת שני העולמות יחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
+          "boundary_hash": "3241a72ba3fc",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              121
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.041,
+            "kushya": 0.7011,
+            "mashal": 0.0928,
+            "yesod": 0.1094,
+            "tirutz": 0.0503,
+            "avodah": 0.0054
+          }
+        }
       ]
     },
     {
@@ -653,6 +759,173 @@
           "char_end": 651,
           "phrase_he": "נחשירכן",
           "gloss_he": "צייד גיבור ואכזרי בלשון המדרש"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה.1",
+          "stage": "yesod",
+          "summary_he": "יעקב ועשו נועדו להיות כנשמה וגוף הטפל ונמשך אחריה",
+          "boundary_hash": "eb9eb7391a1d",
+          "phrase_span": {
+            "word_range": [
+              1,
+              12
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0319,
+            "kushya": 0.1658,
+            "mashal": 0.0422,
+            "yesod": 0.7129,
+            "tirutz": 0.0394,
+            "avodah": 0.0078
+          },
+          "hinge_span": {
+            "word_range": [
+              1,
+              3
+            ],
+            "checksum_3cons": "דהנ"
+          },
+          "resolves_step_id": "p3-m1"
+        },
+        {
+          "step_id": "p5-m2",
+          "seg_index": 5,
+          "move_index": 2,
+          "sub_label_he": "ה.2",
+          "stage": "kushya",
+          "summary_he": "ייעוד עשו לספק צורכי יעקב ולזכות עימו בעולם הבא",
+          "boundary_hash": "61bd015c813c",
+          "phrase_span": {
+            "word_range": [
+              40,
+              55
+            ],
+            "checksum_3cons": "כןה"
+          },
+          "extent_span": {
+            "word_range": [
+              40,
+              81
+            ],
+            "checksum_3cons": "כןה"
+          },
+          "role_marginals": {
+            "opening": 0.0171,
+            "kushya": 0.3358,
+            "mashal": 0.1196,
+            "yesod": 0.3824,
+            "tirutz": 0.1177,
+            "avodah": 0.0274
+          }
+        },
+        {
+          "step_id": "p5-m3",
+          "seg_index": 5,
+          "move_index": 3,
+          "sub_label_he": "ה.3",
+          "stage": "yesod",
+          "summary_he": "עשו בחר בחיצוניות ונמשך אחר הנחש להרבות טומאה בעולם",
+          "boundary_hash": "506e2fe5df1a",
+          "phrase_span": {
+            "word_range": [
+              81,
+              88
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "extent_span": {
+            "word_range": [
+              81,
+              132
+            ],
+            "checksum_3cons": "אךז"
+          },
+          "role_marginals": {
+            "opening": 0.0094,
+            "kushya": 0.3334,
+            "mashal": 0.1155,
+            "yesod": 0.4155,
+            "tirutz": 0.0985,
+            "avodah": 0.0276
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p5-m4",
+          "seg_index": 5,
+          "move_index": 4,
+          "sub_label_he": "ה.4",
+          "stage": "kushya",
+          "summary_he": "תפקיד האדם להגביר הפנימיות ולדחות חלקי הרע מהגוף",
+          "boundary_hash": "dd974cf73663",
+          "phrase_span": {
+            "word_range": [
+              132,
+              148
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              132,
+              175
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0088,
+            "kushya": 0.3295,
+            "mashal": 0.1197,
+            "yesod": 0.4156,
+            "tirutz": 0.099,
+            "avodah": 0.0275
+          }
+        },
+        {
+          "step_id": "p5-m5",
+          "seg_index": 5,
+          "move_index": 5,
+          "sub_label_he": "ה.5",
+          "stage": "yesod",
+          "summary_he": "סילוק הרע מהפרט מסלק כוחות עשו ומטהר את הגוף",
+          "boundary_hash": "f2715234d885",
+          "phrase_span": {
+            "word_range": [
+              175,
+              184
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              175,
+              222
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0086,
+            "kushya": 0.2937,
+            "mashal": 0.1054,
+            "yesod": 0.4565,
+            "tirutz": 0.1072,
+            "avodah": 0.0286
+          },
+          "resolves_step_id": "p5-m4"
         }
       ]
     },
@@ -976,6 +1249,167 @@
           "char_end": 479,
           "phrase_he": "והדברים עתיקים",
           "gloss_he": "עניינים עמוקים וסודות גנוזים שאין מאריכים בם"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "tirutz",
+          "summary_he": "שלמות יעקב התבטאה בקדושת גופו שעלה למדרגת הנפש",
+          "boundary_hash": "a6b80cc0ce93",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0095,
+            "kushya": 0.3366,
+            "mashal": 0.1206,
+            "yesod": 0.2191,
+            "tirutz": 0.2817,
+            "avodah": 0.0325
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "kushya",
+          "summary_he": "שם ישראל שניתן ליעקב מוכיח שגם גופו התקדש",
+          "boundary_hash": "40523bd7f643",
+          "phrase_span": {
+            "word_range": [
+              44,
+              62
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              94
+            ],
+            "checksum_3cons": "וכב"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.3415,
+            "mashal": 0.1311,
+            "yesod": 0.2416,
+            "tirutz": 0.2374,
+            "avodah": 0.0434
+          }
+        },
+        {
+          "step_id": "p6-m3",
+          "seg_index": 6,
+          "move_index": 3,
+          "sub_label_he": "ו.3",
+          "stage": "yesod",
+          "summary_he": "יעקב ביקש להשיג שלוות עולם הבא בהיות גופו מזוכך",
+          "boundary_hash": "bac74b3ffaec",
+          "phrase_span": {
+            "word_range": [
+              94,
+              112
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              94,
+              125
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.071,
+            "mashal": 0.124,
+            "yesod": 0.3411,
+            "tirutz": 0.4237,
+            "avodah": 0.0359
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p6-m4",
+          "seg_index": 6,
+          "move_index": 4,
+          "sub_label_he": "ו.4",
+          "stage": "tirutz",
+          "summary_he": "כל עוד האדם חי עליו להתנועע ולבקש תוספת שלמות",
+          "boundary_hash": "b998e3e29c76",
+          "phrase_span": {
+            "word_range": [
+              125,
+              143
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "extent_span": {
+            "word_range": [
+              125,
+              187
+            ],
+            "checksum_3cons": "אךה"
+          },
+          "role_marginals": {
+            "opening": 0.0044,
+            "kushya": 0.0715,
+            "mashal": 0.1094,
+            "yesod": 0.2863,
+            "tirutz": 0.4774,
+            "avodah": 0.0509
+          },
+          "resolves_step_id": "p6-m2"
+        },
+        {
+          "step_id": "p6-m5",
+          "seg_index": 6,
+          "move_index": 5,
+          "sub_label_he": "ו.5",
+          "stage": "tirutz",
+          "summary_he": "התפיסה על יעקב שביקש עולם הבא בעוד שנדרשה עבודה",
+          "boundary_hash": "a57c9b89a13c",
+          "phrase_span": {
+            "word_range": [
+              187,
+              205
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              187,
+              208
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0819,
+            "mashal": 0.1219,
+            "yesod": 0.276,
+            "tirutz": 0.4605,
+            "avodah": 0.0548
+          },
+          "resolves_step_id": "p4-m1"
         }
       ]
     },
@@ -1303,6 +1737,168 @@
           "phrase_he": "לרחקא סטרין דלאו קדישין",
           "gloss_he": "להרחיק ולדחות את כוחות הטומאה והרע"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז.1",
+          "stage": "yesod",
+          "summary_he": "יישוב השינוי הלשוני במדרש בין שלוה לבין ישיבה בשלוה",
+          "boundary_hash": "2ac2098b5e79",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.0643,
+            "mashal": 0.0964,
+            "yesod": 0.4345,
+            "tirutz": 0.358,
+            "avodah": 0.0431
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p7-m2",
+          "seg_index": 7,
+          "move_index": 2,
+          "sub_label_he": "ז.2",
+          "stage": "yesod",
+          "summary_he": "ביאור לשון המדרש שהוא מתוקן להן על אותה השלוה",
+          "boundary_hash": "1689b7b45b60",
+          "phrase_span": {
+            "word_range": [
+              50,
+              68
+            ],
+            "checksum_3cons": "וית"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              92
+            ],
+            "checksum_3cons": "וית"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0542,
+            "mashal": 0.0906,
+            "yesod": 0.4416,
+            "tirutz": 0.3728,
+            "avodah": 0.0379
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p7-m3",
+          "seg_index": 7,
+          "move_index": 3,
+          "sub_label_he": "ז.3",
+          "stage": "tirutz",
+          "summary_he": "יעקב סבר שכיוון שגופו קדוש אין לו עבודה לדחות רע",
+          "boundary_hash": "9adfa8920acc",
+          "phrase_span": {
+            "word_range": [
+              92,
+              110
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              92,
+              199
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0399,
+            "mashal": 0.0658,
+            "yesod": 0.3246,
+            "tirutz": 0.5395,
+            "avodah": 0.0281
+          },
+          "resolves_step_id": "p5-m4"
+        },
+        {
+          "step_id": "p7-m4",
+          "seg_index": 7,
+          "move_index": 4,
+          "sub_label_he": "ז.4",
+          "stage": "tirutz",
+          "summary_he": "העבודה שנדרשה מיעקב היא הירידה למצרים לחזק את בניו בגלות",
+          "boundary_hash": "81224d8e8021",
+          "phrase_span": {
+            "word_range": [
+              199,
+              217
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              199,
+              278
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0028,
+            "kushya": 0.0484,
+            "mashal": 0.0693,
+            "yesod": 0.3049,
+            "tirutz": 0.541,
+            "avodah": 0.0336
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p7-m5",
+          "seg_index": 7,
+          "move_index": 5,
+          "sub_label_he": "ז.5",
+          "stage": "yesod",
+          "summary_he": "התפיסה על יעקב נאמרה רק לפי מדרגתו הגבוהה ביותר",
+          "boundary_hash": "210c4bbeab84",
+          "phrase_span": {
+            "word_range": [
+              278,
+              296
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              278,
+              313
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0727,
+            "mashal": 0.1031,
+            "yesod": 0.3989,
+            "tirutz": 0.3734,
+            "avodah": 0.0478
+          },
+          "resolves_step_id": "p4-m1"
+        }
       ]
     },
     {
@@ -1538,6 +2134,168 @@
           "phrase_he": "אוכלין קדשים בחלקו בכל הרואה",
           "gloss_he": "בקדשים קלים מותר לאכול בכל מקום שממנו רואים את שילה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח.1",
+          "stage": "yesod",
+          "summary_he": "יוסף כמדרגת שבת שקדושתו דוחה ומסלקת את חלקי הרע",
+          "boundary_hash": "9de44335268b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0563,
+            "mashal": 0.0982,
+            "yesod": 0.5505,
+            "tirutz": 0.2315,
+            "avodah": 0.0604
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p8-m2",
+          "seg_index": 8,
+          "move_index": 2,
+          "sub_label_he": "ח.2",
+          "stage": "tirutz",
+          "summary_he": "התגברות יוסף על הטבע הביאה תועלת לסילוק הרע מישראל",
+          "boundary_hash": "3e8ef7f0f6e1",
+          "phrase_span": {
+            "word_range": [
+              46,
+              55
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              110
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0536,
+            "mashal": 0.0576,
+            "yesod": 0.1867,
+            "tirutz": 0.5533,
+            "avodah": 0.1453
+          },
+          "resolves_step_id": "p5-m4"
+        },
+        {
+          "step_id": "p8-m3",
+          "seg_index": 8,
+          "move_index": 3,
+          "sub_label_he": "ח.3",
+          "stage": "tirutz",
+          "summary_he": "מידת האחים כששת ימי המעשה לברר הטוב מתוך הרע",
+          "boundary_hash": "f86795b0de93",
+          "phrase_span": {
+            "word_range": [
+              110,
+              128
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "extent_span": {
+            "word_range": [
+              110,
+              164
+            ],
+            "checksum_3cons": "אךא"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0717,
+            "mashal": 0.0641,
+            "yesod": 0.2105,
+            "tirutz": 0.3864,
+            "avodah": 0.2627
+          },
+          "resolves_step_id": "p5-m2"
+        },
+        {
+          "step_id": "p8-m4",
+          "seg_index": 8,
+          "move_index": 4,
+          "sub_label_he": "ח.4",
+          "stage": "tirutz",
+          "summary_he": "חלום האלומות מורה שעבודת האחים מתעלה דרך בחינת יוסף",
+          "boundary_hash": "91cb9815abc6",
+          "phrase_span": {
+            "word_range": [
+              164,
+              179
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "extent_span": {
+            "word_range": [
+              164,
+              263
+            ],
+            "checksum_3cons": "אךכ"
+          },
+          "role_marginals": {
+            "opening": 0.0046,
+            "kushya": 0.0693,
+            "mashal": 0.0674,
+            "yesod": 0.2192,
+            "tirutz": 0.3789,
+            "avodah": 0.2605
+          },
+          "resolves_step_id": "p5-m4"
+        },
+        {
+          "step_id": "p8-m5",
+          "seg_index": 8,
+          "move_index": 5,
+          "sub_label_he": "ח.5",
+          "stage": "tirutz",
+          "summary_he": "הרחקת הרע מאליו מתאימה לשבת שלא כדין איסור בורר",
+          "boundary_hash": "a4f3ce7f2a02",
+          "phrase_span": {
+            "word_range": [
+              263,
+              281
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              263,
+              306
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.057,
+            "mashal": 0.0623,
+            "yesod": 0.2566,
+            "tirutz": 0.3784,
+            "avodah": 0.2432
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     },
     {
@@ -1619,7 +2377,41 @@
       "resolves_kushya_ids": [
         "k1"
       ],
-      "step_he": "מדת יוסף דוחה את כוח עשו מכל וכל ולכן הוא שטנו"
+      "step_he": "מדת יוסף דוחה את כוח עשו מכל וכל ולכן הוא שטנו",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "מדת יוסף דוחה את כוח עשו מכל וכל ולכן הוא שטנו",
+          "boundary_hash": "6d2cfb178051",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              138
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0263,
+            "mashal": 0.0305,
+            "yesod": 0.0662,
+            "tirutz": 0.7425,
+            "avodah": 0.1336
+          },
+          "resolves_step_id": "p5-m4"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1734,6 +2526,40 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "שֶׁאִי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "tirutz",
+          "summary_he": "יישוב משל הנפח והזהבי וההבדל בין מדרש תנחומא למדרש רבה",
+          "boundary_hash": "6baf72b7dff3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0161,
+            "mashal": 0.0128,
+            "yesod": 0.0184,
+            "tirutz": 0.7451,
+            "avodah": 0.2059
+          },
+          "resolves_step_id": "p3-m1"
+        }
       ]
     }
   ],
@@ -1795,7 +2621,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s02-02",
@@ -1863,7 +2690,8 @@
         ]
       ],
       "angle_id": "ang-461725ee",
-      "angle_label_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו"
+      "angle_label_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-01",
@@ -1916,7 +2744,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-02",
@@ -1977,7 +2806,8 @@
           504,
           546
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-03",
@@ -2056,7 +2886,8 @@
         }
       ],
       "angle_id": "ang-2687639a",
-      "angle_label_he": "תמיהה מדוע נמשל יעקב לנפח ויוסף לזהבי ורק יוסף שטן לעשו"
+      "angle_label_he": "תמיהה מדוע נמשל יעקב לנפח ויוסף לזהבי ורק יוסף שטן לעשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-01",
@@ -2147,7 +2978,8 @@
         }
       ],
       "angle_id": "ang-b38518a5",
-      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה"
+      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-02",
@@ -2204,7 +3036,8 @@
         ]
       ],
       "angle_id": "ang-2cb3038c",
-      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה"
+      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-03",
@@ -2260,7 +3093,8 @@
           506,
           525
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-01",
@@ -2316,7 +3150,8 @@
           217,
           235
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-02",
@@ -2375,7 +3210,8 @@
         ]
       ],
       "angle_id": "ang-e32255f6",
-      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות"
+      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-03",
@@ -2431,7 +3267,8 @@
           52,
           78
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-04",
@@ -2489,7 +3326,8 @@
         ]
       ],
       "angle_id": "ang-26cdf5ce",
-      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות"
+      "angle_label_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-01",
@@ -2546,7 +3384,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-02",
@@ -2630,7 +3469,8 @@
           25,
           41
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-04",
@@ -2700,7 +3540,8 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-06",
@@ -2758,7 +3599,8 @@
         ]
       ],
       "angle_id": "ang-e0082672",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-07",
@@ -2821,7 +3663,8 @@
         ]
       ],
       "angle_id": "ang-f7d2a399",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-08",
@@ -2872,7 +3715,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_33.30",
       "angle_id": "ang-a15be90a",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayeshev-5676-01-s07-01",
@@ -2931,7 +3775,8 @@
         ]
       ],
       "angle_id": "ang-d2751e0b",
-      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-01",
@@ -3040,7 +3885,8 @@
         ]
       ],
       "angle_id": "ang-ee9ac597",
-      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-03",
@@ -3098,7 +3944,8 @@
           38,
           128
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s07-04",
@@ -3158,7 +4005,8 @@
         ]
       ],
       "angle_id": "ang-b1cd4249",
-      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
+      "angle_label_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-01",
@@ -3218,7 +4066,8 @@
         ]
       ],
       "angle_id": "ang-d95159b3",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-02",
@@ -3276,7 +4125,8 @@
         ]
       ],
       "angle_id": "ang-1a1b9376",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-03",
@@ -3334,7 +4184,8 @@
         ]
       ],
       "angle_id": "ang-ca28970b",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-05",
@@ -3400,7 +4251,8 @@
         ]
       ],
       "angle_id": "ang-6470a19d",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-04",
@@ -3476,7 +4328,8 @@
         ]
       ],
       "angle_id": "ang-4b2e31cf",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-06",
@@ -3536,7 +4389,8 @@
         ]
       ],
       "angle_id": "ang-99e95370",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-07",
@@ -3619,7 +4473,8 @@
         ]
       ],
       "angle_id": "ang-63861c63",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-08",
@@ -3674,7 +4529,8 @@
       "source_license": "CC BY-SA 4.0 / Public Domain",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%97%D7%9C%D7%A7_%D7%9B%D7%92"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%97%D7%9C%D7%A7_%D7%9B%D7%92",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-11",
@@ -3734,7 +4590,8 @@
           116,
           126
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-12",
@@ -3792,7 +4649,8 @@
           52,
           82
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-01",
@@ -3848,7 +4706,8 @@
           78,
           100
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-02",
@@ -3905,7 +4764,8 @@
         ]
       ],
       "angle_id": "ang-6470a19d",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-03",
@@ -3961,7 +4821,8 @@
           61,
           86
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-04",
@@ -4019,7 +4880,8 @@
           212,
           221
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s10-03",
@@ -4076,7 +4938,8 @@
           70,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -4235,7 +5098,7 @@
       "distinctive_contribution_he": "משל הנפח ובנו הזהבי: כיצד ניצוצות הקדושה של יוסף מתיכים ומבטלים את תוקף הרע."
     },
     {
-      "theme_id": "auto-theme-top-0176",
+      "theme_id": "yosef-hatzadik",
       "centrality": "core",
       "distinctive_contribution_he": "עבודת השבטים בבירור הטוב מתוך הרע כימות החול לעומת מדרגת יוסף כשבת שבה הרע בורח מאליו מפני אור הקדושה בלא מלאכת בורר."
     }

@@ -282,6 +282,170 @@
           "phrase_he": "עננין חשוכין דמכסיין על נהורין",
           "gloss_he": "עננים קודרים המכסים ובולעים את האורות לפי הזוהר"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "השאלה מדוע הוצרך נס הפך והלא טומאה דחויה היא בציבור",
+          "boundary_hash": "bdf55b7e66e9",
+          "phrase_span": {
+            "word_range": [
+              4,
+              10
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "עדה"
+          },
+          "role_marginals": {
+            "opening": 0.0454,
+            "kushya": 0.9343,
+            "mashal": 0.004,
+            "yesod": 0.01,
+            "tirutz": 0.0041,
+            "avodah": 0.0022
+          },
+          "hinge_span": {
+            "word_range": [
+              4,
+              5
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "חילוק בין חושך של העדר אור לחושך עב שיש בו ממש",
+          "boundary_hash": "7bb813c8b612",
+          "phrase_span": {
+            "word_range": [
+              58,
+              69
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              58,
+              106
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0583,
+            "kushya": 0.5882,
+            "mashal": 0.0623,
+            "yesod": 0.2314,
+            "tirutz": 0.054,
+            "avodah": 0.0058
+          }
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "kushya",
+          "summary_he": "הוכחה שחושך מלכות יון הוא חשכה ממשית העולה מן התהום",
+          "boundary_hash": "2caea32c4fbc",
+          "phrase_span": {
+            "word_range": [
+              106,
+              116
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              106,
+              142
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0144,
+            "kushya": 0.5436,
+            "mashal": 0.0741,
+            "yesod": 0.2964,
+            "tirutz": 0.0591,
+            "avodah": 0.0124
+          }
+        },
+        {
+          "step_id": "p2-m4",
+          "seg_index": 2,
+          "move_index": 4,
+          "sub_label_he": "ב.4",
+          "stage": "kushya",
+          "summary_he": "אור יום ראשון המסוגל לפי הזוהר לבטל עננים המכסים על האור",
+          "boundary_hash": "342b3b951b81",
+          "phrase_span": {
+            "word_range": [
+              142,
+              160
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "extent_span": {
+            "word_range": [
+              142,
+              208
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "role_marginals": {
+            "opening": 0.008,
+            "kushya": 0.5356,
+            "mashal": 0.0757,
+            "yesod": 0.3001,
+            "tirutz": 0.0658,
+            "avodah": 0.0149
+          }
+        },
+        {
+          "step_id": "p2-m5",
+          "seg_index": 2,
+          "move_index": 5,
+          "sub_label_he": "ב.5",
+          "stage": "kushya",
+          "summary_he": "שליטת חושך יון הרוחני שכיסה אפילו על אור בית המקדש הקיים",
+          "boundary_hash": "18edb98d39e4",
+          "phrase_span": {
+            "word_range": [
+              208,
+              226
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "extent_span": {
+            "word_range": [
+              208,
+              237
+            ],
+            "checksum_3cons": "ועל"
+          },
+          "role_marginals": {
+            "opening": 0.0037,
+            "kushya": 0.5312,
+            "mashal": 0.0935,
+            "yesod": 0.3011,
+            "tirutz": 0.0532,
+            "avodah": 0.0173
+          }
+        }
       ]
     },
     {
@@ -303,7 +467,41 @@
           }
         ]
       },
-      "step_he": "התגלות האור הגנוז ברוחניות בעת ניצחון החשמונאים לדחיית חושך יון"
+      "step_he": "התגלות האור הגנוז ברוחניות בעת ניצחון החשמונאים לדחיית חושך יון",
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "התגלות האור הגנוז ברוחניות בעת ניצחון החשמונאים לדחיית חושך יון",
+          "boundary_hash": "bf63d35a3509",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0688,
+            "mashal": 0.1294,
+            "yesod": 0.635,
+            "tirutz": 0.1408,
+            "avodah": 0.0217
+          },
+          "resolves_step_id": "p2-m4"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -468,6 +666,136 @@
           "phrase_he": "כאיתא",
           "gloss_he": "כדבר הקיים ועומד בעינו"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "ביאור גדרי טומאה דחויה שאינה מבטלת הטומאה אלא מתקבלת מחביבות",
+          "boundary_hash": "e4a2f8bf0bf4",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              58
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0583,
+            "mashal": 0.1036,
+            "yesod": 0.5488,
+            "tirutz": 0.2526,
+            "avodah": 0.0329
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "yesod",
+          "summary_he": "דחיית הטומאה בציבור כהתרצות להקריב את שאינו ראוי עם הראוי",
+          "boundary_hash": "2028738b078d",
+          "phrase_span": {
+            "word_range": [
+              58,
+              65
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "extent_span": {
+            "word_range": [
+              58,
+              73
+            ],
+            "checksum_3cons": "וכע"
+          },
+          "role_marginals": {
+            "opening": 0.0048,
+            "kushya": 0.0608,
+            "mashal": 0.0982,
+            "yesod": 0.5342,
+            "tirutz": 0.2629,
+            "avodah": 0.0391
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "הוכחה מדין שבירת עצם בפסח שהטומאה נחשבת כקיימת ולא כבטלה",
+          "boundary_hash": "14628ca9747f",
+          "phrase_span": {
+            "word_range": [
+              73,
+              91
+            ],
+            "checksum_3cons": "ורא"
+          },
+          "extent_span": {
+            "word_range": [
+              73,
+              113
+            ],
+            "checksum_3cons": "ורא"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.1587,
+            "mashal": 0.0698,
+            "yesod": 0.4817,
+            "tirutz": 0.2458,
+            "avodah": 0.042
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "tirutz",
+          "summary_he": "טעם אי ביטול טומאת מת בסברא שבה באה הטומאה אל הנשמה",
+          "boundary_hash": "fc5485d496b9",
+          "phrase_span": {
+            "word_range": [
+              113,
+              131
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "extent_span": {
+            "word_range": [
+              113,
+              171
+            ],
+            "checksum_3cons": "וכן"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0403,
+            "mashal": 0.0509,
+            "yesod": 0.2789,
+            "tirutz": 0.4855,
+            "avodah": 0.1431
+          },
+          "resolves_step_id": "p2-m3"
+        }
       ]
     },
     {
@@ -520,6 +848,40 @@
           "phrase_he": "שם טומאה חד הוא",
           "gloss_he": "כלל למדני שלכל סוגי הטומאה יש גדר מהותי אחד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "יישוב נס הפך שדווקא בחנוכה נדרש ביטול גמור של הטומאה",
+          "boundary_hash": "490322d6eeb6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              12
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0165,
+            "mashal": 0.0188,
+            "yesod": 0.0427,
+            "tirutz": 0.7404,
+            "avodah": 0.1805
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     },
     {
@@ -571,6 +933,39 @@
           "char_end": 129,
           "phrase_he": "עלמא דפרודא",
           "gloss_he": "תחום הפירוד שמחוץ לקדושה ומקום משכן החיצונים"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "avodah",
+          "summary_he": "טעם הדלקת הנרות מבחוץ על בסיס ביטול מציאות הטומאה לגמרי",
+          "boundary_hash": "0a139faf3848",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              24
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0381,
+            "mashal": 0.0307,
+            "yesod": 0.0512,
+            "tirutz": 0.1976,
+            "avodah": 0.6781
+          }
         }
       ]
     }
@@ -626,7 +1021,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
       "angle_id": "ang-270bf9ef",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-02",
@@ -701,7 +1097,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את דרשת ריש לקיש לעקרון כללי של סוף מעשה במחשבה תחילה"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-03",
@@ -768,7 +1165,8 @@
         ]
       ],
       "angle_id": "ang-1017becb",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5679-01-s02-01",
@@ -838,7 +1236,8 @@
         ]
       ],
       "angle_id": "ang-80d20a19",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-05",
@@ -911,7 +1310,8 @@
         ]
       ],
       "angle_id": "ang-5f9d715f",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-07",
@@ -965,7 +1365,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_1.3",
       "angle_id": "ang-197c2eaa",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-08",
@@ -1047,7 +1448,8 @@
           359,
           398
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5679-01-s02-02",
@@ -1116,7 +1518,8 @@
         ]
       ],
       "angle_id": "ang-0cd29d4e",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5679-01-s03-01",
@@ -1175,7 +1578,8 @@
           270,
           309
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s03-01",
@@ -1231,7 +1635,8 @@
           51,
           77
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s03-02",
@@ -1286,7 +1691,8 @@
           177,
           216
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-01-s04-051",
@@ -1343,7 +1749,8 @@
           118,
           496
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5679-01-s04-030",
@@ -1400,7 +1807,8 @@
           76,
           93
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s04-03",
@@ -1458,7 +1866,8 @@
           84,
           133
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s05-01",
@@ -1508,7 +1917,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yoma_6b.5"
+      "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5679-01-s06-01",
@@ -1570,7 +1980,8 @@
           146,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

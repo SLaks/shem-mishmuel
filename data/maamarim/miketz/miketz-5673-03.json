@@ -117,6 +117,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "בְּאִילֵּין"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "opening",
+          "summary_he": "דיוק האחדות בפרות ובשבלים הטובות לעומת הפירוד שברעות על פי הזוהר",
+          "boundary_hash": "1a911e7c436d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ופר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              79
+            ],
+            "checksum_3cons": "ופר"
+          },
+          "role_marginals": {
+            "opening": 0.4262,
+            "kushya": 0.4164,
+            "mashal": 0.0549,
+            "yesod": 0.0596,
+            "tirutz": 0.0322,
+            "avodah": 0.0106
+          }
+        }
       ]
     },
     {
@@ -226,7 +259,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיית כישלון החרטומים בפתרון החלום מחמת חוסר ידיעתם במדרגת הקדושה העליונה",
+          "boundary_hash": "c0d44f1e294c",
+          "phrase_span": {
+            "word_range": [
+              2,
+              20
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              141
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0038,
+            "kushya": 0.9694,
+            "mashal": 0.0054,
+            "yesod": 0.016,
+            "tirutz": 0.0044,
+            "avodah": 0.0009
+          },
+          "hinge_span": {
+            "word_range": [
+              2,
+              3
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -377,7 +450,79 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ובזה יש לפרש דברי המדרש ביקש לץ חכמה ואין אלו חכמי פרעה וחרטומי מצרים",
+          "boundary_hash": "b89644d6e768",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0259,
+            "kushya": 0.3328,
+            "mashal": 0.0943,
+            "yesod": 0.4682,
+            "tirutz": 0.0739,
+            "avodah": 0.0049
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "ויש לדקדק מדוע לא חשב גם דעת שבכל מקום שמזכירין חכמה ובינה מזכירין גם",
+          "boundary_hash": "234693b53705",
+          "phrase_span": {
+            "word_range": [
+              45,
+              61
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              153
+            ],
+            "checksum_3cons": "בינ"
+          },
+          "role_marginals": {
+            "opening": 0.001,
+            "kushya": 0.9162,
+            "mashal": 0.0168,
+            "yesod": 0.0513,
+            "tirutz": 0.0118,
+            "avodah": 0.0029
+          },
+          "hinge_span": {
+            "word_range": [
+              45,
+              47
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -591,7 +736,143 @@
             "text": "."
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "yesod",
+          "summary_he": "ביאור הכינוי בכור בן השנואה בביקורת העצמית של ישראל",
+          "boundary_hash": "b922a0cdce1d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.2069,
+            "mashal": 0.0734,
+            "yesod": 0.664,
+            "tirutz": 0.0445,
+            "avodah": 0.0054
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "kushya",
+          "summary_he": "הכרת ערך האדם מול גדלות השם היא בחינת הדעת",
+          "boundary_hash": "408cc50df9a3",
+          "phrase_span": {
+            "word_range": [
+              46,
+              58
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              89
+            ],
+            "checksum_3cons": "ובא"
+          },
+          "role_marginals": {
+            "opening": 0.0075,
+            "kushya": 0.4019,
+            "mashal": 0.1637,
+            "yesod": 0.244,
+            "tirutz": 0.1445,
+            "avodah": 0.0383
+          }
+        },
+        {
+          "step_id": "p4-m3",
+          "seg_index": 4,
+          "move_index": 3,
+          "sub_label_he": "ד.3",
+          "stage": "yesod",
+          "summary_he": "תנאי הקריאה למשה לפני הכניסה לפנים כמקור הדעת",
+          "boundary_hash": "abda6f34db93",
+          "phrase_span": {
+            "word_range": [
+              89,
+              107
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "extent_span": {
+            "word_range": [
+              89,
+              146
+            ],
+            "checksum_3cons": "ובמ"
+          },
+          "role_marginals": {
+            "opening": 0.0068,
+            "kushya": 0.1028,
+            "mashal": 0.1802,
+            "yesod": 0.437,
+            "tirutz": 0.233,
+            "avodah": 0.0402
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p4-m4",
+          "seg_index": 4,
+          "move_index": 4,
+          "sub_label_he": "ד.4",
+          "stage": "yesod",
+          "summary_he": "חנינת הדעת משמים המוענקת דווקא למבקשי אמת בחדרי לבבם",
+          "boundary_hash": "863d1b495b75",
+          "phrase_span": {
+            "word_range": [
+              146,
+              164
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "extent_span": {
+            "word_range": [
+              146,
+              199
+            ],
+            "checksum_3cons": "ועכ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0704,
+            "mashal": 0.1371,
+            "yesod": 0.4469,
+            "tirutz": 0.2863,
+            "avodah": 0.0561
+          },
+          "resolves_step_id": "p3-m2"
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -670,7 +951,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה",
+          "boundary_hash": "c642cf0ca8f2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.033,
+            "mashal": 0.0488,
+            "yesod": 0.1091,
+            "tirutz": 0.7712,
+            "avodah": 0.0345
+          },
+          "resolves_step_id": "p3-m2"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -935,6 +1250,134 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "חֲשִׁיבוּת"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "kushya",
+          "summary_he": "שאלת משמעות האות בשבת למאמין ולמי שאינו מאמין",
+          "boundary_hash": "c811686732aa",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0052,
+            "kushya": 0.3081,
+            "mashal": 0.0884,
+            "yesod": 0.3844,
+            "tirutz": 0.1606,
+            "avodah": 0.0534
+          }
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "yesod",
+          "summary_he": "זכיית ישראל בדעת השבת מתוך עבודת ההכנה בששת הימים",
+          "boundary_hash": "cb44eb32bcf1",
+          "phrase_span": {
+            "word_range": [
+              53,
+              67
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              165
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0027,
+            "kushya": 0.179,
+            "mashal": 0.0815,
+            "yesod": 0.4513,
+            "tirutz": 0.2534,
+            "avodah": 0.0321
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p6-m3",
+          "seg_index": 6,
+          "move_index": 3,
+          "sub_label_he": "ו.3",
+          "stage": "tirutz",
+          "summary_he": "זיהוי הדעת עם פנימיות הכתר שהופכת לכרת באומות",
+          "boundary_hash": "f6a35cac699f",
+          "phrase_span": {
+            "word_range": [
+              165,
+              183
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "extent_span": {
+            "word_range": [
+              165,
+              210
+            ],
+            "checksum_3cons": "ובש"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.0735,
+            "mashal": 0.0745,
+            "yesod": 0.2506,
+            "tirutz": 0.4371,
+            "avodah": 0.1577
+          },
+          "resolves_step_id": "p3-m2"
+        },
+        {
+          "step_id": "p6-m4",
+          "seg_index": 6,
+          "move_index": 4,
+          "sub_label_he": "ו.4",
+          "stage": "avodah",
+          "summary_he": "הבחנה בין פנימיות הכתר שבטהרה לחיצוניותו שבקליפה",
+          "boundary_hash": "bae6ae7346e6",
+          "phrase_span": {
+            "word_range": [
+              210,
+              223
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              210,
+              279
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.1902,
+            "mashal": 0.0476,
+            "yesod": 0.1858,
+            "tirutz": 0.3496,
+            "avodah": 0.2243
+          }
+        }
       ]
     },
     {
@@ -1020,7 +1463,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "avodah",
+          "summary_he": "טומאת השמנים במזיד על ידי היוונים כמאבק בבחינת הדעת שבטהרות",
+          "boundary_hash": "aaee10514e15",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              146
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0031,
+            "kushya": 0.0446,
+            "mashal": 0.0552,
+            "yesod": 0.1138,
+            "tirutz": 0.4701,
+            "avodah": 0.3131
+          }
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1061,7 +1537,40 @@
           "expanded_he": "על כן"
         }
       ],
-      "step_he": "חתימת הקשר בין גזירות שבת חודש ומילה לשורש הדעת וההתחדשות"
+      "step_he": "חתימת הקשר בין גזירות שבת חודש ומילה לשורש הדעת וההתחדשות",
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "avodah",
+          "summary_he": "חתימת הקשר בין גזירות שבת חודש ומילה לשורש הדעת וההתחדשות",
+          "boundary_hash": "3b364606bf03",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              55
+            ],
+            "checksum_3cons": "ועם"
+          },
+          "role_marginals": {
+            "opening": 0.0055,
+            "kushya": 0.0424,
+            "mashal": 0.0396,
+            "yesod": 0.0605,
+            "tirutz": 0.2421,
+            "avodah": 0.6098
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -1116,7 +1625,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_41.1"
+      "source_version_url": "https://www.sefaria.org/Genesis_41.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s01-088",
@@ -1174,7 +1684,8 @@
           166,
           223
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-08",
@@ -1231,7 +1742,8 @@
           138,
           226
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s02-089",
@@ -1290,7 +1802,8 @@
           395,
           511
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s02-090",
@@ -1347,7 +1860,8 @@
           0,
           217
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s03-091",
@@ -1448,7 +1962,8 @@
         }
       ],
       "angle_id": "ang-6f3841da",
-      "angle_label_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש"
+      "angle_label_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-01",
@@ -1519,7 +2034,8 @@
         }
       ],
       "angle_id": "ang-184591f0",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5673-03-s03-01",
@@ -1587,7 +2103,8 @@
           75,
           97
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s03-092",
@@ -1644,7 +2161,8 @@
           288,
           376
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-093",
@@ -1693,7 +2211,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-17",
@@ -1749,7 +2268,8 @@
           316,
           354
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-094",
@@ -1824,7 +2344,8 @@
           420,
           508
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5673-03-s04-01",
@@ -1885,7 +2406,8 @@
         }
       ],
       "angle_id": "ang-0c2427aa",
-      "angle_label_he": "שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות"
+      "angle_label_he": "שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s04-02",
@@ -1944,7 +2466,8 @@
           144,
           165
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s04-095",
@@ -1993,7 +2516,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-24",
@@ -2078,7 +2602,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-02",
@@ -2147,7 +2672,8 @@
         }
       ],
       "angle_id": "ang-184591f0",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5673-03-s05-01",
@@ -2215,7 +2741,8 @@
           75,
           97
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s05-02",
@@ -2273,7 +2800,8 @@
           286,
           300
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-03",
@@ -2344,7 +2872,8 @@
         }
       ],
       "angle_id": "ang-1027fe27",
-      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
+      "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-27",
@@ -2408,7 +2937,8 @@
         }
       ],
       "angle_id": "ang-b948a466",
-      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s06-096",
@@ -2467,7 +2997,8 @@
           244,
           267
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-03-28",
@@ -2539,7 +3070,8 @@
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את הבחנת המדרש בין חכמה לבין הדעת והתבונה שניתנו לישראל"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-miketz-5673-03-06-015",
@@ -2592,7 +3124,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Etz_Chaim%2C_Gate_of_Passover_7.65"
+      "source_version_url": "https://www.sefaria.org/Pri_Etz_Chaim%2C_Gate_of_Passover_7.65",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-01",
@@ -2656,7 +3189,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s07-097",
@@ -2713,7 +3247,8 @@
           473,
           561
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-03",
@@ -2772,7 +3307,8 @@
           289,
           300
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-03-s07-098",
@@ -2830,7 +3366,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-02",
@@ -2894,7 +3431,8 @@
         }
       ],
       "angle_id": "ang-3c75e769",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

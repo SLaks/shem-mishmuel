@@ -149,7 +149,40 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "הצגת הקושיא בלשון המדרש גאולה כפלים ופרנסה כפלים",
+          "boundary_hash": "25fce613b268",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              39
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2415,
+            "kushya": 0.58,
+            "mashal": 0.0581,
+            "yesod": 0.0521,
+            "tirutz": 0.0446,
+            "avodah": 0.0237
+          }
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -254,7 +287,80 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "ונראה דהנה לעמוד על ענין הגאולה,",
+          "boundary_hash": "814a1d80b0a5",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0548,
+            "kushya": 0.3722,
+            "mashal": 0.0856,
+            "yesod": 0.4302,
+            "tirutz": 0.045,
+            "avodah": 0.0122
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר הטעם כי האדם מורכב מעליונים ותחתונים,",
+          "boundary_hash": "010e27660cfb",
+          "phrase_span": {
+            "word_range": [
+              46,
+              54
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              225
+            ],
+            "checksum_3cons": "מהר"
+          },
+          "role_marginals": {
+            "opening": 0.0216,
+            "kushya": 0.1034,
+            "mashal": 0.0256,
+            "yesod": 0.8073,
+            "tirutz": 0.034,
+            "avodah": 0.008
+          },
+          "hinge_span": {
+            "word_range": [
+              46,
+              48
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -447,6 +553,39 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "יוּכְלוּן"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "kushya",
+          "summary_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+          "boundary_hash": "5e23486dd408",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              349
+            ],
+            "checksum_3cons": "ואף"
+          },
+          "role_marginals": {
+            "opening": 0.0107,
+            "kushya": 0.3387,
+            "mashal": 0.1185,
+            "yesod": 0.3583,
+            "tirutz": 0.1412,
+            "avodah": 0.0326
+          }
+        }
       ]
     },
     {
@@ -457,7 +596,40 @@
       "source_raw": "וממוצא הדברים שבאשר האדם מורכב ממוח ולב, מעליונים ומתחתונים, לעומתו יש בנמצא גלות של ד' מלכיות שמלובש בהן כחות רעות המתנגדים למעלת מוח ולב:",
       "source_nikud": "וּמִמּוֹצָא הַדְּבָרִים שֶׁבַּאֲשֶׁר הָאָדָם מוּרְכָּב מִמּוֹחַ וְלֵב, מֵעֶלְיוֹנִים וּמִתַּחְתּוֹנִים, לְעוּמָּתוֹ יֵשׁ בַּנִּמְצָא גָּלוּת שֶׁל ד' מַלְכֻיוֹת שֶׁמְּלוּבָּשׁ בָּהֶן כֹּחוֹת רָעוֹת הַמִּתְנַגְּדִים לְמַעֲלַת מוֹחַ וָלֵב:",
       "rashei_tevos": [],
-      "step_he": "סיכום ביניים בהתאמת הגלות לכוחות המוח והלב"
+      "step_he": "סיכום ביניים בהתאמת הגלות לכוחות המוח והלב",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "kushya",
+          "summary_he": "סיכום ביניים בהתאמת הגלות לכוחות המוח והלב",
+          "boundary_hash": "f87819689e45",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              24
+            ],
+            "checksum_3cons": "וממ"
+          },
+          "role_marginals": {
+            "opening": 0.0136,
+            "kushya": 0.3586,
+            "mashal": 0.1664,
+            "yesod": 0.2754,
+            "tirutz": 0.1441,
+            "avodah": 0.0418
+          }
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -667,7 +839,72 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו.1",
+          "stage": "mashal",
+          "summary_he": "עשו כמפוזר בלב ומפורד בשכל לעומת תמימות יעקב",
+          "boundary_hash": "4ad37336b64b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              145
+            ],
+            "checksum_3cons": "וזה"
+          },
+          "role_marginals": {
+            "opening": 0.0054,
+            "kushya": 0.2988,
+            "mashal": 0.2513,
+            "yesod": 0.3429,
+            "tirutz": 0.0746,
+            "avodah": 0.0269
+          }
+        },
+        {
+          "step_id": "p6-m2",
+          "seg_index": 6,
+          "move_index": 2,
+          "sub_label_he": "ו.2",
+          "stage": "yesod",
+          "summary_he": "השפעת יעקב בחייו לאחד אורות עליונים ותחתונים בישראל",
+          "boundary_hash": "14765ca891af",
+          "phrase_span": {
+            "word_range": [
+              145,
+              156
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              145,
+              196
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0834,
+            "mashal": 0.2511,
+            "yesod": 0.4908,
+            "tirutz": 0.1478,
+            "avodah": 0.0227
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 7,
@@ -908,7 +1145,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p7-m1",
+          "seg_index": 7,
+          "move_index": 1,
+          "sub_label_he": "ז",
+          "stage": "yesod",
+          "summary_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר",
+          "boundary_hash": "1b2b1b3e900c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              253
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0042,
+            "kushya": 0.0656,
+            "mashal": 0.1191,
+            "yesod": 0.555,
+            "tirutz": 0.1899,
+            "avodah": 0.0661
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1125,6 +1396,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "עַתִּיקִים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p8-m1",
+          "seg_index": 8,
+          "move_index": 1,
+          "sub_label_he": "ח",
+          "stage": "yesod",
+          "summary_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+          "boundary_hash": "f5e4f6f3598b",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              222
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0032,
+            "kushya": 0.0487,
+            "mashal": 0.0878,
+            "yesod": 0.4612,
+            "tirutz": 0.3613,
+            "avodah": 0.0378
+          },
+          "resolves_step_id": "p4-m1"
+        }
       ]
     },
     {
@@ -1135,7 +1440,41 @@
       "source_raw": "ולפי האמור יתבאר דברי המכילתא פקוד במצרים יפקוד על הים, היינו ששני סוגי פקידות הי' זה במצרים לסלק סתימת הלב וזה על הים לסלק סתימת העינים שהוא כינוי לשכל, ואיננו נכלל בפקודה אחת:",
       "source_nikud": "וּלְפִי הָאָמוּר יִתְבָּאֵר דִּבְרֵי הַמְּכִילְתָּא פָּקוֹד בְּמִצְרַיִם יִפְקוֹד עַל הַיָּם, הַיְינוּ שֶׁשְּׁנֵי סוּגֵי פְּקִידוֹת הָיָ' זֶה בְּמִצְרַיִם לְסַלֵּק סְתִימַת הַלֵּב וְזֶה עַל הַיָּם לְסַלֵּק סְתִימַת הָעֵינַיִם שֶׁהוּא כִּינּוּי לְשֵׂכֶל, וְאֵינֶנּוּ נִכְלָל בִּפְקוּדָּה אַחַת:",
       "rashei_tevos": [],
-      "step_he": "יישוב המכילתא בשני סוגי פקידות ללב ולעיניים"
+      "step_he": "יישוב המכילתא בשני סוגי פקידות ללב ולעיניים",
+      "blueprint_moves": [
+        {
+          "step_id": "p9-m1",
+          "seg_index": 9,
+          "move_index": 1,
+          "sub_label_he": "ט",
+          "stage": "tirutz",
+          "summary_he": "יישוב המכילתא בשני סוגי פקידות ללב ולעיניים",
+          "boundary_hash": "4be48cf0e393",
+          "phrase_span": {
+            "word_range": [
+              0,
+              10
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.0669,
+            "mashal": 0.1046,
+            "yesod": 0.238,
+            "tirutz": 0.484,
+            "avodah": 0.102
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1158,7 +1497,41 @@
           "expanded_he": "מכל מקום"
         }
       ],
-      "step_he": "סוד הגאולה הכפולה כסימן הגואל של אמת"
+      "step_he": "סוד הגאולה הכפולה כסימן הגואל של אמת",
+      "blueprint_moves": [
+        {
+          "step_id": "p10-m1",
+          "seg_index": 10,
+          "move_index": 1,
+          "sub_label_he": "י",
+          "stage": "yesod",
+          "summary_he": "סוד הגאולה הכפולה כסימן הגואל של אמת",
+          "boundary_hash": "89791a897159",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0047,
+            "kushya": 0.0853,
+            "mashal": 0.1339,
+            "yesod": 0.3508,
+            "tirutz": 0.2617,
+            "avodah": 0.1637
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1288,7 +1661,73 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p11-m1",
+          "seg_index": 11,
+          "move_index": 1,
+          "sub_label_he": "יא.1",
+          "stage": "tirutz",
+          "summary_he": "קושיית המדרש מדוע גם יום השביעי נקרא שבת",
+          "boundary_hash": "80967de621f3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0432,
+            "mashal": 0.0862,
+            "yesod": 0.2952,
+            "tirutz": 0.4659,
+            "avodah": 0.1076
+          },
+          "resolves_step_id": "p4-m1"
+        },
+        {
+          "step_id": "p11-m2",
+          "seg_index": 11,
+          "move_index": 2,
+          "sub_label_he": "יא.2",
+          "stage": "tirutz",
+          "summary_he": "חילוק יום ראשון כבחינת שמור ושביעי כזכור",
+          "boundary_hash": "5878fcbb1b4b",
+          "phrase_span": {
+            "word_range": [
+              45,
+              57
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              45,
+              139
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0316,
+            "mashal": 0.0337,
+            "yesod": 0.0701,
+            "tirutz": 0.7493,
+            "avodah": 0.1142
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 12,
@@ -1343,7 +1782,41 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "step_he": "פתרון המדרש שגאולה בכפלים היא ללב ולעיניים"
+      "step_he": "פתרון המדרש שגאולה בכפלים היא ללב ולעיניים",
+      "blueprint_moves": [
+        {
+          "step_id": "p12-m1",
+          "seg_index": 12,
+          "move_index": 1,
+          "sub_label_he": "יב",
+          "stage": "tirutz",
+          "summary_he": "פתרון המדרש שגאולה בכפלים היא ללב ולעיניים",
+          "boundary_hash": "9995f9b0c61e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              68
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0237,
+            "mashal": 0.0214,
+            "yesod": 0.0417,
+            "tirutz": 0.804,
+            "avodah": 0.1082
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     },
     {
       "seg_index": 13,
@@ -1385,6 +1858,40 @@
           "char_end": 149,
           "phrase_he": "פלגא עלי ופלגא עלך",
           "gloss_he": "חצי מזון הבריות עלי בשינה וחצי עליך באכילה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p13-m1",
+          "seg_index": 13,
+          "move_index": 1,
+          "sub_label_he": "יג",
+          "stage": "tirutz",
+          "summary_he": "פרנסה בכפלים כתורה לשכל ולנפש כשינה ואכילה",
+          "boundary_hash": "813e7e278b40",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              90
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0344,
+            "mashal": 0.0324,
+            "yesod": 0.0657,
+            "tirutz": 0.6422,
+            "avodah": 0.2239
+          },
+          "resolves_step_id": "p4-m1"
         }
       ]
     },
@@ -1483,7 +1990,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p14-m1",
+          "seg_index": 14,
+          "move_index": 1,
+          "sub_label_he": "יד",
+          "stage": "tirutz",
+          "summary_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו",
+          "boundary_hash": "c30ae44bc59e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              148
+            ],
+            "checksum_3cons": "ומה"
+          },
+          "role_marginals": {
+            "opening": 0.003,
+            "kushya": 0.0257,
+            "mashal": 0.0216,
+            "yesod": 0.0317,
+            "tirutz": 0.5268,
+            "avodah": 0.3912
+          },
+          "resolves_step_id": "p4-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -1541,7 +2082,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_157.1"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_157.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-03",
@@ -1606,7 +2148,8 @@
           60,
           96
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-06",
@@ -1671,7 +2214,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_827.2"
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_827.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s03-01",
@@ -1723,7 +2267,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
       "angle_id": "ang-14bc0bc3",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s03-256",
@@ -1774,7 +2319,8 @@
       "source_license": "CC BY-SA 4.0",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5679-01-s03-01",
@@ -1841,7 +2387,8 @@
         ]
       ],
       "angle_id": "ang-708c491f",
-      "angle_label_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
+      "angle_label_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-07",
@@ -1908,7 +2455,8 @@
           227,
           378
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-08",
@@ -1976,7 +2524,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Emor_15"
+      "source_version_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Emor_15",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-09",
@@ -2043,7 +2592,8 @@
         ]
       ],
       "angle_id": "ang-01c1cd12",
-      "angle_label_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+      "angle_label_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-11",
@@ -2101,7 +2651,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_10.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_10.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-29",
@@ -2150,7 +2701,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5679-01-29"
+      "unresolved_source_id": "unres-cit-vayechi-5679-01-29",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s04-257",
@@ -2203,7 +2755,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_2.468.6"
+      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_2.468.6",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s04-01",
@@ -2263,7 +2816,8 @@
         ]
       ],
       "angle_id": "ang-9db5fe6b",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s04-02",
@@ -2321,7 +2875,8 @@
         ]
       ],
       "angle_id": "ang-29852d31",
-      "angle_label_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+      "angle_label_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s06-01",
@@ -2392,7 +2947,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-13",
@@ -2444,7 +3000,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_25.25",
       "angle_id": "ang-e59ae7fe",
-      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s06-258",
@@ -2500,7 +3057,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_63.8"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_63.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-14",
@@ -2552,7 +3110,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_57.20",
       "angle_id": "ang-ce156e87",
-      "angle_label_he": "הסתמת עיניים ולב בפטירת יעקב כנגד עשו"
+      "angle_label_he": "הסתמת עיניים ולב בפטירת יעקב כנגד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s06-259",
@@ -2609,7 +3168,8 @@
           427,
           451
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s06-02",
@@ -2669,7 +3229,8 @@
         ]
       ],
       "angle_id": "ang-5a557f96",
-      "angle_label_he": "הסתמת עיניים ולב בפטירת יעקב כנגד עשו"
+      "angle_label_he": "הסתמת עיניים ולב בפטירת יעקב כנגד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5679-01-s06-01",
@@ -2730,7 +3291,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s06-260",
@@ -2795,7 +3357,8 @@
           37,
           50
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5679-01-s07-01",
@@ -2862,7 +3425,8 @@
           57,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-17",
@@ -2927,7 +3491,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Shemot_21.1"
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Shemot_21.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-18",
@@ -2998,7 +3563,8 @@
         }
       ],
       "angle_id": "ang-4f316768",
-      "angle_label_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר"
+      "angle_label_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s07-261",
@@ -3067,7 +3633,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Shemot_46.1"
+      "source_version_url": "https://www.sefaria.org/Zohar%2C_Shemot_46.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s07-01",
@@ -3151,7 +3718,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-30",
@@ -3200,7 +3768,8 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5679-01-30"
+      "unresolved_source_id": "unres-cit-vayechi-5679-01-30",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-20",
@@ -3258,7 +3827,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_2.2",
       "angle_id": "ang-ccb264cb",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-21",
@@ -3316,7 +3886,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah,_Exodus_6.16.1"
+      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah,_Exodus_6.16.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s11-262",
@@ -3365,7 +3936,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-fts26",
@@ -3417,7 +3989,8 @@
       "source_version_url": "https://www.sefaria.org/Proverbs_22.18",
       "source_url": "https://www.sefaria.org/Proverbs_22.18",
       "angle_id": "ang-c77928ba",
-      "angle_label_he": "קריאת שני ימי הפסח בשם שבת כשמור וזכור"
+      "angle_label_he": "קריאת שני ימי הפסח בשם שבת כשמור וזכור",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s11-01",
@@ -3473,7 +4046,8 @@
           67,
           81
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s11-02",
@@ -3531,7 +4105,8 @@
         ]
       ],
       "angle_id": "ang-2bd77a2c",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s11-264",
@@ -3580,7 +4155,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s12-265",
@@ -3630,7 +4206,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5679-01-24",
@@ -3686,7 +4263,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zechariah_6.12"
+      "source_version_url": "https://www.sefaria.org/Zechariah_6.12",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5679-01-s13-266",
@@ -3735,7 +4313,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-25",
@@ -3793,7 +4372,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_80.2",
       "angle_id": "ang-4694fcfd",
-      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו"
+      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-27",
@@ -3849,7 +4429,8 @@
           66,
           90
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s14-01",
@@ -3907,7 +4488,8 @@
           146,
           195
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

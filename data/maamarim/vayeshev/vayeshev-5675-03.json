@@ -352,6 +352,139 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "פַּס"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "דברי המדרש שקריעת הים באה בשביל השנאה וכתונת הפסים",
+          "boundary_hash": "5619aeba4297",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              27
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.5935,
+            "kushya": 0.3491,
+            "mashal": 0.0141,
+            "yesod": 0.0177,
+            "tirutz": 0.0191,
+            "avodah": 0.0065
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "קושית התלייה במכירת יוסף ובשנאה לשם קריעת הים",
+          "boundary_hash": "d8246b545893",
+          "phrase_span": {
+            "word_range": [
+              30,
+              37
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              27,
+              54
+            ],
+            "checksum_3cons": "והמ"
+          },
+          "role_marginals": {
+            "opening": 0.0304,
+            "kushya": 0.9453,
+            "mashal": 0.0069,
+            "yesod": 0.0111,
+            "tirutz": 0.0053,
+            "avodah": 0.001
+          },
+          "hinge_span": {
+            "word_range": [
+              30,
+              31
+            ],
+            "checksum_3cons": "למה"
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "kushya",
+          "summary_he": "תפקיד הכתונת כממוצע בין הגוף למלבושי הכבוד",
+          "boundary_hash": "5f391a9a29a8",
+          "phrase_span": {
+            "word_range": [
+              54,
+              64
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              54,
+              119
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.032,
+            "kushya": 0.4479,
+            "mashal": 0.1479,
+            "yesod": 0.2788,
+            "tirutz": 0.0854,
+            "avodah": 0.008
+          }
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "kushya",
+          "summary_he": "הקבלת שפיכת הדמים לסילוק הדם הממוצע בין הגוף לנפש",
+          "boundary_hash": "08df0bc389f3",
+          "phrase_span": {
+            "word_range": [
+              119,
+              131
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              119,
+              173
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0155,
+            "kushya": 0.4573,
+            "mashal": 0.1894,
+            "yesod": 0.2258,
+            "tirutz": 0.0866,
+            "avodah": 0.0254
+          }
+        }
       ]
     },
     {
@@ -426,6 +559,47 @@
           "note_he": "השמטת אות וחיבור תיבות בצירוף דיעקב אע״ה",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "דְּיַעֲקֹב אע\"ה"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "yesod",
+          "summary_he": "יוסף והשבת כממוצעים המחברים בין עולם המעשה למדרגה עליונה",
+          "boundary_hash": "a174e97df44c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              60
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0142,
+            "mashal": 0.0248,
+            "yesod": 0.8764,
+            "tirutz": 0.0779,
+            "avodah": 0.0054
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m4"
         }
       ]
     },
@@ -548,6 +722,78 @@
           "phrase_he": "אף דמי סני",
           "gloss_he": "ביטוי תלמודי שפירושו וכי פחות או חסר דבר, כלומר די בזכות האבות"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "tirutz",
+          "summary_he": "והנה ישראל נקראו עברים ע\"ש עברו ים וכבר אמרנו שישראל קנו אז מדריגה למעלה",
+          "boundary_hash": "ea46cd83f661",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              102
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0066,
+            "kushya": 0.1852,
+            "mashal": 0.0664,
+            "yesod": 0.1621,
+            "tirutz": 0.5609,
+            "avodah": 0.0189
+          },
+          "resolves_step_id": "p1-m4"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "kushya",
+          "summary_he": "למה שלמעלה מהטבע הי' בזכות יוסף שמדתו אמצעי כנ\"ל,",
+          "boundary_hash": "6677714c9696",
+          "phrase_span": {
+            "word_range": [
+              107,
+              116
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              102,
+              135
+            ],
+            "checksum_3cons": "שנע"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.5638,
+            "mashal": 0.0458,
+            "yesod": 0.1398,
+            "tirutz": 0.2234,
+            "avodah": 0.0261
+          },
+          "hinge_span": {
+            "word_range": [
+              107,
+              108
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     },
     {
@@ -669,6 +915,40 @@
           "phrase_he": "מיני' שיתא יומין מתברכין",
           "gloss_he": "לשון הזוהר הקדוש שמשבת מתברכים כל ששת ימי המעשה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "צורך ההבדלה והריחוק בשבת ובשמש כדי לאפשר קבלת השפע",
+          "boundary_hash": "6008bf4905ae",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              123
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0393,
+            "mashal": 0.0514,
+            "yesod": 0.2296,
+            "tirutz": 0.6157,
+            "avodah": 0.0628
+          },
+          "resolves_step_id": "p1-m2"
+        }
       ]
     },
     {
@@ -729,7 +1009,41 @@
       "resolves_kushya_ids": [
         "k2"
       ],
-      "step_he": "שנאת השבטים כעצת הבדלה הכרחית לקבלתם מיוסף ולקריעת הים"
+      "step_he": "שנאת השבטים כעצת הבדלה הכרחית לקבלתם מיוסף ולקריעת הים",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "שנאת השבטים כעצת הבדלה הכרחית לקבלתם מיוסף ולקריעת הים",
+          "boundary_hash": "04cfc7966f0e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "אךי"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0209,
+            "mashal": 0.0179,
+            "yesod": 0.0255,
+            "tirutz": 0.8199,
+            "avodah": 0.1136
+          },
+          "resolves_step_id": "p1-m4"
+        }
+      ]
     }
   ],
   "citations": [
@@ -825,7 +1139,8 @@
           308,
           558
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-02",
@@ -886,7 +1201,8 @@
         }
       ],
       "angle_id": "ang-c29c7f8b",
-      "angle_label_he": "ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה"
+      "angle_label_he": "ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-03",
@@ -946,7 +1262,8 @@
         }
       ],
       "angle_id": "ang-02beefd7",
-      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5675-03-s01-01",
@@ -1013,7 +1330,8 @@
         ]
       ],
       "angle_id": "ang-dee9f0a2",
-      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-04",
@@ -1074,7 +1392,8 @@
         ]
       ],
       "angle_id": "ang-07ce1fd2",
-      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-05",
@@ -1134,7 +1453,8 @@
         ]
       ],
       "angle_id": "ang-3051ef10",
-      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-06",
@@ -1185,7 +1505,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_28.2",
       "angle_id": "ang-88a973ed",
-      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-01",
@@ -1254,7 +1575,8 @@
           80,
           114
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-02",
@@ -1307,7 +1629,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s12-03",
@@ -1364,7 +1687,8 @@
           229,
           251
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s13-01",
@@ -1419,7 +1743,8 @@
           532,
           550
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-01",
@@ -1475,7 +1800,8 @@
           77,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-02",
@@ -1528,7 +1854,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_31.3",
       "angle_id": "ang-a6333e7a",
-      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5675-01-14-067",
@@ -1597,7 +1924,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-03",
@@ -1665,7 +1993,8 @@
         ]
       ],
       "angle_id": "ang-f1be8ef7",
-      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-04",
@@ -1725,7 +2054,8 @@
         ]
       ],
       "angle_id": "ang-2934fa6d",
-      "angle_label_he": "צורך ההבדלה והריחוק בשבת ובשמש כדי לאפשר קבלת השפע"
+      "angle_label_he": "צורך ההבדלה והריחוק בשבת ובשמש כדי לאפשר קבלת השפע",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s15-01",
@@ -1780,7 +2110,8 @@
           65,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s15-02",
@@ -1837,7 +2168,8 @@
           519,
           548
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

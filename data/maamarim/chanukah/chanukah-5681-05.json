@@ -249,6 +249,77 @@
           "phrase_he": "לטנופי דהאי עלמא",
           "gloss_he": "ביטוי בארמית שפירושו לקלקול ולזוהמת תאוות העולם הזה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "קבעום ועשאום ימים טובים בהלל והודאה,",
+          "boundary_hash": "4eced3fc06ee",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              44
+            ],
+            "checksum_3cons": "קבע"
+          },
+          "role_marginals": {
+            "opening": 0.1391,
+            "kushya": 0.7825,
+            "mashal": 0.0132,
+            "yesod": 0.039,
+            "tirutz": 0.0182,
+            "avodah": 0.008
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "למה נקרא יו\"ט, ונראה דהנה בזוה\"ק פרשת אמור משמע דביו\"ט מאיר אור הנברא ביום",
+          "boundary_hash": "32e2bc48797b",
+          "phrase_span": {
+            "word_range": [
+              49,
+              67
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              44,
+              125
+            ],
+            "checksum_3cons": "עלי"
+          },
+          "role_marginals": {
+            "opening": 0.0003,
+            "kushya": 0.9667,
+            "mashal": 0.0077,
+            "yesod": 0.0222,
+            "tirutz": 0.0025,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              49,
+              50
+            ],
+            "checksum_3cons": "למה"
+          }
+        }
       ]
     },
     {
@@ -345,6 +416,40 @@
           "char_end": 106,
           "phrase_he": "צלם אלקים דבר נש זכאה",
           "gloss_he": "דמות הקדושה המאירה על פני אדם זך ושלם בבריתו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "yesod",
+          "summary_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
+          "boundary_hash": "2926b71445cd",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              59
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0361,
+            "mashal": 0.0722,
+            "yesod": 0.8342,
+            "tirutz": 0.0513,
+            "avodah": 0.0042
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -449,6 +554,40 @@
           "phrase_he": "קטרוגא דערלה",
           "gloss_he": "טענת קיטרוג רוחנית על פגם הברית ונישואי תערובת בבבל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "yesod",
+          "summary_he": "תיקון קטרוג הערלה במסירות נפש והשבת אימת צלם אלוקים",
+          "boundary_hash": "571336897a88",
+          "phrase_span": {
+            "word_range": [
+              0,
+              9
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              148
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0021,
+            "kushya": 0.0388,
+            "mashal": 0.0879,
+            "yesod": 0.5709,
+            "tirutz": 0.2499,
+            "avodah": 0.0504
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     },
     {
@@ -518,6 +657,40 @@
           "note_he": "אות דל״ת מיותרת בראש התיבה לפני הבי״ת",
           "detection_source": "sefaria_berel",
           "suggested_nikud": "וּבְדָנִיֵּאל"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "תיקון הלל והודאה כעין הארת שני המשיחים יוסף ויהודה",
+          "boundary_hash": "a8e6c7c730f8",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              97
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.0387,
+            "mashal": 0.0502,
+            "yesod": 0.1196,
+            "tirutz": 0.5858,
+            "avodah": 0.2042
+          },
+          "resolves_step_id": "p2-m2"
         }
       ]
     },
@@ -597,6 +770,40 @@
           "phrase_he": "עלמא דפרודא",
           "gloss_he": "כינוי בקבלה לעולם התחתון והחיצוני שבו שולטת תודעת פירוד"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p6-m1",
+          "seg_index": 6,
+          "move_index": 1,
+          "sub_label_he": "ו",
+          "stage": "tirutz",
+          "summary_he": "הגנת ההלל וההודאה מפני החיצונים המייתרת את איסור המלאכה",
+          "boundary_hash": "6d044d31fa08",
+          "phrase_span": {
+            "word_range": [
+              0,
+              17
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              61
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0166,
+            "mashal": 0.0144,
+            "yesod": 0.0248,
+            "tirutz": 0.6552,
+            "avodah": 0.2869
+          },
+          "resolves_step_id": "p2-m2"
+        }
       ]
     }
   ],
@@ -651,7 +858,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-05-s02-077",
@@ -710,7 +918,8 @@
         ]
       ],
       "angle_id": "ang-8a750320",
-      "angle_label_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת"
+      "angle_label_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-05-s02-090",
@@ -769,7 +978,8 @@
           138,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s02-04",
@@ -823,7 +1033,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_1.3",
       "angle_id": "ang-b745fdd2",
-      "angle_label_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת"
+      "angle_label_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-01",
@@ -892,7 +1103,8 @@
           273,
           301
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-02",
@@ -961,7 +1173,8 @@
         ]
       ],
       "angle_id": "ang-6a1c21e7",
-      "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות"
+      "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-03",
@@ -1019,7 +1232,8 @@
         ]
       ],
       "angle_id": "ang-10aaed11",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-04",
@@ -1077,7 +1291,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-05",
@@ -1143,7 +1358,8 @@
           307,
           371
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s04-01",
@@ -1201,7 +1417,8 @@
           272,
           361
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s04-02",
@@ -1257,7 +1474,8 @@
           99,
           126
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s04-03",
@@ -1314,7 +1532,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s04-05",
@@ -1372,7 +1591,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-05-s05-01",
@@ -1431,7 +1651,8 @@
           140,
           177
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s05-01",
@@ -1485,7 +1706,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Daniel_7.3",
       "angle_id": "ang-c537f132",
-      "angle_label_he": "תיקון הלל והודאה כעין הארת שני המשיחים יוסף ויהודה"
+      "angle_label_he": "תיקון הלל והודאה כעין הארת שני המשיחים יוסף ויהודה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s06-01",
@@ -1543,7 +1765,8 @@
           52,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s06-02",
@@ -1595,7 +1818,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1751,7 +1975,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0099",
+      "theme_id": "kevaum-hallel-hodaah",
       "centrality": "core",
       "distinctive_contribution_he": "תקנת הלל בזכות יוסף (משיח בן יוסף המכניע את האומות) והודאה בזכות יהודה (משיח בן דוד המאיר אלוקות)."
     }

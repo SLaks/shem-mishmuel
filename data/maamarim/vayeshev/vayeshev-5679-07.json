@@ -136,6 +136,39 @@
           "phrase_he": "ומסלסל בשערו",
           "gloss_he": "מייפה ומסדר את שער ראשו בקפידה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו",
+          "boundary_hash": "03a5ee6c4bbb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              33
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.1558,
+            "kushya": 0.5802,
+            "mashal": 0.0645,
+            "yesod": 0.0917,
+            "tirutz": 0.0662,
+            "avodah": 0.0416
+          }
+        }
       ]
     },
     {
@@ -262,6 +295,40 @@
           "detection_source": "hybrid_verified",
           "suggested_nikud": "הוֹדִיעַ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "יוסף התייפה כדי להתקרב לפרעה ולקיים חלומותיו לשם שמים ולא לשררה",
+          "boundary_hash": "f65e1460b75e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              148
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.011,
+            "kushya": 0.0758,
+            "mashal": 0.056,
+            "yesod": 0.0852,
+            "tirutz": 0.7142,
+            "avodah": 0.0579
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -319,7 +386,8 @@
           116,
           162
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s23-02",
@@ -394,7 +462,8 @@
         }
       ],
       "angle_id": "ang-39c982eb",
-      "angle_label_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו"
+      "angle_label_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-01",
@@ -450,7 +519,8 @@
           349,
           556
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-02",
@@ -500,7 +570,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_40.14.1"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_40.14.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-03",
@@ -558,7 +629,8 @@
         ]
       ],
       "angle_id": "ang-d0511ace",
-      "angle_label_he": "יוסף התייפה כדי להתקרב לפרעה ולקיים חלומותיו לשם שמים"
+      "angle_label_he": "יוסף התייפה כדי להתקרב לפרעה ולקיים חלומותיו לשם שמים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-04",
@@ -616,7 +688,8 @@
           64,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

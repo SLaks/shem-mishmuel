@@ -186,6 +186,39 @@
           "phrase_he": "מקמי חנוכה",
           "gloss_he": "קודם ימי חנוכה במהלך המאבק המתמשך בארץ ישראל"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "קושיה על הטורי זהב מדוע לא קבעו משתה ושמחה כפורים",
+          "boundary_hash": "ef7da68a4543",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "בטז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              104
+            ],
+            "checksum_3cons": "בטז"
+          },
+          "role_marginals": {
+            "opening": 0.0489,
+            "kushya": 0.8296,
+            "mashal": 0.0303,
+            "yesod": 0.0572,
+            "tirutz": 0.0191,
+            "avodah": 0.015
+          }
+        }
       ]
     },
     {
@@ -436,6 +469,175 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "דְּבָרֵינוּ"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "דיוק בהודאת על הנסים שלא הזכירה נס המנורה אלא הדלקה בחצרות",
+          "boundary_hash": "1adb39e2ab63",
+          "phrase_span": {
+            "word_range": [
+              0,
+              6
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              47
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.007,
+            "kushya": 0.1692,
+            "mashal": 0.0627,
+            "yesod": 0.6717,
+            "tirutz": 0.0815,
+            "avodah": 0.0078
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "tirutz",
+          "summary_he": "ראיה מהפסיקתא שהנרות על הדלקה ההלל על הגאולה וההודאה על המלחמה",
+          "boundary_hash": "2d40053d01dd",
+          "phrase_span": {
+            "word_range": [
+              47,
+              63
+            ],
+            "checksum_3cons": "עכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              47,
+              155
+            ],
+            "checksum_3cons": "עכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.2566,
+            "mashal": 0.0867,
+            "yesod": 0.2579,
+            "tirutz": 0.3671,
+            "avodah": 0.0295
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "tirutz",
+          "summary_he": "טעם ניסי המלחמה הגלויים לחיזוק אמונת ישראל בשעת רפיון רוחני",
+          "boundary_hash": "e4b3e17ce93f",
+          "phrase_span": {
+            "word_range": [
+              155,
+              163
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "extent_span": {
+            "word_range": [
+              155,
+              192
+            ],
+            "checksum_3cons": "כיה"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.037,
+            "mashal": 0.073,
+            "yesod": 0.2865,
+            "tirutz": 0.5529,
+            "avodah": 0.0492
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m4",
+          "seg_index": 3,
+          "move_index": 4,
+          "sub_label_he": "ג.4",
+          "stage": "tirutz",
+          "summary_he": "העדפת הישועה הרוחנית על הגשמית כטעם המניעה מתקנת משתה ושמחה",
+          "boundary_hash": "00b8ae1c7ea4",
+          "phrase_span": {
+            "word_range": [
+              192,
+              200
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              192,
+              217
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.027,
+            "mashal": 0.0279,
+            "yesod": 0.0656,
+            "tirutz": 0.7212,
+            "avodah": 0.1572
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p3-m5",
+          "seg_index": 3,
+          "move_index": 5,
+          "sub_label_he": "ג.5",
+          "stage": "tirutz",
+          "summary_he": "יישוב השמטת נס הנרות מנוסח ההודאה שנתקנה על ניצחון המלחמה",
+          "boundary_hash": "f58209ab4f77",
+          "phrase_span": {
+            "word_range": [
+              217,
+              234
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              217,
+              234
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.0323,
+            "mashal": 0.0261,
+            "yesod": 0.0435,
+            "tirutz": 0.616,
+            "avodah": 0.2785
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -498,7 +700,8 @@
           165,
           206
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s02-02",
@@ -554,7 +757,8 @@
           70,
           136
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s03-01",
@@ -615,7 +819,8 @@
           65,
           108
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s03-03",
@@ -671,7 +876,8 @@
           123,
           153
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s03-04",
@@ -736,7 +942,8 @@
           352,
           554
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5684-01-s03-01",
@@ -799,7 +1006,8 @@
         }
       ],
       "angle_id": "ang-f305bc8f",
-      "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון"
+      "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

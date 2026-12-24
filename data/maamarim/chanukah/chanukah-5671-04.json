@@ -189,6 +189,39 @@
           "phrase_he": "עדב אחסנתי'",
           "gloss_he": "תרגום חבל נחלתו המורה על גורל וקשר עצמי שאינו תלוי בטעם"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "yesod",
+          "summary_he": "חותם כהן גדול כצינור הרצון המעורר מסירות נפש למעלה מהטעם",
+          "boundary_hash": "4b1ccd30696d",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "וטמ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              124
+            ],
+            "checksum_3cons": "וטמ"
+          },
+          "role_marginals": {
+            "opening": 0.2318,
+            "kushya": 0.2205,
+            "mashal": 0.0632,
+            "yesod": 0.3458,
+            "tirutz": 0.0632,
+            "avodah": 0.0756
+          }
+        }
       ]
     }
   ],
@@ -249,7 +282,8 @@
           8,
           77
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-04",
@@ -301,7 +335,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.9",
-      "angle_id": "ang-f2e6b532"
+      "angle_id": "ang-f2e6b532",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-05",
@@ -350,7 +385,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Onkelos_Deuteronomy_32.9"
+      "source_version_url": "https://www.sefaria.org/Onkelos_Deuteronomy_32.9",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5671-01-s07-06",
@@ -399,7 +435,8 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5671-01-s07-06"
+      "unresolved_source_id": "unres-cit-chanukah-5671-01-s07-06",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -479,7 +516,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0010",
+      "theme_id": "tumah-dechuyah-pach-chasum",
       "centrality": "flagship",
       "distinctive_contribution_he": "ישראל שהם חבל נחלת ה' פועלים למעלה מהשכל וזוכים באור הנר לנשמתם בכל דור"
     }

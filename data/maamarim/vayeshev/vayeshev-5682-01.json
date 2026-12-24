@@ -288,6 +288,103 @@
           "phrase_he": "תבעל לטפסר תחילה",
           "gloss_he": "גזירת מלכות יוון שכל כלה תימסר תחילה לשליט המקומי"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "צרות לבן ועשו הרצופות הקבילו לגלויות בבל ופרס ומדי",
+          "boundary_hash": "a82d91b34d5f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              13
+            ],
+            "checksum_3cons": "צרו"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              52
+            ],
+            "checksum_3cons": "צרו"
+          },
+          "role_marginals": {
+            "opening": 0.1558,
+            "kushya": 0.3403,
+            "mashal": 0.1036,
+            "yesod": 0.1345,
+            "tirutz": 0.2083,
+            "avodah": 0.0575
+          }
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "הפחד הכפול מאחוות עשו ומחרבו הקביל לסעודת אחשורוש ולגזירת המן",
+          "boundary_hash": "a593fa9e08e2",
+          "phrase_span": {
+            "word_range": [
+              52,
+              70
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              52,
+              94
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.1368,
+            "mashal": 0.048,
+            "yesod": 0.1738,
+            "tirutz": 0.6237,
+            "avodah": 0.0163
+          },
+          "resolves_step_id": "p2-m1"
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "מעשה דינה ומכירת יוסף הקבילו לגלות יוון ולאדום עד קיבוץ הגלויות",
+          "boundary_hash": "db380fb01ad1",
+          "phrase_span": {
+            "word_range": [
+              94,
+              101
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "extent_span": {
+            "word_range": [
+              94,
+              191
+            ],
+            "checksum_3cons": "וכמ"
+          },
+          "role_marginals": {
+            "opening": 0.0029,
+            "kushya": 0.027,
+            "mashal": 0.024,
+            "yesod": 0.0348,
+            "tirutz": 0.7736,
+            "avodah": 0.1378
+          },
+          "resolves_step_id": "p2-m1"
+        }
       ]
     }
   ],
@@ -348,7 +445,8 @@
         ]
       ],
       "angle_id": "ang-fb888542",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-03",
@@ -420,7 +518,8 @@
         ]
       ],
       "angle_id": "ang-316045e3",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5682-01-s02-01",
@@ -480,7 +579,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-06",
@@ -539,7 +639,8 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-07",
@@ -591,7 +692,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_33.20"
+      "source_version_url": "https://www.sefaria.org/Genesis_33.20",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-09",
@@ -643,7 +745,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
       "angle_id": "ang-bf104e81",
-      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה"
+      "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-10",
@@ -701,7 +804,8 @@
         ]
       ],
       "angle_id": "ang-03ce0c98",
-      "angle_label_he": "היטהרות יעקב בצרת דינה כנגד יוון וזכייתו במדרגת לי ראש"
+      "angle_label_he": "היטהרות יעקב בצרת דינה כנגד יוון וזכייתו במדרגת לי ראש",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

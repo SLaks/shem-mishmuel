@@ -101,6 +101,39 @@
           "phrase_he": "מטעמא דבעינן למימר קמן",
           "gloss_he": "מן הטעם שעתידים אנו לבאר בהמשך הדברים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה",
+          "boundary_hash": "b1f854fd3b4a",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "זמן"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              82
+            ],
+            "checksum_3cons": "זמן"
+          },
+          "role_marginals": {
+            "opening": 0.0535,
+            "kushya": 0.6377,
+            "mashal": 0.0857,
+            "yesod": 0.1105,
+            "tirutz": 0.0708,
+            "avodah": 0.0418
+          }
+        }
       ]
     },
     {
@@ -137,6 +170,40 @@
           "note_he": "חילוף דפוס בין יוד לוו בשם הפועל להמתין",
           "detection_source": "corpus_hapax",
           "suggested_nikud": "לְהַמְתִּין"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "tirutz",
+          "summary_he": "טעם שלושת החודשים מכ״ה באלול כהמתנת גיורת לקבלת התורה",
+          "boundary_hash": "169ea4460508",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ובט"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              101
+            ],
+            "checksum_3cons": "ובט"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0309,
+            "mashal": 0.0608,
+            "yesod": 0.2228,
+            "tirutz": 0.6751,
+            "avodah": 0.0094
+          },
+          "resolves_step_id": "p1-m1"
         }
       ]
     },
@@ -215,7 +282,41 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "שלושה חודשים כזמן הכרת עובר לצמיחת אור החוזר מלמטה למעלה",
+          "boundary_hash": "156fd0240d5e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              88
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0174,
+            "mashal": 0.0144,
+            "yesod": 0.0411,
+            "tirutz": 0.8346,
+            "avodah": 0.0907
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ]
     }
   ],
   "citations": [
@@ -300,7 +401,8 @@
         }
       ],
       "angle_id": "ang-c9fb9d7f",
-      "angle_label_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה"
+      "angle_label_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-02-s02-161",
@@ -349,7 +451,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-02-s03-01",
@@ -401,7 +504,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_97.11",
       "angle_id": "ang-6d3d0f45",
-      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה"
+      "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-02-s03-162",
@@ -458,7 +562,8 @@
           58,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-02-s03-163",
@@ -509,7 +614,8 @@
       "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%AA%D7%95%D7%A1%D7%A4%D7%95%D7%AA/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F%20-%20%D7%AA%D7%95%D7%A1%D7%A4%D7%95%D7%AA.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%AA%D7%95%D7%A1%D7%A4%D7%95%D7%AA/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F%20-%20%D7%AA%D7%95%D7%A1%D7%A4%D7%95%D7%AA.txt",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

@@ -230,7 +230,71 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "הסעודה כדוגמה לקיבוץ גליות ושלושת שרי פרעה ככלי הצוואר",
+          "boundary_hash": "dd83553326c6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              53
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.1285,
+            "kushya": 0.2355,
+            "mashal": 0.1089,
+            "yesod": 0.3393,
+            "tirutz": 0.1089,
+            "avodah": 0.0788
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "מהות הצוואר כבית המקדש המחבר ורמזי שלושת השרים בסעודה",
+          "boundary_hash": "64d0cf706d1b",
+          "phrase_span": {
+            "word_range": [
+              53,
+              71
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              53,
+              143
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0087,
+            "kushya": 0.0576,
+            "mashal": 0.0423,
+            "yesod": 0.1481,
+            "tirutz": 0.6422,
+            "avodah": 0.1012
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -305,7 +369,8 @@
         }
       ],
       "angle_id": "ang-9e7c8cd7",
-      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר"
+      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-02-s01-01",
@@ -402,7 +467,8 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף ראיה מפסוק וישימו לו לבדו לטעם שפירש רשי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-02-03",
@@ -462,7 +528,8 @@
           381,
           424
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-02-05",
@@ -513,7 +580,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_147.2-3"
+      "source_version_url": "https://www.sefaria.org/Psalms_147.2-3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-02-s01-265",
@@ -562,7 +630,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5680-02-s01-02",
@@ -620,7 +689,8 @@
         ]
       ],
       "angle_id": "ang-5dc0f05b",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [],

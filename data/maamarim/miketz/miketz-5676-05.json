@@ -182,7 +182,47 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש החיצונים",
+          "boundary_hash": "dcc78da3c8cf",
+          "phrase_span": {
+            "word_range": [
+              5,
+              23
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              154
+            ],
+            "checksum_3cons": "ועש"
+          },
+          "role_marginals": {
+            "opening": 0.0258,
+            "kushya": 0.8969,
+            "mashal": 0.0122,
+            "yesod": 0.0245,
+            "tirutz": 0.0285,
+            "avodah": 0.0122
+          },
+          "hinge_span": {
+            "word_range": [
+              5,
+              7
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
     }
   ],
   "citations": [
@@ -240,7 +280,8 @@
           547,
           594
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5676-05-03",
@@ -297,7 +338,8 @@
           360,
           409
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5676-05-s01-171",
@@ -357,7 +399,8 @@
         ]
       ],
       "angle_id": "ang-5f72112e",
-      "angle_label_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש"
+      "angle_label_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

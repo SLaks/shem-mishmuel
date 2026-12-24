@@ -200,6 +200,77 @@
           "phrase_he": "מלה בגרמה",
           "gloss_he": "ארמית זוהרית: עצם המדרגה מצד עצמה בלא תלות במקבלים"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "yesod",
+          "summary_he": "הנרות הללו קודש הם, ולא נאמר קדושים הם כי קודש הוא מלה בגרמה כבזוה\"ק",
+          "boundary_hash": "2a8cefd47cb7",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "הנר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              66
+            ],
+            "checksum_3cons": "הנר"
+          },
+          "role_marginals": {
+            "opening": 0.0742,
+            "kushya": 0.2224,
+            "mashal": 0.0726,
+            "yesod": 0.5168,
+            "tirutz": 0.0654,
+            "avodah": 0.0487
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "ובזה יובן הלשון של שמונת ימי חנוכה,",
+          "boundary_hash": "16426347ea1c",
+          "phrase_span": {
+            "word_range": [
+              71,
+              78
+            ],
+            "checksum_3cons": "ובז"
+          },
+          "extent_span": {
+            "word_range": [
+              66,
+              139
+            ],
+            "checksum_3cons": "נרח"
+          },
+          "role_marginals": {
+            "opening": 0.0036,
+            "kushya": 0.025,
+            "mashal": 0.0209,
+            "yesod": 0.1657,
+            "tirutz": 0.7318,
+            "avodah": 0.0529
+          },
+          "hinge_span": {
+            "word_range": [
+              71,
+              73
+            ],
+            "checksum_3cons": "ובז"
+          }
+        }
       ]
     }
   ],
@@ -276,7 +347,8 @@
         }
       ],
       "angle_id": "ang-5a4b8bfa",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s03-02",
@@ -332,7 +404,8 @@
           253,
           279
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s03-03",
@@ -389,7 +462,8 @@
         ]
       ],
       "angle_id": "ang-2e244c26",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s03-04",
@@ -447,7 +521,8 @@
         ]
       ],
       "angle_id": "ang-fb64d85a",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-chanukah-5673-11-s01-01",
@@ -515,7 +590,8 @@
           44,
           104
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-08-s03-05",
@@ -588,7 +664,8 @@
         }
       ],
       "angle_id": "ang-e37ef538",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

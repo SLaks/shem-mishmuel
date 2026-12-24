@@ -302,6 +302,174 @@
           "detection_source": "sefaria_berel",
           "suggested_nikud": "מְעוּלָּה"
         }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הצגת תירוץ העבודת ישראל מדוע בשבת אם כבתה אין זקוק לה",
+          "boundary_hash": "dbd9df16b218",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              32
+            ],
+            "checksum_3cons": "בספ"
+          },
+          "role_marginals": {
+            "opening": 0.1454,
+            "kushya": 0.4155,
+            "mashal": 0.1094,
+            "yesod": 0.1576,
+            "tirutz": 0.1363,
+            "avodah": 0.0358
+          }
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "yesod",
+          "summary_he": "זיהוי מידת מלכות יוון כעזות מצח הנמשלת לנמר בחזון דניאל",
+          "boundary_hash": "fd5ae47add44",
+          "phrase_span": {
+            "word_range": [
+              32,
+              50
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              32,
+              64
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.1144,
+            "mashal": 0.0397,
+            "yesod": 0.7743,
+            "tirutz": 0.0601,
+            "avodah": 0.0101
+          },
+          "hinge_span": {
+            "word_range": [
+              32,
+              34
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "נטילת כוח העוז מן היוונים והכנסתו לקדושה בעבודת הבורא ובמלחמה",
+          "boundary_hash": "5313a3624210",
+          "phrase_span": {
+            "word_range": [
+              64,
+              70
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              64,
+              111
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0215,
+            "mashal": 0.045,
+            "yesod": 0.2178,
+            "tirutz": 0.7038,
+            "avodah": 0.0107
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "סכנת הסתעפות גסות הרוח והשמירה עליה בהדלקת נר חנוכה בחוץ",
+          "boundary_hash": "a67ce85e8ea9",
+          "phrase_span": {
+            "word_range": [
+              111,
+              128
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "extent_span": {
+            "word_range": [
+              111,
+              214
+            ],
+            "checksum_3cons": "אךמ"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.0267,
+            "mashal": 0.0433,
+            "yesod": 0.2748,
+            "tirutz": 0.6184,
+            "avodah": 0.0358
+          },
+          "resolves_step_id": "p1-m1"
+        },
+        {
+          "step_id": "p1-m5",
+          "seg_index": 1,
+          "move_index": 5,
+          "sub_label_he": "א.5",
+          "stage": "tirutz",
+          "summary_he": "ביטול החשש בשבת מפאת אימת השבת ונחלת יעקב שמידתו ביטול",
+          "boundary_hash": "084eeadc6b73",
+          "phrase_span": {
+            "word_range": [
+              214,
+              229
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              214,
+              264
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0026,
+            "kushya": 0.024,
+            "mashal": 0.0205,
+            "yesod": 0.0575,
+            "tirutz": 0.7675,
+            "avodah": 0.128
+          },
+          "resolves_step_id": "p1-m1"
+        }
       ]
     }
   ],
@@ -353,7 +521,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5677-06-s01-204",
@@ -410,7 +579,8 @@
           39,
           146
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-06-06",
@@ -468,7 +638,8 @@
         ]
       ],
       "angle_id": "ang-9abe5322",
-      "angle_label_he": "יישוב דין כבתה בשבת מתוך ביאור עזות הקדושה ושמירתה מנר"
+      "angle_label_he": "יישוב דין כבתה בשבת מתוך ביאור עזות הקדושה ושמירתה מנר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-06-s01-01",
@@ -528,7 +699,8 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-06-07",
@@ -588,7 +760,8 @@
         ]
       ],
       "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה"
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-06-s01-02",
@@ -648,7 +821,8 @@
         ]
       ],
       "angle_id": "ang-5a4b8bfa",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5677-06-08",
@@ -705,7 +879,8 @@
           65,
           75
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -750,7 +925,7 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "auto-theme-top-0178",
+      "theme_id": "kavah-zakuk-lah",
       "centrality": "core",
       "distinctive_contribution_he": "הבדל שמירת נר חנוכה בין חול לשבת"
     }
