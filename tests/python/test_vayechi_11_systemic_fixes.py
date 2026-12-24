@@ -189,6 +189,11 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
         self.assertEqual(repair_impossible_phonological_nikud("שֶׁלֵּימוּתוּ"), "שְׁלֵימוּתוֹ")
         self.assertEqual(repair_impossible_phonological_nikud("תְּפִלַּות"), "תְּפִלּוֹת")
         self.assertEqual(repair_impossible_phonological_nikud("מֶה", "לעשות"), "מַה")
+        self.assertEqual(repair_impossible_phonological_nikud('"זֹּאת"'), '"זֹאת"')
+        from smlib.audits_store import audit_section_for_record
+
+        self.assertEqual(audit_section_for_record({"audit_id": "aud-cit-vc-vayechi-5676-01-s02-01"}), "vayechi")
+        self.assertEqual(audit_section_for_record({"audit_id": "aud-cit-ari-vayechi-5676-01-s02-01"}), "vayechi")
 
         doc = {
             "maamar_id": "test-nikud-01",

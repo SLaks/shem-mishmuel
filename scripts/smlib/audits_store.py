@@ -31,8 +31,10 @@ INDEX_FILENAME = "index.json"
 GLOBAL_FILENAME = "global.json"
 LEGACY_MONOLITHIC_FILENAME = "audits.json"
 
-_AUDIT_ID_SECTION_RE = re.compile(r"^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b")
-_TARGET_ID_SECTION_RE = re.compile(r"^(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b")
+_AUDIT_ID_SECTION_RE = re.compile(
+    r"^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag|mem|vc|ari|sham))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b"
+)
+_TARGET_ID_SECTION_RE = re.compile(r"^(?:cit(?:-(?:cue|iv|vag|mem|vc|ari|sham))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b")
 
 
 def audit_section_for_record(audit: dict[str, Any], known_sections: set[str] | None = None) -> str:
@@ -196,6 +198,8 @@ def save_sharded_audits(
     )
     for fp, payload in writes.items():
         atomic_write_json(fp, payload)
-    legacy_p = eff_audits_dir / LEGACY_MONOLITHIC_FILENAME
-    legacy_p.unlink(missing_ok=True)
+    written_names = {fp.name for fp in writes}
+    for existing_fp in eff_audits_dir.glob("*.json"):
+        if existing_fp.name not in written_names:
+            existing_fp.unlink(missing_ok=True)
     return writes[eff_audits_dir / INDEX_FILENAME]

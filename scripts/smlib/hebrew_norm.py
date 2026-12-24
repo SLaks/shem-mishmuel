@@ -1082,15 +1082,20 @@ def _split_pointed_clusters(token: str) -> list[tuple[str, str]]:
 
 
 def strip_spurious_leading_dagesh(pointed: str) -> str:
-    """Strip grammatically impossible word-initial non-begadkefat dagesh or post-shuruk-vav dagesh."""
+    """Strip grammatically impossible word-initial non-begadkefat dagesh or post-shuruk-vav dagesh (quote/punct safe)."""
     if not pointed:
         return pointed
-    m_init = _WORD_INITIAL_NON_BGDKFT_DAGESH_RE.match(pointed)
+    from .hebrew_text import strip_outer_punct
+
+    lead, core, trail = strip_outer_punct(pointed)
+    if not core:
+        return pointed
+    m_init = _WORD_INITIAL_NON_BGDKFT_DAGESH_RE.match(core)
     if m_init:
-        return m_init.group(1) + pointed[m_init.end() :]
-    m_vav = _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.match(pointed)
+        return lead + m_init.group(1) + core[m_init.end() :] + trail
+    m_vav = _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.match(core)
     if m_vav:
-        return m_vav.group(1) + pointed[m_vav.end() :]
+        return lead + m_vav.group(1) + core[m_vav.end() :] + trail
     return pointed
 
 

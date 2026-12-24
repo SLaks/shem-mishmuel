@@ -293,9 +293,16 @@ def refresh_shard_in_place(
 
     # Fix 6 + Fix 2: rescore all citations with avail=False <= 0.45, cue-masking & dispersion guard
     if doc.get("citations"):
+        from smlib.editorial_sync import sync_shard_editorial
+
+        old_modes = [str(c.get("citation_mode") or "") for c in doc["citations"]]
         old_scores = [((c.get("verification") or {}).get("accuracy_scores") or {}).copy() for c in doc["citations"]]
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
+        new_modes = [str(c.get("citation_mode") or "") for c in doc["citations"]]
         new_scores = [(c.get("verification") or {}).get("accuracy_scores") or {} for c in doc["citations"]]
+        if new_modes != old_modes:
+            sync_shard_editorial(doc, create_if_missing=False)
+            changed = True
         if new_scores != old_scores:
             changed = True
             stats["citations_rescored_shards"] += 1

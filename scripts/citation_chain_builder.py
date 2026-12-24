@@ -1799,7 +1799,17 @@ def _apply_sefaria_witness_update(
 ) -> None:
     """Update a citation's Sefaria witness fields, excerpt, license, and audit record in place."""
     cit["sefaria_ref"] = new_ref
-    cit["sefaria_url"] = new_url or f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+    cit["sefaria_url"] = (
+        new_url
+        if new_url.startswith("https://www.sefaria.org/")
+        else f"https://www.sefaria.org/{new_ref.replace(' ', '_').replace(':', '.')}"
+    )
+    if str(cit.get("source_version_url") or "") and not str(cit.get("source_version_url") or "").startswith(
+        "https://www.sefaria.org/"
+    ):
+        cit.pop("source_version_url", None)
+    if str(cit.get("source_url") or "") and not str(cit.get("source_url") or "").startswith("https://www.sefaria.org/"):
+        cit.pop("source_url", None)
     if new_cat or new_ref:
         cit["category"] = hrr.citation_category_for_ref(new_ref, new_cat) if new_ref else new_cat
     try:
@@ -4129,9 +4139,18 @@ def sync_shard_citation_invariants(
     if not cits:
         return False
     live_cids = {str(c.get("citation_id") or "") for c in cits if c.get("citation_id")}
+    reg = get_works_registry()
     changed = False
 
     for cit in cits:
+        sref_inv = str(cit.get("sefaria_ref") or "").strip()
+        if sref_inv and not reg.is_external_ref(sref_inv) and str(cit.get("source_provider") or "sefaria") == "sefaria":
+            cur_surl = str(cit.get("sefaria_url") or "")
+            if cur_surl and not cur_surl.startswith("https://www.sefaria.org/"):
+                cit["sefaria_url"] = f"https://www.sefaria.org/{sref_inv.replace(' ', '_').replace(':', '.')}"
+                if str(cit.get("source_version_url") or "") == cur_surl:
+                    cit.pop("source_version_url", None)
+                changed = True
         # 1. Collapse any extra_anchors overlapping source_anchor or each other after span extensions
         extras = list(cit.get("extra_anchors") or [])
         if extras:
@@ -4878,9 +4897,19 @@ def harvest_uncovered_arizal_witness_citations(
             ):
                 continue
 
-            post = raw[cue_ce : min(len(raw), cue_ce + 165)]
-            m_stop = re.search(r'[.;?!]|,\s*(?:והנה|אמנם|אך|ולפ"ז|ולפי"ז|ובזה|וע"כ|ונראה|והיינו)\b', post)
-            clause_rel_end = m_stop.start() if m_stop is not None else len(post)
+            max_win = min(len(raw), cue_ce + 185)
+            post = raw[cue_ce:max_win]
+            m_stop = re.search(
+                r'[.;?!]|\s+עכ["״][דל]\b|,\s*(?:והנה|אמנם|אך|ולפ"ז|ולפי"ז|ובזה|וע"כ|ונראה|והיינו)\b',
+                post,
+            )
+            if m_stop is not None:
+                clause_rel_end = m_stop.start()
+            elif max_win < len(raw) and not raw[max_win].isspace():
+                ws_back = post.rfind(" ")
+                clause_rel_end = ws_back if ws_back > 16 else len(post)
+            else:
+                clause_rel_end = len(post)
             clause_raw = post[:clause_rel_end].strip(" ,.;:")
             if len(clause_raw) < 16:
                 continue

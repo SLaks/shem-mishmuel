@@ -386,9 +386,31 @@ def run_wp6_backfill(
     blueprint_moves_total = 0
 
     for _mid, doc in sorted(shard_docs.items()):
+        from smlib.editorial_sync import verify_segment_editorial_parity
+
         _tier_changed, anchors_split = sf.assign_two_tier_makor_remez(doc)
         if anchors_split:
             split_gloss_citations += 1
+        c_by_si: dict[int, list[dict[str, Any]]] = {}
+        for _c_ed in doc.get("citations") or []:
+            if isinstance(_c_ed, dict):
+                c_by_si.setdefault(int(_c_ed.get("seg_index") or 0), []).append(_c_ed)
+        sr_by_si: dict[int, list[dict[str, Any]]] = {}
+        for _sr_ed in doc.get("self_refs") or []:
+            if isinstance(_sr_ed, dict):
+                sr_by_si.setdefault(int(_sr_ed.get("seg_index") or 0), []).append(_sr_ed)
+        has_ed_drift = any(
+            bool(
+                verify_segment_editorial_parity(
+                    _s_ed,
+                    c_by_si.get(int(_s_ed.get("seg_index") or 0), []),
+                    sr_by_si.get(int(_s_ed.get("seg_index") or 0), []),
+                )
+            )
+            for _s_ed in (doc.get("segments") or [])
+            if isinstance(_s_ed, dict)
+        )
+        if anchors_split or has_ed_drift:
             sync_shard_editorial(doc, create_if_missing=False)
             ch.annotate_shard_citations(doc)
         for cit in doc.get("citations") or []:
@@ -473,6 +495,12 @@ def run_wp6_backfill(
     ]
     seeded_segs_raw = sqlite_rep.get("seeded_segments")
     local_db_cnt = int(seeded_segs_raw) if isinstance(seeded_segs_raw, int) and seeded_segs_raw > 0 else None
+    manifest_p = d_dir / "manifest.json"
+    if local_db_cnt is not None and manifest_p.is_file():
+        prev_man = fast_loads(manifest_p.read_bytes())
+        prev_idx_cnt = int(((prev_man.get("verification_summary") or {}).get("local_db_indexed_segments")) or 0)
+        if prev_idx_cnt > local_db_cnt:
+            local_db_cnt = prev_idx_cnt
     commit_res = rebuild_and_commit_corpus_indexes(
         data_dir=d_dir,
         shard_docs=shard_docs,
