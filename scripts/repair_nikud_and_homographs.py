@@ -397,7 +397,10 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
     return "".join(pieces), records
 
 
-def post_dicta(endpoint: str, text: str, retries: int = 3) -> list[dict[str, Any]]:
+_DICTA_RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=3.0, burst=5)
+
+
+def post_dicta(endpoint: str, text: str, retries: int = 5) -> list[dict[str, Any]]:
     body = {
         "task": "nakdan",
         "genre": "rabbinic",
@@ -412,7 +415,9 @@ def post_dicta(endpoint: str, text: str, retries: int = 3) -> list[dict[str, Any
         body,
         headers={"Content-Type": "application/json", "User-Agent": "ShemMiShmuel/1.0"},
         max_retries=retries,
-        timeout=30,
+        timeout=45,
+        rate_limiter=_DICTA_RATE_LIMITER,
+        retry_non_idempotent=True,
     )
     if res.ok and isinstance(res.data, list):
         return res.data
@@ -777,7 +782,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
         return mid, total_toks
 
     done_cnt = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         for mid, tcnt in pool.map(process_maamar, todo):
             done_cnt += 1
             if done_cnt % 16 == 0 or done_cnt == len(todo):
