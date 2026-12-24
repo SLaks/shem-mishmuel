@@ -68,7 +68,12 @@ from smlib.hebrew_text import trim_word_boundary
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
-from smlib.obligation_ledger import fold_construct_he, strip_trailing_locator
+from smlib.obligation_ledger import (
+    fold_construct_he,
+    fold_title_plene,
+    is_postpositive_authority_span,
+    strip_trailing_locator,
+)
 from smlib.schemas import (
     load_range_plan,
     BlindCitationVerdict,
@@ -150,7 +155,8 @@ def match_authority_alias(
     if not norm:
         return None
     work_only, _ = strip_trailing_locator(norm)
-    for cand in (norm, fold_construct_he(norm), work_only, fold_construct_he(work_only)):
+    raw_cands = (norm, fold_construct_he(norm), work_only, fold_construct_he(work_only))
+    for cand in (*raw_cands, *(fold_title_plene(c) for c in raw_cands)):
         if not cand:
             continue
         res = strip_proclitic_prefix(cand, alias_lookup, allow_leading_he_drop=True)
@@ -535,19 +541,25 @@ def _cue_is_covered(
     seg_cits: list[dict[str, Any]],
     seg_raw: str,
 ) -> bool:
+    is_postpos, post_cue_cs = is_postpositive_authority_span(seg_raw, cs, ce)
     for c in seg_cits:
+        c_cat = c.get("category", "")
         for anc in [c["source_anchor"]] + list(c.get("extra_anchors") or []):
             acs, ace = int(anc["char_start"]), int(anc["char_end"])
             # 1. Direct overlap with cue token
             if acs <= ce and ace >= cs:
                 return True
-            # 2. Anchor begins right after cue (trimmed cue introducer, e.g. `כמ"ש המהר"ל: [quote]`)
+            if is_postpos:
+                # Postpositive `<clause> כמ"ש <Auth>,`: covered ONLY by an anchor ending at/before `post_cue_cs`..`ce`
+                if ace <= ce + 2 and 0 <= post_cue_cs - ace <= 24 and (auth_cat == c_cat or c_cat != "tanach"):
+                    gap_pre = seg_raw[ace:post_cue_cs]
+                    if not any(ch in gap_pre for ch in ".;:?!") and "," not in gap_pre:
+                        return True
+                continue
+            # 2. Forward cue: anchor begins right after cue (trimmed cue introducer, e.g. `כמ"ש המהר"ל: [quote]`)
             if 0 <= acs - ce <= 24:
                 gap = seg_raw[ce:acs]
-                if "." not in gap and ";" not in gap:
-                    # A bare inner Tanach citation after a non-Tanach cue (e.g. המהר"ל: בבל... צלמו של נבוכדנצר)
-                    # only covers the cue if the anchor starts immediately (<= 6 chars) or category matches.
-                    c_cat = c.get("category", "")
+                if "." not in gap and ";" not in gap and "," not in gap:
                     if auth_cat == c_cat or (
                         acs - ce <= 4
                         and c_cat != "tanach"
@@ -558,11 +570,31 @@ def _cue_is_covered(
 
 
 def _extract_clause_span(
-    seg_raw: str, cs: int, subs: list[dict[str, Any]], all_cue_starts: list[int]
+    seg_raw: str,
+    cs: int,
+    subs: list[dict[str, Any]],
+    all_cue_starts: list[int],
+    *,
+    cue_ce: int | None = None,
 ) -> tuple[int, int]:
     sub = next((sb for sb in subs if int(sb["raw_start"]) <= cs < int(sb["raw_end"])), None)
     sub_start = int(sub["raw_start"]) if sub else 0
     sub_end = int(sub["raw_end"]) if sub else len(seg_raw)
+
+    eff_ce = cue_ce if cue_ce is not None else min(sub_end, cs + 10)
+    is_postpos, post_cue_cs = is_postpositive_authority_span(seg_raw, cs, eff_ce)
+    if is_postpos:
+        back_lo = max(sub_start, post_cue_cs - 130)
+        pre_window = seg_raw[back_lo:post_cue_cs]
+        last_break = -1
+        for sep_ch in (".", ";", ":", ",", "?", "!", "(", ")", "[", "]"):
+            pos_b = pre_window.rfind(sep_ch)
+            if pos_b > last_break:
+                last_break = pos_b
+        start_p = back_lo + last_break + 1 if last_break >= 0 else back_lo
+        while start_p < post_cue_cs and seg_raw[start_p].isspace():
+            start_p += 1
+        return start_p, max(start_p + 8, min(sub_end, eff_ce))
 
     # Walk backward slightly to include leading כמ"ש / וכמ"ש / עפ"י if within 14 chars
     start = cs
@@ -579,7 +611,6 @@ def _extract_clause_span(
     # Also stop at next major cue if it's >= 28 chars after cs
     for nxt_cs in all_cue_starts:
         if nxt_cs >= cs + 28 and nxt_cs < end:
-            # Check for preceding comma before next cue
             cm = seg_raw.rfind(",", cs + 10, nxt_cs)
             end = cm if cm != -1 else nxt_cs
             break
@@ -920,7 +951,14 @@ def scan_uncovered_cues(
         for al in auth.get("aliases_he", []):
             na = _norm_cue(al)
             work_only, _ = strip_trailing_locator(na)
-            for v in {na, fold_construct_he(na), work_only, fold_construct_he(work_only)}:
+            for v in {
+                na,
+                fold_construct_he(na),
+                work_only,
+                fold_construct_he(work_only),
+                fold_title_plene(na),
+                fold_title_plene(fold_construct_he(na)),
+            }:
                 if v:
                     alias_lookup[v] = auth
 
@@ -986,7 +1024,7 @@ def scan_uncovered_cues(
                 for i in range(n_rt):
                     if i in consumed_tok_idxs:
                         continue
-                    for span_len in (3, 2, 1):
+                    for span_len in (4, 3, 2, 1):
                         if i + span_len > n_rt:
                             continue
                         phrase_norm = " ".join(_norm_cue(raw_toks[i + k][2]) for k in range(span_len))
@@ -1058,7 +1096,7 @@ def scan_uncovered_cues(
                         continue
                     if _cue_is_covered(cs, ce, auth["category"], scits, raw):
                         continue
-                    cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts)
+                    cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts, cue_ce=ce)
                     if (cl_cs // 12, cl_ce // 12) in seen_sub_clauses:
                         continue
                     seen_sub_clauses.add((cl_cs // 12, cl_ce // 12))

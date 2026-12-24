@@ -1055,8 +1055,16 @@ _DOUBLE_INITIAL_SHVA_RE = re.compile(
     r"^([בכלד][\u05bc\u05c1\u05c2]*)\u05b0([\u05bc\u05c1\u05c2]*[א-ת][\u05bc\u05c1\u05c2]*)\u05b0"
 )
 _QUIESCENT_YOD_DAGESH_RE = re.compile(
-    r"([א-ת][\u05b5\u05b6\u05bc\u05c1\u05c2]*י)([קכפבתגד][\u05b0-\u05bb\u05c7]*)\u05bc"
+    r"([א-ת][\u05bc\u05c1\u05c2]*[\u05b5\u05b6][\u05bc\u05c1\u05c2]*י)([קכפבתגד][\u05b0-\u05bb\u05c7]*)\u05bc"
 )
+_VALID_3PL_MUT_VERB_STEMS: frozenset[str] = frozenset({"ימותו", "תמותו"})
+
+
+def _is_valid_3pl_mut_verb(cons: str) -> bool:
+    hit = strip_proclitic_prefix(cons, _VALID_3PL_MUT_VERB_STEMS, allow_leading_he_drop=False)
+    return hit is not None and not any(ch in hit[0] for ch in ("ב", "ל", "מ"))
+
+
 _BGDKFT = frozenset("בגדכפת")
 _GUTTURALS = frozenset("אהחער")
 
@@ -1086,16 +1094,18 @@ def strip_spurious_leading_dagesh(pointed: str) -> str:
     return pointed
 
 
-def repair_impossible_phonological_nikud(pointed: str) -> str:
+def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> str:
     """Deterministically repair universal consonant-preserving phonological defects on a single token.
 
     1. `double_initial_shva` (`צרור שוואים בראש מילה`): proclitic `ב/כ/ל/ד` with shva directly before
-       another shva-carrying consonant (`דְּלְשָׁנָה` -> `דִּלְשָׁנָה`, `דְּפְּתִילוֹת` -> `דִּפְתִילוֹת`,
-       `דְּכְּתִיב` -> `דִּכְתִיב`), lowering the first shva to chirik (`\u05b4`) and dropping spurious
-       kal dagesh (`\u05bc`) on a post-vocalic begadkefat second consonant.
+       another shva-carrying consonant (`דְּלְשָׁנָה` -> `דִּלְשָׁנָה`).
     2. `dagesh_after_quiescent_yod`: impossible dagesh chazak immediately after an unpointed mater-lectionis
-       `י` following segol/tzere (`הֶיקֵּשׁ` -> `הֶיקֵשׁ`, `מֵהֶיקֵּשׁ` -> `מֵהֶיקֵשׁ`).
-    3. `strip_spurious_leading_dagesh`.
+       `י` following segol/tzere (`הֶיקֵּשׁ` -> `הֶיקֵשׁ`).
+    3. `garbled_patach_vav`: patach before unpointed medial `ו` (`תְּפִלַּות` -> `תְּפִלּוֹת`, `דְּמִפַּורְסַם` -> `דְּמִפּוּרְסַם`).
+    4. `abstract_ut_3pl_hallucination`: impossible `-וּתוּ` on abstract `-וּתוֹ` nouns (`שֶׁלֵּימוּתוּ` -> `שְׁלֵימוּתוֹ`,
+       `מִשֶּׁלְּיָמוּתוּ` -> `מִשְּׁלֵימוּתוֹ`, `לְשֶׁלְּיָמוּתוּ` -> `לִשְׁלֵימוּתוֹ`).
+    5. `mah_segol_before_non_guttural` (when `next_cons` is provided): `מֶה` -> `מַה` before non-guttural.
+    6. `strip_spurious_leading_dagesh`.
     """
     if not pointed:
         return pointed
@@ -1103,6 +1113,62 @@ def repair_impossible_phonological_nikud(pointed: str) -> str:
     heb_indices = [idx for idx, (b, _m) in enumerate(cls) if "\u05d0" <= b <= "\u05ea"]
     cons = "".join(cls[idx][0] for idx in heb_indices)
     changed = False
+
+    if cons == "מה" and len(heb_indices) == 2 and next_cons:
+        nxt_c = strip_diacritics(next_cons).strip(".,;:?!()[]\"'״׳–—- ")
+        if nxt_c and nxt_c[0] not in _GUTTURALS and "\u05b6" in cls[heb_indices[0]][1]:
+            b_m, mk_m = cls[heb_indices[0]]
+            cls[heb_indices[0]] = (b_m, mk_m.replace("\u05b6", "\u05b7"))
+            changed = True
+
+    # Repair Dicta `-וּתוּ` abstract-noun 3pl hallucination (`שֶׁלֵּימוּתוּ` -> `שְׁלֵימוּתוֹ`, `*שֶׁלְּיָמוּתוּ` -> `*שְׁלֵימוּתוֹ`)
+    if len(heb_indices) >= 5 and cons.endswith("ותו") and not _is_valid_3pl_mut_verb(cons):
+        iv1, itav, iv2 = heb_indices[-3], heb_indices[-2], heb_indices[-1]
+        if (
+            cls[iv1][0] == "ו"
+            and "\u05bc" in cls[iv1][1]
+            and cls[itav][0] == "ת"
+            and cls[iv2][0] == "ו"
+            and "\u05bc" in cls[iv2][1]
+        ):
+            cls[iv2] = ("ו", cls[iv2][1].replace("\u05bc", "\u05b9"))
+            cls[itav] = ("ת", "")
+            # Also repair mis-segmented `שֶׁלֵּימוּתוּ` / `[מלובכ]שֶּׁלְּיָמוּתוּ` stem head -> `שְׁלֵימוּתוֹ`
+            sh_pos = cons.find("שלימותו")
+            if sh_pos >= 0:
+                ish, ilam, iyod, imem = (
+                    heb_indices[sh_pos],
+                    heb_indices[sh_pos + 1],
+                    heb_indices[sh_pos + 2],
+                    heb_indices[sh_pos + 3],
+                )
+                shin_dagesh = "\u05bc" if sh_pos > 0 and cons[:sh_pos].endswith(("מ", "ה", "ש", "ד")) else ""
+                cls[ish] = ("ש", f"{shin_dagesh}\u05c1\u05b0")
+                cls[ilam] = ("ל", "\u05b5")
+                cls[iyod] = ("י", "")
+                cls[imem] = ("מ", "")
+                if sh_pos == 1 and cons[0] in ("ב", "כ", "ל"):
+                    ip0 = heb_indices[0]
+                    d0 = "\u05bc" if "\u05bc" in cls[ip0][1] else ""
+                    cls[ip0] = (cons[0], f"{d0}\u05b4")
+            changed = True
+
+    # Repair garbled patach before unpointed medial vav (`תְּפִלַּות` -> `תְּפִלּוֹת`, `דְּמִפַּורְסַם` -> `דְּמִפּוּרְסַם`)
+    for pos_v in range(1, len(heb_indices) - 1):
+        ip_c = heb_indices[pos_v - 1]
+        iv_c = heb_indices[pos_v]
+        in_c = heb_indices[pos_v + 1]
+        bp_c, mp_c = cls[ip_c]
+        bv_c, mv_c = cls[iv_c]
+        bn_c, _mn_c = cls[in_c]
+        if bv_c == "ו" and mv_c == "" and bp_c != "ו" and "\u05b7" in mp_c and "\u05bc" in mp_c:
+            cls[ip_c] = (bp_c, mp_c.replace("\u05b7", ""))
+            if pos_v + 1 == len(heb_indices) - 1 and bn_c == "ת":
+                cls[iv_c] = ("ו", "\u05b9")
+            else:
+                cls[iv_c] = ("ו", "\u05bc")
+            changed = True
+
     if len(heb_indices) >= 3 and not cons.startswith(("שתי", "שתים")):
         i0, i1 = heb_indices[0], heb_indices[1]
         b0, m0 = cls[i0]
@@ -1167,6 +1233,8 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
     if _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE.search(core):
         return "dagesh_after_initial_shuruk_vav"
     cons_core = strip_diacritics(core)
+    if len(cons_core) >= 5 and core.endswith("ו\u05bcתו\u05bc") and not _is_valid_3pl_mut_verb(cons_core):
+        return "abstract_ut_3pl_hallucination"
     if _DOUBLE_INITIAL_SHVA_RE.search(core) and not cons_core.startswith(("שתי", "שתים")):
         return "double_initial_shva"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):

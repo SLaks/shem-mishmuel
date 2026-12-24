@@ -137,6 +137,7 @@ def _ensure_base_sqlite_tables(conn: sqlite3.Connection) -> None:
             author_he TEXT NOT NULL DEFAULT '',
             category TEXT NOT NULL DEFAULT '',
             intellectual_stream TEXT NOT NULL DEFAULT '',
+            stream_label_he TEXT NOT NULL DEFAULT '',
             he_text TEXT NOT NULL DEFAULT '',
             he_consonants TEXT NOT NULL DEFAULT '',
             he_ref TEXT NOT NULL DEFAULT '',
@@ -199,6 +200,18 @@ def _ensure_base_sqlite_tables(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    seg_cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+    for col_name, col_ddl in (
+        ("stream_label_he", "TEXT NOT NULL DEFAULT ''"),
+        ("he_ref", "TEXT NOT NULL DEFAULT ''"),
+        ("chronology_tier", "INTEGER NOT NULL DEFAULT 3"),
+        ("era_year", "INTEGER"),
+    ):
+        if col_name not in seg_cols:
+            conn.execute(f"ALTER TABLE segments ADD COLUMN {col_name} {col_ddl}")
+    coc_cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(cocitations)").fetchall()}
+    if "weight" not in coc_cols:
+        conn.execute("ALTER TABLE cocitations ADD COLUMN weight REAL NOT NULL DEFAULT 1.0")
 
 
 def seed_sqlite_from_tracked_witnesses(

@@ -359,3 +359,10 @@ WP4 Parashah-conditioned witness PMI (`-log P(witness | parashah)`), 8 Sochatcho
 ## `smlib.graph_predicates`
 
 WP5 typed scholarly predicates (`resolves_tension`, `builds_on_avnei_nezer`, `extends_maharal`, `transfers_halachic_operator`, `reinterprets_pasuk_via`, `contrasts_with`, `co_develops`), longitudinal `evolves_into` chains with witness/operator deltas, Serrano multiscale disparity backbone filter, and MMR diverse neighborhood selector.
+
+
+## Note 88 Additions (`smlib.citation_matcher`, `smlib.obligation_ledger`, `smlib.hebrew_norm`)
+
+- `smlib.citation_matcher.recover_leading_witness_particles(raw: str, cs: int, ce: int, witness_he: str, *, min_cs: int = 0, learning_path: Path | None = None, preloaded_stems: set[str] | frozenset[str] | None = None) -> int`: extends `cs` leftward over up to 2 witness-attested leading negation/quantifier/deictic particles (`quote_left_edge_particle_stems_he`) using ordered bigram verification against `witness_he`, returning the updated `char_start`.
+- `smlib.obligation_ledger`: `fold_title_plene(phrase: str) -> str`, `is_postpositive_authority_span(raw: str, cs: int, ce: int) -> tuple[bool, int]`, `iter_explicit_verse_cue_windows(raw: str, *, learning_path: Path | None = None) -> list[tuple[int, int, str, list[tuple[int, int, str, str]], str]]`, and `mine_and_record_note88_pattern_feedback(shard_docs, store, *, run_id: str) -> int`.
+- `smlib.hebrew_norm.repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> str`: context-aware repair of phonologically impossible Rabbinic Hebrew diacritics (including `-וּתוּ -> -וּתוֹ` 3ms noun suffix, `ַו` -> `וּ`/`וֹ`, quiescent *yod* dagesh preservation on consonantal `וִּוי-`, and non-Masoretic `מֶה` before non-gutturals).

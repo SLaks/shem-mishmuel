@@ -27,6 +27,7 @@ if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
 from . import hebrew_ref_data as _hrd
+from .adaptive_patterns import load_effective_pattern_set_from_disk
 from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
@@ -417,6 +418,7 @@ def trim_anchor_token_bounds(
     bavli_single, hilchot_words = _canonical_bavli_and_hilchot_names()
 
     # 1. Trim leading Parsha/Tractate/Halacha/Chapter locators and meta-bridges
+    topic_stems = load_effective_pattern_set_from_disk("topic_framing_prepositions_he")
     changed_head = True
     while w0 < w1 and changed_head:
         changed_head = False
@@ -450,6 +452,35 @@ def trim_anchor_token_bounds(
             w0 += 1
             changed_head = True
             continue
+        # Pre-complementizer topic-framing NP head (`בענין גלות [מצרים] שישראל...` -> `שישראל...`)
+        if pre_txt and canonical_excerpt_he.strip() and (w1 - w0) >= 4:
+            pre_tail = re.split(r"[.?!,:;()\[\]]", pre_txt[max(0, len(pre_txt) - 40) :])[-1]
+            if pre_tail.strip():
+                has_topic_prep = False
+                for p_raw in pre_tail.split()[-3:]:
+                    p_hit = strip_proclitic_prefix(_clean_tok(p_raw), topic_stems, allow_leading_he_drop=True)
+                    if p_hit is not None and any(ch in p_hit[0] for ch in ("ב", "ל", "מ")):
+                        has_topic_prep = True
+                        break
+                if has_topic_prep and not clean_t0.startswith(("ש", "ד")):
+                    cur_cs_0 = int(toks[w0]["cs"])
+                    cur_ce_0 = int(toks[w1]["ce"])
+                    sub_0 = raw_full[cur_cs_0:cur_ce_0]
+                    al_0 = _aligned_bounds(sub_0, canonical_excerpt_he)
+                    if al_0 is not None and al_0[0] > 0:
+                        al_abs_start = cur_cs_0 + al_0[0]
+                        snapped_k = 0
+                        for k_step in (1, 2):
+                            if w0 + k_step < w1 and (w1 - (w0 + k_step)) >= 3:
+                                tk_clean = _clean_tok(str(toks[w0 + k_step]["raw"]))
+                                tk_cs = int(toks[w0 + k_step]["cs"])
+                                if len(tk_clean) >= 4 and tk_clean.startswith(("ש", "ד")) and al_abs_start >= tk_cs:
+                                    snapped_k = k_step
+                                    break
+                        if snapped_k > 0:
+                            w0 += snapped_k
+                            changed_head = True
+                            continue
 
     # 2. Skip internal commentary introducer `[base_word] שפירש"י ...` on commentary citations
     if is_commentary and (w1 - w0) >= 2:

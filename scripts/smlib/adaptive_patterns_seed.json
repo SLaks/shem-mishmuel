@@ -848,6 +848,156 @@
         "אבו'",
         "בחו'"
       ]
+    },
+    "postpositive_attribution_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Postpositive clause-closing attribution cues (<quoted_clause> [ו]כמ\"ש <Authority>,) binding an authority to the preceding clause.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "כמ\"ש",
+        "כמש\"כ",
+        "כדאיתא",
+        "כמו שכתב",
+        "כמו שמבואר",
+        "כמו שפירש",
+        "כמפורש",
+        "כמבואר",
+        "כידוע ומפורסם",
+        "כידוע"
+      ]
+    },
+    "tanach_explicit_verse_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Explicit Scripture-quoting introducer phrases requiring a grounded Tanach verse citation on the immediately following words.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "פירוש הכתוב",
+        "לשון הכתוב",
+        "דברי הכתוב",
+        "הכתוב",
+        "מקרא שנאמר",
+        "לשון המקרא",
+        "פירוש הפסוק",
+        "לשון הפסוק"
+      ]
+    },
+    "topic_framing_prepositions_he": {
+      "kind": "token_set",
+      "description": "Prefix-free topic-framing head nouns (e.g. בענין גלות מצרים שישראל...) whose pre-complementizer noun phrase is trimmed from quote starts.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "ענין",
+        "דבר",
+        "סוד",
+        "טעם",
+        "בחינת",
+        "מדריגת",
+        "מדת",
+        "פרשת"
+      ]
+    },
+    "quote_left_edge_particle_stems_he": {
+      "kind": "token_set",
+      "description": "Prefix-free polarity, quantifier, and Aramaic deictic particles eligible for witness-verified 1-2 token left-edge quote recovery.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "לא",
+        "אין",
+        "אל",
+        "כל",
+        "הא",
+        "לית",
+        "לאו",
+        "כי",
+        "אם",
+        "פן",
+        "טרם",
+        "בלי",
+        "בלתי"
+      ]
+    },
+    "tanach_verse_cue_subject_verbs_he": {
+      "kind": "token_set",
+      "description": "Active transitive verbs occurring immediately before הכתוב when Scripture is the grammatical subject rather than a verse-quoting cue.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "סמכו",
+        "סמך",
+        "גזר",
+        "סתם",
+        "שינה",
+        "תלה",
+        "השוה",
+        "קראו",
+        "קרא",
+        "הזכיר",
+        "הקדים",
+        "איחר",
+        "כפל",
+        "דיבר",
+        "דבר",
+        "עשה",
+        "נתן"
+      ]
+    },
+    "verse_quote_gloss_stop_cues_he": {
+      "kind": "token_set",
+      "description": "Explanatory gloss-transition tokens terminating an inline quoted Scripture phrase.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "היינו",
+        "דהיינו",
+        "פירוש",
+        "כלומר",
+        "ר\"ל",
+        "ז\"ש",
+        "וז\"ש",
+        "וזהו"
+      ]
+    },
+    "arizal_likkutei_torah_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Explicit Likkutei HaTorah meHaAri / meHaArizal cue phrases introducing Arizal teachings grounded in parallel Sha'ar HaPesukim / Vital witnesses.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "ליקוטי התורה מהאר\"י ז\"ל",
+        "לקוטי התורה מהאר\"י ז\"ל",
+        "ליקוטי התורה מהאר\"י",
+        "לקוטי התורה מהאר\"י",
+        "ליקוטי התורה מהאריז\"ל",
+        "לקוטי התורה מהאריז\"ל",
+        "ליקוטי תורה מהאר\"י ז\"ל",
+        "לקוטי תורה מהאר\"י ז\"ל",
+        "ליקוטי תורה מהאר\"י",
+        "לקוטי תורה מהאר\"י",
+        "ליקוטי תורה מהאריז\"ל",
+        "לקוטי תורה מהאריז\"ל",
+        "ליקוטי תורה להאריז\"ל",
+        "לקוטי תורה להאריז\"ל",
+        "ליקוטי התורה להאר\"י",
+        "לקוטי התורה להאר\"י"
+      ]
     }
   }
 }

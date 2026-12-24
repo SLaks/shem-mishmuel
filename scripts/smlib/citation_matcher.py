@@ -7,6 +7,8 @@ constrained anchor span alignment, and embedding-profile-calibrated dense score 
 
 from __future__ import annotations
 
+from bisect import bisect_right
+
 import functools
 from pathlib import Path
 import re
@@ -36,8 +38,10 @@ from .hebrew_norm import (
     norm_search_text,
     skeleton_vav_yod,
     skeleton_word_clean,
+    strip_proclitic_prefix,
     strip_proclitics,
 )
+from .adaptive_patterns import load_effective_pattern_set_from_disk
 
 __all__ = [
     "CitationMatchConfig",
@@ -52,6 +56,7 @@ __all__ = [
     "parse_coarse_tanach_bounds",
     "is_coarse_tanach_ref",
     "calibrated_dense_min_score",
+    "recover_leading_witness_particles",
     "close_citation_spans",
     "is_quote_only_parallel",
     "check_parallel_thesis_relevance",
@@ -791,14 +796,36 @@ def _canonical_stem_set(text: str) -> set[str]:
     return out
 
 
+_INLINE_ELLIPSIS_WORDS: frozenset[str] = frozenset({"וכו", "וכולי", "וגו", "וגומר"})
+_IN_QUOTE_ACRONYM_EXPANSIONS: Mapping[str, str] = {
+    'ק"ש': "קריאת שמע",
+    'א"ע': "את עצמו",
+    'אח"כ': "אחר כך",
+    'ואח"כ': "ואחר כך",
+    'הקב"ה': "הקדוש ברוך הוא",
+}
+
+
+def _expand_in_quote_acronyms(text: str) -> str:
+    s = norm_quotes(text or "")
+    for abbr, full in _IN_QUOTE_ACRONYM_EXPANSIONS.items():
+        if abbr in s:
+            s = s.replace(abbr, full)
+    return s
+
+
 def _gap_words_align_to_canonical(gap_text: str, canonical_stems: set[str]) -> bool:
-    """True when every non-trivial content token in `gap_text` (1..5 words) aligns to `canonical_stems`."""
+    """True when every non-ellipsis content token in `gap_text` (1..5 words) aligns to `canonical_stems`."""
     raw_words = [w for w in (gap_text or "").split() if w.strip(".,;:?!()[]\"'׳״")]
     if not (1 <= len(raw_words) <= 5):
         return False
-    if any(ch in gap_text for ch in ".?!"):
+    if any(ch in gap_text for ch in ".?!,;[]()"):
         return False
-    cons_words = norm_search_text(expand_search_abbreviations(gap_text, include_aramaic=True)).split()
+    raw_norm_toks = [norm_quotes(w).strip(".,;:?!()[]' ") for w in raw_words]
+    if "עד" in raw_norm_toks and any(t.rstrip("'") in _INLINE_ELLIPSIS_WORDS for t in raw_norm_toks):
+        return False
+    expanded_gap = expand_search_abbreviations(_expand_in_quote_acronyms(gap_text), include_aramaic=True)
+    cons_words = [w for w in norm_search_text(expanded_gap).split() if w not in _INLINE_ELLIPSIS_WORDS]
     content = [w for w in cons_words if len(w) >= 2 and w not in STOPWORDS_HE]
     if not content:
         return True
@@ -808,6 +835,133 @@ def _gap_words_align_to_canonical(gap_text: str, canonical_stems: set[str]) -> b
             continue
         return False
     return True
+
+
+def _witness_ordered_bigrams(witness_he: str) -> tuple[set[str], set[tuple[str, str]]]:
+    """Build `(word_stems, adjacent_or_skip1_bigrams)` from `witness_he` preserving short polarity/quantifier words."""
+    stems: set[str] = set()
+    bigrams: set[tuple[str, str]] = set()
+    for variant in (
+        norm_search_text(witness_he, expand_abbr=False),
+        norm_search_text(expand_search_abbreviations(_expand_in_quote_acronyms(witness_he), include_aramaic=True)),
+    ):
+        seq: list[list[str]] = []
+        for w in variant.split():
+            if not w:
+                continue
+            forms = [_fold_mem_nun_stem(w)]
+            st1 = strip_proclitics(w, max_strip=1, min_stem_len=2)
+            if st1 and _fold_mem_nun_stem(st1) not in forms:
+                forms.append(_fold_mem_nun_stem(st1))
+            for fm in forms:
+                stems.add(fm)
+            seq.append(forms)
+        for idx in range(len(seq) - 1):
+            for fa in seq[idx]:
+                for fb in seq[idx + 1]:
+                    bigrams.add((fa, fb))
+            if idx + 2 < len(seq) and seq[idx + 1][0] in ("את", "הא", "כל"):
+                for fa in seq[idx]:
+                    for fc in seq[idx + 2]:
+                        bigrams.add((fa, fc))
+    return stems, bigrams
+
+
+def _load_left_edge_particle_stems(learning_path: Path | None = None) -> set[str]:
+    from .adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+    from .editorial_sync import _clean_tok, _is_intro_or_wrapper
+
+    particle_stems = set(
+        load_effective_pattern_set_from_disk("quote_left_edge_particle_stems_he", learning_path=learning_path)
+    )
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    if eff_lp.is_file():
+        store = get_cached_learning_store(eff_lp)
+        for lp in store.get_learned_left_edge_particles():
+            lp_c = _clean_tok(lp)
+            if lp_c and not _is_intro_or_wrapper(lp_c):
+                particle_stems.add(lp_c)
+    return particle_stems
+
+
+def recover_leading_witness_particles(
+    raw: str,
+    cs: int,
+    ce: int,
+    witness_he: str,
+    *,
+    min_cs: int = 0,
+    learning_path: Path | None = None,
+    preloaded_stems: set[str] | frozenset[str] | None = None,
+) -> int:
+    """Extend `cs` leftward by 1..2 polarity/quantifier/deictic tokens when contiguously attested in `witness_he`."""
+    if not raw or not witness_he or cs <= min_cs or ce <= cs or ce > len(raw):
+        return cs
+
+    from .editorial_sync import _clean_tok, _is_intro_or_wrapper
+
+    particle_stems = (
+        set(preloaded_stems) if preloaded_stems is not None else _load_left_edge_particle_stems(learning_path)
+    )
+
+    raw_wit_words = set(norm_search_text(witness_he, expand_abbr=False).split()) | set(
+        norm_search_text(expand_search_abbreviations(witness_he, include_aramaic=True)).split()
+    )
+    _wit_stems, wit_bigrams = _witness_ordered_bigrams(witness_he)
+    if not wit_bigrams:
+        return cs
+
+    cur_cs = cs
+    for _step in range(2):
+        if cur_cs <= min_cs:
+            break
+        win_lo = max(min_cs, cur_cs - 24)
+        head_slice = raw[win_lo:cur_cs]
+        m_prv = re.search(r"(\S+)\s+$", head_slice)
+        if m_prv is None:
+            break
+        prv_raw = m_prv.group(1)
+        if any(prv_raw.endswith(ch) for ch in (",", ".", ";", ":", "?", "!", ")", "]", "”", "“", '"')):
+            break
+        cand_left = win_lo + m_prv.start(1)
+        while cand_left < cur_cs and raw[cand_left] in '(["״”’':
+            cand_left += 1
+        if cand_left < min_cs or cand_left >= cur_cs:
+            break
+        prv_clean = _clean_tok(raw[cand_left : win_lo + m_prv.end(1)])
+        if not prv_clean or _is_intro_or_wrapper(prv_clean):
+            break
+        hit = strip_proclitic_prefix(prv_clean, particle_stems, allow_leading_he_drop=False)
+        if hit is None:
+            break
+        pref, matched_stem = hit
+        prv_cons = norm_search_text(prv_clean, expand_abbr=False)
+        if not prv_cons:
+            break
+        has_prep_pref = any(ch in pref for ch in ("ב", "ל", "כ", "מ"))
+        if has_prep_pref and prv_cons not in raw_wit_words:
+            break
+        m_first = re.match(r"^\s*(\S+)", raw[cur_cs:ce])
+        if m_first is None:
+            break
+        fst_clean = _clean_tok(m_first.group(1))
+        fst_cons = norm_search_text(fst_clean, expand_abbr=False)
+        if not fst_cons:
+            break
+        fst_forms = {_fold_mem_nun_stem(fst_cons)}
+        fst_stripped = strip_proclitics(fst_cons, max_strip=1, min_stem_len=2)
+        if fst_stripped:
+            fst_forms.add(_fold_mem_nun_stem(fst_stripped))
+        prv_forms = {_fold_mem_nun_stem(prv_cons)}
+        if not has_prep_pref:
+            stem_cons = norm_search_text(matched_stem, expand_abbr=False)
+            if stem_cons:
+                prv_forms.add(_fold_mem_nun_stem(stem_cons))
+        if any((pf, ff) in wit_bigrams for pf in prv_forms for ff in fst_forms):
+            cur_cs = cand_left
+        else:
+            break
+    return cur_cs
 
 
 def close_citation_spans(
@@ -833,6 +987,15 @@ def close_citation_spans(
         if not seg_subs:
             return True
         return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in seg_subs)
+
+    preloaded_particle_stems = _load_left_edge_particle_stems()
+    seg_anchor_ends = sorted(
+        int(o_anc.get("char_end") or 0)
+        for other_c in citations
+        if seg_index is None or int(other_c.get("seg_index") or 0) == seg_index
+        for o_anc in [other_c.get("source_anchor")] + list(other_c.get("extra_anchors") or [])
+        if isinstance(o_anc, dict) and int(o_anc.get("char_end") or 0) > 0
+    )
 
     changed = False
     for cit in citations:
@@ -863,7 +1026,22 @@ def close_citation_spans(
                     continue
                 gap_txt = raw[p_ce:n_cs]
                 nxt_stems = _canonical_stem_set(str(nxt.get("excerpt_he") or excerpt))
-                if _same_sub(p_cs, n_ce) and _gap_words_align_to_canonical(gap_txt, can_stems | nxt_stems):
+                prev_c_stems = {
+                    _fold_mem_nun_stem(w)
+                    for w in norm_search_text(str(prev.get("exact_text") or "")).split()
+                    if len(w) >= 3 and w not in STOPWORDS_HE
+                }
+                nxt_c_stems = {
+                    _fold_mem_nun_stem(w)
+                    for w in norm_search_text(str(nxt.get("exact_text") or "")).split()
+                    if len(w) >= 3 and w not in STOPWORDS_HE
+                }
+                is_diyuk_requote = bool(nxt_c_stems and prev_c_stems and nxt_c_stems <= prev_c_stems)
+                if (
+                    not is_diyuk_requote
+                    and _same_sub(p_cs, n_ce)
+                    and _gap_words_align_to_canonical(gap_txt, can_stems | nxt_stems)
+                ):
                     prev["char_end"] = n_ce
                     prev["exact_text"] = raw[p_cs:n_ce]
                     if "excerpt_he" in prev or "excerpt_he" in nxt:
@@ -996,6 +1174,34 @@ def close_citation_spans(
                         snapped = next((new_cs + ts for ts, te in sub_toks if te > al[0]), new_cs)
                         if new_ce - snapped >= 6:
                             new_cs = snapped
+
+            # 3. Witness-verified 1-2 token left-edge polarity/quantifier/deictic recovery
+            cit_mode = str(cit.get("citation_mode") or "direct_quote")
+            ver_st = str((cit.get("verification") or {}).get("status") or "")
+            if new_ce > new_cs and (
+                cit_mode in ("direct_quote", "paraphrase")
+                or (cit_mode == "implicit_allusion" and ver_st == "verified_exact")
+            ):
+                min_left_bound = 0
+                if seg_subs:
+                    for sb in seg_subs:
+                        sb_s, sb_e = int(sb["raw_start"]), int(sb["raw_end"])
+                        if sb_s <= new_cs and new_ce <= sb_e:
+                            min_left_bound = max(min_left_bound, sb_s)
+                            break
+                pos_e = bisect_right(seg_anchor_ends, new_cs)
+                if pos_e > 0:
+                    min_left_bound = max(min_left_bound, seg_anchor_ends[pos_e - 1])
+                rec_cs = recover_leading_witness_particles(
+                    raw,
+                    new_cs,
+                    new_ce,
+                    anc_ex,
+                    min_cs=min_left_bound,
+                    preloaded_stems=preloaded_particle_stems,
+                )
+                if rec_cs < new_cs and _same_sub(rec_cs, new_ce):
+                    new_cs = rec_cs
 
             if (new_cs, new_ce) != (cs, ce) and new_ce > new_cs:
                 anc["char_start"] = new_cs

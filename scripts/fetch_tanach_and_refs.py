@@ -291,8 +291,14 @@ def ensure_db_schema(conn: sqlite3.Connection) -> None:
         """
     )
     cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
-    if "he_ref" not in cols:
-        conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+    for col_name, col_ddl in (
+        ("stream_label_he", "TEXT NOT NULL DEFAULT ''"),
+        ("he_ref", "TEXT NOT NULL DEFAULT ''"),
+        ("chronology_tier", "INTEGER NOT NULL DEFAULT 3"),
+        ("era_year", "INTEGER"),
+    ):
+        if col_name not in cols:
+            conn.execute(f"ALTER TABLE segments ADD COLUMN {col_name} {col_ddl}")
     ensure_external_content_fts_schema(conn, rebuild_if_migrated=True)
     ensure_sefaria_indexes(conn)
 

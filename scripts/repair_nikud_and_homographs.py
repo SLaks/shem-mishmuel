@@ -11,7 +11,7 @@ import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Collection
+from collections.abc import Collection, Mapping, Sequence
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -1453,17 +1453,19 @@ def _tok_in_set(tok: str, cues: Collection[str], *, use_proclitics: bool = False
 
 
 def _rule_matches_token(
-    rule: dict[str, Any],
+    rule: Mapping[str, object],
     w: str,
     i: int,
     stripped: list[str],
     opts: list[str],
     chosen: str,
+    *,
+    raw_words: Sequence[str] = (),
 ) -> str | None:
     """Return matched proclitic prefix `''` or non-empty string if `rule` fires at index `i`, else `None`."""
     stem = str(rule["stem"])
     allowed_prefs = rule.get("allowed_prefixes")
-    if allowed_prefs is not None:
+    if isinstance(allowed_prefs, (list, tuple, set, frozenset)):
         m = strip_proclitic_prefix(w, [stem], allow_leading_he_drop=False)
         if m is None or m[0] not in allowed_prefs:
             return None
@@ -1483,32 +1485,51 @@ def _rule_matches_token(
         if "\u05e9\u05c2" not in chosen and na.has_vowel(chosen):
             return None
     req_ch = rule.get("require_chosen_contains")
-    if req_ch and not any(sub in chosen for sub in req_ch):
+    if isinstance(req_ch, (list, tuple, set)) and not any(str(sub) in chosen for sub in req_ch):
         return None
 
+    prev_has_clause_punct = bool(
+        raw_words and i >= 1 and raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+    )
+    cur_has_clause_punct = bool(
+        raw_words and i < len(raw_words) and raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+    )
     req_prev = rule.get("require_prev")
-    if req_prev and (i < 1 or stripped[i - 1] not in req_prev):
+    if isinstance(req_prev, (list, tuple, set, frozenset)) and (
+        i < 1 or prev_has_clause_punct or stripped[i - 1] not in req_prev
+    ):
         return None
     req_prev_proc = rule.get("require_prev_stems_proclitic")
-    if req_prev_proc and (i < 1 or not matches_with_proclitics(stripped[i - 1], req_prev_proc)):
+    if isinstance(req_prev_proc, (list, tuple, set, frozenset)) and (
+        i < 1 or prev_has_clause_punct or not matches_with_proclitics(stripped[i - 1], req_prev_proc)
+    ):
         return None
     forbid_prev = rule.get("forbid_prev")
-    if forbid_prev and i >= 1 and stripped[i - 1] in forbid_prev:
+    if (
+        isinstance(forbid_prev, (list, tuple, set, frozenset))
+        and i >= 1
+        and not prev_has_clause_punct
+        and stripped[i - 1] in forbid_prev
+    ):
         return None
     fp_unless = rule.get("forbid_prev_unless_next2")
-    if fp_unless and i >= 1 and stripped[i - 1] == fp_unless.get("prev"):
+    if isinstance(fp_unless, Mapping) and i >= 1 and stripped[i - 1] == fp_unless.get("prev"):
         if not (i + 2 < n and stripped[i + 2] == fp_unless.get("next2")):
             return None
 
     req_next = rule.get("require_next")
-    if req_next and (i + 1 >= n or stripped[i + 1] not in req_next):
+    if isinstance(req_next, (list, tuple, set, frozenset)) and (
+        i + 1 >= n or cur_has_clause_punct or stripped[i + 1] not in req_next
+    ):
         return None
     req_next_pref = rule.get("require_next_prefixes")
-    if req_next_pref and (i + 1 >= n or not stripped[i + 1].startswith(tuple(req_next_pref))):
+    if isinstance(req_next_pref, (list, tuple, set, frozenset)) and (
+        i + 1 >= n or cur_has_clause_punct or not stripped[i + 1].startswith(tuple(str(x) for x in req_next_pref))
+    ):
         return None
 
     req_prev_win = rule.get("require_prev_window")
-    if req_prev_win:
+    if isinstance(req_prev_win, Mapping):
         r = int(req_prev_win.get("radius", 3))
         before = stripped[max(0, i - r) : i]
         p_cues = set(req_prev_win.get("tokens") or [])
@@ -1516,7 +1537,7 @@ def _rule_matches_token(
         if not any(_tok_in_set(nb, p_cues, use_proclitics=use_p) for nb in before):
             return None
     req_next_win = rule.get("require_next_window")
-    if req_next_win:
+    if isinstance(req_next_win, Mapping):
         r = int(req_next_win.get("radius", 3))
         after = stripped[i + 1 : min(n, i + 1 + r)]
         n_cues = set(req_next_win.get("tokens") or [])
@@ -1525,7 +1546,7 @@ def _rule_matches_token(
             return None
 
     req_win = rule.get("require_window")
-    if req_win:
+    if isinstance(req_win, Mapping):
         r = int(req_win.get("radius", 4))
         cues = set(req_win.get("stems") or [])
         use_p = bool(req_win.get("match_proclitics", False))
@@ -1535,7 +1556,7 @@ def _rule_matches_token(
             return None
 
     req_any_win = rule.get("require_any_window")
-    if req_any_win:
+    if isinstance(req_any_win, Mapping):
         pr = int(req_any_win.get("prev_radius", 3))
         nr = int(req_any_win.get("next_radius", 3))
         before = set(stripped[max(0, i - pr) : i])
@@ -1546,11 +1567,11 @@ def _rule_matches_token(
             return None
 
     req_seg = rule.get("require_segment_tokens")
-    if req_seg and not (set(stripped) & set(req_seg)):
+    if isinstance(req_seg, (list, tuple, set)) and not (set(stripped) & {str(x) for x in req_seg}):
         return None
 
     req_par = rule.get("require_parallel_cue")
-    if req_par:
+    if isinstance(req_par, Mapping):
         after1 = stripped[i + 1 : min(n, i + 2)]
         np_prefs = tuple(req_par.get("next_prefixes") or [])
         ch_subs = tuple(req_par.get("chosen_contains") or [])
@@ -1560,6 +1581,10 @@ def _rule_matches_token(
             return None
 
     return pref
+
+
+_VALENCY_GUTTURALS: frozenset[str] = frozenset({"א", "ה", "ח", "ע", "ר"})
+_VALENCY_BGDKFT: frozenset[str] = frozenset({"ב", "ג", "ד", "כ", "פ", "ת"})
 
 
 def apply_collocation_guardrails(
@@ -1700,7 +1725,7 @@ def apply_collocation_guardrails(
                         ):
                             layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
                         continue
-                pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i])
+                pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i], raw_words=raw_words)
                 if pref is None:
                     continue
 
@@ -1831,6 +1856,121 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "valency_geresh_kitzur_guard"
                     continue
 
+        # 4. Preposition `עַל` + `שֶׁכְּמוֹ` syntactic impossibility veto (`עַל שֶׁכְּמוֹ` -> `עַל שִׁכְמוֹ`, respecting punctuation).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i >= 1
+            and stripped[i - 1] == "על"
+            and not raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+            and w == "שכמו"
+            and "\u05b6" in choices[i]
+        ):
+            cand_shichmo = f"{lead}שִׁכְמוֹ{trail}"
+            if na.strip_nikud(cand_shichmo) == na.strip_nikud(rtok):
+                choices[i] = cand_shichmo
+                layer_tags[i] = "valency_al_shichmo_veto"
+                continue
+
+        # 5. Bare relative-clause construct `-ַת` veto (`אֲשֶׁר טָהֳרַת דְּ...` -> `אֲשֶׁר טִהַרְתָּ דְּ...`, `שֶׁטַּהֲרַת,` -> `שֶׁטִּהַרְתָּ,`).
+        _cl_rc, _body_rc, _tr_rc = strip_outer_punct(choices[i])
+        _body_rc_norm = canonicalize_pointed_hebrew_key(_body_rc)
+        _construct_safe_rel_stems = ("לעומת", "מחמת", "מפאת", "שעת", "מדת", "בחינת")
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and len(w) >= 4
+            and w.endswith("ת")
+            and not matches_with_proclitics(w, _construct_safe_rel_stems)
+            and _body_rc_norm.endswith("\u05b7ת")
+        ):
+            is_asher_rel = (
+                i >= 1
+                and stripped[i - 1] == "אשר"
+                and not raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+                and not w.startswith(("ב", "כ", "ל", "מ", "ו", "ה"))
+            )
+            is_she_rel = (
+                len(w) >= 5
+                and w.startswith("ש")
+                and not w[1:].startswith(("ב", "כ", "ל", "מ", "ה"))
+                and _body_rc_norm.startswith("ש\u05b6\u05c1")
+            )
+            has_no_nomen_rectum = bool(
+                any(p in _tr_rc for p in (",", ".", ";", ":", "?", "!", ")", "]"))
+                or (
+                    i + 1 < n
+                    and (
+                        canonicalize_pointed_hebrew_key(choices[i + 1].lstrip(na.PUNCT_TRIM)).startswith(
+                            "ד\u05b0\u05bc"
+                        )
+                        or stripped[i + 1] in ("כי", "היינו", "דהיינו", "פירוש")
+                    )
+                )
+            )
+            if (is_asher_rel or is_she_rel) and has_no_nomen_rectum:
+                picked_2ms = next(
+                    (
+                        o
+                        for o in opts
+                        if canonicalize_pointed_hebrew_key(o.rstrip(na.PUNCT_TRIM)).endswith("ת\u05b8\u05bc")
+                        and na.strip_nikud(o) == na.strip_nikud(rtok)
+                    ),
+                    None,
+                )
+                if picked_2ms is None:
+                    stem_rc = w[1:] if is_she_rel else w
+                    if len(stem_rc) == 4:
+                        c1, c2, c3, _c4 = stem_rc[0], stem_rc[1], stem_rc[2], stem_rc[3]
+                        d1 = (
+                            "\u05bc"
+                            if (is_she_rel and c1 not in _VALENCY_GUTTURALS)
+                            or (not is_she_rel and c1 in _VALENCY_BGDKFT)
+                            else ""
+                        )
+                        d2 = "" if c2 in _VALENCY_GUTTURALS else "\u05bc"
+                        built_2ms = f"{c1}{d1}\u05b4{c2}{d2}\u05b7{c3}\u05b0ת\u05bc\u05b8"
+                        if is_she_rel:
+                            built_2ms = f"שׁ\u05b6{built_2ms}"
+                        cand_2ms = f"{_cl_rc}{built_2ms}{_tr_rc}"
+                        if na.strip_nikud(cand_2ms) == na.strip_nikud(rtok):
+                            picked_2ms = cand_2ms
+                if picked_2ms is not None:
+                    choices[i] = picked_2ms
+                    layer_tags[i] = "valency_rel_clause_2ms_verb_over_construct"
+                    continue
+
+        # 6. Periphrastic `הָיָה` + Subject + `מִC₁ְC₂ָC₃וֹ` before coordinated active participle (`וּמְ...`/`וּמַ...`) -> `מְC₁ָC₂ְC₃וֹ` (`מִטְרָדוֹ` -> `מְטָרְדוֹ`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and len(w) == 5
+            and w.startswith("מ")
+            and w.endswith("ו")
+            and w not in ("ממנו", "מקומו", "משמו", "מכחו")
+            and i + 1 < n
+            and canonicalize_pointed_hebrew_key(choices[i + 1].lstrip(na.PUNCT_TRIM)).startswith(
+                ("ו\u05bcמ\u05b0", "ו\u05bcמ\u05b7")
+            )
+        ):
+            m_prep_noun = re.match(
+                r"^מ\u05b4([א-ת])\u05bc?\u05b0([א-ת])\u05bc?\u05b8([א-ת])ו\u05b9$",
+                _body_rc_norm,
+            )
+            if m_prep_noun is not None:
+                has_clause_haya = False
+                for back_j in range(i - 1, max(-1, i - 7), -1):
+                    if raw_words[back_j].rstrip().endswith((".", ";", ":", "?", "!")):
+                        break
+                    if stripped[back_j] in _HAYA_CUES or stripped[back_j] in ("הי", "יהי", "והי", "שהי"):
+                        has_clause_haya = True
+                        break
+                if has_clause_haya:
+                    rc1, rc2, rc3 = m_prep_noun.group(1), m_prep_noun.group(2), m_prep_noun.group(3)
+                    d_c2 = "" if rc2 in _VALENCY_GUTTURALS else "\u05bc"
+                    cand_ptcp = f"{_cl_rc}מ\u05b0{rc1}\u05b8{rc2}{d_c2}\u05b0{rc3}ו\u05b9{_tr_rc}"
+                    if na.strip_nikud(cand_ptcp) == na.strip_nikud(rtok):
+                        choices[i] = cand_ptcp
+                        layer_tags[i] = "valency_periphrastic_coord_participle"
+                        continue
+
         # Adaptive learned malformed repairs (exact garbled/impossible pointed -> canonical pointed)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and learned_malformed:
             _cl, ch_core, _ct = strip_outer_punct(choices[i])
@@ -1856,8 +1996,17 @@ def apply_collocation_guardrails(
                     repaired_core = "כַּמָּה"
                 elif phon_defect == "post_she_heh_shva":
                     repaired_core = ch_core.replace("ה\u05b0יו", "ה\u05b8יו", 1)
-                elif phon_defect in ("word_initial_non_bgdkft_dagesh", "dagesh_after_initial_shuruk_vav"):
-                    repaired_core = strip_spurious_leading_dagesh(ch_core)
+                elif phon_defect in (
+                    "word_initial_non_bgdkft_dagesh",
+                    "dagesh_after_initial_shuruk_vav",
+                    "garbled_patach_vav",
+                    "abstract_ut_3pl_hallucination",
+                    "double_initial_shva",
+                    "dagesh_after_quiescent_yod",
+                ):
+                    cand_rep = repair_impossible_phonological_nikud(ch_core, nxt_c)
+                    if cand_rep != ch_core and not is_phonologically_impossible_nikud(cand_rep, nxt_c):
+                        repaired_core = cand_rep
                 elif w in learned_canonicals:
                     repaired_core = learned_canonicals[w]
                 else:
@@ -2296,10 +2445,11 @@ def _classify_morph_clash_inner(
         if has_alt_verb and not _morph_has(m0, "VERB"):
             return "r3_rel_verb", cand_opts
 
-    # Rule 4: Habitual past הָיָ'/הָיָה/הָיוּ + מ- participle vs מִקָּרְבָּן
+    # Rule 4: Habitual past הָיָ'/הָיָה/הָיוּ (or coordinated participle) + מ- participle vs מִקָּרְבָּן / מִטְרָדוֹ
     if core.startswith("מ") and len(lets) >= 4:
-        prev_win = stripped[max(0, tok_idx - 2) : tok_idx]
-        if any(p in _HAYA_CUES for p in prev_win):
+        prev_win = stripped[max(0, tok_idx - 6) : tok_idx]
+        has_coord_next = tok_idx + 1 < n and stripped[tok_idx + 1].startswith("ומ")
+        if any(p in _HAYA_CUES or p in ("הי", "יהי", "והי", "שהי") for p in prev_win) or has_coord_next:
             c_clean = na.clean_dicta_option(chosen).lstrip(na.PUNCT_TRIM)
             if c_clean.startswith("מ\u05b4") or _morph_has(m0, "PREP+NOUN", "NOUN"):
                 if any(
@@ -2874,17 +3024,36 @@ _ARAMAIC_LEIH_PREV_STEMS: frozenset[str] = frozenset(
 )
 
 
-def _apply_universal_phonological_and_aramaic_cleanup(nikud_text: str) -> str:
+def _apply_universal_phonological_and_aramaic_cleanup(
+    nikud_text: str,
+    *,
+    sefaria_protected_indices: frozenset[int] = frozenset(),
+) -> str:
     if not nikud_text:
         return nikud_text
     parts = re.split(r"(\s+)", nikud_text)
+    word_cons_by_part: dict[int, str] = {}
+    word_ord_by_part: dict[int, int] = {}
+    w_ord = 0
+    for p_idx, part in enumerate(parts):
+        if part and not part.isspace():
+            word_cons_by_part[p_idx] = strip_diacritics(part).strip(na.PUNCT_TRIM)
+            word_ord_by_part[p_idx] = w_ord
+            w_ord += 1
+    non_ws_indices = sorted(word_cons_by_part)
+    next_cons_for_part: dict[int, str] = {
+        non_ws_indices[k]: word_cons_by_part[non_ws_indices[k + 1]] for k in range(len(non_ws_indices) - 1)
+    }
     prev_cons = ""
     out_parts: list[str] = []
-    for part in parts:
+    for p_idx, part in enumerate(parts):
         if not part or part.isspace():
             out_parts.append(part)
             continue
-        fixed = repair_impossible_phonological_nikud(part)
+        nxt_cons = (
+            "" if word_ord_by_part.get(p_idx, -1) in sefaria_protected_indices else next_cons_for_part.get(p_idx, "")
+        )
+        fixed = repair_impossible_phonological_nikud(part, nxt_cons)
         cons_clean = strip_diacritics(fixed).strip(na.PUNCT_TRIM).replace("׳", "'")
         if (
             cons_clean == "לי'"
@@ -2992,7 +3161,11 @@ def apply_post_merge_overlay_to_doc(
                     if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
                         choices[idx] = proj
                         tags[idx] = "ctx_override"
-        new_nk = _apply_universal_phonological_and_aramaic_cleanup(reconstruct_segment_nikud(raw, tok_spans, choices))
+        sef_prot = frozenset(idx_t for idx_t, tg in enumerate(tags) if tg == "sefaria_overlay")
+        new_nk = _apply_universal_phonological_and_aramaic_cleanup(
+            reconstruct_segment_nikud(raw, tok_spans, choices),
+            sefaria_protected_indices=sef_prot,
+        )
         if new_nk != old_nk:
             seg["source_nikud"] = new_nk
             changed = True

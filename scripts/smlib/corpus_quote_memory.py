@@ -567,6 +567,11 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
                 while ce_span > cs_span and raw_text[ce_span - 1] in '.,;:?!)]"״“‘':
                     ce_span -= 1
                 if ce_span > cs_span:
+                    sample_wit = str(ent.get("sample_he") or "")
+                    if sample_wit:
+                        from .citation_matcher import recover_leading_witness_particles
+
+                        cs_span = recover_leading_witness_particles(raw_text, cs_span, ce_span, sample_wit)
                     hits.append((cs_span, ce_span, ent["sefaria_ref"], ent.get("default_role", "proof_text")))
 
     # Inflection-tolerant morphological core-stem window match (e.g. `והחשיכו עיני ישראל בגזירתם` -> `Bereshit Rabbah 2:4`)

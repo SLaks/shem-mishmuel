@@ -259,6 +259,14 @@ def refresh_shard_in_place(
                 changed = True
                 stats["girsa_notes_cleaned"] += 1
 
+    # Fix 4a: span closure (ellipsis bridging, topic-NP trim, bracket balance, left-edge polarity/quantifier recovery)
+    if ccb.close_shard_citation_spans(doc):
+        from smlib.editorial_sync import sync_shard_editorial
+
+        sync_shard_editorial(doc)
+        changed = True
+        stats["citation_spans_closed_shards"] += 1
+
     # Fix 4: adaptive-learning quote_spans + laminar quote_spans x diyuk_span
     n_hl = ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
     if n_hl:
@@ -318,15 +326,28 @@ def _run_refresh(
     )
 
     if not dry_run:
-        mined = AdaptiveLearningStore.locked_update(
-            learning_path,
-            lambda store: mine_corpus_span_edge_particles(
-                [d for _, d in loaded],
+        from smlib.obligation_ledger import mine_and_record_note88_pattern_feedback
+
+        shard_only_docs = [d for _, d in loaded]
+
+        def _mine_all_patterns(store: AdaptiveLearningStore) -> tuple[int, int]:
+            n_edge = mine_corpus_span_edge_particles(
+                shard_only_docs,
                 store,
                 run_id="refresh_corpus_audit_fixes_v1",
-            ),
+            )
+            n_pat = mine_and_record_note88_pattern_feedback(
+                shard_only_docs,
+                store,
+                run_id="refresh_note88_patterns_v1",
+            )
+            return n_edge, n_pat
+
+        mined, mined_pat = AdaptiveLearningStore.locked_update(learning_path, _mine_all_patterns)
+        print(
+            f"[adaptive-learning] mined/recorded {mined} left-edge particle + "
+            f"{mined_pat} Note-88 pattern observation(s) -> {learning_path}"
         )
-        print(f"[adaptive-learning] mined/recorded {mined} left-edge particle observation(s) -> {learning_path}")
 
     overrides = ch.load_overrides()
     needed_refs = {

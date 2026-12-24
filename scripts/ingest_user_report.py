@@ -45,7 +45,7 @@ from smlib.hebrew_norm import (
 from smlib.hebrew_text import canonicalize_pointed_hebrew_key
 from smlib.io import atomic_write_json, fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import record_pipeline_issue
-from smlib.obligation_ledger import audit_maamar_obligations, load_authority_index
+from smlib.obligation_ledger import audit_maamar_obligations, is_postpositive_authority_span, load_authority_index
 from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.works_registry import get_works_registry
 
@@ -130,6 +130,13 @@ def classify_item_signature(item: dict[str, Any]) -> str:
                 "וְהֻצְּרוּ",
                 "וּדְחֵיק",
                 "הַוּלְךָ",
+                "שֶׁלֵּימוּתוּ",
+                "מִשֶּׁלְּיָמוּתוּ",
+                "לְשֶׁלְּיָמוּתוּ",
+                "מִטְרָדוֹ",
+                "שֶׁכְּמוֹ",
+                "טָהֳרַת",
+                "שֶׁטַּהֲרַת",
             )
         ):
             return "nikud_tense_or_pos_clash"
@@ -170,6 +177,8 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         return "secondary_work_hijack"
     if "should not be linked" in ctx or "cited_via" in ctx:
         return "false_cited_via_link"
+    if "actual quote is before" in ctx or "quote is before this" in ctx or "before this phrase" in ctx:
+        return "postpositive_misattached_anchor"
     if any(
         k in ctx
         for k in (
@@ -185,10 +194,13 @@ def classify_item_signature(item: dict[str, Any]) -> str:
             "include previous word",
             "span should start",
             "should not include",
+            "shouldn't include",
+            "too short",
+            "span short",
         )
     ):
         return "span_boundary_error"
-    if "hole" in ctx:
+    if "hole" in ctx or "merged" in ctx or "merge" in ctx:
         return "span_hole"
     if tid.startswith("s") and "-g" in tid:
         return "missing_gloss_source"
@@ -256,6 +268,24 @@ def check_item_detected(
             ex = str(c.get("canonical_excerpt_he") or "").strip()
             if re.match(r"^Zohar,\s+.+\s+\d+:(?:[2-9]|\d{2,})$", sref) and not ex.startswith("["):
                 return True, "zohar_anaphoric_excerpt_check"
+        return False, ""
+
+    if sig == "postpositive_misattached_anchor":
+        raw_seg = str(seg.get("source_raw") or "")
+        tid = str(item.get("target_id") or "")
+        for c in seg_cits:
+            if tid and c.get("citation_id") != tid:
+                continue
+            sa = c.get("source_anchor") or {}
+            cs_a = int(sa.get("char_start") or 0)
+            pre_txt = raw_seg[max(0, cs_a - 45) : cs_a]
+            m_cl = re.search(r'([א-ת"״\'׳]+)\s*(?:ז["״]ל|שם)?\s*[,;:]\s*$', pre_txt)
+            if m_cl is not None:
+                a_cs = max(0, cs_a - 45) + m_cl.start(1)
+                a_ce = max(0, cs_a - 45) + m_cl.end(1)
+                is_pp, _ = is_postpositive_authority_span(raw_seg, a_cs, a_ce)
+                if is_pp:
+                    return True, "obligation_ledger.is_postpositive_authority_span"
         return False, ""
 
     if sig == "false_cited_via_link":
@@ -372,7 +402,14 @@ def run_sibling_sweep(
             for sr in doc.get("self_refs") or []:
                 srefs_by_seg.setdefault(int(sr.get("seg_index") or 0), []).append(sr)
 
-            if "missing_authority_or_quote_citation" in counts or "missing_gloss_source" in counts:
+            if any(
+                k in counts
+                for k in (
+                    "missing_authority_or_quote_citation",
+                    "missing_gloss_source",
+                    "missing_explicit_or_anaphoric_citation",
+                )
+            ):
                 ob_res = audit_maamar_obligations(
                     doc,
                     store=store,
@@ -383,8 +420,12 @@ def run_sibling_sweep(
                 for ob in ob_res["tier1_undischarged"] + ob_res["tier2_undischarged"]:
                     if ob["channel"] == "gloss_source_ref" and "missing_gloss_source" in counts:
                         counts["missing_gloss_source"] += 1
+                    elif ob["channel"] == "explicit_verse_cue" and "missing_explicit_or_anaphoric_citation" in counts:
+                        counts["missing_explicit_or_anaphoric_citation"] += 1
                     elif "missing_authority_or_quote_citation" in counts:
                         counts["missing_authority_or_quote_citation"] += 1
+                    elif "missing_explicit_or_anaphoric_citation" in counts:
+                        counts["missing_explicit_or_anaphoric_citation"] += 1
 
             for seg in doc.get("segments") or []:
                 si = int(seg.get("seg_index") or 0)
@@ -400,7 +441,7 @@ def run_sibling_sweep(
                                 counts["stale_quote_overshoot"] += 1
                             if "orphan_quote_pair" in counts:
                                 counts["orphan_quote_pair"] += 1
-                if "span_hole" in counts:
+                if "span_hole" in counts or "span_boundary_error" in counts:
                     subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
                     probe_cits = [dict(c) for c in scits]
                     for pc in probe_cits:
@@ -408,7 +449,10 @@ def run_sibling_sweep(
                         if "extra_anchors" in pc:
                             pc["extra_anchors"] = [dict(ea) for ea in pc["extra_anchors"]]
                     if close_citation_spans(str(seg.get("source_raw") or ""), probe_cits, seg_index=si, seg_subs=subs):
-                        counts["span_hole"] += 1
+                        if "span_hole" in counts:
+                            counts["span_hole"] += 1
+                        if "span_boundary_error" in counts:
+                            counts["span_boundary_error"] += 1
     return counts
 
 
@@ -624,8 +668,16 @@ def ingest_report(
             )
 
     def _apply_recall(locked_store: AdaptiveLearningStore) -> None:
+        from smlib.obligation_ledger import mine_and_record_note88_pattern_feedback
+
         for sig, det, mid, rstem, ex_txt in recall_records:
             locked_store.record_detector_recall(sig, detected=det, source_id=mid, run_id=rstem, example=ex_txt)
+        if shard_cache:
+            mine_and_record_note88_pattern_feedback(
+                list(shard_cache.values()),
+                locked_store,
+                run_id=f"ingest_report:{report_path.stem}",
+            )
 
     AdaptiveLearningStore.locked_update(eff_learning_path, _apply_recall)
 
@@ -808,13 +860,31 @@ def audit_corpus_process(
             si = int(seg.get("seg_index") or 0)
             raw = str(seg.get("source_raw") or "")
             nk = str(seg.get("source_nikud") or "")
+            sc_for_nk = by_seg.get(si, [])
+            tanach_spans = [
+                (int(a.get("char_start") or 0), int(a.get("char_end") or 0))
+                for c_t in sc_for_nk
+                if c_t.get("category") == "tanach"
+                for a in [c_t.get("source_anchor") or {}, *(c_t.get("extra_anchors") or [])]
+            ]
+            raw_spans = [(m_w.start(), m_w.end()) for m_w in re.finditer(r"\S+", raw)]
             nk_toks = [canonicalize_pointed_hebrew_key(t.strip(".,;:?!()[]\"'״׳–—- ")) for t in nk.split()]
-            has_phon_or_mal = any(
-                (t in learned_malformed_bad)
-                or bool(is_phonologically_impossible_nikud(t, nk_toks[ti + 1] if ti + 1 < len(nk_toks) else ""))
-                for ti, t in enumerate(nk_toks)
-                if t
-            )
+            has_phon_or_mal = False
+            for ti, t in enumerate(nk_toks):
+                if not t:
+                    continue
+                if t in learned_malformed_bad:
+                    has_phon_or_mal = True
+                    break
+                defect = is_phonologically_impossible_nikud(t, nk_toks[ti + 1] if ti + 1 < len(nk_toks) else "")
+                if defect:
+                    in_tanach = ti < len(raw_spans) and any(
+                        ts_s <= raw_spans[ti][0] and raw_spans[ti][1] <= ts_e for ts_s, ts_e in tanach_spans
+                    )
+                    if defect == "mah_segol_before_non_guttural" and in_tanach:
+                        continue
+                    has_phon_or_mal = True
+                    break
             if nikud_trap_re.search(canonicalize_pointed_hebrew_key(nk)) or has_phon_or_mal:
                 metrics["syntactic_nikud_traps"] += 1
             sc = by_seg.get(si, [])
