@@ -44,7 +44,7 @@ import citation_expounder_pipeline as cep
 import citation_highlighter as ch
 import parallel_retriever as pr
 import prepare_citation_review_packets as pcrp
-from shard_finalizer import scrub_collective_witness_chunks
+from shard_finalizer import enforce_severe_escalate_downgrades, scrub_collective_witness_chunks
 from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
@@ -281,6 +281,12 @@ def refresh_shard_in_place(
         changed = True
         stats["geresh_ocr_typos_added"] += n_geresh_tp
 
+    for sr_norm in doc.get("self_refs") or []:
+        if isinstance(sr_norm, dict) and sr_norm.get("resolution_method") == "deterministic_idf_selfref":
+            sr_norm["resolution_method"] = "shared_source_plus_e5"
+            changed = True
+            stats["selfref_methods_normalized"] += 1
+
     for cit in doc.get("citations") or []:
         dc = cit.get("diyuk_check")
         if isinstance(dc, dict):
@@ -452,6 +458,11 @@ def _run_refresh(
 
     changed_writes: list[tuple[Path, dict[str, Any]]] = []
     snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str]]] = {}
+    audits_dir_pre = DATA_DIR / "audits"
+    audits_doc_pre = load_audits_doc(audits_dir_pre, manifest={}, root=ROOT) if audits_dir_pre.exists() else None
+    audits_by_id_pre = {
+        str(a.get("audit_id") or ""): a for a in ((audits_doc_pre or {}).get("audits") or []) if isinstance(a, dict)
+    }
     with open_sqlite(sqlite_path, readonly=True) as con:
         cur = con.cursor()
         import temporal_selfref_resolver as tsr
@@ -487,6 +498,11 @@ def _run_refresh(
                 learning_path=learning_path,
                 stats=stats,
             )
+            if enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id_pre):
+                _sync_sr_ed(doc, create_if_missing=False)
+                ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
+                did_change = True
+                stats["status_lattice_downgraded_shards"] += 1
             if did_change or mid_k in sr_changed_mids:
                 post_segs = [
                     (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
@@ -514,13 +530,12 @@ def _run_refresh(
             if sp.stem not in all_shard_docs:
                 d_other = fast_loads(sp.read_text(encoding="utf-8"))
                 all_shard_docs[str(d_other.get("maamar_id") or sp.stem)] = d_other
-        audits_dir = DATA_DIR / "audits"
-        audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else None
+        audits_doc = audits_doc_pre
         gate(
             audits_doc is not None,
             "refresh_corpus_audit_fixes",
             "missing_audits_dir",
-            f"Missing audits directory: {audits_dir}",
+            f"Missing audits directory: {audits_dir_pre}",
         )
         assert_audits_doc = audits_doc if audits_doc is not None else {}
         # Commit shard fixes before Stage 0 reads shard files, then rebuild indexes/manifest AFTER Stage 0

@@ -61,7 +61,10 @@ def enforce_severe_escalate_downgrades(
         if not isinstance(cit, dict):
             continue
         ver = cit.get("verification") or {}
-        if ver.get("status") != "verified_exact" or ver.get("method") == "blind_llm_two_stage":
+        if ver.get("status") != "verified_exact":
+            continue
+        lattice_severe = bool(check_status_lattice(cit, audits_by_id))
+        if ver.get("method") == "blind_llm_two_stage" and not lattice_severe:
             continue
         acc = ver.get("accuracy_scores") or {}
         flags = {str(f) for f in (acc.get("action_flags") or ())}
@@ -69,7 +72,6 @@ def enforce_severe_escalate_downgrades(
             bool(flags & _SEVERE_DOWNGRADE_FLAGS)
             or ("LITURGY_VARIANT_CONFLICT" in flags and float(acc.get("rare_idf_recall") or 0.0) < 0.50)
         )
-        lattice_severe = bool(check_status_lattice(cit, audits_by_id))
         if escalate_severe or lattice_severe:
             ver["status"] = "verified_paraphrase"
             if cit.get("citation_mode") != "implicit_allusion":
@@ -78,6 +80,12 @@ def enforce_severe_escalate_downgrades(
             if isinstance(dk, dict):
                 dk.pop("girsa_variant_note_he", None)
                 dk.pop("girsa_variant_kind", None)
+            if "apparatus_tier" in cit and (
+                cit.get("citation_mode") == "implicit_allusion"
+                or not cit.get("quote_spans")
+                or "LEXICAL_COLLAPSE" in flags
+            ):
+                cit["apparatus_tier"] = "remez"
             changed = True
     return changed
 

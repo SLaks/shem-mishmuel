@@ -2237,7 +2237,7 @@ def harvest_high_confidence_selfrefs(
                     "display_ref_he": disp_he,
                     "sefaria_url": str(c_row[8] or ""),
                     "target_excerpt_he": exc_he,
-                    "resolution_method": "deterministic_idf_selfref",
+                    "resolution_method": "shared_source_plus_e5",
                     "confidence": round(min(0.97, max(0.85, best_hit[0])), 3),
                 }
                 if chosen_ref in direct_loc and direct_loc[chosen_ref][0] in shard_docs:

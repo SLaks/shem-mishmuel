@@ -1433,12 +1433,9 @@ def close_citation_spans(
                 str(other_c.get("category") or ""),
             )
             for other_c in citations
-            if other_c is not cur_cit and int(other_c.get("seg_index") or 0) == cur_seg_idx
+            if int(other_c.get("seg_index") or 0) == cur_seg_idx
             for o_anc in [other_c.get("source_anchor")] + list(other_c.get("extra_anchors") or [])
-            if isinstance(o_anc, dict)
-            and o_anc is not cur_anc
-            and (not cur_cid or str(other_c.get("citation_id") or "") != cur_cid)
-            and int(o_anc.get("char_end") or 0) > 0
+            if isinstance(o_anc, dict) and o_anc is not cur_anc and int(o_anc.get("char_end") or 0) > 0
         )
 
     changed = False
@@ -1751,6 +1748,15 @@ def close_citation_spans(
                     if trim_ce < new_ce and _same_sub(new_cs, trim_ce):
                         new_ce = trim_ce
 
+            while new_cs > 0 and "\u05d0" <= raw[new_cs - 1] <= "\u05ea" and "\u05d0" <= raw[new_cs] <= "\u05ea":
+                if not _same_sub(new_cs - 1, new_ce):
+                    break
+                new_cs -= 1
+            while new_ce < len(raw) and "\u05d0" <= raw[new_ce - 1] <= "\u05ea" and "\u05d0" <= raw[new_ce] <= "\u05ea":
+                if not _same_sub(new_cs, new_ce + 1):
+                    break
+                new_ce += 1
+
             if (new_cs, new_ce) != (cs, ce) and new_ce > new_cs:
                 anc["char_start"] = new_cs
                 anc["char_end"] = new_ce
@@ -1760,6 +1766,118 @@ def close_citation_spans(
                 else:
                     anc.pop("quote_spans", None)
                 changed = True
+
+        # Re-coalesce any extra_anchors on the same citation that became overlapping after span refinement
+        if cit.get("extra_anchors"):
+            post_ancs = sorted(
+                [dict(cit["source_anchor"])] + [dict(ea) for ea in (cit.get("extra_anchors") or [])],
+                key=lambda a: (int(a["char_start"]), int(a["char_end"])),
+            )
+            merged_post: list[dict[str, Any]] = [post_ancs[0]]
+            did_merge_post = False
+            for nxt_p in post_ancs[1:]:
+                prv_p = merged_post[-1]
+                pcs, pce = int(prv_p["char_start"]), int(prv_p["char_end"])
+                ncs, nce = int(nxt_p["char_start"]), int(nxt_p["char_end"])
+                if ncs <= pce and _same_sub(pcs, max(pce, nce)):
+                    prv_p["char_end"] = max(pce, nce)
+                    prv_p["exact_text"] = raw[pcs : max(pce, nce)]
+                    prv_p.pop("excerpt_he", None)
+                    prv_p.pop("quote_spans", None)
+                    did_merge_post = True
+                else:
+                    merged_post.append(nxt_p)
+            if did_merge_post:
+                p_i = max(
+                    range(len(merged_post)),
+                    key=lambda i: int(merged_post[i]["char_end"]) - int(merged_post[i]["char_start"]),
+                )
+                cit["source_anchor"] = {
+                    "char_start": int(merged_post[p_i]["char_start"]),
+                    "char_end": int(merged_post[p_i]["char_end"]),
+                    "exact_text": str(merged_post[p_i]["exact_text"]),
+                }
+                rem_p = [b for j, b in enumerate(merged_post) if j != p_i]
+                if rem_p:
+                    cit["extra_anchors"] = rem_p
+                else:
+                    cit.pop("extra_anchors", None)
+                cit.pop("quote_spans", None)
+                changed = True
+
+    # 5. Non-destructive laminar crossing reconciliation: eliminate any partial crossing overlaps (`a_cs < b_cs < a_ce < b_ce`)
+    # while preserving whole-word boundaries and balanced brackets/parentheses.
+    def _valid_laminar_slice(s_lo: int, s_hi: int) -> bool:
+        if s_lo < 0 or s_hi <= s_lo or s_hi > len(raw) or not _same_sub(s_lo, s_hi):
+            return False
+        if s_lo > 0 and "\u05d0" <= raw[s_lo - 1] <= "\u05ea" and "\u05d0" <= raw[s_lo] <= "\u05ea":
+            return False
+        if s_hi < len(raw) and "\u05d0" <= raw[s_hi - 1] <= "\u05ea" and "\u05d0" <= raw[s_hi] <= "\u05ea":
+            return False
+        sub_s = raw[s_lo:s_hi]
+        if len(sub_s.split()) < 2:
+            return False
+        return sub_s.count("(") == sub_s.count(")") and sub_s.count("[") == sub_s.count("]")
+
+    seg_indices = [seg_index] if seg_index is not None else sorted({int(c.get("seg_index") or 0) for c in citations})
+    for s_idx in seg_indices:
+        for _pass in range(6):
+            anc_entries: list[tuple[int, int, int, Any, Any]] = []
+            for c_item in citations:
+                if int(c_item.get("seg_index") or 0) != s_idx:
+                    continue
+                for a_i, a_obj in enumerate([c_item.get("source_anchor")] + list(c_item.get("extra_anchors") or [])):
+                    if isinstance(a_obj, dict):
+                        acs_i = int(a_obj.get("char_start") or 0)
+                        ace_i = int(a_obj.get("char_end") or 0)
+                        if 0 <= acs_i < ace_i <= len(raw):
+                            anc_entries.append((acs_i, ace_i, a_i, a_obj, c_item))
+            anc_entries.sort(key=lambda t: (t[0], -t[1]))
+            fixed_crossing = False
+            for i_a in range(len(anc_entries)):
+                a_cs, a_ce, a_idx_i, a_obj, a_cit = anc_entries[i_a]
+                for j_b in range(i_a + 1, len(anc_entries)):
+                    b_cs, b_ce, b_idx_i, b_obj, b_cit = anc_entries[j_b]
+                    if b_cs >= a_ce:
+                        break
+                    if a_cs < b_cs < a_ce < b_ce:
+                        ov_len = a_ce - b_cs
+                        len_a = a_ce - a_cs
+                        len_b = b_ce - b_cs
+                        cand_a_ce = b_cs
+                        while cand_a_ce > a_cs and raw[cand_a_ce - 1] in " \t\n,.;:?!":
+                            cand_a_ce -= 1
+                        cand_b_ce = a_ce
+                        while cand_b_ce > b_cs and raw[cand_b_ce - 1] in " \t\n,.;:?!":
+                            cand_b_ce -= 1
+                        cand_a_cs = b_cs
+                        while cand_a_cs < a_ce and raw[cand_a_cs] in " \t\n,.;:?!":
+                            cand_a_cs += 1
+                        if ov_len < min(len_a, len_b) * 0.5 and _valid_laminar_slice(a_cs, cand_a_ce):
+                            a_obj["char_end"] = cand_a_ce
+                            a_obj["exact_text"] = raw[a_cs:cand_a_ce]
+                            (a_cit if a_idx_i == 0 else a_obj).pop("quote_spans", None)
+                        elif len_a >= len_b and _valid_laminar_slice(b_cs, cand_b_ce):
+                            b_obj["char_end"] = cand_b_ce
+                            b_obj["exact_text"] = raw[b_cs:cand_b_ce]
+                            (b_cit if b_idx_i == 0 else b_obj).pop("quote_spans", None)
+                        elif len_b > len_a and _valid_laminar_slice(cand_a_cs, a_ce):
+                            a_obj["char_start"] = cand_a_cs
+                            a_obj["exact_text"] = raw[cand_a_cs:a_ce]
+                            (a_cit if a_idx_i == 0 else a_obj).pop("quote_spans", None)
+                        elif _valid_laminar_slice(a_cs, b_ce):
+                            a_obj["char_end"] = b_ce
+                            a_obj["exact_text"] = raw[a_cs:b_ce]
+                            (a_cit if a_idx_i == 0 else a_obj).pop("quote_spans", None)
+                        else:
+                            continue
+                        changed = True
+                        fixed_crossing = True
+                        break
+                if fixed_crossing:
+                    break
+            if not fixed_crossing:
+                break
 
     return changed
 
