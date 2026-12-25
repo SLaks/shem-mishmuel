@@ -7,8 +7,6 @@ constrained anchor span alignment, and embedding-profile-calibrated dense score 
 
 from __future__ import annotations
 
-from bisect import bisect_right
-
 import functools
 from pathlib import Path
 import re
@@ -973,6 +971,8 @@ def recover_leading_witness_particles(
 
 
 _INCOMPLETE_PARAPHRASE_TAILS: frozenset[str] = frozenset({"אל", "על", "של", "את", "ואת", "עד", "לא", "ולא", "אלא"})
+_DIALOGUE_SPEAKER_BRIDGE_TOKENS: frozenset[str] = frozenset({"ר'", "ר׳", "רבי", "רב", "אמר", "ואמר"})
+_SPEAKER_TITLE_TOKENS: frozenset[str] = frozenset({"ר'", "ר׳", "רבי", "רב"})
 
 
 def _load_right_edge_sets(
@@ -1028,7 +1028,7 @@ def _right_edge_token_variants(tok: str) -> list[list[str]]:
 def _right_edge_word_forms(w: str, *, allow_all_single_proclitics: bool = False) -> set[str]:
     f0 = _fold_mem_nun_stem(w)
     forms = {f0}
-    if len(w) >= 4 and w.endswith(("א", "ה")):
+    if len(w) >= 4 and w.endswith(("א", "ה", "ו")):
         forms.add(_fold_mem_nun_stem(w[:-1]))
     if f0 in ("יהוה", "אדני"):
         forms.update({"יהוה", "אדני"})
@@ -1071,7 +1071,7 @@ def recover_trailing_witness_tokens(
     witness_he: str,
     *,
     max_ce: int | None = None,
-    max_steps: int = 8,
+    max_steps: int = 12,
     citation_mode: str = "direct_quote",
     child_spans: tuple[tuple[int, int], ...] = (),
     learning_path: Path | None = None,
@@ -1112,7 +1112,7 @@ def recover_trailing_witness_tokens(
     if not has_unclosed_quote and raw[ce : ce + 1] in '"״”“':
         return ce
 
-    tail_slice = raw[ce : min(limit_ce, ce + 104)]
+    tail_slice = raw[ce : min(limit_ce, ce + 136)]
     if not tail_slice or not tail_slice[0].isspace():
         return ce
 
@@ -1142,7 +1142,7 @@ def recover_trailing_witness_tokens(
             or cl in post_cues
             or cl.lstrip("ו") in post_cues
             or cl in suppressed_right
-            or _is_intro_or_wrapper(cl)
+            or (cl not in _DIALOGUE_SPEAKER_BRIDGE_TOKENS and _is_intro_or_wrapper(cl))
         ):
             break
         cand_vars = _right_edge_token_variants(cl)
@@ -1176,7 +1176,10 @@ def recover_trailing_witness_tokens(
         ):
             break
 
-    while ext_steps and ext_steps[-1][0] in dangling_tails:
+    for k_sp in range(len(ext_steps) - 1, -1, -1):
+        if ext_steps[k_sp][0] in _SPEAKER_TITLE_TOKENS and (len(ext_steps) - k_sp) < 4:
+            ext_steps = ext_steps[:k_sp]
+    while ext_steps and (ext_steps[-1][0] in dangling_tails or ext_steps[-1][0] in _DIALOGUE_SPEAKER_BRIDGE_TOKENS):
         ext_steps.pop()
     while ext_steps:
         cand_ce = ext_steps[-1][1]
@@ -1418,19 +1421,25 @@ def close_citation_spans(
         for t in load_effective_pattern_set_from_disk("verse_quote_gloss_stop_cues_he", learning_path=learning_path)
     }
     pmi_closers = get_cached_learning_store(learning_path).get_boundary_pmi_closers()
-    seg_anchor_spans = sorted(
-        (
-            int(o_anc.get("char_start") or 0),
-            int(o_anc.get("char_end") or 0),
-            str(other_c.get("citation_id") or ""),
-            str(other_c.get("category") or ""),
+
+    def _live_other_spans(
+        cur_cit: Mapping[str, Any], cur_anc: Mapping[str, Any], cur_cid: str, cur_seg_idx: int
+    ) -> list[tuple[int, int, str, str]]:
+        return sorted(
+            (
+                int(o_anc.get("char_start") or 0),
+                int(o_anc.get("char_end") or 0),
+                str(other_c.get("citation_id") or ""),
+                str(other_c.get("category") or ""),
+            )
+            for other_c in citations
+            if other_c is not cur_cit and int(other_c.get("seg_index") or 0) == cur_seg_idx
+            for o_anc in [other_c.get("source_anchor")] + list(other_c.get("extra_anchors") or [])
+            if isinstance(o_anc, dict)
+            and o_anc is not cur_anc
+            and (not cur_cid or str(other_c.get("citation_id") or "") != cur_cid)
+            and int(o_anc.get("char_end") or 0) > 0
         )
-        for other_c in citations
-        if seg_index is None or int(other_c.get("seg_index") or 0) == seg_index
-        for o_anc in [other_c.get("source_anchor")] + list(other_c.get("extra_anchors") or [])
-        if isinstance(o_anc, dict) and int(o_anc.get("char_end") or 0) > 0
-    )
-    seg_anchor_ends = sorted(sp_e for _sp_s, sp_e, _sp_id, _sp_cat in seg_anchor_spans)
 
     changed = False
     for cit in citations:
@@ -1633,16 +1642,28 @@ def close_citation_spans(
                 cit_mode in ("direct_quote", "exact_quote", "paraphrase", "verified_paraphrase")
                 or (cit_mode == "implicit_allusion" and ver_st in ("verified_exact", "exact_quote"))
             ):
+                cur_cid = str(cit.get("citation_id") or "")
+                cur_cat = str(cit.get("category") or "")
+                cur_seg_idx = int(cit.get("seg_index") or 0)
+                live_spans = _live_other_spans(cit, anc, cur_cid, cur_seg_idx)
                 min_left_bound = 0
+                max_right_bound = len(raw)
                 if seg_subs:
                     for sb in seg_subs:
                         sb_s, sb_e = int(sb["raw_start"]), int(sb["raw_end"])
                         if sb_s <= new_cs and new_ce <= sb_e:
                             min_left_bound = max(min_left_bound, sb_s)
+                            max_right_bound = min(max_right_bound, sb_e)
                             break
-                pos_e = bisect_right(seg_anchor_ends, new_cs)
-                if pos_e > 0:
-                    min_left_bound = max(min_left_bound, seg_anchor_ends[pos_e - 1])
+                for o_cs, o_ce, _o_cid, _o_cat in live_spans:
+                    if o_ce <= new_cs:
+                        min_left_bound = max(min_left_bound, o_ce)
+                    elif o_cs <= cs and ce <= o_ce and (o_cs, o_ce) != (cs, ce):
+                        min_left_bound = max(min_left_bound, o_cs)
+                        max_right_bound = min(max_right_bound, o_ce)
+                    elif o_cs < new_cs < o_ce < new_ce:
+                        min_left_bound = max(min_left_bound, o_ce)
+
                 rec_cs = recover_leading_witness_particles(
                     raw,
                     new_cs,
@@ -1657,52 +1678,51 @@ def close_citation_spans(
                     # Contrapositive negation guard (`כל זמן שהי' יעקב אבינו קיים לא נסתם עיניהם ולבם של ישראל`):
                     # when `לא`/`אין` immediately precedes `new_cs` without appearing in the witness, include the
                     # contrapositive clause and downgrade `verified_exact` -> `verified_paraphrase`.
-                    pre_neg_slice = raw[max(min_left_bound, new_cs - 56) : new_cs]
+                    pre_neg_lo = max(min_left_bound, new_cs - 56)
+                    pre_neg_slice = raw[pre_neg_lo:new_cs]
                     m_contra = re.search(
-                        r"(?:(?P<temporal>כל\s+זמן\s+ש[^\s,.;:?!()]+(?:\s+[^\s,.;:?!()]+){1,3}\s+))?(?P<neg>לא|אין)\s+$",
+                        r"(?<![\u05d0-\u05ea])(?:(?P<temporal>[ובהשדכלמ]?כל\s+זמן\s+ש[^\s,.;:?!()]+(?:\s+[^\s,.;:?!()]+){1,3}\s+))?(?P<neg>לא|אין)\s+$",
                         strip_diacritics(pre_neg_slice),
                     )
-                    if m_contra is not None:
-                        # Map stripped offset back to raw offset
-                        neg_len = len(m_contra.group(0))
-                        # Since `source_raw` is unpointed, `strip_diacritics(pre_neg_slice)` has 1:1 length when unpointed
-                        if len(strip_diacritics(pre_neg_slice)) == len(pre_neg_slice):
-                            cand_contra_cs = new_cs - neg_len
-                            if m_contra.group("temporal"):
-                                temp_stems = {
-                                    _fold_mem_nun_stem(w)
-                                    for w in norm_search_text(m_contra.group("temporal"), expand_abbr=False).split()
-                                    if len(w) >= 3 and w not in STOPWORDS_HE and w not in ("זמן", "קיים", "שהי", "היה")
-                                }
-                                if not (temp_stems & anc_stems):
-                                    cand_contra_cs = new_cs - len(m_contra.group("neg")) - 1
-                            while cand_contra_cs < new_cs and raw[cand_contra_cs].isspace():
-                                cand_contra_cs += 1
-                            if cand_contra_cs >= min_left_bound and _same_sub(cand_contra_cs, new_ce):
-                                new_cs = cand_contra_cs
-                                if cit.get("citation_mode") in ("direct_quote", "exact_quote", "implicit_allusion"):
-                                    cit["citation_mode"] = "paraphrase"
-                                    cit_mode = "paraphrase"
-                                if isinstance(cit.get("verification"), dict) and cit["verification"].get("status") in (
-                                    "verified_exact",
-                                    "exact_quote",
-                                ):
-                                    cit["verification"]["status"] = "verified_paraphrase"
+                    if m_contra is not None and len(strip_diacritics(pre_neg_slice)) == len(pre_neg_slice):
+                        cand_contra_cs = new_cs - len(m_contra.group(0))
+                        if m_contra.group("temporal"):
+                            temp_stems = {
+                                _fold_mem_nun_stem(w)
+                                for w in norm_search_text(m_contra.group("temporal"), expand_abbr=False).split()
+                                if len(w) >= 3 and w not in STOPWORDS_HE and w not in ("זמן", "קיים", "שהי", "היה")
+                            }
+                            if not (temp_stems & anc_stems):
+                                cand_contra_cs = new_cs - len(m_contra.group("neg")) - 1
+                        while cand_contra_cs < new_cs and raw[cand_contra_cs].isspace():
+                            cand_contra_cs += 1
+                        while cand_contra_cs > min_left_bound and "\u05d0" <= raw[cand_contra_cs - 1] <= "\u05ea":
+                            cand_contra_cs -= 1
+                        is_whole_word_left = cand_contra_cs == 0 or not (
+                            "\u05d0" <= raw[cand_contra_cs - 1] <= "\u05ea"
+                        )
+                        if (
+                            is_whole_word_left
+                            and cand_contra_cs >= min_left_bound
+                            and _same_sub(cand_contra_cs, new_ce)
+                        ):
+                            new_cs = cand_contra_cs
+                            if cit.get("citation_mode") in ("direct_quote", "exact_quote", "implicit_allusion"):
+                                cit["citation_mode"] = "paraphrase"
+                                cit_mode = "paraphrase"
+                            if isinstance(cit.get("verification"), dict) and cit["verification"].get("status") in (
+                                "verified_exact",
+                                "exact_quote",
+                            ):
+                                cit["verification"]["status"] = "verified_paraphrase"
 
                 # 4. Symmetric right-edge witness token continuation & swallowed dangling-tail trim
-                max_right_bound = len(raw)
-                if seg_subs:
-                    for sb in seg_subs:
-                        sb_s, sb_e = int(sb["raw_start"]), int(sb["raw_end"])
-                        if sb_s <= new_cs and new_ce <= sb_e:
-                            max_right_bound = min(max_right_bound, sb_e)
-                            break
-                cur_cid = str(cit.get("citation_id") or "")
-                cur_cat = str(cit.get("category") or "")
                 child_ivs: list[tuple[int, int]] = []
-                for o_cs, o_ce, o_cid, o_cat in seg_anchor_spans:
-                    if o_cs >= new_ce and o_cid != cur_cid:
-                        if o_cat == "tanach" and cur_cat != "tanach":
+                for o_cs, o_ce, _o_cid, o_cat in live_spans:
+                    if new_cs < o_cs < new_ce < o_ce:
+                        max_right_bound = min(max_right_bound, o_cs)
+                    elif o_cs >= new_ce:
+                        if o_cat == "tanach" and cur_cat != "tanach" and o_ce <= max_right_bound:
                             child_ivs.append((o_cs, o_ce))
                             continue
                         max_right_bound = min(max_right_bound, o_cs)

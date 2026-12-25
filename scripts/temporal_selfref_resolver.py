@@ -2186,6 +2186,8 @@ def harvest_high_confidence_selfrefs(
                     continue
                 q_weights = {st: math.log(1.0 + n_docs / max(1, df.get(st, 1))) for st in q_stems}
                 q_tot_w = sum(q_weights.values()) or 1.0
+                top_q_tot_w = sum(sorted(q_weights.values(), reverse=True)[:8]) or 1.0
+                denom_w = top_q_tot_w if cue.kind == "named_section" else max(top_q_tot_w, q_tot_w * 0.72)
 
                 best_hit: tuple[float, int, str] | None = None
                 second_sc = 0.0
@@ -2206,7 +2208,7 @@ def harvest_high_confidence_selfrefs(
                     min_shared = 2 if cue.kind == "named_section" else 3
                     if len(shared) < min_shared:
                         continue
-                    idf_cov = sum(q_weights[s] for s in shared) / q_tot_w
+                    idf_cov = min(1.0, sum(q_weights[s] for s in shared) / denom_w)
                     struct_b = 0.24 if cue.kind == "named_section" else (0.12 if t_sec == sec_id else 0.04)
                     chron_b = 0.12 if is_prior else 0.0
                     sc = idf_cov + struct_b + chron_b

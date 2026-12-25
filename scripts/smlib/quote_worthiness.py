@@ -842,12 +842,13 @@ def evaluate_citation_worthiness(
         ):
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
-    # 4. Prune single-word non-Tanach fragments (`direct_quote`/`paraphrase` < 2 words when digitized or unattributed)
+    # 4. Prune single-word non-Tanach fragments (`direct_quote`/`paraphrase` < 2 words when digitized or unattributed),
+    # while preserving grounded `explicit_locus` authority cues (`ובזוה"ק`, `כברש"י`, `כבמדרש`) and `implicit_allusion`.
     words = exact.split()
     if (
         len(words) < 2
         and cat != "tanach"
-        and orig_mode != "implicit_allusion"
+        and orig_mode not in ("implicit_allusion", "explicit_locus")
         and ((cit.get("source_text_available", True) and not reg.is_external_ref(sref)) or not explicit_cue)
     ):
         return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "single_word_fragment")

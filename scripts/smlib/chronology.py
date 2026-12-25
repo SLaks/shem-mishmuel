@@ -66,6 +66,10 @@ DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 # reflects the latest work in the group rather than individual classical Rishonim.
 _UMBRELLA_WORK_IDS = frozenset({"parshanut_aggadah_works", "lomdus_halacha_works", "mussar_machshavah"})
 
+# Medieval midrashic anthologies (11th-13th century) that compile earlier Chazal sources:
+# classified as TIER_RISHONIM (4) so primary Chazal witnesses (Midrash Rabbah, Talmud) supersede unattributed anthology hits.
+_MEDIEVAL_MIDRASH_ANTHOLOGY_PREFIXES: tuple[str, ...] = ("Yalkut Shimoni",)
+
 # Exact ref prefixes whose Sefaria SQLite `category` mislabels post-1500 works under
 # `rishonim`, `mishnah_tosefta`, or `midrash_aggadah`, plus major Rishonim on Mishnah/Talmud
 # when SQLite groups them under `mishnah_tosefta`.
@@ -112,6 +116,9 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
 
     if sref.startswith("Shem MiShmuel") or low_sql == "shem_mishmuel":
         return TIER_MODERN_OR_SELF, 1926
+
+    if any(is_boundary_prefix_match(sref, pref) for pref in _MEDIEVAL_MIDRASH_ANTHOLOGY_PREFIXES):
+        return TIER_RISHONIM, 1260
 
     # 1. Exact boundary-checked ref-prefix table (overrides mislabeled SQLite buckets and preserves exact death years)
     for pref, tier, yr in _PREFIX_TIER_OVERRIDES:

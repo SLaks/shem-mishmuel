@@ -1081,7 +1081,7 @@ def _compile_long_seg_transition_re(cues: tuple[str, ...]) -> re.Pattern[str]:
     if not branches:
         return re.compile(r"(?!x)x")
     alt = "|".join(branches)
-    return re.compile(rf"(?:,\s+|:\s+|\.\s+|\]\s+)(?=\[?(?:{alt}))")
+    return re.compile(rf"(?:,\s+|:\s+|\.\s+|\]\s+)(?=\[?(?:{alt}))|\s+(?=\[(?:{alt}))")
 
 
 def _get_long_seg_transition_re(*, learning_path: Path | None = None) -> re.Pattern[str]:

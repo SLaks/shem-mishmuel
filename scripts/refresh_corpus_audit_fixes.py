@@ -313,9 +313,9 @@ def refresh_shard_in_place(
                 stats["girsa_notes_cleaned"] += 1
 
     # Fix 4a: span closure (ellipsis bridging, topic-NP trim, bracket balance, left-edge polarity/quantifier recovery)
-    if ccb.close_shard_citation_spans(doc):
-        from smlib.editorial_sync import sync_shard_editorial
+    from smlib.editorial_sync import sync_shard_editorial, verify_segment_editorial_parity
 
+    if ccb.close_shard_citation_spans(doc):
         sync_shard_editorial(doc)
         changed = True
         stats["citation_spans_closed_shards"] += 1
@@ -346,8 +346,6 @@ def refresh_shard_in_place(
 
     # Fix 6 + Fix 2: rescore all citations with avail=False <= 0.45, cue-masking & dispersion guard
     if doc.get("citations"):
-        from smlib.editorial_sync import sync_shard_editorial
-
         old_modes = [str(c.get("citation_mode") or "") for c in doc["citations"]]
         old_scores = [((c.get("verification") or {}).get("accuracy_scores") or {}).copy() for c in doc["citations"]]
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
@@ -359,6 +357,28 @@ def refresh_shard_in_place(
         if new_scores != old_scores:
             changed = True
             stats["citations_rescored_shards"] += 1
+
+    # Ensure zero stale/orphaned curly quotes or sub-segment split parity issues remain after refresh
+    cits_by_seg_ed: dict[int, list[dict[str, Any]]] = {}
+    for c_ed in doc.get("citations") or []:
+        cits_by_seg_ed.setdefault(int(c_ed.get("seg_index") or 0), []).append(c_ed)
+    srefs_by_seg_ed: dict[int, list[dict[str, Any]]] = {}
+    for sr_ed in doc.get("self_refs") or []:
+        srefs_by_seg_ed.setdefault(int(sr_ed.get("seg_index") or 0), []).append(sr_ed)
+    has_ed_issue = any(
+        bool(
+            verify_segment_editorial_parity(
+                seg_ed,
+                cits_by_seg_ed.get(int(seg_ed.get("seg_index") or 0), []),
+                srefs_by_seg_ed.get(int(seg_ed.get("seg_index") or 0), []),
+            )
+        )
+        for seg_ed in (doc.get("segments") or [])
+        if isinstance(seg_ed, dict)
+    )
+    if has_ed_issue and sync_shard_editorial(doc, create_if_missing=False):
+        changed = True
+        stats["editorial_parity_repaired_shards"] += 1
 
     return changed
 

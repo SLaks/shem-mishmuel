@@ -1427,6 +1427,7 @@ _AUTHORITY_CUE_META_CONS: frozenset[str] = frozenset(
         "מהרל",
         "כתב",
         "ענין",
+        "ענינ",
         "הוא",
         "אמרו",
         "פירשי",
@@ -1440,6 +1441,14 @@ _AUTHORITY_CUE_META_CONS: frozenset[str] = frozenset(
         "היינו",
     }
 )
+
+
+def _extend_left_causal_conjunction(seg_raw: str, cs: int) -> int:
+    if cs >= 6 and seg_raw[cs - 6 : cs] == "שכיון ":
+        return cs - 6
+    if cs >= 5 and seg_raw[cs - 5 : cs] == "כיון " and (cs == 5 or not ("\u05d0" <= seg_raw[cs - 6] <= "\u05ea")):
+        return cs - 5
+    return cs
 
 
 def repair_wrong_witness_citations(
@@ -1581,14 +1590,12 @@ def repair_wrong_witness_citations(
         is_yalkut_anthology = cur_ref_pre.startswith("Yalkut Shimoni") and not any(
             yk in pre_cue_win_0 for yk in ("ילקוט", 'ילק"ש', 'יל"ש')
         )
+        cur_lex_fid = float(((ver.get("accuracy_scores") or {}).get("dimensions") or {}).get("lexical_fidelity", 1.0))
+        is_low_fit_midrash_rabbah = cur_ref_pre.startswith(
+            tuple(f"{v} " for v in _TORAH_BOOK_TO_MIDRASH_RABBAH.values())
+        ) and (czm.asymmetric_word_overlap(exact_text, cur_full) < 0.45 or cur_lex_fid < 0.42)
         # Direct unattributed Yalkut Shimoni or low-overlap Midrash Rabbah upgrade when a primary Midrash Rabbah witness matches the extended quote
-        if (
-            is_yalkut_anthology
-            or (
-                cur_ref_pre.startswith(tuple(f"{v} " for v in _TORAH_BOOK_TO_MIDRASH_RABBAH.values()))
-                and czm.asymmetric_word_overlap(exact_text, cur_full) < 0.35
-            )
-        ) and seg_raw_pre:
+        if (is_yalkut_anthology or is_low_fit_midrash_rabbah) and seg_raw_pre:
             ext_tail_ce = ce_pre_0
             if is_yalkut_anthology:
                 m_comma_y = re.search(r"[,.;:?!]", seg_raw_pre[ce_pre_0 : min(len(seg_raw_pre), ce_pre_0 + 36)])
@@ -1620,30 +1627,34 @@ def repair_wrong_witness_citations(
                     mr_direct_rows = sqlite_cur.execute(
                         f"SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
                         f"FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                        f"WHERE segments_fts MATCH ? AND {mr_like_clause} AND s.word_count <= 2000 LIMIT 20",
+                        f"WHERE segments_fts MATCH ? AND {mr_like_clause} AND s.word_count <= 2000 ORDER BY bm25(segments_fts) LIMIT 25",
                         (" OR ".join(f'"{w}"' for w in y_fts_terms[:8]),),
                     ).fetchall()
                 except sqlite3.Error:
                     mr_direct_rows = []
-                best_mrd: tuple[int, str, str, str, str, str] | None = None
+                in_maamar_mr_refs = {str(oc.get("sefaria_ref") or "") for oc in all_doc_cits if oc is not cit}
+                in_maamar_mr_chaps = {
+                    r.split(":")[0]
+                    for r in in_maamar_mr_refs
+                    if any(r.startswith(f"{mb} ") for mb in _TORAH_BOOK_TO_MIDRASH_RABBAH.values())
+                }
+                best_mrd: tuple[tuple[int, int, int], str, str, str, str, str] | None = None
                 for mr_r, mr_u, mr_c, mr_t, mr_hr in mr_direct_rows:
                     if not mr_t or str(mr_r) == cur_ref_pre:
                         continue
                     mr_sh = len(y_ext_stems & _stem_set_for_text(str(mr_t)))
-                    req_min_sh = max(3, cur_y_hits + 1) if is_yalkut_anthology else max(4, cur_y_hits + 2)
-                    if mr_sh >= req_min_sh and (best_mrd is None or mr_sh > best_mrd[0]):
-                        best_mrd = (mr_sh, str(mr_r), str(mr_u), str(mr_c), str(mr_t), str(mr_hr))
+                    req_min_sh = max(3, cur_y_hits) if is_yalkut_anthology else max(4, cur_y_hits + 2)
+                    mr_rank = (
+                        mr_sh,
+                        1 if str(mr_r) in in_maamar_mr_refs else 0,
+                        1 if str(mr_r).split(":")[0] in in_maamar_mr_chaps else 0,
+                    )
+                    if mr_sh >= req_min_sh and (best_mrd is None or mr_rank > best_mrd[0]):
+                        best_mrd = (mr_rank, str(mr_r), str(mr_u), str(mr_c), str(mr_t), str(mr_hr))
                 if best_mrd is not None:
-                    new_y_cs = cs_pre_0
-                    if (
-                        not is_yalkut_anthology
-                        and cs_pre_0 >= 6
-                        and (
-                            seg_raw_pre[cs_pre_0 - 5 : cs_pre_0] == "כיון "
-                            or seg_raw_pre[cs_pre_0 - 6 : cs_pre_0] == "שכיון "
-                        )
-                    ):
-                        new_y_cs = cs_pre_0 - 5
+                    new_y_cs = (
+                        cs_pre_0 if is_yalkut_anthology else _extend_left_causal_conjunction(seg_raw_pre, cs_pre_0)
+                    )
                     new_y_ce = ext_tail_ce if is_yalkut_anthology else ce_pre_0
                     new_y_ex = seg_raw_pre[new_y_cs:new_y_ce]
                     cit["source_anchor"] = {"char_start": new_y_cs, "char_end": new_y_ce, "exact_text": new_y_ex}
@@ -1666,7 +1677,7 @@ def repair_wrong_witness_citations(
                     continue
 
         # Check if this Yalkut citation sits inside a Rashi on Torah citation that explicitly cites Bereshit/Midrash Rabbah (`בב"ר`)
-        if is_yalkut_anthology and seg_raw_pre:
+        if (is_yalkut_anthology or is_low_fit_midrash_rabbah) and seg_raw_pre:
             si_pre_0 = int(cit.get("seg_index") or 0)
             for p_cit in all_doc_cits:
                 if p_cit is cit or int(p_cit.get("seg_index") or 0) != si_pre_0:
@@ -1686,15 +1697,19 @@ def repair_wrong_witness_citations(
                         for mr_cue in ('ב"ר', 'שמ"ר', 'ויק"ר', 'במד"ר', 'דב"ר', 'מ"ר', "רבה", "מדרש אגדה")
                     ):
                         v_he_m = hrr.resolve_hebrew_ref(m_rashi_torah.group(1), "")
+                        dh_words = [w for w in czm.norm_cons(p_full_plain.split(".")[0]).split() if len(w) >= 3][:3]
+                        br_probes = list(dict.fromkeys([*q_words[:4], *dh_words]))
                         br_rows = sqlite_cur.execute(
                             "SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
                             "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                            "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE ? AND s.word_count <= 2000 LIMIT 12",
-                            (" OR ".join(f'"{w}"' for w in q_words[:4]), f"{mr_book_en} %"),
+                            "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE ? AND s.word_count <= 2000 ORDER BY bm25(segments_fts) LIMIT 20",
+                            (" OR ".join(f'"{w}"' for w in br_probes[:7]), f"{mr_book_en} %"),
                         ).fetchall()
                         best_br: tuple[int, str, str, str, str, str] | None = None
                         p_stems_r = _stem_set_for_text(str(p_sa.get("exact_text") or exact_text))
                         for br_r, br_u, br_c, br_t, br_hr in br_rows:
+                            if str(br_r) == cur_ref_pre:
+                                continue
                             br_sh = len(p_stems_r & _stem_set_for_text(str(br_t or "")))
                             bonus_v = (
                                 3
@@ -1706,7 +1721,7 @@ def repair_wrong_witness_citations(
                             if br_sh >= 3 and (best_br is None or (br_sh + bonus_v) > best_br[0]):
                                 best_br = (br_sh + bonus_v, str(br_r), str(br_u), str(br_c), str(br_t), str(br_hr))
                         if best_br is not None:
-                            new_inner_cs, new_inner_ce = cs_pre_0, p_ce
+                            new_inner_cs, new_inner_ce = _extend_left_causal_conjunction(seg_raw_pre, cs_pre_0), p_ce
                             new_inner_ex = seg_raw_pre[new_inner_cs:new_inner_ce]
                             cit["source_anchor"] = {
                                 "char_start": new_inner_cs,
@@ -1779,7 +1794,7 @@ def repair_wrong_witness_citations(
                         tp_rows = sqlite_cur.execute(
                             "SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
                             "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                            "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE ? AND s.word_count <= 2500 LIMIT 30",
+                            "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE ? AND s.word_count <= 2500 ORDER BY bm25(segments_fts) LIMIT 30",
                             (probe_tp, work_pref_t),
                         ).fetchall()
                     except sqlite3.Error:
@@ -6122,8 +6137,8 @@ def harvest_uncovered_cue_obligations(
                                 z_rows = sqlite_cur.execute(
                                     "SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
                                     "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                                    "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE 'Zohar, %' AND s.word_count <= 2500 LIMIT 20",
-                                    (" OR ".join(f'"{t}"' for t in z_probes[:5]),),
+                                    "WHERE segments_fts MATCH ? AND s.sefaria_ref LIKE 'Zohar, %' AND s.word_count <= 2500 ORDER BY bm25(segments_fts) LIMIT 25",
+                                    (" OR ".join(f'"{t}"' for t in z_probes[:8]),),
                                 ).fetchall()
                             except sqlite3.Error:
                                 z_rows = []

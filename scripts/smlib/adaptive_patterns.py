@@ -182,20 +182,29 @@ def get_seed_pattern_tuple(pattern_id: str, *, seed_path: Path | None = None) ->
     return tuple(out)
 
 
-_EFFECTIVE_SET_CACHE: dict[tuple[int, str, int, int, str, str], frozenset[str]] = {}
-_EFFECTIVE_TUPLE_CACHE: dict[tuple[int, str, int, int, str, str], tuple[str, ...]] = {}
+_EFFECTIVE_SET_CACHE: dict[tuple[str, int, str, int, int, str, str], frozenset[str]] = {}
+_EFFECTIVE_TUPLE_CACHE: dict[tuple[str, int, str, int, int, str, str], tuple[str, ...]] = {}
 
 
 def _pattern_store_cache_key(
     pattern_id: str,
     store: AdaptiveLearningStore,
+    target_path: Path,
     seed_path: Path | None,
-) -> tuple[int, str, int, int, str, str]:
+) -> tuple[str, int, str, int, int, str, str]:
     bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {})
     add_len = len(bucket.get(ADDITIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
     sup_len = len(bucket.get(SUPPRESSIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
     sp_key = "" if seed_path is None else str(seed_path)
-    return (id(store), str(store.doc.get("updated_at") or ""), add_len, sup_len, sp_key, pattern_id)
+    return (
+        str(target_path.resolve()),
+        id(store),
+        str(store.doc.get("updated_at") or ""),
+        add_len,
+        sup_len,
+        sp_key,
+        pattern_id,
+    )
 
 
 def load_effective_pattern_set_from_disk(
@@ -209,7 +218,7 @@ def load_effective_pattern_set_from_disk(
     if not target.is_file():
         return get_seed_pattern_set(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    ck = _pattern_store_cache_key(pattern_id, store, seed_path)
+    ck = _pattern_store_cache_key(pattern_id, store, target, seed_path)
     hit = _EFFECTIVE_SET_CACHE.get(ck)
     if hit is not None:
         return hit
@@ -231,7 +240,7 @@ def load_effective_pattern_tuple_from_disk(
     if not target.is_file():
         return get_seed_pattern_tuple(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    ck = _pattern_store_cache_key(pattern_id, store, seed_path)
+    ck = _pattern_store_cache_key(pattern_id, store, target, seed_path)
     hit = _EFFECTIVE_TUPLE_CACHE.get(ck)
     if hit is not None:
         return hit

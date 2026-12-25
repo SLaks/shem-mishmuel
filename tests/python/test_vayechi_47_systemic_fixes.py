@@ -452,6 +452,66 @@ class TestVayechi47SystemicFixes(unittest.TestCase):
             )
             con.close()
 
+    def test_dialogue_speaker_continuation_laminar_clamping_and_bracket_split(self) -> None:
+        from smlib.chronology import TIER_RISHONIM, classify_witness_chronology
+        from smlib.editorial_sync import sync_shard_editorial
+
+        # Item 32: Zohar dialogue continuation across embedded speaker bridge (`ר' יהודה אמר דכדין נחתא...`)
+        raw_z = (
+            'ובזוה"ק (רט"ז:) רבי יעקב אמר בשעתא דמית יעקב אסתימו עיניהם דישראל '
+            "ר' יהודה אמר דכדין נחתא לגלותא ואשתעבידו בהון, ויש לדקדק"
+        )
+        wit_z = "רִבִּי יַעֲקֹב אָמַר בְּשַׁעְתָּא דְּמִית יַעֲקֹב אִסְתִּימוּ עֵינֵיהוֹן דְּיִשְׂרָאֵל. רִבִּי יְהוּדָה אָמַר דִּכְדֵין נָחֲתוּ לְגָלוּתָא וְאִשְׁתַּעְבִּידוּ בְּהוֹן."
+        cs_z = raw_z.index("רבי יעקב")
+        ce_z = raw_z.index(" ר' יהודה")
+        ext_z = recover_trailing_witness_tokens(raw_z, cs_z, ce_z, wit_z, max_ce=len(raw_z))
+        self.assertEqual(
+            raw_z[cs_z:ext_z],
+            "רבי יעקב אמר בשעתא דמית יעקב אסתימו עיניהם דישראל ר' יהודה אמר דכדין נחתא לגלותא ואשתעבידו בהון",
+        )
+
+        # Whole-word contrapositive guard (`שכל זמן` must never slice mid-word at `כל זמן`) + laminar parent/child clamp
+        raw_c = "אמרו שכל זמן שהי' יעקב אבינו קיים לא נסתם עיניהם ולבם של ישראל, ומשנפטר"
+        cits_c = [
+            {
+                "citation_id": "cit-contra",
+                "seg_index": 4,
+                "category": "parshanut",
+                "citation_mode": "direct_quote",
+                "sefaria_ref": "Rashi on Genesis 47:28:1",
+                "canonical_excerpt_he": "לפי שכיון שנפטר יעקב אבינו נסתמו עיניהם ולבם של ישראל מצרת השעבוד",
+                "source_anchor": {
+                    "char_start": raw_c.index("נסתם"),
+                    "char_end": raw_c.index(", ומשנפטר"),
+                    "exact_text": "נסתם עיניהם ולבם של ישראל",
+                },
+                "verification": {"status": "verified_exact"},
+            }
+        ]
+        close_citation_spans(raw_c, cits_c)
+        self.assertEqual(
+            cits_c[0]["source_anchor"]["exact_text"],
+            "שכל זמן שהי' יעקב אבינו קיים לא נסתם עיניהם ולבם של ישראל",
+        )
+
+        # Item 5: Yalkut Shimoni classified as TIER_RISHONIM anthology so primary Midrash Rabbah supersedes it
+        self.assertEqual(
+            classify_witness_chronology("Yalkut Shimoni on Torah 157:1", "midrash_aggadah")[0],
+            TIER_RISHONIM,
+        )
+
+        # Item 18: space before depth-0 `[ולפי האמור ...]` splits 2,600-char segment into 3 balanced sub-segments
+        s1 = "א " * 640 + "סיום א, ולפי דרכנו יובן "
+        s2 = "ב " * 310 + "ואינו נאבד מאומה "
+        s3 = "[ולפי האמור יש לומר " + "ג " * 340 + "] ומעתה יובן סיום."
+        doc_sp = {
+            "maamar_id": "t-sp",
+            "segments": [{"seg_index": 3, "source_raw": s1 + s2 + s3, "editorial": {}}],
+            "citations": [],
+        }
+        sync_shard_editorial(doc_sp, create_if_missing=True)
+        self.assertEqual(len(doc_sp["segments"][0]["editorial"].get("sub_segments") or []), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
