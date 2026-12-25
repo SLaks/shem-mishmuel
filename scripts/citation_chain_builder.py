@@ -1426,18 +1426,18 @@ _AUTHORITY_CUE_META_CONS: frozenset[str] = frozenset(
     {
         "מהרל",
         "כתב",
-        "דענינ",
-        "ענינ",
+        "ענין",
         "הוא",
         "אמרו",
         "פירשי",
-        "ופירשי",
-        "ובארי",
-        "ובזוהק",
+        "ארי",
+        "זל",
+        "זוהק",
         "כמש",
         "גבי",
-        "משומ",
-        "דקאי",
+        "משום",
+        "קאי",
+        "היינו",
     }
 )
 
@@ -1537,10 +1537,15 @@ def repair_wrong_witness_citations(
         cur_stems = _stem_set_for_text(cur_full)
 
         missing_rare: list[tuple[str, str]] = []
-        for qw in q_words:
+        q_words_unfolded = [
+            w
+            for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_text)).split()
+            if len(w) >= 3 and czm.norm_cons(w) not in czm.STOPWORDS_HE
+        ]
+        for idx_qw, qw in enumerate(q_words):
             if _word_matches_stems(qw, cur_stems):
                 continue
-            probe = qw
+            probe = q_words_unfolded[idx_qw] if idx_qw < len(q_words_unfolded) else qw
             try:
                 cnt_rows = sqlite_cur.execute(
                     "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60",
@@ -1576,6 +1581,90 @@ def repair_wrong_witness_citations(
         is_yalkut_anthology = cur_ref_pre.startswith("Yalkut Shimoni") and not any(
             yk in pre_cue_win_0 for yk in ("ילקוט", 'ילק"ש', 'יל"ש')
         )
+        # Direct unattributed Yalkut Shimoni or low-overlap Midrash Rabbah upgrade when a primary Midrash Rabbah witness matches the extended quote
+        if (
+            is_yalkut_anthology
+            or (
+                cur_ref_pre.startswith(tuple(f"{v} " for v in _TORAH_BOOK_TO_MIDRASH_RABBAH.values()))
+                and czm.asymmetric_word_overlap(exact_text, cur_full) < 0.35
+            )
+        ) and seg_raw_pre:
+            ext_tail_ce = ce_pre_0
+            if is_yalkut_anthology:
+                m_comma_y = re.search(r"[,.;:?!]", seg_raw_pre[ce_pre_0 : min(len(seg_raw_pre), ce_pre_0 + 36)])
+                if m_comma_y is not None:
+                    ext_tail_ce = ce_pre_0 + m_comma_y.start()
+            ext_slice_y = seg_raw_pre[cs_pre_0:ext_tail_ce]
+            y_probe_toks = [
+                w
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(ext_slice_y)).split()
+                if len(w) >= 3 and czm.norm_cons(w) not in czm.STOPWORDS_HE
+            ]
+            y_ext_stems = _stem_set_for_text(ext_slice_y)
+            cur_y_hits = len(y_ext_stems & cur_stems)
+            if len(y_probe_toks) >= 3:
+                mr_like_clause = (
+                    f"s.sefaria_ref LIKE '{cur_ref_pre.split()[0]} {cur_ref_pre.split()[1]} %'"
+                    if not is_yalkut_anthology
+                    else "("
+                    + " OR ".join(f"s.sefaria_ref LIKE '{mb} %'" for mb in _TORAH_BOOK_TO_MIDRASH_RABBAH.values())
+                    + ")"
+                )
+                y_fts_terms: list[str] = []
+                for yt in y_probe_toks[:6]:
+                    y_fts_terms.append(yt)
+                    st_yt = strip_proclitics(yt, max_strip=1, min_stem_len=3)
+                    if st_yt != yt and st_yt not in y_fts_terms:
+                        y_fts_terms.append(st_yt)
+                try:
+                    mr_direct_rows = sqlite_cur.execute(
+                        f"SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
+                        f"FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+                        f"WHERE segments_fts MATCH ? AND {mr_like_clause} AND s.word_count <= 2000 LIMIT 20",
+                        (" OR ".join(f'"{w}"' for w in y_fts_terms[:8]),),
+                    ).fetchall()
+                except sqlite3.Error:
+                    mr_direct_rows = []
+                best_mrd: tuple[int, str, str, str, str, str] | None = None
+                for mr_r, mr_u, mr_c, mr_t, mr_hr in mr_direct_rows:
+                    if not mr_t or str(mr_r) == cur_ref_pre:
+                        continue
+                    mr_sh = len(y_ext_stems & _stem_set_for_text(str(mr_t)))
+                    req_min_sh = max(3, cur_y_hits + 1) if is_yalkut_anthology else max(4, cur_y_hits + 2)
+                    if mr_sh >= req_min_sh and (best_mrd is None or mr_sh > best_mrd[0]):
+                        best_mrd = (mr_sh, str(mr_r), str(mr_u), str(mr_c), str(mr_t), str(mr_hr))
+                if best_mrd is not None:
+                    new_y_cs = cs_pre_0
+                    if (
+                        not is_yalkut_anthology
+                        and cs_pre_0 >= 6
+                        and (
+                            seg_raw_pre[cs_pre_0 - 5 : cs_pre_0] == "כיון "
+                            or seg_raw_pre[cs_pre_0 - 6 : cs_pre_0] == "שכיון "
+                        )
+                    ):
+                        new_y_cs = cs_pre_0 - 5
+                    new_y_ce = ext_tail_ce if is_yalkut_anthology else ce_pre_0
+                    new_y_ex = seg_raw_pre[new_y_cs:new_y_ce]
+                    cit["source_anchor"] = {"char_start": new_y_cs, "char_end": new_y_ce, "exact_text": new_y_ex}
+                    cit["citation_mode"] = "paraphrase"
+                    _apply_sefaria_witness_update(
+                        cit,
+                        new_ref=best_mrd[1],
+                        new_url=best_mrd[2],
+                        new_cat="midrash_aggadah",
+                        new_text=best_mrd[4],
+                        new_href=best_mrd[5],
+                        exact_text=new_y_ex,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                    ver["status"] = "verified_paraphrase"
+                    if mid_doc and cur_sref_0 and best_mrd[1] != cur_sref_0:
+                        pending_upgrades.append((cur_sref_0, best_mrd[1], new_y_ex, mid_doc))
+                    changed = True
+                    continue
+
         # Check if this Yalkut citation sits inside a Rashi on Torah citation that explicitly cites Bereshit/Midrash Rabbah (`בב"ר`)
         if is_yalkut_anthology and seg_raw_pre:
             si_pre_0 = int(cit.get("seg_index") or 0)
@@ -1666,20 +1755,26 @@ def repair_wrong_witness_citations(
                 ]
                 changed = True
             sent_pre = re.split(r"[.!?:;]", seg_raw_pre[max(0, cs_pre_0 - 95) : cs_pre_0])[-1]
-            all_topic_words = [
+            all_topic_words_unfolded = [
                 w
                 for w in czm.norm_cons(czm.expand_aramaic_abbrs(sent_pre)).split()
-                if len(w) >= 3
+                if len(w) >= 2
                 and w not in czm.STOPWORDS_HE
-                and w not in _AUTHORITY_CUE_META_CONS
+                and not matches_with_proclitics(w, _AUTHORITY_CUE_META_CONS)
                 and w not in non_cit_meta_cons
             ]
-            topic_words = list(dict.fromkeys(all_topic_words[-8:]))
+            topic_unfolded = list(dict.fromkeys(all_topic_words_unfolded[-8:]))
+            topic_words = list(dict.fromkeys(czm.norm_cons(w) for w in topic_unfolded))
+            q_unfolded = [
+                w
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_text)).split()
+                if len(w) >= 3 and czm.norm_cons(w) not in czm.STOPWORDS_HE
+            ]
             if len(topic_words) >= 2:
                 work_pref_t = "Rashi on %" if cur_ref_pre.startswith("Rashi on ") else "Sha'ar HaKavanot, %"
                 cur_topic_hits = sum(1 for tw in topic_words if _word_matches_stems(tw, cur_stems))
                 if cur_topic_hits < len(topic_words):
-                    probe_tp = " OR ".join(f'"{w}"' for w in dict.fromkeys([*topic_words[-6:], *q_words[:4]]))
+                    probe_tp = " OR ".join(f'"{w}"' for w in dict.fromkeys([*topic_unfolded[-6:], *q_unfolded[:4]]))
                     try:
                         tp_rows = sqlite_cur.execute(
                             "SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
@@ -4747,6 +4842,17 @@ def repair_postpositive_misattached_citations(
                 ent_a, _ = auth_hit
                 target_cat = str(ent_a.get("category") or cat_cur)
                 prefixes = [str(p) for p in (ent_a.get("sefaria_book_prefixes") or []) if p]
+                if str(ent_a.get("authority_id") or "") == "midrash":
+                    for extra_mr in (
+                        "Bereshit Rabbah%",
+                        "Shemot Rabbah%",
+                        "Vayikra Rabbah%",
+                        "Bamidbar Rabbah%",
+                        "Devarim Rabbah%",
+                        "Midrash Tanchuma%",
+                    ):
+                        if extra_mr not in prefixes:
+                            prefixes.append(extra_mr)
             elif 'רמב"ן' in norm_quotes(auth_txt):
                 target_cat = "rishonim"
                 prefixes = ["Ramban on %"]
@@ -4865,7 +4971,11 @@ def repair_postpositive_misattached_citations(
                 continue
             from smlib.hebrew_norm import extract_conceptual_stems
 
-            debracketed_exact = re.sub(r"\[[^\[\]]{1,60}\]", " ", new_exact)
+            from smlib.hebrew_norm import expand_piotrkow_contractions
+
+            debracketed_exact = expand_piotrkow_contractions(re.sub(r"\[[^\[\]]{1,60}\]", " ", new_exact))
+            debracketed_exact = re.sub(r"\b([ובמהלכד]?לפנ)י['׳](?=\s|$)", r"\1יה", debracketed_exact)
+            debracketed_exact = re.sub(r"\b([ובמהלכד]?לאחר)י['׳](?=\s|$)", r"\1יה", debracketed_exact)
             q_concept_set = extract_conceptual_stems(debracketed_exact)
             q_stems: list[str] = []
             for w in norm_search_text(czm.expand_aramaic_abbrs(debracketed_exact), expand_abbr=True).split():
@@ -4902,7 +5012,14 @@ def repair_postpositive_misattached_citations(
             ]
             fts_probe_words: list[str] = []
             for rw in raw_clause_words:
-                for cand_w in (rw, _strip_single_proclitic(rw)):
+                rw_collapsed = rw.replace("יי", "י").replace("וו", "ו")
+                for cand_w in (
+                    rw,
+                    rw_collapsed,
+                    _strip_single_proclitic(rw),
+                    _strip_single_proclitic(rw_collapsed),
+                    f"מ{rw}",
+                ):
                     if len(cand_w) >= 3 and cand_w not in STOPWORDS_HE and cand_w not in fts_probe_words:
                         fts_probe_words.append(cand_w)
             # Put predicate words ahead of ubiquitous patriarch/nation proper nouns in FTS query
@@ -5255,7 +5372,29 @@ def _match_scoped_verbatim_quote(
     if scope_clauses:
         where_parts.append("(" + " OR ".join(scope_clauses) + ")")
 
-    fts_q = " AND ".join(f'"{t}"' for t in probe_terms[:2])
+    def _fts_term_group(term: str) -> str:
+        variants: list[str] = []
+        base_cands = [
+            term,
+            *(
+                term[k_p:]
+                for k_p in (1, 2)
+                if len(term) >= 3 + k_p
+                and (is_valid_proclitic_prefix(term[:k_p]) or term[:k_p] in ("ד", "וד", "כד", "בד"))
+            ),
+        ]
+        for bc in base_cands:
+            for v_cand in (
+                bc,
+                re.sub(r"(?<=.)[וי](?=.)", "", bc),
+                bc.replace("ו", "") if "ו" in bc[1:-1] else bc,
+                bc.replace("י", "") if "י" in bc[1:-1] else bc,
+            ):
+                if len(v_cand) >= 2 and v_cand not in variants:
+                    variants.append(v_cand)
+        return f'"{variants[0]}"' if len(variants) == 1 else "(" + " OR ".join(f'"{v}"' for v in variants) + ")"
+
+    fts_q = " AND ".join(_fts_term_group(t) for t in probe_terms[:2])
     url_sel = "COALESCE(s.sefaria_url, '')" if "sefaria_url" in cols else "''"
     cat_sel = "COALESCE(s.category, '')" if "category" in cols else "''"
     href_sel = "COALESCE(s.he_ref, '')" if "he_ref" in cols else "''"
@@ -5481,7 +5620,23 @@ def harvest_uncovered_cue_obligations(
                     # Conceptual-paraphrase fallback on explicit rabbinic quote cues (`וכאמרם ז"ל כל שאין רמ"ח איבריו מרגישין` -> `Niddah 43a:4`)
                     clause_cand = raw[qwin.tokens[0][0] : qwin.tokens[-1][1]]
                     q_c_stems = {s for s in extract_conceptual_stems(clause_cand) if not s.startswith("num:")}
-                    fts_p = [w for w in sorted(q_c_stems, key=len, reverse=True) if len(w) >= 3][:6]
+                    surf_p: list[str] = []
+                    for sw_r in czm.norm_cons(clause_cand).split():
+                        sw_clean = sw_r.strip("\"״'׳.,;:?!()[]")
+                        if len(sw_clean) >= 3 and czm.norm_cons(sw_clean) not in STOPWORDS_HE:
+                            surf_p.append(sw_clean)
+                            if sw_clean.endswith(("ין", "ים")) and len(sw_clean) >= 5:
+                                surf_p.append(sw_clean[:-2])
+                    for eq_pair in load_effective_pattern_set_from_disk(
+                        "conceptual_equivalence_pairs_he", learning_path=eff_lp
+                    ):
+                        if "=>" in eq_pair:
+                            lhs_eq, rhs_eq = (p.strip() for p in eq_pair.split("=>", 1))
+                            if lhs_eq and rhs_eq and (lhs_eq in clause_cand or czm.norm_cons(lhs_eq) in q_c_stems):
+                                surf_p.extend([rhs_eq, f"{rhs_eq}ו"])
+                    fts_p = list(
+                        dict.fromkeys([*surf_p, *(w for w in sorted(q_c_stems, key=len, reverse=True) if len(w) >= 3)])
+                    )[:10]
                     if len(q_c_stems) >= 3 and fts_p:
                         try:
                             r_p_rows = sqlite_cur.execute(
@@ -5681,7 +5836,7 @@ def harvest_uncovered_cue_obligations(
                             chap_num_bk = int(m_ch_mx.group(1))
                 v_rows_bk = sqlite_cur.execute(
                     "SELECT sefaria_ref, COALESCE(sefaria_url, ''), he_text, COALESCE(he_ref, '') "
-                    "FROM segments WHERE sefaria_ref LIKE ? AND category='tanach' ORDER BY rowid ASC LIMIT 14",
+                    "FROM segments WHERE sefaria_ref LIKE ? AND category='tanach'",
                     (f"{en_bk} {chap_num_bk}:%",),
                 ).fetchall()
                 if v_rows_bk:
@@ -5758,17 +5913,24 @@ def harvest_uncovered_cue_obligations(
                     for c in cits + new_cits
                 ):
                     continue
-                subj_c = czm.norm_cons(m_eq.group("subj"))
-                pred_toks_c = [czm.norm_cons(w) for w in m_eq.group("pred").split()]
+                subj_raw_u = czm.norm_cons(m_eq.group("subj")).strip()
+                pred_toks_u = [czm.norm_cons(w).strip() for w in m_eq.group("pred").split()]
+                subj_c = czm.norm_cons(subj_raw_u)
+                pred_toks_c = [czm.norm_cons(w) for w in pred_toks_u]
                 if (
                     len(subj_c) < 3
                     or subj_c in czm.STOPWORDS_HE
-                    or subj_c in _AUTHORITY_CUE_META_CONS
+                    or matches_with_proclitics(subj_c, _AUTHORITY_CUE_META_CONS)
                     or any(len(pw) < 3 or pw in czm.STOPWORDS_HE for pw in pred_toks_c)
                 ):
                     continue
                 pred_phrase_c = " ".join(pred_toks_c)
-                fts_eq_q = " AND ".join(f'"{w}"' for w in dict.fromkeys([subj_c, *pred_toks_c]))
+                subj_fts_grp = (
+                    f'("{subj_raw_u}" OR "ה{subj_raw_u}")'
+                    if not subj_raw_u.startswith("ה")
+                    else f'("{subj_raw_u}" OR "{subj_raw_u[1:]}")'
+                )
+                fts_eq_q = " AND ".join([subj_fts_grp, *(f'"{w}"' for w in dict.fromkeys(pred_toks_u))])
                 try:
                     eq_rows = sqlite_cur.execute(
                         "SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), COALESCE(s.category, ''), s.he_text, COALESCE(s.he_ref, '') "
@@ -5996,7 +6158,7 @@ def harvest_uncovered_cue_obligations(
                                         cat="zohar_kabbalah",
                                         htxt=best_z[4],
                                         href=best_z[5],
-                                        mode="paraphrase",
+                                        mode="explicit_locus",
                                         status="verified_paraphrase",
                                         conf=0.91,
                                         comp_score=0.89,

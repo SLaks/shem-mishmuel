@@ -1236,13 +1236,18 @@ def sync_segment_editorial(
     }
 
     subs: list[Any] = [dict(sb) for sb in (ed or {}).get("sub_segments", [])]
+    needs_long_split = not subs or (
+        len(raw) >= 2400 and len(subs) == 2 and max(int(s["raw_end"]) - int(s["raw_start"]) for s in subs) >= 1300
+    )
     if (
-        not subs
+        needs_long_split
         and create_if_missing
         and len(raw) > _LONG_SEG_SPLIT_THRESHOLD_CHARS
         and seg.get("discourse_role") != "year_header"
     ):
-        subs = [dict(s) for s in propose_long_segment_sub_segments(raw, seg_cits, seg_self_refs or ())]
+        proposed: list[Any] = [dict(s) for s in propose_long_segment_sub_segments(raw, seg_cits, seg_self_refs or ())]
+        if len(proposed) > len(subs):
+            subs = proposed
     if subs:
         solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs, seg=seg)
         # Strip trailing whitespace on final sub_segment as well

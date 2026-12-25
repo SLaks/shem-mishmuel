@@ -156,6 +156,8 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
             # Non-Mishnah/Tosefta row stored inside SQLite's `mishnah_tosefta` bucket: treat conservatively as Tier 5.
             return TIER_EARLY_ACHARONIM, 1700
         return TIER_CHAZAL, 400
+    if " on pesach haggadah" in sref.lower() or sref.startswith("Midrash BeChiddush"):
+        return TIER_EARLY_ACHARONIM, 1740
     if cand_cat == "midrash_aggadah":
         return TIER_CHAZAL, 500
     if cand_cat == "zohar_kabbalah":

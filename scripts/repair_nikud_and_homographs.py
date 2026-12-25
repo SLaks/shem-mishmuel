@@ -1241,6 +1241,17 @@ def propagate_canonical_vocalization_in_maamar(
         choices = rec["choices"]
         tags = rec["layer_tags"]
         cores = [strip_diacritics(w).strip(na.PUNCT_TRIM) for w in raw_words]
+        dual_counts: dict[tuple[str, str], int] = defaultdict(int)
+        for core_d, ch_d in zip(cores, choices, strict=True):
+            if not na.has_vowel(ch_d):
+                continue
+            _, chc_d, _ = strip_outer_punct(ch_d)
+            st_d = _extract_proclitic_stripped_pointed_stem(core_d, chc_d)
+            if st_d is not None and "ַיִם" in st_d[1]:
+                dual_counts[st_d] += 1
+        for (stc_d, stp_d), cnt_d in dual_counts.items():
+            if cnt_d >= 3:
+                proclitic_stem_map[stc_d].add(stp_d)
         for idx, (core, ch, tg) in enumerate(zip(cores, choices, tags, strict=True)):
             if tg not in canonical_tags or not na.has_vowel(ch):
                 continue
