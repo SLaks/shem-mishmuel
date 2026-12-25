@@ -182,6 +182,22 @@ def get_seed_pattern_tuple(pattern_id: str, *, seed_path: Path | None = None) ->
     return tuple(out)
 
 
+_EFFECTIVE_SET_CACHE: dict[tuple[int, str, int, int, str, str], frozenset[str]] = {}
+_EFFECTIVE_TUPLE_CACHE: dict[tuple[int, str, int, int, str, str], tuple[str, ...]] = {}
+
+
+def _pattern_store_cache_key(
+    pattern_id: str,
+    store: AdaptiveLearningStore,
+    seed_path: Path | None,
+) -> tuple[int, str, int, int, str, str]:
+    bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {})
+    add_len = len(bucket.get(ADDITIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
+    sup_len = len(bucket.get(SUPPRESSIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
+    sp_key = "" if seed_path is None else str(seed_path)
+    return (id(store), str(store.doc.get("updated_at") or ""), add_len, sup_len, sp_key, pattern_id)
+
+
 def load_effective_pattern_set_from_disk(
     pattern_id: str,
     *,
@@ -193,7 +209,15 @@ def load_effective_pattern_set_from_disk(
     if not target.is_file():
         return get_seed_pattern_set(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    return get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path)
+    ck = _pattern_store_cache_key(pattern_id, store, seed_path)
+    hit = _EFFECTIVE_SET_CACHE.get(ck)
+    if hit is not None:
+        return hit
+    res = get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path)
+    if len(_EFFECTIVE_SET_CACHE) > 512:
+        _EFFECTIVE_SET_CACHE.clear()
+    _EFFECTIVE_SET_CACHE[ck] = res
+    return res
 
 
 def load_effective_pattern_tuple_from_disk(
@@ -207,7 +231,15 @@ def load_effective_pattern_tuple_from_disk(
     if not target.is_file():
         return get_seed_pattern_tuple(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    return get_effective_pattern_tuple(pattern_id, store, seed_path=seed_path)
+    ck = _pattern_store_cache_key(pattern_id, store, seed_path)
+    hit = _EFFECTIVE_TUPLE_CACHE.get(ck)
+    if hit is not None:
+        return hit
+    res = get_effective_pattern_tuple(pattern_id, store, seed_path=seed_path)
+    if len(_EFFECTIVE_TUPLE_CACHE) > 512:
+        _EFFECTIVE_TUPLE_CACHE.clear()
+    _EFFECTIVE_TUPLE_CACHE[ck] = res
+    return res
 
 
 _QUOTE_CLASS = r'["״' "\u05f4]"

@@ -429,10 +429,11 @@ def match_authority_with_folding(
         work_only,
         fold_construct_he(work_only),
     )
-    candidates = [*raw_cands, *(fold_title_plene(c) for c in raw_cands)]
-    for cand in candidates:
-        if not cand:
+    seen_cands: set[str] = set()
+    for cand in (*raw_cands, *(fold_title_plene(c) for c in raw_cands)):
+        if not cand or cand in seen_cands:
             continue
+        seen_cands.add(cand)
         hit = strip_proclitic_prefix(cand, alias_lookup, allow_leading_he_drop=True)
         if hit is not None:
             ent = alias_lookup.get(hit[1])

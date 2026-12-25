@@ -569,6 +569,27 @@ def _match_single_word_proclitic(
     return None
 
 
+_TAIL_INDEX_CACHE: dict[int, tuple[object, int, dict[str, frozenset[str]]]] = {}
+
+
+def _get_multiword_tail_index(known_stems: Collection[str]) -> dict[str, frozenset[str]]:
+    obj_id = id(known_stems)
+    n_len = len(known_stems)
+    hit = _TAIL_INDEX_CACHE.get(obj_id)
+    if hit is not None and hit[0] is known_stems and hit[1] == n_len:
+        return hit[2]
+    buckets: dict[str, set[str]] = {}
+    for s in known_stems:
+        sp = s.find(" ")
+        if sp > 0:
+            buckets.setdefault(s[sp:], set()).add(s[:sp])
+    idx = {k: frozenset(v) for k, v in buckets.items()}
+    if len(_TAIL_INDEX_CACHE) > 64:
+        _TAIL_INDEX_CACHE.clear()
+    _TAIL_INDEX_CACHE[obj_id] = (known_stems, n_len, idx)
+    return idx
+
+
 def strip_proclitic_prefix(
     token: str,
     known_stems: Collection[str],
@@ -584,14 +605,14 @@ def strip_proclitic_prefix(
     norm = _norm_token_for_prefix(token)
     if not norm:
         return None
-    stem_set = known_stems if isinstance(known_stems, (set, frozenset)) else set(known_stems)
-    if norm in stem_set:
+    stem_lookup = known_stems if isinstance(known_stems, (set, frozenset, Mapping)) else set(known_stems)
+    if norm in stem_lookup:
         return "", norm
     parts = norm.split()
     if len(parts) == 1:
-        return _match_single_word_proclitic(norm, stem_set, allow_leading_he_drop=allow_leading_he_drop)
+        return _match_single_word_proclitic(norm, stem_lookup, allow_leading_he_drop=allow_leading_he_drop)
     tail = " " + " ".join(parts[1:])
-    matching_first_words = {s[: -len(tail)] for s in stem_set if s.endswith(tail) and len(s) > len(tail)}
+    matching_first_words = _get_multiword_tail_index(stem_lookup).get(tail, frozenset())
     if not matching_first_words:
         return None
     res = _match_single_word_proclitic(parts[0], matching_first_words, allow_leading_he_drop=allow_leading_he_drop)
