@@ -623,7 +623,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sotah_14a.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_14a.14",
       "quote_spans": [
@@ -729,7 +729,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yevamot_53b.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yevamot_53b.12",
       "quote_spans": [
@@ -738,8 +738,8 @@
           165
         ]
       ],
-      "angle_id": "ang-5bd36162",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "angle_id": "ang-3241ef7f",
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
       "apparatus_tier": "remez"
     },
     {
@@ -790,7 +790,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yevamot_71b.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yevamot_71b.14",
       "quote_spans": [
@@ -850,7 +850,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
       "quote_spans": [
@@ -877,6 +877,87 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vayeshev-5675-02-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 761,
+        "char_end": 784,
+        "exact_text": "עם לבן גרתי ואחר עד עתה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ב:ה׳",
+      "sefaria_ref": "Genesis 32:5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_32.5",
+      "canonical_excerpt_he": "וַיְצַ֤ו אֹתָם֙ לֵאמֹ֔ר כֹּ֣ה תֹאמְר֔וּן לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙ עַבְדְּךָ֣ יַעֲקֹ֔ב עִם־לָבָ֣ן גַּ֔רְתִּי וָאֵחַ֖ר עַד־עָֽתָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מילולי מדויק של המקרא עם תיבת המשך נוספת"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9034,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_32.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_32.5",
+      "extra_anchors": [
+        {
+          "char_start": 1518,
+          "char_end": 1529,
+          "exact_text": "ואחר עד עתה",
+          "quote_spans": [
+            [
+              117,
+              137
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
+          "sefaria_ref": "Bereshit Rabbah 75:5",
+          "display_he": "בראשית רבה ע״ה:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b4594a80",
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          95,
+          137
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
       "seg_index": 2,
       "source_anchor": {
@@ -896,7 +977,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא"
+        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -947,7 +1029,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
       "quote_spans": [
@@ -959,39 +1041,43 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s02-07",
+      "citation_id": "cit-vayeshev-5675-02-s02-15",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 761,
-        "char_end": 787,
-        "exact_text": "עם לבן גרתי ואחר עד עתה עד"
+        "char_start": 899,
+        "char_end": 915,
+        "exact_text": "חמור, ושור וחמור"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ב:ה׳",
-      "sefaria_ref": "Genesis 32:5",
-      "sefaria_url": "https://www.sefaria.org/Genesis_32.5",
-      "canonical_excerpt_he": "וַיְצַ֤ו אֹתָם֙ לֵאמֹ֔ר כֹּ֣ה תֹאמְר֔וּן לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙ עַבְדְּךָ֣ יַעֲקֹ֔ב עִם־לָבָ֣ן גַּ֔רְתִּי וָאֵחַ֖ר עַד־עָֽתָּה׃",
+      "display_ref_he": "בראשית ל״ב:ו׳",
+      "sefaria_ref": "Genesis 32:6",
+      "sefaria_url": "https://www.sefaria.org/Genesis_32.6",
+      "canonical_excerpt_he": "וַֽיְהִי־לִי֙ שׁ֣וֹר וַחֲמ֔וֹר צֹ֖אן וְעֶ֣בֶד וְשִׁפְחָ֑ה וָֽאֶשְׁלְחָה֙ לְהַגִּ֣יד לַֽאדֹנִ֔י לִמְצֹא־חֵ֖ן בְּעֵינֶֽיךָ׃",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מילולי מדויק של המקרא עם תיבת המשך נוספת"
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "\"לי\" — שלי הם בקדושה",
+        "diyuk_span": [
+          9,
+          13
+        ]
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-02-s02-07",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6088,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.32,
+            "relevance": 0.9,
+            "topic_alignment": 0.2667,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -999,45 +1085,39 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_32.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_32.6",
+      "angle_id": "ang-0c9bdff2",
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "apparatus_tier": "makor",
       "extra_anchors": [
         {
-          "char_start": 1518,
-          "char_end": 1529,
-          "exact_text": "ואחר עד עתה",
+          "char_start": 1786,
+          "char_end": 1803,
+          "exact_text": "ויהי לי שור וחמור",
           "quote_spans": [
             [
-              117,
-              137
+              0,
+              30
             ]
           ]
         }
       ],
       "cited_via": [
         {
-          "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
-          "sefaria_ref": "Bereshit Rabbah 75:5",
-          "display_he": "בראשית רבה ע״ה:ה׳",
+          "citation_id": "cit-cue-vayeshev-5675-05-s02-302",
+          "sefaria_ref": "Megalleh Amukkot on Torah, Vayetzei 1",
+          "display_he": "מגלה עמוקות על התורה, ויצא א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          95,
-          137
-        ]
-      ],
-      "angle_id": "ang-b4594a80",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-302",
@@ -1086,16 +1166,25 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah,_Vayetzei_1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah%2C_Vayetzei_1",
+      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah,_Vayetzei_1",
       "quote_spans": [
         [
           569,
           580
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5675-02-s02-15",
+          "sefaria_ref": "Genesis 32:6",
+          "display_he": "בראשית ל״ב:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-10",
@@ -1141,10 +1230,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_1.3",
       "quote_spans": [
         [
           0,
@@ -1172,7 +1261,8 @@
       "canonical_excerpt_he": "...בַּהֲדַר גְּאוֹן עֻזֶּךָ עַל כָּל יוֹשְׁבֵי תֵבֵל אַרְצֶךָ, וְיֵדַע כָּל פָּעוּל כִּי אַתָּה פְעַלְתּוֹ וְיָבִין כָּל יְצִיר כִּי אַתָּה יְצַרְתּוֹ וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י יִשְׂרָאֵ\"ל מֶלֶ\"ךְ וּמַלְכוּת\"וֹ בַּכֹּ\"ל מָשָׁלָ\"ה (בגי' כ\"ו פעמים חנ\"ה אותיות חנוכ\"ה, ובגי' מתתיה\"ו ב\"ן יוחנ\"ן כה\"ן גדו\"ל חשמנא\"י ובני\"ו) . אָמֵן נֶצַח סֶלָה וָעֶד: לפני ההדלקה מברכים להדליק נר ושעשה נסים ובערב הראשון מוסיפים ברכת שהחיינו: בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1204,7 +1294,7 @@
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
       "quote_spans": [
@@ -1260,10 +1350,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.14",
       "quote_spans": [
         [
           0,
@@ -1274,71 +1364,8 @@
           149
         ]
       ],
-      "angle_id": "ang-821d16a6",
+      "angle_id": "ang-0eb13df3",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-02-s02-15",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1786,
-        "char_end": 1803,
-        "exact_text": "ויהי לי שור וחמור"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ב:ו׳",
-      "sefaria_ref": "Genesis 32:6",
-      "sefaria_url": "https://www.sefaria.org/Genesis_32.6",
-      "canonical_excerpt_he": "וַֽיְהִי־לִי֙ שׁ֣וֹר וַחֲמ֔וֹר צֹ֖אן וְעֶ֣בֶד וְשִׁפְחָ֑ה וָֽאֶשְׁלְחָה֙ לְהַגִּ֣יד לַֽאדֹנִ֔י לִמְצֹא־חֵ֖ן בְּעֵינֶֽיךָ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "\"לי\" — שלי הם בקדושה",
-        "diyuk_span": [
-          9,
-          13
-        ]
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-02-s02-15",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8664,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.75,
-            "relevance": 1.0,
-            "topic_alignment": 0.825,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          0,
-          30
-        ]
-      ],
-      "angle_id": "ang-0c9bdff2",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
       "apparatus_tier": "makor"
     }
   ],

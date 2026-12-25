@@ -665,10 +665,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
       "extra_anchors": [
         {
           "char_start": 924,
@@ -701,6 +701,74 @@
       ],
       "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 75,
+        "char_end": 109,
+        "exact_text": "מי יעלה בהר ה' ומי יקום במקום קדשו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים כ״ד:ג׳",
+      "sefaria_ref": "Psalms 24:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_24.3",
+      "canonical_excerpt_he": "מִֽי־יַעֲלֶ֥ה בְהַר־יְהֹוָ֑ה וּמִי־יָ֝ק֗וּם בִּמְק֥וֹם קׇדְשֽׁוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "כפל יעלה ומי יקום",
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק פרט לכינוי השם וסימני פיסוק",
+        "diyuk_span": [
+          5,
+          43
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8222,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.68,
+            "relevance": 1.0,
+            "topic_alignment": 0.7704,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_24.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_24.3",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-02",
+          "sefaria_ref": "External:עבודת ישראל",
+          "display_he": "עבודת ישראל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02"
+        }
+      ],
+      "angle_id": "ang-43a6101d",
+      "angle_label_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה",
       "apparatus_tier": "makor"
     },
     {
@@ -763,74 +831,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5673-01-s14-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 75,
-        "char_end": 109,
-        "exact_text": "מי יעלה בהר ה' ומי יקום במקום קדשו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים כ״ד:ג׳",
-      "sefaria_ref": "Psalms 24:3",
-      "sefaria_url": "https://www.sefaria.org/Psalms_24.3",
-      "canonical_excerpt_he": "מִֽי־יַעֲלֶ֥ה בְהַר־יְהֹוָ֑ה וּמִי־יָ֝ק֗וּם בִּמְק֥וֹם קׇדְשֽׁוֹ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "כפל יעלה ומי יקום",
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק פרט לכינוי השם וסימני פיסוק",
-        "diyuk_span": [
-          5,
-          43
-        ]
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5673-01-s14-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8222,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.68,
-            "relevance": 1.0,
-            "topic_alignment": 0.7704,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s14-02",
-          "sefaria_ref": "External:עבודת ישראל",
-          "display_he": "עבודת ישראל",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02"
-        }
-      ],
-      "angle_id": "ang-43a6101d",
-      "angle_label_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5673-01-s14-04",
       "seg_index": 1,
       "source_anchor": {
@@ -875,11 +875,79 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_10.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_10.17",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 328,
+        "char_end": 355,
+        "exact_text": "שתמצא לעשות בכוחך עשה בכוחך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "קהלת ט׳:י׳",
+      "sefaria_ref": "Ecclesiastes 9:10",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_9.10",
+      "canonical_excerpt_he": "כֹּ֠ל אֲשֶׁ֨ר תִּמְצָ֧א יָֽדְךָ֛ לַעֲשׂ֥וֹת בְּכֹחֲךָ֖ עֲשֵׂ֑ה כִּי֩ אֵ֨ין מַעֲשֶׂ֤ה וְחֶשְׁבּוֹן֙ וְדַ֣עַת וְחׇכְמָ֔ה בִּשְׁא֕וֹל אֲשֶׁ֥ר אַתָּ֖ה הֹלֵ֥ךְ שָֽׁמָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "ציטוט חופשי מהזיכרון המשמיט ידך וכופל את תיבת בכוחך בסוף הפסוק"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9034,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_9.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_9.10",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-05",
+          "sefaria_ref": "Zohar, Miketz 5:17",
+          "display_he": "זוהר הקדוש, מקץ ה׳:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          14,
+          62
+        ]
+      ],
+      "angle_id": "ang-87005980",
+      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-05",
@@ -932,7 +1000,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Miketz_5.17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_5.17",
       "chain_children": [
@@ -951,74 +1019,6 @@
         ]
       ],
       "angle_id": "ang-0545812f",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5673-01-s14-06",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 328,
-        "char_end": 355,
-        "exact_text": "שתמצא לעשות בכוחך עשה בכוחך"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "קהלת ט׳:י׳",
-      "sefaria_ref": "Ecclesiastes 9:10",
-      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_9.10",
-      "canonical_excerpt_he": "כֹּ֠ל אֲשֶׁ֨ר תִּמְצָ֧א יָֽדְךָ֛ לַעֲשׂ֥וֹת בְּכֹחֲךָ֖ עֲשֵׂ֑ה כִּי֩ אֵ֨ין מַעֲשֶׂ֤ה וְחֶשְׁבּוֹן֙ וְדַ֣עַת וְחׇכְמָ֔ה בִּשְׁא֕וֹל אֲשֶׁ֥ר אַתָּ֖ה הֹלֵ֥ךְ שָֽׁמָּה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט חופשי מהזיכרון המשמיט ידך וכופל את תיבת בכוחך בסוף הפסוק"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5673-01-s14-06",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s14-05",
-          "sefaria_ref": "Zohar, Miketz 5:17",
-          "display_he": "זוהר הקדוש, מקץ ה׳:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          14,
-          62
-        ]
-      ],
-      "angle_id": "ang-87005980",
-      "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש",
       "apparatus_tier": "makor"
     },
     {
@@ -1069,7 +1069,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_34.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_34.10",
       "quote_spans": [
@@ -1077,98 +1077,6 @@
           87,
           373
         ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5673-01-s14-09",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 973,
-        "char_end": 1086,
-        "exact_text": "שמות ויוסף הי' במצרים להודיעך צדקתו של יוסף הוא יוסף הרועה את צאן אביו הוא יוסף שהי' במצרים ונעשה מלך ועומד בצדקו"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
-      "sefaria_ref": "Rashi on Exodus 1:5:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
-      "canonical_excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם? אֶלָּא לְהוֹדִיעֲךָ צִדְקָתוֹ שֶׁל יוֹסֵף, הוּא יוֹסֵף הָרוֹעֶה אֶת צֹאן אָבִיו, הוּא יוֹסֵף שֶׁהָיָה בְּמִצְרַיִם, וְנַעֲשָׂה מֶלֶךְ, וְעוֹמֵד בְּצִדְקוֹ (שמות רבה):",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "דילוג על שאלת הביניים וקיצור תיבת היה תוך שמירת הלשון"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5673-01-s14-09",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9238,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.8806,
-            "relevance": 0.9612,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5673-01-s14-10",
-          "sefaria_ref": "Exodus 1:5",
-          "display_he": "שמות א׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
-      "quote_spans": [
-        [
-          128,
-          302
-        ]
-      ],
-      "angle_id": "ang-7f61360f",
-      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
-          "display_he": "מזרחי",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "הוראת השם הפרטי וקביעות מידותיו",
-          "one_line_note_he": "המפרש מבאר ששמו הפרטי של יוסף מורה על קבוצת מידותיו שלא השתנו בגלות ובמלוכה",
-          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו וגם לא יצא מצדקותו ומאמונתו אעפ\"י שנתערב בין האומות וקרא חבור המדות והאמונות שהיו לו בעודו עם אביו בשם יוסף להיות ששם העצם הפרטי הוא המורה על האיש המחובר מתכונות שאי אפשר חבור' בעצ' לזולתו מן האישי' בעת מן העתי':",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מעמיק בלשון הוא יוסף בביאור עיוני על יציבות אישיותו"
-        },
-        {
-          "sefaria_ref": "Gur Aryeh on Shemot 1:5:1",
-          "display_he": "גור אריה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ניתוח קושיית רשי במנין שבעים",
-          "one_line_note_he": "מפרק את המבנה ההגיוני של קושיית רשי מדוע נכתב ויוסף היה במצרים",
-          "excerpt_he": "והלא הוא ובניו וכו'. פירוש דקשה ממה נפשך למה כתב \"ויוסף היה במצרים\", דאם בא לומר שהיו שבעים נפש חוץ מיוסף שהיה במצרים, זה אינו, דהרי 'הוא ובניו וכו\", ואם רוצה לומר עם יוסף היו שבעים נפש, קשיא 'והלא הוא ובניו בכלל שבעים נפש', והוי ליה לומר 'ויוסף ובניו היו במצרים', וכדי שלא תתרץ הקושיא כי \"ויוסף היה במצרים\" מלתא בפני עצמו לומר שיוסף היה במצרים, מקשה 'וכי מה בא ללמדנו שהיה במצרים וכו\". והא דלא התחיל בהך קשיא ד'מה בא",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מרחיב ומבאר את מהלך קושיית רשי ודחיית הפירושים הפשוטים"
-        }
       ],
       "apparatus_tier": "makor"
     },
@@ -1217,10 +1125,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.5",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5673-01-s14-09",
@@ -1232,6 +1140,174 @@
       ],
       "angle_id": "ang-3ee90da2",
       "angle_label_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayeshev-5673-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1026,
+        "char_end": 1057,
+        "exact_text": "הרועה את צאן אביו הוא יוסף שהי'"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayeshev-5673-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6012,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.442,
+            "relevance": 0.8577,
+            "topic_alignment": 0.2307,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-09",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "display_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          76,
+          112
+        ]
+      ],
+      "angle_id": "ang-13048bf3",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-09",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 973,
+        "char_end": 1086,
+        "exact_text": "שמות ויוסף הי' במצרים להודיעך צדקתו של יוסף הוא יוסף הרועה את צאן אביו הוא יוסף שהי' במצרים ונעשה מלך ועומד בצדקו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
+      "sefaria_ref": "Rashi on Exodus 1:5:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+      "canonical_excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם? אֶלָּא לְהוֹדִיעֲךָ צִדְקָתוֹ שֶׁל יוֹסֵף, הוּא יוֹסֵף הָרוֹעֶה אֶת צֹאן אָבִיו, הוּא יוֹסֵף שֶׁהָיָה בְּמִצְרַיִם, וְנַעֲשָׂה מֶלֶךְ, וְעוֹמֵד בְּצִדְקוֹ (שמות רבה):",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "דילוג על שאלת הביניים וקיצור תיבת היה תוך שמירת הלשון"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9238,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8806,
+            "relevance": 0.9612,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-10",
+          "sefaria_ref": "Exodus 1:5",
+          "display_he": "שמות א׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5673-03-s01-01",
+          "sefaria_ref": "Genesis 37:2",
+          "display_he": "בראשית ל״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+      "quote_spans": [
+        [
+          128,
+          302
+        ]
+      ],
+      "angle_id": "ang-7f61360f",
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "display_he": "מזרחי",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הוראת השם הפרטי וקביעות מידותיו",
+          "one_line_note_he": "המפרש מבאר ששמו הפרטי של יוסף מורה על קבוצת מידותיו שלא השתנו בגלות ובמלוכה",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו וגם לא יצא מצדקותו ומאמונתו אעפ\"י שנתערב בין האומות וקרא חבור המדות והאמונות שהיו לו בעודו עם אביו בשם יוסף להיות ששם העצם הפרטי הוא המורה על האיש המחובר מתכונות שאי אפשר חבור' בעצ' לזולתו מן האישי' בעת מן העתי':",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מעמיק בלשון הוא יוסף בביאור עיוני על יציבות אישיותו"
+        },
+        {
+          "sefaria_ref": "Gur Aryeh on Shemot 1:5:1",
+          "display_he": "גור אריה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ניתוח קושיית רשי במנין שבעים",
+          "one_line_note_he": "מפרק את המבנה ההגיוני של קושיית רשי מדוע נכתב ויוסף היה במצרים",
+          "excerpt_he": "והלא הוא ובניו וכו'. פירוש דקשה ממה נפשך למה כתב \"ויוסף היה במצרים\", דאם בא לומר שהיו שבעים נפש חוץ מיוסף שהיה במצרים, זה אינו, דהרי 'הוא ובניו וכו\", ואם רוצה לומר עם יוסף היו שבעים נפש, קשיא 'והלא הוא ובניו בכלל שבעים נפש', והוי ליה לומר 'ויוסף ובניו היו במצרים', וכדי שלא תתרץ הקושיא כי \"ויוסף היה במצרים\" מלתא בפני עצמו לומר שיוסף היה במצרים, מקשה 'וכי מה בא ללמדנו שהיה במצרים וכו\". והא דלא התחיל בהך קשיא ד'מה בא",
+          "stance": "expands",
+          "supercommentary_of": "Rashi",
+          "stance_note_he": "מרחיב ומבאר את מהלך קושיית רשי ודחיית הפירושים הפשוטים"
+        }
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -1252,7 +1328,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שינוי נוסח קל בתיבות כונסים ורקוביו במקום כונסין ורקיבים"
+        "girsa_variant_note_he": "שינוי נוסח קל בתיבות כונסים ורקוביו במקום כונסין ורקיבים",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1282,7 +1359,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
       "quote_spans": [
@@ -1353,10 +1430,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
       "quote_spans": [
         [
           112,
@@ -1399,9 +1476,9 @@
         },
         "blind_target_thesis_he": "מעשה בשר ודם עובר כמותו ואילו יוסף בעמידתו בנסיון העריות נחשב כעושה מצוה ומעשה שמים הקיים לעד ודרכו קיום השבטים"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_15.1-4",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
       "guiding_question_he": "מה בין ביסוס הקיום הנצחי של אלומת יוסף כאן על כוח הנשמה ומידת חי לבין ביסוסו במאמר פסח והגדה על עמידתו בניסיון?"
     },
     {
@@ -1436,7 +1513,7 @@
         },
         "blind_target_thesis_he": "בחינת יוסף צדיק יסוד עולם המקיים זיווג המלכות בברית קיימא ועל כן כפל קמה אלומתי עתה וגם נצבה לעלמי עלמיא וכל האלומות סובבות אליה"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
       "guiding_question_he": "כיצד משלימה דרשת הבאר מים חיים על בחינת צדיק יסוד עולם המקים את המלכות את הסבר השם משמואל על קיום מעשי האדם בכוח יוסף?"

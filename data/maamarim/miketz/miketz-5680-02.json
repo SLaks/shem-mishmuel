@@ -175,7 +175,7 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 193,
+            "raw_pos": 209,
             "replace_len": 0,
             "text": "”"
           },
@@ -329,10 +329,10 @@
           155
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.34",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.34",
       "extra_anchors": [
         {
           "char_start": 759,
@@ -396,7 +396,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
       "quote_spans": [
@@ -405,7 +405,7 @@
           47
         ]
       ],
-      "angle_id": "ang-f3a2f430",
+      "angle_id": "ang-d9d16154",
       "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
       "expounding_sources": [
         {
@@ -445,12 +445,77 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-ob-miketz-5680-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 178,
+        "char_end": 228,
+        "exact_text": "ששלשה שרים הי' לפרעה שר הטבחים שר המשקים שר האופים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הפסוקים, פרשת וישב מ״ג",
+      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "canonical_excerpt_he": "והנה פרעה הוא כללות העורף כלו, ויש לו ג' פרטים שהם תחת ידה שהם, שר המשקים כנגד הקנה, שבו מתלבש מוח החכמה כנז\"ל. ושר האופים, כנגד הושט, ששם מתלבש מוח הבינה. ושר הטבחים, כנגד הוורידין והמזרקים של הדם, שבהם מתלבש מוח הדעת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-ob-miketz-5680-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7616,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5746,
+            "relevance": 0.9,
+            "topic_alignment": 0.6882,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5680-02-03",
+          "sefaria_ref": "Genesis 37:1-40:23",
+          "display_he": "בראשית ל״ז:א׳–מ׳:כ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          64,
+          73
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-miketz-5680-02-03",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 193,
+        "char_start": 209,
         "char_end": 228,
-        "exact_text": "לפרעה שר הטבחים שר המשקים שר האופים"
+        "exact_text": "שר המשקים שר האופים"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -473,11 +538,11 @@
         "audit_id": "aud-cit-miketz-5680-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6944,
+          "composite_score": 0.7098,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7275,
+            "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
@@ -492,18 +557,27 @@
           "recommended_action": "re_retrieve_with_topic_and_position_constraint"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.1-40.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.1-40.23",
       "attribution_note_he": "מבואר בפרי עץ חיים שער השופר ב' ב' בשם האריז\"ל ששלשת שרי פרעה הם כנגד קנה ושט וורידין שבצואר.",
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-ob-miketz-5680-02-s01-01",
+          "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+          "display_he": "שער הפסוקים, פרשת וישב מ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "quote_spans": [
         [
           381,
           424
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-miketz-5680-02-05",
@@ -525,7 +599,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדל של כתיב מלא וקיצור שם השם בלבד"
+        "girsa_variant_note_he": "הבדל של כתיב מלא וקיצור שם השם בלבד",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -551,10 +626,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_147.2-3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_147.2-3",
       "apparatus_tier": "makor"
     },
     {
@@ -652,10 +727,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.16",
       "quote_spans": [
         [
           115,

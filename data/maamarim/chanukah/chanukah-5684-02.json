@@ -1019,7 +1019,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "quote_spans": [
@@ -1112,10 +1112,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_4.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_4.4",
       "quote_spans": [
         [
           64,
@@ -1171,13 +1171,71 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_114.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "angle_id": "ang-1fa83539",
       "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-iv-chanukah-5684-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 50,
+        "char_end": 61,
+        "exact_text": "חודש השלישי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות י״ט:א׳",
+      "sefaria_ref": "Exodus 19:1",
+      "sefaria_url": "https://www.sefaria.org/Exodus_19.1",
+      "canonical_excerpt_he": "בַּחֹ֙דֶשׁ֙ הַשְּׁלִישִׁ֔י לְצֵ֥את בְּנֵי־יִשְׂרָאֵ֖ל מֵאֶ֣רֶץ מִצְרָ֑יִם בַּיּ֣וֹם הַזֶּ֔ה בָּ֖אוּ מִדְבַּ֥ר סִינָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-chanukah-5684-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_19.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_19.1",
+      "quote_spans": [
+        [
+          0,
+          26
+        ]
+      ],
+      "angle_id": "ang-933be726",
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
     },
     {
       "citation_id": "cit-cue-chanukah-5684-02-s02-092",
@@ -1226,9 +1284,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Yitro_11.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber%2C_Yitro_11.1",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Yitro_11.1",
       "quote_spans": [
         [
           65,
@@ -1281,10 +1339,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Song_of_Songs_5.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_5.6",
       "quote_spans": [
         [
           55,
@@ -1339,7 +1397,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
@@ -1400,10 +1458,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_19.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_19.10",
       "apparatus_tier": "makor"
     },
     {
@@ -1450,10 +1508,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_12.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_12.23",
       "quote_spans": [
         [
           112,
@@ -1508,7 +1566,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2",
       "expounding_sources": [
@@ -1579,7 +1637,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
@@ -1634,10 +1692,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_4.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_4.4",
       "quote_spans": [
         [
           64,
@@ -1696,7 +1754,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
       "quote_spans": [
@@ -1789,7 +1847,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Chagigah_14b.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chagigah_14b.9",
       "quote_spans": [
@@ -1846,7 +1904,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "extra_anchors": [
@@ -1893,13 +1951,13 @@
         "char_end": 613,
         "exact_text": "שלך לעולם קיימת"
       },
-      "category": "midrash_aggadah",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "במדבר רבה ט״ו:ו׳",
-      "sefaria_ref": "Bamidbar Rabbah 15:6",
-      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.6",
-      "canonical_excerpt_he": "...הִקְרִיב עִם הַנְּשִׂיאִים, וְהָיָה אוֹמֵר אוֹי לִי שֶׁמָּא בִּשְׁבִילִי אֵין הַקָּדוֹשׁ בָּרוּךְ הוּא מְקַבֵּל שִׁבְטוֹ שֶׁל לֵוִי, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא לְמשֶׁה לֵךְ אֱמֹר לוֹ לְאַהֲרֹן אַל תִּתְיָרֵא לִגְדוֹלָה מִזּוֹ אַתָּה מְתֻקָּן. לְכָךְ נֶאֱמַר: דַּבֵּר אֶל אַהֲרֹן וְאָמַרְתָּ אֵלָיו בְּהַעֲלֹתְךָ אֶת הַנֵּרֹת. הַקָּרְבָּנוֹת, כָּל זְמַן שֶׁבֵּית הַמִּקְדָשׁ קַיָּם הֵם נוֹהֲגִים, אֲבָל הַנֵּרוֹת לְעוֹלָם (במדבר ח, ב): אֶל מוּל פְּנֵי הַמְנוֹרָה יָאִירוּ, וְכָל הַבְּרָכוֹת שֶׁנָּתַתִּי לְךָ לְבָרֵךְ אֶת בָּנַי, אֵינָן בְּטֵלִין...",
+      "display_ref_he": "נדרים ט׳ ע״ב",
+      "sefaria_ref": "Nedarim 9b:5-6",
+      "sefaria_url": "https://www.sefaria.org/Nedarim_9b.5-6",
+      "canonical_excerpt_he": "...אָדָם אֶחָד נָזִיר מִן הַדָּרוֹם, וּרְאִיתִיו שֶׁהוּא יְפֵה עֵינַיִם וְטוֹב רוֹאִי וּקְווּצּוֹתָיו סְדוּרוֹת לוֹ תַּלְתַּלִּים. אָמַרְתִּי לוֹ: בְּנִי, מָה רָאִיתָ לְהַשְׁחִית אֶת שְׂעָרְךָ זֶה הַנָּאֶה? אָמַר לִי: רוֹעֶה הָיִיתִי לְאַבָּא בְּעִירִי, הָלַכְתִּי לְמַלּאוֹת מַיִם מִן הַמַּעְיָין וְנִסְתַּכַּלְתִּי בַּבָּבוּאָה שֶׁלִּי, וּפָחַז עָלַי יִצְרִי וּבִקֵּשׁ לְטוֹרְדֵנִי מִן הָעוֹלָם. אָמַרְתִּי לוֹ: רָשָׁע! לָמָה אַתָּה מִתְגָּאֶה בְּעוֹלָם שֶׁאֵינוֹ שֶׁלְּךָ, בְּמִי שֶׁהוּא עָתִיד לִהְיוֹת רִמָּה וְתוֹלֵעָה? הָעֲבוֹדָה, שֶׁאֲגַלֵּחֲךָ לַשָּׁמַיִם!",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1912,37 +1970,30 @@
         "audit_id": "aud-cit-chanukah-5684-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4693,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.5597,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.1415,
-            "topic_alignment": 0.2553,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6505,
+            "topic_alignment": 0.211,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
+            "LEXICAL_COLLAPSE"
           ],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Nedarim_9b.5-6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.6",
-      "quote_spans": [
-        [
-          407,
-          481
-        ]
-      ],
+      "source_version_url": "https://www.sefaria.org/Nedarim_9b.5-6",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
@@ -1956,7 +2007,7 @@
           "stance_note_he": "מרחיב את המשך המדרש בביאור הנצחי של מצות נרות חנוכה"
         }
       ],
-      "angle_id": "ang-8c5c2e1b",
+      "angle_id": "ang-995b87e8",
       "angle_label_he": "שוויון חנוכה כחודש שלישי מתשרי והניצחון בכח הארה שלמעלה",
       "apparatus_tier": "makor"
     },
@@ -2006,7 +2057,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
       "quote_spans": [
@@ -2062,7 +2113,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
@@ -2119,7 +2170,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "quote_spans": [
@@ -2165,9 +2216,9 @@
         "blind_target_thesis_he": "המדרש על המתנת שלשה חדשים בגיורת ושפחה משוחררת כנגד מתן תורה מבואר לפי שלשת משכנות הנפש רוח ונשמה בכבד לב ומוח, המקבילים לגוף נפש ושכל, שעד החודש השלישי נשלם הזיכוך עד המוח"
       },
       "target_maamar_id": "chanukah-5672-01",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_2",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
       "guiding_question_he": "כיצד ממשיך מאמרנו ומפתח את מבנה שלושת חדשי ההכנה ואת הקבלת גוף נפש ושכל לנפש רוח ונשמה שבמאמר חנוכה תרע\"ב?"
     },
     {
@@ -2201,7 +2252,7 @@
         },
         "blind_target_thesis_he": "מתנות כהונה בפירוש רשי על מדרש זה מסביר שהמילה ימים רומזת למועד הראשון שאחר הבריאה שהוא עצרת לניסן או חנוכה לתשרי"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
       "one_line_note_he": "ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון."

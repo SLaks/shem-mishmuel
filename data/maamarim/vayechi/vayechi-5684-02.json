@@ -153,7 +153,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 484,
+            "raw_pos": 495,
             "replace_len": 0,
             "text": "“"
           }
@@ -545,6 +545,89 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-mem-vayechi-5684-02-s01-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 50,
+        "exact_text": "אמותה הפעם"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ו:ל׳",
+      "sefaria_ref": "Genesis 46:30",
+      "sefaria_url": "https://www.sefaria.org/Genesis_46.30",
+      "canonical_excerpt_he": "וַיֹּ֧אמֶר יִשְׂרָאֵ֛ל אֶל־יוֹסֵ֖ף אָמ֣וּתָה הַפָּ֑עַם אַחֲרֵי֙ רְאוֹתִ֣י אֶת־פָּנֶ֔יךָ כִּ֥י עוֹדְךָ֖ חָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7741,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.30",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.30",
+      "extra_anchors": [
+        {
+          "char_start": 578,
+          "char_end": 612,
+          "exact_text": "הפעם אחרי ראותי את פניך כי עודך חי",
+          "quote_spans": [
+            [
+              45,
+              107
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5684-02-02",
+          "sefaria_ref": "Bereshit Rabbah 96:5",
+          "display_he": "בראשית רבה צ״ו:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          35,
+          54
+        ]
+      ],
+      "angle_id": "ang-d85f2b9a",
+      "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayechi-5684-02-02",
       "seg_index": 1,
       "source_anchor": {
@@ -607,92 +690,9 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayechi-5684-02-s01-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 40,
-        "char_end": 50,
-        "exact_text": "אמותה הפעם"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ו:ל׳",
-      "sefaria_ref": "Genesis 46:30",
-      "sefaria_url": "https://www.sefaria.org/Genesis_46.30",
-      "canonical_excerpt_he": "וַיֹּ֧אמֶר יִשְׂרָאֵ֛ל אֶל־יוֹסֵ֖ף אָמ֣וּתָה הַפָּ֑עַם אַחֲרֵי֙ רְאוֹתִ֣י אֶת־פָּנֶ֔יךָ כִּ֥י עוֹדְךָ֖ חָֽי׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5684-02-s01-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 578,
-          "char_end": 609,
-          "exact_text": "הפעם אחרי ראותי את פניך כי עודך",
-          "quote_spans": [
-            [
-              45,
-              102
-            ]
-          ]
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5684-02-02",
-          "sefaria_ref": "Bereshit Rabbah 96:5",
-          "display_he": "בראשית רבה צ״ו:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          35,
-          54
-        ]
-      ],
-      "angle_id": "ang-d85f2b9a",
-      "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -740,10 +740,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_33.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_33.18",
       "quote_spans": [
         [
           0,
@@ -751,7 +751,7 @@
         ]
       ],
       "angle_id": "ang-9883ada6",
-      "angle_label_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
+      "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -810,7 +810,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_46.30.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_46.30.3",
       "apparatus_tier": "remez"
@@ -863,7 +863,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
       "quote_spans": [
@@ -879,8 +879,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 428,
-        "char_end": 484,
-        "exact_text": "מי מורידן למצרים יוסף מי זנן ומכלכלם יוסף אף הים לא נקרע"
+        "char_end": 495,
+        "exact_text": "מי מורידן למצרים יוסף מי זנן ומכלכלם יוסף אף הים לא נקרע אלא בזכותו"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -888,7 +888,7 @@
       "display_ref_he": "בראשית רבה פ״ד:ה׳",
       "sefaria_ref": "Bereshit Rabbah 84:5",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
-      "canonical_excerpt_he": "...ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל לָבָן שַׁלְחֵנִי וְאֵלְכָה. מִי מוֹרִידָן לְמִצְרַיִם, יוֹסֵף. מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, הֲדָא הוּא דִכְתִיב (תהלים עז, יז): רָאוּךָ מַיִם אֱלֹהִים רָאוּךָ מַיִם יָחִילוּ, (חבקוק ג, י): נָתַן תְּהוֹם קוֹלוֹ, (תהלים שם, טז): גָּאַלְתָּ בִּזְרוֹעַ עַמֶּךָ בְּנֵי יַעֲקֹב וְיוֹסֵף, אָמַר רַבִּי יוּדָן בְּרַבִּי שִׁמְעוֹן אַף הַיַּרְדֵּן לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף....",
+      "canonical_excerpt_he": "......ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל לָבָן שַׁלְחֵנִי וְאֵלְכָה. מִי מוֹרִידָן לְמִצְרַיִם, יוֹסֵף. מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, הֲדָא הוּא דִכְתִיב (תהלים עז, יז): רָאוּךָ מַיִם אֱלֹהִים רָאוּךָ מַיִם יָחִילוּ, (חבקוק ג, י): נָתַן תְּהוֹם קוֹלוֹ, (תהלים שם, טז): גָּאַלְתָּ בִּזְרוֹעַ עַמֶּךָ בְּנֵי יַעֲקֹב וְיוֹסֵף, אָמַר רַבִּי יוּדָן בְּרַבִּי שִׁמְעוֹן אַף הַיַּרְדֵּן לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף.... ... ...אוֹתָם כֻּלָּם, הֲדָא הוּא דִכְתִיב (עובדיה א, יח):...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -902,13 +902,13 @@
         "audit_id": "aud-cit-mem-vayechi-5684-02-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7602,
+          "composite_score": 0.785,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5736,
-            "relevance": 0.8349,
-            "topic_alignment": 0.6874,
+            "lexical_fidelity": 0.6188,
+            "relevance": 0.8559,
+            "topic_alignment": 0.7227,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -920,16 +920,84 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          61,
-          140
+          64,
+          162
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5684-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 43,
+        "char_end": 52,
+        "exact_text": "ארץ מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות י״ב:י״ב",
+      "sefaria_ref": "Exodus 12:12",
+      "sefaria_url": "https://www.sefaria.org/Exodus_12.12",
+      "canonical_excerpt_he": "וְעָבַרְתִּ֣י בְאֶֽרֶץ־מִצְרַ֘יִם֮ בַּלַּ֣יְלָה הַזֶּה֒ וְהִכֵּיתִ֤י כׇל־בְּכוֹר֙ בְּאֶ֣רֶץ מִצְרַ֔יִם מֵאָדָ֖ם וְעַד־בְּהֵמָ֑ה וּבְכׇל־אֱלֹהֵ֥י מִצְרַ֛יִם אֶֽעֱשֶׂ֥ה שְׁפָטִ֖ים אֲנִ֥י יְהֹוָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayechi-5684-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_12.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_12.12",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5684-02-04",
+          "sefaria_ref": "Yalkut Shimoni on Torah 156:1",
+          "display_he": "ילקוט שמעוני על התורה קנ״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          14,
+          34
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-8b85e7df",
+      "angle_label_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה"
     },
     {
       "citation_id": "cit-vayechi-5684-02-04",
@@ -992,78 +1060,10 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_156.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_156.1",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayechi-5684-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 43,
-        "char_end": 52,
-        "exact_text": "ארץ מצרים"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות י״ב:י״ב",
-      "sefaria_ref": "Exodus 12:12",
-      "sefaria_url": "https://www.sefaria.org/Exodus_12.12",
-      "canonical_excerpt_he": "וְעָבַרְתִּ֣י בְאֶֽרֶץ־מִצְרַ֘יִם֮ בַּלַּ֣יְלָה הַזֶּה֒ וְהִכֵּיתִ֤י כׇל־בְּכוֹר֙ בְּאֶ֣רֶץ מִצְרַ֔יִם מֵאָדָ֖ם וְעַד־בְּהֵמָ֑ה וּבְכׇל־אֱלֹהֵ֥י מִצְרַ֛יִם אֶֽעֱשֶׂ֥ה שְׁפָטִ֖ים אֲנִ֥י יְהֹוָֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayechi-5684-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5684-02-04",
-          "sefaria_ref": "Yalkut Shimoni on Torah 156:1",
-          "display_he": "ילקוט שמעוני על התורה קנ״ו:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          14,
-          34
-        ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-8b85e7df",
-      "angle_label_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה"
     },
     {
       "citation_id": "cit-vayechi-5684-02-07",
@@ -1111,7 +1111,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.5",
       "quote_spans": [
@@ -1174,7 +1174,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_47.1.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_47.1.4",
       "apparatus_tier": "makor"
@@ -1198,7 +1198,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1224,10 +1225,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_78.49",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_78.49",
       "apparatus_tier": "makor"
     },
     {
@@ -1332,7 +1333,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
       "apparatus_tier": "makor"
@@ -1388,10 +1389,10 @@
           139
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_7.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_7.26",
       "apparatus_tier": "makor"
     }
   ],
@@ -1428,7 +1429,7 @@
         },
         "blind_target_thesis_he": "ישמח משה מביא ראיה מדברי יעקב ליוסף כי חל שם נעבד על האדם באיסור עבודה זרה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayechi_26.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayechi_26.1",
       "shared_anchors": [
@@ -1468,9 +1469,9 @@
         },
         "blind_target_thesis_he": "שם משמואל מבאר כי הקבורה מעכלת פסולת מחטא אדם הראשון ויעקב היה נקי מכל פסולת."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_5.7",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.7",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_5.7",
       "shared_anchors": [
         "Yalkut Shimoni on Torah 156:1"
       ],

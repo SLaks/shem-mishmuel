@@ -160,12 +160,52 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 15,
+            "raw_pos": 6,
             "replace_len": 0,
             "text": "”"
           },
           {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
             "raw_pos": 31,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 53,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 109,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 127,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 139,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 226,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 235,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 265,
             "replace_len": 0,
             "text": "“"
           },
@@ -498,7 +538,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
       "quote_spans": [
@@ -509,42 +549,51 @@
       ],
       "angle_id": "ang-10afd43a",
       "angle_label_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-ob-vayechi-5674-06-s01-01",
+          "sefaria_ref": "Bereshit Rabbah 98:2",
+          "display_he": "בראשית רבה צ״ח:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
-      "citation_id": "cit-vayechi-5674-06-01",
+      "citation_id": "cit-ob-vayechi-5674-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 109,
-        "char_end": 127,
-        "exact_text": "להם בואו ואגלה לכם"
+        "char_start": 6,
+        "char_end": 53,
+        "exact_text": "מלמד שבא לגלות להם את הקץ ונכסה ממנו משל לאוהבו"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״ח:ב׳",
       "sefaria_ref": "Bereshit Rabbah 98:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "canonical_excerpt_he": "...נִפְנֶה מִן הָעוֹלָם וְהָיוּ בָנָיו סוֹבְבִין אֶת מִטָּתוֹ, אָמַר לָהֶם בּוֹאוּ וַאֲגַלֶּה לָכֶם מִסְטוֹרִין שֶׁל מֶלֶךְ, תָּלָה עֵינָיו וְהִבִּיט בַּמֶּלֶךְ, אָמַר לָהֶם הֱיוּ זְהִירִין בִּכְבוֹדוֹ שֶׁל מֶלֶךְ. כָּךְ יַעֲקֹב אָבִינוּ תָּלָה עֵינָיו וְרָאָה שְׁכִינָה עוֹמֶדֶת עַל גַּבָּיו, אָמַר לָהֶם הֱווּ זְהִירִין בִּכְבוֹדוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. וְרַבָּנָן אָמְרֵי כָּךְ הָיְתָה עֲדָתוֹ שֶׁל קֹרַח שׁוֹקַעַת וְיוֹרֶדֶת שׁוֹקַעַת וְיוֹרֶדֶת עַד שֶׁעָמְדָה חַנָּה וְנִתְפַּלְּלָה עֲלֵיהֶן (שמואל א ב, ו): ה' מֵמִית וּמְחַיֶּה מוֹרִיד שְׁאוֹל וַיָּעַל.",
+      "canonical_excerpt_he": "...... ...הַיָּמִים. (בראשית מט, ג): רְאוּבֵן בְּכֹרִי אַתָּה, מְלַמֵּד שֶׁבָּא לְגַלּוֹת לָהֶם אֶת הַקֵּץ וְנִתְכַּסָּה מִמֶּנּוּ. מָשָׁל לְאוֹהֲבוֹ שֶׁל מֶלֶךְ שֶׁהָיָה נִפְנֶה מִן הָעוֹלָם וְהָיוּ בָנָיו סוֹבְבִין אֶת מִטָּתוֹ, אָמַר לָהֶם בּוֹאוּ וַאֲגַלֶּה לָכֶם מִסְטוֹרִין שֶׁל מֶלֶךְ, תָּלָה עֵינָיו וְהִבִּיט בַּמֶּלֶךְ, אָמַר לָהֶם הֱיוּ זְהִירִין בִּכְבוֹדוֹ שֶׁל מֶלֶךְ. כָּךְ יַעֲקֹב אָבִינוּ תָּלָה עֵינָיו וְרָאָה שְׁכִינָה עוֹמֶדֶת עַל גַּבָּיו, אָמַר לָהֶם הֱווּ זְהִירִין בִּכְבוֹדוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא.... ......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-06-01",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-ob-vayechi-5674-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.8899,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.8403,
+            "relevance": 0.8186,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -556,15 +605,59 @@
           "recommended_action": "none"
         }
       },
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "apparatus_tier": "remez",
+      "extra_anchors": [
+        {
+          "char_start": 109,
+          "char_end": 127,
+          "exact_text": "להם בואו ואגלה לכם",
+          "quote_spans": [
+            [
+              237,
+              267
+            ]
+          ]
+        },
+        {
+          "char_start": 139,
+          "char_end": 226,
+          "exact_text": "מלך תלה עיניו והביט במלך אמר להם היו זהירין בכבודו של מלך כך יעק\"א תלה עיניו וראה שכינה",
+          "quote_spans": [
+            [
+              285,
+              438
+            ]
+          ]
+        },
+        {
+          "char_start": 235,
+          "char_end": 265,
+          "exact_text": "גביו אמר להם היו זהירין בכבודו",
+          "quote_spans": [
+            [
+              452,
+              501
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayechi-5674-06-s01-01",
+          "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:23:4",
+          "display_he": "פירוש מהרז״ו על דברים רבה ב׳:כ״ג:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "quote_spans": [
         [
-          69,
-          99
+          63,
+          149
         ]
       ]
     },
@@ -673,7 +766,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
@@ -683,7 +776,7 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-785b9b04",
+      "angle_id": "ang-348d6aec",
       "angle_label_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה"
     },
     {
@@ -705,7 +798,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -738,7 +832,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "extra_anchors": [
@@ -802,9 +896,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Lech_Lecha_31",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Recanati_on_the_Torah%2C_Lech_Lecha_31",
+      "source_version_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Lech_Lecha_31",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -893,7 +987,7 @@
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
       "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
       "quote_spans": [
@@ -972,7 +1066,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
@@ -981,7 +1075,9 @@
           304
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-64c15b04",
+      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s03-132",
@@ -1081,7 +1177,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_117a.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_117a.13",
       "quote_spans": [
@@ -1091,7 +1187,7 @@
         ]
       ],
       "angle_id": "ang-0914bda8",
-      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
+      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
       "apparatus_tier": "remez"
     },
     {
@@ -1141,10 +1237,10 @@
           "recommended_action": "repair_chain_links"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "angle_id": "ang-f62dfe20",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
       "cited_via": [
@@ -1226,7 +1322,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "apparatus_tier": "makor",
@@ -1266,9 +1362,9 @@
         },
         "blind_target_thesis_he": "הרמבם קובע כי אין הנבואה שורה מתוך עצבות ועצלות אלא מתוך שמחה והכנת הדעת כבבני הנביאים."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah_7.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah%2C_Foundations_of_the_Torah_7.4",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah_7.4",
       "shared_anchors": [
         "Pesachim 117a:13"
       ],
@@ -1305,7 +1401,7 @@
         },
         "blind_target_thesis_he": "דרשות הרן מסביר מדוע התפעלות הלב כשמחה ועצבון משפיעה על השכינה דרך חיזוק הכח המדמה בנבואה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Derashot_HaRan_5.24",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Derashot_HaRan_5.24",
       "shared_anchors": [
@@ -1345,9 +1441,9 @@
         },
         "blind_target_thesis_he": "באר מים חיים מדייק בכפילות ושמעו כי יעקב תכנן דברי קץ כלליים ולאחר שנסתלקה שכינה ברכם בפרטות."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_49.2.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_49.2.1",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_49.2.1",
       "shared_anchors": [
         "Bereshit Rabbah 98:2"
       ],

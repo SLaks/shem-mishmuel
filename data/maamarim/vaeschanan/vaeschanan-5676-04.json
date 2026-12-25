@@ -618,7 +618,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 351,
+            "raw_pos": 347,
             "replace_len": 0,
             "text": "”"
           },
@@ -713,14 +713,14 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
       "extra_anchors": [
         {
           "char_start": 90,
-          "char_end": 123,
-          "exact_text": "מלכות שמים ה' אלקינו ה' אחד, נראה",
+          "char_end": 117,
+          "exact_text": "מלכות שמים ה' אלקינו ה' אחד",
           "quote_spans": [
             [
               107,
@@ -754,9 +754,9 @@
       "citation_id": "cit-vaeschanan-5676-04-08",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 104,
-        "char_end": 126,
-        "exact_text": "אלקינו ה' אחד, נראה כי"
+        "char_start": 101,
+        "char_end": 117,
+        "exact_text": "ה' אלקינו ה' אחד"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -778,29 +778,29 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.832,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.7741,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "DANGLING_PREFIX_TAIL"
+            "HIGH_DISPERSION_STOCK_IDIOM"
           ],
-          "recommended_action": "blind_review_span_boundary_integrity"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_6.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.4",
       "apparatus_tier": "remez"
     },
     {
@@ -854,10 +854,10 @@
           217
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zechariah_3.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zechariah_3.7",
       "angle_id": "ang-c8a17886",
       "angle_label_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך",
       "expounding_sources": [
@@ -957,7 +957,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.474,
-            "relevance": 0.8908,
+            "relevance": 0.8909,
             "topic_alignment": 0.4608,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -970,9 +970,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Behar_3.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Behar_3.1",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Behar_3.1",
       "quote_spans": [
         [
           205,
@@ -1080,7 +1080,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Berakhot_13b.18",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Berakhot_13b.18",
       "quote_spans": [
@@ -1155,10 +1155,10 @@
           94
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_63.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_63.2",
       "angle_id": "ang-bee87ff1",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
@@ -1208,10 +1208,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_34.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_34.9",
       "angle_id": "ang-b8bbef08",
       "angle_label_he": "יישוב רמז המדרש שמי שכבר טעם מתיקות העבודה עולו הוא בעמידה",
       "expounding_sources": [
@@ -1240,9 +1240,9 @@
       "citation_id": "cit-mem-vaeschanan-5676-04-s05-01",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 351,
+        "char_start": 347,
         "char_end": 378,
-        "exact_text": "קורא את שמע ומהלך צריך לקבל"
+        "exact_text": "הי' קורא את שמע ומהלך צריך לקבל"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -1283,7 +1283,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
       "expounding_sources": [
@@ -1304,7 +1304,7 @@
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          63,
+          57,
           115
         ]
       ]
@@ -1342,9 +1342,9 @@
         },
         "blind_target_thesis_he": "שער האמונה מבאר שהמלאכים עומדים במעלה אחת וישראל מהלכים ועולים תמיד ממעלה למעלה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sha'ar_HaEmunah_VeYesod_HaChasidut,_Entrance_to_the_Gate_of_Beit_Yaakov_22.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha%27ar_HaEmunah_VeYesod_HaChasidut%2C_Entrance_to_the_Gate_of_Beit_Yaakov_22.10",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaEmunah_VeYesod_HaChasidut,_Entrance_to_the_Gate_of_Beit_Yaakov_22.10",
       "shared_anchors": [
         "Zechariah 3",
         "Zechariah 3:7"
@@ -1383,9 +1383,9 @@
         },
         "blind_target_thesis_he": "הבית יעקב מבאר שהאדם יכול לקפוץ ולהתהפך לטובה בתשובה ובמצוות ואילו המלאכים עומדים תמיד במדרגתם בלי שינוי."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayetzei_20.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayetzei_20.1",
+      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayetzei_20.1",
       "shared_anchors": [
         "Zechariah 3:7"
       ],
@@ -1422,9 +1422,9 @@
         },
         "blind_target_thesis_he": "הטור מביא שהקב״ה לא הטריח לקרוא שמע בעמידה אלא בדרך באימה ודן באמירת אמן."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Tur,_Orach_Chayim_61",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tur%2C_Orach_Chayim_61",
+      "source_version_url": "https://www.sefaria.org/Tur,_Orach_Chayim_61",
       "shared_anchors": [
         "Berakhot 13b:18",
         "Deuteronomy 6:4"

@@ -836,7 +836,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
       "quote_spans": [
@@ -895,7 +895,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Eruvin_65a.19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Eruvin_65a.19",
       "quote_spans": [
@@ -904,15 +904,17 @@
           201
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-99244d0f",
+      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-08-s02-013",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 285,
-        "char_end": 309,
-        "exact_text": "עירוכין סתם גוי מפעא פעי"
+        "char_start": 255,
+        "char_end": 278,
+        "exact_text": "ומאחר שהגוים הם באתגליא"
       },
       "category": "bavli",
       "citation_mode": "paraphrase",
@@ -935,28 +937,28 @@
         "audit_id": "aud-cit-cue-chanukah-5672-08-s02-013",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7269,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.4239,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8055,
-            "relevance": 0.9,
-            "topic_alignment": 0.8683,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.6311,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_url": "https://www.sefaria.org/Eruvin_75b.12",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Eruvin_75b.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Eruvin_75b.12",
       "apparatus_tier": "makor"
@@ -1007,7 +1009,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_22.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_22.7",
       "quote_spans": [
@@ -1062,10 +1064,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_1.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_1.4",
       "quote_spans": [
         [
           0,
@@ -1128,10 +1130,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_28.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_28.12",
       "apparatus_tier": "makor"
     },
     {
@@ -1182,7 +1184,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_19.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_19.6",
       "quote_spans": [
@@ -1252,10 +1254,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_12.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_12.3",
       "angle_id": "ang-037bf6b2",
       "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
       "apparatus_tier": "makor"
@@ -1268,13 +1270,13 @@
         "char_end": 462,
         "exact_text": "שהלכה כב\"ה מפני שהיו ענוים ביותר כבש\"ס שבת"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "עירובין י״ג ע״ב",
-      "sefaria_ref": "Eruvin 13b:11",
-      "sefaria_url": "https://www.sefaria.org/Eruvin_13b.11",
-      "canonical_excerpt_he": "וְכִי מֵאַחַר שֶׁאֵלּוּ וָאֵלּוּ דִּבְרֵי אֱלֹהִים חַיִּים, מִפְּנֵי מָה זָכוּ בֵּית הִלֵּל לִקְבּוֹעַ הֲלָכָה כְּמוֹתָן? מִפְּנֵי שֶׁנּוֹחִין וַעֲלוּבִין הָיוּ, וְשׁוֹנִין דִּבְרֵיהֶן וְדִבְרֵי בֵּית שַׁמַּאי, וְלֹא עוֹד אֶלָּא שֶׁמַּקְדִּימִין דִּבְרֵי בֵּית שַׁמַּאי לְדִבְרֵיהֶן.",
+      "display_ref_he": "רמב\"ן על שמות ל׳:י״ב:א׳",
+      "sefaria_ref": "Ramban on Exodus 30:12:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
+      "canonical_excerpt_he": "...מִפְּנֵי שֶׁהָיָה בֶּדֶק הַבַּיִת צָרִיךְ לְהוֹצָאוֹת מְרֻבּוֹת הָיוּ שׁוֹקְלִין דַּרְכוֹנוֹת שֶׁהֵם גְּדוֹלִים מִן הַסְּלָעִים, וְהָיָה כָּל אֶחָד שׁוֹקֵל דַּרְכְּמוֹן אֶחָד, חָזְרוּ לִשְׁקֹל סְלָעִים שְׁלֵמִים, חָזְרוּ לִשְׁקֹל טְבָעִין, וּמְפֹרָשׁ בַּיְּרוּשַׁלְמִי (שם) שֶׁהוּא פַּלְגוּת סִלְעִין, וּבִקְשׁוּ לִשְׁקֹל דֵּינָרִין וְלֹא קִבְּלוּ מֵהֶן, שֶׁיָּכוֹל הַצִּבּוּר לְהוֹסִיף לִתֵּן יוֹתֵר מֵחֲצִי סֶלַע, וּבִלְבַד שֶׁתְּהֵא יַד כֻּלָּן שָׁוָה כְּמוֹ שֶׁשָּׁנִינוּ בְּמִשְׁנַת מַסֶּכֶת שְׁקָלִים, וּמ\"מ אֵין אָדָם רַשַּׁאי לִפְחֹת וְלִתֵּן פָּחוֹת...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1287,13 +1289,13 @@
         "audit_id": "aud-cit-chanukah-5672-07-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4751,
+          "composite_score": 0.5551,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2531,
-            "relevance": 0.4758,
-            "topic_alignment": 0.2342,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.7776,
+            "topic_alignment": 0.6968,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -1308,15 +1310,9 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eruvin_13b.11",
-      "quote_spans": [
-        [
-          60,
-          160
-        ]
-      ],
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
       "apparatus_tier": "makor"
     },
     {
@@ -1363,10 +1359,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_16.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_16.11",
       "quote_spans": [
         [
           58,
@@ -1421,10 +1417,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_16.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_16.7",
       "quote_spans": [
         [
           89,
@@ -1528,10 +1524,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.10",
       "angle_id": "ang-a1d22519",
       "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
       "apparatus_tier": "makor"
@@ -1571,9 +1567,9 @@
         "blind_target_thesis_he": "היוונים התכוונו לטמא את שמן החכמה הפנימית שבישראל בזכות חלקם בשורש החכמה לעומת שאר אומות"
       },
       "target_maamar_id": "chanukah-5680-02",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_57.1-3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_57.1-3",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_57.1-3",
       "guiding_question_he": "כיצד משלים מאמר חנוכה תר\"פ את הביאור בדבר אחיזתם הפנימית של היוונים בחכמה לעומת חוסר גישתם לתעלומות חכמה שבחותם כהן גדול?"
     },
     {
@@ -1608,7 +1604,7 @@
         },
         "blind_target_thesis_he": "מלכות יוון ביקשה להטעות את ישראל דרך חכמה חיצונית, ולכן היתה הישועה בשמן שאינו מתערב במשקין ונמשך אחר הפתילה כרמז לנקודת הדביקות והדעת הפנימית שבישראל."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.6",
       "guiding_question_he": "במה משתווים ובמה נבדלים השפת אמת והשם משמואל בהבנת סגולת השמן הניצל מטומאת החכמה היוונית?"

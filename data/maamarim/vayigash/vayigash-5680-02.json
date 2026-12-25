@@ -189,6 +189,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 370,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 380,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 381,
             "replace_len": 0,
             "text": "”"
@@ -442,10 +452,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.28",
       "quote_spans": [
         [
           0,
@@ -521,10 +531,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_15.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_15.1",
       "angle_id": "ang-f9f70276",
       "angle_label_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים",
       "expounding_sources": [
@@ -562,7 +572,20 @@
           104
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 370,
+          "char_end": 380,
+          "exact_text": "משה ושמואל",
+          "quote_spans": [
+            [
+              40,
+              60
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-vayigash-5680-02-06",
@@ -611,7 +634,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1",
       "extra_anchors": [
@@ -680,10 +703,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.28",
       "extra_anchors": [
         {
           "char_start": 141,
@@ -711,6 +734,105 @@
           "angle_label_he": "ביאור רב עוד יוסף",
           "one_line_note_he": "דעת זקנים מביא שני פירושי פשט למילת רב כפנייה למנהיג העגלות או כצמצום דברי השבטים לאימות חיות יוסף.",
           "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5680-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 224,
+        "char_end": 242,
+        "exact_text": "אראה את הארץ הטובה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ג׳:כ״ה",
+      "sefaria_ref": "Deuteronomy 3:25",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_3.25",
+      "canonical_excerpt_he": "אֶעְבְּרָה־נָּ֗א וְאֶרְאֶה֙ אֶת־הָאָ֣רֶץ הַטּוֹבָ֔ה אֲשֶׁ֖ר בְּעֵ֣בֶר הַיַּרְדֵּ֑ן הָהָ֥ר הַטּ֛וֹב הַזֶּ֖ה וְהַלְּבָנֹֽן׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5680-02-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9034,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_3.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_3.25",
+      "quote_spans": [
+        [
+          17,
+          51
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5680-02-s02-538",
+          "sefaria_ref": "External:ספורנו על התורה",
+          "display_he": "ספורנו על התורה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538"
+        }
+      ],
+      "angle_id": "ang-5e2f5939",
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 3:25:1",
+          "display_he": "רלב\"ג ביאור המלות על התורה, דברים ג׳:כ״ה:א׳",
+          "sefaria_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah%2C_Deuteronomy_3.25.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ראיית הארץ והמשכת השפע האלהי",
+          "one_line_note_he": "מבאר שתשוקת משה לראות את הארץ היתה להמשכת השפע האלהי והשלמות הרוחנית.",
+          "excerpt_he": "אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן. ביאר בזה שארץ ישראל טובה מכל הארצות וענין הטוב אשר בה הוא יתרון הכנה אל שישפע בה השפע האלהי כמו שזכרנו בפרשת שלח לך. ולזה יהיה חושק משה לראות הארץ להוסיף לו שלמות על שלמותו בנבואה ובחכמה:"
+        },
+        {
+          "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 243:1",
+          "display_he": "מגלה עמוקות על פרשת ואתחנן רמ״ג:א׳",
+          "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_243.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סוד בקשת משה לראות הארץ",
+          "one_line_note_he": "המגלה עמוקות מבאר על דרך הסוד מדוע ביקש משה אעברה נא ואראה את הארץ כדי להשיג בה תיקונים עליונים.",
+          "excerpt_he": "אופן רמג רצה משה ליכנס לארץ ישראל להשיג סוד תלת רישי\"ן המבוארין בכנפי יונה, כנגד זה אמר מאחר שהחלות להראות את גדלך הוא רישא דלא אתיידע, את ידך החזקה הוא ריש\"א דעי\"ן, אשר מי אל הוא רישא דאריך בסוד אל ארך אפים (שמות לד ו). לכן ביקש אעברה נא ואראה את הארץ, כי בארץ ישראל תמן הנצנים נראו בארץ וקול התור נשמע בארצינו (שיר"
+        },
+        {
+          "sefaria_ref": "Nachal Kedumim on Torah, Deuteronomy 3:25:1",
+          "display_he": "נחל קדומים על תורה ג׳:כ״ה:א׳",
+          "sefaria_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah%2C_Deuteronomy_3.25.1",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "תפילת משה אעברה נא ואראה",
+          "one_line_note_he": "נחל קדומים מפרש שמשה התכוון להכפיל את לשון נא בתפילתו ולכן נצטוה שלא להוסיף.",
+          "excerpt_he": "אעברה נא ואראה וגו'. שמעתי בשם חכמי קאשטילייא שפי' במשז\"ל דלמדו למשה רבינו בשמים דכשיתפלל ובלשון תפלתו יאמר שני תיבות נא מתקבלת התפלה וז\"ש אל נא רפא נא לה. ועתה התחיל לומר אעברה נא ואראה והיה דעתו לומר עוד הפעם נא. ולכן א\"ל הקב\"ה רב לך אל תוסף דבר אלי עוד בדבר הזה שלא תאמר נא פעם אחרת ע\"כ שמעתי. ואחר זמן רב ראיתי שרש"
         }
       ],
       "apparatus_tier": "makor"
@@ -775,104 +897,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5680-02-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 224,
-        "char_end": 242,
-        "exact_text": "אראה את הארץ הטובה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "דברים ג׳:כ״ה",
-      "sefaria_ref": "Deuteronomy 3:25",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_3.25",
-      "canonical_excerpt_he": "אֶעְבְּרָה־נָּ֗א וְאֶרְאֶה֙ אֶת־הָאָ֣רֶץ הַטּוֹבָ֔ה אֲשֶׁ֖ר בְּעֵ֣בֶר הַיַּרְדֵּ֑ן הָהָ֥ר הַטּ֛וֹב הַזֶּ֖ה וְהַלְּבָנֹֽן׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5680-02-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          17,
-          51
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5680-02-s02-538",
-          "sefaria_ref": "External:ספורנו על התורה",
-          "display_he": "ספורנו על התורה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-vayigash-5680-02-s02-538"
-        }
-      ],
-      "angle_id": "ang-5e2f5939",
-      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Ralbag Beur HaMilot on Torah, Deuteronomy 3:25:1",
-          "display_he": "רלב\"ג ביאור המלות על התורה, דברים ג׳:כ״ה:א׳",
-          "sefaria_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah%2C_Deuteronomy_3.25.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ראיית הארץ והמשכת השפע האלהי",
-          "one_line_note_he": "מבאר שתשוקת משה לראות את הארץ היתה להמשכת השפע האלהי והשלמות הרוחנית.",
-          "excerpt_he": "אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן. ביאר בזה שארץ ישראל טובה מכל הארצות וענין הטוב אשר בה הוא יתרון הכנה אל שישפע בה השפע האלהי כמו שזכרנו בפרשת שלח לך. ולזה יהיה חושק משה לראות הארץ להוסיף לו שלמות על שלמותו בנבואה ובחכמה:"
-        },
-        {
-          "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 243:1",
-          "display_he": "מגלה עמוקות על פרשת ואתחנן רמ״ג:א׳",
-          "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_243.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "סוד בקשת משה לראות הארץ",
-          "one_line_note_he": "המגלה עמוקות מבאר על דרך הסוד מדוע ביקש משה אעברה נא ואראה את הארץ כדי להשיג בה תיקונים עליונים.",
-          "excerpt_he": "אופן רמג רצה משה ליכנס לארץ ישראל להשיג סוד תלת רישי\"ן המבוארין בכנפי יונה, כנגד זה אמר מאחר שהחלות להראות את גדלך הוא רישא דלא אתיידע, את ידך החזקה הוא ריש\"א דעי\"ן, אשר מי אל הוא רישא דאריך בסוד אל ארך אפים (שמות לד ו). לכן ביקש אעברה נא ואראה את הארץ, כי בארץ ישראל תמן הנצנים נראו בארץ וקול התור נשמע בארצינו (שיר"
-        },
-        {
-          "sefaria_ref": "Nachal Kedumim on Torah, Deuteronomy 3:25:1",
-          "display_he": "נחל קדומים על תורה ג׳:כ״ה:א׳",
-          "sefaria_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah%2C_Deuteronomy_3.25.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "תפילת משה אעברה נא ואראה",
-          "one_line_note_he": "נחל קדומים מפרש שמשה התכוון להכפיל את לשון נא בתפילתו ולכן נצטוה שלא להוסיף.",
-          "excerpt_he": "אעברה נא ואראה וגו'. שמעתי בשם חכמי קאשטילייא שפי' במשז\"ל דלמדו למשה רבינו בשמים דכשיתפלל ובלשון תפלתו יאמר שני תיבות נא מתקבלת התפלה וז\"ש אל נא רפא נא לה. ועתה התחיל לומר אעברה נא ואראה והיה דעתו לומר עוד הפעם נא. ולכן א\"ל הקב\"ה רב לך אל תוסף דבר אלי עוד בדבר הזה שלא תאמר נא פעם אחרת ע\"כ שמעתי. ואחר זמן רב ראיתי שרש"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-mem-vayigash-5680-02-s02-01",
       "seg_index": 2,
       "source_anchor": {
@@ -919,10 +943,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.28",
       "quote_spans": [
         [
           6,
@@ -953,7 +977,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט חלקי של תחילת הפסוק והמשך דברי המאמר"
+        "girsa_variant_note_he": "ציטוט חלקי של תחילת הפסוק והמשך דברי המאמר",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -979,10 +1004,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_38.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "extra_anchors": [
         {
           "char_start": 754,
@@ -1040,9 +1065,9 @@
       },
       "guiding_question_he": "השווה בין המקבילה בפרשתנו לבין מאמרנו בעניין הצורך בהכשרת המקבל קודם המשכת השפע מלמעלה",
       "target_maamar_id": "vayigash-5680-02",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_10.5-6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_10.5-6"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_10.5-6"
     },
     {
       "parallel_id": "par-vayigash-5680-02-03",
@@ -1075,9 +1100,9 @@
         "blind_target_thesis_he": "כנסת ישראל שולחת את יהודה אל יוסף צדיק עולם להורות דרך גישה אל השם."
       },
       "guiding_question_he": "כיצד מפרש בעל עבודת ישראל את השליחות של יהודה אל יוסף כקשר שבין הכנת הכלים והתודה לבין צדיק יסוד עולם?",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayigash_4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Avodat_Yisrael%2C_Sefer_Bereshit%2C_Vayigash_4"
+      "source_version_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayigash_4"
     }
   ],
   "theme_memberships": []

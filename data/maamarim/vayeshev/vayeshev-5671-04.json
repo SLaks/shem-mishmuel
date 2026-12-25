@@ -232,14 +232,14 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 6,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 9,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 10,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 46,
@@ -305,6 +305,16 @@
             "raw_pos": 482,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 483,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 494,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 530,
@@ -607,87 +617,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5671-01-s06-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 85,
-        "exact_text": "רות אלו הי' ראובן יודע שהקב\"ה כותב עליו ויצילהו מידם בכתיפו הי' מוליכו אצל אביו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "רות רבה ה׳:ו׳",
-      "sefaria_ref": "Ruth Rabbah 5:6",
-      "sefaria_url": "https://www.sefaria.org/Ruth_Rabbah_5.6",
-      "canonical_excerpt_he": "...עוֹשֶׂה מִצְוָה יַעֲשֶׂנָּה בְּלֵבָב שָׁלֵם, שֶׁאִלּוּ הָיָה רְאוּבֵן יוֹדֵעַ שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (בראשית לז, כא): וַיִּשְׁמַע רְאוּבֵן וַיַּצִּילֵהוּ מִיָּדָם, בִּכְתֵפוֹ הָיָה מוֹלִיכוֹ אֵצֶל אָבִיו. וְאִלּוּ הָיָה יוֹדֵעַ אַהֲרֹן שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (שמות ד, יד): הִנֵּה הוּא יֹצֵא לִקְרָאתֶךָ בְּתֻפִּים וּבִמְחוֹלוֹת הָיָה יוֹצֵא לִקְרָאתוֹ. וְאִלּוּ הָיָה יוֹדֵעַ בֹּעַז שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו: וַיִּצְבָּט לָהּ קָלִי וַתֹּאכַל וַתִּשְׂבַּע וַתֹּתַר, עֲגָלוֹת מְפֻטָּמוֹת הָיָה...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון עם חילוף כותב במכתיב והשמטת תיבות"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7322,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8572,
-            "relevance": 0.8955,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 984,
-          "char_end": 1013,
-          "exact_text": "שהקב\"ה כותב עליו ויצילהו מידם",
-          "quote_spans": [
-            [
-              81,
-              187
-            ]
-          ]
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5671-04-s01-01",
-          "sefaria_ref": "Genesis 37:21",
-          "display_he": "בראשית ל״ז:כ״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          48,
-          228
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-iv-vayeshev-5671-04-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -732,11 +661,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.21",
       "extra_anchors": [
+        {
+          "char_start": 483,
+          "char_end": 494,
+          "exact_text": "וישמע ראובן"
+        },
         {
           "char_start": 703,
           "char_end": 715,
@@ -760,6 +694,87 @@
       "angle_id": "ang-0a252e45",
       "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s06-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 85,
+        "exact_text": "אלו הי' ראובן יודע שהקב\"ה כותב עליו ויצילהו מידם בכתיפו הי' מוליכו אצל אביו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "רות רבה ה׳:ו׳",
+      "sefaria_ref": "Ruth Rabbah 5:6",
+      "sefaria_url": "https://www.sefaria.org/Ruth_Rabbah_5.6",
+      "canonical_excerpt_he": "...עוֹשֶׂה מִצְוָה יַעֲשֶׂנָּה בְּלֵבָב שָׁלֵם, שֶׁאִלּוּ הָיָה רְאוּבֵן יוֹדֵעַ שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (בראשית לז, כא): וַיִּשְׁמַע רְאוּבֵן וַיַּצִּילֵהוּ מִיָּדָם, בִּכְתֵפוֹ הָיָה מוֹלִיכוֹ אֵצֶל אָבִיו. וְאִלּוּ הָיָה יוֹדֵעַ אַהֲרֹן שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (שמות ד, יד): הִנֵּה הוּא יֹצֵא לִקְרָאתֶךָ בְּתֻפִּים וּבִמְחוֹלוֹת הָיָה יוֹצֵא לִקְרָאתוֹ. וְאִלּוּ הָיָה יוֹדֵעַ בֹּעַז שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו: וַיִּצְבָּט לָהּ קָלִי וַתֹּאכַל וַתִּשְׂבַּע וַתֹּתַר, עֲגָלוֹת מְפֻטָּמוֹת הָיָה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם חילוף כותב במכתיב והשמטת תיבות"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5671-01-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7536,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9563,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ruth_Rabbah_5.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ruth_Rabbah_5.6",
+      "extra_anchors": [
+        {
+          "char_start": 984,
+          "char_end": 1013,
+          "exact_text": "שהקב\"ה כותב עליו ויצילהו מידם",
+          "quote_spans": [
+            [
+              81,
+              187
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayeshev-5671-04-s01-01",
+          "sefaria_ref": "Genesis 37:21",
+          "display_he": "בראשית ל״ז:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          48,
+          228
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s06-02",
@@ -805,11 +820,22 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.20",
       "extra_anchors": [
+        {
+          "char_start": 508,
+          "char_end": 530,
+          "exact_text": "ונראה מה יהיו חלומותיו",
+          "quote_spans": [
+            [
+              114,
+              150
+            ]
+          ]
+        },
         {
           "char_start": 777,
           "char_end": 799,
@@ -876,80 +902,14 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/II_Samuel_16.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/II_Samuel_16.10",
       "quote_spans": [
         [
           104,
           123
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s06-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 257,
-        "char_end": 321,
-        "exact_text": "למה תתענו ד' מדרכיך כשרצית נתת בלבם לאהוב וכשרצית נתת בלבם לשנוא"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:י״ח",
-      "sefaria_ref": "Bereshit Rabbah 84:18",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
-      "canonical_excerpt_he": "...בְּשֵׁם רַבִּי יְהוּדָה בַּר סִימוֹן כְּתִיב (ישעיה סג, יז): לָמָּה תַתְעֵנוּ ה' מִדְּרָכֶיךָ, כְּשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לֶאֱהֹב וּכְשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לִשְׂנֹא, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כֶּסֶף מָעוֹת שֶׁהֵן חָמֵשׁ סְלָעִים, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַפְרִישׁ עֵרֶךְ בְּנוֹ חָמֵשׁ סְלָעִים בְּמָנֶה צוֹרִי. אָמַר רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לַשְּׁבָטִים אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כָּסֶף, לְפִיכָךְ יִהְיֶה כָּל אֶחָד...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר וכינוי השם בלבד מול לשון המדרש"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5671-01-s06-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9356,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.9563,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5671-04-s01-02",
-          "sefaria_ref": "Isaiah 63:17",
-          "display_he": "ישעיהו ס״ג:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          64,
-          179
         ]
       ],
       "apparatus_tier": "makor"
@@ -1000,10 +960,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_63.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_63.17",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s06-04",
@@ -1024,83 +984,69 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s06-05",
+      "citation_id": "cit-vayeshev-5671-01-s06-04",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 445,
-        "char_end": 720,
-        "exact_text": "הר\"מ ז\"ל מטיקטין [הובא בס' פנים יפות] וישמע ראובן הבת קול שאמר ונראה מה יהיו חלומותיו, ולכן אמר אחר שהוא שמע והם אינם שומעים ש\"מ שעליו להצילו כדרך שאמרו חז\"ל גבי אילפא ור' יוחנן ר\"י שמע ואילפא לא שמע אמר ר\"י מדאנא שמעי ואילפא לא שמע ש\"מ לדידי קיימא שעתא לכך ויצילהו מידם יע\"ש"
+        "char_start": 257,
+        "char_end": 321,
+        "exact_text": "למה תתענו ד' מדרכיך כשרצית נתת בלבם לאהוב וכשרצית נתת בלבם לשנוא"
       },
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "פנים יפות על בראשית פרשת וישב",
-      "sefaria_ref": "Otzaria:פנים יפות בראשית#401",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "ושמעתי מאא\"ז ז\"ל דהיינו דכתיב בתר הכי וישמע ראובן ויצילהו מידם ע\"ד שאחז\"ל גבי חילפא ור' יוחנן בתענית דף כ\"א ר' יוחנן שמע ואילפא לא שמע אמר ר' יוחנן מדא לא שמעי ואי לפא לא שמע ש\"מ לדידי קיימא שעתא י\"ל דראובן שמע זה הבת קול והם לא שמעו לכך אמר ראובן דש\"מ שעליו להצילו לכך ויצילהו מידם.",
+      "display_ref_he": "בראשית רבה פ״ד:י״ח",
+      "sefaria_ref": "Bereshit Rabbah 84:18",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "canonical_excerpt_he": "...בְּשֵׁם רַבִּי יְהוּדָה בַּר סִימוֹן כְּתִיב (ישעיה סג, יז): לָמָּה תַתְעֵנוּ ה' מִדְּרָכֶיךָ, כְּשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לֶאֱהֹב וּכְשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לִשְׂנֹא, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כֶּסֶף מָעוֹת שֶׁהֵן חָמֵשׁ סְלָעִים, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַפְרִישׁ עֵרֶךְ בְּנוֹ חָמֵשׁ סְלָעִים בְּמָנֶה צוֹרִי. אָמַר רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לַשְּׁבָטִים אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כָּסֶף, לְפִיכָךְ יִהְיֶה כָּל אֶחָד...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "פרפרזה וסידור מחדש של דברי הפנים יפות עם ציון המקור"
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר וכינוי השם בלבד מול לשון המדרש"
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.75,
-        "audit_id": "aud-cit-vayeshev-5671-01-s06-05",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5671-01-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6052,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.9356,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6312,
-            "relevance": 0.9,
-            "topic_alignment": 0.8031,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 0.5,
+            "lexical_fidelity": 0.9563,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT",
-            "CLAUSE_CROSSING_SPAN"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_text_available": true,
-      "source_provider": "otzaria",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s06-06",
-          "sefaria_ref": "Taanit 21a:3",
-          "display_he": "תענית כ״א ע״א",
+          "citation_id": "cit-iv-vayeshev-5671-04-s01-02",
+          "sefaria_ref": "Isaiah 63:17",
+          "display_he": "ישעיהו ס״ג:י״ז",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ],
-      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
       "quote_spans": [
         [
-          38,
-          49
-        ],
-        [
-          111,
-          195
-        ],
-        [
-          266,
-          282
+          64,
+          179
         ]
       ],
-      "source_license": "CC BY-SA 4.0",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Otzaria Library (via Dicta Library)",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
       "apparatus_tier": "makor"
     },
     {
@@ -1149,7 +1095,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Taanit_21a.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Taanit_21a.3",
       "cited_via": [
@@ -1165,6 +1111,152 @@
         [
           390,
           480
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s06-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 445,
+        "char_end": 715,
+        "exact_text": "הר\"מ ז\"ל מטיקטין [הובא בס' פנים יפות] וישמע ראובן הבת קול שאמר ונראה מה יהיו חלומותיו, ולכן אמר אחר שהוא שמע והם אינם שומעים ש\"מ שעליו להצילו כדרך שאמרו חז\"ל גבי אילפא ור' יוחנן ר\"י שמע ואילפא לא שמע אמר ר\"י מדאנא שמעי ואילפא לא שמע ש\"מ לדידי קיימא שעתא לכך ויצילהו מידם"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פנים יפות על בראשית פרשת וישב",
+      "sefaria_ref": "Otzaria:פנים יפות בראשית#401",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "ושמעתי מאא\"ז ז\"ל דהיינו דכתיב בתר הכי וישמע ראובן ויצילהו מידם ע\"ד שאחז\"ל גבי חילפא ור' יוחנן בתענית דף כ\"א ר' יוחנן שמע ואילפא לא שמע אמר ר' יוחנן מדא לא שמעי ואי לפא לא שמע ש\"מ לדידי קיימא שעתא י\"ל דראובן שמע זה הבת קול והם לא שמעו לכך אמר ראובן דש\"מ שעליו להצילו לכך ויצילהו מידם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "פרפרזה וסידור מחדש של דברי הפנים יפות עם ציון המקור"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.75,
+        "audit_id": "aud-cit-vayeshev-5671-01-s06-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6064,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6431,
+            "relevance": 0.9,
+            "topic_alignment": 0.8031,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 0.5,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH",
+            "LITURGY_VARIANT_CONFLICT",
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "source_text_available": true,
+      "source_provider": "otzaria",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s06-06",
+          "sefaria_ref": "Taanit 21a:3",
+          "display_he": "תענית כ״א ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
+      "source_license": "CC BY-SA 4.0",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Otzaria Library (via Dicta Library)",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          38,
+          62
+        ],
+        [
+          111,
+          195
+        ],
+        [
+          266,
+          282
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s07-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 46,
+        "char_end": 76,
+        "exact_text": "והוא נער את בני בלהה וגו' שהי'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט קטע מן הפסוק בקיצור וגו והמשך פרשני מיד אחריו"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5671-01-s07-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7693,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6433,
+            "relevance": 0.6344,
+            "topic_alignment": 0.7418,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s07-01",
+          "sefaria_ref": "Ramban on Genesis 37:2:2",
+          "display_he": "רמב\"ן על בראשית ל״ז:ב׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          105,
+          140
         ]
       ],
       "apparatus_tier": "makor"
@@ -1215,7 +1307,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_37.2.2",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5671-01-s07-03",
@@ -1241,72 +1333,6 @@
       ],
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_37.2.2",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s07-03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 46,
-        "char_end": 76,
-        "exact_text": "והוא נער את בני בלהה וגו' שהי'"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט קטע מן הפסוק בקיצור וגו והמשך פרשני מיד אחריו"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5671-01-s07-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7693,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6433,
-            "relevance": 0.6344,
-            "topic_alignment": 0.7418,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s07-01",
-          "sefaria_ref": "Ramban on Genesis 37:2:2",
-          "display_he": "רמב\"ן על בראשית ל״ז:ב׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          105,
-          140
-        ]
-      ],
       "apparatus_tier": "makor"
     }
   ],
@@ -1343,7 +1369,7 @@
         },
         "blind_target_thesis_he": "ספר ערבי נחל מדייק בפסוק וישמע ראובן שהרי כולם שמעו את דברי האחים, ומביא משמועה חסידית שראובן שמע בת קול כמעשה רבי יוחנן ואילפא במסכת תענית שבישרה לו שעתו להציל"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Arvei_Nachal,_Balak_2.29",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Arvei_Nachal,_Balak_2.29",
       "guiding_question_he": "כיצד מסביר ערבי נחל את התנאי של ידיעה מן השמים להצלת ראובן בהשוואה לגישת השם משמואל?"
@@ -1379,7 +1405,7 @@
         },
         "blind_target_thesis_he": "גור אריה מפרש מעידת רוח הקודש על להשיבו אל אביו שראובן עצמו כוון להשיבו לאביו ולא רק בסיבוב השגחי ומקשה איך הניחו בבור נחשים ועקרבים"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.22.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.22.1",
       "one_line_note_he": "לשיטת השם משמואל חשש ראובן לפעול כנגד גזרת השמים המתגלה בדברי אחיו, ורק אילו ידע ברור שהדבר מותר לו מן השמים היה מוליכו "
@@ -1416,7 +1442,7 @@
         },
         "blind_target_thesis_he": "השבטים הבינו כי יוסף הצדיק הנבדל מן העולם אינו יכול לסבול שמץ פגם במעשיהם ואילו היה נשאר אצל אביו היו נדחים, ולכן היה מוכרח שיהיה במצרים."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "one_line_note_he": "עיינו בשפת אמת המבאר מדוע אכן היתה אמת אלוקית עמוקה בעמדת השבטים לשלוח את יוסף."

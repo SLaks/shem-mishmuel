@@ -970,16 +970,6 @@
             "text": "."
           },
           {
-            "raw_pos": 187,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 199,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 225,
             "replace_len": 1,
             "text": "."
@@ -1028,101 +1018,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5675-01-s11-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 9,
-        "char_end": 133,
-        "exact_text": "שמעון בן לקיש בשם ראב\"ע כתיב לכו ראו מפעלות אלקים וכתיב בתרי' הפך ים ליבשה למה וישנאו אותו בשביל שיקרע הים לפניהם פסים פם ים"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ד:ח׳",
-      "sefaria_ref": "Bereshit Rabbah 84:8",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
-      "canonical_excerpt_he": "...אַחֵר, פַּסִים, שֶׁהָיְתָה דַקָּה וְקַלָּה בְּיוֹתֵר וְנִטְמֶנֶת בְּפַס יַד. פַּסִּים, שֶׁהֵפִיסוּ עָלֶיהָ אֵיזֶה מֵהֶם יוֹלִיכָהּ לְאָבִיו, וְעָלַת לִיהוּדָה. פַּסִּים, עַל שֵׁם צָרוֹת שֶׁהִגִּיעוּהוּ, פֵּ\"א פּוֹטִיפַר, סמ\"ך סוֹחֲרִים, יו\"ד יִשְׁמְעֵאלִים, מ\"ם מִדְיָנִים. דָּבָר אַחֵר, פַּסִּים, רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ בְּשֵׁם רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה (תהלים סו, ה): לְכוּ וּרְאוּ מִפְעֲלוֹת אֱלֹהִים, וּכְתִיב בַּתְרֵיהּ (תהלים סו, ו): הָפַךְ יָם לְיַבָּשָׁה, לָמָּה וַיִּשְׂנְאוּ אֹתוֹ, בִּשְׁבִיל שֶׁיִּקָרַע הַיָּם לִפְנֵיהֶם, פַּסִּים,...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון תוך שימוש בראשי תיבות השמטת מילות הסוגריים וסיום מקוצר"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-01-s11-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7292,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8381,
-            "relevance": 0.8711,
-            "topic_alignment": 0.9056,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5675-01-s11-02",
-          "sefaria_ref": "Psalms 66:5",
-          "display_he": "תהלים ס״ו:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vayeshev-5675-01-s11-03",
-          "sefaria_ref": "Psalms 66:6",
-          "display_he": "תהלים ס״ו:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayeshev-5675-03-s01-01",
-          "sefaria_ref": "Genesis 37:4",
-          "display_he": "בראשית ל״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "extra_anchors": [
-        {
-          "char_start": 259,
-          "char_end": 274,
-          "exact_text": "לקרע הים בפניהם",
-          "quote_spans": [
-            [
-              519,
-              548
-            ]
-          ]
-        }
-      ],
-      "quote_spans": [
-        [
-          308,
-          558
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5675-01-s11-02",
       "seg_index": 1,
       "source_anchor": {
@@ -1140,7 +1035,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק כתוב \"לכו וראו\" בוי\"ו החיבור, ובשם משמואל הובא \"לכו ראו\"."
+        "girsa_variant_note_he": "בפסוק כתוב \"לכו וראו\" בוי\"ו החיבור, ובשם משמואל הובא \"לכו ראו\".",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1167,10 +1063,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_66.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_66.5",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-01-s11-01",
@@ -1228,10 +1124,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_66.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_66.6",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-01-s11-01",
@@ -1290,10 +1186,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.4",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-01-s11-01",
@@ -1309,7 +1205,162 @@
           87
         ]
       ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-08fd4e0b",
+      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-01-s11-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 9,
+        "char_end": 133,
+        "exact_text": "שמעון בן לקיש בשם ראב\"ע כתיב לכו ראו מפעלות אלקים וכתיב בתרי' הפך ים ליבשה למה וישנאו אותו בשביל שיקרע הים לפניהם פסים פם ים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ד:ח׳",
+      "sefaria_ref": "Bereshit Rabbah 84:8",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+      "canonical_excerpt_he": "...אַחֵר, פַּסִים, שֶׁהָיְתָה דַקָּה וְקַלָּה בְּיוֹתֵר וְנִטְמֶנֶת בְּפַס יַד. פַּסִּים, שֶׁהֵפִיסוּ עָלֶיהָ אֵיזֶה מֵהֶם יוֹלִיכָהּ לְאָבִיו, וְעָלַת לִיהוּדָה. פַּסִּים, עַל שֵׁם צָרוֹת שֶׁהִגִּיעוּהוּ, פֵּ\"א פּוֹטִיפַר, סמ\"ך סוֹחֲרִים, יו\"ד יִשְׁמְעֵאלִים, מ\"ם מִדְיָנִים. דָּבָר אַחֵר, פַּסִּים, רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ בְּשֵׁם רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה (תהלים סו, ה): לְכוּ וּרְאוּ מִפְעֲלוֹת אֱלֹהִים, וּכְתִיב בַּתְרֵיהּ (תהלים סו, ו): הָפַךְ יָם לְיַבָּשָׁה, לָמָּה וַיִּשְׂנְאוּ אֹתוֹ, בִּשְׁבִיל שֶׁיִּקָרַע הַיָּם לִפְנֵיהֶם, פַּסִּים,...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מהזיכרון תוך שימוש בראשי תיבות השמטת מילות הסוגריים וסיום מקוצר"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5675-01-s11-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7292,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8381,
+            "relevance": 0.871,
+            "topic_alignment": 0.9057,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5675-01-s11-02",
+          "sefaria_ref": "Psalms 66:5",
+          "display_he": "תהלים ס״ו:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5675-01-s11-03",
+          "sefaria_ref": "Psalms 66:6",
+          "display_he": "תהלים ס״ו:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5675-03-s01-01",
+          "sefaria_ref": "Genesis 37:4",
+          "display_he": "בראשית ל״ז:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 259,
+          "char_end": 274,
+          "exact_text": "לקרע הים בפניהם",
+          "quote_spans": [
+            [
+              519,
+              548
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          308,
+          558
+        ]
+      ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5675-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 162,
+        "char_end": 174,
+        "exact_text": "קריעת ים סוף"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים קי״ח ע״א",
+      "sefaria_ref": "Pesachim 118a:10",
+      "sefaria_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: נֹתֵן לֶחֶם לְכׇל בָּשָׂר, וְסָמִיךְ לֵיהּ: לְגֹזֵר יַם סוּף לִגְזָרִים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5675-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9034,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "quote_spans": [
+        [
+          100,
+          120
+        ]
+      ],
+      "angle_id": "ang-902a05b5",
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-04",
@@ -1329,7 +1380,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "חילוף נוסח בין מכפר על שפיכת דמים למכפרת על שפיכות"
+        "girsa_variant_note_he": "חילוף נוסח בין מכפר על שפיכת דמים למכפרת על שפיכות",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1360,7 +1412,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zevachim_88b.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zevachim_88b.6",
       "quote_spans": [
@@ -1402,7 +1454,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.6368,
+            "relevance": 0.6366,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1416,7 +1468,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_113a.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_113a.14",
       "quote_spans": [
@@ -1473,10 +1525,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_28.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_28.2",
       "apparatus_tier": "makor",
       "angle_id": "ang-b3bd5f45",
       "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת"
@@ -1526,10 +1578,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.3",
       "extra_anchors": [
         {
           "char_start": 287,
@@ -1595,10 +1647,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_10.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
@@ -1648,7 +1700,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Berakhot_57b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Berakhot_57b.10",
       "quote_spans": [
@@ -1658,6 +1710,64 @@
         ]
       ],
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5675-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 136,
+        "char_end": 148,
+        "exact_text": "קריעת ים סוף"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים קי״ח ע״א",
+      "sefaria_ref": "Pesachim 118a:10",
+      "sefaria_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: נֹתֵן לֶחֶם לְכׇל בָּשָׂר, וְסָמִיךְ לֵיהּ: לְגֹזֵר יַם סוּף לִגְזָרִים.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5675-03-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9034,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "quote_spans": [
+        [
+          100,
+          120
+        ]
+      ],
+      "angle_id": "ang-be8d732b",
+      "angle_label_he": "הבחנה רוחנית בתוך אותו מאכל כמים ויבשה שבקריעת ים סוף"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s13-01",
@@ -1704,7 +1814,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5-6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5-6",
       "quote_spans": [
@@ -1761,7 +1871,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Beshalach_28.53",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach_28.53",
       "quote_spans": [
@@ -1773,6 +1883,62 @@
       "apparatus_tier": "remez",
       "angle_id": "ang-a0bb2093",
       "angle_label_he": "ביאור מאמר יעקב אבינו לא מת והקושיא מן החניטה וההספד"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5675-03-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 129,
+        "char_end": 145,
+        "exact_text": "והים נקרע בזכותו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 84:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "canonical_excerpt_he": "...מוֹרִידָן לְמִצְרַיִם, יוֹסֵף. מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, הֲדָא הוּא דִכְתִיב (תהלים עז, יז): רָאוּךָ מַיִם אֱלֹהִים רָאוּךָ מַיִם יָחִילוּ, (חבקוק ג, י): נָתַן תְּהוֹם קוֹלוֹ, (תהלים שם, טז): גָּאַלְתָּ בִּזְרוֹעַ עַמֶּךָ בְּנֵי יַעֲקֹב וְיוֹסֵף, אָמַר רַבִּי יוּדָן בְּרַבִּי שִׁמְעוֹן אַף הַיַּרְדֵּן לֹא נִקְרַע אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף.... ... ...אוֹתָם כֻּלָּם, הֲדָא הוּא דִכְתִיב (עובדיה א, יח): וְהָיָה בֵית יַעֲקֹב אֵשׁ וּבֵית יוֹסֵף לֶהָבָה, וַיֵּשֶׁב יַעֲקֹב....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5675-03-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7779,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.8392,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "quote_spans": [
+        [
+          71,
+          97
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-02",
@@ -1818,13 +1984,80 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_31.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_31.3",
       "angle_id": "ang-3dc26890",
       "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-01-s14-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 333,
+        "char_end": 347,
+        "exact_text": "אסורה נא ואראה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות ג׳:ג׳",
+      "sefaria_ref": "Exodus 3:3",
+      "sefaria_url": "https://www.sefaria.org/Exodus_3.3",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר מֹשֶׁ֔ה אָסֻֽרָה־נָּ֣א וְאֶרְאֶ֔ה אֶת־הַמַּרְאֶ֥ה הַגָּדֹ֖ל הַזֶּ֑ה מַדּ֖וּעַ לֹא־יִבְעַ֥ר הַסְּנֶֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-01-s14-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.3",
+      "cited_via": [
+        {
+          "citation_id": "cit-vag-vayeshev-5675-01-14-067",
+          "sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+          "display_he": "כלי יקר על בראשית כ״ב:ד׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          19,
+          44
+        ]
+      ],
+      "angle_id": "ang-79100947",
+      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayeshev-5675-01-14-067",
@@ -1876,7 +2109,7 @@
       "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_22.4.1",
       "motif_id": "motif-exodus-3-3-mlt-asrh-03c918",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_22.4.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_22.4.1",
       "quote_spans": [
@@ -1894,73 +2127,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-01-s14-03",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 333,
-        "char_end": 347,
-        "exact_text": "אסורה נא ואראה"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות ג׳:ג׳",
-      "sefaria_ref": "Exodus 3:3",
-      "sefaria_url": "https://www.sefaria.org/Exodus_3.3",
-      "canonical_excerpt_he": "וַיֹּ֣אמֶר מֹשֶׁ֔ה אָסֻֽרָה־נָּ֣א וְאֶרְאֶ֔ה אֶת־הַמַּרְאֶ֥ה הַגָּדֹ֖ל הַזֶּ֑ה מַדּ֖וּעַ לֹא־יִבְעַ֥ר הַסְּנֶֽה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s14-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vag-vayeshev-5675-01-14-067",
-          "sefaria_ref": "Kli Yakar on Genesis 22:4:1",
-          "display_he": "כלי יקר על בראשית כ״ב:ד׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          19,
-          44
-        ]
-      ],
-      "angle_id": "ang-79100947",
-      "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
       "apparatus_tier": "makor"
     },
     {
@@ -2011,7 +2177,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_4.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pirkei_Avot_4.12",
       "quote_spans": [
@@ -2026,9 +2192,9 @@
       "citation_id": "cit-vayeshev-5675-01-s15-01",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 187,
-        "char_end": 199,
-        "exact_text": "דוישנאו אותו"
+        "char_start": 83,
+        "char_end": 94,
+        "exact_text": "שישנאו אותו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2066,17 +2232,24 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.4",
       "quote_spans": [
         [
           65,
           87
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 187,
+          "char_end": 199,
+          "exact_text": "דוישנאו אותו"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s15-02",
@@ -2123,7 +2296,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "quote_spans": [
@@ -2167,7 +2340,7 @@
         },
         "blind_target_thesis_he": "הים הטבעי נבקע בזכות יוסף מפני שהתגבר בקדושת נפשו ובקע יצרו הטבעי, כי לעולם נבקע הים הטבעי רק על ידי מעלה אלוקית נבדלת שהיה יוסף מיוחד בה בשמירת הערוה"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
       "guiding_question_he": "כיצד מרחיב השם משמואל את יסוד המהר\"ל על הנהגתו של יוסף מעל הטבע אל תפקיד הים עצמו כממוצע בשעת הקריעה?"
@@ -2204,7 +2377,7 @@
         },
         "blind_target_thesis_he": "תמיהת השבטים היתה איך הבדיל יוסף עצמו מכלל שנים עשר השבטים, ובאמת נתעלה יוסף שלא להיות בכלל השבטים ונסבב שמנשה ואפרים נעשו לשבטים ולוי נמנה בפני עצמו"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_4.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_4.5",
       "guiding_question_he": "מה בין ביאור השפת אמת שהבדלת יוסף ומכירתו הכשירו אותו להתרומם מעל מדרגת השבטים, לבין דברי השם משמואל ששנאת השבטים הייתה עצת ריחוק הכרחית עבור השבטים עצמם?"
@@ -2241,9 +2414,9 @@
         },
         "blind_target_thesis_he": "ביאור המדרגה שנתחדשה לישראל בקריעת ים סוף עד שנקראו עברים על שם שעברו ים שנוכחו כי המניעות והדחקות עצמן הן מקור לתוספת והשגה עצומה"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_7.1-3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_7.1-3",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_7.1-3",
       "guiding_question_he": "כיצד מאיר ביאור השם משמואל בפסח והגדה על שם עברים והפיכת הדחקות לתוספת מעלה את תכלית הניסיון שבקריעת ים סוף כאן?"
     },
     {
@@ -2278,7 +2451,7 @@
         },
         "blind_target_thesis_he": "מביא את אותו מדרש בבראשית רבה על מכירת יוסף וקריעת ים סוף ומקשה עליו ומציע ביאור על דרך הפרשת דרכים בענין דיבת אבר מן החי"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
       "one_line_note_he": "ראו באגרא דכלה המתרץ את תמיהת המדרש הזו דרך ענין אבר מן החי ולא דרך סוד הממוצע וההבדלה."

@@ -330,85 +330,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayigash-5673-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 51,
-        "char_end": 64,
-        "exact_text": "ונמכר בגניבתו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות כ״ב:ב׳",
-      "sefaria_ref": "Exodus 22:2",
-      "sefaria_url": "https://www.sefaria.org/Exodus_22.2",
-      "canonical_excerpt_he": "אִם־זָרְחָ֥ה הַשֶּׁ֛מֶשׁ עָלָ֖יו דָּמִ֣ים ל֑וֹ שַׁלֵּ֣ם יְשַׁלֵּ֔ם אִם־אֵ֣ין ל֔וֹ וְנִמְכַּ֖ר בִּגְנֵבָתֽוֹ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayigash-5673-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5673-02-s01-396",
-          "sefaria_ref": "Bereshit Rabbah 93:6",
-          "display_he": "בראשית רבה צ״ג:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          82,
-          107
-        ]
-      ],
-      "angle_id": "ang-33b4ca88",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Ibn Ezra HaKatzar on Exodus 22:2:2",
-          "display_he": "אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Ibn_Ezra_HaKatzar_on_Exodus_22.2.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "דין מכירת גנב כשאין לו",
-          "one_line_note_he": "אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם",
-          "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-cue-vayigash-5673-02-s01-396",
       "seg_index": 1,
       "source_anchor": {
@@ -474,7 +395,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
       "quote_spans": [
@@ -496,6 +417,85 @@
           "stance": "expands",
           "supercommentary_of": "Midrash Rabbah",
           "stance_note_he": "מרחיב את ענין המדרש המובא במאמר בביאור מעשה פרעה"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5673-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 51,
+        "char_end": 64,
+        "exact_text": "ונמכר בגניבתו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות כ״ב:ב׳",
+      "sefaria_ref": "Exodus 22:2",
+      "sefaria_url": "https://www.sefaria.org/Exodus_22.2",
+      "canonical_excerpt_he": "אִם־זָרְחָ֥ה הַשֶּׁ֛מֶשׁ עָלָ֖יו דָּמִ֣ים ל֑וֹ שַׁלֵּ֣ם יְשַׁלֵּ֔ם אִם־אֵ֣ין ל֔וֹ וְנִמְכַּ֖ר בִּגְנֵבָתֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5673-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_22.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_22.2",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5673-02-s01-396",
+          "sefaria_ref": "Bereshit Rabbah 93:6",
+          "display_he": "בראשית רבה צ״ג:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          82,
+          107
+        ]
+      ],
+      "angle_id": "ang-33b4ca88",
+      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Ibn Ezra HaKatzar on Exodus 22:2:2",
+          "display_he": "אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Ibn_Ezra_HaKatzar_on_Exodus_22.2.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "דין מכירת גנב כשאין לו",
+          "one_line_note_he": "אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם",
+          "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:"
         }
       ],
       "apparatus_tier": "makor"
@@ -546,10 +546,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_9.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_9.22",
       "quote_spans": [
         [
           24,
@@ -627,7 +627,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
       "quote_spans": [
@@ -645,8 +645,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 445,
-        "char_end": 472,
-        "exact_text": "להם ואתם עלו לשלום של אביכם"
+        "char_end": 463,
+        "exact_text": "להם ואתם עלו לשלום"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -669,13 +669,13 @@
         "audit_id": "aud-cit-vayigash-5673-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8696,
+          "composite_score": 0.8341,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
-            "relevance": 0.8845,
-            "topic_alignment": 0.8503,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8416,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -686,10 +686,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.17",
       "angle_id": "ang-ffd9efda",
       "expounding_sources": [
         {
@@ -703,13 +703,13 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Genesis_44.17",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           119,
-          160
+          146
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-09",
@@ -756,10 +756,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_119.121",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_119.121",
       "source_url": "https://www.sefaria.org/Psalms_119.121",
       "angle_id": "ang-03419055",
       "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
@@ -798,9 +798,9 @@
         "blind_target_thesis_he": "הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים."
       },
       "guiding_question_he": "מה מוסיף הישמח משה בקושייתו על סתירת דברי יהודה בין הסכמתו לעבדות לבין טענתו מן הדין?",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_4.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_4.1"
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_4.1"
     },
     {
       "parallel_id": "par-vayigash-5673-02-05",
@@ -833,9 +833,9 @@
         },
         "blind_target_thesis_he": "אוהל יעקב שואל מדוע טען יהודה למצרי מנימוסי ישראל ומשיב שטען מתוך הדין השכלי הכללי."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayigash_2.1",
+      "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
       "guiding_question_he": "כיצד מיישב האוהל יעקב את טענת השבטים מנימוסי התורה מול שליט מצרים בדרך הדין השכלי?"
     },
     {
@@ -870,9 +870,9 @@
         },
         "blind_target_thesis_he": "ישמח משה מקשר בין אזהרת יהודה כי כמוך כפרעה ובין הימנעות הצדיק מלסמוך על הנס."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_2.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_2.3",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_2.3",
       "shared_anchors": [
         "Bereshit Rabbah 93:6"
       ],

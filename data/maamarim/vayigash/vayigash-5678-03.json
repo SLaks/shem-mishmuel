@@ -297,7 +297,27 @@
             "text": "”"
           },
           {
+            "raw_pos": 271,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 283,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
             "raw_pos": 335,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 342,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 369,
             "replace_len": 0,
             "text": "“"
           }
@@ -385,10 +405,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.14",
       "angle_id": "ang-c0496d4f",
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
       "expounding_sources": [
@@ -451,7 +471,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_45.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_45.14.1",
       "quote_spans": [
@@ -553,7 +573,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
@@ -619,7 +639,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yoma_22b.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_22b.14",
       "apparatus_tier": "remez"
@@ -644,7 +664,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה מלאה של לשון הזוהר מלבד קיצור הכתיב בי במקום ביה"
+        "girsa_variant_note_he": "התאמה מלאה של לשון הזוהר מלבד קיצור הכתיב בי במקום ביה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -653,12 +674,12 @@
         "audit_id": "aud-cit-cue-vayigash-5678-03-s02-509",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8268,
+          "composite_score": 0.8267,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8909,
+            "relevance": 0.89,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -671,7 +692,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "quote_spans": [
@@ -730,9 +751,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bartenura_on_Torah,_Genesis_48.8.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
+      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah,_Genesis_48.8.1",
       "apparatus_tier": "remez"
     },
     {
@@ -789,7 +810,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_117a.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_117a.13",
       "angle_id": "ang-0a6cef12",
@@ -870,13 +891,74 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.14",
       "angle_id": "ang-c0496d4f",
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5678-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 271,
+        "char_end": 283,
+        "exact_text": "יוסף את אחיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayigash-5678-03-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8073,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5678-03-10",
+          "sefaria_ref": "Bereshit Rabbah 93:12",
+          "display_he": "בראשית רבה צ״ג:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-13048bf3",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
     },
     {
       "citation_id": "cit-vayigash-5678-03-10",
@@ -925,7 +1007,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
       "quote_spans": [
@@ -967,7 +1049,16 @@
           "stance_note_he": "מאשר את לשון המדרש בהפניה למקור הקשר שבין צואר למקדש"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5678-03-s03-01",
+          "sefaria_ref": "Genesis 37:2",
+          "display_he": "בראשית ל״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vc-vayigash-5678-03-s03-01",
@@ -1015,7 +1106,7 @@
       },
       "sefaria_url": "https://www.sefaria.org/Jeremiah_31.9",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_31.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_31.9",
       "quote_spans": [
@@ -1024,7 +1115,9 @@
           48
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-eb9da542",
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
     }
   ],
   "parallels": [
@@ -1059,9 +1152,9 @@
         },
         "blind_target_thesis_he": "הבכי על המקדשות באותה שעה היה סימן לגלות ורמז שישראל יחזרו למקדשם בבכי"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Divrei_David_on_Rashi,_Genesis_45.14.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Divrei_David_on_Rashi%2C_Genesis_45.14.1",
+      "source_version_url": "https://www.sefaria.org/Divrei_David_on_Rashi,_Genesis_45.14.1",
       "shared_anchors": [
         "Genesis 45:14",
         "Rashi on Genesis 45:14:1"
@@ -1099,7 +1192,7 @@
         },
         "blind_target_thesis_he": "הגמרא דורשת לשון רבים בצוארי בנימין וצואריו על בכיים לחורבן שני המקדשים ומשכן שילה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Megillah_16b.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Megillah_16b.2",
       "shared_anchors": [
@@ -1140,9 +1233,9 @@
         },
         "blind_target_thesis_he": "רשי דרש את המקדש מלשון צואר כמגדל השן והבדיל בין לשון רבים ליחיד"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bartenura_on_Torah,_Genesis_45.14.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah,_Genesis_45.14.1",
       "shared_anchors": [
         "Genesis 45:14",
         "Rashi on Genesis 45:14:1"
@@ -1181,9 +1274,9 @@
         },
         "blind_target_thesis_he": "פרי צדיק מבאר את בכיית יוסף על המקדש והצואר כתיקון קדושת האכילה והברית בעת ההתוודעות."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
+      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
       "shared_anchors": [
         "Genesis 45:14"
       ],
@@ -1220,9 +1313,9 @@
         },
         "blind_target_thesis_he": "כפילות הבכי על בנימין מוכיחה שהבכי הראשון על צוארי היה רמז נבואי לחורבן המקדשות"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Maskil_LeDavid,_Genesis_45.14.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Genesis_45.14.1",
+      "source_version_url": "https://www.sefaria.org/Maskil_LeDavid,_Genesis_45.14.1",
       "shared_anchors": [
         "Genesis 45:14",
         "Rashi on Genesis 45:14:1"
@@ -1230,5 +1323,25 @@
       "one_line_note_he": "הבחנת המשכיל לדוד בין בכייה בחורבן ראשון לנפילה בחורבן שני"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-vayigash-5678-03-s01-det01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 170,
+        "char_end": 180,
+        "exact_text": "וכבר דברנו"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 7:19",
+      "display_ref_he": "שם משמואל, ויגש תרע\"ז",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.7.19",
+      "target_excerpt_he": "וְלֹא יָכוֹל יוֹסֵף לְהִתְאַפֵּק לְכֹל הַנִּצָּבִים עָלָיו, וּמַשְׁמַע דְּאִלּוּ הָיָ' יָכוֹל עוֹד לְהִתְאַפֵּק לֹא הָיָ' עֲדַיִין מִתְוַדֵּעַ לָהֶם, וְיֵשׁ לִדְחוֹק שֶׁהָיָ' רוֹצֶה לְהִתְאַפֵּק לכה\"פ עַד שֶׁיֵּצְאוּ כׇּל הַנִּצָּבִים עָלָיו לְבַל יִצְטָרֵךְ לְצַוּוֹת לְהוֹצִיאָם, אֲבָל בַּמִּדְרָשׁ מְפוֹרָשׁ כֵּיוָן שֶׁרָאָה יוֹסֵף שֶׁהִסְכִּימָה דַּעְתָּם לְהַחֲרִיב אֶת מִצְרַיִם, אָמַר יוֹסֵף בְּלִבּוֹ מוּטָב שֶׁאֶתְוַדַּע לָהֶם וְאַל יַחֲרִיבוּ אֶת מִצְרַיִם מִכְּלָל דבלא\"ה לֹא הָיָ' עֲדַיִין מִתְוַדֵּעַ, וְזֶה תֵּימָא לָמָּה הָיָ' רוֹצֶה עוֹד לְעַכְּבָם וּלְצַעֵר אֶת אָבִיו הַזָּקֵן שֶׁהָיָ' יוֹשֵׁב עַל יַד",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.97,
+      "target_maamar_id": "vayigash-5677-02",
+      "target_seg_index": 1
+    }
+  ]
 }

@@ -811,7 +811,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21a.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21a.12",
       "quote_spans": [
@@ -870,7 +870,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b",
       "chain_children": [
@@ -895,64 +895,14 @@
           438
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-06-s02-03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 147,
-        "char_end": 165,
-        "exact_text": "על פתח חצירו ברה\"ר"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "תוספות על שבת כ״א ע״ב:ח׳:א׳",
-      "sefaria_ref": "Tosafot on Shabbat 21b:8:1",
-      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.8.1",
-      "canonical_excerpt_he": "מצוה להניחה על פתח ביתו מבחוץ - ומיירי דליכא חצר אלא בית עומד סמוך לרה\"ר אבל אם יש חצר לפני הבית מצוה להניח על פתח חצר דאמר לקמן חצר שיש לה ב' פתחים צריכה ב' נרות ואמרי' נמי נר שיש לה שני פיות עולה לשני בני אדם משמע לשני בתים ואם היו מניחים על פתחי בתיהם היה לזה מימין ולזה משמאל אבל אי מניחים על פתח החצר אתי שפיר:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "קיצור לשון התוספות בשינוי קל לצורך ההקשר"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-06-s02-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8422,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7238,
-            "relevance": 0.9,
-            "topic_alignment": 0.8046,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 150,
+          "char_end": 165,
+          "exact_text": "פתח חצירו ברה\"ר"
         }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.8.1",
-      "quote_spans": [
-        [
-          108,
-          118
-        ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-chanukah-5677-07-s02-01",
@@ -1000,7 +950,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
       "cited_via": [
@@ -1068,7 +1018,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yoma_6b.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
       "angle_id": "ang-ee50776a",
@@ -1122,10 +1072,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_113.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_113.1",
       "angle_id": "ang-925d194d",
       "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון",
       "apparatus_tier": "makor"
@@ -1176,7 +1126,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
       "quote_spans": [
@@ -1231,10 +1181,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_3.19",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_3.19",
       "quote_spans": [
         [
           134,
@@ -1289,7 +1239,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.3",
       "cited_via": [
@@ -1358,7 +1308,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
       "quote_spans": [
@@ -1421,7 +1371,7 @@
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
       "apparatus_tier": "remez"
@@ -1471,7 +1421,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_6.1",
       "quote_spans": [
@@ -1527,7 +1477,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
       "quote_spans": [
@@ -1573,9 +1523,9 @@
         },
         "blind_target_thesis_he": "פירוש הפרי מגדים משבצות זהב על דברי הטורי זהב בדין הדלקה עושה מצוה ובטעם שכבתה אין זקוק לה תוך השוואה לדברי הפרי חדש והלבוש"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_673.8.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim%2C_Mishbezot_Zahav_673.8.1",
+      "source_version_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_673.8.1",
       "guiding_question_he": "כיצד מתרגם השם משמואל את הבחנתו הלמדנית של הפרי מגדים בין מעשה ההדלקה להנחה להשקפה הפולמוסית נגד פילוסופיית יוון?"
     },
     {
@@ -1609,7 +1559,7 @@
         },
         "blind_target_thesis_he": "בירור שיטת רשי שאין מניחים על פתח החצר אלא על פתח בתיהם לעומת שיטת תוספות בפתח החצר והשלכתן על נר בעל שתי פיות ומהדרין"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
       "one_line_note_he": "דיוקי המהרש״א במחלוקת רש״י ותוספות במקום ההנחה בשבת כ״א עמוד ב"

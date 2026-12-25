@@ -163,6 +163,16 @@
             "text": "."
           },
           {
+            "raw_pos": 144,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 167,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 177,
             "replace_len": 0,
             "text": ":"
@@ -455,7 +465,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_22a.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_22a.2",
       "quote_spans": [
@@ -515,12 +525,19 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sotah_47a.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
-      "angle_id": "ang-c5970fc3",
+      "angle_id": "ang-b292e5f8",
       "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 144,
+          "char_end": 167,
+          "exact_text": "בשמאל מורה על שמאל דוחה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-07-s02-03",
@@ -568,7 +585,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "quote_spans": [
@@ -629,7 +646,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
       "quote_spans": [
@@ -698,7 +715,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Pinchas_105.37",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pinchas_105.37",
       "quote_spans": [
@@ -730,7 +747,8 @@
       "canonical_excerpt_he": "וַתָּבֹ֣אנָה אֶל־קִרְבֶּ֗נָה וְלֹ֤א נוֹדַע֙ כִּי־בָ֣אוּ אֶל־קִרְבֶּ֔נָה וּמַרְאֵיהֶ֣ן רַ֔ע כַּאֲשֶׁ֖ר בַּתְּחִלָּ֑ה וָאִיקָֽץ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -757,10 +775,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_41.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_41.21",
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5673-09-s02-017",
@@ -814,7 +832,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "tier": "iyun"
@@ -851,7 +869,7 @@
         },
         "blind_target_thesis_he": "מזוזה בימין מורה על אהבה והצלה ונר חנוכה משמאל מורה על קנאה להנקם מן האויב, וכשישראל זכאים נעשה גם השמאל ימין."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
       "guiding_question_he": "במה שונה ביאורו של השפת אמת לנר חנוכה בשמאל מצד מידת הקנאה לנקום מן האויב, מהסבר השם משמואל מצד שמאל הדוחה את קליפת הגאווה?"
@@ -888,9 +906,9 @@
         },
         "blind_target_thesis_he": "ביאור הלכת מזוזה בימין ונר חנוכה בשמאל לפי כיוון הכניסה והיציאה שהנר מאיר החוצה לרשות הרבים והקושי מבית שאין בו מזוזה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.1-11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.1-11",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.1-11",
       "guiding_question_he": "איזה פירוש נוסף מציע השם משמואל בפרשת מקץ למיקומו של נר חנוכה בשמאל הכניסה, וכיצד שני ההסברים מאירים זה את זה?",
       "target_maamar_id": "miketz-5674-01"
     }
@@ -915,6 +933,26 @@
           "anchor_text_he": "שבת כ״ב ע״א; סוטה מ״ז ע״א"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5673-09-s02-det01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 336,
+        "char_end": 347,
+        "exact_text": "כתבנו במק\"א"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 6:2",
+      "display_ref_he": "שם משמואל, חנוכה תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.6",
+      "target_excerpt_he": "בִּפְלוּגְתָּא דב\"ש וב\"ה דבש\"א פּוֹחֵת וְהוֹלֵךְ ובה\"א מוֹסִיף וְהוֹלֵךְ דְּטַעְמָא דב\"ש כְּנֶגֶד פָּרֵי הַחַג, וְטַעְמָא דב\"ה מִשּׁוּם דְּמַעֲלִין בַּקּוֹדֶשׁ וְאֵין מוֹרִידִין, יֵשׁ לְהָבִין הַדִּמְיוֹן מִפְּרִי הַחַג שֶׁשָּׁם מַקְרִיבִין שִׁבְעִים כְּנֶגֶד שִׁבְעִים אוּמּוֹת שֶׁלֹא יֵצָדֶה הָעוֹלָם מֵהֶם שַׁיָּיךְ לוֹמַר פּוֹחֵת וְהוֹלֵךְ, אֲבָל אֵיךְ יִתָּכֵן זֶה בַּנֵּרוֹת חֲנוּכָּה שֶׁאֵין אָנוּ מַדְלִיקִין עֲבוּר הָאוּמּוֹת כְּלָל, וְנִרְאֶה דְּהִנֵּה כֹּחַ הַיְּוָונִים הוּא חָכְמָה כמ\"ש המהר\"ל, וְהַחׇכְמָה בְּעֶצֶם הִיא טוֹבָה, וַאֲפִי' חׇכְמוֹת חִיצוֹנִיּוֹת יֵשׁ בָּהֶן צוֹרֶךְ לָעוֹלָם, וַאֲפִי'",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5672-05",
+      "target_seg_index": 2
     }
   ]
 }

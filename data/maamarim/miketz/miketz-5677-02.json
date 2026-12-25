@@ -118,6 +118,16 @@
             "raw_pos": 278,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 523,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 544,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -203,7 +213,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "quote_spans": [
@@ -239,9 +249,65 @@
           "stance_note_he": "מרחיב את לשון המדרש בביאור אופן הירידה למצרים"
         }
       ],
-      "angle_id": "ang-623a9599",
+      "angle_id": "ang-b2e39863",
       "angle_label_he": "הקבלת חנוכה ליוסף וקיום ישראל בגלות על ידי אורות ימי החול",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5677-02-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 523,
+        "char_end": 544,
+        "exact_text": "מלאכה לא קבילו עלייהו"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מגילה ה׳ ע״ב",
+      "sefaria_ref": "Megillah 5b",
+      "sefaria_url": "https://www.sefaria.org/Megillah_5b",
+      "canonical_excerpt_he": "...תֵּימָא בְּיוֹמֵיהּ — הֶסְפֵּד וְתַעֲנִית קַבִּילוּ עֲלַיְיהוּ, מְלָאכָה לָא קַבִּילוּ עֲלַיְיהוּ. דְּמֵעִיקָּרָא כְּתִיב: ״שִׂמְחָה וּמִשְׁתֶּה וְיוֹם טוֹב״, וּלְבַסּוֹף כְּתִיב: ״לַעֲשׂוֹת אוֹתָם יְמֵי מִשְׁתֶּה וְשִׂמְחָה״, וְאִילּוּ ״יוֹם טוֹב״ לָא כְּתִיב. וְאֶלָּא רַב... ... ...שֶׁל זֶה בָּזֶה? הָנֵי מִילֵּי בְּהֶסְפֵּד וּבְתַעֲנִית, אֲבָל מְלָאכָה — יוֹם אֶחָד וְתוּ לָא. אִינִי? וְהָא רַב חַזְיֵיהּ לְהָהוּא גַּבְרָא דַּהֲוָה קָא שָׁדֵי כִּיתָּנָא בְּפוּרַיָּא, וְלַטְיֵיהּ וְלָא צְמַח כִּיתָּנֵיהּ! הָתָם, בַּר יוֹמָא הֲוָה....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5677-02-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_5b",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_5b",
+      "quote_spans": [
+        [
+          67,
+          100
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -277,9 +343,9 @@
         },
         "blind_target_thesis_he": "נרות חנוכה והלל והודאה מתקנים את הראיה שבמוח ואת ההגדה שבלב כנגד קליפת יון."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_15.12",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_15.12",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_15.12",
       "guiding_question_he": "כיצד מקשר הרבי מסוכטשוב בפרשת וישב בין נרות חנוכה והלל והודאה לתיקון המוח והלב מול פגמי יוון?",
       "target_maamar_id": "vayeshev-5683-03"
     },
@@ -314,9 +380,9 @@
         },
         "blind_target_thesis_he": "בחנוכה ופורים מותר לעשות מלאכה והוא יום שמחה מלבד מנהג הנשים בזמן הדלקת הנרות."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_670.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Arukh_HaShulchan%2C_Orach_Chaim_670.8",
+      "source_version_url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_670.8",
       "one_line_note_he": "בערוך השולחן מבואר שחנוכה אינו יום טוב האסור במלאכה אלא ימי שמחה, מלבד מנהג הנשים בעת הדלקת הנרות זכר לנס שנעשה על"
     },
     {
@@ -351,7 +417,7 @@
         },
         "blind_target_thesis_he": "בחנוכה נפתח שער יראת שמים והנרות וההלל וההודאה מביאים להכנעה ולקידוש השם מתוך שפלות."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_4.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_4.5",
       "guiding_question_he": "כיצד מאיר הנס של חנוכה יראת שמים בלב ישראל ומאחד בין ההלל על גבורות ה׳ לבין ההודאה מתוך הכרה בשפלות עצמו?"

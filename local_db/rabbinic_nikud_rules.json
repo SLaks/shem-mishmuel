@@ -1754,6 +1754,223 @@
       "require_prev": [
         "עצמות"
       ]
+    },
+    {
+      "rule_id": "colloc_mipnei_tzevachin_noun",
+      "stem": "צווחין",
+      "target_pointed": "צְוָוחִין",
+      "allowed_prefixes": [
+        "",
+        "ב",
+        "מ",
+        "ד"
+      ],
+      "require_prev": [
+        "מפני",
+        "מתוך",
+        "מחמת",
+        "קול",
+        "רוב"
+      ]
+    },
+    {
+      "rule_id": "colloc_miftechei_construct",
+      "stem": "מפתחי",
+      "target_pointed": "מִפְתְּחֵי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "ל",
+        "מ",
+        "ד",
+        "ש"
+      ],
+      "forbid_next": [
+        "שפתים",
+        "שפתיים"
+      ]
+    },
+    {
+      "rule_id": "colloc_pen_yisarefu_nifal",
+      "stem": "ישרפו",
+      "target_pointed": "יִשָּׂרְפוּ",
+      "allowed_prefixes": [
+        "",
+        "ש"
+      ],
+      "require_prev": [
+        "פן",
+        "שלא",
+        "לבל"
+      ],
+      "forbid_next": [
+        "את",
+        "אותו",
+        "אותם",
+        "אותה"
+      ]
+    },
+    {
+      "rule_id": "colloc_aramaic_rabbah_great",
+      "stem": "רבא",
+      "target_pointed": "רַבָּא",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_prev_stems_proclitic": [
+        "תהומא",
+        "ימא",
+        "קלא",
+        "חילא",
+        "נהורא",
+        "רחימותא",
+        "חדוותא",
+        "דרגא",
+        "אילנא",
+        "שמא",
+        "טובא",
+        "ספרא",
+        "יומא"
+      ],
+      "forbid_prev": [
+        "אמר",
+        "ואמר",
+        "דאמר",
+        "כדאמר",
+        "לרבא",
+        "דרבא"
+      ]
+    },
+    {
+      "rule_id": "colloc_esek_hatorah_construct",
+      "stem": "עסק",
+      "target_pointed": "עֵסֶק",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "ל",
+        "מ",
+        "ד",
+        "ש",
+        "וב",
+        "ול",
+        "וד",
+        "וש"
+      ],
+      "require_next": [
+        "התורה",
+        "תורה",
+        "המצות",
+        "המצוות",
+        "מצוה",
+        "מצוות",
+        "העבודה"
+      ]
+    },
+    {
+      "rule_id": "colloc_leabdo_piel_inf",
+      "stem": "לאבדו",
+      "target_pointed": "לְאַבְּדוֹ",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ]
+    },
+    {
+      "rule_id": "colloc_sheet_raah_conj",
+      "stem": "עת",
+      "target_pointed": "עֵת",
+      "allowed_prefixes": [
+        "ש",
+        "כש",
+        "וש",
+        "דש"
+      ],
+      "require_next": [
+        "רעה",
+        "צרה",
+        "רצון",
+        "הכושר"
+      ]
+    },
+    {
+      "rule_id": "colloc_mesamei_piel",
+      "stem": "מסמא",
+      "target_pointed": "מְסַמֵּא",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש",
+        "ה",
+        "ד"
+      ]
+    },
+    {
+      "rule_id": "colloc_kaas_noun",
+      "stem": "כעס",
+      "target_pointed": "כַּעַס",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה",
+        "ב",
+        "ל",
+        "מ"
+      ],
+      "require_any_window": {
+        "prev_radius": 2,
+        "next_radius": 2,
+        "prev_tokens": [
+          "גם",
+          "כל",
+          "בלי",
+          "בלא",
+          "מתוך",
+          "ידי",
+          "שום",
+          "מדת",
+          "מידת"
+        ],
+        "next_tokens": [
+          "שהוא",
+          "הוא",
+          "גדול",
+          "ורצון"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_sheholido_3ms_obj",
+      "stem": "הולידו",
+      "target_pointed": "הוֹלִידוֹ",
+      "allowed_prefixes": [
+        "ש",
+        "וש",
+        "כש",
+        "ד"
+      ],
+      "require_prev": [
+        "היינו",
+        "דהיינו",
+        "פירוש",
+        "אביו",
+        "יעקב",
+        "אברהם",
+        "יצחק"
+      ],
+      "forbid_window": {
+        "radius": 4,
+        "match_proclitics": true,
+        "tokens": [
+          "מולידים",
+          "המולידים",
+          "אבות",
+          "הם",
+          "שהם"
+        ]
+      }
     }
   ]
 }

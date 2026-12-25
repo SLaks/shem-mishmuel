@@ -495,7 +495,21 @@
           },
           "resolves_step_id": "p2-m1"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 234,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 7,
@@ -622,7 +636,7 @@
       "discourse_role": "avodah_application",
       "resolves_kushya_ids": [],
       "source_raw": "והנה כמים פנים אל פנים מתעוררת בחי' זו גם בלב ישראל להתרפק על אהבתו ית\"ש למעלה מן הטעם והשכל, וזהו שבתדב\"א ימים יוצרו ולו אחד בהם, זה יום השבת לישראל שאדם מתרצה עם בניו ועם בני ביתו, וכבר אמרנו שזה רמז לישראל שהם בניו ובני ביתו של הקב\"ה, והאיש שאיננו שוטה המאבד מה שנותנין לו, נקל לו לקבוע בנפשו מדה זו בשבת, עד שישאר ממנה לימי החול:",
-      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
+      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
       "rashei_tevos": [
         {
           "char_start": 31,
@@ -656,6 +670,16 @@
             "raw_pos": 99,
             "replace_len": 0,
             "text": "”"
+          },
+          {
+            "raw_pos": 107,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 129,
+            "replace_len": 0,
+            "text": "‘"
           },
           {
             "raw_pos": 181,
@@ -753,7 +777,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
       "angle_id": "ang-1196d9f1",
@@ -856,10 +880,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_19.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_19.17",
       "apparatus_tier": "remez"
     },
     {
@@ -917,7 +941,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sanhedrin_46a.15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sanhedrin_46a.15",
       "angle_id": "ang-78044bf9",
@@ -973,7 +997,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הסבת לשון הפסוק מן אעביר אל יעביר והוספת כתיב מלא"
+        "girsa_variant_note_he": "הסבת לשון הפסוק מן אעביר אל יעביר והוספת כתיב מלא",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -999,10 +1024,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zechariah_13.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zechariah_13.2",
       "quote_spans": [
         [
           153,
@@ -1069,13 +1094,67 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_40.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_40.9",
       "angle_id": "ang-d1eff45a",
       "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-01-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 219,
+        "char_end": 234,
+        "exact_text": "וישמח ה' במעשיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ק״ד:ל״א",
+      "sefaria_ref": "Psalms 104:31",
+      "sefaria_url": "https://www.sefaria.org/Psalms_104.31",
+      "canonical_excerpt_he": "יְהִ֤י כְב֣וֹד יְהֹוָ֣ה לְעוֹלָ֑ם יִשְׂמַ֖ח יְהֹוָ֣ה בְּמַעֲשָֽׂיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-01-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6103,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.3216,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_104.31",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_104.31",
+      "angle_id": "ang-73440de7",
+      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-01-s07-01",
@@ -1123,7 +1202,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
       "quote_spans": [
@@ -1181,7 +1260,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_11.15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_11.15",
       "quote_spans": [
@@ -1197,6 +1276,71 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-iv-vaeschanan-5676-01-s08-01",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 107,
+        "char_end": 129,
+        "exact_text": "ימים יוצרו ולו אחד בהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים קל״ט:ט״ז",
+      "sefaria_ref": "Psalms 139:16",
+      "sefaria_url": "https://www.sefaria.org/Psalms_139.16",
+      "canonical_excerpt_he": "גׇּלְמִ֤י ׀ רָ֘א֤וּ עֵינֶ֗יךָ וְעַֽל־סִפְרְךָ֮ כֻּלָּ֢ם יִכָּ֫תֵ֥בוּ יָמִ֥ים יֻצָּ֑רוּ (ולא) [וְל֖וֹ] אֶחָ֣ד בָּהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vaeschanan-5676-01-s08-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_139.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_139.16",
+      "cited_via": [
+        {
+          "citation_id": "cit-vaeschanan-5676-01-08",
+          "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 1:2",
+          "display_he": "תנא דבי אליהו רבה א׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          69,
+          116
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vaeschanan-5676-01-08",
       "seg_index": 8,
       "source_anchor": {
@@ -1207,10 +1351,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תתפ״ח:ו׳",
-      "sefaria_ref": "Yalkut Shimoni on Nach 888:6",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
-      "canonical_excerpt_he": "ימים יוצרו ולו אחד בהם, רבי אליעזר אומר יומו של סיסרא, יומו של סנחריב, יומו של גוג ומגוג, ר' יהושע אומר שס\"ה ימים הם וליחידו של עולם אחד מהם, ר' לוי אמר זה יום הכפורים הכזה יהיה צום אבחרהו יום ענות אדם נפשו, ר' יצחק אמר זה יום השבת שנאמר זכור את יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך....",
+      "display_ref_he": "תנא דבי אליהו רבה א׳:ב׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 1:2",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_1.2",
+      "canonical_excerpt_he": "...ו מ״ג:י״ח) ואומר ולא תזכרנה הראשונות וגו' (ישעיהו ס״ה:י״ז). ימים יוצרו ולא אחד בהם (תהילים קל״ט:ט״ז) זה יום השבת לישראל כיצד אדם עושה מלאכה כל ששה ונח בשביעי נתרצה עם בניו ועם בני ביתו שוב אדם עושה מלאכה בפני אויביו כל ששה ימים ונח בשביעי שוכח כל צער שהיה לו כך הוא מדתו של אדם יום טובה משכח יום רעה. יום רעה משכח יום טובה. אמר להם הקב\"ה לישראל לא כתבתי לכם בתורתי לא ימוש ספר התורה הזה מפיך (יהושע א׳:ח׳) אע\"פ שאתם עושים מלאכה כל ששה ימים שבת יעשה כולו תורה. מכאן אמרו ישכים אדם וישנה בשבת וילך לבית הכנסת ולבית המדרש.... ......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1219,50 +1363,105 @@
         "girsa_variant_note_he": "קיצור ודילוג על אמצע המדרש תוך שמירת עיקר התוכן"
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-vaeschanan-5676-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7045,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.7966,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7288,
-            "relevance": 0.8006,
-            "topic_alignment": 0.8085,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.72,
+            "relevance": 0.669,
+            "topic_alignment": 0.8016,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_1.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_1.2",
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vaeschanan-5676-01-s08-01",
+          "sefaria_ref": "Psalms 139:16",
+          "display_he": "תהלים קל״ט:ט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          63,
+          187
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-01-s08-01",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 213,
+        "char_end": 227,
+        "exact_text": "בניו ובני ביתו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תתפ״ח:ו׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 888:6",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
+      "canonical_excerpt_he": "...יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך.... ... ...זכור את יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-01-s08-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
       "quote_spans": [
         [
-          0,
-          22
-        ],
-        [
-          220,
-          231
-        ],
-        [
-          300,
-          326
+          66,
+          83
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [
@@ -1339,9 +1538,9 @@
         },
         "blind_target_thesis_he": "ארץ ישראל היא בחינת מתנת חינם וביטול ולכן משה העמיד עצמו כעני והתפלל במדת תחנונים."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_8.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_8.2",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_8.2",
       "shared_anchors": [
         "Rashi on Deuteronomy 3:23:1"
       ],
@@ -1378,7 +1577,7 @@
         },
         "blind_target_thesis_he": "גור אריה מבאר בפירוש רשי שמשה למד מפסוק וחנותי שהשם נותן מתנת חינם ולכן התחנן."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_3.23.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_3.23.3",
       "shared_anchors": [

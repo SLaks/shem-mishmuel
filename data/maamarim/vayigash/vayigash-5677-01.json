@@ -155,7 +155,7 @@
       "discourse_role": "kushya",
       "resolves_kushya_ids": [],
       "source_raw": "ויש להבין מהו עמקות הדברים שהי' שם, שבפשיטות הרי יוסף הי' רוצה להתוודע להם, אלא שרצה לבדוק מקודם את אהבתם לבנימין ועד כמה ימסרו נפשם עליו, וכבמדרש כל הדברים שאתה קורא שדיבר יהודה ליוסף בפני אחיו וכו' הי' בהם פיוס ליוסף ופיוס לאחיו ופיוס לבנימין וכו', ואפי' למה שאיתא בספה\"ק שהי' רוצה לצערם כדי למרק החטא של המכירה נמי אין שייך לומר לשון עומק, ועוד הלשון מליאה צונן והי' מימי' צוננין ויפין, מה זה ענין להנמשל, והי' די לומר שהי' מימי' יפים וטובים:",
-      "source_nikud": "וְיֵשׁ לְהָבִין מַהוּ עַמְקוּת הַדְּבָרִים שֶׁהָיָ' שָׁם, שֶׁבִּפְשִׁיטוּת הֲרֵי יוֹסֵף הָיָ' רוֹצֶה לְהִתְוַודֵּעַ לָהֶם, אֶלָּא שֶׁרָצָה לִבְדּוֹק מִקּוֹדֶם אֶת אַהֲבָתָם לְבִנְיָמִין וְעַד כַּמָּה יִמְסְרוּ נַפְשָׁם עָלָיו, וְכִבְמִדְרַשׁ כׇּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא שֶׁדִּיבֵּר יְהוּדָה לְיוֹסֵף בִּפְנֵי אֶחָיו וכו' הָיָ' בָּהֶם פִּיּוּס לְיוֹסֵף וּפִיּוּס לְאֶחָיו וּפִיּוּס לְבִנְיָמִין וכו', וַאֲפִי' לְמַה שֶׁאֵיתָא בספה\"ק שֶׁהָיָ' רוֹצֶה לְצַעֲרָם כְּדֵי לְמָרֵק הַחֵטְא שֶׁל הַמְּכִירָה נַמִּי אֵין שַׁיָּיךְ לוֹמַר לְשׁוֹן עוֹמֶק, וְעוֹד הַלָּשׁוֹן מְלֵיאָה צוֹנֵן וְהָיָ' מֵימֶי' צוֹנְנִין וְיָפִין, מַה זֶה עִנְיָן לְהַנִּמְשָׁל, וְהָיָ' דַּי לוֹמַר שֶׁהָיָ' מֵימֶי' יָפִים וְטוֹבִים:",
+      "source_nikud": "וְיֵשׁ לְהָבִין מַהוּ עַמְקוּת הַדְּבָרִים שֶׁהָיָ' שָׁם, שֶׁבִּפְשִׁיטוּת הֲרֵי יוֹסֵף הָיָ' רוֹצֶה לְהִתְוַודֵּעַ לָהֶם, אֶלָּא שֶׁרָצָה לִבְדּוֹק מִקּוֹדֶם אֶת אַהֲבָתָם לְבִנְיָמִין וְעַד כַּמָּה יִמְסְרוּ נַפְשָׁם עָלָיו, וְכִבְמִדְרַשׁ כָּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא שֶׁדִּיבֵּר יְהוּדָה לְיוֹסֵף בִּפְנֵי אֶחָיו וכו' הָיָ' בָּהֶם פִּיּוּס לְיוֹסֵף וּפִיּוּס לְאֶחָיו וּפִיּוּס לְבִנְיָמִין וכו', וַאֲפִי' לְמַה שֶׁאֵיתָא בספה\"ק שֶׁהָיָ' רוֹצֶה לְצַעֲרָם כְּדֵי לְמָרֵק הַחֵטְא שֶׁל הַמְּכִירָה נַמִּי אֵין שַׁיָּיךְ לוֹמַר לְשׁוֹן עוֹמֶק, וְעוֹד הַלָּשׁוֹן מְלֵיאָה צוֹנֵן וְהָיָ' מֵימֶי' צוֹנְנִין וְיָפִין, מַה זֶה עִנְיָן לְהַנִּמְשָׁל, וְהָיָ' דַּי לוֹמַר שֶׁהָיָ' מֵימֶי' יָפִים וְטוֹבִים:",
       "rashei_tevos": [
         {
           "char_start": 195,
@@ -525,7 +525,21 @@
           },
           "resolves_step_id": "p4-m1"
         }
-      ]
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 344,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 357,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -1091,7 +1105,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "והנה כבר אמרנו בפרשיות הקודמות שיוסף הוא בחי' הראש של כלל ישראל, ויהודה בחי' לב, ולפי דברינו הנ\"ל יוסף הוא מבתי גואי, ויהודה מבתי בראי, וע\"כ נמצא ביוסף שלא הי' ניכר צדקתו בתהלוכתו ובתנועותיו כמ\"ש ויהי יוסף יפ\"ת ויפ\"מ שפירש\"י מסלסל בשערו כדי שיהי' נראה יפה, שאין זה ממדת הצדיקים, ובאמת שבזוה\"ק תפס עליו בזה, וע\"כ כתיב ותתפשהו בבגדו עיי\"ש, ונראה דכוונת יוסף להסתיר את מדותיו כדי שיהי' כחו כח נסתר, ועליון יותר, וכמו שבכלל בני' של רחל תפסו פלך שתיקה, וכן נראה כחו יפה בזה להסתיר עצמו עד להפליא, שאחיו החכמים והצדיקים לא הכירו בפרצוף פניו גודל מעלתו, וחשבוהו רק כחכם מחכמי אומה\"ע, ולא עוד אלא שחשדוהו שהעליל על בנימין כדי ללקחהו לקלון, שאפי' בן נח מצוה עליו, והרי ישבו אתו בסעודה והאריכו עמו איזה שעות כנראה מהכתוב, ולא הכירו צדקתו, ולא דבר קטן הוא להסתיר עצמו בפני אנשים חכמים וקדושי עליון כאלה, אך יהודה שהי' בחי' לב ומבתי בראי לא הי' לי כח זה אלא כל צדקתו הי' ניכר בתנועותיו ובהתלהבות ורגש נפשו:",
-      "source_nikud": "וְהִנֵּה כְּבָר אָמַרְנוּ בַּפָּרָשִׁיּוֹת הַקּוֹדְמוֹת שֶׁיּוֹסֵף הוּא בְּחִי' הָרֹאשׁ שֶׁל כְּלַל יִשְׂרָאֵל, וִיהוּדָה בְּחִי' לֵב, וּלְפִי דְּבָרֵינוּ הנ\"ל יוֹסֵף הוּא מִבָּתֵּי גַּוָּאֵי, וִיהוּדָה מִבָּתֵּי בַרָאֵי, וע\"כ נִמְצָא בְּיוֹסֵף שֶׁלֹּא הָיָ' נִיכָּר צִדְקָתוֹ בְּתַהֲלוּכָתוֹ וּבִתְנוּעוֹתָיו כמ\"ש וַיְהִי יוֹסֵף יפ\"ת ויפ\"מ שפירש\"י מְסַלְסֵל בְּשַׂעֲרוֹ כְּדֵי שֶׁיִּהְיֶ' נִרְאֶה יָפֶה, שֶׁאֵין זֶה מִמִּדַּת הַצַּדִּיקִים, וּבֶאֱמֶת שבזוה\"ק תָּפַס עָלָיו בָּזֶה, וע\"כ כְּתִיב וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ עיי\"ש, וְנִרְאֶה דְּכַוָּונַת יוֹסֵף לְהַסְתִּיר אֶת מִדּוֹתָיו כְּדֵי שֶׁיִּהְיֶ' כֹּחוֹ כֹּחַ נִסְתָּר, וְעֶלְיוֹן יוֹתֵר, וּכְמוֹ שֶׁבִּכְלַל בָּנֶי' שֶׁל רָחֵל תָּפְסוּ פֶּלֶךְ שְׁתִיקָה, וְכֵן נִרְאֶה כֹּחוֹ יָפֶה בָּזֶה לְהַסְתִּיר עַצְמוֹ עַד לְהַפְלִיא, שֶׁאֶחָיו הַחֲכָמִים וְהַצַּדִּיקִים לֹא הִכִּירוּ בְּפַרְצוּף פָּנָיו גּוֹדֶל מַעֲלָתוֹ, וַחֲשָׁבוּהוּ רַק כְּחָכָם מֵחַכְמֵי אומה\"ע, וְלֹא עוֹד אֶלָּא שֶׁחֲשָׁדוּהוּ שֶׁהֶעֱלִיל עַל בִּנְיָמִין כְּדֵי לִלְקָחָהוּ לְקָלוֹן, שֶׁאֲפִי' בֶּן נֹחַ מְצַוֶּה עָלָיו, וַהֲרֵי יָשְׁבוּ אִתּוֹ בִּסְעוּדָה וְהֶאֱרִיכוּ עִמּוֹ אֵיזֶה שָׁעוֹת כַּנִּרְאֶה מֵהַכָּתוּב, וְלֹא הִכִּירוּ צִדְקָתוֹ, וְלֹא דָּבָר קָטָן הוּא לְהַסְתִּיר עַצְמוֹ בִּפְנֵי אֲנָשִׁים חֲכָמִים וּקְדוֹשֵׁי עֶלְיוֹן כָּאֵלֶּה, אַךְ יְהוּדָה שֶׁהָיָ' בְּחִי' לֵב וּמִבָּתֵּי בַרָאֵי לֹא הָיָ' לִי כֹּחַ זֶה אֶלָּא כָּל צִדְקָתוֹ הָיָ' נִיכָּר בִּתְנוּעוֹתָיו וּבְהִתְלַהֲבוּת וּרְגַשׁ נַפְשׁוֹ:",
+      "source_nikud": "וְהִנֵּה כְּבָר אָמַרְנוּ בַּפָּרָשִׁיּוֹת הַקּוֹדְמוֹת שֶׁיּוֹסֵף הוּא בְּחִי' הָרֹאשׁ שֶׁל כְּלַל יִשְׂרָאֵל, וִיהוּדָה בְּחִי' לֵב, וּלְפִי דְּבָרֵינוּ הנ\"ל יוֹסֵף הוּא מִבָּתֵּי גַּוָּאֵי, וִיהוּדָה מִבָּתֵּי בַרָאֵי, וע\"כ נִמְצָא בְּיוֹסֵף שֶׁלֹּא הָיָ' נִיכָּר צִדְקָתוֹ בְּתַהֲלוּכָתוֹ וּבִתְנוּעוֹתָיו כמ\"ש וַיְהִי יוֹסֵף יפ\"ת ויפ\"מ שפירש\"י מְסַלְסֵל בְּשַׂעֲרוֹ כְּדֵי שֶׁיִּהְיֶ' נִרְאֶה יָפֶה, שֶׁאֵין זֶה מִמִּדַּת הַצַּדִּיקִים, וּבֶאֱמֶת שבזוה\"ק תָּפַס עָלָיו בָּזֶה, וע\"כ כְּתִיב וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ עיי\"ש, וְנִרְאֶה דְּכַוָּונַת יוֹסֵף לְהַסְתִּיר אֶת מִדּוֹתָיו כְּדֵי שֶׁיִּהְיֶ' כֹּחוֹ כֹּחַ נִסְתָּר, וְעֶלְיוֹן יוֹתֵר, וּכְמוֹ שֶׁבִּכְלַל בָּנֶי' שֶׁל רָחֵל תָּפְסוּ פֶּלֶךְ שְׁתִיקָה, וְכֵן נִרְאֶה כֹּחוֹ יָפֶה בָּזֶה לְהַסְתִּיר עַצְמוֹ עַד לְהַפְלִיא, שֶׁאֶחָיו הָחֲכָמִים וְהַצַּדִּיקִים לֹא הִכִּירוּ בְּפַרְצוּף פָּנָיו גּוֹדֶל מַעֲלָתוֹ, וַחֲשָׁבוּהוּ רַק כְּחָכָם מֵחַכְמֵי אומה\"ע, וְלֹא עוֹד אֶלָּא שֶׁחֲשָׁדוּהוּ שֶׁהֶעֱלִיל עַל בִּנְיָמִין כְּדֵי לִלְקָחָהוּ לְקָלוֹן, שֶׁאֲפִי' בֶּן נֹחַ מְצַוֶּה עָלָיו, וַהֲרֵי יָשְׁבוּ אִתּוֹ בִּסְעוּדָה וְהֶאֱרִיכוּ עִמּוֹ אֵיזֶה שָׁעוֹת כַּנִּרְאֶה מֵהַכָּתוּב, וְלֹא הִכִּירוּ צִדְקָתוֹ, וְלֹא דָּבָר קָטָן הוּא לְהַסְתִּיר עַצְמוֹ בִּפְנֵי אֲנָשִׁים חֲכָמִים וּקְדוֹשֵׁי עֶלְיוֹן כָּאֵלֶּה, אַךְ יְהוּדָה שֶׁהָיָ' בְּחִי' לֵב וּמִבָּתֵּי בַרָאֵי לֹא הָיָ' לִי כֹּחַ זֶה אֶלָּא כָּל צִדְקָתוֹ הָיָ' נִיכָּר בִּתְנוּעוֹתָיו וּבְהִתְלַהֲבוּת וּרְגַשׁ נַפְשׁוֹ:",
       "rashei_tevos": [
         {
           "char_start": 41,
@@ -1228,7 +1242,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "וכבר אמרנו במק\"א שענין זה עצמו הוא ההפרש בין שבת ליו\"ט, ששבת מצותו עונג שהוא במוח בלי התפעלות ורגש נפש, וע\"כ אין בו הלל ושמחה, אבל יו\"ט מצותו בהלל ושמחה ורגש נפש, ושמחה היא התפשטות אף באיברים החיצונים עד שלפעמים מביא לידי ריקוד, וע\"כ מובן מה דאיתא בספה\"ק ששבת הוא יוסף שזהו מדתו, אבל יו\"ט שתלוי בקידש ב\"ד שהוא ר\"ח ומתיחס לדהמע\"ה ע\"כ יו\"ט מתיחס ליהודה, ויש לומר שזהו שיסד האר\"י ז\"ל בזמירות שלו רשימין וסתימין בגו כל עלמין ברם עתיק יומין הלא בטיש בטישין, והיינו בגו כל עלמין לרבות בא עלמין עלאין שלגודל מעלת השבת אף בעלמין עלאין אין בו אלא רושם בעלמא והוא סתום מאד ומחסד ה' שבטיש בהרשימו להורידה ללב ישראל, וזה יהא רעוא קמי' דישרי' על עמי' וגו', אבל יו\"ט אין בו ענין זה אלא התגלות קדושה כנ\"ל:",
-      "source_nikud": "וּכְבָר אָמַרְנוּ במק\"א שֶׁעִנְיָן זֶה עַצְמוֹ הוּא הַהֶפְרֵשׁ בֵּין שַׁבָּת ליו\"ט, שֶׁשַּׁבָּת מִצְוָתוֹ עוֹנֶג שֶׁהוּא בַּמּוֹחַ בְּלִי הִתְפַּעֲלוּת וּרְגַשׁ נֶפֶשׁ, וע\"כ אֵין בּוֹ הַלֵּל וְשִׂמְחָה, אֲבָל יו\"ט מִצְוָתוֹ בְּהַלֵּל וְשִׂמְחָה וּרְגַשׁ נֶפֶשׁ, וְשִׂמְחָה הִיא הִתְפַּשְּׁטוּת אַף בְּאֵיבָרִים הַחִיצוֹנִים עַד שֶׁלִּפְעָמִים מֵבִיא לִידֵי רִיקּוּד, וע\"כ מוּבָן מַה דְּאִיתָא בספה\"ק שֶׁשַּׁבָּת הוּא יוֹסֵף שֶׁזֶּהוּ מִדָּתוֹ, אֲבָל יו\"ט שֶׁתָּלוּי בְּקִידֵּשׁ ב\"ד שֶׁהוּא ר\"ח וּמִתְיַחֵס לדהמע\"ה ע\"כ יו\"ט מִתְיַחֵס לִיהוּדָה, וְיֵשׁ לוֹמַר שֶׁזֶּהוּ שֶׁיָּסַד האר\"י ז\"ל בִּזְמִירוֹת שֶׁלּוֹ רְשִׁימִין וּסְתִימִין בְּגוֹ כׇּל עָלְמִין בְּרַם עַתִּיק יוֹמִין הֲלֹא בַּטֵּישׁ בְּטִישִׁין, וְהַיְינוּ בְּגוֹ כׇּל עָלְמִין לְרַבּוֹת בָּא עָלְמִין עִלָּאִין שֶׁלְּגוּדָל מַעֲלַת הֵשַׁבְתְּ אַף בְּעָלְמִין עִלָּאִין אֵין בּוֹ אֶלָּא רוֹשֶׁם בְּעָלְמָא וְהוּא סָתוּם מְאֹד וּמֵחֶסֶד ה' שֶׁבָּטֵישׁ בְּהִרְשִׁימוּ לְהוֹרִידָהּ לַלֵּב יִשְׂרָאֵל, וְזֶה יְהֵא רַעֲוָא קַמֵּי' דִּישְׁרֵי' עַל עִמֵּי' וגו', אֲבָל יו\"ט אֵין בּוֹ עִנְיָן זֶה אֶלָּא הִתְגַּלּוּת קְדוּשָּׁה כנ\"ל:",
+      "source_nikud": "וּכְבָר אָמַרְנוּ במק\"א שֶׁעִנְיָן זֶה עַצְמוֹ הוּא הַהֶפְרֵשׁ בֵּין שַׁבָּת ליו\"ט, שֶׁשַּׁבָּת מִצְוָתוֹ עוֹנֶג שֶׁהוּא בַּמּוֹחַ בְּלִי הִתְפַּעֲלוּת וּרְגַשׁ נֶפֶשׁ, וע\"כ אֵין בּוֹ הַלֵּל וְשִׂמְחָה, אֲבָל יו\"ט מִצְוָתוֹ בְּהַלֵּל וְשִׂמְחָה וּרְגַשׁ נֶפֶשׁ, וְשִׂמְחָה הִיא הִתְפַּשְּׁטוּת אַף בְּאֵיבָרִים הַחִיצוֹנִים עַד שֶׁלִּפְעָמִים מֵבִיא לִידֵי רִיקּוּד, וע\"כ מוּבָן מַה דְּאִיתָא בספה\"ק שֶׁשַּׁבָּת הוּא יוֹסֵף שֶׁזֶּהוּ מִדָּתוֹ, אֲבָל יו\"ט שֶׁתָּלוּי בְּקִידֵּשׁ ב\"ד שֶׁהוּא ר\"ח וּמִתְיַחֵס לדהמע\"ה ע\"כ יו\"ט מִתְיַחֵס לִיהוּדָה, וְיֵשׁ לוֹמַר שֶׁזֶּהוּ שֶׁיָּסַד האר\"י ז\"ל בִּזְמִירוֹת שֶׁלּוֹ רְשִׁימִין וּסְתִימִין בְּגוֹ כׇּל עָלְמִין בְּרַם עַתִּיק יוֹמִין הֲלֹא בַּטֵּישׁ בְּטִישִׁין, וְהַיְינוּ בְּגוֹ כׇּל עָלְמִין לְרַבּוֹת בָּא עָלְמִין עִלָּאִין שֶׁלְּגוּדָל מַעֲלַת הֵשַׁבְתְּ אַף בְּעָלְמִין עִלָּאִין אֵין בּוֹ אֶלָּא רוֹשֶׁם בְּעָלְמָא וְהוּא סָתוּם מְאֹד וּמֵחֶסֶד ה' שֶׁבָּטֵישׁ בְּהִרְשִׁימוּ לְהוֹרִידָהּ לְלֵב יִשְׂרָאֵל, וְזֶה יְהֵא רַעֲוָא קַמֵּי' דִּישְׁרֵי' עַל עִמֵּי' וגו', אֲבָל יו\"ט אֵין בּוֹ עִנְיָן זֶה אֶלָּא הִתְגַּלּוּת קְדוּשָּׁה כנ\"ל:",
       "rashei_tevos": [
         {
           "char_start": 11,
@@ -1528,7 +1542,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "ויש לומר שזה הי' החילוק בין יוסף לאחיו [שהם תחת יהודה כי יהודה מלך עליהם] כי כל צדיק רוצה להנהיג לזולתו באותו דרך שזכה הוא בה, כידוע, וע\"כ יוסף שהוא בחי' מוח ושכל ושבת כנ\"ל ביכר את דרכו בקודש כנ\"ל, ויהודה שהוא בחי' לב ויו\"ט ביכר את דרכו בקודש, וזהו שבחלום יוסף והנה אנחנו מאלמים אלומים בתוך השדה והנה תסיבנה אלומותיכם ותשתחונה לאלומתי, כמו קדושת יו\"ט שמסתעף מקדושת שבת כידוע, אך אחיו מיאנו בזה, ואמרו לו בלשון תימא המלוך תמלוך עלינו וגו', והיינו שלהנהגת הדור מוטב ההתפעלות כנ\"ל, כמו טענת נדב ואביהוא כנ\"ל, ובאמת ששניהם צדקו יחדיו שהרי יוסף הי' מלך עליהם ומי מורידן למצרים יוסף, מי מכלכלן יוסף, הים והירדן לא נקרעו אלא בזכותו של יוסף, וכן בצאתם ממצרים הי' משרע\"ה הגואל ומנהיג הדור לא כאשר חשבו נדו\"א, אבל אח\"כ חזר הדבר ליהודה וזכה בה דוד המע\"ה עד עולם, ויתבאר עוד לפנינו טעמו של דבר:",
-      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּה הָיָ' הַחִילּוּק בֵּין יוֹסֵף לְאֶחָיו [שֶׁהֵם תַּחַת יְהוּדָה כִּי יְהוּדָה מֶלֶךְ עֲלֵיהֶם] כִּי כָּל צַדִּיק רוֹצֶה לְהַנְהִיג לְזוּלָתוֹ בְּאוֹתוֹ דֶּרֶךְ שֶׁזָּכָה הוּא בָּהּ, כַּיָּדוּעַ, וע\"כ יוֹסֵף שֶׁהוּא בְּחִי' מוֹחַ וְשֵׂכֶל וְשַׁבָּת כנ\"ל בִּיכֵּר אֶת דַּרְכּוֹ בַּקּוֹדֶשׁ כנ\"ל, וִיהוּדָה שֶׁהוּא בְּחִי' לֵב ויו\"ט בִּיכֵּר אֶת דַּרְכּוֹ בַּקּוֹדֶשׁ, וְזֶהוּ שֶׁבַּחֲלוֹם יוֹסֵף וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלוּמִּים בְּתוֹךְ הַשָּׂדֶה וְהִנֵּה תָּסֵיבְנָה אֲלוּמּוֹתֵיכֶם וְתִשְׁתַּחֲוֶנָה לַאֲלוּמָּתִי, כְּמוֹ קְדוּשַּׁת יו\"ט שֶׁמִּסְתַּעֵף מִקְּדוּשַּׁת שַׁבָּת כַּיָּדוּעַ, אַךְ אֶחָיו מֵיאֲנוּ בָּזֶה, וְאָמְרוּ לוֹ בִּלְשׁוֹן תֵּימָא הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ וגו', וְהַיְינוּ שֶׁלְּהַנְהָגַת הַדּוֹר מוּטָב הַהִתְפַּעֲלוּת כנ\"ל, כְּמוֹ טַעֲנַת נָדָב וַאֲבִיהוּא כנ\"ל, וּבֶאֱמֶת שֶׁשְּׁנֵיהֶם צָדְקוּ יַחְדָּיו שֶׁהֲרֵי יוֹסֵף הָיָ' מֶלֶךְ עֲלֵיהֶם וּמִי מוֹרִידָן לְמִצְרַיִם יוֹסֵף, מִי מְכַלְכְּלָן יוֹסֵף, הַיָּם וְהַיַּרְדֵּן לֹא נִקְרְעוּ אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, וְכֵן בְּצֵאתָם מִמִּצְרַיִם הָיָ' משרע\"ה הַגּוֹאֵל וּמַנְהִיג הַדּוֹר לֹא כַּאֲשֶׁר חָשְׁבוּ נדו\"א, אֲבָל אח\"כ חָזַר הַדָּבָר לִיהוּדָה וְזָכָה בָּהּ דָּוִד המע\"ה עַד עוֹלָם, וְיִתְבָּאֵר עוֹד לְפָנֵינוּ טַעְמוֹ שֶׁל דָּבָר:",
+      "source_nikud": "וְיֵשׁ לוֹמַר שֶׁזֶּה הָיָ' הַחִילּוּק בֵּין יוֹסֵף לְאֶחָיו [שֶׁהֵם תַּחַת יְהוּדָה כִּי יְהוּדָה מָלַךְ עֲלֵיהֶם] כִּי כָּל צַדִּיק רוֹצֶה לְהַנְהִיג לְזוּלָתוֹ בְּאוֹתוֹ דֶּרֶךְ שֶׁזָּכָה הוּא בָּהּ, כַּיָּדוּעַ, וע\"כ יוֹסֵף שֶׁהוּא בְּחִי' מוֹחַ וְשֵׂכֶל וְשַׁבָּת כנ\"ל בִּיכֵּר אֶת דַּרְכּוֹ בַּקּוֹדֶשׁ כנ\"ל, וִיהוּדָה שֶׁהוּא בְּחִי' לֵב ויו\"ט בִּיכֵּר אֶת דַּרְכּוֹ בַּקּוֹדֶשׁ, וְזֶהוּ שֶׁבַּחֲלוֹם יוֹסֵף וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלוּמִּים בְּתוֹךְ הַשָּׂדֶה וְהִנֵּה תָּסֵיבְנָה אֲלוּמּוֹתֵיכֶם וְתִשְׁתַּחֲוֶנָה לַאֲלוּמָּתִי, כְּמוֹ קְדוּשַּׁת יו\"ט שֶׁמִּסְתַּעֵף מִקְּדוּשַּׁת שַׁבָּת כַּיָּדוּעַ, אַךְ אֶחָיו מֵיאֲנוּ בָּזֶה, וְאָמְרוּ לוֹ בִּלְשׁוֹן תֵּימָא הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ וגו', וְהַיְינוּ שֶׁלְּהַנְהָגַת הַדּוֹר מוּטָב הַהִתְפַּעֲלוּת כנ\"ל, כְּמוֹ טַעֲנַת נָדָב וַאֲבִיהוּא כנ\"ל, וּבֶאֱמֶת שֶׁשְּׁנֵיהֶם צָדְקוּ יַחְדָּיו שֶׁהֲרֵי יוֹסֵף הָיָ' מָלַךְ עֲלֵיהֶם וּמִי מוֹרִידָן לְמִצְרַיִם יוֹסֵף, מִי מְכַלְכְּלָן יוֹסֵף, הַיָּם וְהַיַּרְדֵּן לֹא נִקְרְעוּ אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף, וְכֵן בְּצֵאתָם מִמִּצְרַיִם הָיָ' משרע\"ה הַגּוֹאֵל וּמַנְהִיג הַדּוֹר לֹא כַּאֲשֶׁר חָשְׁבוּ נדו\"א, אֲבָל אח\"כ חָזַר הַדָּבָר לִיהוּדָה וְזָכָה בָּהּ דָּוִד המע\"ה עַד עוֹלָם, וְיִתְבָּאֵר עוֹד לְפָנֵינוּ טַעְמוֹ שֶׁל דָּבָר:",
       "rashei_tevos": [
         {
           "char_start": 134,
@@ -1731,7 +1745,7 @@
       "discourse_role": "diyuk",
       "resolves_kushya_ids": [],
       "source_raw": "ובזה יש לפרש גם ענין בנימין שיוסף רצה ללקחהו לעבד, ויהודה מסר נפשו עבור בנימין אף שבפשיטות הי' כל זה רק תחבולה ליוסף לבדוק אותם באהבתו, מ\"מ הנה הי' זה לפועל דמיוני לענין הנ\"ל, והיינו דהנה בהמ\"ק נקרא צואר וברש\"י ויפול על צוארי בנימין אחיו ויבך, שבכה על שני מקדשות שעתידין להיות בחלקו של בנימין שיחרבו, ובנימין בכה על צואריו על משכן שילה שהוא בחלקו של יוסף וסופו לחרב, ובזוה\"ק לא מסיים שיהי' משכן שילה נמי נקרא צואר והביא לזה מקרא כמגדל דוד צוארך וגו', והא דבהמ\"ק נקרא צואר הגיד כ\"ק אבי אדומו\"ר זצללה\"ה משום דצואר הוא אמצעי בין הראש להגוף, כן בהמ\"ק הוא אמצעי בין עולם עליון לעולם התחתון, עכת\"ד, ויש לומר דמה\"ט הוא בחלקו של בנימין, דכך הוא מדתו צדיק דלתתא והוא אמצעי בין יוסף שהוא הראש לאחיו שהם בבחי' גוף בערך יוסף שהרי הם בחי' לב כנ\"ל, ובמדרש שילהי ויחי שאמר יוסף לאחיו אני הראש ואתם הגוף, ע\"כ בנימין הוא בחי' צואר, ומה\"ט הוא בחלקו של בנימין, אמצעי בחלקו של אמצעי:",
-      "source_nikud": "וּבָזֶה יֵשׁ לְפָרֵשׁ גַּם עִנְיַן בִּנְיָמִין שֶׁיּוֹסֵף רָצָה לִלְקָחָהוּ לְעֶבֶד, וִיהוּדָה מָסַר נַפְשׁוֹ עֲבוּר בִּנְיָמִין אַף שֶׁבִּפְשִׁיטוּת הָיָ' כׇּל זֶה רַק תַּחְבּוּלָה לְיוֹסֵף לִבְדּוֹק אוֹתָם בְּאַהֲבָתוֹ, מ\"מ הִנֵּה הָיָ' זֶה לַפּוֹעֵל דִּמְיוֹנִי לָעִנְיָן הנ\"ל, וְהַיְינוּ דְּהִנֵּה בהמ\"ק נִקְרָא צַוָּאר וברש\"י וַיִּפּוֹל עַל צַוְּארֵי בִּנְיָמִין אָחִיו וַיֵּבְךְּ, שְׂבָכָה עַל שְׁנֵי מִקְדָּשׁוֹת שֶׁעֲתִידִין לִהְיוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין שֶׁיֶּחֶרְבוּ, וּבִנְיָמִין בָּכָה עַל צַוָּארָיו עַל מִשְׁכַּן שִׁילֹה שֶׁהוּא בְּחֶלְקוֹ שֶׁל יוֹסֵף וְסוֹפוֹ לֵחָרֵב, ובזוה\"ק לֹא מְסַיֵּים שֶׁיִּהְיֶ' מִשְׁכַּן שִׁילֹה נַמִּי נִקְרָא צַוָּאר וְהֵבִיא לָזֶה מִקְּרָא כְּמִגְדַּל דָּוִד צַוָּארֵךְ וגו', וְהָא דבהמ\"ק נִקְרָא צַוָּאר הִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה מִשּׁוּם דְּצַוָּאר הוּא אֶמְצָעִי בֵּין הָרֹאשׁ לְהַגּוּף, כֵּן בהמ\"ק הוּא אֶמְצָעִי בֵּין עוֹלָם עֶלְיוֹן לְעוֹלָם הַתַּחְתּוֹן, עכת\"ד, וְיֵשׁ לוֹמַר דמה\"ט הוּא בְּחֶלְקוֹ שֶׁל בִּנְיָמִין, דְּכָךְ הוּא מִדָּתוֹ צַדִּיק דִּלְתַתָּא וְהוּא אֶמְצָעִי בֵּין יוֹסֵף שֶׁהוּא הָרֹאשׁ לְאֶחָיו שֶׁהֵם בִּבְחִי' גּוּף בְּעֵרֶךְ יוֹסֵף שֶׁהֲרֵי הֵם בְּחִי' לֵב כנ\"ל, וּבַמִּדְרָשׁ שִׁילְהֵי וַיְחִי שֶׁאָמַר יוֹסֵף לְאֶחָיו אֲנִי הָרֹאשׁ וְאַתֶּם הַגּוּף, ע\"כ בִּנְיָמִין הוּא בְּחִי' צַוָּאר, ומה\"ט הוּא בְּחֶלְקוֹ שֶׁל בִּנְיָמִין, אֶמְצָעִי בְּחֶלְקוֹ שֶׁל אֶמְצָעִי:",
+      "source_nikud": "וּבָזֶה יֵשׁ לְפָרֵשׁ גַּם עִנְיַן בִּנְיָמִין שֶׁיּוֹסֵף רָצָה לִלְקָחָהוּ לְעֶבֶד, וִיהוּדָה מָסַר נַפְשׁוֹ עֲבוּר בִּנְיָמִין אַף שֶׁבִּפְשִׁיטוּת הָיָ' כׇּל זֶה רַק תַּחְבּוּלָה לְיוֹסֵף לִבְדּוֹק אוֹתָם בְּאַהֲבָתוֹ, מ\"מ הִנֵּה הָיָ' זֶה לַפּוֹעֵל דִּמְיוֹנִי לָעִנְיָן הנ\"ל, וְהַיְינוּ דְּהִנֵּה בהמ\"ק נִקְרָא צַוָּאר וברש\"י וַיִּפּוֹל עַל צַוְּארֵי בִנְיָמִין אָחִיו וַיֵּבְךְּ, שֶׁבָּכָה עַל שְׁנֵי מִקְדָּשׁוֹת שֶׁעֲתִידִין לִהְיוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין שֶׁיֶּחֶרְבוּ, וּבִנְיָמִין בָּכָה עַל צַוָּארָיו עַל מִשְׁכַּן שִׁילֹה שֶׁהוּא בְּחֶלְקוֹ שֶׁל יוֹסֵף וְסוֹפוֹ לֵחָרֵב, ובזוה\"ק לֹא מְסַיֵּים שֶׁיִּהְיֶ' מִשְׁכַּן שִׁילֹה נַמִּי נִקְרָא צַוָּאר וְהֵבִיא לָזֶה מִקְּרָא כְּמִגְדַּל דָּוִד צַוָּארֵךְ וגו', וְהָא דבהמ\"ק נִקְרָא צַוָּאר הִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה מִשּׁוּם דְּצַוָּאר הוּא אֶמְצָעִי בֵּין הָרֹאשׁ לְהַגּוּף, כֵּן בהמ\"ק הוּא אֶמְצָעִי בֵּין עוֹלָם עֶלְיוֹן לְעוֹלָם הַתַּחְתּוֹן, עכת\"ד, וְיֵשׁ לוֹמַר דמה\"ט הוּא בְּחֶלְקוֹ שֶׁל בִּנְיָמִין, דְּכָךְ הוּא מִדָּתוֹ צַדִּיק דִּלְתַתָּא וְהוּא אֶמְצָעִי בֵּין יוֹסֵף שֶׁהוּא הָרֹאשׁ לְאֶחָיו שֶׁהֵם בִּבְחִי' גּוּף בְּעֵרֶךְ יוֹסֵף שֶׁהֲרֵי הֵם בְּחִי' לֵב כנ\"ל, וּבַמִּדְרָשׁ שִׁילְהֵי וַיְחִי שֶׁאָמַר יוֹסֵף לְאֶחָיו אֲנִי הָרֹאשׁ וְאַתֶּם הַגּוּף, ע\"כ בִּנְיָמִין הוּא בְּחִי' צַוָּאר, ומה\"ט הוּא בְּחֶלְקוֹ שֶׁל בִּנְיָמִין, אֶמְצָעִי בְּחֶלְקוֹ שֶׁל אֶמְצָעִי:",
       "rashei_tevos": [
         {
           "char_start": 136,
@@ -2387,10 +2401,10 @@
           29
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.18",
       "apparatus_tier": "makor",
       "angle_id": "ang-bbdb8025",
       "angle_label_he": "הקדמת המדרש המשווה את פניית יהודה ליוסף לדליית מים מבאר"
@@ -2440,10 +2454,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_20.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_20.5",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5677-01-s02-465",
@@ -2515,7 +2529,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "angle_id": "ang-b9f669e2",
@@ -2538,8 +2552,8 @@
       "seg_index": 3,
       "source_anchor": {
         "char_start": 147,
-        "char_end": 194,
-        "exact_text": "כל הדברים שאתה קורא שדיבר יהודה ליוסף בפני אחיו"
+        "char_end": 244,
+        "exact_text": "כל הדברים שאתה קורא שדיבר יהודה ליוסף בפני אחיו וכו' הי' בהם פיוס ליוסף ופיוס לאחיו ופיוס לבנימין"
       },
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
@@ -2562,12 +2576,12 @@
         "audit_id": "aud-cit-vayigash-5677-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7222,
+          "composite_score": 0.7115,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.8602,
+            "relevance": 0.9387,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2582,7 +2596,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.9",
       "angle_id": "ang-0c92acec",
@@ -2613,7 +2627,7 @@
       "quote_spans": [
         [
           32,
-          109
+          255
         ]
       ]
     },
@@ -2664,7 +2678,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "quote_spans": [
@@ -2770,10 +2784,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_3.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_3.4",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5677-01-s04-467",
@@ -2880,7 +2894,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_524",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_524",
       "angle_id": "ang-9b404d49",
@@ -2951,7 +2965,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Chagigah_5b.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chagigah_5b.11",
       "quote_spans": [
@@ -3009,13 +3023,63 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_5.19",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
       "angle_id": "ang-8a3af43c",
       "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-vayigash-5677-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 344,
+        "char_end": 357,
+        "exact_text": "אענך בסתר רעם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״א:ח׳",
+      "sefaria_ref": "Psalms 81:8",
+      "canonical_excerpt_he": "בַּצָּרָ֥ה קָרָ֗אתָ וָאֲחַ֫לְּצֶ֥ךָּ אֶ֭עֶנְךָ בְּסֵ֣תֶר רַ֑עַם אֶבְחׇנְךָ֨ עַל־מֵ֖י מְרִיבָ֣ה סֶֽלָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayigash-5677-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_81.8",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_81.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_81.8"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s07-01",
@@ -3064,7 +3128,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.3.1",
       "quote_spans": [
@@ -3122,7 +3186,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Chukat_13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Chukat_13.1",
       "quote_spans": [
@@ -3182,7 +3246,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.3.1",
       "quote_spans": [
@@ -3229,6 +3293,62 @@
         }
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5677-01-s08-01",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 543,
+        "char_end": 556,
+        "exact_text": "משרע\"ה לתועלת"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "canonical_excerpt_he": "...תן כי עבודת הקדש עליהם בכתף ישאו ולא חדשו הלוים כלום אלא מפי משה ומשה מפי הקודש, על הפסוק הראשון אמרו כן שנאמר (דברי הימים א ט״ו:י״ד) ויתקדשו הכהנים והלוים להעלות את ארון ה' אלהי ישראל כאשר צוה משה בדבר ה' בכתפם במוטות עליהם והיכן צוה משה ולבני קהת לא נתן ומשה מפי הקדש שהעיד עליו הכתוב בדבר ה' ולא אמרו והיכן צוהו ה' אלהי ישראל לאהרן אבל צירף שם גם הפסוק הנאמר אחר תיקון המשמרות כולן כי אחר חלוקת הלוים הזכיר חלוקת הכהנים ואמר (שם כ\"ד) אלה פקודתם לעבודתם לבוא לבית ה' כמשפטם ביד אהרן אביהם כאשר צוהו ה' אלהי ישראל, ע\"י משה רבינו עליו השלום, וכל זה לומר שלא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5677-01-s08-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8189,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.6973,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "quote_spans": [
+        [
+          523,
+          543
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5677-01-09",
@@ -3279,7 +3399,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_9b.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_9b.2",
       "apparatus_tier": "makor"
@@ -3335,6 +3455,64 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-iv-vayigash-5677-01-s10-01",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 196,
+        "char_end": 205,
+        "exact_text": "ויהי יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:ו׳",
+      "sefaria_ref": "Genesis 39:6",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.6",
+      "canonical_excerpt_he": "וַיַּעֲזֹ֣ב כׇּל־אֲשֶׁר־לוֹ֮ בְּיַד־יוֹסֵף֒ וְלֹא־יָדַ֤ע אִתּוֹ֙ מְא֔וּמָה כִּ֥י אִם־הַלֶּ֖חֶם אֲשֶׁר־ה֣וּא אוֹכֵ֑ל וַיְהִ֣י יוֹסֵ֔ף יְפֵה־תֹ֖אַר וִיפֵ֥ה מַרְאֶֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5677-01-s10-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_39.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_39.6",
+      "quote_spans": [
+        [
+          116,
+          132
+        ]
+      ],
+      "angle_id": "ang-54ad6a2d",
+      "angle_label_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
+    },
+    {
       "citation_id": "cit-cue-vayigash-5677-01-s10-469",
       "seg_index": 10,
       "source_anchor": {
@@ -3381,7 +3559,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
       "quote_spans": [
@@ -3472,7 +3650,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
       "quote_spans": [
@@ -3481,8 +3659,6 @@
           378
         ]
       ],
-      "angle_id": "ang-dcfb7437",
-      "angle_label_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
       "apparatus_tier": "makor"
     },
     {
@@ -3531,7 +3707,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.13",
       "attribution_note_he": "לשון הזמר שייסד האר״י ז״ל מובא במפורש בשער הכוונות בדרושי קידוש ליל שבת.",
@@ -3586,7 +3762,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
       "angle_id": "ang-ee3aa221",
@@ -3628,8 +3804,8 @@
       "seg_index": 13,
       "source_anchor": {
         "char_start": 249,
-        "char_end": 317,
-        "exact_text": "שבחלום יוסף והנה אנחנו מאלמים אלומים בתוך השדה והנה תסיבנה אלומותיכם"
+        "char_end": 334,
+        "exact_text": "שבחלום יוסף והנה אנחנו מאלמים אלומים בתוך השדה והנה תסיבנה אלומותיכם ותשתחונה לאלומתי"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3652,16 +3828,16 @@
         "audit_id": "aud-cit-vayigash-5677-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8532,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.7964,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7778,
-            "relevance": 0.7731,
-            "topic_alignment": 0.8467,
+            "lexical_fidelity": 0.6955,
+            "relevance": 0.7003,
+            "topic_alignment": 0.7825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3669,10 +3845,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
       "angle_id": "ang-63861c63",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "expounding_sources": [
@@ -3685,16 +3861,6 @@
           "one_line_note_he": "מדקדק בשינוי שבין החלום הראשון לחלום השני לעניין שנאת האחים וקנאתם ביוסף.",
           "excerpt_he": "ויקנאו בו אחיו ואביו שמר את הדבר. הנה הדקדוק שדקדקו המפרשים ז\"ל כאן הוא מבואר כי שינוי גדול יש בחלום הב' מן הראשון דבחלום ראשון כתיב שנאה ויוסיפו עוד שנוא אותו ובחלום ב' כתיב ויקנאו בו אחיו ולא נזכר שנאה. גם עוד צריך לקשר הדברים יחד ויקנאו וגו' ואביו שמר וגו' ויובן בס\"ד כי הנה רבינו מהר\"ם אלשיך ז\"ל הקשה ע\"פ ויראו אחיו"
         }
-      ],
-      "quote_spans": [
-        [
-          11,
-          76
-        ],
-        [
-          122,
-          151
-        ]
       ],
       "apparatus_tier": "makor"
     },
@@ -3743,10 +3909,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.8",
       "quote_spans": [
         [
           26,
@@ -3804,7 +3970,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "quote_spans": [
@@ -3813,9 +3979,72 @@
           550
         ]
       ],
-      "angle_id": "ang-f99dc242",
+      "angle_id": "ang-edfb92df",
       "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5677-01-s14-01",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 211,
+        "char_end": 251,
+        "exact_text": "ויפול על צוארי בנימין אחיו ויבך, שבכה על"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:י״ד",
+      "sefaria_ref": "Genesis 45:14",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.14",
+      "canonical_excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayigash-5677-01-s14-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7737,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.93,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "DANGLING_PREFIX_TAIL"
+          ],
+          "recommended_action": "blind_review_span_boundary_integrity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.14",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5677-01-15",
+          "sefaria_ref": "Rashi on Genesis 45:14:1",
+          "display_he": "רש\"י על בראשית מ״ה:י״ד:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-c0496d4f",
+      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
     },
     {
       "citation_id": "cit-vayigash-5677-01-15",
@@ -3864,7 +4093,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_45.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_45.14.1",
       "angle_id": "ang-6fba3edc",
@@ -3909,7 +4138,16 @@
         }
       ],
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5677-01-s14-01",
+          "sefaria_ref": "Genesis 45:14",
+          "display_he": "בראשית מ״ה:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5677-01-s14-472",
@@ -3958,9 +4196,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_8.85-10.99",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Vayigash_8.85-10.99",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_8.85-10.99",
       "quote_spans": [
         [
           71,
@@ -4014,10 +4252,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.3",
       "quote_spans": [
         [
           11,
@@ -4104,7 +4342,7 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
       "quote_spans": [
@@ -4160,10 +4398,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.18",
       "quote_spans": [
         [
           0,
@@ -4220,7 +4458,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_1.1.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_1.1.3",
       "angle_id": "ang-78cb9f2e",
@@ -4309,7 +4547,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_2.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_2.13",
       "apparatus_tier": "makor"
@@ -4359,10 +4597,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_20.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_20.5",
       "angle_id": "ang-4959f3c4",
       "angle_label_he": "השלמת פירוש המדרש בהתכללות כל השבטים ויניקתם זה מזה אחר",
       "expounding_sources": [
@@ -4395,63 +4633,6 @@
         }
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5677-01-s17-01",
-      "seg_index": 17,
-      "source_anchor": {
-        "char_start": 104,
-        "char_end": 120,
-        "exact_text": "התחילו הכל דולין"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ג:ד׳",
-      "sefaria_ref": "Bereshit Rabbah 93:4",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
-      "canonical_excerpt_he": "דָּבָר אַחֵר, וַיִּגַּשׁ אֵלָיו יְהוּדָה וגו', כְּתִיב (משלי כ, ה): מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ וגו', לִבְאֵר עֲמֻקָּה מְלֵאָה צוֹנֵן וְהָיוּ מֵימֶיהָ צוֹנְנִין וְיָפִין וְלֹא הָיְתָה בְּרִיָּה יְכוֹלָה לִשְׁתּוֹת הֵימֶנָּה, בָּא אֶחָד וְקָשַׁר חֶבֶל בְּחֶבֶל וְנִימָה בְּנִימָה מְשִׁיחָה בִּמְשִׁיחָה וְדָלָה הֵימֶנָּה וְשָׁתָה, הִתְחִילוּ הַכֹּל דּוֹלִין הֵימֶנָּה וְשׁוֹתִין, כָּךְ לֹא זָז יְהוּדָה מֵשִׁיב לְיוֹסֵף דָּבָר עַל דָּבָר עַד שֶׁעָמַד עַל לִבּוֹ.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5677-01-s17-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.4",
-      "quote_spans": [
-        [
-          336,
-          362
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5677-01-s17-02",
@@ -4501,10 +4682,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.1",
       "quote_spans": [
         [
           136,
@@ -4566,7 +4747,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
       "apparatus_tier": "remez"
@@ -4605,9 +4786,9 @@
       },
       "guiding_question_he": "השווה בין פירוש המאמר כאן לבאר הצוננת של יוסף לבין שיטת הזוהר המובאת במאמר הקודם.",
       "target_maamar_id": "vayigash-5673-01",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11"
     },
     {
       "parallel_id": "par-vayigash-5677-01-02",
@@ -4640,9 +4821,9 @@
         "blind_target_thesis_he": "המאמר דורש את מדרש מים עמוקים על יוסף כתורה שבכתב ויהודה כתורה שבעל פה המתאחדים בהגשה."
       },
       "guiding_question_he": "כיצד מפרש השפת אמת את עצה בלב איש ביחס לתורה שבעל פה לעומת הנהגת המוח כאן?",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_10.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_10.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_10.3"
     },
     {
       "parallel_id": "par-vayigash-5677-01-05",
@@ -4711,7 +4892,7 @@
         },
         "blind_target_thesis_he": "שפת אמת מפרש את משל הבאר העמוקה והחבלים כדבקות נקודת התורה וחיבור השבטים ליוסף."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_11.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_11.3",
       "shared_anchors": [
@@ -4750,7 +4931,7 @@
         },
         "blind_target_thesis_he": "יוסף בכה על צוארי בנימין על חורבן שני המקדשים בחלקו, ובנימין בכה על משכן שילה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Megillah_16b.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Megillah_16b.2",
       "shared_anchors": [
@@ -4791,7 +4972,7 @@
         },
         "blind_target_thesis_he": "אכילת ישראל מחוללת ייחוד קודשא בריך הוא ושכינתא בבחינת ויגש אליו דא תקרבתא מלכא במלכא."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Likutei_Moharan_62.1.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Likutei_Moharan_62.1.2",
       "shared_anchors": [

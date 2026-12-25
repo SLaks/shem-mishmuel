@@ -267,6 +267,16 @@
             "text": "”"
           },
           {
+            "raw_pos": 173,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 187,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
             "raw_pos": 270,
             "replace_len": 0,
             "text": "“"
@@ -551,114 +561,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-cue-vayigash-5673-04-s01-398",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 180,
-        "exact_text": "וירא את העגלות וגו' ר' לוי בשם, יוחנן בר שאול אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה הערופה הייתי עוסק הה\"ד וירא את העגלות ותחי רוח"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה צ״ד:ג׳",
-      "sefaria_ref": "Bereshit Rabbah 94:3",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "canonical_excerpt_he": "...דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז): וַיַּרְא אֶת הָעֲגָלוֹת, אוֹתָן עֲגָלוֹת שֶׁשָּׁלַח פַּרְעֹה לָשֵׂאת אוֹתוֹ, הָיְתָה עֲבוֹדַת כּוֹכָבִים חֲקוּקָה עֲלֵיהֶם עָמַד יְהוּדָה וּשְׂרָפָן, לָמוּד הוּא הַשֵּׁבֶט לִהְיוֹת שׂוֹרֵף עֲבוֹדַת כּוֹכָבִים. רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "דילוג על דרשה באמצע בתיבת וגו והוספת ה הידיעה בערופה"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5673-04-s01-398",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9161,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.85,
-            "relevance": 0.9458,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5673-04-s01-01",
-          "sefaria_ref": "Genesis 45:27",
-          "display_he": "בראשית מ״ה:כ״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "quote_spans": [
-        [
-          66,
-          89
-        ],
-        [
-          276,
-          546
-        ]
-      ],
-      "angle_id": "ang-7a2845fd",
-      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Rashi on Bereshit Rabbah 94:3:2",
-          "display_he": "רש\"י על בראשית רבה צ״ד:ג׳:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.3.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "סימן העגלות שמסר יוסף ליעקב",
-          "one_line_note_he": "רש\"י על המדרש מביא פירוש שסימן העגלות רמז לפרשת עגלות המשכן.",
-          "excerpt_he": "בשעה שפרשתי ממך הלא בפרשת עגלות של משכן הייתי עוסק:"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 94:3:2",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "מדוע לא האמין יעקב",
-          "one_line_note_he": "מקשר את המשל באין מאמינים לשקרם של האחים בכתונת שגרם ליעקב שלא יאמין להם",
-          "excerpt_he": "אין מאמינים אותו וכן אחי יוסף ע\"י ששקרו במה שאמרו הכר נא הכתונת בנך היא וכבר הרגיש יעקב בשקרותם. לכן גם עתה לא האמין להם:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב ומחיל את דברי המדרש ישירות על מעשה האחים ויעקב"
-        }
-      ],
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 291,
-          "char_end": 311,
-          "exact_text": "עגלה הערופה הי' עוסק",
-          "quote_spans": [
-            [
-              453,
-              485
-            ]
-          ]
-        }
-      ]
-    },
-    {
       "citation_id": "cit-iv-vayigash-5673-04-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -703,10 +605,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.27",
       "quote_spans": [
         [
           76,
@@ -773,6 +675,114 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-vayigash-5673-04-s01-398",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 180,
+        "exact_text": "וירא את העגלות וגו' ר' לוי בשם, יוחנן בר שאול אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה הערופה הייתי עוסק הה\"ד וירא את העגלות ותחי רוח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה צ״ד:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 94:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "canonical_excerpt_he": "...דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז): וַיַּרְא אֶת הָעֲגָלוֹת, אוֹתָן עֲגָלוֹת שֶׁשָּׁלַח פַּרְעֹה לָשֵׂאת אוֹתוֹ, הָיְתָה עֲבוֹדַת כּוֹכָבִים חֲקוּקָה עֲלֵיהֶם עָמַד יְהוּדָה וּשְׂרָפָן, לָמוּד הוּא הַשֵּׁבֶט לִהְיוֹת שׂוֹרֵף עֲבוֹדַת כּוֹכָבִים. רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "דילוג על דרשה באמצע בתיבת וגו והוספת ה הידיעה בערופה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5673-04-s01-398",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9161,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.85,
+            "relevance": 0.9458,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5673-04-s01-01",
+          "sefaria_ref": "Genesis 45:27",
+          "display_he": "בראשית מ״ה:כ״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "quote_spans": [
+        [
+          66,
+          89
+        ],
+        [
+          276,
+          546
+        ]
+      ],
+      "angle_id": "ang-7a2845fd",
+      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Rashi on Bereshit Rabbah 94:3:2",
+          "display_he": "רש\"י על בראשית רבה צ״ד:ג׳:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.3.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "סימן העגלות שמסר יוסף ליעקב",
+          "one_line_note_he": "רש\"י על המדרש מביא פירוש שסימן העגלות רמז לפרשת עגלות המשכן.",
+          "excerpt_he": "בשעה שפרשתי ממך הלא בפרשת עגלות של משכן הייתי עוסק:"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 94:3:2",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "מדוע לא האמין יעקב",
+          "one_line_note_he": "מקשר את המשל באין מאמינים לשקרם של האחים בכתונת שגרם ליעקב שלא יאמין להם",
+          "excerpt_he": "אין מאמינים אותו וכן אחי יוסף ע\"י ששקרו במה שאמרו הכר נא הכתונת בנך היא וכבר הרגיש יעקב בשקרותם. לכן גם עתה לא האמין להם:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב ומחיל את דברי המדרש ישירות על מעשה האחים ויעקב"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 291,
+          "char_end": 311,
+          "exact_text": "עגלה הערופה הי' עוסק",
+          "quote_spans": [
+            [
+              453,
+              485
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "citation_id": "cit-vayigash-5673-04-03",
       "seg_index": 1,
       "source_anchor": {
@@ -818,10 +828,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.28",
       "angle_id": "ang-ff8e8809",
       "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
@@ -884,9 +894,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_7.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma%2C_Vayigash_7.1",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_7.1",
       "quote_spans": [
         [
           68,
@@ -991,7 +1001,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "quote_spans": [
@@ -1051,10 +1061,150 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_19.47",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_19.47",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5673-04-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 173,
+        "char_end": 187,
+        "exact_text": "טרוף טורף יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ל״ג",
+      "sefaria_ref": "Genesis 37:33",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.33",
+      "canonical_excerpt_he": "וַיַּכִּירָ֤הּ וַיֹּ֙אמֶר֙ כְּתֹ֣נֶת בְּנִ֔י חַיָּ֥ה רָעָ֖ה אֲכָלָ֑תְהוּ טָרֹ֥ף טֹרַ֖ף יוֹסֵֽף׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayigash-5673-04-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.33",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.33",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5673-04-05",
+          "sefaria_ref": "Zohar, Vayigash 11:116",
+          "display_he": "זוהר הקדוש, ויגש י״א:קט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-95cff618",
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5673-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 192,
+        "char_end": 215,
+        "exact_text": "כי ארד אל בני אבל שאולה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ל״ה",
+      "sefaria_ref": "Genesis 37:35",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.35",
+      "canonical_excerpt_he": "וַיָּקֻ֩מוּ֩ כׇל־בָּנָ֨יו וְכׇל־בְּנֹתָ֜יו לְנַחֲמ֗וֹ וַיְמָאֵן֙ לְהִתְנַחֵ֔ם וַיֹּ֕אמֶר כִּֽי־אֵרֵ֧ד אֶל־בְּנִ֛י אָבֵ֖ל שְׁאֹ֑לָה וַיֵּ֥בְךְּ אֹת֖וֹ אָבִֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayigash-5673-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.35",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.35",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5673-04-05",
+          "sefaria_ref": "Zohar, Vayigash 11:116",
+          "display_he": "זוהר הקדוש, ויגש י״א:קט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b23f3886",
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Da'at Zekenim on Genesis 37:35:2",
+          "display_he": "דעת זקנים ל״ז:ל״ה:ב׳",
+          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_37.35.2",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "אבלות יעקב והסתרת חיות יוסף",
+          "one_line_note_he": "דעת זקנים מפרש מדוע לא גילה הקב\"ה ליעקב המתאבל שיוסף חי מפני שיתופו בחרם השבטים.",
+          "excerpt_he": "ויבך אותו אביו. פירש\"י יצחק היה בוכה מצרתו של יעקב אבל לא היה מתאבל כי היה יודע שהוא חי ולא רצה לגלות ליעקב מפני כבוד השכינה כדפרי' לעיל לענין מי שהחרים ושתפו להקב\"ה עמהן שלא לגלות הדבר ואע\"פ שכתוב מגיד דבריו ליעקב לא הגיד מפני החרם וכשירדו למצרים ומצאוהו חי אז התירו החרם ושרתה עליו שכינה כדכתיב ותחי רוח יעקב אביהם."
+        }
+      ],
+      "quote_spans": [
+        [
+          89,
+          130
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-04-05",
@@ -1106,6 +1256,13 @@
       },
       "chain_children": [
         {
+          "citation_id": "cit-iv-vayigash-5673-04-s02-02",
+          "sefaria_ref": "Genesis 37:33",
+          "display_he": "בראשית ל״ז:ל״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
           "citation_id": "cit-iv-vayigash-5673-04-s02-01",
           "sefaria_ref": "Genesis 37:35",
           "display_he": "בראשית ל״ז:ל״ה",
@@ -1114,88 +1271,9 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5673-04-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 192,
-        "char_end": 215,
-        "exact_text": "כי ארד אל בני אבל שאולה"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ל״ה",
-      "sefaria_ref": "Genesis 37:35",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.35",
-      "canonical_excerpt_he": "וַיָּקֻ֩מוּ֩ כׇל־בָּנָ֨יו וְכׇל־בְּנֹתָ֜יו לְנַחֲמ֗וֹ וַיְמָאֵן֙ לְהִתְנַחֵ֔ם וַיֹּ֕אמֶר כִּֽי־אֵרֵ֧ד אֶל־בְּנִ֛י אָבֵ֖ל שְׁאֹ֑לָה וַיֵּ֥בְךְּ אֹת֖וֹ אָבִֽיו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayigash-5673-04-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayigash-5673-04-05",
-          "sefaria_ref": "Zohar, Vayigash 11:116",
-          "display_he": "זוהר הקדוש, ויגש י״א:קט״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-b23f3886",
-      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Da'at Zekenim on Genesis 37:35:2",
-          "display_he": "דעת זקנים ל״ז:ל״ה:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_37.35.2",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "אבלות יעקב והסתרת חיות יוסף",
-          "one_line_note_he": "דעת זקנים מפרש מדוע לא גילה הקב\"ה ליעקב המתאבל שיוסף חי מפני שיתופו בחרם השבטים.",
-          "excerpt_he": "ויבך אותו אביו. פירש\"י יצחק היה בוכה מצרתו של יעקב אבל לא היה מתאבל כי היה יודע שהוא חי ולא רצה לגלות ליעקב מפני כבוד השכינה כדפרי' לעיל לענין מי שהחרים ושתפו להקב\"ה עמהן שלא לגלות הדבר ואע\"פ שכתוב מגיד דבריו ליעקב לא הגיד מפני החרם וכשירדו למצרים ומצאוהו חי אז התירו החרם ושרתה עליו שכינה כדכתיב ותחי רוח יעקב אביהם."
-        }
-      ],
-      "quote_spans": [
-        [
-          89,
-          130
-        ]
-      ],
       "apparatus_tier": "makor"
     },
     {
@@ -1294,17 +1372,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.24",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.24",
       "quote_spans": [
         [
           33,
           62
         ]
       ],
-      "angle_id": "ang-004b68c6",
+      "angle_id": "ang-17fa260a",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
@@ -1353,10 +1431,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.26",
       "quote_spans": [
         [
           91,
@@ -1434,7 +1512,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_45.26.1",
       "quote_spans": [
         [
           94,
@@ -1478,7 +1556,7 @@
         "blind_target_thesis_he": "ישמח משה מזכיר את סוד הארי בפרשת שופטים ומקשה מדוע נשלח סימן עגלה ערופה להוכחת צדקת יוסף."
       },
       "guiding_question_he": "כיצד מבאר הישמח משה על פי כתבי הארי מדוע דוקא פרשת עגלה ערופה השיבה את רוח יעקב?",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1"
     },
@@ -1513,7 +1591,7 @@
         "blind_target_thesis_he": "בית יעקב מביא את דברי הזוהר על עגלה ערופה ושליחת יוסף בלא לוויה והסכנה שנגרמה מכך."
       },
       "guiding_question_he": "באיזה אופן דורש הבית יעקב את מאמר הזוהר על עגלה ערופה לעומת הסבר רבינו בחשש האשמה העצמית?",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayigash_23.1-3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayigash_23.1-3"
     },
@@ -1548,7 +1626,7 @@
         "blind_target_thesis_he": "בראשית רבה מביא שיוסף ציווה להזכיר ליעקב את פרשת עגלה ערופה רק אם לא יאמין להם."
       },
       "one_line_note_he": "מקור המדרש על ויפג לבו וגילוי העגלות להחייאת רוח יעקב",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3"
     },
@@ -1583,7 +1661,7 @@
         },
         "blind_target_thesis_he": "השבטים היו ראויים לרדת למצרים בשלשלאות, אך הקדמת יוסף משכה את יעקב לרדת בעבותות אהבה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
       "shared_anchors": [
@@ -1624,9 +1702,9 @@
         },
         "blind_target_thesis_he": "הישמח משה דן בסכנת פריחת הנפש מרוב שמחה פתאומית בהודעה ליעקב על פי האלשיך."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_9.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_9.1",
       "shared_anchors": [
         "Genesis 45:26",
         "Genesis 45:28"
@@ -1664,7 +1742,7 @@
         },
         "blind_target_thesis_he": "יוסף שלח עגלות כסימן לפרק עגלה ערופה שבו פרש מיעקב כדי שיאמין לדברי אחיו."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
       "shared_anchors": [

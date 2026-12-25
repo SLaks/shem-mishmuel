@@ -1262,10 +1262,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Habakkuk_3.13",
       "quote_spans": [
         [
           55,
@@ -1341,13 +1341,13 @@
         "char_end": 358,
         "exact_text": "כח צדוק ובייתוס שכפרו בתורה שבע\"פ"
       },
-      "category": "mishnah_tosefta",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבות דרבי נתן ה׳:ב׳",
-      "sefaria_ref": "Avot DeRabbi Natan 5:2",
-      "sefaria_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
-      "canonical_excerpt_he": "אנטיגנוס איש סוכו היו לו שני תלמידים שהיו שונין בדבריו והיו שונים לתלמידים ותלמידים לתלמידיהם עמדו ודקדקו אחריהן ואמרו מה ראו אבותינו לומר [דבר זה] אפשר שיעשה פועל מלאכה כל היום ולא יטול שכרו ערבית אלא אילו היו יודעין אבותינו שיש עולם [אחר] ויש תחיית המתים לא היו אומרים כך. עמדו ופירשו מן התורה ונפרצו מהם שתי פרצות צדוקין וביתוסין צדוקים על שום צדוק ביתוסין על שום ביתוס. והיו משתמשין בכלי כסף וכלי זהב כל ימיהם שלא היתה דעתן גסה עליהם אלא צדוקים אומרים מסורת הוא ביד פרושים שהן מצערין עצמן בעוה״ז ובעוה״ב אין להם כלום:",
+      "display_ref_he": "רמב\"ן על בראשית א׳:א׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 1:1:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
+      "canonical_excerpt_he": "...וְהַפַּלָּגָה, שֶׁאֵין הַצֹּרֶךְ בָּהֶם גָּדוֹל. וְיַסְפִּיק לְאַנְשֵׁי הַתּוֹרָה בִּלְעֲדֵי הַכְּתוּבִים הָאֵלֶּה, וְיַאֲמִינוּ בִּכְלָל בַּנִּזְכָּר לָהֶם בַּעֲשֶׂרֶת הַדִּבְּרוֹת (שמות כ י): \"כִּי שֵׁשֶׁת יָמִים עָשָׂה ה' אֶת הַשָּׁמַיִם וְאֶת הָאָרֶץ אֶת הַיָּם וְאֶת כָּל אֲשֶׁר בָּם וַיָּנַח בַּיּוֹם הַשְּׁבִיעִי\", וְתִשָּׁאֵר הַיְּדִיעָה לַיְּחִידִים שֶׁבָּהֶם הֲלָכָה לְמֹשֶׁה מִסִּינַי, עִם הַתּוֹרָה שֶׁבְּעַל פֶּה....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1360,13 +1360,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6783,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.727,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4641,
-            "relevance": 0.8777,
-            "topic_alignment": 0.4069,
+            "lexical_fidelity": 0.5166,
+            "relevance": 0.7349,
+            "topic_alignment": 0.7431,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1374,29 +1374,31 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          275,
-          373
+          404,
+          428
         ]
       ],
-      "apparatus_tier": "makor"
+      "angle_id": "ang-088df062",
+      "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s02-04",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 467,
+        "char_start": 463,
         "char_end": 480,
-        "exact_text": "בחכמה יסד ארץ"
+        "exact_text": "שה' בחכמה יסד ארץ"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -1407,7 +1409,8 @@
       "canonical_excerpt_he": "יְֽהֹוָ֗ה בְּחׇכְמָ֥ה יָסַד־אָ֑רֶץ כּוֹנֵ֥ן שָׁ֝מַ֗יִם בִּתְבוּנָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1416,12 +1419,12 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.894,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "lexical_fidelity": 0.8288,
+            "relevance": 0.9,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1429,17 +1432,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_3.19",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_3.19",
       "angle_id": "ang-00369ac3",
       "angle_label_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
       "apparatus_tier": "remez"
@@ -1489,10 +1490,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
       "angle_id": "ang-59022a18",
       "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "quote_spans": [
@@ -1549,7 +1550,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
       "quote_spans": [
@@ -1609,10 +1610,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_51.44",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_51.44",
       "quote_spans": [
         [
           34,
@@ -1669,7 +1670,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_17.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_17.5",
       "quote_spans": [
@@ -1688,13 +1689,13 @@
         "char_end": 1075,
         "exact_text": "דבר התחילו אז בימי יוסי בן יועזר"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שבת י״ג ע״ב",
-      "sefaria_ref": "Shabbat 13b",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_13b",
-      "canonical_excerpt_he": "...וְהָיְתָה מְסִיחָה כׇּל אוֹתוֹ מְאוֹרָע. וְאָמַרְתִּי לָהּ: בִּתִּי, בִּימֵי נִדּוּתֵךְ מַה הוּא אֶצְלֵךְ? אָמְרָה לִי: חַס וְשָׁלוֹם, אֲפִילּוּ בְּאֶצְבַּע קְטַנָּה לֹא נָגַע [בִּי]. בִּימֵי לִבּוּנִיךָ מַהוּ אֶצְלֵךְ? אָכַל עִמִּי וְשָׁתָה עִמִּי וְיָשַׁן עִמִּי בְּקֵירוּב בָּשָׂר, וְלֹא עָלְתָה דַּעְתּוֹ עַל דָּבָר אַחֵר. וְאָמַרְתִּי לָהּ: בָּרוּךְ הַמָּקוֹם שֶׁהֲרָגוֹ, שֶׁלֹּא נָשָׂא פָּנִים לַתּוֹרָה. שֶׁהֲרֵי אָמְרָה תּוֹרָה: ״וְאֶל אִשָּׁה בְּנִדַּת טוּמְאָתָהּ לֹא תִקְרַב״. כִּי אֲתָא רַב דִּימִי, אָמַר: מִטָּה חֲדָא הֲוַאי. בְּמַעְרְבָא...",
+      "display_ref_he": "רמב\"ן על בראשית ט׳:כ׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 9:20:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_9.20.1",
+      "canonical_excerpt_he": "...הָעוֹמֵד שָׁם כָּל הַיּוֹם תָּמִיד. וּבַמִּשְׁנָה (אבות א ד) יוֹסֵי בֶּן יוֹעֶזֶר אִישׁ צְרֵדָה וְיוֹסֵי בֶּן יוֹחָנָן אִישׁ יְרוּשָׁלַיִם. אוֹ שֶׁנָּתַן לִבּוֹ לַעֲבֹד אֶת הָאֲדָמָה לִזְרֹעַ וְלִנְטֹעַ בַּעֲבוּר מָצְאוֹ הָאָרֶץ שְׁמָמָה, שֶׁכָּל נִבְדָּל לְדָבָר יִקָּרֵא כֵן, \"אַנְשֵׁי הָעִיר\" – הֵם יוֹשְׁבֶיהָ, וְ\"אַנְשֵׁי דָוִד\" (שמואל א כג ג) – עֲבָדָיו, וְ\"אִישׁ הָאֱלֹהִים\" (דברים לג א) – הַמְיֻחָד בַּעֲבוֹדָתוֹ....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1706,13 +1707,13 @@
         "audit_id": "aud-cit-chanukah-5679-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5279,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7126,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.297,
-            "relevance": 0.4429,
-            "topic_alignment": 0.1998,
+            "lexical_fidelity": 0.4928,
+            "relevance": 0.7681,
+            "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1720,15 +1721,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_9.20.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_13b",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_9.20.1",
+      "apparatus_tier": "remez",
+      "quote_spans": [
+        [
+          64,
+          84
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-07-s03-01",
@@ -1776,7 +1783,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5",
       "quote_spans": [
@@ -1835,7 +1842,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shabbat_23a.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_23a.6",
       "quote_spans": [
@@ -1949,9 +1956,9 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Menorat_HaMaor,_iii%3B_On_Repentance,_The_Quality_of_the_Repenter_40",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menorat_HaMaor%2C_iii%3B_On_Repentance%2C_The_Quality_of_the_Repenter_40",
+      "source_version_url": "https://www.sefaria.org/Menorat_HaMaor,_iii%3B_On_Repentance,_The_Quality_of_the_Repenter_40",
       "apparatus_tier": "remez"
     },
     {
@@ -1998,10 +2005,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_6.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_6.10",
       "quote_spans": [
         [
           119,
@@ -2055,10 +2062,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Obadiah_1.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Obadiah_1.18",
       "extra_anchors": [
         {
           "char_start": 279,
@@ -2092,27 +2099,27 @@
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "סנהדרין צ״ב ע״א",
-      "sefaria_ref": "Sanhedrin 92a:15",
-      "sefaria_url": "https://www.sefaria.org/Sanhedrin_92a.15",
-      "canonical_excerpt_he": "וְאָמַר רַבִּי אֶלְעָזָר: כׇּל בַּיִת שֶׁאֵין דִּבְרֵי תוֹרָה נִשְׁמָעִים בּוֹ בַּלַּיְלָה, אֵשׁ אוֹכַלְתּוֹ, שֶׁנֶּאֱמַר: ״כׇּל חֹשֶׁךְ טָמוּן לִצְפּוּנָיו תְּאׇכְלֵהוּ אֵשׁ לֹא נֻפָּח יֵרַע שָׂרִיד בְּאׇהֳלוֹ״. אֵין שָׂרִיד אֶלָּא תַּלְמִיד חָכָם, שֶׁנֶּאֱמַר: ״וּבַשְּׂרִידִים אֲשֶׁר ה׳ קֹרֵא״.",
+      "sefaria_ref": "Sanhedrin 92a:16",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_92a.16",
+      "canonical_excerpt_he": "וְאָמַר רַבִּי אֶלְעָזָר: כׇּל שֶׁאֵינוֹ מְהַנֶּה תַּלְמִידֵי חֲכָמִים מִנְּכָסָיו, אֵינוֹ רוֹאֶה סִימַן בְּרָכָה לְעוֹלָם, שֶׁנֶּאֱמַר: ״אֵין שָׂרִיד לְאׇכְלוֹ עַל כֵּן לֹא יָחִיל טוּבוֹ״. אֵין ״שָׂרִיד״ אֶלָּא תַּלְמִידֵי חֲכָמִים, שֶׁנֶּאֱמַר: ״וּבַשְּׂרִידִים אֲשֶׁר ה׳ קֹרֵא״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-07-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6243,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.375,
-            "relevance": 0.5887,
-            "topic_alignment": 0.3779,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2120,21 +2127,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sanhedrin_92a.16",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_92a.15",
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_92a.16",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          213,
-          242
+          190,
+          232
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-07-s06-03",
@@ -2180,10 +2187,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Joel_3.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Joel_3.5",
       "quote_spans": [
         [
           147,
@@ -2236,10 +2243,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_25.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_25.28",
       "apparatus_tier": "remez"
     },
     {
@@ -2286,10 +2293,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Habakkuk_3.13",
       "quote_spans": [
         [
           55,
@@ -2394,10 +2401,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_3.15",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_3.15",
       "quote_spans": [
         [
           88,
@@ -2440,7 +2447,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_10",
       "tier": "iyun"
@@ -2478,9 +2485,9 @@
         "blind_target_thesis_he": "מביא דברי האבני נזר על מחצת ראש מבית רשע כרמז לראש חודש טבת הנבלע בחנוכה, ומוסיף המתקת שורש שר של עשו על ידי נצחון היוונים."
       },
       "target_maamar_id": "chanukah-5673-08",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_14.4-5",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_14.4-5",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_14.4-5",
       "guiding_question_he": "כיצד מבאר השם משמואל בשני מקומות שונים את תורת האבני נזר על הבלעת ראש חודש טבת בחנוכה?"
     },
     {
@@ -2549,6 +2556,24 @@
         "Esther Rabbah 1:10",
         "Jeremiah 51:44"
       ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5679-07-s06-det02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 180,
+        "char_end": 196,
+        "exact_text": "וכבר אמרנו במק\"א"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:5",
+      "display_ref_he": "שם משמואל, מקץ תרע\"ח",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "וְהִנֵּה בֵית יַעֲקֹב אֵשׁ הוּא כְּעִנְיָן שֶׁכָּתוּב וְהָיָ' אוֹר יִשְׂרָאֵל לְאֵשׁ, שֶׁהַקְּדוּשָּׁה וְהָאוֹר שֶׁבּוֹ הָיָ' כָּאֵשׁ שׂוֹרֵף כָּל כֹּחוֹת הַחִיצוֹנִים הַבָּאִים בִּגְבוּלוֹ, וּכְעִנְיָן אֲמָרָם ז\"ל סוּכָּה (כ\"ח.) עַל יוֹנָתָן בֶּן עוּזִּיאֵל כׇּל עוֹף הַפּוֹרֵחַ עָלָיו מִיָּד נִשְׂרָף, וברש\"י שֶׁהָיָ' מַלְאֲכֵי הַשָּׁרֵת מִתְקַבְּצִין סְבִיבָיו לִשְׁמוֹעַ ד\"ת מִפִּיו, וְזֶה לֹא הָיָ' מוֹעִיל לְבַטֵּל כֹּחוֹ שֶׁל עֵשָׂו, וּכְמוֹ לֶעָתִיד שֶׁיָּבוֹא עֵשָׂו וְיֵשֵׁב בְּרֹאשׁ, אַף שֶׁאֵינֶנּוּ חָסֵר שָׁם מַלְאָכִים שׁוֹמְרֵי הַפֶּתַח, כִּי רִשְׁעָתוֹ כ\"כ נִסְתָּר וְנֶעְלַם עַד שֶׁאֲפִי' מַלְאָךְ",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.88,
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 5
     }
   ],
   "correspondences": [

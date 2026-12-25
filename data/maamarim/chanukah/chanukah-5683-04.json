@@ -408,6 +408,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 1651,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1666,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1714,
             "replace_len": 0,
             "text": "”"
@@ -706,7 +716,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bava_Batra_25b.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
       "extra_anchors": [
@@ -741,67 +751,6 @@
       ],
       "angle_id": "ang-2abc75f5",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-chanukah-5683-04-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 559,
-        "char_end": 591,
-        "exact_text": "לשלש עבירות החמורות ע\"ז ג\"ע שפ\"ד"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ערכין ט״ו ע״ב",
-      "sefaria_ref": "Arakhin 15b:18",
-      "sefaria_url": "https://www.sefaria.org/Arakhin_15b.18",
-      "canonical_excerpt_he": "תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל: כׇּל הַמְסַפֵּר לָשׁוֹן הָרָע מַגְדִּיל עֲוֹנוֹת כְּנֶגֶד שָׁלֹשׁ עֲבֵירוֹת, עֲבוֹדָה זָרָה וְגִילּוּי עֲרָיוֹת וּשְׁפִיכוּת דָּמִים. כְּתִיב הָכָא ״לָשׁוֹן מְדַבֶּרֶת גְּדוֹלוֹת״, וּכְתִיב בַּעֲבוֹדָה זָרָה ״אָנָּא חָטָא הָעָם הַזֶּה חֲטָאָה גְדֹלָה״.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור לשון הברייתא מהזיכרון בראשי תיבות ובתוספת התיאור החמורות"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-04-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.606,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.7339,
-            "relevance": 0.9,
-            "topic_alignment": 0.8124,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Arakhin_15b.18",
-      "angle_id": "ang-aa64694b",
-      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
-      "quote_spans": [
-        [
-          92,
-          166
-        ]
-      ],
       "apparatus_tier": "makor"
     },
     {
@@ -849,7 +798,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_the_Recitation_of_the_Shema_3.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_the_Recitation_of_the_Shema_3.12",
       "quote_spans": [
@@ -868,13 +817,13 @@
         "char_end": 765,
         "exact_text": "וזהו הזכירה של מרים"
       },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "דברים כ״ד:ט׳",
-      "sefaria_ref": "Deuteronomy 24:9",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_24.9",
-      "canonical_excerpt_he": "זָכ֕וֹר אֵ֧ת אֲשֶׁר־עָשָׂ֛ה יְהֹוָ֥ה אֱלֹהֶ֖יךָ לְמִרְיָ֑ם בַּדֶּ֖רֶךְ בְּצֵאתְכֶ֥ם מִמִּצְרָֽיִם׃ {ס}",
+      "display_ref_he": "רמב\"ן על שמות כ׳:ח׳:א׳",
+      "sefaria_ref": "Ramban on Exodus 20:8:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "canonical_excerpt_he": "...עֲשֵׂה... ... ...שֶׁהַהֶקֵּשׁ הַזֶּה מְחַיֵּב אוֹתָן. וַאֲנִי תָּמֵהַּ אִם נֶאֱמַר זָכוֹר וְשָׁמוֹר מִפִּי הַגְּבוּרָה, לָמָּה לֹא נִכְתַּב בַּלּוּחוֹת הָרִאשׁוֹנוֹת. וְיִתָּכֵן שֶׁהָיָה בַּלּוּחוֹת הָרִאשׁוֹנוֹת וּבַשְּׁנִיּוֹת כָּתוּב זָכוֹר, וּמֹשֶׁה פֵּרֵשׁ לְיִשְׂרָאֵל כִּי שָׁמוֹר נֶאֱמַר עִמּוֹ. וְזוֹ כַּוָּנָתָם בֶּאֱמֶת: וּבְמִדְרָשׁוֹ שֶׁל רַבִּי נְחוּנְיָא בֶּן הַקָּנָה (ספר הבהיר אות קפב) הִזְכִּירוּ עוֹד סוֹד גָּדוֹל בְּזָכוֹר וְשָׁמוֹר, וְעַל הַכְּלָל תִּהְיֶה הַזְּכִירָה בַּיּוֹם וְהַשְּׁמִירָה בַּלַּיְלָה, וְזֶהוּ מַאֲמַר הַחֲכָמִים (ב\"ק לב:)...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -887,13 +836,13 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.665,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.9,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6448,
+            "topic_alignment": 0.5107,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -905,12 +854,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a52c658e",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
       "apparatus_tier": "remez"
     },
     {
@@ -957,10 +904,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_11.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_11.7",
       "quote_spans": [
         [
           78,
@@ -1018,7 +965,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Peah_1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishnah_Peah_1.1",
       "quote_spans": [
@@ -1075,10 +1022,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_11.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_11.9",
       "quote_spans": [
         [
           34,
@@ -1133,10 +1080,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_29.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_29.16",
       "apparatus_tier": "makor"
     },
     {
@@ -1184,7 +1131,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Berakhot_43b.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Berakhot_43b.3",
       "quote_spans": [
@@ -1239,10 +1186,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Daniel_3.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Daniel_3.27",
       "quote_spans": [
         [
           239,
@@ -1297,10 +1244,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_8.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_8.21",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5683-04-s02-12",
@@ -1366,7 +1313,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_34.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_34.9",
       "chain_children": [
@@ -1387,6 +1334,64 @@
       "angle_id": "ang-413d889a",
       "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5683-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1651,
+        "char_end": 1666,
+        "exact_text": "למלכות פרס ומדי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר א׳:ג׳",
+      "sefaria_ref": "Esther 1:3",
+      "sefaria_url": "https://www.sefaria.org/Esther_1.3",
+      "canonical_excerpt_he": "בִּשְׁנַ֤ת שָׁלוֹשׁ֙ לְמׇלְכ֔וֹ עָשָׂ֣ה מִשְׁתֶּ֔ה לְכׇל־שָׂרָ֖יו וַעֲבָדָ֑יו חֵ֣יל ׀ פָּרַ֣ס וּמָדַ֗י הַֽפַּרְתְּמִ֛ים וְשָׂרֵ֥י הַמְּדִינ֖וֹת לְפָנָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5683-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.763,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.7055,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_1.3",
+      "quote_spans": [
+        [
+          86,
+          102
+        ]
+      ],
+      "angle_id": "ang-5137c247",
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-15",
@@ -1432,10 +1437,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_1.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_1.4",
       "quote_spans": [
         [
           0,
@@ -1492,7 +1497,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
       "extra_anchors": [
@@ -1566,7 +1571,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Megillah_16b.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Megillah_16b.8",
       "quote_spans": [
@@ -1611,9 +1616,9 @@
         },
         "blind_target_thesis_he": "ארבע בחינות של סובל ושומר וזן ומאיר כנגד ארבעת כלי המשכן וארבעת הכתרים במסכת אבות, כתר תורה ארון כתר כהונה מזבח הזהב כתר מלכות שלחן וכתר שם טוב מנורה, כירושת האבות."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Tetzaveh_11",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
       "guiding_question_he": "כיצד מקביל השם משמואל את ארבעת כלי המשכן בפרשת תצוה כנגד ארבעת הכתרים והנהגות ההשגחה, לעומת הקבלתם כאן כנגד ארבע המלכויות?"
     },
     {
@@ -1648,7 +1653,7 @@
         },
         "blind_target_thesis_he": "ביאור נרות המנורה בחנוכה על פי הרוצה שיחכים ידרים וסימנך מנורה בדרום כהתפשטות חכמת התורה בשבע המידות ובשלושת האבות"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "one_line_note_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום"
@@ -1685,9 +1690,9 @@
         },
         "blind_target_thesis_he": "ליקוטי הלכות מקביל את כלי ההיכל המנורה השלחן ומזבח הקטורת לחכמה עשירות וגבורה על פי מאמר הרוצה להחכים ידרים והרוצה להעשיר יצפין"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_the_Synagogue_6.16.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Orach_Chaim%2C_Laws_of_the_Synagogue_6.16.1",
+      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_the_Synagogue_6.16.1",
       "one_line_note_he": "ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה."
     }
   ],

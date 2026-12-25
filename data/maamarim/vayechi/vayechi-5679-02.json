@@ -111,16 +111,6 @@
             "text": "“"
           },
           {
-            "raw_pos": 91,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 183,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 284,
             "replace_len": 0,
             "text": "”"
@@ -443,10 +433,10 @@
           115
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
       "extra_anchors": [
         {
           "char_start": 284,
@@ -471,12 +461,12 @@
         "exact_text": "יעקב שכתוב בו שמירת שבת ירש את העולם שלא במדה, אברהם שלא כתוב בו שמירת שבת ירש את העולם במדה"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על התורה ע״א:ב׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 71:2",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_71.2",
-      "canonical_excerpt_he": "אַבְרָהָם שֶׁאֵין כְּתִיב בּוֹ שְׁמִירַת שַׁבָּת יָרַשׁ אֶת הָעוֹלָם בְּמִדָּה, שֶׁנֶּאֱמַר, קוּם הִתְהַלֵּךְ וְגוֹ'. יַעֲקֹב שֶׁכָּתוּב בּוֹ שְׁמִירַת שַׁבָּת, \"וַיִּחַן אֶת פְּנֵי הָעִיר\", נִכְנַס עִם דִּמְדּוּמֵי חַמָּה וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם יָרַשׁ אֶת הָעוֹלָם שֶׁלֹּא בְּמִדָּה, שֶׁנֶּאֱמַר, (בראשית כח",
+      "display_ref_he": "בראשית רבה י״א:ז׳",
+      "sefaria_ref": "Bereshit Rabbah 11:7",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_11.7",
+      "canonical_excerpt_he": "רַבִּי יוֹחָנָן בְּשֵׁם רַבִּי יוֹסֵי בַּר חֲלַפְתָּא אָמַר, אַבְרָהָם שֶׁאֵין כָּתוּב בּוֹ שְׁמִירַת שַׁבָּת, יָרַשׁ אֶת הָעוֹלָם בְּמִדָּה, שֶׁנֶּאֱמַר (בראשית יג, יז): קוּם הִתְהַלֵּךְ בָּאָרֶץ לְאָרְכָּהּ וּלְרָחְבָּהּ וגו'. אֲבָל יַעֲקֹב שֶׁכָּתוּב בּוֹ שְׁמִירַת שַׁבָּת, שֶׁנֶּאֱמַר (בראשית לג, יח): וַיִּחַן אֶת פְּנֵי הָעִיר, נִכְנַס עִם דִּמְדּוּמֵי חַמָּה, וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם, יָרַשׁ אֶת הָעוֹלָם שֶׁלֹא בְּמִדָּה, שֶׁנֶּאֱמַר (בראשית כח, יד): וְהָיָה זַרְעֲךָ כַּעֲפַר הָאָרֶץ וגו'.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -484,19 +474,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vayechi-5679-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.898,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9313,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8137,
+            "lexical_fidelity": 0.9124,
             "relevance": 1.0,
-            "topic_alignment": 0.8747,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -507,21 +497,17 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_11.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_11.7",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          26,
-          159
-        ],
-        [
-          257,
-          294
+          61,
+          140
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_71.2",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayechi-5679-02-08",
@@ -575,7 +561,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
       "apparatus_tier": "makor"
@@ -632,10 +618,12 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-33d41f89",
+      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
     },
     {
       "citation_id": "cit-vayechi-5679-02-10",
@@ -689,7 +677,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
       "apparatus_tier": "makor"
@@ -745,10 +733,10 @@
           51
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
       "apparatus_tier": "makor"
     }
   ],
@@ -785,9 +773,9 @@
         },
         "blind_target_thesis_he": "שפת אמת מקשר ברכת יעקב לנחלת שבת בלי מצרים מצד הדבקות בנקודה הפנימית המחיה הכל."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_2.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_2.3",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_2.3",
       "shared_anchors": [
         "Genesis 49:26"
       ],
@@ -824,7 +812,7 @@
         },
         "blind_target_thesis_he": "מהר\"ל מבאר כברכת תהום ועליית הבאר שברכת יעקב עד גבעות עולם מורה על נצחיות שאין לה הפסק."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
       "shared_anchors": [

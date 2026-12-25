@@ -275,16 +275,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 800,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 806,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 826,
             "replace_len": 0,
             "text": "“"
@@ -394,10 +384,10 @@
           "recommended_action": "blind_review_span_boundary_integrity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.29",
       "quote_spans": [
         [
           86,
@@ -475,7 +465,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
       "quote_spans": [
@@ -637,7 +627,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbati,_Parashat_Vayetze_28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbati,_Parashat_Vayetze_28",
       "apparatus_tier": "makor",
@@ -709,7 +699,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_50a.18-20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_50a.18-20",
       "angle_id": "ang-08b1d463",
@@ -765,7 +755,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_3.15.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_3.15.1",
       "angle_id": "ang-179bde5a",
@@ -841,7 +831,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_3.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_3.16",
       "quote_spans": [
@@ -870,8 +860,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 779,
-        "char_end": 800,
-        "exact_text": "ולא יכנף עוד את מוריך"
+        "char_end": 826,
+        "exact_text": "ולא יכנף עוד את מוריך והי' עיניך רואות את מוריך"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -894,13 +884,13 @@
         "audit_id": "aud-cit-mem-vayigash-5673-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.8704,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.775,
+            "relevance": 0.9253,
+            "topic_alignment": 0.8445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -911,29 +901,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "extra_anchors": [
-        {
-          "char_start": 806,
-          "char_end": 826,
-          "exact_text": "עיניך רואות את מוריך",
-          "quote_spans": [
-            [
-              94,
-              125
-            ]
-          ]
-        }
-      ],
-      "quote_spans": [
-        [
-          53,
-          84
-        ]
-      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_30.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_30.20",
       "angle_id": "ang-d1e23dfd",
       "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת",
       "expounding_sources": [
@@ -947,7 +918,13 @@
           "excerpt_he": "והיו עיניך. כשלא יסתיר פניו אם כן יהיו עיניך רואות אותו ר״ל תוכל לשאול כל צרכיך כי ימלא משאלותיך:"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          53,
+          125
+        ]
+      ]
     },
     {
       "citation_id": "cit-iv-vayigash-5673-05-s01-01",
@@ -994,10 +971,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_30.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_30.25",
       "angle_id": "ang-e66dced8",
       "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
       "expounding_sources": [
@@ -1061,7 +1038,7 @@
         "blind_target_thesis_he": "מהרל מבאר מדוע יוסף הוא שטנו של עשו בהיותו הלהבה המוציאה לפועל כוח יעקב."
       },
       "guiding_question_he": "כיצד מבאר המהר״ל שדווקא יוסף הוא הלהבה המכלה את קשו של עשו",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_30.25.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_30.25.1"
     },
@@ -1131,7 +1108,7 @@
         },
         "blind_target_thesis_he": "ראיית יוסף המלך מילאה לב יעקב באהבה ויראה על טובות השם, ולכן קרא קריאת שמע."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
       "shared_anchors": [
@@ -1172,9 +1149,9 @@
         },
         "blind_target_thesis_he": "יעקב דבק באהבת השם בקריאת שמע למעלה מהטבע, ויוסף דבק בהשם גם בתוך ענייני העולם."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_1.5",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
       "shared_anchors": [
         "Genesis 46:29",
         "Rashi on Genesis 46:29:3"
@@ -1213,9 +1190,9 @@
         },
         "blind_target_thesis_he": "קריאת שמע של יעקב ובכיית יוסף על צואריו מתאחדות בכניסה לגלות להכניע את תאוות הניאוף."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_Reciting_Shema_4.15.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Orach_Chaim%2C_Laws_of_Reciting_Shema_4.15.1",
+      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_Reciting_Shema_4.15.1",
       "shared_anchors": [
         "Genesis 46:29"
       ],

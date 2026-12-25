@@ -572,10 +572,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
       "extra_anchors": [
         {
           "char_start": 1536,
@@ -654,13 +654,65 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_10.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-764b709c",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5674-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 160,
+        "char_end": 171,
+        "exact_text": "שישנאו אותו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ד׳",
+      "sefaria_ref": "Genesis 37:4",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.4",
+      "canonical_excerpt_he": "וַיִּרְא֣וּ אֶחָ֗יו כִּֽי־אֹת֞וֹ אָהַ֤ב אֲבִיהֶם֙ מִכׇּל־אֶחָ֔יו וַֽיִּשְׂנְא֖וּ אֹת֑וֹ וְלֹ֥א יָכְל֖וּ דַּבְּר֥וֹ לְשָׁלֹֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5674-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8073,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.4",
+      "angle_id": "ang-08fd4e0b",
+      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-03",
@@ -673,10 +725,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה וגו' (בראשית לז, ב), וְאַתְּ אָמַר וְהוּא נַעַר, אֶלָּא שֶׁהָיָה עוֹשֶׂה מַעֲשֵׂה נַעֲרוּת, מְמַשְׁמֵשׁ בְּעֵינָיו, מְתַלֶּה בַּעֲקֵבוֹ, מְתַקֵּן בְּשַׂעֲרוֹ. הָיָה רוֹעֶה, וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה, מָה אָמַר, רַבִּי מֵאִיר וְרַבִּי יְהוּדָה וְרַבִּי שִׁמְעוֹן, רַבִּי מֵאִיר אוֹמֵר חֲשׁוּדִים הֵן בָּנֶיךָ עַל אֵבָר מִן הֶחָי. רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר...",
+      "display_ref_he": "בראשית רבה ק׳",
+      "sefaria_ref": "Bereshit Rabbah 100",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "canonical_excerpt_he": "...בָּרָקִיעַ. אָמַר רַבִּי שִׂמְלָאי אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ (דברים לג, טז): תָּבוֹאתָה לְרֹאשׁ יוֹסֵף, אִין נְסִיב גּוּפָא מָה רֵישָׁא טָב, וְלֹא עוֹד... ... ...כּוֹכָב אֶחָד וְלֹא יָכְלוּ לוֹ, שְׁנֵים עָשָׂר שְׁבָטִים מָה אֲנִי יָכוֹל לְשַׁנּוֹת סִדְרוֹ שֶׁל עוֹלָם מִפְּנֵי שֶׁהֵם כְּנֶגֶד שְׁנֵים עָשָׂר שָׁעוֹת בַּיּוֹם וּכְנֶגֶד שְׁנֵים עָשָׂר מַזָּלוֹת בָּרָקִיעַ. אָמַר רַבִּי שִׂמְלָאי אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ (דברים לג, טז):...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -689,38 +741,30 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s12-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3886,
+          "composite_score": 0.6364,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.35,
+            "lexical_fidelity": 0.3683,
+            "relevance": 0.5435,
+            "topic_alignment": 0.7002,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "quote_spans": [
-        [
-          308,
-          523
-        ]
-      ],
-      "angle_id": "ang-e3b6f5a1",
-      "angle_label_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "angle_id": "ang-34770451",
+      "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7",
@@ -782,7 +826,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yoma_18a.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_18a.12",
       "quote_spans": [
@@ -839,10 +883,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_32.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_32.22",
       "quote_spans": [
         [
           62,
@@ -903,9 +947,9 @@
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Tazria_20.87",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Tazria_20.87",
       "angle_id": "ang-ebcd86e8",
       "angle_label_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון",
       "apparatus_tier": "remez"
@@ -956,7 +1000,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_1.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_1.3",
       "quote_spans": [
@@ -977,17 +1021,16 @@
         "char_end": 1111,
         "exact_text": "ויקנאו בו וישנאו אותו"
       },
-      "category": "tanach",
-      "citation_mode": "composite_quote",
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ד׳–י״א",
-      "sefaria_ref": "Genesis 37:4-11",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.4",
-      "canonical_excerpt_he": "...רְא֣וּ אֶחָ֗יו כִּֽי־אֹת֞וֹ אָהַ֤ב אֲבִיהֶם֙ מִכׇּל־אֶחָ֔יו וַֽיִּשְׂנְא֖וּ אֹת֑וֹ וְלֹ֥א יָכְל֖וּ דַּבְּר֥וֹ לְשָׁלֹֽם׃ וַיַּחֲלֹ֤ם יוֹסֵף֙ חֲל֔וֹם וַיַּגֵּ֖ד לְאֶחָ֑יו וַיּוֹסִ֥פוּ ע֖וֹד שְׂנֹ֥א אֹתֽוֹ׃ וַיֹּ֖אמֶר אֲלֵיהֶ֑ם שִׁמְעוּ־נָ֕א הַחֲל֥וֹם הַזֶּ֖ה אֲשֶׁ֥ר חָלָֽמְתִּי׃ וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃ וַיֹּ֤אמְרוּ לוֹ֙ אֶחָ֔יו הֲמָלֹ֤ךְ תִּמְלֹךְ֙ עָלֵ֔ינוּ אִם־מָשׁ֥וֹל תִּמְשֹׁ֖ל בָּ֑נוּ...",
+      "display_ref_he": "רמב\"ן על בראשית כ״ו:י״ד:א׳",
+      "sefaria_ref": "Ramban on Genesis 26:14:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_26.14.1",
+      "canonical_excerpt_he": "...ֵה צֹאן וּמִקְנֵה בָקָר וַעֲבֻדָּה רַבָּה אֲתוֹנוֹת וּגְמַלִּים וַחֲמוֹרִים וַעֲבָדִים וּשְׁפָחוֹת. וְיַזְכִּיר הַכָּתוּב זֶה וְלֹא יַזְכִּיר כֶּסֶף וְזָהָב כַּאֲשֶׁר נֶאֱמַר בְּאַבְרָהָם (בראשית י\"ג:ב'), בַּעֲבוּר כִּי גְּדֻלָּתוֹ אֲשֶׁר נִתְגַּדֵּל בָּהּ בְּאֶרֶץ פְּלִשְׁתִּים בַּמִּקְנֶה וּבָעֲבֻדָּה הָיְתָה, וַיְקַנְאוּ אוֹתוֹ פְּלִשְׁתִּים בָּעִנְיָן הַהוּא. וְזֶה טַעַם \"כִּי עָצַמְתָּ מִמֶּנּוּ מְאֹד\", אָמַר לוֹ גַּם לִי שֶׁאֲנִי הַמֶּלֶךְ אֵין בְּבֵיתִי מִקְנֶה וַעֲבֻדָּה כָּמוֹךָ, וְחֶרְפָּה הִיא לָנוּ לִהְיוֹת בֵּיתְךָ גָּדוֹל מִבֵּית הַמֶּלֶךְ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "צירוף שני פסוקים סמוכים מהזיכרון עם שינוי כתיב קל"
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -996,36 +1039,28 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s12-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6368,
+          "composite_score": 0.549,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.5888,
-            "topic_alignment": 0.35,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.5579,
+            "topic_alignment": 0.1874,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MULTI_CHAPTER_SPAN"
-          ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          63,
-          85
-        ]
-      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_26.14.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_26.14.1",
       "apparatus_tier": "makor"
     },
     {
@@ -1075,10 +1110,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hosea_11.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_11.4",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5674-01-s12-14",
@@ -1146,7 +1181,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_86.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_86.1",
       "chain_children": [
@@ -1163,78 +1198,6 @@
           281,
           500
         ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s12-16",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1724,
-        "char_end": 1778,
-        "exact_text": "הישיבה בבית הסוהר עשרה שנים על שהוציא דבה על עשרה אחיו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות רבה ז׳:א׳",
-      "sefaria_ref": "Shemot Rabbah 7:1",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
-      "canonical_excerpt_he": "...אַךְ לְמַחְסוֹר, אַתָּה מוֹצֵא לֹא הָיָה יוֹסֵף רָאוּי לִנָּתֵן בְּבֵית הָאֲסוּרִין אֶלָּא עֶשֶׂר שָׁנִים מִפְּנֵי שֶׁהוֹצִיא דִבָּה עַל עֲשֶׂרֶת אֶחָיו, וְעַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): כִּי אִם זְכַרְתַּנִי אִתְּךָ וְהִזְכַּרְתַּנִי אֶל פַּרְעֹה, נִתּוֹסַף לוֹ עוֹד שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר (בראשית מא, א): וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. וְכֵן אַתָּה מוֹצֵא בְּמשֶׁה בַּתְּחִלָּה הָיָה רָאוּי הַדִּבּוּר לְהִתְיַחֵד עָלָיו בִּפְנֵי עַצְמוֹ, וְעַל יְדֵי שֶׁאָמַר (שמות ד, יג): שְׁלַח נָא בְּיַד תִּשְׁלָח, נֶאֱמַר לוֹ (שמות ד,...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "סיכום לשון המדרש וניסוחו מחדש מהזיכרון תוך שמירת התוכן"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s12-16",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8291,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.6975,
-            "relevance": 0.9,
-            "topic_alignment": 0.7841,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
-      "quote_spans": [
-        [
-          94,
-          155
-        ]
-      ],
-      "angle_id": "ang-f0ae4910",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Matnot Kehunah on Shemot Rabbah 7:1:1",
-          "display_he": "מתנות כהונה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "חשבון שתים עשרה שנות המאסר",
-          "one_line_note_he": "המפרש מוכיח מן המקראות שיוסף ישב שתים עשרה שנים בבית הסוהר עשר על הדבה ושתיים על שר המשקים",
-          "excerpt_he": "עשרה שנים. והוא נתעכב שם י\"ב שנים צא וחשוב בן י\"ז שנה היה כשפירש מאביו ושנה תמימה שמש בבית אדוניו שנאמר ויהי ברכת ה' בכל אשר יש לו בבית ובשדה דרשו רז\"ל ששה חדשים של חורף שעיקר המלאכה בבית וששה חדשים של קיץ שעיקר המלאכה בחוץ בשדה ובן שלשים שנה היה בעמדו לפני פרעה הרי שנשארו י\"ב שנים שהיה חבוש בבית האסורים:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את המדרש בחשבון השנים המלא מגיל שבע עשרה עד שלושים"
-        }
       ],
       "apparatus_tier": "makor"
     },
@@ -1286,7 +1249,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gittin_56a.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gittin_56a.5",
       "quote_spans": [
@@ -1333,7 +1296,7 @@
         },
         "blind_target_thesis_he": "קנאת האמת של יוסף המובדל מכל שמץ רע הכריחה ירידתו למצרים עד שיכיר בצדקת אחיו."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "guiding_question_he": "מה בין תפיסת השפת אמת המייחסת את דיבת יוסף לפרישותו הגמורה מן העולם לבין ביאור השם משמואל התולה זאת בענוותנותו היתירה?"
@@ -1370,7 +1333,7 @@
         },
         "blind_target_thesis_he": "השבטים דנו את יוסף למיתה משום שהביא דיבתם רעה אל יעקב שהיה אז הצדיק יסוד עולם ונראה בעיניהם כמפריד הייחוד בין השם לישראל"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "guiding_question_he": "כיצד תיאור חטא יוסף בעיני השבטים במי השילוח כמפריד הייחוד עם אביהם מאיר את דימוי הראש והגוף בסוגייתנו?"
@@ -1407,9 +1370,9 @@
         },
         "blind_target_thesis_he": "יוסף חשב שאחיו טעו בשלשה דברים והיה מצווה להוכיחם מדין צדיק הדור, אך מענותנותו שתק ונחשבה שתיקתו לפגם הדיבור כדברי הזוהר הקדוש, ומזה הגיע להוצאת דיבתם רעה"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_8.1-13",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_8.1-13",
       "one_line_note_he": "במאמר מקץ מרחיב השם משמואל יסוד זה ממש ומבאר על פי הגמרא ביומא והזוהר בפרשת תזריע כי בהיות יוסף צדיק הדור היה מצווה להוכיח את אחיו, ואם לא הרהיב עוז מחמת גדולתם נחשבה שתיקתו לפגם הדיבור.",
       "target_maamar_id": "miketz-5677-01"
     },
@@ -1444,7 +1407,7 @@
         },
         "blind_target_thesis_he": "תוכן לשון הרע שאמר יוסף על אחיו באבר מן החי ובבנות כנעניות וגזירת מידה כנגד מידה שתרד אשת פוטיפר להעליל עליו"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
       "one_line_note_he": "המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר."

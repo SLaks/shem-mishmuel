@@ -259,6 +259,16 @@
             "text": "."
           },
           {
+            "raw_pos": 231,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 247,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 276,
             "replace_len": 1,
             "text": "."
@@ -377,10 +387,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_39.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_39.6",
       "quote_spans": [
         [
           116,
@@ -434,7 +444,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
       "expounding_sources": [
@@ -511,7 +521,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9.1",
       "quote_spans": [
@@ -520,74 +530,6 @@
           556
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vc-vayeshev-5679-07-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 231,
-        "char_end": 247,
-        "exact_text": "והזכרתני אל פרעה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ׳:י״ד",
-      "sefaria_ref": "Genesis 40:14",
-      "canonical_excerpt_he": "כִּ֧י אִם־זְכַרְתַּ֣נִי אִתְּךָ֗ כַּאֲשֶׁר֙ יִ֣יטַב לָ֔ךְ וְעָשִֽׂיתָ־נָּ֥א עִמָּדִ֖י חָ֑סֶד וְהִזְכַּרְתַּ֙נִי֙ אֶל־פַּרְעֹ֔ה וְהוֹצֵאתַ֖נִי מִן־הַבַּ֥יִת הַזֶּֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-vayeshev-5679-07-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "sefaria_url": "https://www.sefaria.org/Genesis_40.14",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_40.14",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5679-01-s24-02",
-          "sefaria_ref": "Ramban on Genesis 40:14:1",
-          "display_he": "רמב\"ן על בראשית מ׳:י״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          93,
-          126
-        ]
-      ],
-      "angle_id": "ang-3f6e2766",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
       "apparatus_tier": "makor"
     },
     {
@@ -638,7 +580,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_40.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_40.14.1",
       "apparatus_tier": "remez",
@@ -651,6 +593,74 @@
           "source_provider": "sefaria"
         }
       ]
+    },
+    {
+      "citation_id": "cit-vc-vayeshev-5679-07-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 231,
+        "char_end": 247,
+        "exact_text": "והזכרתני אל פרעה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ׳:י״ד",
+      "sefaria_ref": "Genesis 40:14",
+      "canonical_excerpt_he": "כִּ֧י אִם־זְכַרְתַּ֣נִי אִתְּךָ֗ כַּאֲשֶׁר֙ יִ֣יטַב לָ֔ךְ וְעָשִֽׂיתָ־נָּ֥א עִמָּדִ֖י חָ֑סֶד וְהִזְכַּרְתַּ֙נִי֙ אֶל־פַּרְעֹ֔ה וְהוֹצֵאתַ֖נִי מִן־הַבַּ֥יִת הַזֶּֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayeshev-5679-07-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Genesis_40.14",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_40.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_40.14",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5679-01-s24-02",
+          "sefaria_ref": "Ramban on Genesis 40:14:1",
+          "display_he": "רמב\"ן על בראשית מ׳:י״ד:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          93,
+          126
+        ]
+      ],
+      "angle_id": "ang-3f6e2766",
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s24-03",
@@ -697,10 +707,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_22.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_22.29",
       "quote_spans": [
         [
           43,
@@ -759,7 +769,7 @@
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
       "quote_spans": [
@@ -804,7 +814,7 @@
         },
         "blind_target_thesis_he": "תמיהה על דברי רשי מה היתה דעתו של יוסף בהתנהגות זו אף שידע בצער אביו, ופתיחת ביאור על דרך מענה רבי יהושע לרבן גמליאל שצפה רק בשורש הנשמות למעלה."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
       "guiding_question_he": "כיצד מיישבים התפארת שלמה והשם משמואל את מעשה הסלסול בשערו למרות אבל אביו"
@@ -841,9 +851,9 @@
         },
         "blind_target_thesis_he": "ביאור דעת הרמבן לעומת רשי והזוהר מדוע נצרכו האחים להשתחוות ליוסף קודם בוא יעקב כדי שיתאחדו יחד לעץ אחד מבלעדי ההתבטלות לאביהם"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_12.18",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_12.18",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_12.18",
       "guiding_question_he": "מדוע נמנע יוסף מלהודיע לאביו והאם כוונתו בקיום החלומות היתה לאחדות האחים",
       "target_maamar_id": "miketz-5681-03"
     },
@@ -878,7 +888,7 @@
         },
         "blind_target_thesis_he": "לשון מדרש תנחומא וישב על יוסף שאכל ושתה וסלסל בשערו באמרו ברוך שהשכיחני בית אבי ובשל כך גירה הקדוש ברוך הוא בו את אשת אדוניו"
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
       "one_line_note_he": "ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו"

@@ -447,6 +447,66 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-mem-vayigash-5676-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 260,
+        "char_end": 270,
+        "exact_text": "הקב\"ה אינו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ג:י״ב",
+      "sefaria_ref": "Bereshit Rabbah 93:12",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "canonical_excerpt_he": "...כְּשֵׁם שֶׁלֹא פִּיֵּס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּה, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּה, שֶׁנֶּאֱמַר (ירמיה לא, ח): בִּבְכִי יָבֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם. ... ...לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל יוֹסֵף וְעָתִיד לֵחָרֵב....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5676-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7579,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "quote_spans": [
+        [
+          70,
+          101
+        ]
+      ],
+      "angle_id": "ang-3fbaaf7e",
+      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון"
+    },
+    {
       "citation_id": "cit-vayigash-5676-03-01",
       "seg_index": 1,
       "source_anchor": {
@@ -493,7 +553,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefer_HaChinukh_216.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_HaChinukh_216.2",
       "quote_spans": [
@@ -551,7 +611,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
       "quote_spans": [
@@ -593,12 +653,12 @@
         "audit_id": "aud-cit-cue-vayigash-5676-03-s01-464",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6429,
+          "composite_score": 0.6428,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4763,
-            "relevance": 0.7624,
+            "relevance": 0.7623,
             "topic_alignment": 0.3492,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -620,11 +680,11 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
-      "angle_id": "ang-afc9306d",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "angle_id": "ang-f7b1c7c9",
+      "angle_label_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
       "quote_spans": [
         [
           264,
@@ -656,7 +716,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -682,10 +743,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.6",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5676-03-s01-464",
@@ -715,8 +776,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 693,
-        "char_end": 717,
-        "exact_text": "ולא ראה טפת קרי מימיו לא"
+        "char_end": 721,
+        "exact_text": "ולא ראה טפת קרי מימיו לא הי'"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -724,7 +785,7 @@
       "display_ref_he": "בראשית רבה ע״ט:א׳",
       "sefaria_ref": "Bereshit Rabbah 79:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
-      "canonical_excerpt_he": "...מַעֲשֵׂה יְהוּדָה וְתָמָר. (איוב ה, כד): וּפָקַדְתְּ נָוְךָ וְלֹא תֶחֱטָא, אָבִינוּ יַעֲקֹב בֶּן אַרְבָּעָה וּשְׁמוֹנִים שָׁנָה הָיָה וְלֹא רָאָה טִפַּת קֶרִי מִיָּמָיו, (איוב ה, כה): וְיָדַעְתָּ כִּי רַב זַרְעֶךָ וְצֶאֱצָאֶיךָ כְּעֵשֶׂב הַשָּׂדֶה, אָמַר רַבִּי יוּדָן לֹא נִפְטַר אָבִינוּ יַעֲקֹב מִן הָעוֹלָם עַד שֶׁרָאָה שִׁשִּׁים רִבּוֹא מִבְּנֵי בָנָיו, (איוב ה, כו): תָּבוֹא בְכֶלַח אֱלֵי קָבֶר כַּעֲלוֹת גָּדִישׁ בְּעִתּוֹ, רַבִּי יִצְחָק וְרַבָּנָן, רַבִּי יִצְחָק אָמַר תָּבוֹא לַח אֱלֵי קָבֶר. וְרַבָּנָן אָמְרֵי תָּבוֹא בְּכֹלָא אֱלֵי קָבֶר, מָלֵא...",
+      "canonical_excerpt_he": "...תֶחֱטָא, אָבִינוּ יַעֲקֹב בֶּן אַרְבָּעָה וּשְׁמוֹנִים שָׁנָה הָיָה וְלֹא רָאָה טִפַּת קֶרִי מִיָּמָיו, (איוב ה, כה): וְיָדַעְתָּ כִּי רַב זַרְעֶךָ וְצֶאֱצָאֶיךָ כְּעֵשֶׂב הַשָּׂדֶה, אָמַר רַבִּי יוּדָן לֹא נִפְטַר אָבִינוּ יַעֲקֹב מִן הָעוֹלָם עַד שֶׁרָאָה שִׁשִּׁים רִבּוֹא מִבְּנֵי בָנָיו, (איוב ה, כו): תָּבוֹא בְכֶלַח אֱלֵי קָבֶר כַּעֲלוֹת גָּדִישׁ בְּעִתּוֹ, רַבִּי יִצְחָק וְרַבָּנָן, רַבִּי יִצְחָק אָמַר תָּבוֹא לַח אֱלֵי קָבֶר. וְרַבָּנָן אָמְרֵי תָּבוֹא בְּכֹלָא אֱלֵי קָבֶר, מָלֵא שֶׁאֵינוֹ חָסֵר כְּלוּם, שֶׁנֶּאֱמַר: וַיָּבֹא יַעֲקֹב... ......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -738,38 +799,36 @@
         "audit_id": "aud-cit-vayigash-5676-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.832,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "DANGLING_PREFIX_TAIL"
-          ],
-          "recommended_action": "blind_review_span_boundary_integrity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
-      "quote_spans": [
-        [
-          137,
-          171
-        ]
-      ],
       "angle_id": "ang-69903d9d",
       "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          71,
+          105
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -805,9 +864,9 @@
         },
         "blind_target_thesis_he": "השפת אמת משווה בין ברית הלשון לברית המעור ומבאר שביעקב ויוסף אין שום מגע נכרי."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_29.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_29.4",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_29.4",
       "shared_anchors": [
         "Bereshit Rabbah 79:1"
       ],
@@ -844,7 +903,7 @@
         },
         "blind_target_thesis_he": "הגור אריה דן מדוע נענש יוסף על סיפור רעת אחיו ומסביר שסבר בשוגג שעברו על איסור."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
       "one_line_note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם"

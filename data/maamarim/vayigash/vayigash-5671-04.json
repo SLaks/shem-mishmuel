@@ -222,6 +222,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 321,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 335,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 537,
             "replace_len": 1,
             "text": "."
@@ -351,7 +361,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_56a.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_56a.7",
       "quote_spans": [
@@ -367,8 +377,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 221,
-        "char_end": 266,
-        "exact_text": "אמרו יעקב, התקינו שיהו אומרים אותו בחשאי יע\"ש"
+        "char_end": 261,
+        "exact_text": "אמרו יעקב, התקינו שיהו אומרים אותו בחשאי"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -391,12 +401,12 @@
         "audit_id": "aud-cit-vayigash-5671-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8874,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9352,
-            "relevance": 0.8092,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -408,14 +418,8 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          93,
-          158
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_56a.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_56a.8",
       "angle_id": "ang-2bd9cde7",
@@ -431,7 +435,13 @@
           "excerpt_he": "וְזֶה שֶׁאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (פְּסָחִים נו) לְעִנְיַן בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד, לֵימְרֵי וְכוּ' עַד מָשָׁל לְבַת מַלְכָּה שֶׁהֵרִיחָה צִיקֵי קְדֵרָה, כִּי יַעֲקֹב רָצָה לְגַלּוֹת הַקֵּץ וְכוּ' עַד פָּתַח וְאָמַר בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד, שֶׁעַתָּה"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          93,
+          158
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5671-04-s01-01",
@@ -453,7 +463,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שילוב לשון הפסוק במשפט הדיבור בשינוי זמן מונגלה לשיתגלה"
+        "girsa_variant_note_he": "שילוב לשון הפסוק במשפט הדיבור בשינוי זמן מונגלה לשיתגלה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -481,10 +492,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
       "quote_spans": [
         [
           11,
@@ -613,9 +624,9 @@
         "blind_target_thesis_he": "מקשה מדוע לא למדו מבני נח משלמי יעקב ומבאר שאכילת שלמים שייכת רק לכלל מאוחד."
       },
       "target_maamar_id": "vayigash-5675-04",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.16-19",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_5.16-19",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.16-19",
       "guiding_question_he": "מדוע נחשבת אכילת קדשים אצל ישראל לעבודת השם בניגוד לבני נח על פי ביאור השם משמואל עצמו?"
     },
     {
@@ -649,7 +660,7 @@
         },
         "blind_target_thesis_he": "מבאר שקרבן שלמים מבטא את השלום העתידי והחיבור בין המזבח הכהנים וישראל באכילת הבעלים."
       },
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Derashat_Shabbat_HaGadol_26.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Derashat_Shabbat_HaGadol_26.1",
       "guiding_question_he": "כיצד מבאר המהר״ל את קרבן השלמים כביטוי לשלום העתידי בין המזבח לכהנים ולישראל האוכלים ממנו?"

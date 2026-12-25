@@ -685,7 +685,7 @@
         ]
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
       "apparatus_tier": "makor"
@@ -790,10 +790,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Micah_7.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "angle_id": "ang-73b1f6c3",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
@@ -826,27 +826,30 @@
         "audit_id": "aud-cit-iv-chanukah-5680-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7344,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5042,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.6201,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.1973,
+            "topic_alignment": 0.2109,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_25.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_25.17",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5680-02-s04-03",
@@ -856,7 +859,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "remez",
       "angle_id": "ang-e0902125",
       "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת"
     },
@@ -913,7 +915,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Leviticus_25.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_25.14.1",
       "chain_children": [
@@ -978,10 +980,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_35.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_35.2",
       "quote_spans": [
         [
           113,
@@ -1000,13 +1002,13 @@
         "char_end": 437,
         "exact_text": "פירשו הטהרו כמ\"ש ואחר תאסף"
       },
-      "category": "midrash_aggadah",
+      "category": "tanach",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ח:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 98:2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "canonical_excerpt_he": "...בְּשֵׁבֶט יְהוּדָה וּבִנְיָמִין בְּכָבוֹד. רַבִּי אַחָא אָמַר הִטַּהֲרוּ, הֵיךְ מָה דְאַתְּ אָמַר (נחמיה יב, כח ל): וַיֵּאָסְפוּ וגו' וַיְטַהֲרוּ אֶת הַלְּשָׁכוֹת. וְרַבָּנָן אָמְרֵי צִוָּה אוֹתָן עַל הַמַּחְלֹקֶת, אֲמַר לְהוֹן תִּהְיוּ כֻּלְכוֹן אֲסִיפָה אֶחָת, הֲדָא הוּא דִכְתִיב (יחזקאל לז, טז): וְאַתָּה בֶן אָדָם קַח לְךָ עֵץ אֶחָד וּכְתֹב עָלָיו וגו' לִבְנֵי יִשְׂרָאֵל וגו', חֲבֵרוֹ כְּתִיב, נַעֲשׂוּ בְּנֵי יִשְׂרָאֵל אֲגֻדָּה אַחַת, הַתְקִינוּ עַצְמְכֶם לַגְאֻלָּה, מַה כְּתִיב אַחֲרָיו, (יחזקאל לז, כב): וְעָשִׂיתִי אֶתְכֶם לְגוֹי אֶחָד וגו'....",
+      "display_ref_he": "במדבר י״ב:י״ד",
+      "sefaria_ref": "Numbers 12:14",
+      "sefaria_url": "https://www.sefaria.org/Numbers_12.14",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יְהֹוָ֜ה אֶל־מֹשֶׁ֗ה וְאָבִ֙יהָ֙ יָרֹ֤ק יָרַק֙ בְּפָנֶ֔יהָ הֲלֹ֥א תִכָּלֵ֖ם שִׁבְעַ֣ת יָמִ֑ים תִּסָּגֵ֞ר שִׁבְעַ֤ת יָמִים֙ מִח֣וּץ לַֽמַּחֲנֶ֔ה וְאַחַ֖ר תֵּאָסֵֽף׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1019,13 +1021,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5763,
+          "composite_score": 0.5462,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6901,
-            "topic_alignment": 0.2316,
+            "relevance": 0.6405,
+            "topic_alignment": 0.1721,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1038,16 +1040,16 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Numbers_12.14",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_version_url": "https://www.sefaria.org/Numbers_12.14",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          46,
-          166
+          155,
+          173
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-02-s04-09",
@@ -1093,10 +1095,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_26.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_26.28",
       "angle_id": "ang-7a738b2d",
       "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת",
       "apparatus_tier": "remez"
@@ -1148,7 +1150,7 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_II_Samuel_1.18.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_II_Samuel_1.18.2",
       "quote_spans": [
@@ -1205,10 +1207,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.1",
       "quote_spans": [
         [
           70,
@@ -1326,7 +1328,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Yoma_6b.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
       "angle_id": "ang-ee50776a",
@@ -1365,7 +1367,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6205,
+            "relevance": 0.6206,
             "topic_alignment": 0.1337,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1379,7 +1381,7 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Pesachim_84b.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_84b.4",
       "quote_spans": [
@@ -1425,9 +1427,9 @@
         "blind_target_thesis_he": "ביאור דין טומאה דחויה בציבור שמוגדר כפסול הנסבל מחמת חביבות הציבור ועל כן שמן טמא היה סותר את ניצחון דחיית הטומאה והחושך"
       },
       "target_maamar_id": "chanukah-5674-02",
-      "source_license_url": "https://www.sefaria.org/terms",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_19",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_19",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_19",
       "guiding_question_he": "איזה יסוד חדשני מוסיף ביאור מידת יעקב כאן על התירוץ ההלכתי שבמאמר תרע\"ד בדבר טומאה דחויה בציבור?"
     }
   ],
@@ -1459,6 +1461,24 @@
       "shared_source_refs": [
         "Yoma 6b:5"
       ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5680-03-s01-det02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1078,
+        "char_end": 1089,
+        "exact_text": "במאמר הקדום"
+      },
+      "cue_kind": "prior_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 61:6",
+      "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.61.1-9",
+      "target_excerpt_he": "וְהִנֵּה כְּשֶׁגָּבְרוּ מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם לָקְחוּ מֵהֶם אֶת כָּל כֹּחוֹתֵיהֶם בַּגַּשְׁמִיּוּת וּבְרוּחָנִיּוּת, יא\"כ לְעוּמַּת שֶׁהָיָ' כֹּחַ הַיְּוָונִים לְהַחְשִׁיךְ עֵינֵיהֶם שֶׁל יִשְׂרָאֵל שֶׁהוּא בְּמוֹחַ וָלֵב כנ\"ל נַהֲפוֹךְ הוּא וְעָלוּ יִשְׂרָאֵל בְּמַדְרֵיגָה גָּבוֹהַּ מְאֹד וְהֵאִירוּ עֵינֵיהֶם וְהַשֵּׂכֶל נַעֲשֶׂה זַךְ וּבָהִיר הוּא בַּשְּׁחָקִים הִיפּוּךְ טֻמְטוּם וְטוּמְאַת הַשְּׁמָנִים שֶׁבַּהֵיכָל כנ\"ל, וְטַהֲרַת הַמִּקְדָּשׁ שֶׁהוּא רוֹמֵז לְטַהֲרַת הַלֵּב עַד שֶׁשָּׁב לְהוֹפִיעַ בּוֹ חִיּוּת הַקּוֹדֶשׁ וְהִתְלַהֲבוּת עֲבוֹדָה בְּרִשְׁפֵּי אֵשׁ שַׁלְהֶבֶתְיָ' הִיפּוּךְ",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.97,
+      "target_maamar_id": "chanukah-5680-08",
+      "target_seg_index": 6
     }
   ],
   "correspondences": [
