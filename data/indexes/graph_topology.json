@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T19:30:47.005888+00:00",
+  "generated_at": "2026-12-25T19:47:58.426081+00:00",
   "total_maamarim": 331,
   "detail_sections": [
     "chanukah",
@@ -59,7 +59,7 @@
   ],
   "stats": {
     "node_count": 3937,
-    "edge_count": 15285,
+    "edge_count": 15358,
     "node_counts_by_kind": {
       "Maamar": 331,
       "CanonicalSource": 1752,
@@ -96,14 +96,13 @@
       "work_lineage": 1736,
       "author_of": 309,
       "court_member": 42,
-      "cross_year_evolution": 271,
-      "calendar_bridge": 60,
+      "cross_year_evolution": 318,
+      "calendar_bridge": 88,
       "resolves_tension": 14,
       "builds_on_avnei_nezer": 88,
       "extends_maharal": 160,
       "transfers_halachic_operator": 686,
       "reinterprets_pasuk_via": 604,
-      "contrasts_with": 2,
       "co_develops": 165,
       "evolves_into": 163
     },
@@ -130,7 +129,7 @@
       "stream": "sochatchov_avnei_nezer",
       "court": "sochatchov",
       "section_id": "chanukah",
-      "bridge_weight": 0.25
+      "bridge_weight": 0.2
     },
     {
       "idx": 1,
@@ -200,7 +199,7 @@
       "stream": "sochatchov_avnei_nezer",
       "court": "sochatchov",
       "section_id": "chanukah",
-      "bridge_weight": 0.25
+      "bridge_weight": 0.2
     },
     {
       "idx": 6,
@@ -42878,10 +42877,10 @@
   "edges": [
     {
       "src": 0,
-      "dst": 5,
-      "kind": "contrasts_with",
+      "dst": 14,
+      "kind": "cross_year_evolution",
       "weight": 0.172,
-      "seg_index": 1
+      "verified": false
     },
     {
       "src": 0,
@@ -43251,6 +43250,13 @@
     },
     {
       "src": 3,
+      "dst": 106,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 3,
       "dst": 250,
       "kind": "calendar_bridge",
       "weight": 0.172,
@@ -43444,10 +43450,10 @@
     },
     {
       "src": 5,
-      "dst": 0,
-      "kind": "contrasts_with",
+      "dst": 16,
+      "kind": "cross_year_evolution",
       "weight": 0.172,
-      "seg_index": 1
+      "verified": false
     },
     {
       "src": 5,
@@ -43812,6 +43818,13 @@
       "kind": "parallel_iyun",
       "weight": 0.172,
       "seg_index": 2,
+      "verified": false
+    },
+    {
+      "src": 7,
+      "dst": 26,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -44694,6 +44707,13 @@
     },
     {
       "src": 11,
+      "dst": 116,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 11,
       "dst": 389,
       "kind": "reinterprets_or_supports",
       "weight": 0.196,
@@ -45231,6 +45251,12 @@
     },
     {
       "src": 14,
+      "dst": 132,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
+    },
+    {
+      "src": 14,
       "dst": 445,
       "kind": "echoes_without_naming",
       "weight": 0.421,
@@ -45741,6 +45767,13 @@
     },
     {
       "src": 17,
+      "dst": 18,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 17,
       "dst": 124,
       "kind": "calendar_bridge",
       "weight": 0.172,
@@ -45978,6 +46011,13 @@
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 18,
+      "dst": 116,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 18,
@@ -46411,6 +46451,12 @@
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 21,
+      "dst": 266,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 21,
@@ -48109,6 +48155,13 @@
     },
     {
       "src": 29,
+      "dst": 67,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 29,
       "dst": 122,
       "kind": "co_develops",
       "weight": 0.172,
@@ -48752,6 +48805,13 @@
     },
     {
       "src": 32,
+      "dst": 266,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 32,
       "dst": 444,
       "kind": "reinterprets_or_supports",
       "weight": 0.238,
@@ -49194,6 +49254,18 @@
       "kind": "raises_kushya",
       "weight": 0.238,
       "seg_index": 2
+    },
+    {
+      "src": 34,
+      "dst": 52,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
+    },
+    {
+      "src": 34,
+      "dst": 97,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 34,
@@ -49913,6 +49985,13 @@
     },
     {
       "src": 38,
+      "dst": 46,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 38,
       "dst": 75,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -50305,6 +50384,13 @@
       "kind": "raises_kushya",
       "weight": 0.248,
       "seg_index": 2
+    },
+    {
+      "src": 40,
+      "dst": 68,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 40,
@@ -50887,6 +50973,13 @@
     {
       "src": 43,
       "dst": 140,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 43,
+      "dst": 266,
       "kind": "calendar_bridge",
       "weight": 0.172,
       "verified": false
@@ -52045,6 +52138,13 @@
     },
     {
       "src": 48,
+      "dst": 65,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 48,
       "dst": 133,
       "kind": "parallel_iyun",
       "weight": 0.172,
@@ -53114,6 +53214,13 @@
     },
     {
       "src": 54,
+      "dst": 77,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 54,
       "dst": 87,
       "kind": "cross_year_evolution",
       "weight": 0.172
@@ -53276,6 +53383,13 @@
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 55,
+      "dst": 71,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 55,
@@ -54959,6 +55073,13 @@
       "kind": "parallel_ayen_od",
       "weight": 0.172,
       "seg_index": 2,
+      "verified": false
+    },
+    {
+      "src": 61,
+      "dst": 73,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -58495,6 +58616,13 @@
       "kind": "raises_kushya",
       "weight": 0.238,
       "seg_index": 1
+    },
+    {
+      "src": 73,
+      "dst": 75,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 73,
@@ -65591,6 +65719,12 @@
     {
       "src": 105,
       "dst": 112,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
+    },
+    {
+      "src": 105,
+      "dst": 112,
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
@@ -66407,6 +66541,13 @@
     },
     {
       "src": 107,
+      "dst": 115,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 107,
       "dst": 123,
       "kind": "parallel_iyun",
       "weight": 0.172,
@@ -66932,6 +67073,13 @@
     },
     {
       "src": 110,
+      "dst": 303,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 110,
       "dst": 1489,
       "kind": "quotes_verbatim_corroboration",
       "weight": 0.238,
@@ -66972,6 +67120,13 @@
       "kind": "parallel_iyun",
       "weight": 0.172,
       "seg_index": 1,
+      "verified": false
+    },
+    {
+      "src": 111,
+      "dst": 34,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -67024,6 +67179,12 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 112,
+      "dst": 28,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 112,
@@ -68693,6 +68854,13 @@
     },
     {
       "src": 121,
+      "dst": 139,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 121,
       "dst": 192,
       "kind": "co_develops",
       "weight": 0.172,
@@ -69754,6 +69922,13 @@
     {
       "src": 125,
       "dst": 143,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 125,
+      "dst": 143,
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
@@ -69807,6 +69982,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 126,
+      "dst": 65,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 126,
@@ -70004,6 +70186,13 @@
     {
       "src": 128,
       "dst": 137,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 128,
+      "dst": 137,
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
@@ -70014,6 +70203,13 @@
       "kind": "co_develops",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 128,
+      "dst": 273,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 128,
@@ -72703,6 +72899,13 @@
     },
     {
       "src": 139,
+      "dst": 55,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 139,
       "dst": 73,
       "kind": "calendar_bridge",
       "weight": 0.172,
@@ -73057,6 +73260,13 @@
       "kind": "raises_kushya",
       "weight": 0.212,
       "seg_index": 1
+    },
+    {
+      "src": 141,
+      "dst": 99,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 141,
@@ -74435,6 +74645,12 @@
     },
     {
       "src": 145,
+      "dst": 147,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
+    },
+    {
+      "src": 145,
       "dst": 150,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -74643,6 +74859,12 @@
       "kind": "co_develops",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 146,
+      "dst": 280,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 146,
@@ -75312,6 +75534,13 @@
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 147,
+      "dst": 221,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 147,
@@ -76990,6 +77219,13 @@
     },
     {
       "src": 153,
+      "dst": 125,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 153,
       "dst": 170,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -77556,6 +77792,13 @@
     },
     {
       "src": 156,
+      "dst": 293,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 156,
       "dst": 501,
       "kind": "echoes_without_naming",
       "weight": 0.226,
@@ -77743,6 +77986,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 158,
+      "dst": 7,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 158,
@@ -78312,6 +78562,13 @@
     },
     {
       "src": 161,
+      "dst": 172,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 161,
       "dst": 175,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -78479,6 +78736,13 @@
       "kind": "raises_kushya",
       "weight": 0.226,
       "seg_index": 1
+    },
+    {
+      "src": 162,
+      "dst": 137,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 162,
@@ -79072,6 +79336,20 @@
     },
     {
       "src": 164,
+      "dst": 58,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 164,
+      "dst": 169,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 164,
       "dst": 174,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -79211,6 +79489,20 @@
       "kind": "shares_topic",
       "weight": 0.212,
       "seg_index": 1
+    },
+    {
+      "src": 165,
+      "dst": 146,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 165,
+      "dst": 167,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 165,
@@ -79518,6 +79810,13 @@
       "kind": "co_develops",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 167,
+      "dst": 270,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 167,
@@ -79891,6 +80190,12 @@
       "weight": 0.172,
       "seg_index": 1,
       "verified": false
+    },
+    {
+      "src": 169,
+      "dst": 174,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 169,
@@ -80544,6 +80849,13 @@
     },
     {
       "src": 172,
+      "dst": 58,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 172,
       "dst": 211,
       "kind": "co_develops",
       "weight": 0.172,
@@ -80678,13 +80990,6 @@
     },
     {
       "src": 173,
-      "dst": 266,
-      "kind": "cross_year_evolution",
-      "weight": 0.172,
-      "verified": false
-    },
-    {
-      "src": 173,
       "dst": 717,
       "kind": "resolves_contradiction_with",
       "weight": 0.196,
@@ -80789,6 +81094,13 @@
       "kind": "raises_kushya",
       "weight": 0.212,
       "seg_index": 1
+    },
+    {
+      "src": 174,
+      "dst": 180,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 174,
@@ -83586,6 +83898,13 @@
     },
     {
       "src": 190,
+      "dst": 313,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 190,
       "dst": 724,
       "kind": "builds_on_avnei_nezer",
       "weight": 0.435,
@@ -84424,6 +84743,13 @@
       "kind": "parallel_iyun",
       "weight": 0.172,
       "seg_index": 1,
+      "verified": false
+    },
+    {
+      "src": 194,
+      "dst": 247,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -92386,6 +92712,13 @@
     },
     {
       "src": 216,
+      "dst": 217,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 216,
       "dst": 418,
       "kind": "quotes_verbatim_corroboration",
       "weight": 0.196,
@@ -92476,6 +92809,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 2
+    },
+    {
+      "src": 217,
+      "dst": 96,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 217,
@@ -93968,13 +94308,6 @@
     },
     {
       "src": 223,
-      "dst": 225,
-      "kind": "cross_year_evolution",
-      "weight": 0.172,
-      "verified": false
-    },
-    {
-      "src": 223,
       "dst": 434,
       "kind": "resolves_contradiction_with",
       "weight": 0.267,
@@ -94475,6 +94808,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 226,
+      "dst": 128,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 226,
@@ -95284,6 +95624,13 @@
     },
     {
       "src": 231,
+      "dst": 190,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 231,
       "dst": 239,
       "kind": "parallel_iyun",
       "weight": 0.172,
@@ -95403,6 +95750,12 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 232,
+      "dst": 32,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
     },
     {
       "src": 232,
@@ -98115,6 +98468,13 @@
     },
     {
       "src": 241,
+      "dst": 32,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 241,
       "dst": 240,
       "kind": "self_ref",
       "weight": 0.172,
@@ -100127,10 +100487,24 @@
     },
     {
       "src": 247,
+      "dst": 122,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 247,
       "dst": 151,
       "kind": "parallel_ayen_od",
       "weight": 0.172,
       "seg_index": 1,
+      "verified": false
+    },
+    {
+      "src": 247,
+      "dst": 205,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -102261,6 +102635,13 @@
     },
     {
       "src": 254,
+      "dst": 43,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 254,
       "dst": 266,
       "kind": "evolves_into",
       "weight": 0.172,
@@ -102448,6 +102829,13 @@
       "kind": "uses_mashal",
       "weight": 0.36,
       "seg_index": 2
+    },
+    {
+      "src": 255,
+      "dst": 150,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 255,
@@ -102683,6 +103071,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 257,
+      "dst": 61,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 257,
@@ -102980,6 +103375,13 @@
       "kind": "shares_motif",
       "weight": 0.172,
       "seg_index": 6
+    },
+    {
+      "src": 258,
+      "dst": 165,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 258,
@@ -104916,6 +105318,13 @@
     },
     {
       "src": 264,
+      "dst": 324,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 264,
       "dst": 479,
       "kind": "reinterprets_or_supports",
       "weight": 0.238,
@@ -105400,6 +105809,13 @@
       "kind": "self_ref",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 265,
+      "dst": 277,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 265,
@@ -106369,6 +106785,20 @@
       "kind": "uses_mashal",
       "weight": 0.212,
       "seg_index": 2
+    },
+    {
+      "src": 267,
+      "dst": 143,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 267,
+      "dst": 150,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 267,
@@ -108423,6 +108853,13 @@
     },
     {
       "src": 275,
+      "dst": 88,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 275,
       "dst": 190,
       "kind": "self_ref",
       "weight": 0.172,
@@ -108600,10 +109037,24 @@
     },
     {
       "src": 276,
+      "dst": 100,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 276,
       "dst": 152,
       "kind": "parallel_iyun",
       "weight": 0.172,
       "seg_index": 2,
+      "verified": false
+    },
+    {
+      "src": 276,
+      "dst": 328,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
       "verified": false
     },
     {
@@ -110937,6 +111388,13 @@
     },
     {
       "src": 281,
+      "dst": 99,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 281,
       "dst": 244,
       "kind": "parallel_iyun",
       "weight": 0.172,
@@ -112639,13 +113097,6 @@
     {
       "src": 291,
       "dst": 296,
-      "kind": "cross_year_evolution",
-      "weight": 0.172,
-      "verified": false
-    },
-    {
-      "src": 291,
-      "dst": 296,
       "kind": "evolves_into",
       "weight": 0.172,
       "seg_index": 1
@@ -114038,6 +114489,13 @@
     },
     {
       "src": 296,
+      "dst": 122,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 296,
       "dst": 315,
       "kind": "cross_year_evolution",
       "weight": 0.172
@@ -114292,6 +114750,13 @@
       "kind": "raises_kushya",
       "weight": 0.212,
       "seg_index": 1
+    },
+    {
+      "src": 297,
+      "dst": 247,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 297,
@@ -115313,7 +115778,7 @@
     },
     {
       "src": 300,
-      "dst": 205,
+      "dst": 206,
       "kind": "cross_year_evolution",
       "weight": 0.172,
       "verified": false
@@ -115548,6 +116013,12 @@
     },
     {
       "src": 302,
+      "dst": 304,
+      "kind": "cross_year_evolution",
+      "weight": 0.172
+    },
+    {
+      "src": 302,
       "dst": 325,
       "kind": "cross_year_evolution",
       "weight": 0.172
@@ -115681,6 +116152,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 303,
+      "dst": 132,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 303,
@@ -116505,6 +116983,13 @@
     },
     {
       "src": 306,
+      "dst": 327,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 306,
       "dst": 594,
       "kind": "quotes_verbatim_corroboration",
       "weight": 0.196,
@@ -116814,6 +117299,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 1
+    },
+    {
+      "src": 308,
+      "dst": 40,
+      "kind": "calendar_bridge",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 308,
@@ -121510,13 +122002,6 @@
     },
     {
       "src": 324,
-      "dst": 219,
-      "kind": "cross_year_evolution",
-      "weight": 0.172,
-      "verified": false
-    },
-    {
-      "src": 324,
       "dst": 329,
       "kind": "cross_year_evolution",
       "weight": 0.172,
@@ -122171,6 +122656,13 @@
     {
       "src": 327,
       "dst": 223,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
+    },
+    {
+      "src": 327,
+      "dst": 329,
       "kind": "cross_year_evolution",
       "weight": 0.172,
       "verified": false
@@ -122941,6 +123433,13 @@
       "kind": "shares_topic",
       "weight": 0.172,
       "seg_index": 2
+    },
+    {
+      "src": 329,
+      "dst": 225,
+      "kind": "cross_year_evolution",
+      "weight": 0.172,
+      "verified": false
     },
     {
       "src": 329,
