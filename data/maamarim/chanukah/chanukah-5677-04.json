@@ -332,12 +332,12 @@
             "checksum_3cons": "אור"
           },
           "role_marginals": {
-            "opening": 0.4046,
-            "kushya": 0.2244,
-            "mashal": 0.039,
-            "yesod": 0.2601,
-            "tirutz": 0.0511,
-            "avodah": 0.0206
+            "opening": 0.4705,
+            "kushya": 0.2552,
+            "mashal": 0.0437,
+            "yesod": 0.1481,
+            "tirutz": 0.0591,
+            "avodah": 0.0235
           }
         },
         {
@@ -363,12 +363,12 @@
             "checksum_3cons": "אךע"
           },
           "role_marginals": {
-            "opening": 0.0038,
-            "kushya": 0.9389,
-            "mashal": 0.0067,
-            "yesod": 0.0422,
-            "tirutz": 0.0062,
-            "avodah": 0.0021
+            "opening": 0.0046,
+            "kushya": 0.9591,
+            "mashal": 0.0061,
+            "yesod": 0.0223,
+            "tirutz": 0.0058,
+            "avodah": 0.002
           }
         },
         {
@@ -394,12 +394,12 @@
             "checksum_3cons": "וכמ"
           },
           "role_marginals": {
-            "opening": 0.0045,
-            "kushya": 0.2175,
-            "mashal": 0.0863,
-            "yesod": 0.6512,
-            "tirutz": 0.0353,
-            "avodah": 0.0053
+            "opening": 0.0074,
+            "kushya": 0.3118,
+            "mashal": 0.1179,
+            "yesod": 0.5006,
+            "tirutz": 0.0551,
+            "avodah": 0.0072
           },
           "resolves_step_id": "p2-m2"
         },
@@ -408,7 +408,7 @@
           "seg_index": 2,
           "move_index": 4,
           "sub_label_he": "ב.4",
-          "stage": "yesod",
+          "stage": "kushya",
           "summary_he": "הקבלה לשלושה חודשי הכרת העובר מתשרי עד כ״ה בכסלו",
           "boundary_hash": "e35e6c05cf50",
           "phrase_span": {
@@ -426,14 +426,13 @@
             "checksum_3cons": "וכמ"
           },
           "role_marginals": {
-            "opening": 0.0036,
-            "kushya": 0.2295,
-            "mashal": 0.0985,
-            "yesod": 0.5849,
-            "tirutz": 0.0623,
-            "avodah": 0.0212
-          },
-          "resolves_step_id": "p2-m2"
+            "opening": 0.005,
+            "kushya": 0.307,
+            "mashal": 0.1283,
+            "yesod": 0.4472,
+            "tirutz": 0.0842,
+            "avodah": 0.0283
+          }
         },
         {
           "step_id": "p2-m5",
@@ -458,12 +457,12 @@
             "checksum_3cons": "אךב"
           },
           "role_marginals": {
-            "opening": 0.0023,
-            "kushya": 0.0335,
-            "mashal": 0.0627,
-            "yesod": 0.7785,
-            "tirutz": 0.105,
-            "avodah": 0.018
+            "opening": 0.0037,
+            "kushya": 0.0549,
+            "mashal": 0.101,
+            "yesod": 0.6565,
+            "tirutz": 0.1558,
+            "avodah": 0.0282
           },
           "resolves_step_id": "p2-m2"
         }
@@ -684,12 +683,12 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.0039,
-            "kushya": 0.0677,
-            "mashal": 0.1318,
-            "yesod": 0.3504,
-            "tirutz": 0.3986,
-            "avodah": 0.0476
+            "opening": 0.004,
+            "kushya": 0.0693,
+            "mashal": 0.1302,
+            "yesod": 0.3622,
+            "tirutz": 0.3834,
+            "avodah": 0.051
           },
           "resolves_step_id": "p2-m2"
         },
@@ -717,11 +716,11 @@
           },
           "role_marginals": {
             "opening": 0.0017,
-            "kushya": 0.0441,
-            "mashal": 0.0825,
-            "yesod": 0.3209,
-            "tirutz": 0.4889,
-            "avodah": 0.0618
+            "kushya": 0.0438,
+            "mashal": 0.0826,
+            "yesod": 0.321,
+            "tirutz": 0.4896,
+            "avodah": 0.0612
           },
           "resolves_step_id": "p2-m2"
         },
@@ -752,7 +751,7 @@
             "kushya": 0.0296,
             "mashal": 0.0297,
             "yesod": 0.0655,
-            "tirutz": 0.744,
+            "tirutz": 0.7441,
             "avodah": 0.1298
           },
           "resolves_step_id": "p2-m2"
@@ -990,7 +989,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9378,
+          "composite_score": 0.9374,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1050,13 +1049,13 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4901,
+          "composite_score": 0.4938,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1643,
-            "topic_alignment": 0.4344,
+            "relevance": 0.1644,
+            "topic_alignment": 0.4346,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1124,7 +1123,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1182,7 +1181,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1235,7 +1234,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7414,
+          "composite_score": 0.743,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1275,60 +1274,54 @@
         "char_end": 933,
         "exact_text": "שאין מחשבות בלתי טהורות מצויות אלא בלב הפנוי מחכמה ומתורה"
       },
-      "category": "zohar_kabbalah",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על דברים כ״ב:ו׳:א׳",
-      "sefaria_ref": "External:רמב\"ן על דברים כ״ב:ו׳:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רמב\"ם, הלכות איסורי ביאה כ״ב:כ״א",
+      "sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
+      "canonical_excerpt_he": "וְכֵן יִנְהֹג לְהִתְרַחֵק מִן הַשְּׂחוֹק וּמִן הַשִּׁכְרוּת וּמִדִּבְרֵי עֲגָבִים שֶׁאֵלּוּ גּוֹרְמִין גְּדוֹלִים וְהֵם מַעֲלוֹת שֶׁל עֲרָיוֹת. וְלֹא יֵשֵׁב בְּלֹא אִשָּׁה שֶׁמִּנְהָג זֶה גּוֹרֵם לְטָהֳרָה יְתֵרָה. גְּדוֹלָה מִכָּל זֹאת אָמְרוּ יַפְנֶה עַצְמוֹ וּמַחֲשַׁבְתּוֹ לְדִבְרֵי תּוֹרָה וְיַרְחִיב דַּעְתּוֹ בַּחָכְמָה שֶׁאֵין מַחְשֶׁבֶת עֲרָיוֹת מִתְגַּבֶּרֶת אֶלָּא בְּלֵב פָּנוּי מִן הַחָכְמָה. וּבַחָכְמָה הוּא אוֹמֵר (משלי ה יט) \"אַיֶּלֶת אֲהָבִים וְיַעֲלַת חֵן דַּדֶּיהָ יְרַוֵּךָ בְכָל עֵת בְּאַהֲבָתָהּ תִּשְׁגֶּה תָמִיד\":",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "ניסוח מחדש בלשון נקייה ומקוצרת מדברי הרמבם"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-04-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
+          "composite_score": 0.788,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.6094,
+            "relevance": 0.9,
+            "topic_alignment": 0.7153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_provider": "unavailable",
+      "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_22.6.1",
-      "apparatus_tier": "makor",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Ramban on Deuteronomy 22:6:1",
-          "display_he": "רמב\"ן על דברים כ״ב:ו׳:א׳",
-          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
-          "source_text_available": true
-        }
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
+      "quote_spans": [
+        [
+          369,
+          404
+        ]
       ],
-      "source_text_available": false,
-      "unresolved_source_id": "unres-62a328ec3a"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5677-04-s03-027",
@@ -1359,12 +1352,12 @@
         "audit_id": "aud-cit-cue-chanukah-5677-04-s03-027",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8961,
+          "composite_score": 0.8974,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8228,
-            "relevance": 0.9455,
+            "relevance": 0.9452,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1416,12 +1409,12 @@
         "audit_id": "aud-cit-mem-chanukah-5677-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7705,
+          "composite_score": 0.773,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7655,
+            "relevance": 0.7653,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1471,7 +1464,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1522,12 +1515,12 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.828,
+          "composite_score": 0.8296,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7167,
-            "relevance": 0.7976,
+            "relevance": 0.7973,
             "topic_alignment": 0.799,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1592,12 +1585,12 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6821,
+          "composite_score": 0.685,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5421,
-            "relevance": 0.8989,
+            "relevance": 0.8982,
             "topic_alignment": 0.7375,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1647,12 +1640,12 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6208,
+          "composite_score": 0.6228,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5067,
-            "relevance": 0.5616,
+            "relevance": 0.561,
             "topic_alignment": 0.6352,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -1705,7 +1698,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1757,7 +1750,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1815,7 +1808,7 @@
         "audit_id": "aud-cit-chanukah-5677-04-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7382,
+          "composite_score": 0.7395,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1877,13 +1870,13 @@
         "audit_id": "aud-cit-vag-chanukah-5677-04-04-023",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4277,
+          "composite_score": 0.4289,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.6832,
+            "topic_alignment": 0.6824,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1945,7 +1938,7 @@
         "audit_id": "aud-cit-mem-chanukah-5677-04-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {

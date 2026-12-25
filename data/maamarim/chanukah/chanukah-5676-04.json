@@ -323,12 +323,12 @@
             "checksum_3cons": "מזו"
           },
           "role_marginals": {
-            "opening": 0.0789,
-            "kushya": 0.7615,
+            "opening": 0.0932,
+            "kushya": 0.7916,
             "mashal": 0.0251,
-            "yesod": 0.1078,
-            "tirutz": 0.0159,
-            "avodah": 0.0108
+            "yesod": 0.0596,
+            "tirutz": 0.0185,
+            "avodah": 0.012
           }
         },
         {
@@ -354,12 +354,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0031,
-            "kushya": 0.2162,
-            "mashal": 0.0854,
-            "yesod": 0.6535,
-            "tirutz": 0.0337,
-            "avodah": 0.0082
+            "opening": 0.0041,
+            "kushya": 0.2962,
+            "mashal": 0.1178,
+            "yesod": 0.5215,
+            "tirutz": 0.0493,
+            "avodah": 0.0111
           },
           "resolves_step_id": "p2-m1"
         },
@@ -368,7 +368,7 @@
           "seg_index": 2,
           "move_index": 3,
           "sub_label_he": "ב.3",
-          "stage": "yesod",
+          "stage": "tirutz",
           "summary_he": "הצורך לשלב אמונה בהשגה ביום והתאמצות להשגה מתוך אמונה בלילה",
           "boundary_hash": "39b577287189",
           "phrase_span": {
@@ -386,12 +386,12 @@
             "checksum_3cons": "וממ"
           },
           "role_marginals": {
-            "opening": 0.0017,
-            "kushya": 0.0294,
-            "mashal": 0.059,
-            "yesod": 0.6028,
-            "tirutz": 0.295,
-            "avodah": 0.0122
+            "opening": 0.002,
+            "kushya": 0.0376,
+            "mashal": 0.0759,
+            "yesod": 0.4724,
+            "tirutz": 0.396,
+            "avodah": 0.0162
           },
           "resolves_step_id": "p2-m1"
         },
@@ -418,12 +418,12 @@
             "checksum_3cons": "ובכ"
           },
           "role_marginals": {
-            "opening": 0.0008,
-            "kushya": 0.0176,
-            "mashal": 0.0347,
-            "yesod": 0.584,
-            "tirutz": 0.3413,
-            "avodah": 0.0215
+            "opening": 0.0012,
+            "kushya": 0.0262,
+            "mashal": 0.0487,
+            "yesod": 0.4206,
+            "tirutz": 0.4693,
+            "avodah": 0.0341
           },
           "resolves_step_id": "p2-m1"
         }
@@ -581,11 +581,11 @@
           },
           "role_marginals": {
             "opening": 0.0016,
-            "kushya": 0.0578,
+            "kushya": 0.0619,
             "mashal": 0.0134,
-            "yesod": 0.0418,
-            "tirutz": 0.8109,
-            "avodah": 0.0745
+            "yesod": 0.0433,
+            "tirutz": 0.7933,
+            "avodah": 0.0865
           },
           "resolves_step_id": "p2-m1"
         }
@@ -601,62 +601,50 @@
         "char_end": 22,
         "exact_text": "מזוזה בימין ונ\"ח בשמאל"
       },
-      "category": "zohar_kabbalah",
+      "category": "bavli",
       "citation_mode": "implicit_allusion",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "רמב\"ן על שמות י״ג:ט״ז:א׳",
-      "sefaria_ref": "External:רמב\"ן על שמות י״ג:ט״ז:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "שבת כ״ב ע״א",
+      "sefaria_ref": "Shabbat 22a:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.4",
+      "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "ציטוט מהזיכרון בהיפוך סדר הצלעות וקיצור תיבת נר חנוכה"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5676-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
+          "composite_score": 0.777,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.6075,
+            "relevance": 0.8065,
+            "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_provider": "unavailable",
+      "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_13.16.1",
+      "source_version_url": "https://www.sefaria.org/Shabbat_22a.4",
       "angle_id": "ang-84ea2384",
       "angle_label_he": "טעם קביעת המזוזה בימין דרך ביאתו כנגד ימין השכינה המקרבת",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Ramban on Exodus 13:16:1",
-          "display_he": "רמב\"ן על שמות י״ג:ט״ז:א׳",
-          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
-          "source_text_available": true
-        }
-      ],
-      "source_text_available": false,
-      "unresolved_source_id": "unres-d67709afed"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5676-04-s02-02",
@@ -685,7 +673,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6847,
+          "composite_score": 0.686,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -745,7 +733,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7487,
+          "composite_score": 0.75,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -803,7 +791,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -911,7 +899,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7038,
+          "composite_score": 0.7066,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -973,13 +961,13 @@
         "audit_id": "aud-cit-cue-chanukah-5676-04-s03-035",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5556,
+          "composite_score": 0.5628,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8955,
-            "topic_alignment": 0.1071,
+            "relevance": 0.8947,
+            "topic_alignment": 0.1066,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1023,7 +1011,7 @@
         "audit_id": "aud-cit-chanukah-5676-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9353,
+          "composite_score": 0.9359,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

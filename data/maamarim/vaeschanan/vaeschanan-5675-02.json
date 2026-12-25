@@ -530,11 +530,11 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8441,
+          "composite_score": 0.921,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6999,
+            "lexical_fidelity": 0.8709,
             "relevance": 0.9,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
@@ -575,65 +575,6 @@
       ]
     },
     {
-      "citation_id": "cit-mem-vaeschanan-5675-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 22,
-        "char_end": 40,
-        "exact_text": "אשר אנכי מצוך היום"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "דברים ו׳:ו׳–ז׳",
-      "sefaria_ref": "Deuteronomy 6:6-7",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.6",
-      "canonical_excerpt_he": "וְהָי֞וּ הַדְּבָרִ֣ים הָאֵ֗לֶּה אֲשֶׁ֨ר אָנֹכִ֧י מְצַוְּךָ֛ הַיּ֖וֹם עַל־לְבָבֶֽךָ׃ וְשִׁנַּנְתָּ֣ם לְבָנֶ֔יךָ וְדִבַּרְתָּ֖ בָּ֑ם בְּשִׁבְתְּךָ֤ בְּבֵיתֶ֙ךָ֙ וּבְלֶכְתְּךָ֣ בַדֶּ֔רֶךְ וּֽבְשׇׁכְבְּךָ֖ וּבְקוּמֶֽךָ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5675-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7774,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.55,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.6",
-      "quote_spans": [
-        [
-          32,
-          68
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vaeschanan-5675-02-04",
       "seg_index": 2,
       "source_anchor": {
@@ -662,12 +603,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8611,
+          "composite_score": 0.8623,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7768,
-            "relevance": 0.8277,
+            "relevance": 0.828,
             "topic_alignment": 0.8459,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -775,12 +716,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s02-028",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.586,
+          "composite_score": 0.5883,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8114,
+            "relevance": 0.8122,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.25,
@@ -834,7 +775,7 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7471,
+          "composite_score": 0.7476,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -865,7 +806,7 @@
           "exact_text": "תפילתו קבע אין תפילתו תחנונים"
         }
       ],
-      "angle_id": "ang-87509eb8",
+      "angle_id": "ang-e95bef93",
       "angle_label_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר",
       "expounding_sources": [
         {
@@ -909,12 +850,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-029",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8553,
+          "composite_score": 0.8571,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7473,
-            "relevance": 0.914,
+            "relevance": 0.9136,
             "topic_alignment": 0.8229,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -967,12 +908,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8162,
+          "composite_score": 0.818,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7883,
+            "relevance": 0.7886,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1004,16 +945,16 @@
         "char_end": 387,
         "exact_text": "זה התפלל משה"
       },
-      "category": "tanach",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "במדבר כ״א:ז׳",
-      "sefaria_ref": "Numbers 21:7",
-      "sefaria_url": "https://www.sefaria.org/Numbers_21.7",
-      "canonical_excerpt_he": "וַיָּבֹא֩ הָעָ֨ם אֶל־מֹשֶׁ֜ה וַיֹּאמְר֣וּ חָטָ֗אנוּ כִּֽי־דִבַּ֤רְנוּ בַֽיהֹוָה֙ וָבָ֔ךְ הִתְפַּלֵּל֙ אֶל־יְהֹוָ֔ה וְיָסֵ֥ר מֵעָלֵ֖ינוּ אֶת־הַנָּחָ֑שׁ וַיִּתְפַּלֵּ֥ל מֹשֶׁ֖ה בְּעַ֥ד הָעָֽם׃",
+      "display_ref_he": "פירוש מהרז״ו על במדבר רבה י״ט:ט״ו:ז׳",
+      "sefaria_ref": "Perush Maharzu on Bamidbar Rabbah 19:15:7",
+      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
+      "canonical_excerpt_he": "אמר להם משה. תחלה אמר המדרש כך אמר הקב\"ה למשה ואח\"כ אמר להם משה כי המדרש דקדק לשון הכתוב שאמר שם דברים ב' ויאמר ה' אלי לאמר ואת העם צו לאמר וגו' עד כי לא אתן עד אוכל תשברו וגו' ושתיתם הכל דברי הש\"י ואח\"כ אמר כי ה' אלהיך ברכך וגו' ידע לכתך וגו' וזה דברי משה שאם היה דבור הש\"י כמו הפסוקים הקודמים היל\"ל כי אני ברכתי אתכם וזהו אמתת כוונת המדרש בפשט הכתוב:",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Numbers_21.7",
+      "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1025,27 +966,29 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-030",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.873,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.4963,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.765,
-            "relevance": 1.0,
-            "topic_alignment": 0.8367,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.3041,
+            "topic_alignment": 0.0993,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Numbers_21.7",
+      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bamidbar_Rabbah_19.15.7",
       "apparatus_tier": "remez"
     },
     {
@@ -1077,7 +1020,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1126,7 +1069,7 @@
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Noach_124.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר ניצוצות מרפ\"ח ניצוצות מאנין תבירין, וזהו בסוד העלאת מיין נוקבין למלכות להזדווג אשה בבעלה, והעלאת הניצוצות הוא המחשבה העולה במחשבתו לאדם בשעת תפלתו, והחכם אשר עיניו בראשו יודע מן המחשבות זרות, לברר הפנימיות שבו, שהוא ניצוצות קדושות שנכנסו בתוך הקליפות ונעשו מחשבות זרות, ובדרך משל שאם בא לו הרהורי תאוות נשים הוא מצד חסד כמו שנאמר (בפ' קדושים) אשר יקח את אחותו וגו' חסד הוא, ויבין שאם יש לה לזה תאוה מצד ניצוץ אחד קדוש שיש לו, אם ידבק את עצמו בשורש של זה התענוג, ששם הוא התענוג בלי קצבה וערך, וכן בהרהור עבו\"ז ח\"ו, ושפיכות דמים שהוא קו שמאל, והאריכות בזה הוא סכנה, והמשכיל ידום, והנה עינינו הרואות שזה אי אפשר שיהיה בכל יום הרהור אחד כמו תמול שלשום, ואם כן, גם התפלה שיתחדש בה לפי ראות עיניו בהרהורים שלו, ולזה צריך דעת...",
+      "target_excerpt_he": "...אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר ניצוצות מרפ\"ח ניצוצות מאנין תבירין, וזהו בסוד העלאת מיין נוקבין למלכות להזדווג אשה בבעלה, והעלאת הניצוצות הוא המחשבה העולה במחשבתו לאדם בשעת תפלתו, והחכם אשר עיניו בראשו יודע מן המחשבות זרות, לברר הפנימיות שבו, שהוא ניצוצות קדושות שנכנסו בתוך הקליפות ונעשו מחשבות זרות, ובדרך משל שאם בא לו הרהורי תאוות נשים הוא מצד חסד כמו שנאמר (בפ' קדושים) אשר יקח את אחותו וגו' חסד הוא, ויבין שאם יש לה לזה תאוה מצד ניצוץ אחד קדוש שיש לו, אם ידבק את עצמו בשורש של זה התענוג, ששם הוא התענוג בלי קצבה וערך, וכן בהרהור עבו\"ז ח\"ו, ושפיכות דמים שהוא קו שמאל, והאריכות בזה הוא סכנה, והמשכיל ידום, והנה עינינו הרואות שזה אי אפשר שיהיה בכל יום הרהור אחד כמו תמול שלשום, ואם כן, גם התפלה שיתחדש בה לפי ראות עיניו בהרהורים שלו, ולזה צריך...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבעל שם טוב בצוואת הריב״ש מבאר את מאמר הגמרא בברכות לחדש דבר בתפילה בכך שמחשבות האדם והניצוצות המתבררים משתנים בכל יום ואינם כאתמול שלשום.",
       "verification": {

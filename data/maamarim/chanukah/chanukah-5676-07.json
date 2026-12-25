@@ -918,7 +918,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -940,8 +940,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10-11",
-      "angle_id": "ang-2c84c645",
-      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "angle_id": "ang-66c71b7b",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -977,13 +977,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6137,
+          "composite_score": 0.6646,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7082,
-            "topic_alignment": 0.3029,
+            "relevance": 0.7079,
+            "topic_alignment": 0.4139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1037,7 +1037,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.873,
+          "composite_score": 0.875,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1106,7 +1106,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1242,7 +1242,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7172,
+          "composite_score": 0.7202,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1305,13 +1305,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4964,
+          "composite_score": 0.5026,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.3408,
-            "topic_alignment": 0.1634,
+            "relevance": 0.3405,
+            "topic_alignment": 0.1643,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1366,7 +1366,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8338,
+          "composite_score": 0.8359,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1423,7 +1423,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7896,
+          "composite_score": 0.7926,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1484,12 +1484,12 @@
         "audit_id": "aud-cit-cue-chanukah-5676-07-s02-038",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5029,
+          "composite_score": 0.5098,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.609,
+            "relevance": 0.6091,
             "topic_alignment": 0.0746,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1543,12 +1543,12 @@
         "audit_id": "aud-cit-mem-chanukah-5676-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5883,
+          "composite_score": 0.5946,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.442,
-            "relevance": 0.8719,
+            "relevance": 0.872,
             "topic_alignment": 0.2213,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1595,12 +1595,12 @@
         "audit_id": "aud-cit-chanukah-5676-07-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7624,
+          "composite_score": 0.7644,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6866,
+            "relevance": 0.685,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1652,13 +1652,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4093,
+          "composite_score": 0.413,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3003,
+            "topic_alignment": 0.2995,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1704,12 +1704,12 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6226,
+          "composite_score": 0.6292,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4144,
-            "relevance": 0.8924,
+            "relevance": 0.8923,
             "topic_alignment": 0.2831,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1760,7 +1760,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1823,13 +1823,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5153,
+          "composite_score": 0.5209,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.5568,
-            "topic_alignment": 0.119,
+            "relevance": 0.5504,
+            "topic_alignment": 0.1188,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1883,7 +1883,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1941,7 +1941,7 @@
         "audit_id": "aud-cit-iv-chanukah-5676-07-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

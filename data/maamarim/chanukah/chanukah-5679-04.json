@@ -878,16 +878,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 106,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 121,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 145,
             "replace_len": 1,
             "text": "."
@@ -1033,13 +1023,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4948,
+          "composite_score": 0.5005,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0763,
-            "relevance": 0.5776,
-            "topic_alignment": 0.4452,
+            "relevance": 0.5774,
+            "topic_alignment": 0.4449,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1084,7 +1074,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8054,
+          "composite_score": 0.8081,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1191,7 +1181,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9335,
+          "composite_score": 0.9345,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1248,13 +1238,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5138,
+          "composite_score": 0.5207,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.5173,
-            "topic_alignment": 0.1078,
+            "relevance": 0.5207,
+            "topic_alignment": 0.1091,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1306,7 +1296,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1328,6 +1318,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-c0def9df",
+      "angle_label_he": "קידוש עזות יוון בידי החשמונאים והתפשטות אור הקדושה לתחום",
       "apparatus_tier": "remez"
     },
     {
@@ -1357,7 +1349,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7395,
+          "composite_score": 0.743,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1408,13 +1400,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8042,
+          "composite_score": 0.875,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.648,
-            "relevance": 0.9,
-            "topic_alignment": 0.7454,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1422,7 +1414,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1465,7 +1457,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1524,7 +1516,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9307,
+          "composite_score": 0.9318,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1552,8 +1544,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f125fd77",
-      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
+      "angle_id": "ang-f0e75571",
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
       "apparatus_tier": "remez"
     },
     {
@@ -1588,23 +1580,21 @@
         "audit_id": "aud-cit-chanukah-5679-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3961,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.3702,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1647,13 +1637,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4123,
+          "composite_score": 0.4162,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2672,
             "relevance": 0.0,
-            "topic_alignment": 0.2135,
+            "topic_alignment": 0.2138,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1711,12 +1701,12 @@
         "audit_id": "aud-cit-chanukah-5679-04-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.696,
+          "composite_score": 0.6991,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4238,
-            "relevance": 0.8941,
+            "relevance": 0.8943,
             "topic_alignment": 0.7812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1765,7 +1755,7 @@
         "audit_id": "aud-cit-chanukah-5679-04-s05-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1791,72 +1781,6 @@
         [
           108,
           159
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-chanukah-5679-04-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 106,
-        "char_end": 121,
-        "exact_text": "הפעם אודה את ה'"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית כ״ט:ל״ה",
-      "sefaria_ref": "Genesis 29:35",
-      "sefaria_url": "https://www.sefaria.org/Genesis_29.35",
-      "canonical_excerpt_he": "וַתַּ֨הַר ע֜וֹד וַתֵּ֣לֶד בֵּ֗ן וַתֹּ֙אמֶר֙ הַפַּ֙עַם֙ אוֹדֶ֣ה אֶת־יְהֹוָ֔ה עַל־כֵּ֛ן קָרְאָ֥ה שְׁמ֖וֹ יְהוּדָ֑ה וַֽתַּעֲמֹ֖ד מִלֶּֽדֶת׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-chanukah-5679-04-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_29.35",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5679-04-s06-01",
-          "sefaria_ref": "Rashi on Genesis 29:35:1",
-          "display_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          44,
-          75
         ]
       ],
       "apparatus_tier": "makor"
@@ -1893,13 +1817,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6868,
+          "composite_score": 0.69,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.8324,
-            "topic_alignment": 0.7187,
+            "relevance": 0.8328,
+            "topic_alignment": 0.7196,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1917,16 +1841,7 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
-      "apparatus_tier": "remez",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-chanukah-5679-04-s06-01",
-          "sefaria_ref": "Genesis 29:35",
-          "display_he": "בראשית כ״ט:ל״ה",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

@@ -299,7 +299,7 @@
         "audit_id": "aud-cit-miketz-5674-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -365,7 +365,7 @@
         "audit_id": "aud-cit-miketz-5674-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -439,7 +439,7 @@
         "audit_id": "aud-cit-mem-miketz-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -497,13 +497,13 @@
         "audit_id": "aud-cit-mem-miketz-5674-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3792,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5052,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.11,
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.236,
+            "topic_alignment": 0.1981,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -513,7 +513,7 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -624,7 +624,7 @@
       "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_24.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד בהם כל ימי שבתו שמה, וזהו דכתיב (זכריה ט׳:י״א-י״ב) גם את בדם בריתך שלחתי אסיריך מבור...",
+      "target_excerpt_he": "...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד בהם כל ימי שבתו שמה, וזהו דכתיב (זכריה ט׳:י״א-י״ב) גם את בדם בריתך שלחתי אסיריך מבור... ... ...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד בהם כל ימי שבתו שמה, וזהו דכתיב (זכריה ט׳:י״א-י״ב) גם את בדם בריתך שלחתי אסיריך מבור... ... וישלח פרעה ויקרא את יוסף ויריצהו מן הבור. איתא ע\"ז בזוה\"ק (מקץ קצד:) רבי אבא פתח ואמר רוצה ה' את יראיו את המיחלים לחסדו וכו' רוצה ה' את יראיו כתיב ולא ביראיו כמאן דרעי ברעותיה לאחרא ואתרעי ליה לאתפייסא בהדיה ובגין כך רוצה ה' את יראיו ולא ביראיו וכו'....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הבית יעקב מוסיף כי מכל המאורעות שעברו עליו בבור נעשו אצל יוסף דברי תורה שהעמיק בהם בשבתו שם.",
       "verification": {

@@ -234,19 +234,9 @@
             "text": "“"
           },
           {
-            "raw_pos": 171,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 181,
             "replace_len": 0,
             "text": ":"
-          },
-          {
-            "raw_pos": 304,
-            "replace_len": 0,
-            "text": "“"
           },
           {
             "raw_pos": 360,
@@ -877,87 +867,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayeshev-5672-05-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 19,
-        "exact_text": "ויהי בעת ההוא"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ח:א׳",
-      "sefaria_ref": "Genesis 38:1",
-      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
-      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayeshev-5672-05-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
-      "extra_anchors": [
-        {
-          "char_start": 294,
-          "char_end": 304,
-          "exact_text": "וירד יהודה",
-          "quote_spans": [
-            [
-              26,
-              45
-            ]
-          ]
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5672-01-s12-01",
-          "sefaria_ref": "Bereshit Rabbah 85:1-2",
-          "display_he": "בראשית רבה פ״ה:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          0,
-          25
-        ]
-      ],
-      "angle_id": "ang-4c58c303",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5672-01-s12-02",
       "seg_index": 1,
       "source_anchor": {
@@ -983,7 +892,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1021,7 +930,7 @@
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5672-01-s12-01",
-          "sefaria_ref": "Bereshit Rabbah 85:1-2",
+          "sefaria_ref": "Bereshit Rabbah 85:2",
           "display_he": "בראשית רבה פ״ה:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
@@ -1033,8 +942,9 @@
           30
         ]
       ],
-      "angle_id": "ang-c8eaffcd",
-      "apparatus_tier": "makor"
+      "angle_id": "ang-6ead202b",
+      "apparatus_tier": "makor",
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-01",
@@ -1048,18 +958,14 @@
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה פ״ה:ב׳",
-      "sefaria_ref": "Bereshit Rabbah 85:1-2",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1-2",
-      "canonical_excerpt_he": "...וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן, וְהַמְּדָנִים מָכְרוּ אֹתוֹ אֶל מִצְרַיִם. ...רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי רוֹאָה הָיְתָה בְּאַסְטְרוֹלוֹגִין שֶׁלָּהּ שֶׁהִיא עֲתִידָה לְהַעֲמִיד מִמֶּנּוּ בֵּן, וְלֹא הָיְתָה יוֹדַעַת אִם מִמֶּנָּהּ אִם מִבִּתָּהּ, הֲדָא הוּא דִכְתִיב (ישעיה מז, יג): מוֹדִיעִים לֶחֳדָשִׁים מֵאֲשֶׁר יָבֹאוּ עָלָיִךְ. רַבִּי אַיְּבוּ אָמַר מֵאֲשֶׁר וְלֹא כָּל אֲשֶׁר, וְדִכְוָתָהּ (בראשית ב, כה): וְלֹא יִתְבּשָׁשׁוּ, (בראשית ג, א): וְהַנָּחָשׁ הָיָה עָרוּם, לֹא הָיָה צָרִיךְ קְרָא לְמֵימַר אֶלָּא (בראשית ג, כא): וַיַּעַשׂ ה' לְאָדָם וּלְאִשְׁתּוֹ וגו', רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה אָמַר לְהוֹדִיעֲךָ מֵאֵיזֶה חֵטְא...",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "canonical_excerpt_he": "וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר. רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר כְּדֵי לִסְמֹךְ מַעֲשֵׂה תָּמָר לְמַעֲשֵׂה אִשְׁתּוֹ שֶׁל פּוֹטִיפַר, מַה זּוֹ לְשֵׁם שָׁמַיִם אַף זוֹ לְשֵׁם שָׁמַיִם, דְּאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי רוֹאָה הָיְתָה בְּאַסְטְרוֹלוֹגִין שֶׁלָּהּ שֶׁהִיא...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "מדוע הקדים וירד יהודה",
-        "girsa_variant_note_he": "דילוג באמצע המדרש באמצעות וכו וקיצור תיבות תוך שמירת המשמעות",
-        "diyuk_span": [
-          105,
-          122
-        ]
+        "girsa_variant_note_he": "דילוג באמצע המדרש באמצעות וכו וקיצור תיבות תוך שמירת המשמעות"
       },
       "verification": {
         "status": "verified_exact",
@@ -1068,13 +974,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7064,
+          "composite_score": 0.6867,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7159,
-            "relevance": 0.8387,
-            "topic_alignment": 0.7984,
+            "lexical_fidelity": 0.4659,
+            "relevance": 0.8383,
+            "topic_alignment": 0.8326,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1097,27 +1003,16 @@
           "char_start": 171,
           "char_end": 304,
           "exact_text": "לקמן שאמרו לשעבר הי' זקוק להשיאנו נשים ועכשיו הוא עסוק בשקו ובתעניתו אינו בדין שיהא עסוק להשיאנו נשים אמרו ליהודה וכו' מיד וירד יהודה",
-          "excerpt_he": "...בַּגָּבִיעַ, אָמְרוּ (בראשית מד, טז): הָאֱלֹהִים מָצָא אֶת עֲוֹן עֲבָדֶיךָ, אָמַר רַבִּי יִצְחָק מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ. אָמַר רַבִּי לֵוִי כָּזֶה שֶׁהוּא מְמַצֶּה אֶת הֶחָבִית וּמַעֲמִיד אוֹתָהּ עַל שְׁמָרֶיהָ. רַבָּנָן אָמְרֵי בּוֹאוּ וּנְפַרְנֵס עַצְמֵנוּ, לְשֶׁעָבַר הָיָה זָקוּק לְהַשִּׂיאֵנוּ נָשִׁים, וְעַכְשָׁיו הוּא עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, אֵינוֹ בְּדִין שֶׁיְהֵא עָסוּק לְהַשִּׂיאֵנוּ נָשִׁים. אָמְרוּ לוֹ לִיהוּדָה וְלֹא אַתְּ הוּא הָרֹאשׁ שֶׁל כֻּלָּנוּ, עֲמֹד אַתָּה וּפַרְנֵס אֶת עַצְמֶךָ, מִיָּד וַיֵּרֶד יְהוּדָה, יְרִידָה הִיא לוֹ שֶׁנָּשָׂא לְגוֹיָה, יְרִידָה הִיא לוֹ שֶׁקָּבַר אֶת אִשְׁתּוֹ וּבָנָיו.",
+          "excerpt_he": "...נָמֵי מִתְבָּעֵי מֵימַר וְיוֹסֵף הוּרַד מִצְרַיְמָה, וּכְתִיב וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, אָמַר בּוֹאוּ וּנְפַזֵּר עַצְמֵנוּ, שֶׁכָּל זְמַן שֶׁאָנוּ מְכֻנָּסִין הַשְּׁטָר מָצוּי לְהִגָּבוֹת, אָמַר לָהֶם הַקָּדוֹשׁ בָּרוּךְ הוּא עֲשָׂרָה בְּנֵי אָדָם שֶׁנִּמְצְאוּ בִּגְנֵבָה אֵין אֶחָד נִתְּפַס עַל יְדֵי... ... וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר....",
           "quote_spans": [
             [
-              289,
-              464
-            ],
-            [
-              543,
-              567
+              65,
+              82
             ]
           ]
         }
       ],
       "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5672-05-s01-01",
-          "sefaria_ref": "Genesis 38:1",
-          "display_he": "בראשית ל״ח:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
         {
           "citation_id": "cit-vayeshev-5672-01-s12-02",
           "sefaria_ref": "Genesis 39:1",
@@ -1125,6 +1020,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          251
+        ]
       ],
       "expounding_sources": [
         {
@@ -1150,19 +1051,9 @@
           "stance_note_he": "מרחיב את לשון המדרש בהסבר משמעות הירידה ומצרף הקבלה לפירוש נוסף בחומש"
         }
       ],
-      "angle_id": "ang-4d3caa68",
+      "angle_id": "ang-b324c77e",
       "angle_label_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          235,
-          256
-        ],
-        [
-          739,
-          771
-        ]
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-04",
@@ -1190,7 +1081,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1220,7 +1111,7 @@
           165
         ]
       ],
-      "angle_id": "ang-ba3815ba",
+      "angle_id": "ang-ddb07b93",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
@@ -1275,7 +1166,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1333,7 +1224,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1370,8 +1261,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-a184dbb9",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "angle_id": "ang-47cee94e",
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
       "apparatus_tier": "makor"
     },
     {
@@ -1403,12 +1294,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5672-05-s01-295",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7734,
+          "composite_score": 0.7758,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6231,
-            "relevance": 0.7852,
+            "relevance": 0.7855,
             "topic_alignment": 0.726,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1468,7 +1359,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7495,
+          "composite_score": 0.7507,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1577,12 +1468,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8714,
+          "composite_score": 0.873,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7794,
-            "relevance": 0.9151,
+            "relevance": 0.9153,
             "topic_alignment": 0.8479,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1634,7 +1525,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s13-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1689,7 +1580,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5672-05-s02-296",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8689,
+          "composite_score": 0.8709,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1738,7 +1629,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s13-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1788,7 +1679,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s13-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1847,7 +1738,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5672-05-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1912,7 +1803,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2006,7 +1897,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9252,
+          "composite_score": 0.9261,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2047,10 +1938,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש תנחומא, ויגש ד׳:ב׳",
-      "sefaria_ref": "Midrash Tanchuma, Vayigash 4:2",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_4.2",
-      "canonical_excerpt_he": "דְּאָמַר רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר רַבִּי יוֹנָתָן, בְּשָׁעָה שֶׁהָיוּ יְהוּדָה וְיוֹסֵף מִתְוַכְּחִין זֶה עִם זֶה, אָמְרוּ מַלְאֲכֵי הַשָּׁרֵת זֶה לָזֶה, בּוֹאוּ נֵרֵד לְמַטָּה וְנִרְאֶה שׁוֹר וַאֲרִי מִתְנַגְּחִין זֶה עִם זֶה. בְּנוֹהֵג שֶׁבָּעוֹלָם שׁוֹר מִתְיָרֵא מִפְּנֵי אֲרִי, וְעַכְשָׁו שׁוֹר וַאֲרִי מִתְנַגְּחִין וְעוֹמְדִין וְהַקִּנְאָה בֵינֵיהֶן עַד שֶׁבָּא מָשִׁיחַ. לְפִיכָךְ וְסָרָה קִנְאַת אֶפְרַיִם.",
+      "display_ref_he": "בראשית רבה פ״ה:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "canonical_excerpt_he": "...נָמֵי מִתְבָּעֵי מֵימַר וְיוֹסֵף הוּרַד מִצְרַיְמָה, וּכְתִיב וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, אָמַר בּוֹאוּ וּנְפַזֵּר עַצְמֵנוּ, שֶׁכָּל זְמַן שֶׁאָנוּ מְכֻנָּסִין הַשְּׁטָר מָצוּי לְהִגָּבוֹת, אָמַר לָהֶם הַקָּדוֹשׁ בָּרוּךְ הוּא עֲשָׂרָה בְּנֵי אָדָם שֶׁנִּמְצְאוּ בִּגְנֵבָה אֵין אֶחָד נִתְּפַס עַל יְדֵי כֻלָּם, וְכֵיוָן שֶׁנִּמְצְאוּ בַּגָּבִיעַ, אָמְרוּ (בראשית מד, טז): הָאֱלֹהִים מָצָא אֶת עֲוֹן עֲבָדֶיךָ, אָמַר רַבִּי יִצְחָק מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ. אָמַר רַבִּי לֵוִי כָּזֶה שֶׁהוּא מְמַצֶּה אֶת הֶחָבִית וּמַעֲמִיד...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -2063,13 +1954,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5461,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.414,
-            "relevance": 0.525,
-            "topic_alignment": 0.1903,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2077,15 +1968,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_4.2",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "quote_spans": [
+        [
+          65,
+          131
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-04",
@@ -2113,7 +2010,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2171,7 +2068,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2234,7 +2131,7 @@
           60
         ]
       ],
-      "angle_id": "ang-4c58c303",
+      "angle_id": "ang-6fe9f028",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
@@ -2265,12 +2162,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7546,
+          "composite_score": 0.7565,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6114,
+            "relevance": 0.6118,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

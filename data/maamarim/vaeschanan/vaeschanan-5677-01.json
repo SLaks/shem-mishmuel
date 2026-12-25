@@ -1727,7 +1727,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1784,7 +1784,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1877,12 +1877,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8306,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9541,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.7111,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1948,7 +1948,7 @@
         "exact_text": "חנינא בר פפא שאל"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "דברים רבה ב׳:י״ב",
       "sefaria_ref": "Devarim Rabbah 2:12",
@@ -1961,18 +1961,18 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vaeschanan-5677-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.437,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9541,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1980,11 +1980,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "cited_via": [
@@ -2028,7 +2025,7 @@
           "excerpt_he": "תפלתו של צבור כי ההשגחה על הכלל גדולה ומרובה יותר מהשגחה על הפרט והאישיית. או מפני שבצבור בודאי ימצא פרט אחד המתפלל בכוונה גדולה. ולכן נענה לכולם בזכותו:"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-11",
@@ -2058,7 +2055,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2085,7 +2082,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-eec5776e",
+      "angle_id": "ang-f33e505e",
       "angle_label_he": "הבאת מדרש רבה המשווה שערי תפלה למקוה ושערי תשובה לים",
       "expounding_sources": [
         {
@@ -2146,7 +2143,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5677-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2173,7 +2170,7 @@
           113
         ]
       ],
-      "angle_id": "ang-68d1367a",
+      "angle_id": "ang-356bcb64",
       "angle_label_he": "מחלוקת המדרש בשערי תפלה וטעם הזדקקותה לעת רצון",
       "expounding_sources": [
         {
@@ -2338,7 +2335,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9335,
+          "composite_score": 0.9345,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2400,12 +2397,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7797,
+          "composite_score": 0.7816,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.6851,
+            "relevance": 0.6854,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2571,7 +2568,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2678,7 +2675,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2731,7 +2728,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5677-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2783,7 +2780,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8844,
+          "composite_score": 0.8846,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
@@ -2835,7 +2832,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9175,
+          "composite_score": 0.9184,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2932,12 +2929,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5677-01-s10-065",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6011,
+          "composite_score": 0.601,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9734,
-            "relevance": 0.9049,
+            "relevance": 0.9051,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.2,
@@ -3032,12 +3029,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6174,
+          "composite_score": 0.6175,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9861,
-            "relevance": 0.9683,
+            "relevance": 0.9684,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.22,
@@ -3123,12 +3120,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6888,
+          "composite_score": 0.689,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8,
-            "relevance": 0.795,
+            "relevance": 0.7947,
             "topic_alignment": 0.864,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -3239,7 +3236,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3290,22 +3287,20 @@
         "audit_id": "aud-cit-mem-vaeschanan-5677-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5229,
+          "composite_score": 0.7708,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.3534,
-            "topic_alignment": 0.2639,
+            "lexical_fidelity": 0.5525,
+            "relevance": 1.0,
+            "topic_alignment": 0.6709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -3346,7 +3341,7 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7433,
+          "composite_score": 0.744,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3502,12 +3497,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7831,
+          "composite_score": 0.7848,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6521,
-            "relevance": 0.6754,
+            "relevance": 0.6753,
             "topic_alignment": 0.7486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3672,7 +3667,7 @@
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_3.23.5",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...לכך לא יקרא בזה \"לא תביאו את הקהל אל הארץ אשר נשבעתי לאבותם\" (ר' במדבר כ, יב), כיון שלא היה כבוש הראשון לנחול הארץ ולישב בה. וכאשר שאלו בני גד ובני ראובן את ארץ סיחון ועוג לחלקם (במדבר לב, א-ה), היה משה סובר אחר שהשבועה היא \"לא תביאו את הקהל אל הארץ אשר נשבעתי\", ואני הבאתים אל הארץ אשר נשבע לתת להם, שכיון שירשו את ארץ סיחון ועוג קורא אני בו \"אשר נשבעתי לאבותם\", והיה אומר שכיון שבטל מקצת הנדר – בטל כולו, כך היה דעת משה רבינו עליו השלום:...",
+      "target_excerpt_he": "...ומה שבא משה אל ארץ ... ...לכך לא יקרא בזה \"לא תביאו את הקהל אל הארץ אשר נשבעתי לאבותם\" (ר' במדבר כ, יב), כיון שלא היה כבוש הראשון לנחול הארץ ולישב בה. וכאשר שאלו בני גד ובני ראובן את ארץ סיחון ועוג לחלקם (במדבר לב, א-ה), היה משה סובר אחר שהשבועה היא \"לא תביאו את הקהל אל הארץ אשר נשבעתי\", ואני הבאתים אל הארץ אשר נשבע לתת להם, שכיון שירשו את ארץ סיחון ועוג קורא אני בו \"אשר נשבעתי לאבותם\", והיה אומר שכיון שבטל מקצת הנדר – בטל כולו, כך היה דעת משה רבינו עליו השלום:...",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל מבאר את דברי רש״י בבעת ההוא מצד גדרי השבועה וירושת ארץ סיחון ועוג, כזווית משלימה לביאור השם משמואל בפתיחת שערי רצון.",
       "verification": {

@@ -1207,7 +1207,7 @@
         "audit_id": "aud-cit-iv-vayechi-5674-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7774,
+          "composite_score": 0.7762,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1266,7 +1266,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8834,
+          "composite_score": 0.8852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1340,7 +1340,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6623,
+          "composite_score": 0.6615,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1413,7 +1413,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9484,
+          "composite_score": 0.949,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1470,7 +1470,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1529,7 +1529,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1632,13 +1632,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s04-110",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4155,
+          "composite_score": 0.4185,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3949,
+            "topic_alignment": 0.394,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1735,7 +1735,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1792,7 +1792,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1844,7 +1844,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1905,7 +1905,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2021,7 +2021,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s05-112",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7653,
+          "composite_score": 0.7687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2072,12 +2072,12 @@
         "audit_id": "aud-cit-vayechi-5674-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9051,
+          "composite_score": 0.9056,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.884,
-            "relevance": 0.8572,
+            "relevance": 0.8568,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2131,13 +2131,13 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7079,
+          "composite_score": 0.8759,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.4875,
-            "relevance": 0.7432,
-            "topic_alignment": 0.6202,
+            "lexical_fidelity": 0.7667,
+            "relevance": 1.0,
+            "topic_alignment": 0.838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2145,7 +2145,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2189,13 +2189,13 @@
         "audit_id": "aud-cit-vag-vayechi-5674-01-06-016",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4359,
+          "composite_score": 0.4405,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3841,
-            "relevance": 0.587,
-            "topic_alignment": 0.1732,
+            "relevance": 0.5865,
+            "topic_alignment": 0.1735,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -2264,12 +2264,12 @@
         "audit_id": "aud-cit-vayechi-5674-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9046,
+          "composite_score": 0.9056,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.9145,
+            "relevance": 0.9142,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2321,7 +2321,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s06-113",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6049,
+          "composite_score": 0.6061,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2356,9 +2356,9 @@
       "citation_id": "cit-cue-vayechi-5674-01-s06-114",
       "seg_index": 6,
       "source_anchor": {
-        "char_start": 837,
+        "char_start": 826,
         "char_end": 865,
-        "exact_text": "שהוא התגלות אורות גדולות מאד"
+        "exact_text": "ובאר\"י ז\"ל שהוא התגלות אורות גדולות מאד"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -2381,13 +2381,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s06-114",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.745,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5641,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5529,
-            "relevance": 0.8493,
-            "topic_alignment": 0.6713,
+            "lexical_fidelity": 0.4783,
+            "relevance": 0.7332,
+            "topic_alignment": 0.1671,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2395,7 +2395,7 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "quoted_in_witnesses": [
@@ -2440,7 +2440,7 @@
         "audit_id": "aud-cit-iv-vayechi-5674-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.873,
+          "composite_score": 0.875,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2461,6 +2461,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-e3f59721",
+      "angle_label_he": "הבדל מהות מנשה ואפרים במחלוקת הקדמתם בברכת יעקב",
       "apparatus_tier": "remez"
     },
     {
@@ -2491,7 +2493,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2550,13 +2552,13 @@
         "audit_id": "aud-cit-vayechi-5674-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5933,
+          "composite_score": 0.5986,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3157,
-            "relevance": 0.5758,
-            "topic_alignment": 0.3147,
+            "relevance": 0.5752,
+            "topic_alignment": 0.3146,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2603,12 +2605,12 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s07-115",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7532,
+          "composite_score": 0.7556,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.7464,
+            "relevance": 0.7444,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2669,7 +2671,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2737,7 +2739,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2790,7 +2792,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2849,7 +2851,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-01-s07-116",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.873,
+          "composite_score": 0.875,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2906,7 +2908,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2965,7 +2967,7 @@
         "audit_id": "aud-cit-vayechi-5674-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3016,7 +3018,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7391,
+          "composite_score": 0.7408,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

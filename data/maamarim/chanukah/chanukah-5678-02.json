@@ -352,7 +352,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 83,
+            "raw_pos": 5,
             "replace_len": 0,
             "text": "”"
           },
@@ -833,13 +833,13 @@
         "audit_id": "aud-cit-chanukah-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7123,
+          "composite_score": 0.7169,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6856,
-            "relevance": 0.9401,
-            "topic_alignment": 0.7748,
+            "lexical_fidelity": 0.7,
+            "relevance": 0.9394,
+            "topic_alignment": 0.786,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -907,7 +907,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -935,7 +935,7 @@
           141
         ]
       ],
-      "angle_id": "ang-76a9c385",
+      "angle_id": "ang-444735f8",
       "angle_label_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה",
       "apparatus_tier": "remez"
     },
@@ -965,7 +965,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -988,7 +988,7 @@
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-7cf4ae12",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "angle_label_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה",
       "apparatus_tier": "makor"
     },
     {
@@ -1018,12 +1018,12 @@
         "audit_id": "aud-cit-chanukah-5678-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8943,
+          "composite_score": 0.8951,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8405,
-            "relevance": 0.8507,
+            "relevance": 0.8508,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1075,13 +1075,13 @@
         "audit_id": "aud-cit-chanukah-5678-02-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7043,
+          "composite_score": 0.7177,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7625,
+            "lexical_fidelity": 0.86,
             "relevance": 1.0,
-            "topic_alignment": 0.8347,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -1136,13 +1136,13 @@
         "audit_id": "aud-cit-mem-chanukah-5678-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5785,
+          "composite_score": 0.5822,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3008,
-            "topic_alignment": 0.4073,
+            "relevance": 0.2999,
+            "topic_alignment": 0.4226,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1194,12 +1194,12 @@
         "audit_id": "aud-cit-chanukah-5678-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8275,
+          "composite_score": 0.829,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7733,
+            "relevance": 0.7737,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1248,12 +1248,12 @@
         "audit_id": "aud-cit-mem-chanukah-5678-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7663,
+          "composite_score": 0.7686,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.744,
+            "relevance": 0.7435,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1304,12 +1304,12 @@
         "audit_id": "aud-cit-chanukah-5678-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7693,
+          "composite_score": 0.7717,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7538,
+            "relevance": 0.7536,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1361,7 +1361,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9307,
+          "composite_score": 0.9318,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1383,8 +1383,8 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "angle_id": "ang-04dc14c1",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
       "quote_spans": [
         [
           547,
@@ -1420,24 +1420,21 @@
         "audit_id": "aud-cit-chanukah-5678-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4289,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7445,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.0789,
-            "relevance": 0.0468,
-            "topic_alignment": 0.4283,
+            "lexical_fidelity": 0.5446,
+            "relevance": 0.7231,
+            "topic_alignment": 0.7891,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1493,7 +1490,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1574,7 +1571,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1654,7 +1651,9 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Zephaniah_1.12.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-ba243f4a",
+      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5678-02-s04-05",
@@ -1683,13 +1682,13 @@
         "audit_id": "aud-cit-chanukah-5678-02-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6473,
+          "composite_score": 0.6531,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8874,
-            "topic_alignment": 0.33,
+            "relevance": 0.8868,
+            "topic_alignment": 0.3298,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1739,7 +1738,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1797,7 +1796,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8062,
+          "composite_score": 0.809,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1856,7 +1855,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1907,12 +1906,12 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5925,
+          "composite_score": 0.5989,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7917,
+            "relevance": 0.7924,
             "topic_alignment": 0.2218,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1945,13 +1944,13 @@
         "char_end": 542,
         "exact_text": "שלשונו של יפת יהי' נאמר באהלי שם"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על במדבר כ״ג:כ״א:א׳",
-      "sefaria_ref": "Ramban on Numbers 23:21:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Numbers_23.21.1",
-      "canonical_excerpt_he": "...כִּי \"אָוֶן\" בַּמָּקוֹם הַזֶּה כְּמוֹ ״תַּחַת אָוֶן רָאִיתִי אָהֳלֵי כוּשָׁן״ (חבקוק ג ז), וְעָמָל כָּמוֹהוּ, וְכֵן ״תַּחַת לְשׁוֹנוֹ עָמָל וָאָוֶן״ (תהלים י ז) - כָּזָב וָשֶׁקֶר, כִּי הַדָּבָר שֶׁלֹּא יִהְיֶה וְלֹא יָבֹא כִּי שֶׁקֶר הוּא יִקָּרֵא אָוֶן וְעָמָל, בַּעֲבוּר שֶׁלֹּא יַגִּיעַ לָאָדָם מִמֶּנּוּ רַק הֶעָמָל. יֹאמַר: הִנֵּה בָרֵךְ לָקַחְתִּי וּבֵרֵךְ וְלֹא אֲשִׁיבֶנָּה, כִּי לֹא הִבִּיט אָדָם בְּיַעֲקֹב וְלֹא רָאָה אִישׁ בְּיִשְׂרָאֵל אָוֶן וּדְבַר כָּזָב, אֵין בִּטְחוֹנָם שֶׁקֶר וְאֵין תּוֹחַלְתָּם נִכְזֶבֶת, אֲבָל כָּל בִּרְכוֹתֵיהֶם...",
+      "display_ref_he": "מגילה ט׳ ע״ב",
+      "sefaria_ref": "Megillah 9b:4",
+      "sefaria_url": "https://www.sefaria.org/Megillah_9b.4",
+      "canonical_excerpt_he": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר: אַף בַּסְּפָרִים לֹא הִתִּירוּ שֶׁיִּכָּתְבוּ אֶלָּא יְוָנִית. אָמַר רַבִּי אֲבָהוּ אָמַר רַבִּי יוֹחָנָן: הֲלָכָה כְּרַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל. וְאָמַר רַבִּי יוֹחָנָן: מַאי טַעְמָא דְּרַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, אָמַר קְרָא: ״יַפְתְּ אֱלֹהִים לְיֶפֶת וְיִשְׁכֹּן בְּאׇהֳלֵי שֵׁם״, דְּבָרָיו שֶׁל יֶפֶת יִהְיוּ בְּאׇהֳלֵי שֵׁם.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1964,13 +1963,13 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7458,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5549,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.531,
-            "relevance": 0.9,
-            "topic_alignment": 0.6542,
+            "lexical_fidelity": 0.414,
+            "relevance": 0.7574,
+            "topic_alignment": 0.137,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1978,15 +1977,23 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_23.21.1",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Megillah_9b.4",
+      "quote_spans": [
+        [
+          355,
+          384
+        ]
+      ],
+      "angle_id": "ang-b5fb8012",
+      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-02-s05-06",
@@ -2015,7 +2022,7 @@
         "audit_id": "aud-cit-chanukah-5678-02-s05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7958,
+          "composite_score": 0.7985,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2091,7 +2098,7 @@
         "audit_id": "aud-cit-cue-chanukah-5678-02-s05-048",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9316,
+          "composite_score": 0.9327,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

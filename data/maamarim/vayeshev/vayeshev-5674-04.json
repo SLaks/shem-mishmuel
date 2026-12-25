@@ -472,6 +472,16 @@
             "text": ":"
           },
           {
+            "raw_pos": 1291,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1312,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1376,
             "replace_len": 1,
             "text": "."
@@ -978,6 +988,80 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5674-01-s14-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 161,
+        "exact_text": "וישלחהו מעמק חברון והלא אין חברון נתונה אלא בהר וכתיב וישלחהו מעמק חברון אמר רבי אחא הלך להשלים אותה העצה העמוקה שנתן הקב\"ה בינו ובין חבר הנאה הקבור בחברון"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ד:י״ג",
+      "sefaria_ref": "Bereshit Rabbah 84:13",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.13",
+      "canonical_excerpt_he": "...רְאֵה אֶת שְׁלוֹם אַחֶיךָ וְאֶת שְׁלוֹם הַצֹּאן, אֶת שְׁלוֹם אַחֶיךָ נִיחָא, אֶלָּא מַאי וְאֶת שְׁלוֹם הַצֹּאן, הֲדָא אָמַר שֶׁאָדָם צָרִיךְ לִשְׁאֹל בִּשְׁלוֹם דָּבָר שֶׁיֵּשׁ בּוֹ הֲנָיָה מִמֶּנּוּ. (בראשית לז, יג): וַהֲשִׁיבֵנִי דָּבָר וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, וַהֲלוֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בָּהָר וּכְתִיב: וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אָמַר רַב אַחָא הָלַךְ לְהַשְּׁלִים אוֹתָהּ הָעֵצָה הָעֲמֻקָּה שֶׁנָּתַן הַקָּדוֹשׁ בָּרוּךְ הוּא בֵּינוֹ וּבֵין חָבֵר הַנָּאֶה שֶׁהָיָה קָבוּר בְּחֶבְרוֹן (בראשית טו, יג): וַעֲבָדוּם וְעִנּוּ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "לשון 'הלך להשלים' שבמדרש",
+        "girsa_variant_note_he": "שינוי נוסח קל בין רבי אחא לרב אחא והקבור במקום שהיה קבור",
+        "diyuk_span": [
+          382,
+          401
+        ]
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5674-01-s14-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7234,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9096,
+            "relevance": 0.9756,
+            "topic_alignment": 0.9416,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.13",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-01",
+          "sefaria_ref": "Genesis 37:14",
+          "display_he": "בראשית ל״ז:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          242,
+          521
+        ]
+      ],
+      "angle_id": "ang-5f67d3fb",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5674-01-s14-01",
       "seg_index": 1,
       "source_anchor": {
@@ -1009,7 +1093,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1064,80 +1148,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5674-01-s14-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 161,
-        "exact_text": "וישלחהו מעמק חברון והלא אין חברון נתונה אלא בהר וכתיב וישלחהו מעמק חברון אמר רבי אחא הלך להשלים אותה העצה העמוקה שנתן הקב\"ה בינו ובין חבר הנאה הקבור בחברון"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ד:י״ג",
-      "sefaria_ref": "Bereshit Rabbah 84:13",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.13",
-      "canonical_excerpt_he": "...רְאֵה אֶת שְׁלוֹם אַחֶיךָ וְאֶת שְׁלוֹם הַצֹּאן, אֶת שְׁלוֹם אַחֶיךָ נִיחָא, אֶלָּא מַאי וְאֶת שְׁלוֹם הַצֹּאן, הֲדָא אָמַר שֶׁאָדָם צָרִיךְ לִשְׁאֹל בִּשְׁלוֹם דָּבָר שֶׁיֵּשׁ בּוֹ הֲנָיָה מִמֶּנּוּ. (בראשית לז, יג): וַהֲשִׁיבֵנִי דָּבָר וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, וַהֲלוֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בָּהָר וּכְתִיב: וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אָמַר רַב אַחָא הָלַךְ לְהַשְּׁלִים אוֹתָהּ הָעֵצָה הָעֲמֻקָּה שֶׁנָּתַן הַקָּדוֹשׁ בָּרוּךְ הוּא בֵּינוֹ וּבֵין חָבֵר הַנָּאֶה שֶׁהָיָה קָבוּר בְּחֶבְרוֹן (בראשית טו, יג): וַעֲבָדוּם וְעִנּוּ...",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "לשון 'הלך להשלים' שבמדרש",
-        "girsa_variant_note_he": "שינוי נוסח קל בין רבי אחא לרב אחא והקבור במקום שהיה קבור",
-        "diyuk_span": [
-          382,
-          401
-        ]
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7233,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.9096,
-            "relevance": 0.9754,
-            "topic_alignment": 0.9418,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.13",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5674-01-s14-01",
-          "sefaria_ref": "Genesis 37:14",
-          "display_he": "בראשית ל״ז:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          242,
-          521
-        ]
-      ],
-      "angle_id": "ang-5f67d3fb",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5674-01-s14-04",
       "seg_index": 1,
       "source_anchor": {
@@ -1163,13 +1173,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6201,
+          "composite_score": 0.6195,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.68,
             "relevance": 0.28,
-            "topic_alignment": 0.8297,
+            "topic_alignment": 0.8296,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1186,7 +1196,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.14.1",
       "angle_id": "ang-e65b9d3b",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Genesis 37:14:1",
@@ -1227,6 +1237,82 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vayeshev-5674-01-s14-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 275,
+        "char_end": 409,
+        "exact_text": "ויגש מ\"ו פסוק ה' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ספורנו על בראשית מ״ו:ה׳:א׳",
+      "sefaria_ref": "Sforno on Genesis 46:5:1",
+      "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis_46.5.1",
+      "canonical_excerpt_he": "וַיִּשְׂאוּ בְנֵי יִשְׂרָאֵל. שֶׁהָיוּ צְרִיכִים מִכָּאן וָאֵילָךְ לִהְיוֹתָם עִם בְּנֵי יִשְׂרָאֵל לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר.",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "דיוק שם 'בני ישראל'",
+        "girsa_variant_note_he": "הציטוט תואם למקור מלבד ציון הפרשה בראשו ושינויי כתיב קלים",
+        "diyuk_span": [
+          12,
+          28
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s14-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7262,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8579,
+            "relevance": 0.9254,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sforno_on_Genesis_46.5.1",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-06",
+          "sefaria_ref": "Genesis 46:5",
+          "display_he": "בראשית מ״ו:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-07",
+          "sefaria_ref": "Genesis 32:29",
+          "display_he": "בראשית ל״ב:כ״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b15ba052",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5674-01-s14-06",
       "seg_index": 1,
       "source_anchor": {
@@ -1252,7 +1338,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1289,7 +1375,7 @@
           68
         ]
       ],
-      "angle_id": "ang-38ee5abb",
+      "angle_id": "ang-81702071",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -1319,7 +1405,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1374,82 +1460,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5674-01-s14-05",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 275,
-        "char_end": 409,
-        "exact_text": "ויגש מ\"ו פסוק ה' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "ספורנו על בראשית מ״ו:ה׳:א׳",
-      "sefaria_ref": "Sforno on Genesis 46:5:1",
-      "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis_46.5.1",
-      "canonical_excerpt_he": "וַיִּשְׂאוּ בְנֵי יִשְׂרָאֵל. שֶׁהָיוּ צְרִיכִים מִכָּאן וָאֵילָךְ לִהְיוֹתָם עִם בְּנֵי יִשְׂרָאֵל לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר.",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק שם 'בני ישראל'",
-        "girsa_variant_note_he": "הציטוט תואם למקור מלבד ציון הפרשה בראשו ושינויי כתיב קלים",
-        "diyuk_span": [
-          12,
-          28
-        ]
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7253,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8579,
-            "relevance": 0.9251,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sforno_on_Genesis_46.5.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5674-01-s14-06",
-          "sefaria_ref": "Genesis 46:5",
-          "display_he": "בראשית מ״ו:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vayeshev-5674-01-s14-07",
-          "sefaria_ref": "Genesis 32:29",
-          "display_he": "בראשית ל״ב:כ״ט",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-aa0a0abd",
-      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5674-01-s14-08",
       "seg_index": 1,
       "source_anchor": {
@@ -1476,7 +1486,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8502,
+          "composite_score": 0.852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1535,13 +1545,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4579,
+          "composite_score": 0.4673,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5098,
-            "topic_alignment": 0.1004,
+            "relevance": 0.51,
+            "topic_alignment": 0.1089,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -1565,8 +1575,8 @@
           78
         ]
       ],
-      "angle_id": "ang-e3b6f5a1",
-      "angle_label_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה",
+      "angle_id": "ang-7c89d8a7",
+      "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1596,12 +1606,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6582,
+          "composite_score": 0.6615,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.6805,
+            "relevance": 0.6801,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1626,7 +1636,7 @@
           102
         ]
       ],
-      "angle_id": "ang-ef7770b5",
+      "angle_id": "ang-75ddb81e",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -1657,12 +1667,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7065,
+          "composite_score": 0.7099,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4811,
-            "relevance": 0.7605,
+            "relevance": 0.7588,
             "topic_alignment": 0.6153,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1713,7 +1723,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1748,7 +1758,7 @@
         "exact_text": "מי מורידן למצרים יוסף"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה פ״ד:ה׳",
       "sefaria_ref": "Bereshit Rabbah 84:5",
@@ -1759,30 +1769,27 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3785,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0996,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1798,7 +1805,7 @@
       ],
       "angle_id": "ang-f99dc242",
       "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-15",
@@ -1832,7 +1839,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1873,81 +1880,8 @@
           71
         ]
       ],
-      "angle_id": "ang-93c88924",
+      "angle_id": "ang-d9461220",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-17",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1684,
-        "char_end": 1699,
-        "exact_text": "כי חפץ בבת יעקב"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ד:י״ט",
-      "sefaria_ref": "Genesis 34:19",
-      "sefaria_url": "https://www.sefaria.org/Genesis_34.19",
-      "canonical_excerpt_he": "וְלֹֽא־אֵחַ֤ר הַנַּ֙עַר֙ לַעֲשׂ֣וֹת הַדָּבָ֔ר כִּ֥י חָפֵ֖ץ בְּבַֽת־יַעֲקֹ֑ב וְה֣וּא נִכְבָּ֔ד מִכֹּ֖ל בֵּ֥ית אָבִֽיו׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "דיוק 'בבת יעקב' (בת מלך)",
-        "diyuk_span": [
-          59,
-          75
-        ]
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-17",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.75,
-            "relevance": 1.0,
-            "topic_alignment": 0.825,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5674-01-s14-28",
-          "sefaria_ref": "External:אבני נזר",
-          "display_he": "אבני נזר",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-28"
-        }
-      ],
-      "quote_spans": [
-        [
-          46,
-          75
-        ]
-      ],
-      "angle_id": "ang-2da48f21",
-      "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה",
       "apparatus_tier": "makor"
     },
     {
@@ -2017,6 +1951,79 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vayeshev-5674-01-s14-17",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1684,
+        "char_end": 1699,
+        "exact_text": "כי חפץ בבת יעקב"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ד:י״ט",
+      "sefaria_ref": "Genesis 34:19",
+      "sefaria_url": "https://www.sefaria.org/Genesis_34.19",
+      "canonical_excerpt_he": "וְלֹֽא־אֵחַ֤ר הַנַּ֙עַר֙ לַעֲשׂ֣וֹת הַדָּבָ֔ר כִּ֥י חָפֵ֖ץ בְּבַֽת־יַעֲקֹ֑ב וְה֣וּא נִכְבָּ֔ד מִכֹּ֖ל בֵּ֥ית אָבִֽיו׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "דיוק 'בבת יעקב' (בת מלך)",
+        "diyuk_span": [
+          59,
+          75
+        ]
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s14-17",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8677,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.75,
+            "relevance": 1.0,
+            "topic_alignment": 0.825,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-28",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-28"
+        }
+      ],
+      "quote_spans": [
+        [
+          46,
+          75
+        ]
+      ],
+      "angle_id": "ang-2da48f21",
+      "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5674-01-s14-18",
       "seg_index": 1,
       "source_anchor": {
@@ -2043,12 +2050,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6769,
+          "composite_score": 0.6789,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6559,
-            "relevance": 0.8886,
+            "relevance": 0.8887,
             "topic_alignment": 0.7516,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2077,7 +2084,7 @@
           452
         ]
       ],
-      "angle_id": "ang-3a9f32fd",
+      "angle_id": "ang-1ed4c394",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -2109,12 +2116,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5674-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5768,
+          "composite_score": 0.5797,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.8322,
+            "relevance": 0.8338,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -2138,7 +2145,7 @@
           145
         ]
       ],
-      "angle_id": "ang-f77af8b6",
+      "angle_id": "ang-f3c8fbff",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -2169,7 +2176,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.918,
+          "composite_score": 0.9188,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2197,7 +2204,7 @@
           319
         ]
       ],
-      "angle_id": "ang-ed065b84",
+      "angle_id": "ang-39d4eb11",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -2228,12 +2235,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5579,
+          "composite_score": 0.5637,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4398,
-            "relevance": 0.5975,
+            "relevance": 0.5981,
             "topic_alignment": 0.1944,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2287,12 +2294,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7921,
+          "composite_score": 0.7947,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6368,
-            "relevance": 0.8369,
+            "relevance": 0.8376,
             "topic_alignment": 0.7367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2330,52 +2337,49 @@
       "category": "tanach",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "יהושע כ״א:ל״ח",
-      "sefaria_ref": "Joshua 21:38",
-      "sefaria_url": "https://www.sefaria.org/Joshua_21.38",
-      "canonical_excerpt_he": "וּמִמַּטֵּה־גָ֗ד אֶת־עִיר֙ מִקְלַ֣ט הָרֹצֵ֔חַ אֶת־רָמֹ֥ת בַּגִּלְעָ֖ד וְאֶת־מִגְרָשֶׁ֑הָ וְאֶֽת־מַחֲנַ֖יִם וְאֶת־מִגְרָשֶֽׁהָ׃",
+      "display_ref_he": "יהושע כ׳:ז׳",
+      "sefaria_ref": "Joshua 20:7",
+      "sefaria_url": "https://www.sefaria.org/Joshua_20.7",
+      "canonical_excerpt_he": "וַיַּקְדִּ֜שׁוּ אֶת־קֶ֤דֶשׁ בַּגָּלִיל֙ בְּהַ֣ר נַפְתָּלִ֔י וְאֶת־שְׁכֶ֖ם בְּהַ֣ר אֶפְרָ֑יִם וְאֶת־קִרְיַ֥ת אַרְבַּ֛ע הִ֥יא חֶבְר֖וֹן בְּהַ֥ר יְהוּדָֽה׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "אזכור פרפרזטי של תוכן הפסוק בעניין ערי המקלט ללא ציטוט מילולי"
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5674-01-s14-24",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.3945,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.2751,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Joshua_21.38",
-      "angle_id": "ang-d14b869c",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-0671dd2e",
       "angle_label_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          21,
-          45
-        ]
-      ]
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-25",
@@ -2409,7 +2413,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-25",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2431,7 +2435,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-4258da64",
+      "angle_id": "ang-18a7a3dd",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
       "apparatus_tier": "makor"
     },
@@ -2467,7 +2471,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-26",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9214,
+          "composite_score": 0.9221,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2520,12 +2524,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-29",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6848,
+          "composite_score": 0.6886,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5417,
-            "relevance": 0.8825,
+            "relevance": 0.8823,
             "topic_alignment": 0.6625,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2580,7 +2584,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-30",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2644,7 +2648,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-31",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2702,7 +2706,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s14-32",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2774,12 +2778,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6979,
+          "composite_score": 0.7002,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6704,
-            "relevance": 0.8225,
+            "relevance": 0.8226,
             "topic_alignment": 0.7629,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2838,7 +2842,7 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s15-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7024,
+          "composite_score": 0.7041,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {

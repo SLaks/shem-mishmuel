@@ -495,7 +495,7 @@
         "audit_id": "aud-cit-cue-miketz-5672-03-s01-067",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7471,
+          "composite_score": 0.7476,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -558,7 +558,7 @@
         "audit_id": "aud-cit-miketz-5672-03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -616,12 +616,12 @@
         "audit_id": "aud-cit-allusion-d218ab97",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5218,
+          "composite_score": 0.5239,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8337,
+            "relevance": 0.834,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -671,7 +671,7 @@
         "audit_id": "aud-cit-cue-miketz-5672-03-s01-068",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9181,
+          "composite_score": 0.9192,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -729,13 +729,13 @@
         "audit_id": "aud-cit-cue-miketz-5672-03-s01-069",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5583,
+          "composite_score": 0.5295,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3931,
-            "relevance": 0.5944,
-            "topic_alignment": 0.223,
+            "relevance": 0.5949,
+            "topic_alignment": 0.1385,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -757,11 +757,11 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 622,
-        "char_end": 752,
-        "exact_text": "בשעתא דאינון זינין בישין קריבין לפתחא דב\"נ זקפן רישא ומסתכלן בשמא קדישא דאיתתזי לבר וכו' מיני' דחלין וערקין ולא קרבין לפתחא דבר נש"
+        "char_end": 733,
+        "exact_text": "בשעתא דאינון זינין בישין קריבין לפתחא דב\"נ זקפן רישא ומסתכלן בשמא קדישא דאיתתזי לבר וכו' מיני' דחלין וערקין ולא"
       },
       "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "זוהר הקדוש, ואתחנן י״ז:קי״ד–י״ח:קכ״ד",
       "sefaria_ref": "Zohar, Vaetchanan 17:114-18:124",
@@ -771,33 +771,32 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של הזוהר בקיצור דבנ וחילוף אות דאיתתזי תחת דאיתחזי"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5672-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.706,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.7761,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.715,
-            "relevance": 0.8369,
-            "topic_alignment": 0.7977,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.6928,
+            "relevance": 0.8109,
+            "topic_alignment": 0.7804,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "TRUNCATED_QUOTE_EDGE"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -841,12 +840,12 @@
         "audit_id": "aud-cit-miketz-5672-03-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7429,
+          "composite_score": 0.7439,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9167,
-            "relevance": 0.9486,
+            "relevance": 0.9484,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -901,23 +900,21 @@
         "audit_id": "aud-cit-miketz-5672-03-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7495,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.9334,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.93,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -961,13 +958,13 @@
         "audit_id": "aud-cit-mem-miketz-5672-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6864,
+          "composite_score": 0.6899,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4775,
-            "relevance": 0.6447,
-            "topic_alignment": 0.5151,
+            "relevance": 0.6437,
+            "topic_alignment": 0.5129,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1021,12 +1018,12 @@
         "audit_id": "aud-cit-cue-miketz-5672-03-s02-070",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7346,
+          "composite_score": 0.7355,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8978,
-            "relevance": 0.8867,
+            "relevance": 0.8865,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1082,7 +1079,7 @@
         "audit_id": "aud-cit-miketz-5672-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1139,7 +1136,7 @@
         "audit_id": "aud-cit-miketz-5672-03-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1196,7 +1193,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1285,7 +1282,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ומזוזה בימין כי כל מצוה צריך להיות בימין שהוא עיקר החשיבות. ולכך חד מ\"ד סובר שגם נ\"ח בימין. אבל הלכתא נר חנוכה משמאל כי עיקר ענין נר חנוכה הוא להיות גם האור בחושך ולדחות ההסתר ועי\"ז מכניעים השמאל. וכ' ימינך ה' נאדרי כו' ופרש\"י כשעושה נקמה ברשעים גם השמאל נעשה ימין. והוא כנ\"ל שכשמבערין החיצונים ומכניעים השמאל א\"כ נעשה משמאל ימין. ואדרבה זה תוספות כבוד. ולכן נר חנוכה בשמאל כי ע\"י נ\"ח נעשה גם בשמאל ימין כנ\"ל. ובמזוזה כתיב למען ירבו ימיכם שהוא אורך ימים בימינה כנ\"ל. ובנר חנוכה עושר וכבוד משמאלה שהוא להכניע השמאל כנ\"ל. וזה נקרא עושר כי מה שהשי\"ת נותן אינו בחי' עושר וכ' איזה עשיר השמח בחלקו ופי' מהר\"ל בד\"ח כי מה שאדם מרויח ע\"י...",
+      "target_excerpt_he": "......ומזוזה בימין כי כל מצוה צריך להיות בימין שהוא עיקר החשיבות. ולכך חד מ\"ד סובר שגם נ\"ח בימין. אבל הלכתא נר חנוכה משמאל כי עיקר ענין נר חנוכה הוא להיות גם האור בחושך ולדחות ההסתר ועי\"ז מכניעים השמאל. וכ' ימינך ה' נאדרי כו' ופרש\"י כשעושה נקמה ברשעים גם השמאל נעשה ימין. והוא כנ\"ל שכשמבערין החיצונים ומכניעים השמאל א\"כ נעשה משמאל ימין. ואדרבה זה תוספות כבוד. ולכן נר חנוכה בשמאל כי ע\"י נ\"ח נעשה גם בשמאל ימין כנ\"ל. ובמזוזה כתיב למען ירבו ימיכם שהוא אורך ימים בימינה כנ\"ל. ובנר חנוכה עושר וכבוד משמאלה שהוא להכניע השמאל כנ\"ל. וזה נקרא עושר כי מה שהשי\"ת נותן אינו בחי' עושר וכ' איזה עשיר השמח בחלקו ופי' מהר\"ל בד\"ח כי מה שאדם מרויח ע\"י... ... ...בריאת עוה\"ז והבליו הוא רק כדי לדחותם ולהכניעם להיות טפלים להימין שהוא חיות הקדושה....",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "השפת אמת מבאר כי המזוזה היא בימין המורה על עיקר החשיבות ואורך ימים, ואילו נר חנוכה בשמאל נועד לדחות את ההסתר ולהפוך גם את בחינת השמאל עצמה לימין.",
       "verification": {

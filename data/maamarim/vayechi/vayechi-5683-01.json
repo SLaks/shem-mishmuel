@@ -710,7 +710,7 @@
         "audit_id": "aud-cit-vayechi-5683-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.935,
+          "composite_score": 0.9349,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -763,13 +763,13 @@
         "audit_id": "aud-cit-vayechi-5683-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6455,
+          "composite_score": 0.9169,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.375,
-            "relevance": 0.7723,
-            "topic_alignment": 0.3907,
+            "lexical_fidelity": 0.8775,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -777,7 +777,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -790,66 +790,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5683-01-09",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 198,
-        "char_end": 253,
-        "exact_text": "ידוע תדע כי גר יהי' זרעך ידוע שאני מפזרן תדע שאני מכנסן"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ט״ו:י״ג",
-      "sefaria_ref": "Genesis 15:13",
-      "sefaria_url": "https://www.sefaria.org/Genesis_15.13",
-      "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-vayechi-5683-01-09",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6753,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5027,
-            "relevance": 0.4688,
-            "topic_alignment": 0.6321,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "source_url": "https://www.sefaria.org/Genesis_15.13",
-      "quote_spans": [
-        [
-          22,
-          68
-        ]
-      ],
-      "angle_id": "ang-273f3875",
-      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
       "apparatus_tier": "makor"
     },
     {
@@ -880,7 +820,7 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s02-290",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -907,6 +847,68 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-ff2a650e",
+      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
+    },
+    {
+      "citation_id": "cit-vayechi-5683-01-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 198,
+        "char_end": 253,
+        "exact_text": "ידוע תדע כי גר יהי' זרעך ידוע שאני מפזרן תדע שאני מכנסן"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית ט״ו:י״ג",
+      "sefaria_ref": "Genesis 15:13",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15.13",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayechi-5683-01-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6775,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5027,
+            "relevance": 0.4688,
+            "topic_alignment": 0.6321,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Genesis_15.13",
+      "quote_spans": [
+        [
+          22,
+          68
+        ]
+      ],
+      "angle_id": "ang-273f3875",
+      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
       "apparatus_tier": "makor"
     },
     {
@@ -987,12 +989,12 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s02-292",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.911,
+          "composite_score": 0.9158,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8569,
-            "relevance": 0.9413,
+            "relevance": 0.9751,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1053,7 +1055,7 @@
         "audit_id": "aud-cit-iv-vayechi-5683-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1094,6 +1096,75 @@
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
     },
     {
+      "citation_id": "cit-iv-vayechi-5683-01-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 203,
+        "char_end": 212,
+        "exact_text": "עבד משכיל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י״ז:ב׳",
+      "sefaria_ref": "Proverbs 17:2",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_17.2",
+      "canonical_excerpt_he": "עֶֽבֶד־מַשְׂכִּ֗יל יִ֭מְשֹׁל בְּבֵ֣ן מֵבִ֑ישׁ וּבְת֥וֹךְ אַ֝חִ֗ים יַחֲלֹ֥ק נַחֲלָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayechi-5683-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5683-01-s04-293",
+          "sefaria_ref": "Bereshit Rabbah 60:2",
+          "display_he": "בראשית רבה ס׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayechi-5683-01-11",
+          "sefaria_ref": "Yalkut Shimoni on Nach 956:7",
+          "display_he": "ילקוט שמעוני על נ\"ך תתקנ״ו:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-14f2d291",
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+    },
+    {
       "citation_id": "cit-cue-vayechi-5683-01-s04-293",
       "seg_index": 4,
       "source_anchor": {
@@ -1121,13 +1192,13 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s04-293",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7082,
+          "composite_score": 0.7153,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6861,
+            "lexical_fidelity": 0.7186,
             "relevance": 0.9,
-            "topic_alignment": 0.7752,
+            "topic_alignment": 0.8005,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1142,16 +1213,16 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-vayechi-5683-01-11",
-          "sefaria_ref": "Yalkut Shimoni on Nach 956:7",
-          "display_he": "ילקוט שמעוני על נ\"ך תתקנ״ו:ז׳",
+          "citation_id": "cit-iv-vayechi-5683-01-s04-01",
+          "sefaria_ref": "Proverbs 17:2",
+          "display_he": "משלי י״ז:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-iv-vayechi-5683-01-s04-01",
-          "sefaria_ref": "Proverbs 17:2",
-          "display_he": "משלי י״ז:ב׳",
+          "citation_id": "cit-vayechi-5683-01-11",
+          "sefaria_ref": "Yalkut Shimoni on Nach 956:7",
+          "display_he": "ילקוט שמעוני על נ\"ך תתקנ״ו:ז׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -1200,13 +1271,13 @@
         "audit_id": "aud-cit-vayechi-5683-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6587,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.792,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4552,
-            "relevance": 0.6056,
-            "topic_alignment": 0.4318,
+            "lexical_fidelity": 0.6236,
+            "relevance": 0.8728,
+            "topic_alignment": 0.7264,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1214,7 +1285,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "quote_spans": [
@@ -1252,75 +1323,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayechi-5683-01-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 203,
-        "char_end": 212,
-        "exact_text": "עבד משכיל"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "משלי י״ז:ב׳",
-      "sefaria_ref": "Proverbs 17:2",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_17.2",
-      "canonical_excerpt_he": "עֶֽבֶד־מַשְׂכִּ֗יל יִ֭מְשֹׁל בְּבֵ֣ן מֵבִ֑ישׁ וּבְת֥וֹךְ אַ֝חִ֗ים יַחֲלֹ֥ק נַחֲלָֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayechi-5683-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.93,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5683-01-s04-293",
-          "sefaria_ref": "Bereshit Rabbah 60:2",
-          "display_he": "בראשית רבה ס׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vayechi-5683-01-11",
-          "sefaria_ref": "Yalkut Shimoni on Nach 956:7",
-          "display_he": "ילקוט שמעוני על נ\"ך תתקנ״ו:ז׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-14f2d291",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
-    },
-    {
       "citation_id": "cit-mem-vayechi-5683-01-s04-01",
       "seg_index": 4,
       "source_anchor": {
@@ -1348,7 +1350,7 @@
         "audit_id": "aud-cit-mem-vayechi-5683-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1407,13 +1409,13 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s05-294",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5052,
+          "composite_score": 0.5094,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1842,
-            "relevance": 0.3154,
-            "topic_alignment": 0.4194,
+            "relevance": 0.3178,
+            "topic_alignment": 0.4204,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -1460,7 +1462,7 @@
         "audit_id": "aud-cit-vayechi-5683-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1517,12 +1519,12 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s07-295",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5601,
+          "composite_score": 0.5657,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4678,
-            "relevance": 0.6044,
+            "relevance": 0.6034,
             "topic_alignment": 0.1914,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

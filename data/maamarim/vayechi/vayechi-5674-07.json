@@ -306,7 +306,7 @@
         "audit_id": "aud-cit-vayechi-5674-07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -328,11 +328,6 @@
           "char_start": 522,
           "char_end": 545,
           "exact_text": "בכורי אתה, כוחי, וראשית"
-        },
-        {
-          "char_start": 682,
-          "char_end": 692,
-          "exact_text": "ראשית אוני"
         },
         {
           "char_start": 836,
@@ -381,7 +376,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-134",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -439,13 +434,13 @@
         "audit_id": "aud-cit-vag-vayechi-5674-07-01-020-w2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.487,
+          "composite_score": 0.4899,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.6664,
-            "topic_alignment": 0.4482,
+            "topic_alignment": 0.4492,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -495,13 +490,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-135",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5821,
+          "composite_score": 0.5875,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4275,
-            "relevance": 0.6179,
-            "topic_alignment": 0.2506,
+            "relevance": 0.6173,
+            "topic_alignment": 0.2505,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -552,12 +547,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-07-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7869,
+          "composite_score": 0.7891,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.7551,
+            "relevance": 0.7555,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -611,7 +606,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-07-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9251,
+          "composite_score": 0.9256,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -669,7 +664,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-136",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -726,7 +721,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-137",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8672,
+          "composite_score": 0.8687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -786,7 +781,7 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-138",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7856,
+          "composite_score": 0.7885,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -837,7 +832,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-07-s01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

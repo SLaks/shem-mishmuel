@@ -1021,6 +1021,72 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5676-01-s11-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 221,
+        "exact_text": "פתח כי אנכי ידעתי את המחשבות שבטים הי' עסוקים במכירתו של יוסף ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו ובתעניתו ויהודה הי' עסוק ליקח לו אשה והקב\"ה הי' עוסק בורא אור של משיח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ה:א׳",
+      "sefaria_ref": "Bereshit Rabbah 85:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "canonical_excerpt_he": "...עֲדֻלָּמִי. וַיְהִי בָּעֵת הַהִוא, רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בקיצורים ובשינויי לשון קלים כגון אור של משיח"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5676-01-s11-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9366,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8865,
+            "relevance": 0.9814,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5676-01-s11-02",
+          "sefaria_ref": "Jeremiah 29:11",
+          "display_he": "ירמיהו כ״ט:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          68,
+          454
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5676-01-s11-02",
       "seg_index": 1,
       "source_anchor": {
@@ -1046,7 +1112,7 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1083,73 +1149,9 @@
           45
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5676-01-s11-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 12,
-        "char_end": 221,
-        "exact_text": "פתח כי אנכי ידעתי את המחשבות שבטים הי' עסוקים במכירתו של יוסף ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו ובתעניתו ויהודה הי' עסוק ליקח לו אשה והקב\"ה הי' עוסק בורא אור של משיח"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה פ״ה:א׳",
-      "sefaria_ref": "Bereshit Rabbah 85:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "canonical_excerpt_he": "...עֲדֻלָּמִי. וַיְהִי בָּעֵת הַהִוא, רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט המדרש מהזיכרון בקיצורים ובשינויי לשון קלים כגון אור של משיח"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5676-01-s11-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8361,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.6967,
-            "relevance": 0.8363,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5676-01-s11-02",
-          "sefaria_ref": "Jeremiah 29:11",
-          "display_he": "ירמיהו כ״ט:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          68,
-          454
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-34b925ea",
+      "angle_label_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-01",
@@ -1183,7 +1185,7 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7781,
+          "composite_score": 0.7819,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1240,12 +1242,12 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8708,
+          "composite_score": 0.8711,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.8096,
+            "relevance": 0.8098,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1291,12 +1293,12 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s12-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6943,
+          "composite_score": 0.6957,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.805,
+            "relevance": 0.8047,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1344,7 +1346,7 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s12-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7341,
+          "composite_score": 0.7361,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1455,7 +1457,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5676-02-s02-124",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6721,
+          "composite_score": 0.6753,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1497,10 +1499,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על דברים כ״א:ט״ז:א׳",
-      "sefaria_ref": "Ramban on Deuteronomy 21:16:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_21.16.1",
-      "canonical_excerpt_he": "...לְהוֹדִיעַ שֶׁהוּא הַבְּכוֹר וְטָעַן שֶׁהוּא פָּשׁוּט, וְהִנְחִילוֹ כְּאֶחָד מִבָּנָיו מִדַּעְתּוֹ שֶׁהוּא הַבְּכוֹר, שֶׁעוֹבֵר בָּהֶן. וְאֵלּוּ מִצְוֹת מְחֻדָּשׁוֹת. וּמִמָּה שֶׁאָמַר הַכָּתוּב עַל פְּנֵי בֶן הַשְּׂנוּאָה הַבְּכֹר, יֵרָאֶה לִי שֶׁאֵין הַמִּצְוָה הַזֹּאת וְהַדִּין הַזֶּה נוֹהֵג אֶלָּא בְּחַיֵּי הַבְּכוֹר, אֲבָל אִם מֵת הַבְּכוֹר בְּחַיֵּי אָבִיו, אע\"פ שֶׁהוּא יוֹרֵשׁ חֵלֶק בְּכוֹרָתוֹ בַּקֶּבֶר וּמוֹרִישׁוֹ מִן הַדִּין לְבָנָיו, אִם רָצָה הַזָּקֵן וְאָמַר יִירְשׁוּ בָּנַי כָּךְ וְכָךְ בִּנְכָסַי וּבָנָיו שֶׁל בְּנִי הַבְּכוֹר יִטְּלוּ...",
+      "display_ref_he": "רש\"י על בראשית ל״ז:ל״ה:ד׳",
+      "sefaria_ref": "Rashi on Genesis 37:35:4",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.35.4",
+      "canonical_excerpt_he": "אבל שאלה. כִּפְשׁוּטוֹ לְשׁוֹן קֶבֶר הוּא – בְּאֶבְלִי אֶקָּבֵר, וְלֹא אֶתְנַחֵם כָּל יָמַי. וּמִדְרָשׁוֹ, גֵּיהִנֹּם; סִימָן זֶה הָיָה מָסוּר בְּיָדִי מִפִּי הַגְּבוּרָה, אִם לֹא יָמוּת אֶחָד מִבָּנַי בְּחַיַּי, מֻבְטָח אֲנִי שֶׁאֵינִי רוֹאֶה גֵיהִנֹּם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1513,20 +1515,22 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s13-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6503,
+          "composite_score": 0.5075,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4563,
-            "relevance": 0.7694,
-            "topic_alignment": 0.3704,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.5656,
+            "topic_alignment": 0.1501,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -1534,7 +1538,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_21.16.1",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.35.4",
+      "quote_spans": [
+        [
+          176,
+          192
+        ]
+      ],
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 37:35:2",
@@ -1548,15 +1558,9 @@
           "stance_note_he": "מרחיב את סימן רשי בהסבר קבלי ומספרי מבוסס על סוגיה בשבת"
         }
       ],
-      "angle_id": "ang-03305c65",
+      "angle_id": "ang-755c96d9",
       "angle_label_he": "מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          71,
-          89
-        ]
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-02",
@@ -1585,13 +1589,13 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7967,
+          "composite_score": 0.8297,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.636,
-            "relevance": 0.8846,
-            "topic_alignment": 0.7361,
+            "lexical_fidelity": 0.6945,
+            "relevance": 0.9,
+            "topic_alignment": 0.7817,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1599,7 +1603,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1689,7 +1693,7 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s13-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1777,7 +1781,7 @@
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, שֶׁנֶּאֱמַר (מיכה א, טו) \"עֹד הַיֹּרֵשׁ אָבִי לָךְ יוֹשֶׁבֶת מָרֵשָׁה עַד עֲדֻלָּם יָבוֹא כְּבוֹד יִשְׂרָאֵל\". רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח, \"כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת\" שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה יָרַד לִקַּח לוֹ אִשָּׁה וְהַקָּדוֹשׁ בָּרוּךְ הוּא מֵבִיא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ \"בְּטֶרֶם תָּחִיל יָלָדָה\" עַד שֶׁלֹּא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן. וַיְהִי בָּעֵת הַהִוא....",
+      "target_excerpt_he": "...... ...וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, שֶׁנֶּאֱמַר (מיכה א, טו) \"עֹד הַיֹּרֵשׁ אָבִי לָךְ יוֹשֶׁבֶת מָרֵשָׁה עַד עֲדֻלָּם יָבוֹא כְּבוֹד יִשְׂרָאֵל\". רַבִּי שְׁמוּאֵל בַּר נַחְמָן פָּתַח, \"כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת\" שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה יָרַד לִקַּח לוֹ אִשָּׁה וְהַקָּדוֹשׁ בָּרוּךְ הוּא מֵבִיא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ \"בְּטֶרֶם תָּחִיל יָלָדָה\" עַד שֶׁלֹּא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן. וַיְהִי בָּעֵת הַהִוא....",
       "relationship_type": "lineage_root",
       "footnote_he": "הילקוט שמעוני מביא את מדרש רבי שמואל בר נחמני בצירוף הפסוק בטרם תחיל ילדה וסמיכות פרשת ויהי בעת ההיא למכירת יוסף, ומבאר שעד שלא נולד המשעבד הראשון כבר נברא אור הגואל האחרון. השם משמואל מסביר את סוד הסמיכות הפנימית: דווקא ממחשבתו הנעלמה של יהודה בשעת האבלות לישא אשה ולהעמיד עדה נולד אורו של מלך המשיח.",
       "verification": {

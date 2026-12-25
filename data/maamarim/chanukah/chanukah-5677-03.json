@@ -256,9 +256,19 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 112,
             "replace_len": 0,
             "text": "?"
+          },
+          {
+            "raw_pos": 151,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 151,
@@ -899,23 +909,21 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6042,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9251,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.3289,
-            "relevance": 0.4419,
-            "topic_alignment": 0.5989,
+            "lexical_fidelity": 0.9105,
+            "relevance": 0.9394,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -966,7 +974,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.873,
+          "composite_score": 0.875,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1047,7 +1055,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8458,
+          "composite_score": 0.8477,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1110,7 +1118,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7653,
+          "composite_score": 0.7687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1139,7 +1147,7 @@
         ]
       ],
       "angle_id": "ang-7cf4ae12",
-      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
+      "angle_label_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה",
       "apparatus_tier": "makor"
     },
     {
@@ -1171,7 +1179,7 @@
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-023",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
+          "composite_score": 0.7774,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1198,9 +1206,7 @@
           190
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3c085d84",
-      "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-05",
@@ -1229,7 +1235,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1284,7 +1290,7 @@
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-024",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6199,
+          "composite_score": 0.6212,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1336,12 +1342,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7594,
+          "composite_score": 0.7616,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6775,
+            "relevance": 0.6776,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1408,7 +1414,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.844,
+          "composite_score": 0.8459,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1511,13 +1517,13 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5325,
+          "composite_score": 0.5376,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2636,
-            "relevance": 0.3771,
-            "topic_alignment": 0.2457,
+            "relevance": 0.3772,
+            "topic_alignment": 0.2455,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1564,12 +1570,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8678,
+          "composite_score": 0.8684,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8081,
-            "relevance": 0.8314,
+            "relevance": 0.8312,
             "topic_alignment": 0.8703,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1652,12 +1658,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7383,
+          "composite_score": 0.7406,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.6625,
+            "relevance": 0.6613,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1721,7 +1727,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1774,7 +1780,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9316,
+          "composite_score": 0.9327,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1831,7 +1837,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8739,
+          "composite_score": 0.8759,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1859,8 +1865,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f125fd77",
-      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
+      "angle_id": "ang-f0e75571",
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
       "apparatus_tier": "remez"
     },
     {
@@ -1890,7 +1896,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7653,
+          "composite_score": 0.7687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1948,7 +1954,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8092,
+          "composite_score": 0.8118,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {

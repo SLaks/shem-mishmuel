@@ -1863,7 +1863,7 @@
         "audit_id": "aud-cit-iv-vayigash-5679-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1944,7 +1944,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9344,
+          "composite_score": 0.9353,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2056,23 +2056,21 @@
         "audit_id": "aud-cit-vayigash-5679-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4159,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7687,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.4021,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.9,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2128,7 +2126,7 @@
         "audit_id": "aud-cit-iv-vayigash-5679-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2187,7 +2185,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2266,7 +2264,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2363,12 +2361,12 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7427,
+          "composite_score": 0.7462,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.8479,
+            "relevance": 0.8485,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2460,7 +2458,7 @@
         "exact_text": "שהסכימה דעתם להחריב את מצרים אמר מוטב שאתוודע להם ולא יחריבו את מצרים"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ״ג:ח׳",
       "sefaria_ref": "Bereshit Rabbah 93:8",
@@ -2470,32 +2468,31 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "השמטת תיבות ביניים ושינוי קל בלשון הסיום"
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-vayigash-5679-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4302,
+          "composite_score": 0.8976,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0825,
-            "relevance": 0.1206,
-            "topic_alignment": 0.1336,
+            "lexical_fidelity": 0.8111,
+            "relevance": 1.0,
+            "topic_alignment": 0.8727,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2533,7 +2530,7 @@
           "stance_note_he": "מרחיב את דברי האחים במדרש שהביאו את יוסף לאי יכולת להתאפק"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5679-01-13",
@@ -2564,13 +2561,13 @@
         "audit_id": "aud-cit-vayigash-5679-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5693,
+          "composite_score": 0.5741,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
             "relevance": 0.4607,
-            "topic_alignment": 0.2575,
+            "topic_alignment": 0.2576,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2615,7 +2612,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2690,7 +2687,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2849,7 +2846,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.921,
+          "composite_score": 0.9217,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2907,7 +2904,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2967,7 +2964,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8543,
+          "composite_score": 0.8567,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3025,7 +3022,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3115,7 +3112,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7774,
+          "composite_score": 0.7782,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -3145,7 +3142,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-88751905",
+      "angle_id": "ang-7a857c2e",
       "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
       "apparatus_tier": "makor"
     },
@@ -3178,12 +3175,12 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s07-513",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7651,
+          "composite_score": 0.7676,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5997,
-            "relevance": 0.755,
+            "relevance": 0.7548,
             "topic_alignment": 0.7078,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3244,7 +3241,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -3303,7 +3300,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3360,7 +3357,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3431,7 +3428,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-24",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3505,12 +3502,12 @@
         "audit_id": "aud-cit-vayigash-5679-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8081,
+          "composite_score": 0.8096,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7997,
+            "relevance": 0.8005,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3570,12 +3567,12 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s08-514",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6742,
+          "composite_score": 0.6765,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6115,
-            "relevance": 0.7686,
+            "relevance": 0.7688,
             "topic_alignment": 0.717,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3623,7 +3620,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7341,
+          "composite_score": 0.7353,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -3683,12 +3680,12 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6642,
+          "composite_score": 0.6652,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7997,
+            "relevance": 0.8005,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -3738,7 +3735,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-29",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -3821,12 +3818,12 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-515",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.664,
+          "composite_score": 0.669,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6039,
-            "relevance": 0.8433,
+            "relevance": 0.8422,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3872,10 +3869,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ס״ח:י׳–י״א",
-      "sefaria_ref": "Bereshit Rabbah 68:10-11",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11",
-      "canonical_excerpt_he": "...בְּצִנְעָה. רַבִּי פִּינְחָס בְּשֵׁם רַבִּי חָנִין דְּצִפּוֹרִין אָמַר שָׁמַע קוֹלָן שֶׁל מַלְאֲכֵי הַשָּׁרֵת אוֹמְרִים בָּא הַשֶּׁמֶשׁ בָּא הַשֶּׁמֶשׁ, אֲתָא שִׁמְשָׁא, אֲתָא שִׁמְשָׁא. בְּשָׁעָה שֶׁאָמַר יוֹסֵף (בראשית לז, ט): וְהִנֵּה הַשֶּׁמֶשׁ וְהַיָּרֵחַ, אָמַר יַעֲקֹב מִי גִּלָּה לוֹ שֶׁשְּׁמִי שֶׁמֶשׁ. אוֹתָן שְׁתֵּי שָׁעוֹת שֶׁהִשְׁקִיעַ לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא חַמָּה בְּצֵאתוֹ מִבֵּית אָבִיו אֵימָתַי הֶחֱזִירָן, בַּחֲזִירָתוֹ לְבֵית אָבִיו, הֲדָא הוּא דִכְתִיב (בראשית לב, לב):...",
+      "display_ref_he": "ויקרא רבה כ״ט:ב׳",
+      "sefaria_ref": "Vayikra Rabbah 29:2",
+      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_29.2",
+      "canonical_excerpt_he": "...נַחְמָן פָּתַח (ירמיה ל, י): וְאַתָּה אַל תִּירָא עַבְדִּי יַעֲקֹב, מְדַבֵּר בְּיַעֲקֹב, דִּכְתִיב (בראשית כח, יב): וַיַּחֲלֹם וְהִנֵּה סֻלָּם מֻצָּב אַרְצָה, אָמַר רַבִּי שְׁמוּאֵל בַּר נַחְמָן אֵלּוּ שָׂרֵי אֻמּוֹת הָעוֹלָם, דְּאָמַר רַבִּי שְׁמוּאֵל בַּר נַחְמָן מְלַמֵּד שֶׁהֶרְאָה הַקָּדוֹשׁ בָּרוּךְ הוּא לְיַעֲקֹב אָבִינוּ שָׂרָהּ שֶׁל בָּבֶל עוֹלֶה שִׁבְעִים עֲוָקִים, וְשֶׁל מָדַי חֲמִשִּׁים וּשְׁנַיִם, וְשֶׁל יָוָן מֵאָה וּשְׁמוֹנִים וְשֶׁל אֱדוֹם עוֹלֶה וְלֹא יוֹדֵעַ כַּמָּה, בְּאוֹתָהּ שָׁעָה נִתְיָרֵא יַעֲקֹב אָבִינוּ, אָמַר אֶפְשָׁר שֶׁאֵין...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3889,12 +3886,12 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7102,
+          "composite_score": 0.711,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7659,
+            "relevance": 0.7399,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3909,14 +3906,14 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11",
-      "apparatus_tier": "remez",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_29.2",
       "quote_spans": [
         [
-          356,
-          380
+          289,
+          313
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-01-s11-516",
@@ -3948,7 +3945,7 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-516",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9316,
+          "composite_score": 0.9327,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -4006,12 +4003,12 @@
         "audit_id": "aud-cit-vayigash-5679-01-30",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8104,
+          "composite_score": 0.8128,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.8891,
+            "relevance": 0.8889,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4086,7 +4083,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -4165,7 +4162,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7896,
+          "composite_score": 0.7901,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
@@ -4227,13 +4224,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-517",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3936,
+          "composite_score": 0.3988,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.0585,
+            "topic_alignment": 0.0584,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4283,13 +4280,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-01-s11-518",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.847,
+          "composite_score": 0.8507,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7332,
+            "lexical_fidelity": 0.7369,
             "relevance": 0.9016,
-            "topic_alignment": 0.8119,
+            "topic_alignment": 0.8148,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4351,7 +4348,7 @@
         "audit_id": "aud-cit-iv-vayigash-5679-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -4425,7 +4422,7 @@
         "audit_id": "aud-cit-vayigash-5679-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -4499,12 +4496,12 @@
         "audit_id": "aud-cit-iv-vayigash-5679-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.737,
+          "composite_score": 0.7404,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5304,
-            "relevance": 0.9076,
+            "relevance": 0.9074,
             "topic_alignment": 0.6537,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4566,12 +4563,12 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s13-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6749,
+          "composite_score": 0.6771,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6955,
+            "relevance": 0.6937,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -4625,7 +4622,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7653,
+          "composite_score": 0.7687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -4666,7 +4663,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...ובזוהר (ח\"א כ\"ו ע\"א) כי הנה המלכים נועדו זה יהודה ויוסף, דהא יוסף אזדבן בגיני דיהודה, והשתא אתערב בבנימין ודחיל דלא יתאבד, לכך ויגש אליו יהודה (בראשית מד יח), עד כאן. ועיין בנזר הקודש שם שהפליא לעשות. וגם אני הקטן אענה חלקי על פי מ\"ש (בפרשת וישב) בפסוק (בראשית לז ב) אלה תולדות יעקב יוסף, דהתחלת נפילה של עשו הוא על ידי יוסף, ולכך לעתיד יקדים משיח בן יוסף, עיין שם. והנה לא יאה ליהודה המלוכה לבד מתחילתו, משום שאינו יכול לנצח עשו הרשע, וליוסף לא ניתנה המלוכה לקיום עלמין, לפי שמכל מקום נצמח על ידו חטא הוצאת דבה. ונראה שלכך הורידוהו אחיו מגדולתו, כמבואר ברש\"י בפסוק (בראשית לח א) וירד יהודה (ד\"ה ויהי), והיינו שאמרו על ידי שיעצת למכירה, ומכח זה יש צער לאבינו, לכך אינך כדאי למלוכה, שאינך יכול להגין עלינו מפני עשו שיש בידו זכות כיבוד אב כנ\"ל....",
+      "target_excerpt_he": "......ובזוהר (ח\"א כ\"ו ע\"א) כי הנה המלכים נועדו זה יהודה ויוסף, דהא יוסף אזדבן בגיני דיהודה, והשתא אתערב בבנימין ודחיל דלא יתאבד, לכך ויגש אליו יהודה (בראשית מד יח), עד כאן. ועיין בנזר הקודש שם שהפליא לעשות. וגם אני הקטן אענה חלקי על פי מ\"ש (בפרשת וישב) בפסוק (בראשית לז ב) אלה תולדות יעקב יוסף, דהתחלת נפילה של עשו הוא על ידי יוסף, ולכך לעתיד יקדים משיח בן יוסף, עיין שם. והנה לא יאה ליהודה המלוכה לבד מתחילתו, משום שאינו יכול לנצח עשו הרשע, וליוסף לא ניתנה המלוכה לקיום עלמין, לפי שמכל מקום נצמח על ידו חטא הוצאת דבה. ונראה שלכך הורידוהו אחיו מגדולתו, כמבואר ברש\"י בפסוק (בראשית לח א) וירד יהודה (ד\"ה ויהי), והיינו שאמרו על ידי שיעצת למכירה, ומכח זה יש צער לאבינו, לכך אינך כדאי למלוכה, שאינך יכול להגין עלינו מפני עשו שיש בידו זכות כיבוד אב כנ\"ל....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "המחבר מביא את מדרש המלכים נועדו והזוהר על עברת יוסף ויהודה בעניין בנימין.",
       "verification": {

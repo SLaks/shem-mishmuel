@@ -310,12 +310,22 @@
             "text": "."
           },
           {
-            "raw_pos": 410,
+            "raw_pos": 405,
             "replace_len": 0,
             "text": "”"
           },
           {
+            "raw_pos": 410,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
             "raw_pos": 431,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 454,
             "replace_len": 0,
             "text": "“"
           },
@@ -635,12 +645,12 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7823,
+          "composite_score": 0.7854,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8995,
+            "relevance": 0.8993,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -693,13 +703,13 @@
         "audit_id": "aud-cit-cue-miketz-5678-02-s01-219",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8266,
+          "composite_score": 0.8288,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6931,
-            "relevance": 0.8898,
-            "topic_alignment": 0.7944,
+            "relevance": 0.8901,
+            "topic_alignment": 0.7942,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -759,7 +769,7 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7513,
+          "composite_score": 0.7514,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -827,7 +837,7 @@
         "audit_id": "aud-cit-miketz-5678-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -865,7 +875,7 @@
         "exact_text": "פרשת ויגש ונגש חורש בקוצר, חורש זה יהודה וקוצר זה יוסף"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ילקוט שמעוני על התורה ק״נ:ב׳",
       "sefaria_ref": "Yalkut Shimoni on Torah 150:2",
@@ -875,34 +885,31 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור לשון המדרש והשמטת פסוקי הראיה שבאמצע"
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5678-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4605,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8712,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.2786,
-            "relevance": 0.1701,
-            "topic_alignment": 0.2499,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.7571,
+            "relevance": 1.0,
+            "topic_alignment": 0.8305,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF",
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -924,7 +931,7 @@
           328
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-01",
@@ -955,7 +962,7 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1023,7 +1030,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1082,7 +1089,7 @@
         "audit_id": "aud-cit-miketz-5678-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1141,7 +1148,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1198,7 +1205,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1302,7 +1309,7 @@
         "audit_id": "aud-cit-cue-miketz-5678-02-s02-220",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9213,
+          "composite_score": 0.9226,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1374,7 +1381,7 @@
         "audit_id": "aud-cit-iv-miketz-5678-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1442,13 +1449,13 @@
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7904,
+          "composite_score": 0.7922,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8629,
-            "topic_alignment": 0.8946,
+            "relevance": 0.8628,
+            "topic_alignment": 0.8944,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

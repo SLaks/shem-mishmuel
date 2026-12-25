@@ -604,12 +604,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7555,
+          "composite_score": 0.7575,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6204,
+            "relevance": 0.6213,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -710,12 +710,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7736,
+          "composite_score": 0.7762,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7955,
+            "relevance": 0.7954,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -769,12 +769,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6974,
+          "composite_score": 0.6993,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6976,
-            "relevance": 0.7789,
+            "relevance": 0.7782,
             "topic_alignment": 0.7841,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -832,7 +832,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-117",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8379,
+          "composite_score": 0.84,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -877,6 +877,88 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 761,
+        "char_end": 814,
+        "exact_text": "עם לבן גרתי ואחר עד עתה עד שלא נולד שטנו של אותו האיש"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״ה:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 75:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
+      "canonical_excerpt_he": "...(בראשית לב, ה): כֹּה אָמַר עַבְדְּךָ יַעֲקֹב. (בראשית לב, ה): עִם לָבָן גַּרְתִּי, לָבָן, דְּהוּא רַבְּהוֹן דְּרַמָּאֵי יְהִיבְתֵּיהּ בַּחֶפְתִּי לְהַהוּא גַּבְרָא עַל אַחַת כַּמָּה וְכַמָּה, וְלָמָּה עִם לָבָן גַּרְתִּי וָאֵחַר עַד עָתָּה, שֶׁעֲדַיִן לֹא נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, אֲבָל עַכְשָׁו נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, דְּאָמַר רַבִּי פִּינְחָס בְּשֵׁם רַבִּי שְׁמוּאֵל בַּר נַחְמָן, מָסֹרֶת הוּא שֶׁאֵין עֵשָׂו נוֹפֵל אֶלָּא בְּיַד בָּנֶיהָ שֶׁל רָחֵל. הֲדָא הוּא דִכְתִיב (ירמיה מט, כ): אִם לֹא יִסְחָבוּם צְעִירֵי הַצֹּאן, וְלָמָּה קוֹרֵא אוֹתָן...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-301",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6992,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7687,
+            "relevance": 0.9304,
+            "topic_alignment": 0.8396,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 1530,
+          "char_end": 1559,
+          "exact_text": "עד שלא נולד שטנו של אותו האיש",
+          "quote_spans": [
+            [
+              255,
+              294
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5675-02-s02-07",
+          "sefaria_ref": "Genesis 32:5",
+          "display_he": "בראשית ל״ב:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
+      "quote_spans": [
+        [
+          204,
+          294
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5675-02-s02-07",
       "seg_index": 2,
       "source_anchor": {
@@ -903,7 +985,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -958,167 +1040,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-cue-vayeshev-5675-05-s02-301",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 761,
-        "char_end": 814,
-        "exact_text": "עם לבן גרתי ואחר עד עתה עד שלא נולד שטנו של אותו האיש"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ע״ה:ה׳",
-      "sefaria_ref": "Bereshit Rabbah 75:5",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
-      "canonical_excerpt_he": "...(בראשית לב, ה): כֹּה אָמַר עַבְדְּךָ יַעֲקֹב. (בראשית לב, ה): עִם לָבָן גַּרְתִּי, לָבָן, דְּהוּא רַבְּהוֹן דְּרַמָּאֵי יְהִיבְתֵּיהּ בַּחֶפְתִּי לְהַהוּא גַּבְרָא עַל אַחַת כַּמָּה וְכַמָּה, וְלָמָּה עִם לָבָן גַּרְתִּי וָאֵחַר עַד עָתָּה, שֶׁעֲדַיִן לֹא נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, אֲבָל עַכְשָׁו נוֹלַד שְׂטָנוֹ שֶׁל אוֹתוֹ הָאִישׁ, דְּאָמַר רַבִּי פִּינְחָס בְּשֵׁם רַבִּי שְׁמוּאֵל בַּר נַחְמָן, מָסֹרֶת הוּא שֶׁאֵין עֵשָׂו נוֹפֵל אֶלָּא בְּיַד בָּנֶיהָ שֶׁל רָחֵל. הֲדָא הוּא דִכְתִיב (ירמיה מט, כ): אִם לֹא יִסְחָבוּם צְעִירֵי הַצֹּאן, וְלָמָּה קוֹרֵא אוֹתָן...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-301",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6981,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.7687,
-            "relevance": 0.9306,
-            "topic_alignment": 0.8396,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "extra_anchors": [
-        {
-          "char_start": 1530,
-          "char_end": 1559,
-          "exact_text": "עד שלא נולד שטנו של אותו האיש",
-          "quote_spans": [
-            [
-              255,
-              294
-            ]
-          ]
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5675-02-s02-07",
-          "sefaria_ref": "Genesis 32:5",
-          "display_he": "בראשית ל״ב:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
-      "quote_spans": [
-        [
-          204,
-          294
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-02-s02-15",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 899,
-        "char_end": 915,
-        "exact_text": "חמור, ושור וחמור"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ב:ו׳",
-      "sefaria_ref": "Genesis 32:6",
-      "sefaria_url": "https://www.sefaria.org/Genesis_32.6",
-      "canonical_excerpt_he": "וַֽיְהִי־לִי֙ שׁ֣וֹר וַחֲמ֔וֹר צֹ֖אן וְעֶ֣בֶד וְשִׁפְחָ֑ה וָֽאֶשְׁלְחָה֙ לְהַגִּ֣יד לַֽאדֹנִ֔י לִמְצֹא־חֵ֖ן בְּעֵינֶֽיךָ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "\"לי\" — שלי הם בקדושה",
-        "diyuk_span": [
-          9,
-          13
-        ]
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-02-s02-15",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6072,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.32,
-            "relevance": 0.9,
-            "topic_alignment": 0.2665,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0c9bdff2",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
-      "apparatus_tier": "remez",
-      "extra_anchors": [
-        {
-          "char_start": 1786,
-          "char_end": 1803,
-          "exact_text": "ויהי לי שור וחמור",
-          "quote_spans": [
-            [
-              0,
-              30
-            ]
-          ]
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayeshev-5675-05-s02-302",
-          "sefaria_ref": "Megalleh Amukkot on Torah, Vayetzei 1",
-          "display_he": "מגלה עמוקות על התורה, ויצא א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-302",
       "seg_index": 2,
       "source_anchor": {
@@ -1147,13 +1068,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-302",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7012,
+          "composite_score": 0.7043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4748,
-            "relevance": 0.7555,
-            "topic_alignment": 0.6866,
+            "relevance": 0.7551,
+            "topic_alignment": 0.6867,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1174,16 +1095,7 @@
           580
         ]
       ],
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5675-02-s02-15",
-          "sefaria_ref": "Genesis 32:6",
-          "display_he": "בראשית ל״ב:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-10",
@@ -1211,7 +1123,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1269,12 +1181,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.696,
+          "composite_score": 0.6975,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7316,
+            "relevance": 0.7312,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1330,12 +1242,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.77,
+          "composite_score": 0.7725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6004,
-            "relevance": 0.7984,
+            "relevance": 0.7972,
             "topic_alignment": 0.7083,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1364,6 +1276,69 @@
       ],
       "angle_id": "ang-821d16a6",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s02-15",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1786,
+        "char_end": 1803,
+        "exact_text": "ויהי לי שור וחמור"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ב:ו׳",
+      "sefaria_ref": "Genesis 32:6",
+      "sefaria_url": "https://www.sefaria.org/Genesis_32.6",
+      "canonical_excerpt_he": "וַֽיְהִי־לִי֙ שׁ֣וֹר וַחֲמ֔וֹר צֹ֖אן וְעֶ֣בֶד וְשִׁפְחָ֑ה וָֽאֶשְׁלְחָה֙ לְהַגִּ֣יד לַֽאדֹנִ֔י לִמְצֹא־חֵ֖ן בְּעֵינֶֽיךָ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "\"לי\" — שלי הם בקדושה",
+        "diyuk_span": [
+          9,
+          13
+        ]
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s02-15",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8677,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.75,
+            "relevance": 1.0,
+            "topic_alignment": 0.825,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          30
+        ]
+      ],
+      "angle_id": "ang-0c9bdff2",
+      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
       "apparatus_tier": "makor"
     }
   ],

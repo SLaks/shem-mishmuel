@@ -247,12 +247,12 @@
         "audit_id": "aud-cit-cue-chanukah-5675-01-s02-032",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.73,
+          "composite_score": 0.7334,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5175,
-            "relevance": 0.8122,
+            "relevance": 0.8111,
             "topic_alignment": 0.6437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -302,7 +302,7 @@
         "audit_id": "aud-cit-chanukah-5675-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -330,8 +330,8 @@
           252
         ]
       ],
-      "angle_id": "ang-04dc14c1",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
       "apparatus_tier": "remez"
     },
     {
@@ -361,12 +361,12 @@
         "audit_id": "aud-cit-chanukah-5675-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8795,
+          "composite_score": 0.8811,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7875,
-            "relevance": 0.9544,
+            "relevance": 0.9537,
             "topic_alignment": 0.8542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -429,12 +429,12 @@
         "audit_id": "aud-cit-iv-chanukah-5675-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8363,
+          "composite_score": 0.8367,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7571,
-            "relevance": 0.773,
+            "relevance": 0.7698,
             "topic_alignment": 0.8305,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -488,13 +488,13 @@
         "audit_id": "aud-cit-chanukah-5675-01-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.795,
+          "composite_score": 0.8443,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6296,
+            "lexical_fidelity": 0.7243,
             "relevance": 0.9,
-            "topic_alignment": 0.7311,
+            "topic_alignment": 0.805,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -502,7 +502,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -550,13 +550,13 @@
         "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4533,
+          "composite_score": 0.4587,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.13,
             "relevance": 0.1781,
-            "topic_alignment": 0.1703,
+            "topic_alignment": 0.1699,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

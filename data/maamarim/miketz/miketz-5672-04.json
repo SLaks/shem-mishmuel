@@ -378,6 +378,16 @@
             "text": "."
           },
           {
+            "raw_pos": 624,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 641,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 641,
             "replace_len": 1,
             "text": "."
@@ -586,7 +596,7 @@
         "audit_id": "aud-cit-iv-miketz-5672-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -639,7 +649,7 @@
         "audit_id": "aud-cit-miketz-5672-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -666,8 +676,8 @@
           111
         ]
       ],
-      "angle_id": "ang-e2bdebeb",
-      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
+      "angle_id": "ang-c6443724",
+      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -698,7 +708,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -757,7 +767,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-04-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -815,12 +825,12 @@
         "audit_id": "aud-cit-miketz-5672-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7278,
+          "composite_score": 0.7302,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5733,
-            "relevance": 0.5613,
+            "relevance": 0.5623,
             "topic_alignment": 0.6872,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -873,12 +883,12 @@
         "audit_id": "aud-cit-mem-miketz-5672-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8691,
+          "composite_score": 0.8704,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8772,
+            "relevance": 0.8773,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -945,7 +955,7 @@
         "audit_id": "aud-cit-mem-miketz-5672-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -972,8 +982,8 @@
           309
         ]
       ],
-      "angle_id": "ang-04dc14c1",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
       "apparatus_tier": "remez"
     },
     {
@@ -985,7 +995,7 @@
         "exact_text": "יוסף משלו נתנו לו"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה צ׳:ג׳",
       "sefaria_ref": "Bereshit Rabbah 90:3",
@@ -998,30 +1008,27 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5672-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4526,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.2167,
-            "relevance": 0.1367,
-            "topic_alignment": 0.1084,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1036,7 +1043,7 @@
       ],
       "angle_id": "ang-28555c80",
       "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-04-10",
@@ -1066,7 +1073,7 @@
         "audit_id": "aud-cit-miketz-5672-04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

@@ -217,14 +217,19 @@
             "text": ":"
           },
           {
-            "raw_pos": 38,
+            "raw_pos": 9,
             "replace_len": 0,
             "text": "”"
           },
           {
+            "raw_pos": 38,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
             "raw_pos": 58,
             "replace_len": 0,
-            "text": "“"
+            "text": "‘"
           },
           {
             "raw_pos": 70,
@@ -234,10 +239,15 @@
           {
             "raw_pos": 71,
             "replace_len": 0,
-            "text": "”"
+            "text": "’"
           },
           {
             "raw_pos": 83,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 133,
             "replace_len": 0,
             "text": "“"
           },
@@ -245,6 +255,16 @@
             "raw_pos": 133,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 259,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 274,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 274,
@@ -1034,13 +1054,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5344,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7297,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2833,
-            "relevance": 0.3247,
-            "topic_alignment": 0.5248,
+            "lexical_fidelity": 0.8381,
+            "relevance": 0.8711,
+            "topic_alignment": 0.9056,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1048,10 +1068,9 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -1130,7 +1149,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8645,
+          "composite_score": 0.8662,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1191,7 +1210,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1222,6 +1241,8 @@
           "source_provider": "sefaria"
         }
       ],
+      "angle_id": "ang-a73fcb0e",
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
       "apparatus_tier": "makor"
     },
     {
@@ -1252,7 +1273,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5675-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1317,7 +1338,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6579,
+          "composite_score": 0.6605,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -1376,12 +1397,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7419,
+          "composite_score": 0.7441,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.6374,
+            "relevance": 0.6368,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1404,6 +1425,8 @@
           186
         ]
       ],
+      "angle_id": "ang-3051ef10",
+      "angle_label_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת",
       "apparatus_tier": "makor"
     },
     {
@@ -1432,7 +1455,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s11-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1485,7 +1508,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8421,
+          "composite_score": 0.8441,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1554,7 +1577,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1606,7 +1629,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s12-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1662,7 +1685,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s13-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9072,
+          "composite_score": 0.9086,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1719,7 +1742,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7158,
+          "composite_score": 0.7197,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1777,7 +1800,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1833,12 +1856,12 @@
         "audit_id": "aud-cit-vag-vayeshev-5675-01-14-067",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7559,
+          "composite_score": 0.7588,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5837,
-            "relevance": 0.8061,
+            "relevance": 0.8066,
             "topic_alignment": 0.6953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1899,7 +1922,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s14-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1967,12 +1990,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s14-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6599,
+          "composite_score": 0.6636,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.7195,
+            "relevance": 0.7207,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2025,7 +2048,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2081,23 +2104,21 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s15-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4082,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.5573,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",

@@ -269,23 +269,21 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7337,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.882,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7923,
-            "relevance": 0.9253,
-            "topic_alignment": 0.9662,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.7788,
+            "relevance": 0.9249,
+            "topic_alignment": 0.988,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -345,7 +343,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -381,7 +379,7 @@
           25
         ]
       ],
-      "angle_id": "ang-4c58c303",
+      "angle_id": "ang-6fe9f028",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
@@ -413,7 +411,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7774,
+          "composite_score": 0.7762,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -451,8 +449,8 @@
           30
         ]
       ],
-      "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
+      "angle_id": "ang-6ead202b",
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
     },
     {
@@ -546,7 +544,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {

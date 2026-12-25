@@ -765,7 +765,7 @@
         "audit_id": "aud-cit-miketz-5681-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -824,7 +824,7 @@
         "audit_id": "aud-cit-miketz-5681-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9378,
+          "composite_score": 0.9374,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -914,12 +914,12 @@
         "audit_id": "aud-cit-vag-miketz-5681-02-01-040",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7123,
+          "composite_score": 0.7166,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4908,
-            "relevance": 0.8333,
+            "relevance": 0.8382,
             "topic_alignment": 0.6228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1021,12 +1021,12 @@
         "audit_id": "aud-cit-miketz-5681-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9158,
+          "composite_score": 0.9162,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9266,
-            "relevance": 0.9329,
+            "relevance": 0.933,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1045,7 +1045,7 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5681-02-s01-284",
-          "sefaria_ref": "Bereshit Rabbah 79:5-6",
+          "sefaria_ref": "Bereshit Rabbah 79:6",
           "display_he": "בראשית רבה ע״ט:ו׳",
           "source_text_available": true,
           "source_provider": "sefaria"
@@ -1067,9 +1067,9 @@
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה ע״ט:ו׳",
-      "sefaria_ref": "Bereshit Rabbah 79:5-6",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5-6",
-      "canonical_excerpt_he": "...אַחָא תֵּשַׁע שָׁנִים הָיָה מְכַבֵּד אָבִינוּ יַעֲקֹב אֶת עֵשָׂו בְּאוֹתוֹ הַדּוֹרוֹן, בְּרַם הָכָא שָׁלֵם בְּמָמוֹנוֹ. רַבִּי יוֹחָנָן אָמַר שָׁלֵם בְּתַלְמוּדוֹ, אֲבָל יוֹסֵף שָׁכַח, שֶׁנֶּאֱמַר (בראשית מא, נא): כִּי נַשַּׁנִי אֱלֹהִים אֶת כָּל עֲמָלִי, וּלְהַלָּן הוּא אוֹמֵר (משלי טז, כו): נֶפֶשׁ עָמֵל עָמְלָה לּוֹ. ...סְפִיחֵי שְׁבִיעִית, אָמַר לוֹ וְלֹא סְפִיחֵי שְׁבִיעִית הֵן, אָמַר לוֹ וְלֹא אַתָּה הוּא שֶׁהִתַּרְתָּ, לֹא כָךְ תְּנֵינַן רַבִּי שִׁמְעוֹן אוֹמֵר כָּל הַסְּפִיחִין מֻתָּרִין חוּץ מִסְּפִיחֵי כְּרוּב שֶׁאֵין כַּיּוֹצֵא בָּהֶם בְּיַרְקוֹת שָׂדֶה, אָמַר לוֹ וַהֲלוֹא חֲבֵרַי חוֹלְקִים עָלַי, פָּרַצְתָּ גְּדֵרָן שֶׁל חֲכָמִים וּפֹרֵץ גָּדֵר יִשְּׁכֶנּוּ נָחָשׁ, וְכֵן הֲוַת לֵיהּ. דָּבָר אַחֵר, וַיִּחַן אֶת פְּנֵי הָעִיר, נִכְנַס בְּעֶרֶב שַׁבָּת עִם דִּמְדּוּמֵי חַמָּה מִבְּעוֹד יוֹם, וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם. הֲדָא אָמְרָת שֶׁשָּׁמַר יַעֲקֹב אֶת הַשַּׁבָּת קֹדֶם...",
+      "sefaria_ref": "Bereshit Rabbah 79:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_79.6",
+      "canonical_excerpt_he": "...סְפִיחֵי שְׁבִיעִית, אָמַר לוֹ וְלֹא סְפִיחֵי שְׁבִיעִית הֵן, אָמַר לוֹ וְלֹא אַתָּה הוּא שֶׁהִתַּרְתָּ, לֹא כָךְ תְּנֵינַן רַבִּי שִׁמְעוֹן אוֹמֵר כָּל הַסְּפִיחִין מֻתָּרִין חוּץ מִסְּפִיחֵי כְּרוּב שֶׁאֵין כַּיּוֹצֵא בָּהֶם בְּיַרְקוֹת שָׂדֶה, אָמַר לוֹ וַהֲלוֹא חֲבֵרַי חוֹלְקִים עָלַי, פָּרַצְתָּ גְּדֵרָן שֶׁל חֲכָמִים וּפֹרֵץ גָּדֵר יִשְּׁכֶנּוּ נָחָשׁ, וְכֵן הֲוַת לֵיהּ. דָּבָר אַחֵר, וַיִּחַן אֶת פְּנֵי הָעִיר, נִכְנַס בְּעֶרֶב שַׁבָּת עִם דִּמְדּוּמֵי חַמָּה מִבְּעוֹד יוֹם, וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם. הֲדָא אָמְרָת שֶׁשָּׁמַר יַעֲקֹב אֶת הַשַּׁבָּת קֹדֶם...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1084,12 +1084,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-284",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7675,
+          "composite_score": 0.767,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6144,
-            "relevance": 0.7063,
+            "relevance": 0.6819,
             "topic_alignment": 0.7192,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1114,6 +1114,12 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.6",
+      "quote_spans": [
+        [
+          397,
+          578
+        ]
+      ],
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -1122,17 +1128,11 @@
           "exact_text": "ששמר יעקב אבינו את השבת",
           "quote_spans": [
             [
-              863,
-              896
+              539,
+              572
             ]
           ]
         }
-      ],
-      "quote_spans": [
-        [
-          721,
-          902
-        ]
       ]
     },
     {
@@ -1164,7 +1164,7 @@
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-286",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7989,
+          "composite_score": 0.8017,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1236,12 +1236,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7468,
+          "composite_score": 0.7483,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6261,
+            "relevance": 0.6259,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1289,7 +1289,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1349,12 +1349,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8288,
+          "composite_score": 0.8303,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7854,
+            "relevance": 0.7853,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1407,7 +1407,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7067,
+          "composite_score": 0.7086,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1569,7 +1569,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1627,13 +1627,13 @@
         "audit_id": "aud-cit-cue-miketz-5681-02-s05-289",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5861,
+          "composite_score": 0.5937,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 1.0,
-            "topic_alignment": 0.1599,
+            "topic_alignment": 0.1597,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

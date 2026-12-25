@@ -180,12 +180,12 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.81,
-            "kushya": 0.1117,
-            "mashal": 0.0188,
+            "opening": 0.8109,
+            "kushya": 0.1111,
+            "mashal": 0.0186,
             "yesod": 0.0238,
-            "tirutz": 0.0261,
-            "avodah": 0.0096
+            "tirutz": 0.026,
+            "avodah": 0.0095
           }
         }
       ]
@@ -308,16 +308,6 @@
             "text": "."
           },
           {
-            "raw_pos": 422,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 440,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 540,
             "replace_len": 1,
             "text": "."
@@ -373,9 +363,9 @@
           },
           "role_marginals": {
             "opening": 0.0064,
-            "kushya": 0.9823,
-            "mashal": 0.0023,
-            "yesod": 0.0069,
+            "kushya": 0.9857,
+            "mashal": 0.0024,
+            "yesod": 0.0035,
             "tirutz": 0.0015,
             "avodah": 0.0005
           },
@@ -585,12 +575,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.066,
-            "kushya": 0.3794,
+            "opening": 0.0659,
+            "kushya": 0.3795,
             "mashal": 0.1063,
-            "yesod": 0.3622,
-            "tirutz": 0.0777,
-            "avodah": 0.0084
+            "yesod": 0.3626,
+            "tirutz": 0.0774,
+            "avodah": 0.0083
           }
         },
         {
@@ -1658,12 +1648,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8632,
+          "composite_score": 0.9062,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7446,
-            "relevance": 0.8911,
+            "lexical_fidelity": 0.8244,
+            "relevance": 0.9547,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1729,7 +1719,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5683-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1765,7 +1755,7 @@
           53
         ]
       ],
-      "angle_id": "ang-d4f2db11",
+      "angle_id": "ang-461725ee",
       "angle_label_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו",
       "apparatus_tier": "makor"
     },
@@ -1779,7 +1769,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "בראשית רבה פ״ד:ג׳",
       "sefaria_ref": "Bereshit Rabbah 84:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
@@ -1801,12 +1791,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9079,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9308,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8548,
-            "relevance": 0.9205,
+            "lexical_fidelity": 0.9024,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1842,22 +1832,9 @@
           "stance_note_he": "מרחיב את משל המדרש בהסבר מדוע הנלקה ואינו עומד בנסיון נשאר בחרפה ובלא שכר"
         }
       ],
-      "angle_id": "ang-7f1e39d2",
+      "angle_id": "ang-37ab9767",
       "angle_label_he": "הקושיות על דימוי יעקב לנפח קטרוג השלווה ושורש מחלוקת יוסף",
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 422,
-          "char_end": 440,
-          "exact_text": "שמבקשים לישב בשלוה",
-          "quote_spans": [
-            [
-              361,
-              395
-            ]
-          ]
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5683-01-s03-02",
@@ -1887,7 +1864,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5683-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1942,7 +1919,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1970,9 +1947,66 @@
           141
         ]
       ],
-      "angle_id": "ang-e2f0f0ba",
+      "angle_id": "ang-fa3eeeae",
       "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5683-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 422,
+        "char_end": 440,
+        "exact_text": "שמבקשים לישב בשלוה"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 37:2:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "canonical_excerpt_he": "...שֶׁל יַעֲקֹב לֹא עָבַד אֵצֶל לָבָן אֶלָּא בְרָחֵל, וְשֶׁהָיָה זִיו אִיקוֹנִין שֶׁל יוֹסֵף דּוֹמֶה לוֹ, וְכָל מַה שֶּׁאֵרַע לְיַעֲקֹב אֵרַע לְיוֹסֵף: זֶה נִשְׂטַם וְזֶה נִשְׂטַם, זֶה אָחִיו מְבַקֵּשׁ לְהָרְגוֹ וְזֶה אֶחָיו מְבַקְּשִׁים לְהָרְגוֹ, וְכֵן הַרְבֵּה בִּבְ\"רַ. וְעוֹד נִדְרָשׁ בּוֹ וישב, בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה, קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף – צַדִּיקִים מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה, אָמַר הַקָּבָּ\"ה לֹא דַיָּן לַצַּדִּיקִים מַה שֶּׁמְּתֻקָּן לָהֶם לָעוֹלָם הַבָּא, אֶלָּא שֶׁמְּבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5683-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "quote_spans": [
+        [
+          509,
+          545
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s03-04",
@@ -1982,60 +2016,126 @@
         "char_end": 526,
         "exact_text": "שיהי' לבם לב פנוי לעבודת ה' וכמ\"ש הרמב\"ם בהלכות תשובה"
       },
-      "category": "zohar_kabbalah",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על שמות ל׳:כ״ג:א׳",
-      "sefaria_ref": "External:רמב\"ן על שמות ל׳:כ״ג:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:א׳",
+      "sefaria_ref": "Mishneh Torah, Repentance 9:1",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.1",
+      "canonical_excerpt_he": "...וְחֶשְׁבּוֹן וְדַעַת וְחָכְמָה בִּשְׁאוֹל\". וְאִם עֲזַבְתֶּם אֶת ה' וּשְׁגִיתֶם בְּמַאֲכָל וּבְמִשְׁתֶּה וּזְנוּת וְדוֹמֶה לָהֶם מֵבִיא עֲלֵיכֶם כָּל הַקְּלָלוֹת הָאֵלּוּ וּמֵסִיר כָּל הַבְּרָכוֹת עַד שֶׁיִּכְלוּ יְמֵיכֶם בְּבֶהָלָה וָפַחַד וְלֹא יִהְיֶה לָכֶם לֵב פָּנוּי וְלֹא גּוּף שָׁלֵם לַעֲשׂוֹת הַמִּצְוֹת כְּדֵי שֶׁתֹּאבְדוּ מֵחַיֵּי הָעוֹלָם הַבָּא וְנִמְצָא שֶׁאִבַּדְתֶּם שְׁנֵי עוֹלָמוֹת. שֶׁבִּזְמַן שֶׁאָדָם טָרוּד בָּעוֹלָם הַזֶּה בְּחלִי וּבְמִלְחָמָה וּרְעָבוֹן אֵינוֹ מִתְעַסֵּק לֹא בַּחָכְמָה וְלֹא בַּמִצְוֹת שֶׁבָּהֶן זוֹכִין לְחַיֵּי...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "סיכום וקיצור דברי הרמבם מהזיכרון תוך שמירת עיקר הרעיון"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5683-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6309,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.4736,
+            "relevance": 0.7245,
+            "topic_alignment": 0.3177,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_provider": "unavailable",
+      "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_30.23.1",
-      "apparatus_tier": "makor",
-      "quoted_in_witnesses": [
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.1",
+      "quote_spans": [
+        [
+          264,
+          275
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5683-01-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 121,
+        "exact_text": "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר רבה י׳:א׳",
+      "sefaria_ref": "Bamidbar Rabbah 10:1",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
+      "canonical_excerpt_he": "...רֹאשׁ וגו' (ויקרא כ, כו): לִהְיוֹת לִי, הֲרֵי אַתֶּם שֶׁלִּי, הֱוֵי: זֶה דוֹדִי. (שיר השירים ה, טז): וְזֶה רֵעִי, רַבִּי יוּדָן בְּשֵׁם רַבִּי חָמָא בֶּן רַבִּי חֲנִינָא וְרַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי אַבָּהוּ אָמַר שֶׁהוּא מַרְבֶּה לִי רֵעִים, כֵּיצַד, כְּתִיב: וָאַבְדִּל אֶתְכֶם מִן הָעַמִּים, כָּזֶה שֶׁהוּא בּוֹרֵר אֶת הַיָּפֶה מִן הָרַע, בּוֹרֵר וְחוֹזֵר וּבוֹרֵר, שֶׁכָּל מִי שֶׁבּוֹרֵר אֶת הָרַע מִן הַיָּפֶה שׁוּב אֵינוֹ חוֹזֵר וּבוֹרֵר, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא מְצַפֶּה לְאֻמּוֹת הָעוֹלָם שֶׁמָּא יַעֲשׂוּ תְּשׁוּבָה וִיקַרְבָן לְתַחַת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "סיכום והרחבה פרשנית של דברי המדרש מהזיכרון תוך דילוג באמצע"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5683-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7466,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5145,
+            "relevance": 0.9,
+            "topic_alignment": 0.7284,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
+      "chain_children": [
         {
-          "sefaria_ref": "Ramban on Exodus 30:23:1",
-          "display_he": "רמב\"ן על שמות ל׳:כ״ג:א׳",
-          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
-          "source_text_available": true
+          "citation_id": "cit-vayeshev-5683-01-s04-02",
+          "sefaria_ref": "Leviticus 20:26",
+          "display_he": "ויקרא כ׳:כ״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ],
-      "source_text_available": false,
-      "unresolved_source_id": "unres-aa941e6e9d"
+      "quote_spans": [
+        [
+          270,
+          326
+        ],
+        [
+          359,
+          376
+        ]
+      ],
+      "angle_id": "ang-4b2e31cf",
+      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s04-02",
@@ -2063,7 +2163,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7653,
+          "composite_score": 0.7687,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2113,81 +2213,7 @@
           95
         ]
       ],
-      "angle_id": "ang-6470a19d",
-      "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5683-01-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 0,
-        "char_end": 121,
-        "exact_text": "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "במדבר רבה י׳:א׳",
-      "sefaria_ref": "Bamidbar Rabbah 10:1",
-      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
-      "canonical_excerpt_he": "...רֹאשׁ וגו' (ויקרא כ, כו): לִהְיוֹת לִי, הֲרֵי אַתֶּם שֶׁלִּי, הֱוֵי: זֶה דוֹדִי. (שיר השירים ה, טז): וְזֶה רֵעִי, רַבִּי יוּדָן בְּשֵׁם רַבִּי חָמָא בֶּן רַבִּי חֲנִינָא וְרַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי אַבָּהוּ אָמַר שֶׁהוּא מַרְבֶּה לִי רֵעִים, כֵּיצַד, כְּתִיב: וָאַבְדִּל אֶתְכֶם מִן הָעַמִּים, כָּזֶה שֶׁהוּא בּוֹרֵר אֶת הַיָּפֶה מִן הָרַע, בּוֹרֵר וְחוֹזֵר וּבוֹרֵר, שֶׁכָּל מִי שֶׁבּוֹרֵר אֶת הָרַע מִן הַיָּפֶה שׁוּב אֵינוֹ חוֹזֵר וּבוֹרֵר, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא מְצַפֶּה לְאֻמּוֹת הָעוֹלָם שֶׁמָּא יַעֲשׂוּ תְּשׁוּבָה וִיקַרְבָן לְתַחַת...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "סיכום והרחבה פרשנית של דברי המדרש מהזיכרון תוך דילוג באמצע"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5683-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4705,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.2218,
-            "relevance": 0.3189,
-            "topic_alignment": 0.105,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5683-01-s04-02",
-          "sefaria_ref": "Leviticus 20:26",
-          "display_he": "ויקרא כ׳:כ״ו",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          270,
-          326
-        ],
-        [
-          359,
-          376
-        ]
-      ],
-      "angle_id": "ang-4b2e31cf",
+      "angle_id": "ang-b8854e6f",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor"
     },
@@ -2218,12 +2244,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7056,
+          "composite_score": 0.7081,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6738,
-            "relevance": 0.8921,
+            "relevance": 0.8916,
             "topic_alignment": 0.7656,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2279,7 +2305,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5683-01-s04-329",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8829,
+          "composite_score": 0.8842,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2335,12 +2361,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.768,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7191,
+            "relevance": 0.7188,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2392,13 +2418,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6097,
+          "composite_score": 0.6106,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4015,
-            "relevance": 0.5905,
-            "topic_alignment": 0.3303,
+            "relevance": 0.5896,
+            "topic_alignment": 0.3202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2420,9 +2446,7 @@
           220
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-5d7d185d",
-      "angle_label_he": "העמדת זכות שמירת הברית של יוסף כדוחה כל רע"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5683-01-s05-156",
@@ -2453,13 +2477,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5683-01-s05-156",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5624,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7603,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.6623,
-            "topic_alignment": 0.1815,
+            "lexical_fidelity": 0.5529,
+            "relevance": 0.9,
+            "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2467,7 +2491,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
@@ -2504,7 +2528,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2588,7 +2612,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5683-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2646,7 +2670,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9324,
+          "composite_score": 0.9334,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2674,8 +2698,8 @@
           149
         ]
       ],
-      "angle_id": "ang-a184dbb9",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "angle_id": "ang-47cee94e",
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
       "apparatus_tier": "makor"
     },
     {
@@ -2705,7 +2729,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7449,
+          "composite_score": 0.7463,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2759,7 +2783,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2818,12 +2842,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6608,
+          "composite_score": 0.6626,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6244,
-            "relevance": 0.7784,
+            "relevance": 0.7785,
             "topic_alignment": 0.727,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2907,7 +2931,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4025,
+          "composite_score": 0.4064,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2968,7 +2992,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3027,7 +3051,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8739,
+          "composite_score": 0.8759,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3088,13 +3112,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4632,
+          "composite_score": 0.4696,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1703,
-            "relevance": 0.3166,
-            "topic_alignment": 0.1003,
+            "relevance": 0.3168,
+            "topic_alignment": 0.1005,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3147,12 +3171,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8818,
+          "composite_score": 0.8833,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7965,
-            "relevance": 0.9331,
+            "relevance": 0.9332,
             "topic_alignment": 0.8613,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3204,13 +3228,13 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s06-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5933,
+          "composite_score": 0.5982,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3156,
-            "relevance": 0.5455,
-            "topic_alignment": 0.3588,
+            "relevance": 0.5447,
+            "topic_alignment": 0.3583,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3263,13 +3287,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5683-01-s07-157",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6549,
+          "composite_score": 0.6929,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3789,
-            "relevance": 0.7631,
-            "topic_alignment": 0.5235,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.8361,
+            "topic_alignment": 0.5811,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3313,7 +3337,7 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9175,
+          "composite_score": 0.9184,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3341,8 +3365,8 @@
           149
         ]
       ],
-      "angle_id": "ang-a184dbb9",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "angle_id": "ang-47cee94e",
+      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
       "apparatus_tier": "makor"
     }
   ],

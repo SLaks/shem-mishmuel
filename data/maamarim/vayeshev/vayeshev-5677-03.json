@@ -742,7 +742,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -797,7 +797,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8655,
+          "composite_score": 0.8677,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -855,13 +855,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5529,
+          "composite_score": 0.5587,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.5837,
-            "topic_alignment": 0.2013,
+            "topic_alignment": 0.201,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -914,7 +914,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8062,
+          "composite_score": 0.809,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -964,7 +964,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1047,7 +1047,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1106,12 +1106,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7643,
+          "composite_score": 0.7661,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7051,
+            "relevance": 0.7014,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1147,10 +1147,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית מ״ו:א׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 46:1:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
-      "canonical_excerpt_he": "...מִדַּת הַדִּין מְתוּחָה כְּנֶגְדּוֹ. וְעָשָׂה זֶה בִּבְאֵר שֶׁבַע שֶׁהוּא בֵּית תְּפִלָּה לַאֲבוֹתָיו, וּמִשָּׁם נָטַל רְשׁוּת בְּלֶכְתּוֹ לְחָרָן. וְאָמַר הַכָּתוּב \"זְבָחִים\", לְהוֹדִיעַ שֶׁלֹּא הָיוּ עוֹלוֹת כַּאֲבוֹתָיו, כִּי אַבְרָהָם עוֹלוֹת הִקְרִיב, וְרַבּוֹתֵינוּ אָמְרוּ (זבחים קטז), לֹא הִקְרִיבוּ בְּנֵי נֹחַ שְׁלָמִים, עוֹלוֹת הִקְרִיבוּ, וּבְנֹחַ כָּתוּב מְפֹרָשׁ (בראשית ח':כ') \"וַיַּעַל עוֹלוֹת בַּמִּזְבֵּחַ\", אֲבָל יַעֲקֹב מִפְּנֵי פַּחַד ה' הִקְרִיב שְׁלָמִים, לְהַשְׁלִים אֵלָיו כָּל הַמִּדּוֹת, כְּמוֹ שֶׁדָּרְשׁוּ (תורת כהנים ויקרא טז א)...",
+      "display_ref_he": "רמב\"ן על ויקרא ב׳:י״ג:א׳",
+      "sefaria_ref": "Ramban on Leviticus 2:13:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1",
+      "canonical_excerpt_he": "וְלֹא תַשְׁבִּית מֶלַח בְּרִית אֱלֹהֶיךָ שֶׁהַבְּרִית כְּרוּתָה לַמֶּלַח מִשֵּׁשֶׁת יְמֵי בְּרֵאשִׁית שֶׁהֻבְטְחוּ הַמַּיִם הַתַּחְתּוֹנִים לִקְרַב בַּמִּזְבֵּחַ בַּמֶּלַח וְנִסּוּךְ הַמַּיִם בֶּחָג, לְשׁוֹן רַשִׁ\"י (רש\"י על ויקרא ב':י\"ג). וּמִדְרַשׁ חֲכָמִים הוּא. וְר\"א אָמַר (אבן עזרא על ויקרא ב':י\"ג) עַל דֶּרֶךְ הַפְּשָׁט הִכְנַסְתִּיךָ בִּבְרִית וְהִשְׁבַּעְתִּיךָ שֶׁלֹּא תַּקְרִיב תָּפֵל וְלֹא יֵאָכֵל, כִּי הוּא דֶּרֶךְ בִּזָּיוֹן. וּבַעֲבוּר שֶׁהוּא בְּרִית בַּקָּרְבָּנוֹת יַעֲשֶׂה הַכָּתוּב זֹאת הַבְּרִית אָב לְכָל הַבְּרִיתוֹת, וְיֹאמַר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1163,28 +1163,30 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7599,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6553,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5529,
-            "relevance": 0.895,
-            "topic_alignment": 0.7279,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.5186,
+            "relevance": 0.603,
+            "topic_alignment": 0.6445,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1.1",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_2.13.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1214,7 +1216,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1286,7 +1288,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8436,
+          "composite_score": 0.8456,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1343,12 +1345,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8089,
+          "composite_score": 0.8092,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6713,
+            "relevance": 0.6708,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1402,12 +1404,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7309,
+          "composite_score": 0.7345,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8092,
+            "relevance": 0.8103,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1461,13 +1463,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4003,
+          "composite_score": 0.4048,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.1607,
+            "topic_alignment": 0.1605,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1520,7 +1522,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1572,7 +1574,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1681,12 +1683,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7007,
+          "composite_score": 0.7012,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.8835,
+            "relevance": 0.8831,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -1742,13 +1744,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s21-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3817,
+          "composite_score": 0.3871,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.0,
             "relevance": 0.0,
-            "topic_alignment": 0.1486,
+            "topic_alignment": 0.1483,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1800,7 +1802,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1851,7 +1853,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8062,
+          "composite_score": 0.809,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1901,7 +1903,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s22-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

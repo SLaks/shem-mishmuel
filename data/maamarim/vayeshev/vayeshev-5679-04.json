@@ -288,7 +288,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 511,
+            "raw_pos": 809,
             "replace_len": 0,
             "text": "“"
           },
@@ -458,68 +458,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-iv-vayeshev-5679-04-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 9,
-        "char_end": 35,
-        "exact_text": "וימצאהו איש והנה תועה בשדה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ט״ו",
-      "sefaria_ref": "Genesis 37:15",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.15",
-      "canonical_excerpt_he": "וַיִּמְצָאֵ֣הוּ אִ֔ישׁ וְהִנֵּ֥ה תֹעֶ֖ה בַּשָּׂדֶ֑ה וַיִּשְׁאָלֵ֧הוּ הָאִ֛ישׁ לֵאמֹ֖ר מַה־תְּבַקֵּֽשׁ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.93,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5679-01-s18-01",
-          "sefaria_ref": "Bereshit Rabbah 84:14",
-          "display_he": "בראשית רבה פ״ד:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-7583a46f",
-      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5679-01-s18-01",
       "seg_index": 1,
       "source_anchor": {
@@ -546,7 +484,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9367,
+          "composite_score": 0.9375,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -596,8 +534,70 @@
           "stance_note_he": "מוסיף מקור וזיהוי למלאך שנזדמן ליוסף מדרשת והאיש גבריאל"
         }
       ],
-      "angle_id": "ang-5a1354fe",
+      "angle_id": "ang-bf7051aa",
       "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayeshev-5679-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 9,
+        "char_end": 35,
+        "exact_text": "וימצאהו איש והנה תועה בשדה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ט״ו",
+      "sefaria_ref": "Genesis 37:15",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.15",
+      "canonical_excerpt_he": "וַיִּמְצָאֵ֣הוּ אִ֔ישׁ וְהִנֵּ֥ה תֹעֶ֖ה בַּשָּׂדֶ֑ה וַיִּשְׁאָלֵ֧הוּ הָאִ֛ישׁ לֵאמֹ֖ר מַה־תְּבַקֵּֽשׁ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5679-01-s18-01",
+          "sefaria_ref": "Bereshit Rabbah 84:14",
+          "display_he": "בראשית רבה פ״ד:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-0281f057",
+      "angle_label_he": "חידוש שלשון ולא עמד שוללת גם נוכחות מלאכים הנקראים עומדים",
       "apparatus_tier": "makor"
     },
     {
@@ -628,7 +628,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5679-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9316,
+          "composite_score": 0.9327,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -680,7 +680,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -737,12 +737,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.874,
+          "composite_score": 0.8752,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.795,
-            "relevance": 0.8644,
+            "relevance": 0.8647,
             "topic_alignment": 0.8601,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -765,68 +765,8 @@
           520
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayeshev-5679-04-s01-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 496,
-        "char_end": 511,
-        "exact_text": "ויהי ה' את יוסף"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ט:ב׳",
-      "sefaria_ref": "Genesis 39:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_39.2",
-      "canonical_excerpt_he": "וַיְהִ֤י יְהֹוָה֙ אֶת־יוֹסֵ֔ף וַיְהִ֖י אִ֣ישׁ מַצְלִ֑יחַ וַיְהִ֕י בְּבֵ֖ית אֲדֹנָ֥יו הַמִּצְרִֽי׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.93,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5679-01-s18-05",
-          "sefaria_ref": "Bereshit Rabbah 86:4",
-          "display_he": "בראשית רבה פ״ו:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-30931fa9",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "angle_id": "ang-de8a42fd",
+      "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
       "apparatus_tier": "makor"
     },
     {
@@ -838,41 +778,41 @@
         "exact_text": "ויהי ה' את יוסף הא עם שאר שבטים לא, א\"ר יודן לבהמי שהי' לפניו שתים עשרה בהמות טעונות יין נכנס אחת מהם לחנותו של גוי הניח את י\"א והלך לו אחרי' אמרו לו מה אתה מניח את י\"א והולך לך אחר האחת אמר להם אלו ברה\"ר הם ואינו חושש להם שמא יעשה יי\"נ כך אלו גדולים וברשות אביהם אבל זה שהוא קטן וברשות עצמו לפיכך ויהי ה' את יוסף"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה פ״ו:ד׳",
       "sefaria_ref": "Bereshit Rabbah 86:4",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_86.4",
-      "canonical_excerpt_he": "...שֶׁהוּא קָטָן וּבִרְשׁוּת עַצְמוֹ, לְפִיכָךְ וַיְהִי ה' אֶת יוֹסֵף. (בראשית לט, ב): וַיְהִי אִישׁ מַצְלִיחַ, רַבִּי בֶּרֶכְיָה אָמַר גֶּבֶר קָפוֹז, כְּמָה דְתֵימָא (שמואל ב יט, יח): וְצָלְחוּ הַיַּרְדֵּן לִפְנֵי הַמֶּלֶךְ, מָשָׁל לְדֻבָּה שֶׁהָיְתָה עוֹמֶדֶת בַּשּׁוּק מְקֻשֶּׁטֶת בַּאֲבָנִים טוֹבוֹת וּמַרְגָּלִיּוֹת, אָמְרוּ כָּל דְּקָפֵז לָהּ נְסֵיב בֵּיהּ מַה דַּעֲלָהּ. הָיָה שָׁם פִּקֵּחַ אֶחָד אָמַר לָהֶם אַתּוּן מִסְתַּכְּלִין אַתּוּן בַּמֶּה דַּעֲלָהּ וַאֲנָא מִסְתַּכֵּל בְּנִיבֶיהָ, אָמַר רַבִּי בֶּרֶכְיָה כָּל אוֹתָהּ דֻּבָּה קָפוֹז קָפֵז וְאַתְּ רַב מִדֵּין, אֶתְמְהָא.",
+      "canonical_excerpt_he": "וַיְהִי ה' אֶת יוֹסֵף (בראשית לט, ב), הָא עִם שְׁאָר שְׁבָטִים לָאו, אָמַר רַבִּי יוּדָן לְבֶהָמִי שֶׁהָיָה לְפָנָיו שְׁתֵּים עֶשְׂרֵה בְּהֵמוֹת טְעוּנוֹת יַיִן, נִכְנְסָה אַחַת מֵהֶם לַחֲנוּתוֹ שֶׁל עוֹבֵד כּוֹכָבִים, הִנִּיחַ אַחַת עֶשְׂרֵה וְהָלַךְ לוֹ אַחֲרֶיהָ, אָמְרוּ לוֹ מַה אַתָּה מַנִּיחַ אַחַת עֶשְׂרֵה וְהוֹלֵךְ לְךָ אַחֲרֵי הָאֶחָת, אָמַר לָהֶם, אֵלּוּ בִּרְשׁוּת הָרַבִּים הֵם וְאֵינִי חוֹשֵׁשׁ לָהֶן שֶׁמָּא יֵעָשֶׂה יַיִן נָסֶךְ. כָּךְ אֵלּוּ גְּדוֹלִים וּבִרְשׁוּת אֲבִיהֶם, אֲבָל זֶה שֶׁהוּא קָטָן וּבִרְשׁוּת עַצְמוֹ, לְפִיכָךְ וַיְהִי ה'...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מדרשי מהזיכרון בראשי תיבות ועם שינויי לשון קלים"
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s18-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.489,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7147,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2221,
-            "relevance": 0.2711,
-            "topic_alignment": 0.3344,
+            "lexical_fidelity": 0.7855,
+            "relevance": 0.8975,
+            "topic_alignment": 0.8527,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
@@ -904,13 +844,69 @@
       ],
       "angle_id": "ang-b8374f0f",
       "angle_label_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          3,
-          69
-        ]
-      ]
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayeshev-5679-04-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 496,
+        "char_end": 511,
+        "exact_text": "ויהי ה' את יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:ב׳",
+      "sefaria_ref": "Genesis 39:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.2",
+      "canonical_excerpt_he": "וַיְהִ֤י יְהֹוָה֙ אֶת־יוֹסֵ֔ף וַיְהִ֖י אִ֣ישׁ מַצְלִ֑יחַ וַיְהִ֕י בְּבֵ֖ית אֲדֹנָ֥יו הַמִּצְרִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayeshev-5679-04-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5679-01-s18-05",
+          "sefaria_ref": "Bereshit Rabbah 86:4",
+          "display_he": "בראשית רבה פ״ו:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-0f5f4379",
+      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-06",
@@ -939,7 +935,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7289,
+          "composite_score": 0.7301,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1001,7 +997,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9192,
+          "composite_score": 0.9199,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1063,7 +1059,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s18-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6822,
+          "composite_score": 0.6852,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

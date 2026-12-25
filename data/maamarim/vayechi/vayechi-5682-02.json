@@ -656,7 +656,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7838,
+          "composite_score": 0.7822,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -770,12 +770,12 @@
         "audit_id": "aud-cit-vayechi-5682-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8903,
+          "composite_score": 0.8894,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8773,
-            "relevance": 0.8355,
+            "relevance": 0.8341,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -887,7 +887,7 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -944,12 +944,12 @@
         "audit_id": "aud-cit-vayechi-5682-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8429,
+          "composite_score": 0.844,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.7731,
+            "relevance": 0.7722,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1003,7 +1003,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1056,10 +1056,10 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:א׳–ב׳",
-      "sefaria_ref": "Rashi on Genesis 48:9:1-2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2",
-      "canonical_excerpt_he": "בזה. הֶרְאָה לוֹ שְׁטָר אֵרוּסִין וּשְׁטָר כְּתֻבָּה, וּבִקֵּשׁ יוֹסֵף רַחֲמִים עַל הַדָּבָר, וְנָחָה עָלָיו רוּחַ הַקֹּדֶשׁ: ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
+      "sefaria_ref": "Rashi on Genesis 48:9:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
+      "canonical_excerpt_he": "ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1073,7 +1073,7 @@
         "audit_id": "aud-cit-vayechi-5682-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7391,
+          "composite_score": 0.7408,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1092,10 +1092,16 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
+      "quote_spans": [
+        [
+          121,
+          207
+        ]
+      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.1-2",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
       "chain_children": [
         {
           "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -1105,13 +1111,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          247,
-          333
-        ]
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -1146,7 +1146,7 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1170,8 +1170,8 @@
       "cited_via": [
         {
           "citation_id": "cit-vayechi-5682-02-07",
-          "sefaria_ref": "Rashi on Genesis 48:9:1-2",
-          "display_he": "רש\"י על בראשית מ״ח:ט׳:א׳–ב׳",
+          "sefaria_ref": "Rashi on Genesis 48:9:2",
+          "display_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -1195,10 +1195,10 @@
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על דברים ל״ג:ה׳:א׳",
-      "sefaria_ref": "Ramban on Deuteronomy 33:5:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_33.5.1",
-      "canonical_excerpt_he": "...וג\"כ) אָמַר הַכָּתוּב תּוֹרָה צִוָּה לָנוּ מֹשֶׁה לִהְיוֹתָהּ מוֹרָשָׁה לִקְהִלַּת יַעֲקֹב, וְהוּא הָיָה מֶלֶךְ עָלֵינוּ וְעַל כָּל שְׁבָטֵינוּ יַחַד, וְרָאוּי לָנוּ לַעֲשׂוֹת דְּבָרָיו וּמִצְוֹתָיו כִּי מֶלֶךְ גָּדוֹל וְחָכָם הָיָה עָלֵינוּ, יְסַפֵּר הַכָּתוּב גַּם בִּכְבוֹד הַשָּׁלִיחַ שֶׁהָיָה גָּדוֹל וְרָאוּי לְהַאֲמִין בּוֹ. וְהַנָּכוֹן וְהָאֱמֶת מָה שֶׁפֵּרַשְׁנוּ. וְהִנֵּה הִזְכִּיר כִּי הַשֵּׁם שׁוֹכֵן בְּיִשְׂרָאֵל, וְהִנֵּה קִבְּלוּ תּוֹרָתוֹ וּמַלְכוּתוֹ כָּל שִׁבְטֵיהֶם יַחַד עֲלֵיהֶם וְעַל זַרְעָם לְדֹרֹתָם, אִם כֵּן הִנָּם רְאוּיִים לִבְרָכָה:",
+      "display_ref_he": "רש\"י על בראשית מ״ח:ח׳:ב׳",
+      "sefaria_ref": "Rashi on Genesis 48:8:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
+      "canonical_excerpt_he": "ויאמר מי אלה. מֵהֵיכָן יָצְאוּ אֵלּוּ, שֶׁאֵינָן רְאוּיִין לִבְרָכָה:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1206,19 +1206,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayechi-5682-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7611,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6656,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.6744,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6919,
+            "topic_alignment": 0.4205,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1226,20 +1226,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_33.5.1",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          546,
-          565
-        ]
-      ]
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.8.2",
+      "angle_id": "ang-5add7768",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s06-01",
@@ -1269,7 +1265,7 @@
         "audit_id": "aud-cit-mem-vayechi-5682-02-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1485,7 +1481,7 @@
       "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני שאני שחרחורת וכמו נתתיך לראות בך ופי' וירא ישראל את בני יוסף לכך פי' רש\"י למה בזה אותך לפי שבקש לברכן ונסתלקה ממנו שכינה שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה וקשה על זה למה לא נסתלקה שכינה ממנו כשבקש לברך את יהודה שהיו עתידין לצאת ממנו מנשה ואמון וכן הרבה מהשבטים שיצאו מהם רשעים ומה נשתנו מנשה ואפרים מכלן י\"ל משום דמנשה ואפרים לא היו בניו של יעקב ואין זכותו מגין עליהם כל כך והואיל והיו עתידין לצאת מהם רשעים נסתלקה ממנו שכינה כשבקש לברכן אבל שאר השבטים היו בניו ממש ואעפ\"י שרשעים עתידים לצאת מהן היה זכותו מגין עליהם ולא נסתלקה ממנו שכינה בשביל כך:",
+      "target_excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני שאני שחרחורת וכמו נתתיך לראות בך ופי' וירא ישראל את בני יוסף לכך פי' רש\"י למה בזה אותך לפי שבקש לברכן ונסתלקה ממנו שכינה שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה וקשה על זה למה לא נסתלקה שכינה ממנו כשבקש לברך את יהודה שהיו עתידין לצאת ממנו מנשה ואמון וכן הרבה מהשבטים שיצאו מהם רשעים ומה נשתנו מנשה ואפרים מכלן י\"ל משום דמנשה ואפרים לא היו בניו של יעקב ואין זכותו מגין עליהם כל כך והואיל והיו עתידין לצאת מהם רשעים נסתלקה ממנו שכינה כשבקש לברכן אבל שאר השבטים היו בניו ממש ואעפ\"י שרשעים עתידים לצאת מהן היה זכותו מגין עליהם ולא נסתלקה ממנו שכינה בשביל כך:...",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "הברטנורא מתרץ שיהודה היה בנו ממש של יעקב וזכותו הגנה עליו משא״כ אפרים ומנשה שהיו נכדיו, לעומת גישת השם משמואל שהמניעה נועדה לשמור את הכלל מאחיזת חיצונים.",
       "verification": {
@@ -1525,7 +1521,7 @@
       "sefaria_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_48.9.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...וקידושין לקחה לא היו ראויין לברכה מכח פסול אחר ושמא חשב יעקב שיוסף לקח אשה מבנות המצריים או משאר אומות ע\"כ גם בכאן נ\"ל שאינה קושיא חדא כיון שאמר הראה לו שטר אירוסין הרי השיב לו בפירש שאינה משאר אומות שהרי אין קידושין תופסין לו בהם וא\"כ על כרחך רמז לו שהיא מזרעו של יעקב שתפסו לו בה קידושין ומה שלא היה ראויין לברכה חשב שהוא מצד עבירה אחרת ולכך התפלל עליהם ואם היתה מצד פגם ייחוס לא היתה התפילה מועלת שאין השכינה שורה אלא על מיוחסים ועוד נ\"ל שבמה שהזכיר עליהם שם שמים ואמר בני אשר נתן לי אלקים השיב לו בגזירת אלקים ובדעתו נתנו לו אשה מיוחסת ולא בפגומה כלומר לא לקחתי אשה בשילוח רסן התאוה או העושר וכה\"ג אלא חקרתי בדת אלקים ונשאתיה וע\"ד שאמר הכתוב ומה' אשה לאיש ואין הש\"י גוזר בעבירה ואין כאן פגם ייחוס כלל ואחר כך אמר בזה כלומר ולא תאמר אף על פי שהיא מיוחסת מצד עצמה שמא הבנים...",
+      "target_excerpt_he": "......וקידושין לקחה לא היו ראויין לברכה מכח פסול אחר ושמא חשב יעקב שיוסף לקח אשה מבנות המצריים או משאר אומות ע\"כ גם בכאן נ\"ל שאינה קושיא חדא כיון שאמר הראה לו שטר אירוסין הרי השיב לו בפירש שאינה משאר אומות שהרי אין קידושין תופסין לו בהם וא\"כ על כרחך רמז לו שהיא מזרעו של יעקב שתפסו לו בה קידושין ומה שלא היה ראויין לברכה חשב שהוא מצד עבירה אחרת ולכך התפלל עליהם ואם היתה מצד פגם ייחוס לא היתה התפילה מועלת שאין השכינה שורה אלא על מיוחסים ועוד נ\"ל שבמה שהזכיר עליהם שם שמים ואמר בני אשר נתן לי אלקים השיב לו בגזירת אלקים ובדעתו נתנו לו אשה מיוחסת ולא בפגומה כלומר לא לקחתי אשה בשילוח רסן התאוה או העושר וכה\"ג אלא חקרתי בדת אלקים ונשאתיה וע\"ד שאמר הכתוב ומה' אשה לאיש ואין הש\"י גוזר בעבירה ואין כאן פגם ייחוס כלל ואחר כך אמר בזה כלומר ולא תאמר אף על פי שהיא מיוחסת מצד עצמה שמא...",
       "relationship_type": "complementary_angle",
       "footnote_he": "לבוש האורה מבאר שאין השכינה שורה אלא על מיוחסים ואילו היה פגם ייחוס לא הייתה התפילה מועילה כלל, ולכן הראה יוסף את השטרות כדי שתחול תפילתו.",
       "verification": {

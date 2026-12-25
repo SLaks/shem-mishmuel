@@ -230,12 +230,12 @@
             "checksum_3cons": "ויח"
           },
           "role_marginals": {
-            "opening": 0.5464,
-            "kushya": 0.2924,
-            "mashal": 0.03,
-            "yesod": 0.0763,
-            "tirutz": 0.0413,
-            "avodah": 0.0136
+            "opening": 0.4887,
+            "kushya": 0.3685,
+            "mashal": 0.0265,
+            "yesod": 0.0676,
+            "tirutz": 0.0367,
+            "avodah": 0.0119
           }
         },
         {
@@ -261,12 +261,12 @@
             "checksum_3cons": "בצע"
           },
           "role_marginals": {
-            "opening": 0.0058,
-            "kushya": 0.9718,
-            "mashal": 0.0051,
-            "yesod": 0.0128,
-            "tirutz": 0.0035,
-            "avodah": 0.001
+            "opening": 0.004,
+            "kushya": 0.979,
+            "mashal": 0.0038,
+            "yesod": 0.0098,
+            "tirutz": 0.0026,
+            "avodah": 0.0007
           },
           "hinge_span": {
             "word_range": [
@@ -493,12 +493,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0332,
-            "kushya": 0.1967,
-            "mashal": 0.0897,
-            "yesod": 0.6173,
-            "tirutz": 0.0567,
-            "avodah": 0.0064
+            "opening": 0.033,
+            "kushya": 0.1963,
+            "mashal": 0.0898,
+            "yesod": 0.6183,
+            "tirutz": 0.0565,
+            "avodah": 0.0062
           },
           "resolves_step_id": "p2-m2"
         },
@@ -526,10 +526,10 @@
           },
           "role_marginals": {
             "opening": 0.0131,
-            "kushya": 0.1357,
+            "kushya": 0.1356,
             "mashal": 0.0592,
-            "yesod": 0.4451,
-            "tirutz": 0.3332,
+            "yesod": 0.445,
+            "tirutz": 0.3334,
             "avodah": 0.0136
           },
           "hinge_span": {
@@ -1981,13 +1981,13 @@
         "audit_id": "aud-cit-vayechi-5672-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8684,
+          "composite_score": 0.8882,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8003,
-            "relevance": 0.8743,
-            "topic_alignment": 0.8642,
+            "lexical_fidelity": 0.841,
+            "relevance": 0.8741,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2007,11 +2007,11 @@
           "char_start": 183,
           "char_end": 203,
           "exact_text": "בתענוגי ותפנוקי עלמא",
-          "excerpt_he": "וְהָכָא אִקְרֵי וַיְחִי. דְּהָא כָּל יוֹמוֹי לָא אִקְרֵי וַיְחִי, בְּגִין דְּכָל יוֹמוֹי בְּצַעֲרָא הֲווּ, בְּצַעֲרָא אִשְׁתַּכְּחָן, עֲלֵיהּ כְּתִיב, (איוב ג׳:כ״ו) לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלא נָחְתִּי וַיָּבֹא רֹגֶז. בָּתַר דְּנָחַת לְמִצְרַיִם, אִקְרֵי וַיְחִי. חָמָא לִבְרֵיהּ מַלְכָּא, חָמָא לְכָל בְּנוֹי זַכָּאִין צַדִּיקִין, וְכֻלְּהוּ בְּתַעֲנוּגֵי וְתַפְנוּקֵי עַלְמָא, וְהוּא יָתִיב בֵּינִיהוֹן כַּחֲמַר טַב דְּיָתִיב עַל דּוּרְדַּיֵּיהּ, כְּדֵין אִקְרֵי וַיְחִי יַעֲקֹב. וְלָא פָּרִישׁ בֵּין וַיִּפְרוּ וַיִּרְבּוּ מְאֹד לְוַיְחִי יַעֲקֹב, וְהָכִי אִתְחֲזֵי.",
+          "excerpt_he": "...מַלְכָּא, חָמָא לְכָל בְּנוֹי זַכָּאִין צַדִּיקִין, וְכֻלְּהוּ בְּתַעֲנוּגֵי וְתַפְנוּקֵי עַלְמָא, וְהוּא יָתִיב בֵּינִיהוֹן כַּחֲמַר טַב דְּיָתִיב עַל דּוּרְדַּיֵּיהּ, כְּדֵין אִקְרֵי וַיְחִי יַעֲקֹב. וְלָא פָּרִישׁ בֵּין וַיִּפְרוּ וַיִּרְבּוּ מְאֹד לְוַיְחִי יַעֲקֹב, וְהָכִי אִתְחֲזֵי. ... וְהָכָא אִקְרֵי וַיְחִי. דְּהָא כָּל יוֹמוֹי לָא אִקְרֵי וַיְחִי, בְּגִין דְּכָל יוֹמוֹי בְּצַעֲרָא הֲווּ, בְּצַעֲרָא אִשְׁתַּכְּחָן, עֲלֵיהּ כְּתִיב, (איוב ג׳:כ״ו) לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלא נָחְתִּי וַיָּבֹא רֹגֶז. בָּתַר דְּנָחַת לְמִצְרַיִם, אִקְרֵי וַיְחִי....",
           "quote_spans": [
             [
-              354,
-              388
+              66,
+              100
             ]
           ]
         }
@@ -2026,13 +2026,13 @@
         "char_end": 278,
         "exact_text": "עוד יותר שחיים אלו הי' שלא בצער ושלא ביצה\"ר ומעין עוה\"ב"
       },
-      "category": "rishonim",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על דברים ז׳:ז׳:א׳",
-      "sefaria_ref": "Ramban on Deuteronomy 7:7:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_7.7.1",
-      "canonical_excerpt_he": "וְטַעַם חָשַׁק, שֶׁנִּקְשַׁר עִמָּכֶם בְּקֶשֶׁר אַמִּיץ שֶׁלֹּא יִפָּרֵד מִכֶּם לְעוֹלָם, מִלְּשׁוֹן וַחֲשׁוּקֵיהֶם כָּסֶף (שמות כז י), וַיִּבְחַר בָּכֶם מִכָּל הָעַמִּים שֶׁתִּהְיוּ אַתֶּם סְגֻלָּה וְנַחֲלָה לוֹ, כִּי הַבְּחִירָה בְּכָל מָקוֹם בְּרִירָה מִן הָאֲחֵרִים. וְאָמַר הַטַּעַם כִּי מֵאַהֲבַת ה' אֶתְכֶם בָּחַר בָּכֶם, שֶׁרָאָה אֶתְכֶם רְאוּיִים לְהִתְאַהֵב לְפָנָיו וְנִבְחָרִים לְאַהֲבָה יוֹתֵר מִכָּל הָעַמִּים....",
+      "display_ref_he": "תנא דבי אליהו רבה ג׳:א׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 3:1",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_3.1",
+      "canonical_excerpt_he": "...בהלכה אל הצדיקים היושבים לפניו. וכן לעתיד יהא לצדיקים חייהם שלא בצער ושלא ביצר הרע לימות בן דוד ובעוה\"ב כבר נעשה מקצת חיים שלא בצער ושלא ביצר הרע אל הצדיקים בעוה\"ז ואלו הן אברהם יצחק ויעקב ויעבץ ויתרו וכל הדומה להן לעתיד יהא הקב\"ה מחיה המתים בין לימות בן דוד בין לעוה\"ב כבר נעשה מקצת תחיית המתים על ידי הצדיקים בעולם הזה על ידי אליהו ואלישע ויחזקאל בן בוזי הכהן לעתיד יהא כבוד ועוז לצדיקים בעוה\"ב כבר נעשה מקצת כבוד ועוז לצדיקים בעולם הזה זה יהושפט מלך יהודה. לעתיד יהא אכילה ושתיה ושמחה לצדיקים. כבר נעשה לצדיקים בעוה\"ז לשלמה מלך ישראל....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2046,13 +2046,13 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s02-016",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6193,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7739,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.6492,
-            "topic_alignment": 0.3322,
+            "lexical_fidelity": 0.601,
+            "relevance": 0.8069,
+            "topic_alignment": 0.7088,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2060,14 +2060,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_7.7.1",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_3.1",
+      "quote_spans": [
+        [
+          63,
+          85
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-01-06",
@@ -2097,12 +2103,12 @@
         "audit_id": "aud-cit-vayechi-5672-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8251,
+          "composite_score": 0.8277,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6773,
-            "relevance": 0.9602,
+            "relevance": 0.9601,
             "topic_alignment": 0.7683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2154,7 +2160,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2211,7 +2217,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2270,7 +2276,7 @@
         "audit_id": "aud-cit-iv-vayechi-5672-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9316,
+          "composite_score": 0.9327,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2339,7 +2345,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s03-017",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7405,
+          "composite_score": 0.7413,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2407,7 +2413,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9344,
+          "composite_score": 0.9353,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2464,12 +2470,12 @@
         "audit_id": "aud-cit-vayechi-5672-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9119,
+          "composite_score": 0.9131,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.9489,
+            "relevance": 0.9488,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2521,7 +2527,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8887,
+          "composite_score": 0.8905,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2561,9 +2567,7 @@
           ]
         }
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-bfde1514",
-      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-sham-vayechi-5672-01-s03-1165",
@@ -2593,7 +2597,7 @@
         "audit_id": "aud-cit-sham-vayechi-5672-01-s03-1165",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8179,
+          "composite_score": 0.8203,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2650,7 +2654,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s04-023",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8449,
+          "composite_score": 0.8469,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2707,12 +2711,12 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8582,
+          "composite_score": 0.8595,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7687,
-            "relevance": 0.8386,
+            "relevance": 0.8381,
             "topic_alignment": 0.8396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2827,13 +2831,13 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s05-026",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4081,
+          "composite_score": 0.4119,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2806,
+            "topic_alignment": 0.2804,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2857,9 +2861,9 @@
       "citation_id": "cit-mem-vayechi-5672-01-s05-01",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 280,
+        "char_start": 285,
         "char_end": 305,
-        "exact_text": "שרוח הטומאה יעביר מן הארץ"
+        "exact_text": "הטומאה יעביר מן הארץ"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -2881,13 +2885,13 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5507,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7669,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.6708,
-            "topic_alignment": 0.151,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8832,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2895,20 +2899,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor",
       "quote_spans": [
         [
           166,
           200
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s05-01",
@@ -2938,7 +2942,7 @@
         "audit_id": "aud-cit-iv-vayechi-5672-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2995,7 +2999,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3054,7 +3058,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3111,7 +3115,7 @@
         "audit_id": "aud-cit-iv-vayechi-5672-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -3179,12 +3183,12 @@
         "audit_id": "aud-cit-vayechi-5672-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8155,
+          "composite_score": 0.8177,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6773,
-            "relevance": 0.867,
+            "relevance": 0.8663,
             "topic_alignment": 0.7683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3245,7 +3249,7 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3302,7 +3306,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s07-030",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7432,
+          "composite_score": 0.7447,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3361,12 +3365,12 @@
         "audit_id": "aud-cit-vayechi-5672-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7421,
+          "composite_score": 0.7445,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5696,
-            "relevance": 0.6774,
+            "relevance": 0.6766,
             "topic_alignment": 0.6843,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3418,7 +3422,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s09-032",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8309,
+          "composite_score": 0.8331,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -3475,7 +3479,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3528,12 +3532,12 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6702,
+          "composite_score": 0.6721,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6501,
+            "relevance": 0.6478,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3587,12 +3591,12 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6975,
+          "composite_score": 0.7,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.566,
+            "relevance": 0.5654,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3644,7 +3648,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3701,12 +3705,12 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7417,
+          "composite_score": 0.7452,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5352,
-            "relevance": 0.8404,
+            "relevance": 0.8406,
             "topic_alignment": 0.6575,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3758,13 +3762,13 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s10-034",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.416,
+          "composite_score": 0.419,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.4026,
+            "topic_alignment": 0.4027,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3811,7 +3815,7 @@
         "audit_id": "aud-cit-vayechi-5672-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -3944,7 +3948,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s11-036",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9036,
+          "composite_score": 0.9051,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -4016,7 +4020,7 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

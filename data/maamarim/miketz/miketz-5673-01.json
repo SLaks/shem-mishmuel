@@ -1074,13 +1074,13 @@
         "audit_id": "aud-cit-miketz-5673-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3898,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.6706,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.0,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8862,
+            "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1088,7 +1088,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF",
             "MULTI_CHAPTER_SPAN"
           ],
           "recommended_action": "re_retrieve_with_topic_and_position_constraint"
@@ -1131,7 +1130,7 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s02-078",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8622,
+          "composite_score": 0.8639,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1238,13 +1237,13 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s02-080",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6594,
+          "composite_score": 0.6648,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8633,
-            "topic_alignment": 0.375,
+            "relevance": 0.863,
+            "topic_alignment": 0.3746,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1259,6 +1258,66 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D%20%D7%A9%D7%A1/%D7%A8%D7%A9%D7%99/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99%20-%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA%20-%20%D7%A8%D7%A9%D7%99.txt",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-miketz-5673-01-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1294,
+        "char_end": 1336,
+        "exact_text": "ראוי' לעשות להם נסים בימי עזרא כבימי יהושע"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ברכות ד׳ ע״א",
+      "sefaria_ref": "Berakhot 4a:18",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_4a.18",
+      "canonical_excerpt_he": "״עַד יַעֲבֹר עַמְּךָ ה׳״ — זוֹ בִּיאָה רִאשׁוֹנָה, ״עַד יַעֲבֹר עַם זוּ קָנִיתָ״ — זוֹ בִּיאָה שְׁנִיָּה. מִכָּאן אָמְרוּ חֲכָמִים: רְאוּיִם הָיוּ יִשְׂרָאֵל לֵיעָשׂוֹת לָהֶם נֵס בִּימֵי עֶזְרָא כְּדֶרֶךְ שֶׁנַּעֲשָׂה לָהֶם בִּימֵי יְהוֹשֻׁעַ בִּן נוּן. אֶלָּא שֶׁגָּרַם הַחֵטְא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור לשון הגמרא מהזיכרון תוך שמירת התוכן והמבנה המרכזי"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5673-01-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8367,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7087,
+            "relevance": 0.9,
+            "topic_alignment": 0.7928,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_4a.18",
+      "quote_spans": [
+        [
+          158,
+          242
+        ]
+      ],
+      "angle_id": "ang-a356a592",
+      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -1289,7 +1348,7 @@
         "audit_id": "aud-cit-miketz-5673-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1348,7 +1407,7 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s02-081",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1375,8 +1434,6 @@
           526
         ]
       ],
-      "angle_id": "ang-1dc334bf",
-      "angle_label_he": "ביאור המושג חוקי רצונך והמלחמה היוונית בסגולת הלב של ישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -1408,7 +1465,7 @@
         "audit_id": "aud-cit-miketz-5673-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8718,
+          "composite_score": 0.8738,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1471,7 +1528,7 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s02-082",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7228,
+          "composite_score": 0.7244,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1530,7 +1587,7 @@
         "audit_id": "aud-cit-iv-miketz-5673-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1589,7 +1646,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1643,12 +1700,12 @@
         "audit_id": "aud-cit-miketz-5673-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8104,
+          "composite_score": 0.8131,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6584,
-            "relevance": 0.9098,
+            "relevance": 0.9096,
             "topic_alignment": 0.7536,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1700,7 +1757,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1754,12 +1811,12 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7325,
+          "composite_score": 0.7342,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5603,
+            "relevance": 0.5605,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1812,7 +1869,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.716,
+          "composite_score": 0.7191,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1885,7 +1942,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7306,
+          "composite_score": 0.7328,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1946,7 +2003,7 @@
         "audit_id": "aud-cit-vc-miketz-5673-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2000,12 +2057,12 @@
         "audit_id": "aud-cit-mem-miketz-5673-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8068,
+          "composite_score": 0.8071,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7858,
-            "relevance": 0.6656,
+            "relevance": 0.6652,
             "topic_alignment": 0.8529,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2027,7 +2084,7 @@
           307
         ]
       ],
-      "angle_id": "ang-001fdf04",
+      "angle_id": "ang-59022a18",
       "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "makor"
     },
@@ -2059,7 +2116,7 @@
         "audit_id": "aud-cit-miketz-5673-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2117,7 +2174,7 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s06-083",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2172,7 +2229,7 @@
         "audit_id": "aud-cit-iv-miketz-5673-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8062,
+          "composite_score": 0.809,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2224,7 +2281,7 @@
         "audit_id": "aud-cit-miketz-5673-01-24",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8368,
+          "composite_score": 0.8395,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2283,7 +2340,7 @@
         "audit_id": "aud-cit-cue-miketz-5673-01-s07-084",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7612,
+          "composite_score": 0.7646,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2335,12 +2392,12 @@
         "audit_id": "aud-cit-miketz-5673-01-26",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7082,
+          "composite_score": 0.7095,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7571,
-            "relevance": 0.8869,
+            "relevance": 0.8862,
             "topic_alignment": 0.8305,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2391,13 +2448,13 @@
         "audit_id": "aud-cit-vag-miketz-5673-01-07-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.542,
+          "composite_score": 0.5433,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
             "relevance": 0.9,
-            "topic_alignment": 0.775,
+            "topic_alignment": 0.7743,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -2443,7 +2500,7 @@
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...בְּכֹחַ יָדִי עָשִׂיתִי. וּכְשֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא דָּן אֶת הָעוֹלָם, הוּא נוֹטְלָהּ מִמֶּנָּהּ, שֶׁנֶּאֱמַר (עובדיה א, ח ט): וְהַאֲבַדְתִּי חֲכָמִים מֵאֱדוֹם וּתְבוּנָה מֵהַר עֵשָׂו וְחַתּוּ גִּבּוֹרֶיךָ תֵּימָן, וְכָל כָּךְ לָמָּה, כְּדֵי שֶׁיָּבוֹא יוֹסֵף בָּאַחֲרוֹנָה וְיִטֹּל גְּדֻלָּה. אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אִם יָבוֹא יוֹסֵף תְּחִלָּה וְיִפְתֹּר אֶת הַחֲלוֹם אֵין זֶה שִׁבְחוֹ, יְכוֹלִין הַחַרְטֻמִּים שֶׁיֹּאמְרוּ לוֹ, אִלּוּ שָׁאַלְתָּ אוֹתָנוּ כְּבָר פָּתַרְנוּ אוֹתוֹ לָךְ. אֶלָּא הִמְתִּין לָהֶם עַד שֶׁנִּתְיַגְעוּ וְהוֹצִיאוּ אֶת רוּחוֹ, וְאַחַר כָּךְ בָּא יוֹסֵף וְהֶחֱזִירָהּ, עָלָיו אָמַר שְׁלֹמֹה (משלי כט, יא): כָּל רוּחוֹ יוֹצִיא כְסִיל, אֵלּוּ חַכְמֵי פַּרְעֹה. (משלי כט, יא):...",
+      "target_excerpt_he": "...בְּכֹחַ יָדִי עָשִׂיתִי. וּכְשֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא דָּן אֶת הָעוֹלָם, הוּא נוֹטְלָהּ מִמֶּנָּהּ, שֶׁנֶּאֱמַר (עובדיה א, ח ט): וְהַאֲבַדְתִּי חֲכָמִים מֵאֱדוֹם וּתְבוּנָה מֵהַר עֵשָׂו וְחַתּוּ גִּבּוֹרֶיךָ תֵּימָן, וְכָל כָּךְ לָמָּה, כְּדֵי שֶׁיָּבוֹא יוֹסֵף בָּאַחֲרוֹנָה וְיִטֹּל גְּדֻלָּה. אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אִם יָבוֹא יוֹסֵף תְּחִלָּה וְיִפְתֹּר אֶת הַחֲלוֹם אֵין זֶה שִׁבְחוֹ, יְכוֹלִין הַחַרְטֻמִּים שֶׁיֹּאמְרוּ לוֹ, אִלּוּ שָׁאַלְתָּ אוֹתָנוּ כְּבָר פָּתַרְנוּ אוֹתוֹ לָךְ. אֶלָּא הִמְתִּין לָהֶם עַד שֶׁנִּתְיַגְעוּ וְהוֹצִיאוּ אֶת רוּחוֹ, וְאַחַר כָּךְ בָּא יוֹסֵף וְהֶחֱזִירָהּ, עָלָיו אָמַר שְׁלֹמֹה (משלי כט, יא): כָּל רוּחוֹ יוֹצִיא כְסִיל, אֵלּוּ חַכְמֵי פַּרְעֹה. (משלי כט, יא):......",
       "relationship_type": "lineage_root",
       "footnote_he": "המדרש מציב ניגוד בין חכמי פרעה המבקשים לפתור בדרך ליצנות לבין נבונותו של יוסף, והמאמר מפרש זאת בפגם המוח.",
       "verification": {

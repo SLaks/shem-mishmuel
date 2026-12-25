@@ -297,16 +297,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 271,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 283,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 335,
             "replace_len": 0,
             "text": "“"
@@ -378,7 +368,7 @@
         "audit_id": "aud-cit-vayigash-5678-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -470,7 +460,7 @@
           122
         ]
       ],
-      "angle_id": "ang-50f4cef8",
+      "angle_id": "ang-6fba3edc",
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
       "expounding_sources": [
         {
@@ -545,12 +535,12 @@
         "audit_id": "aud-cit-mem-vayigash-5678-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7603,
+          "composite_score": 0.7626,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.686,
+            "relevance": 0.6872,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -602,7 +592,7 @@
         "audit_id": "aud-cit-vayigash-5678-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6348,
+          "composite_score": 0.635,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -663,12 +653,12 @@
         "audit_id": "aud-cit-cue-vayigash-5678-03-s02-509",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8268,
+          "composite_score": 0.829,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8907,
+            "relevance": 0.8909,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -722,7 +712,7 @@
         "audit_id": "aud-cit-mem-vayigash-5678-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -773,7 +763,7 @@
         "audit_id": "aud-cit-vayigash-5678-03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -863,7 +853,7 @@
         "audit_id": "aud-cit-mem-vayigash-5678-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -887,68 +877,6 @@
       "angle_id": "ang-c0496d4f",
       "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5678-03-s03-01",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 271,
-        "char_end": 283,
-        "exact_text": "יוסף את אחיו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayigash-5678-03-s03-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8062,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayigash-5678-03-10",
-          "sefaria_ref": "Bereshit Rabbah 93:12",
-          "display_he": "בראשית רבה צ״ג:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
-      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-03-10",
@@ -979,13 +907,13 @@
         "audit_id": "aud-cit-vayigash-5678-03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9301,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9419,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9045,
             "relevance": 1.0,
-            "topic_alignment": 0.8806,
+            "topic_alignment": 0.9458,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1039,16 +967,7 @@
           "stance_note_he": "מאשר את לשון המדרש בהפניה למקור הקשר שבין צואר למקדש"
         }
       ],
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5678-03-s03-01",
-          "sefaria_ref": "Genesis 37:2",
-          "display_he": "בראשית ל״ז:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1191,7 +1110,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...אמנם כשנתודעו זה לזה ראה יוסף באמת דבנימין אחיו צדיק לתתא (כמ\"ש זח\"א קנג ב) ובהמ\"ק יהיה בנוי בחלקו עם המזבח וזהו הצואר הרומז לקדושת האכילה אשר הוא שייכות לקדושת הברית שלו הרומז על צואר משכן שילה שיהיה בחלקו ואז הכירו שניהם את בחינתם שהוא אחד ונתיחדו. ובכו על שעתידין ליחרב שלא יהיה גמר התיקון עוד עד עת בוא קץ:",
+      "target_excerpt_he": "...... ...אמנם כשנתודעו זה לזה ראה יוסף באמת דבנימין אחיו צדיק לתתא (כמ\"ש זח\"א קנג ב) ובהמ\"ק יהיה בנוי בחלקו עם המזבח וזהו הצואר הרומז לקדושת האכילה אשר הוא שייכות לקדושת הברית שלו הרומז על צואר משכן שילה שיהיה בחלקו ואז הכירו שניהם את בחינתם שהוא אחד ונתיחדו. ובכו על שעתידין ליחרב שלא יהיה גמר התיקון עוד עד עת בוא קץ:",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "הפרי צדיק רומז בצוואר לקדושת האכילה המבוררת במזבח שבמקדש לאחר שהתוודעה צדקת בנימין.",
       "verification": {
@@ -1230,7 +1149,7 @@
       "sefaria_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Genesis_45.14.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...כמו על חלקת צואריו אלא נ״ל דע״כ ליכא למימר שלשאר אחיו נשק ולבנימין לא נשק דאטו יציבא בארעא וכו׳ אלא ע״כ כי כתיב בתר הכי וינשק לכל אחיו גם בנימין בכלל וה״ט דלא כתיב לשאר אחיו וא״כ ה״נ מאי דכתיב ויבך עליהם הוי נמי בנימין בכלל וק׳ דאמאי בכה על בנימין ב״פ אלא ע״כ לומר שהבכי הראשון היה על רמז איזה דבר ומדאפקיה קרא בל׳ צואר למדו דעל בה״מ מיירי שנק׳ צואר כדכתיב צוארך כמגדל השן ומה שדרשו ב׳ מקדשות היינו מדכתיב נפילה ובכיה דבחרבן ראשון שייך בכיה כדכתיב על נהרות בבל שם ישבנו גם בכינו אבל לא מקרייא נפילה לפי שיש אחריה קימה מעצמה אבל חרבן שני קרי ליה נפילה כדכתיב נפלה לא תוסיף קום וכו׳ דאין לה קימה מעצמה אלא ע״י הקב״ה והקדים הנפילה שהוא חרבן בית שני דטפי חמיר וביוסף לא כתיב אלא בכיה לפי שבמשכן שילה נמי לא שייך נפילה דממילא הו״ל קימה אחר כך בבית עולמים ועוד שלא היה שם גלות בחרבן...",
+      "target_excerpt_he": "....כמו על חלקת צואריו אלא נ״ל דע״כ ליכא למימר שלשאר אחיו נשק ולבנימין לא נשק דאטו יציבא בארעא וכו׳ אלא ע״כ כי כתיב בתר הכי וינשק לכל אחיו גם בנימין בכלל וה״ט דלא כתיב לשאר אחיו וא״כ ה״נ מאי דכתיב ויבך עליהם הוי נמי בנימין בכלל וק׳ דאמאי בכה על בנימין ב״פ אלא ע״כ לומר שהבכי הראשון היה על רמז איזה דבר ומדאפקיה קרא בל׳ צואר למדו דעל בה״מ מיירי שנק׳ צואר כדכתיב צוארך כמגדל השן ומה שדרשו ב׳ מקדשות היינו מדכתיב נפילה ובכיה דבחרבן ראשון שייך בכיה כדכתיב על נהרות בבל שם ישבנו גם בכינו אבל לא מקרייא נפילה לפי שיש אחריה קימה מעצמה אבל חרבן שני קרי ליה נפילה כדכתיב נפלה לא תוסיף קום וכו׳ דאין לה קימה מעצמה אלא ע״י הקב״ה והקדים הנפילה שהוא חרבן בית שני דטפי חמיר וביוסף לא כתיב אלא בכיה לפי שבמשכן שילה נמי לא שייך נפילה דממילא הו״ל קימה אחר כך בבית עולמים ועוד שלא היה שם גלות בחרבן...",
       "relationship_type": "complementary_angle",
       "footnote_he": "במשכיל לדוד מוסבר שהנפילה והבכייה רומזות לשני החורבנות, שהרי לבית ראשון הייתה קימה מעצמה ולשני נפילה גמורה.",
       "verification": {

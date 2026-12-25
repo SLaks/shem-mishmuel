@@ -734,12 +734,12 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8984,
+          "composite_score": 0.8985,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8312,
-            "relevance": 0.9453,
+            "relevance": 0.9449,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -787,12 +787,12 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5271,
+          "composite_score": 0.5292,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3704,
-            "relevance": 0.5613,
+            "relevance": 0.5612,
             "topic_alignment": 0.6755,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -847,13 +847,13 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6149,
+          "composite_score": 0.7443,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.6471,
-            "topic_alignment": 0.4644,
+            "lexical_fidelity": 0.531,
+            "relevance": 0.8509,
+            "topic_alignment": 0.6542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -908,13 +908,13 @@
         "audit_id": "aud-cit-mem-chanukah-5683-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6882,
+          "composite_score": 0.6908,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.4625,
-            "topic_alignment": 0.7145,
+            "relevance": 0.4614,
+            "topic_alignment": 0.7469,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -979,7 +979,7 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.712,
+          "composite_score": 0.7143,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1038,13 +1038,13 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6421,
+          "composite_score": 0.6463,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.371,
             "relevance": 0.6799,
-            "topic_alignment": 0.5139,
+            "topic_alignment": 0.5091,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1095,7 +1095,7 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1123,7 +1123,7 @@
           109
         ]
       ],
-      "angle_id": "ang-2eeb1ea0",
+      "angle_id": "ang-82232873",
       "angle_label_he": "נס חנוכה ומצוותו בחוץ מגלים אור הבוקע את חשכת הגלות",
       "apparatus_tier": "makor"
     },
@@ -1154,7 +1154,7 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.844,
+          "composite_score": 0.8459,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1206,7 +1206,7 @@
         "audit_id": "aud-cit-chanukah-5683-02-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1234,8 +1234,8 @@
           52
         ]
       ],
-      "angle_id": "ang-745f9242",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "angle_id": "ang-73ef0766",
+      "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
       "apparatus_tier": "makor"
     },
     {
@@ -1304,13 +1304,13 @@
         "char_end": 158,
         "exact_text": "[ולולב כל שבעה בגבולין הוא זכר למקדש ויש לו עיקר מן התורה] אך הוא הדבר"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "השגות הרמב\"ן על ספר המצוות א׳:ה׳",
-      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 1:5",
-      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5",
-      "canonical_excerpt_he": "...מדבריהם שהוא מן התורה כמו שפירשתי ויהיה הלכה למשה מסיני או שהוא בכלל השמחה שנצטוינו בה כמו שכתוב וביום שמחתכם ובמועדיכם ובראשי חדשיכם ותקעתם בחצוצרות כי עיקר השירה בפה וכלי לבסומי קלא הוא ונצטוינו בשמחת השיר על הקרבן ושלא בשעת הקרבן בכלל השמחה אלא שמיעטו ראשי חדשים בגבולין מפני שאינו מקודש לחג ואינו טעון שירה, ושם במסכת ערכין (דף י\"א:) אמרו מנין לעיקר שירה מן התורה מהכא תחת אשר לא עבדת את ה' אלהיך בשמחה ובטוב לבב וכו' הוי אומר זו שירה אם כן אפשר שנדרוש בימים טובים שכתוב ונתרבו כל מיני שמחות שתהא השירה מכללן....",
+      "display_ref_he": "סוכה מ״א ע״א",
+      "sefaria_ref": "Sukkah 41a",
+      "sefaria_url": "https://www.sefaria.org/Sukkah_41a",
+      "canonical_excerpt_he": "...שְׁבִיעִית. מַתְנִי׳ בָּרִאשׁוֹנָה הָיָה לוּלָב נִיטָּל בַּמִּקְדָּשׁ שִׁבְעָה, וּבַמְּדִינָה יוֹם אֶחָד. מִשֶּׁחָרַב בֵּית הַמִּקְדָּשׁ, הִתְקִין רַבָּן יוֹחָנָן בֶּן זַכַּאי שֶׁיְּהֵא לוּלָב נִיטָּל בַּמְּדִינָה שִׁבְעָה, זֵכֶר לַמִּקְדָּשׁ. וְשֶׁיְּהֵא יוֹם הֶנֶף כּוּלּוֹ אָסוּר. גְּמָ׳ מְנָא לַן דְּעָבְדִינַן זֵכֶר לַמִּקְדָּשׁ? אָמַר רַבִּי יוֹחָנָן, דְּאָמַר קְרָא: ״כִּי אַעֲלֶה אֲרוּכָה לָךְ וּמִמַּכּוֹתַיִךְ אֶרְפָּאֵךְ נְאֻם ה׳ כִּי נִדָּחָה קָרְאוּ לָךְ צִיּוֹן הִיא דּוֹרֵשׁ אֵין לָהּ״. ״דּוֹרֵשׁ אֵין לָהּ״, מִכְּלַל דְּבָעֲיָא דְּרִישָׁה....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1323,13 +1323,13 @@
         "audit_id": "aud-cit-chanukah-5683-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5927,
+          "composite_score": 0.5612,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.44,
-            "relevance": 0.7769,
-            "topic_alignment": 0.2336,
+            "lexical_fidelity": 0.4794,
+            "relevance": 0.787,
+            "topic_alignment": 0.1295,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1344,14 +1344,14 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5",
-      "apparatus_tier": "makor",
+      "source_version_url": "https://www.sefaria.org/Sukkah_41a",
       "quote_spans": [
         [
-          351,
-          370
+          227,
+          245
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-02-s04-02",
@@ -1380,23 +1380,23 @@
         "audit_id": "aud-cit-chanukah-5683-02-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3862,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7205,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.2188,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8653,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",

@@ -304,7 +304,7 @@
         "audit_id": "aud-cit-vayigash-5672-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9478,
+          "composite_score": 0.9484,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -392,7 +392,7 @@
         "audit_id": "aud-cit-vayigash-5672-03-s01-eccl8",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9278,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -452,13 +452,13 @@
         "audit_id": "aud-cit-vayigash-5672-03-s01-bm84a",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5034,
+          "composite_score": 0.5093,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.482,
-            "topic_alignment": 0.1716,
+            "relevance": 0.4822,
+            "topic_alignment": 0.1721,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -512,13 +512,13 @@
         "audit_id": "aud-cit-vayigash-5672-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7397,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.8903,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6059,
-            "relevance": 0.5769,
-            "topic_alignment": 0.7126,
+            "lexical_fidelity": 0.8082,
+            "relevance": 0.9449,
+            "topic_alignment": 0.8704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -526,7 +526,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -588,12 +588,12 @@
         "audit_id": "aud-cit-mem-vayigash-5672-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8226,
+          "composite_score": 0.8239,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.7197,
+            "relevance": 0.7199,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -850,7 +850,7 @@
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_21.3",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...כי הקב\"ה שם באדם נשמה קדושה וטהורה וכמה כחות וניצוצות הנשמה שמתפזרים בגשמיות והבלי עולם. ולכן אפילו מי שזוכה לתקן מעשיו והקב\"ה עושה חסדים ורחמים לסיוע הצדיק לבלתי ידח ממנו נדח וע\"י תשובה ומעשים טובים וכל זכותים שיש לאדם מתקנין מעשיו ומתיחדים לשורשם ובבואו לעולם העליון ורואה איך נפרדו ממנו כמה נצוצות שהי' בהם קדושה עליונה ונתהפכו לגשמיות וע\"י התקונים מאיר בהם החיות. ואז נבהל מהם. והוא ממש כזה המשל באמירת יוסף אשר מכרתם אותי מצרימה ונבהלו מפניו. הגם כי ראו שהי' הכל משמים ונעשה מזה תקונים והכנה לטוב אך בזה שמכרו אותו מצרימה והוא צדיק וקדוש נבהלו מפניו וככל החזיון הזה יש לאדם בזה שמוכר ומשעבד כחות שלו לסט\"א ולכן אפילו כשזוכה לתקנם הוא מלא בושה. ומכש\"כ אנו שלא זכינו עוד לתקן מעשינו כראוי. וזה הרמז הוא ענין שכ' בזוה\"ק ירא שבת ירא בשת....",
+      "target_excerpt_he": "...כי הקב\"ה שם באדם נשמה קדושה וטהורה וכמה כחות וניצוצות הנשמה שמתפזרים בגשמיות והבלי עולם. ולכן אפילו מי שזוכה לתקן מעשיו והקב\"ה עושה חסדים ורחמים לסיוע הצדיק לבלתי ידח ממנו נדח וע\"י תשובה ומעשים טובים וכל זכותים שיש לאדם מתקנין מעשיו ומתיחדים לשורשם ובבואו לעולם העליון ורואה איך נפרדו ממנו כמה נצוצות שהי' בהם קדושה עליונה ונתהפכו לגשמיות וע\"י התקונים מאיר בהם החיות. ואז נבהל מהם. והוא ממש כזה המשל באמירת יוסף אשר מכרתם אותי מצרימה ונבהלו מפניו.... ... ...כי הקב\"ה שם באדם נשמה קדושה וטהורה וכמה כחות וניצוצות הנשמה שמתפזרים בגשמיות והבלי עולם....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מבאר כי בעלייה לעולם העליון רואה אף הצדיק את הניצוצות שנפרדו ממנו ונבהל מכך כבהלת האחים מיוסף.",
       "verification": {
@@ -890,7 +890,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_10.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו (בראשית מה ג). במדרש (ב\"ר צ\"ג י'-י\"א) אבא כהן ברדלא אומר אוי לנו מיום הדין אוי לנו מיום התוכחה, ומה יוסף שהיה קטנן של שבטים לא יכלו אחיו לעמוד בתוכחתו, על אחת כמה וכמה כשיבא הקב\"ה ויוכיח את כל אחד ואחד לפי מה שהוא, שנאמר (תהלים נ כא) אוכיחך, ואערכה לעיניך, איך יכול לעמוד. (ב\"ר צ\"ג י\"א) רבי אלעזר בן עזריה אומר אוי לנו מיום הדין וכו', ומה יוסף שהיה בשר ודם וכו', כשיבא הקב\"ה שהוא הדיין ובעל דין ויושב על כסא דין, על אחת כמה וכמה שאין כל בשר ודם יכולים לעמוד לפניו. ונ\"ל דאבא כהן לא דבר רק במהות החוטא, אבל לא לנגד מי שחטא החוטא, לכך אמר ויוכיח את כל אחד לפי מה שהוא, דהיינו רק מהות החוטא. ורבי אלעזר בן עזריה דבר משניהם מהות המוכיח, ומי שחטא נגדו, על אחת כמה וכמה שאין בשר ודם יכולים לעמוד בפניו, ודו\"ק....",
+      "target_excerpt_he": "...... ולא יכלו אחיו לענות אותו כי נבהלו מפניו (בראשית מה ג). במדרש (ב\"ר צ\"ג י'-י\"א) אבא כהן ברדלא אומר אוי לנו מיום הדין אוי לנו מיום התוכחה, ומה יוסף שהיה קטנן של שבטים לא יכלו אחיו לעמוד בתוכחתו, על אחת כמה וכמה כשיבא הקב\"ה ויוכיח את כל אחד ואחד לפי מה שהוא, שנאמר (תהלים נ כא) אוכיחך, ואערכה לעיניך, איך יכול לעמוד. (ב\"ר צ\"ג י\"א) רבי אלעזר בן עזריה אומר אוי לנו מיום הדין וכו', ומה יוסף שהיה בשר ודם וכו', כשיבא הקב\"ה שהוא הדיין ובעל דין ויושב על כסא דין, על אחת כמה וכמה שאין כל בשר ודם יכולים לעמוד לפניו. ונ\"ל דאבא כהן לא דבר רק במהות החוטא, אבל לא לנגד מי שחטא החוטא, לכך אמר ויוכיח את כל אחד לפי מה שהוא, דהיינו רק מהות החוטא. ורבי אלעזר בן עזריה דבר משניהם מהות המוכיח, ומי שחטא נגדו, על אחת כמה וכמה שאין בשר ודם יכולים לעמוד בפניו, ודו\"ק....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הישמח משה מחלק בין דברי אבא כהן ברדלא על מהות החוטא לדברי רבי אלעזר בן עזריה המוסיף גם את גדלות מי שחטא נגדו.",
       "verification": {

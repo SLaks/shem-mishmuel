@@ -472,7 +472,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -600,7 +600,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -653,7 +653,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7768,
+          "composite_score": 0.7795,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -712,13 +712,13 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6011,
+          "composite_score": 0.6102,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3486,
-            "topic_alignment": 0.4218,
+            "relevance": 0.3477,
+            "topic_alignment": 0.5279,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -772,12 +772,12 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7006,
+          "composite_score": 0.701,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6864,
+            "relevance": 0.6834,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -830,7 +830,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -886,7 +886,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -920,13 +920,13 @@
         "char_end": 253,
         "exact_text": "על פתח ביתם מבחוץ"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על שמות י׳:כ״ט:א׳",
-      "sefaria_ref": "Ramban on Exodus 10:29:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_10.29.1",
-      "canonical_excerpt_he": "...צֵאתִי, כִּי בְּמַכַּת הַבְּכוֹרוֹת לֹא רָאָהוּ, כִּי טַעַם \"וַיִּקְרָא לְמֹשֶׁה וּלְאַהֲרֹן\" (שמות י\"ב:ל\"א), שֶׁהָלַךְ עַד פֶּתַח בֵּיתָם וְצָעַק בַּחֹשֶׁךְ \"קוּמוּ צְּאוּ מִתּוֹךְ עַמִּי\" (שם). אוֹ שֶׁשָּׁלַח לָהֶם עַל יַד הַמִּצְרִים שֶׁנֶּאֱמַר בָּהֶם (שם לג) \"וַתֶּחֱזַק מִצְרַיִם עַל הָעָם לְמַהֵר לְשַׁלְּחָם מִן הָאָרֶץ\". וְיִתָּכֵן שֶׁיֹּאמַר לֹא אֹסִף עוֹד רְאוֹת פָּנֶיךָ, בְּהֵיכָלְךָ, שֶׁלֹּא אָבֹא עוֹד אֲנִי אֵלֶיךָ, וְכָךְ אָמְרוּ בְּאֵלֶּה שְׁמוֹת רַבָּה, יָפֶה אָמַרְתָּ, אַל תֹּסֶף רְאוֹת פָּנַי עוֹד, אֵינִי בָּא אֶצְלְךָ, אַתָּה בָּא אֶצְלִי:",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:8",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ עַל פֶּתַח בֵּיתוֹ מִבַּחוּץ. אִם הָיָה דָּר בַּעֲלִיָּיה — מַנִּיחָהּ בַּחַלּוֹן הַסְּמוּכָה לִרְשׁוּת הָרַבִּים. וּבִשְׁעַת הַסַּכָּנָה — מַנִּיחָהּ עַל שֻׁלְחָנוֹ וְדַיּוֹ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -939,13 +939,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7587,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5726,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.6513,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6262,
+            "topic_alignment": 0.2103,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -953,21 +953,23 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_10.29.1",
-      "apparatus_tier": "remez",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
       "quote_spans": [
         [
-          127,
-          141
+          52,
+          80
         ]
-      ]
+      ],
+      "angle_id": "ang-f0e75571",
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-06-s03-04",
@@ -996,13 +998,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5707,
+          "composite_score": 0.5761,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
             "relevance": 0.5672,
-            "topic_alignment": 0.2447,
+            "topic_alignment": 0.2444,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1055,7 +1057,7 @@
         "audit_id": "aud-cit-mem-chanukah-5681-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7668,
+          "composite_score": 0.7708,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1134,7 +1136,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1191,7 +1193,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1248,13 +1250,13 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6101,
+          "composite_score": 0.6135,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5294,
-            "topic_alignment": 0.5773,
+            "relevance": 0.5281,
+            "topic_alignment": 0.5771,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1304,7 +1306,7 @@
         "audit_id": "aud-cit-chanukah-5681-06-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

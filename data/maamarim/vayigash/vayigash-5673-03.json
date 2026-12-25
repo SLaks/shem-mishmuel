@@ -253,7 +253,7 @@
       "discourse_role": "development",
       "resolves_kushya_ids": [],
       "source_raw": "ובדוגמא זו הוא בהמ\"ק התפילה כי כל התפילות אפי' מסוף העולם עולין דרך בית קה\"ק כאמרם ז\"ל יכוין את לבו נגד בית קה\"ק, ושיר שעל הקרבן כי עיקר שירה בפה, ושניהם הם מתיחסים לקנה, הקרבנות שנקראים אכילת מזבח מתיחסין לוושט, הווידוי ושבירת הלב שעל הקרבן ורעותא דליבא הם מתיחסין לוורידין וכל שלשה אלו מחברין את העולם עליון והתחתון דוגמת מוח ולב:",
-      "source_nikud": "וּבְדוּגְמָא זוֹ הוּא בהמ\"ק הַתְּפִילָּה כִּי כׇּל הַתְּפִילּוֹת אֲפִי' מִסּוֹף הָעוֹלָם עוֹלִין דֶּרֶךְ בֵּית קה\"ק כְּאׇמְרָם ז\"ל יְכַוֵּין אֶת לִבּוֹ נֶגֶד בֵּית קה\"ק, וְשִׁיר שֶׁעַל הַקָּרְבָּן כִּי עִיקַּר שִׁירָה בַּפֶּה, וּשְׁנֵיהֶם הֵם מִתְיַחֲסִים לַקָּנֶה, הַקׇּרְבָּנוֹת שֶׁנִּקְרָאִים אֲכִילַת מִזְבֵּחַ מִתְיַחֲסִין לְוֵושֶׁט, הַוִּוידּוּי וּשְׁבִירַת הַלֵּב שֶׁעַל הַקָּרְבָּן וּרְעוּתָא דְּלִיבָּא הֵם מִתְיַחֲסִין לַוְּורִידִין וְכׇל שְׁלֹשָׁה אֵלּוּ מְחֻבָּרִין אֶת הָעוֹלָם עֶלְיוֹן וְהַתַּחְתּוֹן דּוּגְמַת מוֹחַ וְלֵב:",
+      "source_nikud": "וּבְדוּגְמָא זוֹ הוּא בהמ\"ק הַתְּפִילָּה כִּי כָּל הַתְּפִילּוֹת אֲפִי' מִסּוֹף הָעוֹלָם עוֹלִין דֶּרֶךְ בֵּית קה\"ק כְּאׇמְרָם ז\"ל יְכַוֵּין אֶת לִבּוֹ נֶגֶד בֵּית קה\"ק, וְשִׁיר שֶׁעַל הַקָּרְבָּן כִּי עִיקַּר שִׁירָה בַּפֶּה, וּשְׁנֵיהֶם הֵם מִתְיַחֲסִים לַקָּנֶה, הַקׇּרְבָּנוֹת שֶׁנִּקְרָאִים אֲכִילַת מִזְבֵּחַ מִתְיַחֲסִין לְוֵושֶׁט, הַוִּוידּוּי וּשְׁבִירַת הַלֵּב שֶׁעַל הַקָּרְבָּן וּרְעוּתָא דְּלִיבָּא הֵם מִתְיַחֲסִין לַוְּורִידִין וְכׇל שְׁלֹשָׁה אֵלּוּ מְחֻבָּרִין אֶת הָעוֹלָם עֶלְיוֹן וְהַתַּחְתּוֹן דּוּגְמַת מוֹחַ וְלֵב:",
       "rashei_tevos": [
         {
           "char_start": 15,
@@ -532,7 +532,7 @@
         "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.93,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -606,23 +606,21 @@
         "audit_id": "aud-cit-cue-vayigash-5673-03-s01-397",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.708,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.9361,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7342,
-            "relevance": 0.8281,
-            "topic_alignment": 0.8127,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.9105,
+            "relevance": 1.0,
+            "topic_alignment": 0.8911,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -707,12 +705,12 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-007",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7641,
+          "composite_score": 0.767,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5808,
-            "relevance": 0.836,
+            "relevance": 0.8353,
             "topic_alignment": 0.693,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -813,13 +811,13 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-008",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6581,
+          "composite_score": 0.6633,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.471,
-            "relevance": 0.8297,
-            "topic_alignment": 0.3863,
+            "relevance": 0.8296,
+            "topic_alignment": 0.3862,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -877,7 +875,7 @@
         "audit_id": "aud-cit-vayigash-5673-03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.639,
+          "composite_score": 0.6397,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -937,13 +935,13 @@
         "audit_id": "aud-cit-vayigash-5673-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6461,
+          "composite_score": 0.6519,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4643,
-            "relevance": 0.8225,
-            "topic_alignment": 0.3453,
+            "relevance": 0.8223,
+            "topic_alignment": 0.3455,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1023,7 +1021,7 @@
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית....",
+      "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית.......",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ביאור הקרבנות ובירור האכילה בבנימין",
       "verification": {

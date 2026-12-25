@@ -319,7 +319,7 @@
         "audit_id": "aud-cit-vayigash-5679-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -411,7 +411,7 @@
         "audit_id": "aud-cit-vayigash-5679-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -504,7 +504,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-04-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -575,12 +575,12 @@
         "audit_id": "aud-cit-vayigash-5679-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8652,
+          "composite_score": 0.8665,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7792,
-            "relevance": 0.8555,
+            "relevance": 0.856,
             "topic_alignment": 0.8478,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -634,12 +634,12 @@
         "audit_id": "aud-cit-cue-vayigash-5679-04-s02-528",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5878,
+          "composite_score": 0.5908,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8896,
+            "relevance": 0.8924,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -673,7 +673,7 @@
       "display_ref_he": "פסיקתא רבתי ג׳:א׳",
       "sefaria_ref": "Pesikta Rabbati 3:1",
       "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "canonical_excerpt_he": "...לעשות לו למדונו [רבותינו] נר של חנוכה שהותר שמן ביום הראשון מוסיף עליו שמן ומדליקו ביום השני ואם הותר ביום שני מוסיף עליו ומדליקו ביום השלישי וכן בשאר כל הימים אבל אם הותר ביום השמיני עושה לו מדורה ושורפה בפני עצמו למה כיון שהוקצה למצוה אסור להשתמש הימנו לא יאמר אדם איני מקיים מצות זקינים הואיל ואינם מן התורה אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר על פי התורה אשר יורוך (דברים י\"ז י\"א) למה שאף עלי הן גוזרין שנאמר ותגזור אומר ויקם לך (איוב כ\"ב כ\"ח) תדע לך יעקב מהו אומר בשעה שהיה מברך אפרים ומנשה וישם אפרים לפני מנשה (בראשית מ\"ח כ') עשה את הקטון קודם לגדול ונתקיימה...",
+      "canonical_excerpt_he": "...לא נכנסה רחל לקבורה לכך כשהלך אצלו נטל את שני בניו עמו לכהן שהלך לגורן ונטל את שני בניו עמו להודיע לכל שהן בניו שיש להם חלק כמותו: ויאמר ליוסף הנה אביך חולה (בראשית מ\"ח א') מי אמר לו שאביו חולה יש אומרים ברוח הקדש ראה ויש אומרים בלהה אמרה לו שהייתה משמשת [את] יעקב כיון שחלה באה ואמרה ליוסף ויש אומרים בנימין הודיעו ויש אומרים קריוסי הושיב יוסף בפלטרין כיון שהרגישו ביעקב שחולה באו והודיעו ליוסף והרי כל שבחו של יוסף שהיה מפליג על כבוד אביו ולא נכנס אצלו בכל שעה שאילולי שבאו אחרים ואמרו לו אביו חולה לא היה יודע אלא להודיעך צדקו שלא רצה להתייחד עם אביו שלא יאמר לו היאך עשו בך...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -688,66 +688,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-04-s02-529",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4232,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.6131,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2531,
-            "relevance": 0.0376,
-            "topic_alignment": 0.1402,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5679-04-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 525,
-        "char_end": 543,
-        "exact_text": "למה תתענו ה' מדרכך"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ישעיהו ס״ג:י״ז",
-      "sefaria_ref": "Isaiah 63:17",
-      "sefaria_url": "https://www.sefaria.org/Isaiah_63.17",
-      "canonical_excerpt_he": "לָ֣מָּה תַתְעֵ֤נוּ יְהֹוָה֙ מִדְּרָכֶ֔יךָ תַּקְשִׁ֥יחַ לִבֵּ֖נוּ מִיִּרְאָתֶ֑ךָ שׁ֚וּב לְמַ֣עַן עֲבָדֶ֔יךָ שִׁבְטֵ֖י נַחֲלָתֶֽךָ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-iv-vayigash-5679-04-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.3354,
+            "relevance": 0.4851,
+            "topic_alignment": 0.5702,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -755,31 +702,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          0,
-          41
-        ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-mem-vayigash-5679-04-s02-01",
-          "sefaria_ref": "Bereshit Rabbah 84:18",
-          "display_he": "בראשית רבה פ״ד:י״ח",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-635f3ecf",
-      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם",
-      "apparatus_tier": "makor"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5679-04-s02-01",
@@ -810,7 +740,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.935,
+          "composite_score": 0.9359,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -847,6 +777,74 @@
         ]
       ],
       "angle_id": "ang-141df03d",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5679-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 525,
+        "char_end": 543,
+        "exact_text": "למה תתענו ה' מדרכך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו ס״ג:י״ז",
+      "sefaria_ref": "Isaiah 63:17",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_63.17",
+      "canonical_excerpt_he": "לָ֣מָּה תַתְעֵ֤נוּ יְהֹוָה֙ מִדְּרָכֶ֔יךָ תַּקְשִׁ֥יחַ לִבֵּ֖נוּ מִיִּרְאָתֶ֑ךָ שׁ֚וּב לְמַ֣עַן עֲבָדֶ֔יךָ שִׁבְטֵ֖י נַחֲלָתֶֽךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5679-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          41
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-vayigash-5679-04-s02-01",
+          "sefaria_ref": "Bereshit Rabbah 84:18",
+          "display_he": "בראשית רבה פ״ד:י״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-1d305d42",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     }

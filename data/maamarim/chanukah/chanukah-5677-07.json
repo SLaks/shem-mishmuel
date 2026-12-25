@@ -792,7 +792,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -851,7 +851,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7692,
+          "composite_score": 0.7725,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -895,14 +895,64 @@
           438
         ]
       ],
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 150,
-          "char_end": 165,
-          "exact_text": "פתח חצירו ברה\"ר"
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-06-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 147,
+        "char_end": 165,
+        "exact_text": "על פתח חצירו ברה\"ר"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:ח׳:א׳",
+      "sefaria_ref": "Tosafot on Shabbat 21b:8:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.8.1",
+      "canonical_excerpt_he": "מצוה להניחה על פתח ביתו מבחוץ - ומיירי דליכא חצר אלא בית עומד סמוך לרה\"ר אבל אם יש חצר לפני הבית מצוה להניח על פתח חצר דאמר לקמן חצר שיש לה ב' פתחים צריכה ב' נרות ואמרי' נמי נר שיש לה שני פיות עולה לשני בני אדם משמע לשני בתים ואם היו מניחים על פתחי בתיהם היה לזה מימין ולזה משמאל אבל אי מניחים על פתח החצר אתי שפיר:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "קיצור לשון התוספות בשינוי קל לצורך ההקשר"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-06-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8441,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7238,
+            "relevance": 0.9,
+            "topic_alignment": 0.8046,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
         }
-      ]
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.8.1",
+      "quote_spans": [
+        [
+          108,
+          118
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5677-07-s02-01",
@@ -932,7 +982,7 @@
         "audit_id": "aud-cit-mem-chanukah-5677-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -968,8 +1018,8 @@
           309
         ]
       ],
-      "angle_id": "ang-04dc14c1",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "angle_id": "ang-2c929e02",
+      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
       "apparatus_tier": "remez"
     },
     {
@@ -999,13 +1049,13 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6774,
+          "composite_score": 0.6815,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
             "relevance": 0.7292,
-            "topic_alignment": 0.5484,
+            "topic_alignment": 0.5477,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1052,12 +1102,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6037,
+          "composite_score": 0.6039,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2966,
+            "relevance": 0.2967,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1076,7 +1126,7 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-030c6595",
+      "angle_id": "ang-925d194d",
       "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון",
       "apparatus_tier": "makor"
     },
@@ -1107,23 +1157,21 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3844,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.191,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -1165,7 +1213,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1223,7 +1271,7 @@
         "audit_id": "aud-cit-mem-chanukah-5677-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1289,7 +1337,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7564,
+          "composite_score": 0.7573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1319,8 +1367,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f125fd77",
-      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
+      "angle_id": "ang-f0e75571",
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
       "apparatus_tier": "remez"
     },
     {
@@ -1352,12 +1400,12 @@
         "audit_id": "aud-cit-cue-chanukah-5677-07-s03-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5749,
+          "composite_score": 0.5778,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3505,
-            "relevance": 0.5487,
+            "relevance": 0.5485,
             "topic_alignment": 0.4254,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1404,7 +1452,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
+          "composite_score": 0.9043,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1460,7 +1508,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1488,8 +1536,8 @@
           80
         ]
       ],
-      "angle_id": "ang-f125fd77",
-      "angle_label_he": "היפוך כוח יוון להוד והתפשטות אור התורה מחוץ להיכל",
+      "angle_id": "ang-f0e75571",
+      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
       "apparatus_tier": "remez"
     }
   ],

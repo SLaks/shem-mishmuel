@@ -130,6 +130,16 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 42,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 267,
             "replace_len": 1,
             "text": "."
@@ -212,48 +222,53 @@
         "exact_text": "יוסף משלו נתנו לו פיו שלא נשק בעבירה כו'"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ׳:ג׳",
       "sefaria_ref": "Bereshit Rabbah 90:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
-      "canonical_excerpt_he": "...טַבַּעְתּוֹ מֵעַל יָדוֹ וַיִּתֵּן אֹתָהּ עַל יַד יוֹסֵף, רַגְלָיו שֶׁלֹא פָּסְעוּ בַּעֲבֵרָה, יֵיתוּן וְיִרְכְּבוּ עַל קָרוֹכִין (בראשית מא, מג): וַיַּרְכֵּב אֹתוֹ בְּמִרְכֶּבֶת הַמִּשְׁנֶה אֲשֶׁר לוֹ, מַחֲשָׁבָה שֶׁלֹא חָשְׁבָה בַּעֲבֵרָה, תָּבֹא וְתִקָּרֵא חֲכָמָה (בראשית מא, מג): וַיִּקְרְאוּ לְפָנָיו אַבְרֵךְ, אָב בְּחָכְמָה וְרַךְ בְּשָׁנִים, אֲבָל נְבוּכַדְנֶצַּר (ירמיה נא, כז): טִפְסָר, טִפֵּשׁ בְּחָכְמָה וְשַׂר בְּשָׁנִים. (בראשית מא, מד): וַיֹּאמֶר פַּרְעֹה אֶל יוֹסֵף אֲנִי פַרְעֹה וּבִלְעָדֶיךָ לֹא יָרִים אִישׁ אֶת יָדוֹ, כְּלֵי יָדַיִם. וְאֶת רַגְלוֹ, כְּלֵי רַגְלַיִם.",
+      "canonical_excerpt_he": "וַיֹּאמֶר פַּרְעֹה אֶל יוֹסֵף, וַיָּסַר פַּרְעֹה וגו' (בראשית מא, מא מב), אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, יוֹסֵף מִשֶּׁלּוֹ נָתְנוּ לוֹ, פִּיו שֶׁלֹא נָשַׁק בַּעֲבֵרָה, (בראשית מא, מ): וְעַל פִּיךָ יִשַּׁק כָּל עַמִּי, גּוּפוֹ שֶׁלֹא נָגַע בַּעֲבֵרָה (בראשית מא, מב): וַיַּלְבֵּשׁ אֹתוֹ בִּגְדֵי שֵׁשׁ, צַוָּארוֹ שֶׁלֹא הִרְכִּין לַעֲבֵרָה (בראשית מא,",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מדויק של הרישא וקיצור ההמשך בתיבת וכו וכתיב מלא"
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-miketz-5671-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5671,
+          "composite_score": 0.9237,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.2762,
-            "relevance": 0.4182,
-            "topic_alignment": 0.5731,
+            "lexical_fidelity": 0.8687,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
+      "quote_spans": [
+        [
+          115,
+          176
+        ]
+      ],
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 90:3:1",
@@ -269,7 +284,7 @@
       ],
       "angle_id": "ang-b3d34f70",
       "angle_label_he": "ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5671-02-02",
@@ -299,7 +314,7 @@
         "audit_id": "aud-cit-miketz-5671-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -356,7 +371,7 @@
         "audit_id": "aud-cit-miketz-5671-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

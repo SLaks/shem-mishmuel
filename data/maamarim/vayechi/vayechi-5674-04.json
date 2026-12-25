@@ -241,7 +241,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 839,
+            "raw_pos": 833,
             "replace_len": 0,
             "text": "“"
           },
@@ -433,7 +433,7 @@
         "audit_id": "aud-cit-vayechi-5674-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -462,20 +462,7 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-f62dfe20",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 55,
-          "char_end": 65,
-          "exact_text": "ויקרא יעקב",
-          "quote_spans": [
-            [
-              0,
-              20
-            ]
-          ]
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-04-02",
@@ -505,12 +492,12 @@
         "audit_id": "aud-cit-vayechi-5674-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8498,
+          "composite_score": 0.8511,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7615,
+            "relevance": 0.7624,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -539,8 +526,8 @@
       "seg_index": 1,
       "source_anchor": {
         "char_start": 819,
-        "char_end": 839,
-        "exact_text": "אם לא ביד חזקה אמלוך"
+        "char_end": 833,
+        "exact_text": "אם לא ביד חזקה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -562,11 +549,11 @@
         "audit_id": "aud-cit-vc-vayechi-5674-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9028,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9401,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -619,7 +606,7 @@
         "audit_id": "aud-cit-mem-vayechi-5674-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -726,12 +713,12 @@
         "audit_id": "aud-cit-vayechi-5674-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8386,
+          "composite_score": 0.8405,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.8806,
+            "relevance": 0.8805,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -792,7 +779,7 @@
         "audit_id": "aud-cit-iv-vayechi-5674-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

@@ -166,16 +166,6 @@
             "text": "."
           },
           {
-            "raw_pos": 534,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 553,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 665,
             "replace_len": 1,
             "text": "."
@@ -782,13 +772,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5806,
+          "composite_score": 0.5863,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4559,
-            "relevance": 0.6902,
-            "topic_alignment": 0.3004,
+            "relevance": 0.6904,
+            "topic_alignment": 0.3006,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -829,10 +819,10 @@
       "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית י״ד:ו׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 14:6:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_14.6.1",
-      "canonical_excerpt_he": "...(רש\"י על בראשית י\"ד:ו'). וְאִלּוּ הָיָה כֵן הָיָה אוּנְקְלוֹס (תרגום אונקלוס על בראשית י\"ד:ו') מְתַרְגֵּם בִּשְׁמָם \"אֵילָא דְּפָארָן\", \"אֵלוֹנֵי דְּמַמְרֵא\", כְּמִנְהָגוֹ בַּשֵּׁמוֹת, וּמִי הִגִּיד לוֹ בַּמְּקוֹמוֹת הָרַבִּים הָהֵם הֲמִישׁוֹר הֵם כֻּלָּם אוֹ הָרִים הַגְּבוֹהִים. וּ\"מַמְרֵא\" שֵׁם הָאִישׁ הָאֱמֹרִי, אֲחִי אֶשְׁכֹּל וַאֲחִי עָנֵר בַּעֲלֵי בְּרִית אַבְרָם, וְהַמָּקוֹם הַהוּא שֶׁלּוֹ, כְּמוֹ שֶׁאָמַר (בראשית י\"ד:י\"ג) \"אֵלוֹנֵי מַמְרֵא הָאֱמֹרִי\" כַּאֲשֶׁר פֵּרַשְׁתִּי (רמב\"ן על בראשית י\"ב:ו')....",
+      "display_ref_he": "תרגום אונקלוס על בראשית י״ז:ב׳",
+      "sefaria_ref": "Onkelos Genesis 17:2",
+      "sefaria_url": "https://www.sefaria.org/Onkelos_Genesis_17.2",
+      "canonical_excerpt_he": "וְאֶתֵּן קְיָמִי בֵּין מֵימְרִי וּבֵינָךְ וְאַסְגֵּי יָתָךְ לַחֲדָא לַחֲדָא:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -845,20 +835,22 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6616,
+          "composite_score": 0.3784,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4141,
-            "relevance": 0.6735,
-            "topic_alignment": 0.5261,
+            "lexical_fidelity": 0.0,
+            "relevance": 0.0,
+            "topic_alignment": 0.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
@@ -866,7 +858,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_14.6.1",
+      "source_version_url": "https://www.sefaria.org/Onkelos_Genesis_17.2",
       "apparatus_tier": "remez"
     },
     {
@@ -895,7 +887,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -954,7 +946,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8785,
+          "composite_score": 0.88,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1025,7 +1017,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1056,70 +1048,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayeshev-5675-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 534,
-        "char_end": 553,
-        "exact_text": "אביו והוא יוסף שהי'"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayeshev-5675-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6529,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4875,
-            "relevance": 0.445,
-            "topic_alignment": 0.6202,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5675-01-s07-06",
-          "sefaria_ref": "Rashi on Exodus 1:5:1",
-          "display_he": "רש\"י על שמות א׳:ה׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5675-01-s07-06",
       "seg_index": 1,
       "source_anchor": {
@@ -1146,12 +1074,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7447,
+          "composite_score": 0.7453,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9695,
-            "relevance": 0.9155,
+            "relevance": 0.9153,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1176,8 +1104,8 @@
           302
         ]
       ],
-      "angle_id": "ang-97063e13",
-      "angle_label_he": "סוד גלגל העגלות והשפלות שיוסף נטל לעצמו גם בשיא גדולתו",
+      "angle_id": "ang-7f61360f",
+      "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Exodus 1:5:2",
@@ -1191,16 +1119,7 @@
           "stance_note_he": "מרחיב את כוונת רשי במשמעות הוראת השם הפרטי"
         }
       ],
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayeshev-5675-02-s01-01",
-          "sefaria_ref": "Genesis 37:2",
-          "display_he": "בראשית ל״ז:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-01",
@@ -1228,7 +1147,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1285,7 +1204,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9173,
+          "composite_score": 0.9181,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1357,7 +1276,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9328,
+          "composite_score": 0.9335,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1414,7 +1333,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8502,
+          "composite_score": 0.852,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1472,7 +1391,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9393,
+          "composite_score": 0.9401,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1531,12 +1450,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9265,
+          "composite_score": 0.9273,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9343,
-            "relevance": 0.939,
+            "relevance": 0.9391,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1588,7 +1507,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8156,
+          "composite_score": 0.8186,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
