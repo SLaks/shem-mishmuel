@@ -57,6 +57,7 @@ import {
   cssEscapeId,
   intToGematria,
   isSourceTextUnavailable,
+  computeCitationOverlapPct,
   normalizeExternalUrl,
   safeHttpUrl,
   truncateAtWordBoundary,
@@ -1209,7 +1210,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
 
     const auditId = c.verification?.audit_id ?? "";
     const audit = auditId !== "" ? auditsById[auditId] : undefined;
-    const overlapPct = Math.round((audit?.deterministic_checks?.ngram_jaccard_overlap ?? 0) * 100);
+    const overlapPct = computeCitationOverlapPct(c, audit);
 
     const witnessCount = mergedAdditionalWitnesses.length + (c.quoted_in_witnesses?.length ?? 0);
     const expoundersCount = c.expounding_sources?.length ?? 0;
@@ -1289,15 +1290,20 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
         )
       : quoteExactHe;
     const diyukAlignment = isDiyukOpen
-      ? buildDiyukWordAlignmentWithVariant(quoteDisplayHe, rawExcerpt, {
-          explicitKind: c.diyuk_check?.girsa_variant_kind,
-          hasVerbalDiyuk: c.diyuk_check?.has_verbal_diyuk,
-          diyukPhraseInSefaria: c.diyuk_check?.diyuk_phrase_in_sefaria,
-          usageRole: c.usage_role,
-          girsaNoteHe: [c.diyuk_check?.girsa_variant_note_he ?? "", c.girsa_note_he ?? ""]
-            .filter(Boolean)
-            .join(" "),
-        })
+      ? buildDiyukWordAlignmentWithVariant(
+          quoteDisplayHe,
+          rawExcerpt,
+          {
+            explicitKind: c.diyuk_check?.girsa_variant_kind,
+            hasVerbalDiyuk: c.diyuk_check?.has_verbal_diyuk,
+            diyukPhraseInSefaria: c.diyuk_check?.diyuk_phrase_in_sefaria,
+            usageRole: c.usage_role,
+            girsaNoteHe: [c.diyuk_check?.girsa_variant_note_he ?? "", c.girsa_note_he ?? ""]
+              .filter(Boolean)
+              .join(" "),
+          },
+          activeQuoteSpans,
+        )
       : null;
     const isLiturgy = isLiturgyCitation(c);
     const expoundersV2 =

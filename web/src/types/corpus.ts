@@ -394,11 +394,31 @@ export interface CitationChainNode {
   readonly unresolved_source_id?: string;
 }
 
+export interface CitationAccuracyScores {
+  readonly scorer_version?: string;
+  readonly composite_score?: number;
+  readonly weakest_dimension?: string;
+  readonly triage_tier?: string;
+  readonly dimensions?: {
+    readonly lexical_fidelity?: number;
+    readonly relevance?: number;
+    readonly topic_alignment?: number;
+    readonly surrounding_context?: number;
+    readonly work_authority_match?: number;
+    readonly span_boundary_integrity?: number;
+    readonly chain_coherence?: number;
+    readonly chronological_plausibility?: number;
+  };
+  readonly action_flags?: readonly string[];
+  readonly recommended_action?: string;
+}
+
 export interface CitationVerification {
   readonly status?: string | null;
   readonly method?: string | null;
   readonly confidence?: number | null;
   readonly audit_id?: string | null;
+  readonly accuracy_scores?: CitationAccuracyScores | null;
 }
 
 export interface QuotedInWitness {

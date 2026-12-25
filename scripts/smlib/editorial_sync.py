@@ -16,21 +16,31 @@ Pure Python stdlib module keeping `segments[].editorial.sub_segments` and
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
+
 from functools import lru_cache
 from pathlib import Path
 import re
 import sys
 from typing import Any
 
+from .schemas import EditorialSubSegmentDict
+
 _SCRIPTS_ROOT = str(Path(__file__).resolve().parents[1])
 if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
 from . import hebrew_ref_data as _hrd
-from .adaptive_patterns import load_effective_pattern_set_from_disk
+from .adaptive_patterns import (
+    load_compiled_adaptive_regex_from_disk,
+    load_effective_pattern_set_from_disk,
+    load_effective_pattern_tuple_from_disk,
+)
 from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
+    expand_divine_name,
+    expand_piotrkow_contractions,
     expand_search_abbreviations,
     fold_final_letters,
     matches_with_proclitics,
@@ -252,9 +262,21 @@ _RHETORIC_SPLIT_STEMS: frozenset[str] = frozenset(
 _EXTRA_WRAPPER_TOKENS: frozenset[str] = frozenset(
     {"בשינוי", "לשון", "מעט", "הצריך", "לענינינו", "לעניינינו", "על", "בן", "בר", "רב", "רבי", "בשם", "של"}
 )
-_PRE_LOCUS_MARKER_RE = re.compile(
-    r"(?:^|[\s,(])(?:פ['׳]|פרשת|סדר|בסדר|בש[\"״]ס|בגמ['׳]|בגמרא|במס['׳]|במסכת|בריש|בד[\"״]ה)\s*$"
-)
+
+
+def _has_pre_locus_framing_marker(pre_txt: str, *, learning_path: Path | None = None) -> bool:
+    """Return True when `pre_txt` ends with an adaptive `pre_locus_framing_markers_he` token (with 0-2 proclitics)."""
+    if not pre_txt:
+        return False
+    rx = load_compiled_adaptive_regex_from_disk(
+        "pre_locus_framing_markers_he",
+        prefix_expr=r"(?:^|[\s,(\[])(?:[ובהלמשכד]{0,2})",
+        suffix_expr=r"\s*$",
+        learning_path=learning_path,
+    )
+    return bool(rx.search(strip_diacritics(pre_txt)))
+
+
 _COMMENTARY_INTERNAL_CUE_RE = re.compile(
     r"^(?:ש?פ[יי]?רש[\"״']י|ש?פ[יי]?ר[\"״']ש[יי]|כ?מ[\"״]ש\s+רש[\"״']י|ש?פי['׳]|ו?פ[יי]?רש[\"״']י)$"
 )
@@ -294,6 +316,9 @@ def _canonical_locator_names() -> tuple[frozenset[str], frozenset[str]]:
     sources.extend(_hrd.BAVLI_TRACTATES_HE.values())
     sources.extend(v[0] for v in _hrd.TANACH_BOOKS_HE.values())
     sources.extend(_hrd.SHARED_TITLES_HE.values())
+    from .catalog import NODE_CATALOG
+
+    sources.extend(meta[4] for meta in NODE_CATALOG.values())
     for title in sources:
         clean = _clean_tok(title)
         for pref in ("פרשת ", "ספר ", "מגילת "):
@@ -426,14 +451,19 @@ def trim_anchor_token_bounds(
         clean_t0 = _clean_tok(raw_t0)
         cs_t0 = int(toks[w0]["cs"])
         pre_txt = raw_full[:cs_t0] if raw_full else ""
-        if _PRE_LOCUS_MARKER_RE.search(pre_txt):
-            if w1 - (w0 + 2) >= 1:
+        if _has_pre_locus_framing_marker(pre_txt):
+            if w1 - (w0 + 2) >= 2 and not str(toks[w0 + 2]["raw"]).startswith("("):
                 bi = f"{clean_t0} {_clean_tok(str(toks[w0 + 1]['raw']))}"
                 if bi in loc_multi:
                     w0 += 2
                     changed_head = True
                     continue
-            if clean_t0 in loc_single:
+            if (
+                clean_t0 in loc_single
+                and (w1 - w0) >= 2
+                and not str(toks[w0 + 1]["raw"]).startswith("(")
+                and not _token_matches_source(raw_t0, src_stems)
+            ):
                 w0 += 1
                 changed_head = True
                 continue
@@ -563,6 +593,7 @@ def _is_intro_or_wrapper(raw_tok: str) -> bool:
     if hit is not None and hit[0] and len(hit[1]) >= 3:
         return True
     _IN_QUOTE_CONTENT_ACRONYMS = {
+        'א"י',
         'א"ע',
         'הקב"ה',
         'קוב"ה',
@@ -583,17 +614,27 @@ def _is_intro_or_wrapper(raw_tok: str) -> bool:
         'ל"ת',
         'רמ"ח',
         'שס"ה',
+        'ביהמ"ק',
+        'כה"ג',
+        'ק"ש',
+        'ש"ש',
+        'ת"ת',
+        'רה"ר',
+        'רה"י',
     }
-    if (
-        '"' in clean
-        and clean not in _IN_QUOTE_CONTENT_ACRONYMS
-        and strip_proclitics(clean, max_strip=1, min_stem_len=3) not in _IN_QUOTE_CONTENT_ACRONYMS
-        and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", clean)
-    ):
-        return True
+    if '"' in clean:
+        is_content_acro = (
+            clean in _IN_QUOTE_CONTENT_ACRONYMS
+            or strip_proclitic_prefix(clean, _IN_QUOTE_CONTENT_ACRONYMS) is not None
+            or (len(clean) >= 4 and clean[0] == "ד" and clean[1:] in _IN_QUOTE_CONTENT_ACRONYMS)
+        )
+        if not is_content_acro and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", clean):
+            return True
     if (
         "'" in clean
         and clean not in ("הי'", "והי'", "יהי'", "אהי'", "בני'")
+        and expand_divine_name(clean) == clean
+        and expand_piotrkow_contractions(clean) == clean
         and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,2}'$", clean)
     ):
         return True
@@ -631,7 +672,8 @@ def token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
     clean = _clean_tok(raw_tok)
     if not clean:
         return False
-    c_no_q = clean.rstrip("'")
+    c_exp = expand_divine_name(expand_piotrkow_contractions(clean))
+    c_no_q = c_exp.rstrip("'") if c_exp == clean else c_exp
     nc = norm_search_text(expand_search_abbreviations(c_no_q, include_aramaic=True))
     if not nc:
         return False
@@ -681,7 +723,14 @@ def compute_quote_core(
 
     src_stems = _source_stem_set(canonical_excerpt_he) if canonical_excerpt_he.strip() else set()
 
-    while w0 < w1 and _is_intro_or_wrapper(toks[w0]["raw"]):
+    while w0 < w1 and (
+        _is_intro_or_wrapper(toks[w0]["raw"])
+        or (
+            _clean_tok(toks[w0]["raw"]) in ("וזהו", "זהו")
+            and w0 + 1 <= w1
+            and _is_intro_or_wrapper(toks[w0 + 1]["raw"])
+        )
+    ):
         # Never strip an ambiguous wrapper token (`רב`, `רבי`, `על`, `בן`, `אמר`, `אמרו`, etc.)
         # when it actually matches the canonical source text (e.g. `רב כחו של יוסף בני`).
         clean_head = _clean_tok(toks[w0]["raw"])
@@ -1016,6 +1065,153 @@ def _is_eligible_for_curly_quotes(cit: dict[str, Any], seg_raw: str) -> bool:
     return True
 
 
+_LONG_SEG_SPLIT_THRESHOLD_CHARS = 1600
+_LONG_SEG_MIN_PART_CHARS = 380
+
+
+@lru_cache(maxsize=16)
+def _compile_long_seg_transition_re(cues: tuple[str, ...]) -> re.Pattern[str]:
+    branches: list[str] = []
+    for cue in sorted(cues, key=lambda c: (-len(c), c)):
+        esc = re.escape(cue).replace(r"\ ", r"\s+").replace(r"\"", r'["״]').replace(r"\'", r"['׳]")
+        if cue == "והנה":
+            branches.append(rf"{esc}\s+(?!זה\b)")
+        else:
+            branches.append(rf"{esc}(?=\s)")
+    if not branches:
+        return re.compile(r"(?!x)x")
+    alt = "|".join(branches)
+    return re.compile(rf"(?:,\s+|:\s+|\.\s+|\]\s+)(?=\[?(?:{alt}))")
+
+
+def _get_long_seg_transition_re(*, learning_path: Path | None = None) -> re.Pattern[str]:
+    cues = load_effective_pattern_tuple_from_disk("long_segment_split_transitions_he", learning_path=learning_path)
+    return _compile_long_seg_transition_re(cues)
+
+
+def _summarize_sub_segment_step_he(sub_raw: str, part_idx: int) -> str:
+    """Derive a concise unpointed Hebrew `step_he` summary (`8..90` chars) without mirroring the full slice."""
+    cleaned = strip_diacritics(sub_raw or "").strip().lstrip("[(").strip()
+    cleaned = expand_search_abbreviations(
+        expand_divine_name(expand_piotrkow_contractions(cleaned)),
+        include_aramaic=False,
+    )
+    cleaned = re.sub(r"[^\u05D0-\u05EA\s]", " ", cleaned)
+    words = [w for w in cleaned.split() if len(w) >= 2]
+    while words and words[0] in (
+        "ונראה",
+        "ולפי",
+        "דרכנו",
+        "האמור",
+        "ומעתה",
+        "יובן",
+        "ובזה",
+        "דהנה",
+        "והנה",
+        "יש",
+        "לומר",
+        "לפרש",
+    ):
+        words.pop(0)
+    core = " ".join(words[:9]).strip()
+    if len(core) < 6:
+        core = f"שלב במהלך הדרוש חלק {part_idx}"
+    summary = f"שלב בביאור {core}" if core == strip_diacritics(sub_raw or "").strip() else core
+    return summary[:110].strip()
+
+
+def propose_long_segment_sub_segments(
+    raw: str,
+    seg_cits: Sequence[Mapping[str, Any]],
+    seg_self_refs: Sequence[Mapping[str, Any]],
+    *,
+    threshold_chars: int = _LONG_SEG_SPLIT_THRESHOLD_CHARS,
+) -> list[EditorialSubSegmentDict]:
+    """Deterministically split unsplit `> 1,600`-char segments into 2-3 balanced sub-segments at depth-0 discourse transitions."""
+    if not raw or len(raw) <= threshold_chars:
+        return []
+
+    protected: list[tuple[int, int]] = []
+    for cit in seg_cits:
+        for anc in [cit.get("source_anchor"), *(cit.get("extra_anchors") or [])]:
+            if isinstance(anc, Mapping):
+                cs_a, ce_a = int(anc.get("char_start") or 0), int(anc.get("char_end") or 0)
+                if ce_a > cs_a:
+                    protected.append((max(0, cs_a - 10), min(len(raw), ce_a + 2)))
+    for sr in seg_self_refs:
+        anc_s = sr.get("source_anchor")
+        if isinstance(anc_s, Mapping):
+            cs_s, ce_s = int(anc_s.get("char_start") or 0), int(anc_s.get("char_end") or 0)
+            if ce_s > cs_s:
+                protected.append((max(0, cs_s - 6), min(len(raw), ce_s + 2)))
+
+    depth_at = [0] * (len(raw) + 1)
+    cur_d = 0
+    for idx_ch, ch in enumerate(raw):
+        depth_at[idx_ch] = cur_d
+        if ch in "([":
+            cur_d += 1
+        elif ch in ")]" and cur_d > 0:
+            cur_d -= 1
+    depth_at[len(raw)] = cur_d
+
+    cand_splits: list[int] = []
+    for m_tr in _get_long_seg_transition_re().finditer(raw):
+        sp = m_tr.end()
+        if sp < _LONG_SEG_MIN_PART_CHARS or (len(raw) - sp) < _LONG_SEG_MIN_PART_CHARS:
+            continue
+        if depth_at[sp] != 0:
+            continue
+        if any(p_lo < sp < p_hi for p_lo, p_hi in protected):
+            continue
+        pre_toks = raw[max(0, sp - 28) : sp].split()
+        if pre_toks and _is_trailing_open_introducer(pre_toks[-1]):
+            continue
+        cand_splits.append(sp)
+
+    if not cand_splits:
+        return []
+
+    target_parts = 3 if len(raw) >= 2200 and len(cand_splits) >= 2 else 2
+    chosen: list[int] = []
+    if target_parts == 3:
+        t1, t2 = len(raw) / 3.0, (2.0 * len(raw)) / 3.0
+        best_pair: tuple[float, int, int] | None = None
+        for i_a, s1 in enumerate(cand_splits):
+            for s2 in cand_splits[i_a + 1 :]:
+                if (s2 - s1) < _LONG_SEG_MIN_PART_CHARS:
+                    continue
+                cost = abs(s1 - t1) + abs(s2 - t2)
+                if best_pair is None or cost < best_pair[0]:
+                    best_pair = (cost, s1, s2)
+        if best_pair is not None:
+            chosen = [best_pair[1], best_pair[2]]
+    if not chosen:
+        mid_pt = len(raw) / 2.0
+        chosen = [min(cand_splits, key=lambda x: abs(x - mid_pt))]
+
+    bounds = [0, *chosen, len(raw)]
+    out_subs: list[EditorialSubSegmentDict] = []
+    for idx_b in range(len(bounds) - 1):
+        rs_b = bounds[idx_b]
+        re_b = bounds[idx_b + 1]
+        while rs_b < re_b and raw[rs_b].isspace():
+            rs_b += 1
+        while re_b > rs_b and raw[re_b - 1].isspace():
+            re_b -= 1
+        if re_b <= rs_b:
+            return []
+        out_subs.append(
+            {
+                "sub_index": idx_b + 1,
+                "raw_start": rs_b,
+                "raw_end": re_b,
+                "step_he": _summarize_sub_segment_step_he(raw[rs_b:re_b], idx_b + 1),
+            }
+        )
+    return out_subs if len(out_subs) >= 2 else []
+
+
 def sync_segment_editorial(
     seg: dict[str, Any],
     seg_cits: list[dict[str, Any]],
@@ -1039,7 +1235,14 @@ def sync_segment_editorial(
         "punct_edits": [dict(pe) for pe in (ed or {}).get("punct_edits", [])],
     }
 
-    subs = [dict(sb) for sb in (ed or {}).get("sub_segments", [])]
+    subs: list[Any] = [dict(sb) for sb in (ed or {}).get("sub_segments", [])]
+    if (
+        not subs
+        and create_if_missing
+        and len(raw) > _LONG_SEG_SPLIT_THRESHOLD_CHARS
+        and seg.get("discourse_role") != "year_header"
+    ):
+        subs = [dict(s) for s in propose_long_segment_sub_segments(raw, seg_cits, seg_self_refs or ())]
     if subs:
         solve_sub_segment_boundaries(raw, subs, seg_cits, seg_self_refs, seg=seg)
         # Strip trailing whitespace on final sub_segment as well

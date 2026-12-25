@@ -324,4 +324,31 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
     const stampedHtml = injectUrlHashesIntoHtml(simulatedBuiltHtml, devUrlHashes);
     assertHtmlEmbedsAllNonBundledHashes(stampedHtml, "index.html", devUrlHashes);
   });
+
+  it("citation verification.accuracy_scores stay within finite [0, 1] structural bounds", () => {
+    const files = listJsonFiles(CORPUS_DIR);
+    let scoredCount = 0;
+    for (const file of files) {
+      const doc = JSON.parse(fs.readFileSync(file, "utf8")) as Maamar;
+      for (const cit of doc.citations ?? []) {
+        const acc = cit.verification?.accuracy_scores;
+        if (acc === undefined || acc === null) continue;
+        scoredCount++;
+        if (acc.composite_score !== undefined) {
+          assert.ok(
+            Number.isFinite(acc.composite_score) && acc.composite_score >= 0 && acc.composite_score <= 1,
+            `Out-of-bounds composite_score in ${doc.maamar_id} ${cit.citation_id}`,
+          );
+        }
+        const dims = acc.dimensions ?? {};
+        for (const [dimName, val] of Object.entries(dims)) {
+          assert.ok(
+            typeof val === "number" && Number.isFinite(val) && val >= 0 && val <= 1,
+            `Out-of-bounds ${dimName} in ${doc.maamar_id} ${cit.citation_id}`,
+          );
+        }
+      }
+    }
+    assert.ok(scoredCount > 0, "Expected scored citations with verification.accuracy_scores");
+  });
 });

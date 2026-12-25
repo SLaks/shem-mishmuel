@@ -222,7 +222,7 @@ def iter_explicit_quote_cue_windows(
                 pre_words = norm_search_text(raw[max(0, vcs - 18) : vcs], expand_abbr=False).split()
                 if pre_words and pre_words[-1] in active_subj_verbs:
                     continue
-            tail = raw[vce : min(len(raw), vce + 112)]
+            tail = raw[vce : min(len(raw), vce + 160)]
             ws_pos = 0
             while ws_pos < len(tail) and tail[ws_pos].isspace():
                 ws_pos += 1
@@ -236,7 +236,7 @@ def iter_explicit_quote_cue_windows(
             q_base = vce + ws_pos
             tok_matches: list[tuple[int, int, str, str]] = []
             stopped_gloss_tok = ""
-            max_toks = 8 if stratum_id == "tanach" else 10
+            max_toks = 14 if stratum_id == "tanach" else 18
             for tm in re.finditer(r"\S+", sub_tail):
                 rt = tm.group(0)
                 clean_rt = norm_quotes(rt.strip('.,;:?!()[]"״“”‘’'))
@@ -307,10 +307,21 @@ def fold_title_plene(phrase: str) -> str:
 
 
 def is_postpositive_authority_span(raw: str, cs: int, ce: int) -> tuple[bool, int]:
-    """Return `(True, cue_char_start)` when `raw[cs:ce]` is closed by `[,.;:?!)]` and preceded by `[ו]כמ"ש`."""
+    """Return `(True, cue_char_start)` when `raw[cs:ce]` is a postpositive clause-closing attribution."""
     if not raw or cs <= 0 or ce > len(raw):
         return False, cs
     tail = raw[ce : min(len(raw), ce + 24)]
+    surf_nq = norm_quotes(raw[cs:ce]).strip()
+    # Fused `כב<Authority>` / `וכב<Authority>` (`כבמדרש`, `כבזוה"ק`, `כברש"י`) closing an open >=2-word clause
+    if surf_nq.startswith(("כב", "וכב")) and len(surf_nq) >= 5:
+        pre_clause_full = re.split(r"[.?!,:;]", raw[max(0, cs - 80) : cs])[-1]
+        pre_words_f = [w for w in pre_clause_full.split() if len(_norm_tok(w)) >= 2]
+        if (
+            len(pre_words_f) >= 2
+            and _norm_tok(pre_words_f[-1]) not in ("איתא", "מבואר", "מפורש", "נראה", "הנה", "דהנה", "והנה")
+            and bool(re.match(r"^(?:\s*[,.;:?!)]|\s+ו[א-ת\"״'׳]{2,})", tail))
+        ):
+            return True, cs
     # Allow optional trailing honorific `ז"ל`/`שם` or 1-word parsha/book/section locator (`בראשית,`, `בהקדמתו,`, `בפרשתנו,`) before closing punctuation
     m_close = re.match(
         r"^(?:\s+(?:ז[\"״]ל|זצ[\"״]ל|שם|בהקדמתו|בפרשתנו|בפ[\"״׳']\s*[א-ת]{2,9}|בראשית|שמות|ויקרא|במדבר|דברים|ח[\"״][א-ד]))?\s*[,.;:?!)]",
@@ -896,7 +907,7 @@ def extract_segment_obligations(
 
 
 _GENERIC_STRATUM_AUTHORITY_IDS: frozenset[str] = frozenset(
-    {"zohar", "midrash", "shas", "bavli", "yerushalmi", "mishnah", "tosefta", "tanach"}
+    {"midrash", "shas", "bavli", "yerushalmi", "mishnah", "tosefta", "tanach"}
 )
 
 
@@ -1197,6 +1208,23 @@ def mine_and_record_note88_pattern_feedback(
     gloss_stops = {norm_quotes(t) for t in get_effective_pattern_tokens("verse_quote_gloss_stop_cues_he", store)}
     topic_stems = get_effective_pattern_tokens("topic_framing_prepositions_he", store)
     part_stems = get_effective_pattern_tokens("quote_left_edge_particle_stems_he", store)
+    right_part_stems = get_effective_pattern_tokens("quote_right_edge_particle_stems_he", store)
+    right_dangling = get_effective_pattern_tokens("quote_right_edge_dangling_tails_he", store)
+    bmak_cues = sorted(get_effective_pattern_tuple("bmak_locus_cues_he", store), key=len, reverse=True)
+    pre_locus_markers = sorted(
+        get_effective_pattern_tuple("pre_locus_framing_markers_he", store), key=len, reverse=True
+    )
+    split_transitions = sorted(
+        get_effective_pattern_tuple("long_segment_split_transitions_he", store), key=len, reverse=True
+    )
+    concept_eq_pairs = sorted(get_effective_pattern_tokens("conceptual_equivalence_pairs_he", store))
+    metalang_phrases = sorted(
+        get_effective_pattern_tuple("non_citational_metalanguage_he", store), key=len, reverse=True
+    )
+    from .editorial_sync import _canonical_locator_names
+    from .hebrew_text import strip_diacritics
+
+    loc_single_m, loc_multi_m = _canonical_locator_names()
 
     rab_cats = frozenset(
         {"bavli", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha", "yerushalmi", "zohar_kabbalah"}
@@ -1247,7 +1275,38 @@ def mine_and_record_note88_pattern_feedback(
             "verse_quote_gloss_stop_cues_he": set(),
             "topic_framing_prepositions_he": set(),
             "quote_left_edge_particle_stems_he": set(),
+            "quote_right_edge_particle_stems_he": set(),
+            "quote_right_edge_dangling_tails_he": set(),
+            "bmak_locus_cues_he": set(),
+            "conceptual_equivalence_pairs_he": set(),
+            "pre_locus_framing_markers_he": set(),
+            "long_segment_split_transitions_he": set(),
+            "non_citational_metalanguage_he": set(),
         }
+
+        # Mine verified self_refs BMAK cues
+        for sr_m in doc.get("self_refs") or []:
+            if isinstance(sr_m, Mapping):
+                sr_ex = norm_quotes(strip_diacritics(str((sr_m.get("source_anchor") or {}).get("exact_text") or "")))
+                for bc in bmak_cues:
+                    if norm_quotes(bc) in sr_ex:
+                        observed["bmak_locus_cues_he"].add(bc)
+                        break
+
+        # Mine verified sub-segment split transition openers (`sub_segments[1:]`)
+        for seg_m in doc.get("segments") or []:
+            if not isinstance(seg_m, Mapping):
+                continue
+            s_raw_m = norm_quotes(strip_diacritics(str(seg_m.get("source_raw") or "")))
+            subs_m = list((seg_m.get("editorial") or {}).get("sub_segments") or [])
+            for sb_m in subs_m[1:]:
+                if isinstance(sb_m, Mapping):
+                    rs_m = int(sb_m.get("raw_start") or 0)
+                    head_m = s_raw_m[rs_m : min(len(s_raw_m), rs_m + 32)].lstrip("([ ")
+                    for tr_c in split_transitions:
+                        if head_m.startswith(norm_quotes(tr_c) + " "):
+                            observed["long_segment_split_transitions_he"].add(tr_c)
+                            break
 
         for si, raw in segs_by_idx.items():
             if not raw:
@@ -1328,11 +1387,43 @@ def mine_and_record_note88_pattern_feedback(
                         matched_cue_group = "liturgy_targum_explicit_quote_cues_he"
                 if matched_cue_group and matched_seed:
                     observed[matched_cue_group].add(matched_seed)
+                if cat == "tanach" or (matched_cue_group and matched_seed):
                     after_tok_m = re.match(r"^[\s,.;:]*(\S+)", raw[ce : min(len(raw), ce + 24)])
                     if after_tok_m is not None:
                         aft_clean = norm_quotes(after_tok_m.group(1).strip('.,;:?!()[]"״“”‘’'))
                         if aft_clean in gloss_stops:
                             observed["verse_quote_gloss_stop_cues_he"].add(aft_clean)
+                        elif (
+                            2 <= len(aft_clean) <= 6
+                            and re.fullmatch(r"[א-ת]+", aft_clean)
+                            and not aft_clean.startswith("ו")
+                            and not raw[max(0, ce - 1) : ce + 2].strip().startswith(".")
+                            and aft_clean not in {"אמר", "אמרו", "כתוב", "כתיב", "נאמר"}
+                        ):
+                            from .hebrew_norm import skeleton_vav_yod, strip_proclitics
+
+                            can_v_m = norm_quotes(strip_diacritics(str(c.get("canonical_excerpt_he") or "")))
+                            if aft_clean not in can_v_m.split():
+                                post_two = [
+                                    norm_quotes(t.strip('.,;:?!()[]"״“”‘’'))
+                                    for t in raw[ce : min(len(raw), ce + 36)].split()[1:3]
+                                ]
+                                ex_skels = {
+                                    strip_proclitics(
+                                        skeleton_vav_yod(norm_quotes(t.strip('.,;:?!()[]"״“”‘’'))),
+                                        max_strip=1,
+                                        min_stem_len=3,
+                                    )
+                                    for t in ex.split()
+                                    if len(t.strip('.,;:?!()[]"״“”‘’')) >= 4
+                                }
+                                post_skels = {
+                                    strip_proclitics(skeleton_vav_yod(pw), max_strip=1, min_stem_len=3)
+                                    for pw in post_two
+                                    if len(pw) >= 4
+                                }
+                                if ex_skels and (ex_skels & post_skels):
+                                    observed["verse_quote_gloss_stop_cues_he"].add(aft_clean)
 
                 # Pre-complementizer topic-framing preposition (`בענין <NP> שישראל...`)
                 first_w = _norm_tok(ex.split()[0]) if ex.split() else ""
@@ -1348,6 +1439,64 @@ def mine_and_record_note88_pattern_feedback(
                     ph_p = strip_proclitic_prefix(first_w, part_stems, allow_leading_he_drop=False)
                     if ph_p is not None:
                         observed["quote_left_edge_particle_stems_he"].add(ph_p[1])
+
+                # Witness-attested right-edge particle/clitic (`לה`, `לו`, `כולו`, `ה'`) & outside discourse opener
+                last_raw_w = norm_quotes(ex.split()[-1].strip('.,;:?!()[]"״“”‘’')) if ex.split() else ""
+                if last_raw_w:
+                    if last_raw_w in right_part_stems:
+                        observed["quote_right_edge_particle_stems_he"].add(last_raw_w)
+                    else:
+                        ph_r = strip_proclitic_prefix(
+                            _norm_tok(last_raw_w), right_part_stems, allow_leading_he_drop=False
+                        )
+                        if ph_r is not None:
+                            observed["quote_right_edge_particle_stems_he"].add(ph_r[1])
+                out_tail_m = re.match(r"^[\s,.;:]+(\S+)", raw[ce : min(len(raw), ce + 24)])
+                if out_tail_m is not None:
+                    out_clean = norm_quotes(out_tail_m.group(1).strip('.,;:?!()[]"״“”‘’'))
+                    if out_clean in right_dangling:
+                        observed["quote_right_edge_dangling_tails_he"].add(out_clean)
+
+                # Mine `<pre_locus_marker> <Locator> <verified_quote>` frames (`במדרש תולדות ויצא הראשון...`)
+                pre_loc_win = norm_quotes(strip_diacritics(raw[max(0, cs - 36) : cs])).strip()
+                pre_loc_toks = [t.strip(".,;:?!()[]") for t in pre_loc_win.split() if t.strip(".,;:?!()[]")]
+                if len(pre_loc_toks) >= 2:
+                    last_loc = pre_loc_toks[-1]
+                    prev_mkr = pre_loc_toks[-2]
+                    is_loc = (last_loc in loc_single_m) or (
+                        len(pre_loc_toks) >= 3 and f"{pre_loc_toks[-2]} {last_loc}" in loc_multi_m
+                    )
+                    cand_mkr = (
+                        pre_loc_toks[-3]
+                        if (len(pre_loc_toks) >= 3 and f"{pre_loc_toks[-2]} {last_loc}" in loc_multi_m)
+                        else prev_mkr
+                    )
+                    if is_loc:
+                        hit_mkr = strip_proclitic_prefix(cand_mkr, pre_locus_markers, allow_leading_he_drop=False)
+                        if hit_mkr is not None:
+                            observed["pre_locus_framing_markers_he"].add(hit_mkr[1])
+
+                # Mine verified conceptual equivalence pairs bridging `exact_text` <-> `canonical_excerpt_he`
+                can_ex_m = norm_quotes(strip_diacritics(str(c.get("canonical_excerpt_he") or "")))
+                if can_ex_m:
+                    ex_n_m = norm_quotes(strip_diacritics(ex))
+                    for eq_p in concept_eq_pairs:
+                        if "=>" not in eq_p:
+                            continue
+                        lhs_e, rhs_e = eq_p.split("=>", 1)
+                        if (lhs_e in ex_n_m and rhs_e in can_ex_m) or (rhs_e in ex_n_m and lhs_e in can_ex_m):
+                            observed["conceptual_equivalence_pairs_he"].add(eq_p)
+
+            # Mine unanchored non-citational metalanguage occurring outside all citation spans in segment
+            for ml_p in metalang_phrases:
+                ml_n = norm_quotes(ml_p)
+                idx_ml = norm_raw.find(ml_n)
+                if idx_ml >= 0 and not any(
+                    max(idx_ml, int((cc.get("source_anchor") or {}).get("char_start") or 0))
+                    < min(idx_ml + len(ml_n), int((cc.get("source_anchor") or {}).get("char_end") or 0))
+                    for cc in scits
+                ):
+                    observed["non_citational_metalanguage_he"].add(ml_p)
 
         for pat_id, toks in observed.items():
             if not toks:

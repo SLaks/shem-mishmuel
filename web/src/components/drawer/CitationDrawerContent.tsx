@@ -10,7 +10,12 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Citation, CollectiveMotifWitness } from "../../types/corpus.ts";
-import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
+import {
+  computeCitationOverlapPct,
+  intToGematria,
+  normalizeExternalUrl,
+  safeHttpUrl,
+} from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import {
   handleMaamarChipClick,
@@ -88,7 +93,7 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
     (occ) => !(occ.maamar_id === currentMaamarId && occ.citation_id === cit.citation_id),
   );
 
-  const primaryUrl = safeHttpUrl(cit.source_url || cit.sefaria_url);
+  const primaryUrl = normalizeExternalUrl(cit.source_url || cit.sefaria_url);
   const prov = cit.source_provider || "sefaria";
   const provLbl = prov !== "sefaria" ? providerLabelUi(uiLang, prov) : "";
   const primaryBtnLabel =
@@ -97,7 +102,7 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
       : dict.openSourceOnProvider(providerLabelUi(uiLang, prov));
 
   const hasChain = (cit.cited_via?.length ?? 0) > 0 || (cit.chain_children?.length ?? 0) > 0;
-  const overlapPct = Math.round((audit?.deterministic_checks?.ngram_jaccard_overlap ?? 0) * 100);
+  const overlapPct = computeCitationOverlapPct(cit, audit);
 
   return (
     <>

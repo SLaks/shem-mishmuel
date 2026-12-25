@@ -76,6 +76,8 @@ SKIP_GERESH_EXACT: set[str] = {
     "ר'",
     "הכ'",
     "פרחי'",
+    "אפו'",
+    "בחו'",
 }
 _SKIP_GERESH_MULTI_LETTER_STEMS: frozenset[str] = frozenset(
     s for s in SKIP_GERESH_EXACT if len(HEBREW_LETTER_RE.findall(s)) >= 2
@@ -87,7 +89,6 @@ EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
     "בחי'": "בחינת",
     "הו'": "הוא",
     "אבו'": "אבוא",
-    "אפו'": "אפוא",
 }
 
 

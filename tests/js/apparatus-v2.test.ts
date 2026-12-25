@@ -269,6 +269,36 @@ describe("Apparatus 2.0: liturgy category, girsa_variant_kind, Expounders 2.0, D
     assert.ok(memRes);
     assert.equal(memRes.kind, "memory_paraphrase");
     assert.equal(memRes.provenance, "deterministic_heuristic");
+
+    // 6. Proclitic variant inside surrounding Dibur HaMatchil + trailing clause (Item 35: Rashi Gen 49:4:1)
+    const rashiProcliticDiff = diffQuoteAgainstSource(
+      "הפחז והבהלה אשר מהרת להראות כעסך כמים הללו הממהרים במרוצתם",
+      "פחז כמים. הפחז והבהלה אשר מהרת להראות כעסך כמים הללו הממהרים למרוצתם, לכך אל תותר",
+      { trimLongSourceContext: true, contextTokens: 3 },
+    );
+    const rashiProcliticRes = classifyGirsaVariantKind(rashiProcliticDiff);
+    assert.ok(rashiProcliticRes);
+    assert.equal(rashiProcliticRes.kind, "alternative_girsa");
+
+    // 7. Verbatim quote inside surrounding Dibur HaMatchil + trailing clause stays exact_match
+    const rashiExactDiff = diffQuoteAgainstSource(
+      "הפחז והבהלה אשר מהרת להראות כעסך כמים הללו הממהרים למרוצתם",
+      "פחז כמים. הפחז והבהלה אשר מהרת להראות כעסך כמים הללו הממהרים למרוצתם, לכך אל תותר",
+      { trimLongSourceContext: true, contextTokens: 3 },
+    );
+    const rashiExactRes = classifyGirsaVariantKind(rashiExactDiff);
+    assert.ok(rashiExactRes);
+    assert.equal(rashiExactRes.kind, "exact_match");
+
+    // 8. Leading/trailing edge proclitic variant also classifies as alternative_girsa
+    const edgeProcliticDiff = diffQuoteAgainstSource(
+      "ובתורה הזיין לפניה ולאחריה",
+      "דבר אחר: התורה הזיין לפניה ולאחריה, שנאמר סביב לה",
+      { trimLongSourceContext: true, contextTokens: 3 },
+    );
+    const edgeProcliticRes = classifyGirsaVariantKind(edgeProcliticDiff);
+    assert.ok(edgeProcliticRes);
+    assert.equal(edgeProcliticRes.kind, "alternative_girsa");
   });
 
   it("groups Expounders 2.0 by stance & Midrash/Rashi supercommentaries and builds 2-column Disputation pairs", () => {

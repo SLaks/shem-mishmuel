@@ -1,7 +1,7 @@
 import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings, providerLabelUi } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
-import { safeHttpUrl } from "../../utils/format.ts";
+import { normalizeExternalUrl } from "../../utils/format.ts";
 
 export interface SourceLicenseFields {
   readonly source_provider?: string | null;
@@ -27,9 +27,15 @@ export const SourceLicenseBar = memo(function SourceLicenseBar({
   if (prov === "unavailable") return null;
 
   const lic = (item.source_license || "").trim();
-  const licUrl = safeHttpUrl(item.source_license_url);
   const verTitle = (item.source_version_title || "").trim();
-  const verUrl = safeHttpUrl(item.source_version_url);
+  const verUrl = normalizeExternalUrl(item.source_version_url);
+  const rawLicUrl = normalizeExternalUrl(item.source_license_url);
+  const licUrl =
+    lic === "See Sefaria Source Edition" &&
+    (rawLicUrl === "" || rawLicUrl === "https://www.sefaria.org/terms") &&
+    verUrl.startsWith("https://www.sefaria.org/")
+      ? verUrl
+      : rawLicUrl;
   if (!lic && !verTitle) return null;
 
   const dict = getUiStrings(uiLang);

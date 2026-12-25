@@ -48,6 +48,8 @@ from shard_finalizer import scrub_collective_witness_chunks
 from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
+    get_cached_learning_store,
+    mine_corpus_nikud_and_rt_consensus,
     mine_corpus_span_edge_particles,
 )
 from smlib.audits_store import load_audits_doc
@@ -251,9 +253,49 @@ def refresh_shard_in_place(
                 changed = True
                 stats["angle_labels_cleaned"] += 1
 
-    # Fix 4: sanitize & verify girsa notes before re-highlighting
+    # Fix 4: sanitize & verify girsa notes + deterministic proclitic-swap `alternative_girsa` sync
+    import detect_typos as dt
+    import enrich_phase2_apparatus as epa
+    import rashei_tevos_resolver as rtr
+
+    rt_ctx_ov = rtr.load_contextual_overrides()
+    mid_doc = str(doc.get("maamar_id") or "")
+    for seg in doc.get("segments") or []:
+        if not isinstance(seg, dict):
+            continue
+        s_i = int(seg.get("seg_index") or 0)
+        new_rts = rtr.extract_rashei_tevos(
+            str(seg.get("source_raw") or ""),
+            maamar_id=mid_doc,
+            seg_index=s_i,
+            contextual_overrides=rt_ctx_ov,
+            learning_path=learning_path,
+        )
+        if new_rts != (seg.get("rashei_tevos") or []):
+            seg["rashei_tevos"] = new_rts
+            changed = True
+            stats["rashei_tevos_refreshed_segments"] += 1
+
+    n_geresh_tp = dt.apply_known_geresh_ocr_typos_to_shard(doc, learning_path=learning_path)
+    if n_geresh_tp:
+        changed = True
+        stats["geresh_ocr_typos_added"] += n_geresh_tp
+
     for cit in doc.get("citations") or []:
         dc = cit.get("diyuk_check")
+        if isinstance(dc, dict):
+            ex_txt_g = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+            can_ex_g = str(cit.get("canonical_excerpt_he") or "")
+            if (
+                ex_txt_g
+                and can_ex_g
+                and str(cit.get("citation_mode") or "") in ("direct_quote", "composite_quote", "paraphrase")
+            ):
+                g_diff = epa.compute_girsa_word_diff(ex_txt_g, can_ex_g)
+                if g_diff.heuristic_kind == "alternative_girsa" and dc.get("girsa_variant_kind") != "alternative_girsa":
+                    dc["girsa_variant_kind"] = "alternative_girsa"
+                    changed = True
+                    stats["girsa_variant_kind_upgraded"] += 1
         if isinstance(dc, dict) and dc.get("girsa_variant_note_he"):
             old_gn = str(dc.get("girsa_variant_note_he") or "")
             new_gn = ccb.sanitize_and_verify_girsa_note(
@@ -348,7 +390,7 @@ def _run_refresh(
 
         shard_only_docs = [d for _, d in loaded]
 
-        def _mine_all_patterns(store: AdaptiveLearningStore) -> tuple[int, int]:
+        def _mine_all_patterns(store: AdaptiveLearningStore) -> tuple[int, int, int, int]:
             n_edge = mine_corpus_span_edge_particles(
                 shard_only_docs,
                 store,
@@ -359,12 +401,24 @@ def _run_refresh(
                 store,
                 run_id="refresh_note88_patterns_v1",
             )
-            return n_edge, n_pat
+            import detect_typos as _dt_mine
 
-        mined, mined_pat = AdaptiveLearningStore.locked_update(learning_path, _mine_all_patterns)
+            n_nk, n_rt = mine_corpus_nikud_and_rt_consensus(
+                shard_only_docs,
+                store,
+                run_id="refresh_nikud_rt_consensus_v1",
+            )
+            _dt_mine.mine_rare_geresh_ocr_swaps_to_learning(
+                shard_only_docs,
+                store,
+                run_id="refresh_geresh_swaps_v1",
+            )
+            return n_edge, n_pat, n_nk, n_rt
+
+        mined, mined_pat, mined_nk, mined_rt = AdaptiveLearningStore.locked_update(learning_path, _mine_all_patterns)
         print(
-            f"[adaptive-learning] mined/recorded {mined} left-edge particle + "
-            f"{mined_pat} Note-88 pattern observation(s) -> {learning_path}"
+            f"[adaptive-learning] mined/recorded {mined} edge-particle + "
+            f"{mined_pat} Note-88 pattern + {mined_nk} nikud + {mined_rt} RT observation(s) -> {learning_path}"
         )
 
     overrides = ch.load_overrides()
@@ -380,16 +434,31 @@ def _run_refresh(
     snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str]]] = {}
     with open_sqlite(sqlite_path, readonly=True) as con:
         cur = con.cursor()
-        for sp, doc in loaded:
-            mid_k = str(doc.get("maamar_id") or sp.stem)
-            snapshots[mid_k] = (
+        import temporal_selfref_resolver as tsr
+        from smlib.editorial_sync import sync_shard_editorial as _sync_sr_ed
+
+        for _sp_s, _doc_s in loaded:
+            _mid_s = str(_doc_s.get("maamar_id") or _sp_s.stem)
+            snapshots[_mid_s] = (
                 [
                     (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
-                    for s in (doc.get("segments") or [])
+                    for s in (_doc_s.get("segments") or [])
                 ],
-                [str(c.get("citation_id") or "") for c in (doc.get("citations") or [])],
+                [str(c.get("citation_id") or "") for c in (_doc_s.get("citations") or [])],
             )
-            if refresh_shard_in_place(
+        loaded_by_mid = {str(d.get("maamar_id") or sp.stem): d for sp, d in loaded}
+        n_sr_all, sr_changed_mids = tsr.harvest_high_confidence_selfrefs(
+            loaded_by_mid,
+            con,
+            store=get_cached_learning_store(learning_path),
+        )
+        if n_sr_all:
+            stats["selfrefs_harvested"] += n_sr_all
+            for sr_mid in sr_changed_mids:
+                _sync_sr_ed(loaded_by_mid[sr_mid], create_if_missing=False)
+        for sp, doc in loaded:
+            mid_k = str(doc.get("maamar_id") or sp.stem)
+            did_change = refresh_shard_in_place(
                 doc,
                 sqlite_cur=cur,
                 sqlite_conn=con,
@@ -397,7 +466,8 @@ def _run_refresh(
                 overrides=overrides,
                 learning_path=learning_path,
                 stats=stats,
-            ):
+            )
+            if did_change or mid_k in sr_changed_mids:
                 post_segs = [
                     (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
                     for s in (doc.get("segments") or [])

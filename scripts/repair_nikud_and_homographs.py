@@ -1205,16 +1205,36 @@ def overlay_uncited_shingles(
     return applied
 
 
+def _extract_proclitic_stripped_pointed_stem(core: str, ch_core: str) -> tuple[str, str] | None:
+    """If `ch_core` starts with a 1-letter proclitic (`ב/כ/ל/מ/ה/ו/ש/ד`) before a `>= 4`-letter stem, return `(stem_cons, stem_pointed)`."""
+    if (
+        len(core) < 5
+        or not (is_valid_proclitic_prefix(core[:1]) or core[0] == "ד")
+        or not re.fullmatch(r"[א-ת]+", core)
+    ):
+        return None
+    cl = na.cluster_hebrew(ch_core)
+    if len(cl) != len(core) or cl[0][0] != core[0]:
+        return None
+    stem_cons = core[1:]
+    stem_pointed = strip_spurious_leading_dagesh("".join(c + mk for c, mk in cl[1:]))
+    if not na.has_vowel(stem_pointed):
+        return None
+    return stem_cons, stem_pointed
+
+
 def propagate_canonical_vocalization_in_maamar(
     seg_records: list[dict[str, Any]],
     *,
     mid: str = "",
     provenance_out: dict[str, Any] | None = None,
 ) -> int:
-    """Propagate canonical-overlay vocalization to every same-stem repeat in the maamar (even when citation is anaphoric)."""
+    """Propagate canonical-overlay vocalization to same-stem and proclitic-variant repeats in the maamar."""
     bigram_map: dict[tuple[str, str], set[str]] = defaultdict(set)
     next_bigram_map: dict[tuple[str, str], set[str]] = defaultdict(set)
     unigram_map: dict[str, set[str]] = defaultdict(set)
+    proclitic_stem_map: dict[str, set[str]] = defaultdict(set)
+    canonical_tags = ("sefaria_overlay", "shingle_overlay", "shadow_idiom_overlay")
 
     for rec in seg_records:
         raw_words = rec["raw_words"]
@@ -1222,30 +1242,55 @@ def propagate_canonical_vocalization_in_maamar(
         tags = rec["layer_tags"]
         cores = [strip_diacritics(w).strip(na.PUNCT_TRIM) for w in raw_words]
         for idx, (core, ch, tg) in enumerate(zip(cores, choices, tags, strict=True)):
-            if tg not in ("sefaria_overlay", "shingle_overlay") or not na.has_vowel(ch):
+            if tg not in canonical_tags or not na.has_vowel(ch):
                 continue
             _, ch_core, _ = strip_outer_punct(ch)
             if len(na.HEBREW_LETTER_RE.findall(core)) < 2:
                 continue
             unigram_map[core].add(ch_core)
+            if len(core) >= 4 and re.fullmatch(r"[א-ת]+", core):
+                # Record bare canonical dual `-ַיִם` or `>= 5`-letter nominal stems for proclitic projection (`כִּפְלַיִם` -> `הַכִּפְלַיִם`)
+                if "ַיִם" in ch_core or (len(core) >= 5 and core.endswith(("ים", "ות"))):
+                    proclitic_stem_map[core].add(strip_spurious_leading_dagesh(ch_core))
+            stripped_stem = _extract_proclitic_stripped_pointed_stem(core, ch_core)
+            if stripped_stem is not None:
+                st_cons, st_p = stripped_stem
+                if "ַיִם" in st_p or (len(st_cons) >= 5 and st_cons.endswith(("ים", "ות"))):
+                    proclitic_stem_map[st_cons].add(st_p)
             if idx > 0 and cores[idx - 1]:
                 bigram_map[(cores[idx - 1], core)].add(ch_core)
             if idx + 1 < len(cores) and cores[idx + 1]:
                 next_bigram_map[(core, cores[idx + 1])].add(ch_core)
 
     propagated = 0
+    _zachor_shamor_mention_prefs = frozenset({"", "ו", "ב", "ד", "מ", "ש", "וב", "וד", "ומ", "וש"})
     for rec in seg_records:
         s_idx = int(rec.get("seg_index") or 0)
         raw_words = rec["raw_words"]
         choices = rec["choices"]
         tags = rec["layer_tags"]
         cores = [strip_diacritics(w).strip(na.PUNCT_TRIM) for w in raw_words]
+
+        # Detect intra-segment paired Shabbat dibrot `זָכוֹר` + `שָׁמוֹר` (excluding infinitive construct `לזכור`/`לשמור`)
+        has_seg_zachor = any(
+            (hit := strip_proclitic_prefix(c, ("זכור",), allow_leading_he_drop=False)) is not None
+            and hit[0] in _zachor_shamor_mention_prefs
+            for c in cores
+        )
+        has_seg_shamor = any(
+            (hit := strip_proclitic_prefix(c, ("שמור",), allow_leading_he_drop=False)) is not None
+            and hit[0] in _zachor_shamor_mention_prefs
+            for c in cores
+        )
+        is_zachor_shamor_seg = has_seg_zachor and has_seg_shamor
+
         for idx, (rtok, core, ch, tg) in enumerate(zip(raw_words, cores, choices, tags, strict=True)):
-            if tg in ("skip", "sefaria_overlay", "shingle_overlay", "ctx_override"):
+            if tg in ("skip", "sefaria_overlay", "shingle_overlay", "shadow_idiom_overlay", "ctx_override"):
                 continue
             if len(na.HEBREW_LETTER_RE.findall(core)) < 2:
                 continue
             target_core = ""
+            proj: str | None = None
             if idx > 0 and (cores[idx - 1], core) in bigram_map and len(bigram_map[(cores[idx - 1], core)]) == 1:
                 target_core = next(iter(bigram_map[(cores[idx - 1], core)]))
             elif (
@@ -1256,10 +1301,27 @@ def propagate_canonical_vocalization_in_maamar(
                 target_core = next(iter(next_bigram_map[(core, cores[idx + 1])]))
             elif len(na.HEBREW_LETTER_RE.findall(core)) >= 3 and len(unigram_map.get(core, set())) == 1:
                 target_core = next(iter(unigram_map[core]))
-            if not target_core:
-                continue
-            lead, _, trail = strip_outer_punct(rtok)
-            proj = na.project_nikud_onto_raw(rtok, f"{lead}{target_core}{trail}")
+
+            if target_core:
+                lead, _, trail = strip_outer_punct(rtok)
+                proj = na.project_nikud_onto_raw(rtok, f"{lead}{target_core}{trail}")
+            elif (
+                len(core) >= 5
+                and (is_valid_proclitic_prefix(core[:1]) or core[0] == "ד")
+                and len(proclitic_stem_map.get(core[1:], set())) == 1
+            ):
+                stem_target = next(iter(proclitic_stem_map[core[1:]]))
+                proj = na.project_proclitic_root_nikud(rtok, stem_target)
+            elif is_zachor_shamor_seg:
+                zs_hit = strip_proclitic_prefix(core, ("זכור", "שמור"), allow_leading_he_drop=False)
+                nxt_tok = cores[idx + 1] if idx + 1 < len(cores) else ""
+                if zs_hit is not None and zs_hit[0] in _zachor_shamor_mention_prefs and nxt_tok != "לטוב":
+                    pf_zs, stem_zs = zs_hit
+                    base_p = "זָכוֹר" if stem_zs == "זכור" else "שָׁמוֹר"
+                    pointed_zs = point_proclitic_prefix(pf_zs, base_p) if pf_zs else base_p
+                    lead, _, trail = strip_outer_punct(rtok)
+                    proj = na.project_nikud_onto_raw(rtok, f"{lead}{pointed_zs}{trail}")
+
             if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj) and proj != ch:
                 choices[idx] = proj
                 tags[idx] = "canonical_repeat_overlay"
@@ -1520,6 +1582,14 @@ def _rule_matches_token(
     req_next = rule.get("require_next")
     if isinstance(req_next, (list, tuple, set, frozenset)) and (
         i + 1 >= n or cur_has_clause_punct or stripped[i + 1] not in req_next
+    ):
+        return None
+    forbid_next = rule.get("forbid_next")
+    if (
+        isinstance(forbid_next, (list, tuple, set, frozenset))
+        and i + 1 < n
+        and not cur_has_clause_punct
+        and stripped[i + 1] in forbid_next
     ):
         return None
     req_next_pref = rule.get("require_next_prefixes")
@@ -1970,6 +2040,57 @@ def apply_collocation_guardrails(
                         choices[i] = cand_ptcp
                         layer_tags[i] = "valency_periphrastic_coord_participle"
                         continue
+
+        # 7. Preposition `לְפִי`/`וּלְפִי`/`כְּפִי` + finite 1cp past verb `דִּבַּרְנוּ` -> noun `דְּבָרֵינוּ` (5 corpus hits).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i >= 1
+            and stripped[i - 1] in ("לפי", "ולפי", "כפי", "וכפי")
+            and not raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+            and w == "דברנו"
+            and "ִ" in choices[i]
+        ):
+            cand_devareinu = na.project_nikud_onto_raw(rtok, f"{lead}דְּבָרֵינוּ{trail}")
+            if cand_devareinu and na.strip_nikud(cand_devareinu) == na.strip_nikud(rtok):
+                choices[i] = cand_devareinu
+                layer_tags[i] = "valency_lefi_noun_over_past_verb"
+                continue
+
+        # 8. Construct smichut definite-article veto before proper noun `יִשְׂרָאֵל` (`לַלֵּב יִשְׂרָאֵל` -> `לְלֵב יִשְׂרָאֵל`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i + 1 < n
+            and stripped[i + 1] == "ישראל"
+            and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!", ")", "]"))
+        ):
+            lev_hit = strip_proclitic_prefix(w, ("לב",), allow_leading_he_drop=False)
+            if lev_hit is not None and lev_hit[0] in ("ל", "ב", "כ", "ול", "וב", "של", "שב", "דל", "דב"):
+                pointed_lev = point_proclitic_prefix(lev_hit[0], "לֵב")
+                cand_lev = f"{lead}{pointed_lev}{trail}"
+                if (
+                    cand_lev != choices[i]
+                    and na.strip_nikud(cand_lev) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, cand_lev)
+                ):
+                    choices[i] = cand_lev
+                    layer_tags[i] = "valency_smichut_proper_noun_no_article"
+                    continue
+
+        # 9. Piotrkow trailing-geresh 3fs preposition elision (`לפני'`/`מלפני'`/`ולפני'` -> `לְפָנֶי'`/`מִלְּפָנֶי'`, never construct `לִפְנֵי`).
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and _core.endswith(("'", "׳")):
+            lifnei_hit = strip_proclitic_prefix(w.rstrip("'׳"), ("לפני",), allow_leading_he_drop=False)
+            if lifnei_hit is not None and lifnei_hit[0] in ("", "ו", "מ", "ומ", "ש", "שמ", "ד"):
+                geresh_ch = _core[-1]
+                pointed_lifnei = point_proclitic_prefix(lifnei_hit[0], "לְפָנֶי") if lifnei_hit[0] else "לְפָנֶי"
+                cand_lifnei = f"{lead}{pointed_lifnei}{geresh_ch}{trail}"
+                if (
+                    cand_lifnei != choices[i]
+                    and na.strip_nikud(cand_lifnei) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, cand_lifnei)
+                ):
+                    choices[i] = cand_lifnei
+                    layer_tags[i] = "valency_piotrkow_3fs_geresh_lifneha"
+                    continue
 
         # Adaptive learned malformed repairs (exact garbled/impossible pointed -> canonical pointed)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and learned_malformed:
@@ -3092,7 +3213,10 @@ def apply_post_merge_overlay_to_doc(
         nk_spans = [m.group(0) for m in re.finditer(r"\S+", old_nk)]
         if not tok_spans or len(nk_spans) != len(tok_spans):
             continue
-        choices = list(nk_spans)
+        choices = [
+            t[2] if (na.should_skip_token_nikud(t[2]) and not na.has_vowel(t[2])) else nk_w
+            for t, nk_w in zip(tok_spans, nk_spans, strict=True)
+        ]
         tags = ["skip" if na.should_skip_token_nikud(t[2]) else "existing" for t in tok_spans]
         all_opts: list[list[str]] = [[] for _ in tok_spans]
         overlay_sefaria_citations(
@@ -3129,7 +3253,6 @@ def apply_post_merge_overlay_to_doc(
         )
 
     if seg_records:
-        propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
         if idiom_idx:
             for rec in seg_records:
                 overlay_shadow_idioms(
@@ -3140,6 +3263,7 @@ def apply_post_merge_overlay_to_doc(
                     provenance_out=provenance_out,
                     prov_prefix=f"{mid}:{rec['seg_index']}",
                 )
+        propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
 
     for rec in seg_records:
         seg = rec["seg"]

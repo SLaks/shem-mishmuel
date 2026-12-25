@@ -30,8 +30,12 @@ from .hebrew_norm import (
     STOPWORDS_SKEL,
     aramaic_skeleton,
     aramaic_stem_norm,
+    core_hebrew_stem,
+    expand_divine_name,
     expand_piotrkow_contractions,
     expand_search_abbreviations,
+    extract_conceptual_stems,
+    is_valid_proclitic_prefix,
     fold_final_letters,
     matches_with_proclitics,
     norm_quotes,
@@ -57,6 +61,10 @@ __all__ = [
     "is_coarse_tanach_ref",
     "calibrated_dense_min_score",
     "recover_leading_witness_particles",
+    "recover_trailing_witness_tokens",
+    "trim_trailing_dangling_anchor_tail",
+    "refine_matched_span_edges",
+    "compute_localized_ngram_jaccard",
     "close_citation_spans",
     "is_quote_only_parallel",
     "check_parallel_thesis_relevance",
@@ -778,10 +786,10 @@ def calibrated_dense_min_score(
 
 
 def _fold_mem_nun_stem(word: str) -> str:
-    s = fold_final_letters(word)
-    if len(s) >= 4 and s.endswith(("הנ", "ינ", "כנ", "תנ")):
+    s = fold_final_letters(skeleton_vav_yod(fold_final_letters(word)))
+    if len(s) >= 3 and s.endswith(("הנ", "ינ", "כנ", "תנ", "ונ")):
         s = s[:-1] + "מ"
-    return fold_final_letters(skeleton_vav_yod(s))
+    return fold_final_letters(s)
 
 
 def _canonical_stem_set(text: str) -> set[str]:
@@ -964,12 +972,424 @@ def recover_leading_witness_particles(
     return cur_cs
 
 
+_INCOMPLETE_PARAPHRASE_TAILS: frozenset[str] = frozenset({"אל", "על", "של", "את", "ואת", "עד", "לא", "ולא", "אלא"})
+
+
+def _load_right_edge_sets(
+    learning_path: Path | None = None,
+) -> tuple[set[str], set[str], set[str]]:
+    from .adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+    from .editorial_sync import _clean_tok, _is_intro_or_wrapper
+
+    right_particles = {
+        norm_quotes(t)
+        for t in load_effective_pattern_set_from_disk("quote_right_edge_particle_stems_he", learning_path=learning_path)
+    }
+    dangling_tails = {
+        norm_quotes(t)
+        for t in load_effective_pattern_set_from_disk("quote_right_edge_dangling_tails_he", learning_path=learning_path)
+    }
+    suppressed_right: set[str] = set()
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    if eff_lp.is_file():
+        store = get_cached_learning_store(eff_lp)
+        for rp in store.get_learned_right_edge_particles():
+            rp_c = _clean_tok(rp)
+            if rp_c and not _is_intro_or_wrapper(rp_c):
+                right_particles.add(rp_c)
+        suppressed_right = set(store.get_active_set("span_alignment", "suppressed_right_edge_particles"))
+    return right_particles - suppressed_right, dangling_tails, suppressed_right
+
+
+def _right_edge_token_variants(tok: str) -> list[list[str]]:
+    """Return normalized word-sequence variants for a surface token (preserving proclitic `ש`/`ד`/prepositions & equating Divine Names/acronyms)."""
+    t_clean = norm_quotes(tok.strip('.,;:?!()[]"״“”‘’'))
+    if not t_clean:
+        return []
+    if t_clean in ("ר'", "ר׳"):
+        return [["רבי"], ["רב"]]
+    out_lists: list[list[str]] = []
+    for raw_v in (
+        expand_divine_name(expand_piotrkow_contractions(t_clean)),
+        expand_search_abbreviations(expand_divine_name(expand_piotrkow_contractions(t_clean)), include_aramaic=True),
+    ):
+        ws = [w for w in norm_search_text(raw_v, expand_abbr=False).split() if w]
+        if ws and ws not in out_lists:
+            out_lists.append(ws)
+    if '"' in t_clean and len(t_clean) >= 4 and (is_valid_proclitic_prefix(t_clean[:1]) or t_clean[0] == "ד"):
+        sub_exp = expand_search_abbreviations(t_clean[1:], include_aramaic=True)
+        if sub_exp != t_clean[1:]:
+            ws_p = [w for w in norm_search_text(t_clean[0] + sub_exp, expand_abbr=False).split() if w]
+            if ws_p and ws_p not in out_lists:
+                out_lists.append(ws_p)
+    return out_lists
+
+
+def _right_edge_word_forms(w: str, *, allow_all_single_proclitics: bool = False) -> set[str]:
+    f0 = _fold_mem_nun_stem(w)
+    forms = {f0}
+    if len(w) >= 4 and w.endswith(("א", "ה")):
+        forms.add(_fold_mem_nun_stem(w[:-1]))
+    if f0 in ("יהוה", "אדני"):
+        forms.update({"יהוה", "אדני"})
+    allowed_p = ("ו", "ה", "ש", "ד", "ב", "כ", "ל", "מ") if allow_all_single_proclitics else ("ו", "ה")
+    if len(w) >= 3 and w[0] in allowed_p:
+        f1 = _fold_mem_nun_stem(w[1:])
+        forms.add(f1)
+        if f1 in ("יהוה", "אדני"):
+            forms.update({"יהוה", "אדני"})
+    return forms
+
+
+def _strict_right_witness_bigrams(witness_he: str) -> set[tuple[str, str]]:
+    """Build prefix-faithful ordered adjacent bigrams from `witness_he` (allowing only `ו`/`ה` variation, Divine Names, Piotrkow, and final `-ם`/`-ן`)."""
+    variants = (
+        norm_search_text(expand_divine_name(expand_piotrkow_contractions(witness_he)), expand_abbr=False),
+        norm_search_text(
+            expand_search_abbreviations(
+                expand_divine_name(expand_piotrkow_contractions(witness_he)),
+                include_aramaic=True,
+            ),
+            expand_abbr=False,
+        ),
+    )
+    bigrams: set[tuple[str, str]] = set()
+    for norm_txt in variants:
+        ws = [w for w in norm_txt.split() if w]
+        seq = [_right_edge_word_forms(w, allow_all_single_proclitics=False) for w in ws]
+        for idx in range(len(seq) - 1):
+            for fa in seq[idx]:
+                for fb in seq[idx + 1]:
+                    bigrams.add((fa, fb))
+    return bigrams
+
+
+def recover_trailing_witness_tokens(
+    raw: str,
+    cs: int,
+    ce: int,
+    witness_he: str,
+    *,
+    max_ce: int | None = None,
+    max_steps: int = 8,
+    citation_mode: str = "direct_quote",
+    child_spans: tuple[tuple[int, int], ...] = (),
+    learning_path: Path | None = None,
+    preloaded_right_sets: tuple[set[str], set[str], set[str]] | None = None,
+) -> int:
+    """Extend `ce` rightward across witness-attested trailing tokens/clauses while respecting laminar & complementizer boundaries."""
+    limit_ce = len(raw) if max_ce is None else min(len(raw), max_ce)
+    if not raw or not witness_he or cs < 0 or ce <= cs or ce >= limit_ce:
+        return ce
+
+    from .editorial_sync import TRAILING_META_TOKENS, _is_intro_or_wrapper
+
+    _right_particles, dangling_tails, suppressed_right = (
+        preloaded_right_sets if preloaded_right_sets is not None else _load_right_edge_sets(learning_path)
+    )
+    gloss_stops = {
+        norm_quotes(g)
+        for g in load_effective_pattern_set_from_disk("verse_quote_gloss_stop_cues_he", learning_path=learning_path)
+    }
+    post_cues = {
+        norm_quotes(p)
+        for p in load_effective_pattern_set_from_disk("postpositive_attribution_cues_he", learning_path=learning_path)
+    }
+    stop_meta = set(TRAILING_META_TOKENS) | {"וגו'", "וגו׳", "וכו'", "וכו׳", 'עכ"ל', 'עכ"ד', 'עכת"ד', 'עיי"ש', 'עי"ש'}
+
+    while ce > cs and raw[ce - 1].isspace():
+        ce -= 1
+    ex = raw[cs:ce]
+    if not ex.strip():
+        return ce
+    if raw[ce : ce + 1] in ",.;:?!)]":
+        return ce
+    non_acro_dquotes = re.findall(
+        r'(?<![\u05d0-\u05ea])"(?=[\u05d0-\u05ea])|(?<=[\u05d0-\u05ea])"(?![\u05d0-\u05ea])',
+        ex,
+    )
+    has_unclosed_quote = (len(non_acro_dquotes) % 2 == 1) or (ex.count("“") > ex.count("”"))
+    if not has_unclosed_quote and raw[ce : ce + 1] in '"״”“':
+        return ce
+
+    tail_slice = raw[ce : min(limit_ce, ce + 104)]
+    if not tail_slice or not tail_slice[0].isspace():
+        return ce
+
+    wit_bigrams = _strict_right_witness_bigrams(witness_he)
+    if not wit_bigrams:
+        return ce
+
+    last_raw_tok = ex.split()[-1]
+    last_vars = _right_edge_token_variants(last_raw_tok)
+    if not last_vars:
+        return ce
+
+    prev_forms: set[str] = set()
+    for lv in last_vars:
+        prev_forms |= _right_edge_word_forms(lv[-1], allow_all_single_proclitics=True)
+
+    # Pass 1: Prefix-faithful contiguous ordered witness bigram continuation
+    ext_steps: list[tuple[str, int]] = []
+    cur_prev = prev_forms
+    for tm in re.finditer(r"\S+", tail_slice):
+        rt = tm.group(0)
+        cl = norm_quotes(rt.strip('.,;:?!()[]"״“”‘’'))
+        if (
+            not cl
+            or cl in stop_meta
+            or cl in gloss_stops
+            or cl in post_cues
+            or cl.lstrip("ו") in post_cues
+            or cl in suppressed_right
+            or _is_intro_or_wrapper(cl)
+        ):
+            break
+        cand_vars = _right_edge_token_variants(cl)
+        if not cand_vars:
+            break
+        matched_end_forms: set[str] = set()
+        for nw_list in cand_vars:
+            ok_v = True
+            tmp_f = cur_prev
+            for nw in nw_list:
+                nf_set = _right_edge_word_forms(nw, allow_all_single_proclitics=(len(nw) >= 4))
+                if not any((pf, nf) in wit_bigrams for pf in tmp_f for nf in nf_set):
+                    ok_v = False
+                    break
+                tmp_f = nf_set
+            if ok_v:
+                matched_end_forms |= tmp_f
+        if not matched_end_forms:
+            break
+        tok_end = ce + tm.end()
+        while tok_end > ce + tm.start() and raw[tok_end - 1] in ".,;:?!)[]":
+            tok_end -= 1
+        if not has_unclosed_quote:
+            while tok_end > ce + tm.start() and raw[tok_end - 1] in '"״”“':
+                tok_end -= 1
+        ext_steps.append((cl, tok_end))
+        cur_prev = matched_end_forms
+        if (
+            any(rt.endswith(p) for p in (",", ".", ";", ":", "?", "!", ")", "]", "”", '"', "״"))
+            or len(ext_steps) >= max_steps
+        ):
+            break
+
+    while ext_steps and ext_steps[-1][0] in dangling_tails:
+        ext_steps.pop()
+    while ext_steps:
+        cand_ce = ext_steps[-1][1]
+        if any(ocs < cand_ce < oce for ocs, oce in child_spans):
+            ext_steps.pop()
+        else:
+            break
+    if ext_steps:
+        return ext_steps[-1][1]
+
+    # Pass 2: Dangling-preposition/negation paraphrase completion (`אלמלי שמרו... לא [שלטו בהם אומה ולשון]`, `אלא [בתוכחות]`, `על [ישראל]`)
+    last_clean = norm_quotes(last_raw_tok.strip('.,;:?!()[]"״“”‘’'))
+    if citation_mode == "paraphrase" and last_clean in _INCOMPLETE_PARAPHRASE_TAILS:
+        wit_concepts = extract_conceptual_stems(witness_he) | {
+            core_hebrew_stem(w, fold_finals=True)
+            for w in norm_search_text(witness_he, expand_abbr=True).split()
+            if len(w) >= 3
+        }
+        p_steps: list[tuple[str, int, bool]] = []
+        for tm_p in re.finditer(r"\S+", tail_slice):
+            rt_p = tm_p.group(0)
+            cl_p = norm_quotes(rt_p.strip('.,;:?!()[]"״“”‘’'))
+            if (
+                not cl_p
+                or cl_p in stop_meta
+                or cl_p in gloss_stops
+                or cl_p in post_cues
+                or cl_p.lstrip("ו") in post_cues
+                or _is_intro_or_wrapper(cl_p)
+            ):
+                break
+            tok_concepts = extract_conceptual_stems(cl_p) | {
+                core_hebrew_stem(w, fold_finals=True)
+                for w in norm_search_text(
+                    expand_divine_name(expand_piotrkow_contractions(cl_p)), expand_abbr=True
+                ).split()
+                if len(w) >= 3
+            }
+            is_hit = bool(tok_concepts & wit_concepts)
+            tok_end_p = ce + tm_p.end()
+            while tok_end_p > ce + tm_p.start() and raw[tok_end_p - 1] in '.,;:?!()[]"״“”':
+                tok_end_p -= 1
+            p_steps.append((cl_p, tok_end_p, is_hit))
+            if (
+                any(rt_p.endswith(p) for p in (",", ".", ";", ":", "?", "!", ")", "]", "”", '"', "״"))
+                or len(p_steps) >= 5
+            ):
+                break
+        while p_steps and (p_steps[-1][0] in dangling_tails or not p_steps[-1][2]):
+            p_steps.pop()
+        while p_steps:
+            cand_p_ce = p_steps[-1][1]
+            if any(ocs < cand_p_ce < oce for ocs, oce in child_spans):
+                p_steps.pop()
+            else:
+                break
+        if p_steps:
+            hit_cnt = sum(1 for _c, _e, h_flag in p_steps if h_flag)
+            if hit_cnt >= 1 and (hit_cnt / len(p_steps)) >= 0.60:
+                return p_steps[-1][1]
+
+    return ce
+
+
+def trim_trailing_dangling_anchor_tail(
+    raw: str,
+    cs: int,
+    ce: int,
+    witness_he: str,
+    *,
+    citation_mode: str = "direct_quote",
+    learning_path: Path | None = None,
+    preloaded_right_sets: tuple[set[str], set[str], set[str]] | None = None,
+) -> int:
+    """Trim swallowed post-comma discourse openers (`, כי`, `, נראה כי`, `, הרי`) or unattested trailing openers without inverting paraphrase negations."""
+    if not raw or not witness_he or cs < 0 or ce <= cs or ce > len(raw):
+        return ce
+    cur_ex = raw[cs:ce]
+    tok_ms = list(re.finditer(r"\S+", cur_ex))
+    if len(tok_ms) < 4:
+        return ce
+
+    _right_particles, dangling_tails, _suppressed_right = (
+        preloaded_right_sets if preloaded_right_sets is not None else _load_right_edge_sets(learning_path)
+    )
+
+    # 1. Post-comma or post-`עכ"ל`/`עכ"ד` 1..2 token pure discourse/conjunction stub (`, כי`, `, נראה כי`, `, הרי כל`, `עכ"ל הרי`)
+    last_comma = cur_ex.rfind(",")
+    if last_comma > 0:
+        post_c_toks = [
+            norm_quotes(t.strip('.,;:?!()[]"״“”‘’'))
+            for t in cur_ex[last_comma + 1 :].split()
+            if t.strip('.,;:?!()[]"״“”‘’')
+        ]
+        if 1 <= len(post_c_toks) <= 2 and all(pt in dangling_tails for pt in post_c_toks):
+            cand_ce = cs + last_comma
+            while cand_ce > cs and raw[cand_ce - 1] in " \t,.;:":
+                cand_ce -= 1
+            if len(raw[cs:cand_ce].split()) >= 3:
+                return cand_ce
+
+    prev_cl = norm_quotes(tok_ms[-2].group(0).strip('.,;:?!()[]"״“”‘’'))
+    last_cl = norm_quotes(tok_ms[-1].group(0).strip('.,;:?!()[]"״“”‘’'))
+    if prev_cl in ('עכ"ל', 'עכ"ד', 'עכת"ד') and last_cl in dangling_tails:
+        cand_ce = cs + tok_ms[-2].end()
+        while cand_ce > cs and raw[cand_ce - 1] in " \t,.;:":
+            cand_ce -= 1
+        if len(raw[cs:cand_ce].split()) >= 3:
+            return cand_ce
+
+    # 2. Unpunctuated trailing authorial opener not attested as bigram `(w_{-2}, w_{-1})` in witness
+    if last_cl not in dangling_tails or last_cl in ("אלא", "אל", "על", "של", "את", "ואת"):
+        return ce
+    if last_cl == "מה" and prev_cl in ("מפני", "לשם", "במה", "כמה", "על"):
+        return ce
+
+    wit_bigrams = _strict_right_witness_bigrams(witness_he)
+    p_vars = _right_edge_token_variants(prev_cl)
+    l_vars = _right_edge_token_variants(last_cl)
+    is_att = any(
+        (pf, lf) in wit_bigrams
+        for pv in p_vars
+        for pf in _right_edge_word_forms(pv[-1], allow_all_single_proclitics=True)
+        for lv in l_vars
+        for lf in _right_edge_word_forms(lv[0], allow_all_single_proclitics=False)
+    )
+    if is_att:
+        return ce
+
+    after_tail = norm_quotes(raw[ce : min(len(raw), ce + 24)]).lstrip()
+    should_trim = (
+        last_cl in ("הרי", "נראה", "דהנה", "והנה")
+        or (last_cl in ("כמו", "כשם") and after_tail.startswith(("ש", "ד", "ב")))
+        or (last_cl == "לא" and bool(re.match(r"^(?:כתיב|נאמר|כתב|אמר|הוזכר|מזכיר)\b", after_tail)))
+        or (citation_mode == "direct_quote" and last_cl in ("ואין", "אין", "ולא", "לא", "עד", "כי", "כדי"))
+    )
+
+    if should_trim:
+        cand_ce = cs + tok_ms[-2].end()
+        while cand_ce > cs and raw[cand_ce - 1] in " \t,.;:":
+            cand_ce -= 1
+        if len(raw[cs:cand_ce].split()) >= 3:
+            return cand_ce
+    return ce
+
+
+def refine_matched_span_edges(
+    raw: str,
+    cs: int,
+    ce: int,
+    witness_he: str,
+    *,
+    citation_mode: str = "direct_quote",
+    min_cs: int = 0,
+    limit_ce: int | None = None,
+    learning_path: Path | None = None,
+) -> tuple[int, int]:
+    """Symmetrically refine a matched `[cs, ce)` anchor span against `witness_he`.
+
+    Applies Three-Plane left-edge particle recovery, right-edge witness token recovery,
+    and post-comma / dangling-opener tail trimming while preserving bracket balance and
+    valid non-empty `[new_cs, new_ce)` bounds.
+    """
+    if not raw or not witness_he or cs < 0 or ce <= cs or ce > len(raw):
+        return cs, ce
+    eff_limit_ce = len(raw) if limit_ce is None else min(len(raw), max(ce, limit_ce))
+    pre_left = _load_left_edge_particle_stems(learning_path)
+    pre_right = _load_right_edge_sets(learning_path)
+    new_cs = recover_leading_witness_particles(
+        raw,
+        cs,
+        ce,
+        witness_he,
+        min_cs=max(0, min_cs),
+        learning_path=learning_path,
+        preloaded_stems=pre_left,
+    )
+    new_ce = recover_trailing_witness_tokens(
+        raw,
+        new_cs,
+        ce,
+        witness_he,
+        max_ce=eff_limit_ce,
+        citation_mode=citation_mode,
+        learning_path=learning_path,
+        preloaded_right_sets=pre_right,
+    )
+    new_ce = trim_trailing_dangling_anchor_tail(
+        raw,
+        new_cs,
+        new_ce,
+        witness_he,
+        citation_mode=citation_mode,
+        learning_path=learning_path,
+        preloaded_right_sets=pre_right,
+    )
+    if new_cs < 0 or new_ce <= new_cs or new_ce > len(raw):
+        return cs, ce
+    cand_slice = raw[new_cs:new_ce]
+    if (cand_slice.count("(") != cand_slice.count(")") or cand_slice.count("[") != cand_slice.count("]")) and (
+        raw[cs:ce].count("(") == raw[cs:ce].count(")") and raw[cs:ce].count("[") == raw[cs:ce].count("]")
+    ):
+        return cs, ce
+    return new_cs, new_ce
+
+
 def close_citation_spans(
     raw: str,
     citations: list[dict[str, Any]],
     *,
     seg_index: int | None = None,
     seg_subs: list[dict[str, Any]] | None = None,
+    learning_path: Path | None = None,
 ) -> bool:
     """Post-mutation span closure: bridge canonical-aligned holes, trim introducers/tails, and clip chain children."""
     if not raw or not citations:
@@ -988,14 +1408,29 @@ def close_citation_spans(
             return True
         return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in seg_subs)
 
-    preloaded_particle_stems = _load_left_edge_particle_stems()
-    seg_anchor_ends = sorted(
-        int(o_anc.get("char_end") or 0)
+    from .adaptive_learning import get_cached_learning_store
+    from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+    preloaded_particle_stems = _load_left_edge_particle_stems(learning_path)
+    preloaded_right_sets = _load_right_edge_sets(learning_path)
+    gloss_stop_cues = {
+        norm_quotes(t)
+        for t in load_effective_pattern_set_from_disk("verse_quote_gloss_stop_cues_he", learning_path=learning_path)
+    }
+    pmi_closers = get_cached_learning_store(learning_path).get_boundary_pmi_closers()
+    seg_anchor_spans = sorted(
+        (
+            int(o_anc.get("char_start") or 0),
+            int(o_anc.get("char_end") or 0),
+            str(other_c.get("citation_id") or ""),
+            str(other_c.get("category") or ""),
+        )
         for other_c in citations
         if seg_index is None or int(other_c.get("seg_index") or 0) == seg_index
         for o_anc in [other_c.get("source_anchor")] + list(other_c.get("extra_anchors") or [])
         if isinstance(o_anc, dict) and int(o_anc.get("char_end") or 0) > 0
     )
+    seg_anchor_ends = sorted(sp_e for _sp_s, sp_e, _sp_id, _sp_cat in seg_anchor_spans)
 
     changed = False
     for cit in citations:
@@ -1105,10 +1540,26 @@ def close_citation_spans(
                 anc_ex,
                 is_commentary=is_comm_cit,
             )
+            # 2a. Clip mid-span / trailing explanatory gloss transitions (`מאי בכוחך`, `שפירושו`) on Scripture quotes
+            if str(cit.get("category") or "") == "tanach" and (w1 - w0) >= 2:
+                for k_gl in range(w0 + 2, w1 + 1):
+                    gl_clean = norm_quotes(_clean_tok(toks_rel[k_gl][2]))
+                    if gl_clean in gloss_stop_cues:
+                        gl_norm = norm_search_text(gl_clean, expand_abbr=False)
+                        if not gl_norm or not any(_fold_mem_nun_stem(p) in anc_stems for p in gl_norm.split()):
+                            w1 = k_gl - 1
+                            break
+
             while w1 > w0:
                 rt = _clean_tok(toks_rel[w1][2])
+                rt_nq = norm_quotes(rt)
                 prev_raw = toks_rel[w1 - 1][2]
-                is_meta_or_conj = rt in TRAILING_META_TOKENS or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                is_meta_or_conj = (
+                    rt in TRAILING_META_TOKENS
+                    or rt_nq in gloss_stop_cues
+                    or rt_nq in pmi_closers
+                    or matches_with_proclitics(rt, CLAUSE_BREAK_STEMS)
+                )
                 if is_meta_or_conj or (
                     prev_raw.endswith((",", ";", ":")) and not _gap_words_align_to_canonical(rt, anc_stems)
                 ):
@@ -1179,8 +1630,8 @@ def close_citation_spans(
             cit_mode = str(cit.get("citation_mode") or "direct_quote")
             ver_st = str((cit.get("verification") or {}).get("status") or "")
             if new_ce > new_cs and (
-                cit_mode in ("direct_quote", "paraphrase")
-                or (cit_mode == "implicit_allusion" and ver_st == "verified_exact")
+                cit_mode in ("direct_quote", "exact_quote", "paraphrase", "verified_paraphrase")
+                or (cit_mode == "implicit_allusion" and ver_st in ("verified_exact", "exact_quote"))
             ):
                 min_left_bound = 0
                 if seg_subs:
@@ -1202,6 +1653,83 @@ def close_citation_spans(
                 )
                 if rec_cs < new_cs and _same_sub(rec_cs, new_ce):
                     new_cs = rec_cs
+                elif new_cs > min_left_bound:
+                    # Contrapositive negation guard (`כל זמן שהי' יעקב אבינו קיים לא נסתם עיניהם ולבם של ישראל`):
+                    # when `לא`/`אין` immediately precedes `new_cs` without appearing in the witness, include the
+                    # contrapositive clause and downgrade `verified_exact` -> `verified_paraphrase`.
+                    pre_neg_slice = raw[max(min_left_bound, new_cs - 56) : new_cs]
+                    m_contra = re.search(
+                        r"(?:(?P<temporal>כל\s+זמן\s+ש[^\s,.;:?!()]+(?:\s+[^\s,.;:?!()]+){1,3}\s+))?(?P<neg>לא|אין)\s+$",
+                        strip_diacritics(pre_neg_slice),
+                    )
+                    if m_contra is not None:
+                        # Map stripped offset back to raw offset
+                        neg_len = len(m_contra.group(0))
+                        # Since `source_raw` is unpointed, `strip_diacritics(pre_neg_slice)` has 1:1 length when unpointed
+                        if len(strip_diacritics(pre_neg_slice)) == len(pre_neg_slice):
+                            cand_contra_cs = new_cs - neg_len
+                            if m_contra.group("temporal"):
+                                temp_stems = {
+                                    _fold_mem_nun_stem(w)
+                                    for w in norm_search_text(m_contra.group("temporal"), expand_abbr=False).split()
+                                    if len(w) >= 3 and w not in STOPWORDS_HE and w not in ("זמן", "קיים", "שהי", "היה")
+                                }
+                                if not (temp_stems & anc_stems):
+                                    cand_contra_cs = new_cs - len(m_contra.group("neg")) - 1
+                            while cand_contra_cs < new_cs and raw[cand_contra_cs].isspace():
+                                cand_contra_cs += 1
+                            if cand_contra_cs >= min_left_bound and _same_sub(cand_contra_cs, new_ce):
+                                new_cs = cand_contra_cs
+                                if cit.get("citation_mode") in ("direct_quote", "exact_quote", "implicit_allusion"):
+                                    cit["citation_mode"] = "paraphrase"
+                                    cit_mode = "paraphrase"
+                                if isinstance(cit.get("verification"), dict) and cit["verification"].get("status") in (
+                                    "verified_exact",
+                                    "exact_quote",
+                                ):
+                                    cit["verification"]["status"] = "verified_paraphrase"
+
+                # 4. Symmetric right-edge witness token continuation & swallowed dangling-tail trim
+                max_right_bound = len(raw)
+                if seg_subs:
+                    for sb in seg_subs:
+                        sb_s, sb_e = int(sb["raw_start"]), int(sb["raw_end"])
+                        if sb_s <= new_cs and new_ce <= sb_e:
+                            max_right_bound = min(max_right_bound, sb_e)
+                            break
+                cur_cid = str(cit.get("citation_id") or "")
+                cur_cat = str(cit.get("category") or "")
+                child_ivs: list[tuple[int, int]] = []
+                for o_cs, o_ce, o_cid, o_cat in seg_anchor_spans:
+                    if o_cs >= new_ce and o_cid != cur_cid:
+                        if o_cat == "tanach" and cur_cat != "tanach":
+                            child_ivs.append((o_cs, o_ce))
+                            continue
+                        max_right_bound = min(max_right_bound, o_cs)
+                        break
+                rec_ce = recover_trailing_witness_tokens(
+                    raw,
+                    new_cs,
+                    new_ce,
+                    anc_ex,
+                    max_ce=max_right_bound,
+                    citation_mode=cit_mode,
+                    child_spans=tuple(child_ivs),
+                    preloaded_right_sets=preloaded_right_sets,
+                )
+                if rec_ce > new_ce and _same_sub(new_cs, rec_ce):
+                    new_ce = rec_ce
+                else:
+                    trim_ce = trim_trailing_dangling_anchor_tail(
+                        raw,
+                        new_cs,
+                        new_ce,
+                        anc_ex,
+                        citation_mode=cit_mode,
+                        preloaded_right_sets=preloaded_right_sets,
+                    )
+                    if trim_ce < new_ce and _same_sub(new_cs, trim_ce):
+                        new_ce = trim_ce
 
             if (new_cs, new_ce) != (cs, ce) and new_ce > new_cs:
                 anc["char_start"] = new_cs
@@ -1345,3 +1873,28 @@ def check_parallel_thesis_relevance(
     if len(par_stems) >= 3 and not (yesod_stems & par_stems):
         return False, "anchor_only_supercommentary_detour"
     return True, "ok"
+
+
+def compute_localized_ngram_jaccard(anchor_he: str, source_he: str) -> float:
+    """Compute symmetric localized stem-window Jaccard overlap in `[0.0, 1.0]` so short anchors never falsely report `1.0`."""
+    a_words = [
+        _fold_mem_nun_stem(w)
+        for w in norm_search_text(expand_search_abbreviations(anchor_he or "", include_aramaic=True)).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE
+    ]
+    s_words = [
+        _fold_mem_nun_stem(w)
+        for w in norm_search_text(expand_search_abbreviations(source_he or "", include_aramaic=True)).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE
+    ]
+    if not a_words or not s_words:
+        return 0.0
+    a_set = set(a_words)
+    win_sz = min(len(s_words), max(len(a_words) + 2, 4))
+    best = 0.0
+    for idx in range(max(1, len(s_words) - win_sz + 1)):
+        w_set = set(s_words[idx : idx + win_sz])
+        union_n = len(a_set | w_set)
+        if union_n > 0:
+            best = max(best, len(a_set & w_set) / union_n)
+    return round(min(1.0, best), 4)

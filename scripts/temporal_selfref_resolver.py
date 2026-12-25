@@ -35,6 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_zone_matcher as czm
 import functools
 from smlib.adaptive_learning import (
+    get_cached_learning_store,
     AdaptiveLearningStore,
     resolve_learning_path,
 )
@@ -51,7 +52,12 @@ from smlib.catalog import (
 )
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics, trim_word_boundary
-from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+from smlib.adaptive_patterns import (
+    load_compiled_adaptive_regex_from_disk,
+    load_effective_pattern_set_from_disk,
+    record_pattern_feedback,
+)
+from smlib.hebrew_norm import extract_conceptual_stems, norm_quotes
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -60,7 +66,7 @@ from smlib.io import (
     serialize_json_bytes,
 )
 from smlib.logging_utils import get_logger
-from smlib.schemas import SelfRefBlindVerdict
+from smlib.schemas import SelfRefBlindVerdict, SelfRefEntryDict
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -207,24 +213,52 @@ _SELF_V_STEMS = (
     r"הגדנו|הגידנו|שמענו|לימדנו|למדנו|הסברנו|הראינו|הערנו|רמזנו|דקדקנו|הקשינו|תירצנו|"
     r"כתבתי|אמרתי|ביארתי|בארתי|פירשתי|פרשתי|דיברתי|דברתי|הזכרתי|הבאתי)"
 )
-_BMAK_EXPR = r"(?<![א-ת])(?:ו?(?:במק[\"״׳']א|במ[\"״]א|במקו[\"״]א|במקום\s+אחר|במקומות\s+אחרים))(?![א-ת])"
 _MID_MOD = r"(?:\s+(?:בזה|כבר|גם|שם|לעיל|אצלינו|אצלנו|זאת|זה|דבר\s+זה)){0,3}"
 _LEAD_CONJ = (
-    r"(?:(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?"
-    r"(?:מה\s+ש(?:כבר\s+)?|כמו\s+ש(?:כבר\s+)?|כאשר\s+(?:כבר\s+)?|כפי\s+ש(?:כבר\s+)?|שכבר\s+|כבר\s+|אשר\s+(?:כבר\s+)?)"
+    r"(?:ו?(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?"
+    r"(?:ו?מה\s+ש(?:כבר\s+)?|ו?כמו\s+ש(?:כבר\s+)?|ו?כאשר\s+(?:כבר\s+)?|ו?כפי\s+ש(?:כבר\s+)?|ו?שכבר\s+|ו?כבר\s+|ו?אשר\s+(?:כבר\s+)?)"
 )
 
-_AUTHOR_ACTION_RE = re.compile(
-    rf"(?:"
-    rf"{_LEAD_CONJ}{_SELF_V_STEMS}{_MID_MOD}(?:\s+{_BMAK_EXPR}|\s+לעיל|\s+בזה)?|"
-    rf"(?:ובש[\"״]ק|בש[\"״]ק|אתמול|אמש|לעיל)\s+{_SELF_V_STEMS}|"
-    rf"{_SELF_V_STEMS}{_MID_MOD}\s+(?:{_BMAK_EXPR}|לעיל|בזה|כבר|גם)|"
-    rf"(?:ש)?נתבאר\s+(?:(?:אצלינו|אצלנו)(?:\s+(?:{_BMAK_EXPR}|לעיל))?|לעיל|{_BMAK_EXPR})|"
-    rf"(?:ו)?מבואר\s+(?:(?:אצלינו|אצלנו)(?:\s+(?:{_BMAK_EXPR}|לעיל))?|לעיל|{_BMAK_EXPR})|"
-    rf"כמ[\"״]ש\s+(?:לעיל|כבר|{_BMAK_EXPR})|"
-    rf"כמש[\"״]ל|ו?כנ[\"״]ל|כאמור|כמדובר|{_BMAK_EXPR}|לעיל\s+ב"
-    rf")"
-)
+
+@functools.lru_cache(maxsize=16)
+def _compile_author_action_re_from_bmak(bmak_core_pat: str) -> re.Pattern[str]:
+    bmak_expr = rf"(?<![א-ת])(?:{bmak_core_pat})(?![א-ת])"
+    return re.compile(
+        rf"(?:"
+        rf"{_LEAD_CONJ}{_SELF_V_STEMS}{_MID_MOD}(?:\s+{bmak_expr}|\s+לעיל|\s+בזה)?|"
+        rf"(?:ובש[\"״]ק|בש[\"״]ק|אתמול|אמש|לעיל)\s+{_SELF_V_STEMS}|"
+        rf"{_SELF_V_STEMS}{_MID_MOD}\s+(?:{bmak_expr}|לעיל|בזה|כבר|גם)|"
+        rf"(?:ש)?נתבאר\s+(?:(?:אצלינו|אצלנו)(?:\s+(?:{bmak_expr}|לעיל))?|לעיל|{bmak_expr})|"
+        rf"(?:ו)?מבואר\s+(?:(?:אצלינו|אצלנו)(?:\s+(?:{bmak_expr}|לעיל))?|לעיל|{bmak_expr})|"
+        rf"כמ[\"״]ש\s+(?:לעיל|כבר|{bmak_expr})|"
+        rf"כמש[\"״]ל|ו?כנ[\"״]ל|כאמור|כמדובר|{bmak_expr}|לעיל\s+ב"
+        rf")"
+    )
+
+
+def _get_bmak_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return load_compiled_adaptive_regex_from_disk("bmak_locus_cues_he", learning_path=learning_path)
+
+
+def _get_author_action_re(learning_path: Path | None = None) -> re.Pattern[str]:
+    return _compile_author_action_re_from_bmak(_get_bmak_re(learning_path=learning_path).pattern)
+
+
+class _DynamicAuthorActionRegex:
+    """Call-time delegating regex view over `_get_author_action_re()` (zero import-time snapshot)."""
+
+    def search(self, string: str, pos: int = 0, endpos: int | None = None) -> re.Match[str] | None:
+        pat = _get_author_action_re()
+        return pat.search(string, pos) if endpos is None else pat.search(string, pos, endpos)
+
+    def finditer(self, string: str, pos: int = 0, endpos: int | None = None) -> object:
+        pat = _get_author_action_re()
+        return pat.finditer(string, pos) if endpos is None else pat.finditer(string, pos, endpos)
+
+
+_AUTHOR_ACTION_RE = _DynamicAuthorActionRegex()
+
+
 _NAMED_SEC_ALT = "|".join(re.escape(al_he) for al_he, _sid in _SECTION_ALIAS_PAIRS)
 _NAMED_SECTION_CUE_RE = re.compile(
     rf"(?:ו?(?:ב|ל|מ|כ)?(?:פ['׳]\s*|פרשת\s+|שבת\s+|חג\s+|יום\s+|ליל\s+|סדר\s+|מאמר\s+)|"
@@ -309,16 +343,27 @@ def _norm_words(text: str) -> list[str]:
 
 def _strip_prefix_stem(word: str) -> str:
     w = word
-    if len(w) >= 5 and w[0] in ("ו", "ה", "ב", "ל", "כ", "מ", "ש"):
+    if len(w) >= 4 and w[0] in ("ו", "ה", "ב", "ל", "כ", "מ", "ש"):
         w = w[1:]
-    for suf in ("ים", "ות", "יה", "הו"):
+    for suf in ("ים", "ין", "ות", "יה", "הו"):
         if len(w) >= 5 and w.endswith(suf):
             w = w[: -len(suf)]
             break
     return w
 
 
-def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[TemporalCue]:
+def _selfref_stem_set(text: str) -> set[str]:
+    base = {_strip_prefix_stem(w) for w in _norm_words(text) if len(w) >= 3}
+    base.update(s for s in extract_conceptual_stems(text) if len(s) >= 3 and not s.startswith("num:"))
+    return base
+
+
+def extract_self_ref_cues(
+    unit_text: str,
+    current_section_id: str,
+    *,
+    learning_path: Path | None = None,
+) -> list[TemporalCue]:
     """
     Scan a unit's Hebrew text for genuine author self-reference temporal cues across all 68 sections,
     strictly rejecting mentions of external works (Zohar Parsha, Midrash Parsha, Rishonim).
@@ -382,13 +427,23 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
             continue
         _add_cue(m.start(), m.end(), "prev_year", [current_section_id], explicit=True)
 
+    author_action_re = _get_author_action_re(learning_path=learning_path)
+    anaph_cues = get_cached_learning_store(learning_path).get_learned_anaphoric_section_cues()
+    anaph_stems = {c[1:] if len(c) >= 4 and c.startswith(("ב", "ל")) else c for c in anaph_cues}
+    framing_set = load_effective_pattern_set_from_disk("pre_locus_framing_markers_he", learning_path=learning_path) | {
+        "פרשת",
+        "סדר",
+        "סדרא",
+        "פ'",
+    }
+
     for m in _NAMED_SECTION_CUE_RE.finditer(plain):
         ctx_before = plain[max(0, m.start() - 32) : m.start()]
         if _EXTERNAL_MENTION_GUARD_RE.search(ctx_before):
             continue
         matched_sec = re.sub(r"\s+", " ", m.group(1)).strip()
         near_win = plain[max(0, m.start() - 48) : min(len(plain), m.end() + 24)]
-        has_action = bool(_AUTHOR_ACTION_RE.search(near_win))
+        has_action = bool(author_action_re.search(near_win))
         if not has_action and not any(k in near_win for k in ("כבר", "לעיל", "במאמר", 'כמ"ש', "כמ״ש")):
             continue
         for al_he, sid in _SECTION_ALIAS_PAIRS:
@@ -397,13 +452,51 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
                     _add_cue(m.start(), m.end(), "named_section", [sid], explicit=True)
                 break
 
-    for m in _AUTHOR_ACTION_RE.finditer(plain):
+    for m in author_action_re.finditer(plain):
         if _EXTERNAL_MENTION_GUARD_RE.search(plain[max(0, m.start() - 28) : m.start()]):
             continue
         if any(max(m.start(), s0) < min(m.end(), e0) for s0, e0 in seen_plain_ranges):
             continue
         if any(abs(existing_k[0] - (m.start() // 10)) <= 2 for existing_k in seen_spans):
             continue
+        # Frontier 4: Adaptive anaphoric section-locator cues (`במקומו`, `במועדו`, `בשעתו` + learned `selfref.anaphoric_section_cues`)
+        action_with_tail = plain[m.start() : min(len(plain), m.end() + 18)]
+        if any(st in action_with_tail for st in anaph_stems):
+            pre_locus_ctx = plain[max(0, m.start() - 180) : m.start()]
+            verb_homonym_sids = {
+                "vayera",
+                "vayetzei",
+                "vayishlach",
+                "vayeshev",
+                "vayigash",
+                "vayechi",
+                "bo",
+                "vayikra",
+                "tzav",
+                "emor",
+                "nasso",
+                "shelach",
+                "reeh",
+                "vayeilech",
+            }
+            anaphoric_sid: str | None = None
+            best_key_anaph = (-1, -1)
+            for al_he, sid in _SECTION_ALIAS_PAIRS:
+                if sid == current_section_id or len(al_he) < 3:
+                    continue
+                for m_al in re.finditer(rf"(?<![א-ת]){re.escape(al_he)}(?![א-ת])", pre_locus_ctx):
+                    prev_words_al = pre_locus_ctx[max(0, m_al.start() - 24) : m_al.start()].split()
+                    prev_w_al = norm_quotes(prev_words_al[-1]).strip(".,;:?!()[]") if prev_words_al else ""
+                    is_framed = int(prev_w_al in framing_set or prev_w_al.lstrip("ובכלהש") in framing_set)
+                    if sid in verb_homonym_sids and not is_framed:
+                        continue
+                    cand_k = (is_framed, m_al.start())
+                    if cand_k >= best_key_anaph:
+                        best_key_anaph = cand_k
+                        anaphoric_sid = sid
+            if anaphoric_sid is not None:
+                _add_cue(m.start(), m.end(), "named_section", [anaphoric_sid], explicit=True)
+                continue
         near_targets = [current_section_id]
         if current_section_id in _PARSHA_PREV:
             near_targets.append(_PARSHA_PREV[current_section_id])
@@ -425,6 +518,57 @@ def _sqlite_table_exists(con: sqlite3.Connection, table_name: str) -> bool:
         (table_name,),
     ).fetchone()
     return row is not None
+
+
+def _load_sm_corpus_units_adaptive(
+    con: sqlite3.Connection,
+    *,
+    min_words: int = 25,
+    exclude_unit_ref: str = "",
+) -> tuple[list[tuple[Any, ...]], dict[str, tuple[str, int]]]:
+    """Load `shem_mishmuel_corpus` rows across both hydrated (`maamar_id, seg_index`) and legacy (`chapter, start_seg, end_seg`) schemas.
+
+    Returns `(rows_13, direct_shard_loc_by_uref)` where each element of `rows_13` is:
+      `(unit_ref, section_id, section_title_he, chapter, start_seg, end_seg,
+        year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref)`
+    """
+    if not _sqlite_table_exists(con, "shem_mishmuel_corpus"):
+        return [], {}
+    cols = {str(r[1]) for r in con.execute("PRAGMA table_info(shem_mishmuel_corpus)").fetchall()}
+    has_chapter = "chapter" in cols
+    has_start_end = "start_seg" in cols and "end_seg" in cols
+    has_mid_si = "maamar_id" in cols and "seg_index" in cols
+    ch_expr = "COALESCE(chapter, 0)" if has_chapter else "0"
+    s0_expr = "COALESCE(start_seg, 1)" if has_start_end else ("COALESCE(seg_index, 1)" if "seg_index" in cols else "1")
+    s1_expr = "COALESCE(end_seg, 999)" if has_start_end else s0_expr
+    mid_expr = "COALESCE(maamar_id, '')" if has_mid_si else "''"
+    si_expr = "COALESCE(seg_index, 1)" if has_mid_si else "1"
+    where_parts = ["word_count >= ?"]
+    params: list[Any] = [min_words]
+    if exclude_unit_ref:
+        where_parts.append("unit_ref != ?")
+        params.append(exclude_unit_ref)
+    sql = f"""
+        SELECT unit_ref, section_id, section_title_he, {ch_expr}, {s0_expr}, {s1_expr},
+               year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref,
+               {mid_expr}, {si_expr}
+        FROM shem_mishmuel_corpus
+        WHERE {" AND ".join(where_parts)}
+    """
+    raw_rows = con.execute(sql, tuple(params)).fetchall()
+    out_rows: list[tuple[Any, ...]] = []
+    direct_loc: dict[str, tuple[str, int]] = {}
+    for r in raw_rows:
+        u_ref = str(r[0] or "")
+        ch_v, s0_v, s1_v = int(r[3] or 0), int(r[4] or 1), int(r[5] or 999)
+        if not has_chapter and u_ref:
+            parsed = _parse_sm_ref_coords(u_ref)
+            if parsed is not None:
+                _, ch_v, s0_v, s1_v = parsed
+        out_rows.append((u_ref, r[1], r[2], ch_v, s0_v, s1_v, r[6], r[7], r[8], r[9], r[10], r[11], r[12]))
+        if r[13]:
+            direct_loc[u_ref] = (str(r[13]), int(r[14] or 1))
+    return out_rows, direct_loc
 
 
 def _extract_thesis_query(raw: str, cs: int, ce: int, sb_start: int, sb_end: int) -> str:
@@ -575,13 +719,8 @@ def resolve_self_refs_for_unit(
         # Even without explicit verbal cues, keep lightweight prev-year/prev-parsha thematic check off
         return []
 
-    all_rows = conn.execute(
-        """SELECT unit_ref, section_id, section_title_he, chapter, year_he, year_num,
-                  occasion_he, sefaria_url, he_text, he_consonants, word_count, he_ref
-           FROM shem_mishmuel_corpus
-           WHERE unit_ref != ? AND word_count >= 25""",
-        (unit_ref,),
-    ).fetchall()
+    rows_13, _ = _load_sm_corpus_units_adaptive(conn, min_words=25, exclude_unit_ref=unit_ref)
+    all_rows = [(r[0], r[1], r[2], r[3], r[6], r[7], "", r[8], r[9], r[10], r[11], r[12]) for r in rows_13]
     if not all_rows:
         return []
 
@@ -590,7 +729,7 @@ def resolve_self_refs_for_unit(
     doc_stems: dict[str, set[str]] = {}
     for row in all_rows:
         u_r = row[0]
-        stems = {_strip_prefix_stem(w) for w in (row[9] or "").split() if len(w) >= 3}
+        stems = _selfref_stem_set(row[8] or row[9] or "")
         doc_stems[u_r] = stems
         for st in stems:
             df[st] = df.get(st, 0) + 1
@@ -607,7 +746,7 @@ def resolve_self_refs_for_unit(
     for cue in active_cues:
         query_str = _extract_thesis_query(unit_text, cue.char_start, cue.char_end, 0, len(unit_text))
         q_tokens = _norm_words(query_str or cue.follow_text or trim_word_boundary(unit_text, 320))
-        q_stems = {_strip_prefix_stem(w) for w in q_tokens if len(w) >= 3}
+        q_stems = _selfref_stem_set(query_str or cue.follow_text or " ".join(q_tokens))
         q_weights = {
             st: math.log(1.0 + n_docs / max(1, df.get(st, 1)))
             for st in q_stems
@@ -862,11 +1001,9 @@ def prepare_inline_selfref_candidates(
     target_mids, target_secs = _resolve_run_scope(run_dir, sections, all_shards=all_shards)
     eff_db = Path(db_path) if db_path is not None else SQLITE_PATH
     with open_sqlite(eff_db, readonly=True) as con:
-        all_units = con.execute(
-            """SELECT unit_ref, section_id, section_title_he, chapter, start_seg, end_seg,
-                      year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref
-               FROM shem_mishmuel_corpus WHERE word_count >= 25"""
-        ).fetchall()
+        all_units, direct_loc = _load_sm_corpus_units_adaptive(con, min_words=25)
+        for u_ref_d, loc_d in direct_loc.items():
+            ref_to_shard.setdefault(u_ref_d, loc_d)
         return _prepare_candidates_with_con(
             con,
             run_dir=run_dir,
@@ -1043,7 +1180,7 @@ def _prepare_candidates_with_con(
     df: dict[str, int] = {}
     unit_stems: dict[str, set[str]] = {}
     for row in all_units:
-        stems = {_strip_prefix_stem(w) for w in (row[10] or "").split() if len(w) >= 3}
+        stems = _selfref_stem_set(row[9] or row[10] or "")
         unit_stems[row[0]] = stems
         for st in stems:
             df[st] = df.get(st, 0) + 1
@@ -1061,6 +1198,7 @@ def _prepare_candidates_with_con(
     missed_cues: list[dict[str, Any]] = []
     scoped_mids: list[str] = []
     seq = 0
+    eff_lp_prep = _effective_learning_path(run_dir)
 
     for mid, (_sp, doc) in sorted(shards.items()):
         sec_id = doc["section_id"]
@@ -1081,7 +1219,7 @@ def _prepare_candidates_with_con(
             si = int(seg["seg_index"])
             raw = seg.get("source_raw", "")
             subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
-            cues = extract_self_ref_cues(raw, sec_id)
+            cues = extract_self_ref_cues(raw, sec_id, learning_path=eff_lp_prep)
             if not cues:
                 continue
 
@@ -1113,7 +1251,7 @@ def _prepare_candidates_with_con(
                 combined_window = f"{pre_raw.strip()} {post_raw.strip()}".strip()
                 thesis_query = _extract_thesis_query(raw, cs, ce, sb_start, sb_end) or combined_window
                 q_tokens = _norm_words(thesis_query or raw[max(sb_start, cs - 60) : min(sb_end, ce + 160)])
-                q_stems = {_strip_prefix_stem(w) for w in q_tokens if len(w) >= 3}
+                q_stems = _selfref_stem_set(thesis_query or cue.follow_text or " ".join(q_tokens))
                 q_weights = {
                     st: math.log(1.0 + n_docs / max(1, df.get(st, 1)))
                     for st in q_stems
@@ -1689,6 +1827,21 @@ def record_selfref_feedback(
             )
             recorded += 1
 
+        bmak_rx = _get_bmak_re(learning_path=store.path)
+        m_bm = bmak_rx.search(norm_quotes(phrase))
+        if m_bm and mid:
+            bm_tok = norm_quotes(m_bm.group(0)).strip()
+            if bm_tok:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="bmak_locus_cues_he",
+                    tokens=[bm_tok],
+                    action="add" if is_acc else "suppress",
+                    source_id=mid,
+                    run_id=f"selfref_bmak:{run_id}:{bid}:{obs_outcome}",
+                    example=phrase,
+                )
+
     store.mark_run_applied("selfref", run_id)
     return {"skipped": False, "recorded": recorded}
 
@@ -1939,6 +2092,173 @@ def backfill_assembled_selfref_targets(shard_docs: dict[str, dict[str, Any]]) ->
         "self_refs_linked": self_refs_linked,
         "parallels_linked": parallels_linked,
     }
+
+
+def harvest_high_confidence_selfrefs(
+    shard_docs: dict[str, dict[str, Any]],
+    con: sqlite3.Connection,
+    *,
+    store: AdaptiveLearningStore,
+) -> tuple[int, set[str]]:
+    """Deterministically ground high-confidence explicit inline self-references (`וכבר אמרנו...`, `וכבר פרשנו במקומו...`) across `shard_docs`."""
+    all_units, direct_loc = _load_sm_corpus_units_adaptive(con, min_words=20)
+    if not all_units:
+        return 0, set()
+    non_selfref = store.get_active_set("selfref", "non_selfref_phrases")
+    rejected_pairs = store.get_active_set("selfref", "rejected_selfref_pairs")
+
+    df: dict[str, int] = {}
+    unit_stems: dict[str, set[str]] = {}
+    unit_by_ref: dict[str, tuple[Any, ...]] = {}
+    for row in all_units:
+        u_ref = str(row[0])
+        unit_by_ref[u_ref] = row
+        stems = _selfref_stem_set(str(row[9] or row[10] or ""))
+        unit_stems[u_ref] = stems
+        for st in stems:
+            df[st] = df.get(st, 0) + 1
+    n_docs = max(1, len(all_units))
+
+    added = 0
+    changed_mids: set[str] = set()
+    for mid, doc in sorted(shard_docs.items()):
+        sec_id = str(doc.get("section_id") or "")
+        yr_num = int((doc.get("year") or {}).get("numeric") or 0)
+        prov_ref = str((doc.get("provenance") or {}).get("sefaria_ref") or "")
+        src_ch_ref = str((doc.get("provenance") or {}).get("source_chapter_ref") or prov_ref)
+        m_ch = re.search(r"(\d+)\s*$", src_ch_ref)
+        cur_ch = int(m_ch.group(1)) if m_ch else 1
+        own_seg_refs = {str(s.get("sefaria_segment_ref") or "").strip() for s in (doc.get("segments") or [])}
+        own_seg_refs.update({prov_ref, src_ch_ref})
+        own_seg_refs.discard("")
+
+        existing_srefs: list[SelfRefEntryDict] = list(doc.get("self_refs") or [])
+        did_add_mid = False
+        for seg in doc.get("segments") or []:
+            si = int(seg.get("seg_index") or 0)
+            raw = str(seg.get("source_raw") or "")
+            if not raw:
+                continue
+            subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+            cues = extract_self_ref_cues(raw, sec_id, learning_path=store.path)
+            for cue in cues:
+                cs, ce = cue.char_start, cue.char_end
+                if ce <= cs or not cue.exact_text.strip():
+                    continue
+                norm_ex = _norm_selfref_phrase(cue.exact_text)
+                if norm_ex in non_selfref:
+                    continue
+                # Only auto-ground explicit author-verb / named-section / BMAK callbacks (`פרשנו`, `אמרנו`, `ביארנו`, `במקומו`, `בפ' ...`)
+                if not cue.explicit and not any(
+                    v in norm_ex
+                    for v in ("אמרנו", "פרשנו", "פירשנו", "בארנו", "ביארנו", "כתבנו", "הזכרנו", "דברנו", "דיברנו")
+                ):
+                    continue
+                if any(
+                    int(sr.get("seg_index") or 0) == si
+                    and max(cs, int((sr.get("source_anchor") or {}).get("char_start") or 0))
+                    < min(ce, int((sr.get("source_anchor") or {}).get("char_end") or 0))
+                    for sr in existing_srefs
+                ):
+                    continue
+                if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                enc_sb = (
+                    next((sb for sb in subs if int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"])), None)
+                    if subs
+                    else None
+                )
+                sb_start = int(enc_sb["raw_start"]) if enc_sb else 0
+                sb_end = int(enc_sb["raw_end"]) if enc_sb else len(raw)
+                # Prefer the post-cue attributed thesis clause (`שהתולדות נמשכין...`, `הלשון מפוזר ומפורד באדם אחד...`)
+                post_slice = raw[ce : min(sb_end, ce + 210)]
+                m_stop = re.search(r"[.;:?]", post_slice[24:])
+                if m_stop:
+                    post_slice = post_slice[: 24 + m_stop.start() + 1]
+                post_clean = _CUE_BOILERPLATE_RE.sub("", strip_diacritics(post_slice).lstrip(" ,:;-–—")).strip()
+                thesis_q = post_clean if len(post_clean) >= 22 else _extract_thesis_query(raw, cs, ce, sb_start, sb_end)
+                q_stems = {
+                    st
+                    for st in _selfref_stem_set(thesis_q)
+                    if st not in _get_beit_abba_stop_stems() and (n_docs < 5 or df.get(st, 0) < n_docs * 0.38)
+                }
+                if len(q_stems) < 3:
+                    continue
+                q_weights = {st: math.log(1.0 + n_docs / max(1, df.get(st, 1))) for st in q_stems}
+                q_tot_w = sum(q_weights.values()) or 1.0
+
+                best_hit: tuple[float, int, str] | None = None
+                second_sc = 0.0
+                for u_ref, row in unit_by_ref.items():
+                    if u_ref in own_seg_refs or direct_loc.get(u_ref, ("", 0))[0] == mid:
+                        continue
+                    if f"{mid}:{si}|{u_ref}" in rejected_pairs:
+                        continue
+                    t_sec = str(row[1] or "")
+                    t_ch_i = int(row[3] or 0)
+                    t_yr = int(row[7] or 0)
+                    if cue.kind == "named_section" and cue.target_sections and t_sec not in cue.target_sections:
+                        continue
+                    is_prior = is_chronologically_prior_sm(yr_num, sec_id, cur_ch, si, t_yr, t_sec, t_ch_i, 0)
+                    if yr_num > 0 and t_yr > yr_num and cue.kind != "named_section":
+                        continue
+                    shared = q_stems & unit_stems.get(u_ref, set())
+                    min_shared = 2 if cue.kind == "named_section" else 3
+                    if len(shared) < min_shared:
+                        continue
+                    idf_cov = sum(q_weights[s] for s in shared) / q_tot_w
+                    struct_b = 0.24 if cue.kind == "named_section" else (0.12 if t_sec == sec_id else 0.04)
+                    chron_b = 0.12 if is_prior else 0.0
+                    sc = idf_cov + struct_b + chron_b
+                    if best_hit is None or sc > best_hit[0]:
+                        if best_hit is not None:
+                            second_sc = max(second_sc, best_hit[0])
+                        best_hit = (sc, len(shared), u_ref)
+                    elif sc > second_sc:
+                        second_sc = sc
+
+                min_sc = 0.62 if cue.kind == "named_section" else 0.68
+                if best_hit is None or best_hit[0] < min_sc or (best_hit[0] - second_sc) < 0.06:
+                    continue
+                chosen_ref = best_hit[2]
+                c_row = unit_by_ref[chosen_ref]
+                disp_he = _resolve_sm_display_ref(chosen_ref, str(c_row[2] or ""), str(c_row[6] or ""))
+                exc_he = trim_word_boundary(str(c_row[9] or ""), 620)
+                if not exc_he:
+                    continue
+                new_entry: SelfRefEntryDict = {
+                    "self_ref_id": f"sref-{mid}-s{si:02d}-det{len(existing_srefs) + 1:02d}",
+                    "seg_index": si,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
+                    "cue_kind": cue.kind,
+                    "target_unit_ref": chosen_ref,
+                    "display_ref_he": disp_he,
+                    "sefaria_url": str(c_row[8] or ""),
+                    "target_excerpt_he": exc_he,
+                    "resolution_method": "deterministic_idf_selfref",
+                    "confidence": round(min(0.97, max(0.85, best_hit[0])), 3),
+                }
+                if chosen_ref in direct_loc and direct_loc[chosen_ref][0] in shard_docs:
+                    new_entry["target_maamar_id"] = direct_loc[chosen_ref][0]
+                    new_entry["target_seg_index"] = direct_loc[chosen_ref][1]
+                existing_srefs.append(new_entry)
+                did_add_mid = True
+                added += 1
+
+        if did_add_mid:
+            existing_srefs.sort(
+                key=lambda x: (
+                    int(x["seg_index"]),
+                    int(x["source_anchor"]["char_start"]),
+                    int(x["source_anchor"]["char_end"]),
+                )
+            )
+            doc["self_refs"] = existing_srefs
+            changed_mids.add(mid)
+
+    if added:
+        backfill_assembled_selfref_targets(shard_docs)
+    return added, changed_mids
 
 
 def run_backfill_targets(shards_dir: Path | None = None) -> dict[str, Any]:
@@ -2259,19 +2579,12 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
     persist `beit_abba_echo_clusters` + `beit_abba_echo_members` in SQLite, and
     return the built clusters.
     """
-    rows = con.execute(
-        """
-        SELECT unit_ref, section_id, section_title_he, chapter, year_he, year_num, he_ref, he_text
-        FROM shem_mishmuel_corpus
-        WHERE he_text LIKE '%אבי אדמו%'
-           OR he_text LIKE '%אבי אדומו%'
-           OR he_text LIKE '%אאמו%'
-           OR he_text LIKE '%אבא מארי%'
-           OR he_text LIKE '%אבני נזר%'
-           OR he_text LIKE '%אגלי טל%'
-        ORDER BY year_num, section_id, chapter, unit_ref
-        """
-    ).fetchall()
+    rows_13_bae, _ = _load_sm_corpus_units_adaptive(con, min_words=10)
+    rows = [
+        (r[0], r[1], r[2], r[3], r[6], r[7], r[12], r[9])
+        for r in sorted(rows_13_bae, key=lambda x: (int(x[7] or 0), str(x[1] or ""), int(x[3] or 0), str(x[0] or "")))
+        if any(k in str(r[9] or "") for k in ("אבי אדמו", "אבי אדומו", "אאמו", "אבא מארי", "אבני נזר", "אגלי טל"))
+    ]
 
     spans: list[dict[str, Any]] = []
     for uref, sec_id, sec_he, ch, yr_he, yr_num, _href, txt in rows:

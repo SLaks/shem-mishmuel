@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 from pydantic import (
     AliasChoices,
@@ -1300,7 +1300,7 @@ class SpanEdgeFeedback(_StrictSchemaModel):
     maamar_id: str = Field(min_length=1)
     particle_stem: str = Field(min_length=1)
     accepted: bool
-    kind: Literal["left_edge_particle", "dangling_angle_tail"] = "left_edge_particle"
+    kind: Literal["left_edge_particle", "right_edge_particle", "dangling_angle_tail"] = "left_edge_particle"
     example_context_he: str = ""
 
 
@@ -2818,3 +2818,42 @@ class ThemeExemplarEntry(_StrictSchemaModel):
     maamar_ids: tuple[str, ...] = ()
     anchor_he: str = ""
     note_he: str = ""
+
+
+class EditorialSubSegmentDict(TypedDict):
+    sub_index: int
+    raw_start: int
+    raw_end: int
+    step_he: str
+
+
+class SelfRefAnchorDict(TypedDict):
+    char_start: int
+    char_end: int
+    exact_text: str
+
+
+class SelfRefEntryDict(TypedDict):
+    self_ref_id: str
+    seg_index: int
+    source_anchor: SelfRefAnchorDict
+    cue_kind: str
+    target_unit_ref: str
+    display_ref_he: str
+    sefaria_url: NotRequired[str]
+    target_excerpt_he: NotRequired[str]
+    resolution_method: NotRequired[str]
+    confidence: NotRequired[float]
+    target_maamar_id: NotRequired[str]
+    target_seg_index: NotRequired[int]
+
+
+class TextTypoNoteDict(TypedDict):
+    char_start: int
+    char_end: int
+    original_he: str
+    suggested_he: str
+    suggested_nikud: NotRequired[str]
+    kind: str
+    note_he: str
+    detection_source: NotRequired[str]

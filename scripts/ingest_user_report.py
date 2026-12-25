@@ -32,7 +32,11 @@ from smlib.audits_store import load_audits_doc
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 from smlib.citation_graph import is_clean_angle_label_he
-from smlib.citation_matcher import close_citation_spans, is_quote_only_parallel
+from smlib.citation_matcher import (
+    close_citation_spans,
+    is_quote_only_parallel,
+    trim_trailing_dangling_anchor_tail,
+)
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import (
@@ -762,6 +766,7 @@ def audit_corpus_process(
         "duplicate_paragraph_concepts": 0,
         "syntactic_nikud_traps": 0,
         "garbled_angle_labels": 0,
+        "right_edge_swallowed_dangling_anchors": 0,
     }
     nikud_trap_re = re.compile(
         r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד|"
@@ -895,6 +900,18 @@ def audit_corpus_process(
                     metrics["garbled_angle_labels"] += 1
                 sa = ca.get("source_anchor") or {}
                 acs, ace = int(sa.get("char_start") or 0), int(sa.get("char_end") or 0)
+                ca_mode = str(ca.get("citation_mode") or "")
+                ca_ex_he = str(ca.get("canonical_excerpt_he") or "")
+                if (
+                    ca_mode in ("direct_quote", "paraphrase")
+                    and ca_ex_he
+                    and 0 <= acs < ace <= len(raw)
+                    and trim_trailing_dangling_anchor_tail(
+                        raw, acs, ace, ca_ex_he, citation_mode=ca_mode, learning_path=eff_lp
+                    )
+                    < ace
+                ):
+                    metrics["right_edge_swallowed_dangling_anchors"] += 1
                 tier_a, _ = classify_witness_chronology(str(ca.get("sefaria_ref") or ""), str(ca.get("category") or ""))
                 if (
                     tier_a >= TIER_EARLY_ACHARONIM

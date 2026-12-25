@@ -31,6 +31,7 @@ import sqlite3
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -62,7 +63,7 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.schemas import TypoBlindVerdict, TypoTriageVerdict, load_range_plan
+from smlib.schemas import TextTypoNoteDict, TypoBlindVerdict, TypoTriageVerdict, load_range_plan
 from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID
 from smlib.hebrew_norm import (
     int_to_hebrew_gematria,
@@ -1189,6 +1190,207 @@ def load_contextual_nikud_overrides(path: Path | None = None) -> dict[str, str]:
         f"Expected dict 'overrides' in {eff_path}, got {type(raw_ov).__name__}",
     )
     return dict(raw_ov)
+
+
+# Known Piotrkow print/OCR vav-for-yod swaps inside common geresh abbreviations (`אפו' -> אפי'`, `בחו' -> בחי'`).
+_KNOWN_GERESH_OCR_SWAPS: dict[str, tuple[str, str, str]] = {
+    "אפו'": ("אפי'", "אֲפִי'", "חילוף דפוס בין ו לי בקיצור המילה אפילו"),
+    "בחו'": ("בחי'", "בְּחִי'", "חילוף דפוס בין ו לי בקיצור המילה בחינת"),
+}
+
+
+_CANONICAL_GERESH_POINTED_STEMS: dict[str, str] = {
+    "אפי'": "אֲפִי'",
+    "בחי'": "בְּחִי'",
+    "אפילו": "אֲפִילּוּ",
+}
+
+
+def _active_geresh_ocr_swap_rules(learning_path: Path | None = None) -> dict[str, tuple[str, str, str]]:
+    """Overlay baseline Piotrkow geresh `ו`/`י` swaps with promoted `typo.learned_ocr_pairs` geresh stems."""
+    rules = dict(_KNOWN_GERESH_OCR_SWAPS)
+    eff_lp = resolve_learning_path(SHARDS_DIR, learning_path)
+    if eff_lp is not None and eff_lp.exists():
+        lstore = get_cached_learning_store(eff_lp)
+        for bad_g, pay in sorted(lstore.get_active_payloads("typo", "learned_ocr_pairs").items()):
+            sugg_g = str((pay or {}).get("suggested_he") or "").strip()
+            if bad_g not in rules and bad_g.endswith("'") and sugg_g.endswith("'") and bad_g != sugg_g:
+                nk_g = _CANONICAL_GERESH_POINTED_STEMS.get(sugg_g, "")
+                rules[bad_g] = (sugg_g, nk_g, f"חילוף דפוס בקיצור {sugg_g[:-1]}")
+    return rules
+
+
+def mine_rare_geresh_ocr_swaps_to_learning(
+    shard_docs: Sequence[Mapping[str, object]],
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str,
+) -> int:
+    """Frontier 3: Mine rare `'-`ending Piotrkow print-swap tokens 1 OCR-confused edit from `GERESH_UNAMBIGUOUS`."""
+    from smlib.adaptive_patterns import record_pattern_feedback
+    from smlib.hebrew_norm import strip_proclitic_prefix
+
+    geresh_counts: Counter[str] = Counter()
+    mids_by_geresh: dict[str, set[str]] = defaultdict(set)
+    unambig_stems = set(rtr.GERESH_UNAMBIGUOUS.keys())
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "").strip()
+        if not mid:
+            continue
+        segs_g = doc.get("segments")
+        for seg in segs_g if isinstance(segs_g, list) else ():
+            raw_s = str(seg.get("source_raw") or "") if isinstance(seg, dict) else ""
+            for m in rtr.GERESH_RE.finditer(raw_s):
+                nt = rtr.normalize_tok(m.group(0))
+                hit_u = strip_proclitic_prefix(nt, unambig_stems, allow_leading_he_drop=False)
+                if hit_u is not None:
+                    geresh_counts[hit_u[1]] += 1
+                    continue
+                geresh_counts[nt] += 1
+                mids_by_geresh[nt].add(mid)
+
+    recorded = 0
+    if run_id and store.has_applied_run("typo", f"{run_id}:geresh_templates"):
+        return 0
+
+    for rare_tok, cnt in sorted(geresh_counts.items()):
+        if cnt > 4 or len(rare_tok) < 4 or not rare_tok.endswith("'"):
+            continue
+        if (
+            rare_tok in unambig_stems
+            or rare_tok in _PIOTRKOW_ELISION_EXTRA_BASES
+            or rare_tok in na.SKIP_GERESH_EXACT - set(_KNOWN_GERESH_OCR_SWAPS)
+        ):
+            continue
+        # Strip optional 1-letter proclitic if its bare stem also ends with `'` and has >= 2 Hebrew letters
+        cand_bases = [rare_tok]
+        if len(rare_tok) >= 5 and rare_tok[0] in ("ו", "ש", "ד", "ב", "כ", "ל", "מ", "ה"):
+            cand_bases.append(rare_tok[1:])
+        matched_pair: tuple[str, str] | None = None
+        for cb in cand_bases:
+            stem_body = cb[:-1]
+            nbrs: list[tuple[int, str]] = []
+            for pos_i, ch in enumerate(stem_body):
+                for alt_ch in OCR_CONFUSION_MAP.get(ch, ()):
+                    if alt_ch == ch:
+                        continue
+                    alt_g = f"{stem_body[:pos_i]}{alt_ch}{stem_body[pos_i + 1 :]}'"
+                    if alt_g in unambig_stems:
+                        alt_cnt = int(geresh_counts.get(alt_g, 0))
+                        if alt_cnt >= max(12, cnt * 20):
+                            nbrs.append((alt_cnt, alt_g))
+            if len(nbrs) == 1:
+                matched_pair = (cb, nbrs[0][1])
+                break
+        if matched_pair is None:
+            continue
+        bad_stem, good_stem = matched_pair
+        for src_mid in sorted(mids_by_geresh[rare_tok]):
+            record_pattern_feedback(
+                store,
+                pattern_id="geresh_typo_watchlist",
+                tokens=[bad_stem],
+                action="add",
+                source_id=src_mid,
+                run_id=f"{run_id}:geresh_wl:{src_mid}",
+            )
+            store.record_observation(
+                "typo",
+                "learned_ocr_pairs",
+                bad_stem,
+                outcome="accept",
+                source_id=src_mid,
+                run_id=f"{run_id}:geresh_templates",
+                example=f"{rare_tok} -> {good_stem}",
+                payload={"suggested_he": good_stem},
+            )
+            recorded += 1
+
+    if run_id:
+        store.mark_run_applied("typo", f"{run_id}:geresh_templates")
+    return recorded
+
+
+def find_geresh_ocr_swap_typos_in_text(
+    raw: str,
+    *,
+    learning_path: Path | None = None,
+) -> list[TextTypoNoteDict]:
+    """Deterministically detect Piotrkow geresh `ו`/`י` print swaps (`אפו'`, `שאפו'`, `בחו'` + learned) with exact offsets."""
+    from smlib.hebrew_norm import point_proclitic_prefix, strip_proclitic_prefix
+
+    swap_rules = _active_geresh_ocr_swap_rules(learning_path)
+    found: list[TextTypoNoteDict] = []
+    for m in rtr.GERESH_RE.finditer(raw or ""):
+        ts, te = m.start(), m.end()
+        orig = m.group(0)
+        norm_g = rtr.normalize_tok(orig)
+        hit = strip_proclitic_prefix(norm_g, swap_rules, allow_leading_he_drop=False)
+        if hit is None:
+            continue
+        pf, stem = hit
+        if len(pf) > 2:
+            continue
+        sugg_base, nk_base, note_he = swap_rules[stem]
+        geresh_ch = orig[-1]
+        sugg_he = f"{pf}{sugg_base[:-1]}{geresh_ch}"
+        entry_tp: TextTypoNoteDict = {
+            "char_start": ts,
+            "char_end": te,
+            "original_he": orig,
+            "suggested_he": sugg_he,
+            "kind": "ocr_letter_swap",
+            "note_he": note_he,
+            "detection_source": "hybrid_verified",
+        }
+        if nk_base:
+            sugg_nk_body = point_proclitic_prefix(pf, nk_base[:-1]) if pf else nk_base[:-1]
+            entry_tp["suggested_nikud"] = f"{sugg_nk_body}{geresh_ch}"
+        found.append(entry_tp)
+    return found
+
+
+def apply_known_geresh_ocr_typos_to_shard(doc: dict[str, object], *, learning_path: Path | None = None) -> int:
+    """Ensure deterministic Piotrkow geresh `ו`/`י` swaps (`אפו' -> אפי'`, `בחו' -> בחי'`) are present on `seg['typos']`."""
+    added = 0
+    segs_raw = doc.get("segments")
+    for seg in segs_raw if isinstance(segs_raw, list) else []:
+        raw = str(seg.get("source_raw") or "")
+        det_typos = find_geresh_ocr_swap_typos_in_text(raw, learning_path=learning_path)
+        if not det_typos:
+            continue
+        replace_edits = [
+            pe for pe in (seg.get("editorial") or {}).get("punct_edits", []) if (pe.get("replace_len") or 0) > 0
+        ]
+        by_span: dict[tuple[int, int], dict[str, object]] = {
+            (int(tp["char_start"]), int(tp["char_end"])): dict(tp)
+            for tp in (seg.get("typos") or [])
+            if isinstance(tp, dict) and "char_start" in tp and "char_end" in tp
+        }
+        seg_added = 0
+        for cand_tp in det_typos:
+            ts = int(cand_tp["char_start"])
+            te = int(cand_tp["char_end"])
+            if (ts, te) in by_span:
+                continue
+            if any(
+                not (int(pe["raw_pos"]) + int(pe["replace_len"]) <= ts or int(pe["raw_pos"]) >= te)
+                for pe in replace_edits
+            ):
+                continue
+            by_span[(ts, te)] = dict(cand_tp)
+            seg_added += 1
+        if seg_added:
+            merged_sorted: list[dict[str, object]] = []
+            prev_end = 0
+            for (ts, te), tp in sorted(by_span.items()):
+                if ts < prev_end:
+                    continue
+                prev_end = te
+                merged_sorted.append(tp)
+            seg["typos"] = merged_sorted
+            added += seg_added
+    return added
 
 
 def apply_persisted_typo_overrides_to_shard(

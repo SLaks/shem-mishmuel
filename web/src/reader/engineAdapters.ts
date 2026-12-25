@@ -186,8 +186,12 @@ export function buildDiyukWordAlignmentWithVariant(
   quoteHe: string,
   sourceHe: string,
   context?: GirsaVariantContext,
+  quoteSpans?: readonly (readonly [number, number])[] | null,
 ): DiyukAlignmentWithVariant {
   const diff = diffQuoteAgainstSource(quoteHe, sourceHe, {
+    ...(quoteSpans !== undefined && quoteSpans !== null && quoteSpans.length > 0
+      ? { quoteSpans, focusOnQuoteSpans: true }
+      : {}),
     trimLongSourceContext: true,
     contextTokens: 3,
   });

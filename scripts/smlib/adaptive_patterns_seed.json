@@ -30,7 +30,9 @@
         "י\"ק=>שם י\"ה",
         "כו\"כ=>כמה וכמה",
         "ה\"ג=>חמשה גבורות (גימטריא שמונה)",
-        "מנצפ\"ך=>אותיות סופיות כפולות (מנצפ\"ך)"
+        "מנצפ\"ך=>אותיות סופיות כפולות (מנצפ\"ך)",
+        "יו\"ט=>ימים טובים",
+        "דה\"ט=>דהיינו טעמא"
       ]
     },
     "citation_highlight_stop_words": {
@@ -846,7 +848,8 @@
       "min_rate": 0.95,
       "seeds": [
         "אבו'",
-        "בחו'"
+        "בחו'",
+        "אפו'"
       ]
     },
     "postpositive_attribution_cues_he": {
@@ -890,7 +893,8 @@
         "שנאמר",
         "דכתיב",
         "כמש\"ה",
-        "כמש\"נ"
+        "כמש\"נ",
+        "כמ\"ש"
       ]
     },
     "topic_framing_prepositions_he": {
@@ -976,7 +980,10 @@
         "ר\"ל",
         "ז\"ש",
         "וז\"ש",
-        "וזהו"
+        "וזהו",
+        "שפירושו",
+        "ופירושו",
+        "מאי"
       ]
     },
     "rabbinic_explicit_quote_cues_he": {
@@ -1021,6 +1028,229 @@
         "בתרגום",
         "תרגם אונקלוס",
         "מתרגמינן"
+      ]
+    },
+    "quote_right_edge_particle_stems_he": {
+      "kind": "token_set",
+      "description": "Short clitics, pronouns, quantifiers, deictics, adverbs, and Divine-Name/content tokens commonly dropped at the right edge of 3-gram content matchers and quote_spans.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.85,
+      "seeds": [
+        "לו",
+        "לה",
+        "לי",
+        "לך",
+        "בו",
+        "בה",
+        "בם",
+        "בהם",
+        "בהן",
+        "להם",
+        "להן",
+        "בנו",
+        "לנו",
+        "ממנו",
+        "אליו",
+        "עליו",
+        "לפניו",
+        "עמו",
+        "אתו",
+        "אותו",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "זה",
+        "זו",
+        "שם",
+        "כך",
+        "כן",
+        "חי",
+        "לב",
+        "עם",
+        "כל",
+        "כולו",
+        "כולם",
+        "כלל",
+        "מאד",
+        "ממש",
+        "סלה",
+        "עשר",
+        "ימים",
+        "היום",
+        "עתה",
+        "לעולם",
+        "מימיו",
+        "תחת",
+        "מתחת",
+        "ה'",
+        "הקב\"ה",
+        "א\"י"
+      ]
+    },
+    "quote_right_edge_dangling_tails_he": {
+      "kind": "token_set",
+      "description": "Incomplete prepositions, subordinators, and discourse/negation openers that must not dangle unattested at the right edge of a citation anchor.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.88,
+      "seeds": [
+        "כי",
+        "אם",
+        "אלא",
+        "אבל",
+        "רק",
+        "אך",
+        "כדי",
+        "כשם",
+        "כמו",
+        "מה",
+        "שלא",
+        "דלא",
+        "אשר",
+        "פן",
+        "אל",
+        "על",
+        "של",
+        "את",
+        "ואת",
+        "עד",
+        "מן",
+        "בין",
+        "לא",
+        "ולא",
+        "אין",
+        "ואין",
+        "הרי",
+        "נראה",
+        "דהנה",
+        "והנה"
+      ]
+    },
+    "bmak_locus_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Cross-locus ('in another place' / 'in its place') cues shared across temporal_selfref_resolver and external_work_bmak collective motif detection.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "במק\"א",
+        "במ\"א",
+        "במקו\"א",
+        "במקומו",
+        "במקום אחר",
+        "במקומות אחרים",
+        "בכמה מקומות",
+        "בדוכתא אחריתא",
+        "בדוכתי אחריני"
+      ]
+    },
+    "conceptual_equivalence_pairs_he": {
+      "kind": "token_set",
+      "description": "Bidirectional Aramaic/Hebrew and Rabbinic conceptual equivalence pairs (<lhs>=><rhs>) expanded in hebrew_norm.extract_conceptual_stems.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "ירחא=>חדש",
+        "סיהרא=>לבנה",
+        "אורייתא=>תורה",
+        "ארעא=>ארץ",
+        "שמיא=>שמים",
+        "גופא=>גוף",
+        "נשמתא=>נשמה",
+        "ליבא=>לב",
+        "מלכא=>מלך",
+        "רמ\"ח איברים=>כל גופו",
+        "רמ\"ח איבריו=>כל גופו",
+        "שס\"ה גידים=>כל גופו"
+      ]
+    },
+    "pre_locus_framing_markers_he": {
+      "kind": "phrase_tuple",
+      "description": "Prefix-free bibliographic framing markers preceding NODE_CATALOG Parsha/Book/Tractate locators trimmed from quote-anchor starts in editorial_sync.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "פ'",
+        "פרשת",
+        "סדר",
+        "מדרש",
+        "מד\"ר",
+        "מ\"ר",
+        "זוה\"ק",
+        "זוהר",
+        "ש\"ס",
+        "גמ'",
+        "גמרא",
+        "מס'",
+        "מסכת",
+        "ריש",
+        "סוף",
+        "ד\"ה",
+        "רש\"י",
+        "רמב\"ן",
+        "תנחומא",
+        "ילקוט",
+        "פסיקתא"
+      ]
+    },
+    "long_segment_split_transitions_he": {
+      "kind": "phrase_tuple",
+      "description": "Depth-0 Rabbinic discourse transition openers eligible as balanced sub-segment split boundaries in long (>1,600-char) paragraphs.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "ולפי דרכנו",
+        "ולפי האמור",
+        "ולפי זה",
+        "לפי דרכנו",
+        "לפי האמור",
+        "ולפי\"ז",
+        "ולפ\"ז",
+        "ומעתה יובן",
+        "ומעתה",
+        "ובזה יובן",
+        "ובזה יש לפרש",
+        "וממוצא הדברים",
+        "ועוד יש לומר",
+        "עוד יש לומר",
+        "ונראה לפרש",
+        "ויש להוסיף",
+        "והענין הוא",
+        "והנה",
+        "אמנם",
+        "אך יש להבין",
+        "אך לפי",
+        "אך באמת"
+      ]
+    },
+    "non_citational_metalanguage_he": {
+      "kind": "phrase_tuple",
+      "description": "Prefix-free Talmudic/Rabbinic analytical metalanguage phrases suppressed as standalone citations when unattributed to a specific primary sugya.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "חדא מילתא הוא",
+        "חדא מילתא היא",
+        "חדא מלתא הוא",
+        "חדא מלתא היא",
+        "תרתי מילי נינהו",
+        "היינו הך",
+        "מאי בינייהו",
+        "מאי נפקא מינה",
+        "בכמה מקומות"
       ]
     }
   }

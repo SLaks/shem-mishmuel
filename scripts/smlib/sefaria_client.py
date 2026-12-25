@@ -159,10 +159,41 @@ def encode_sefaria_ref(ref: str) -> str:
     return urllib.parse.quote((ref or "").strip().replace(" ", "_"), safe=_REF_SAFE_CHARS)
 
 
+_NON_SEFARIA_URL_PREFIXES: tuple[str, ...] = (
+    "external:",
+    "otzaria:",
+    "dicta:",
+    "wikisource:",
+    "jewishbooks:",
+    "hebrewbooks:",
+    "benyehuda:",
+    "alhatorah:",
+    "chabadlibrary:",
+    "daat:",
+    "opensiddur:",
+    "tashma:",
+)
+
+
 def sefaria_web_url(ref: str) -> str:
-    """Human-facing sefaria.org URL (matches the corpus `sefaria_url` convention: `:` -> `.`)."""
-    r = (ref or "").strip().replace(" ", "_").replace(":", ".")
-    return f"https://www.sefaria.org/{r}"
+    """Human-facing sefaria.org URL (`:` -> `.`, spaces -> `_`, unescaped `,` and `'`)."""
+    raw = (ref or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith(("https://www.sefaria.org/", "https://sefaria.org/")):
+        raw = raw.split("sefaria.org/", 1)[1]
+    decoded = (
+        raw.replace("%3A", ".")
+        .replace("%3a", ".")
+        .replace("%2C", ",")
+        .replace("%2c", ",")
+        .replace("%27", "'")
+        .replace("%20", "_")
+    )
+    if decoded.lower().startswith(_NON_SEFARIA_URL_PREFIXES) or decoded.lower() in ("texts", "texts/"):
+        return ""
+    r = re.sub(r"\s+", "_", decoded).replace(":", ".")
+    return f"https://www.sefaria.org/{r}" if r else ""
 
 
 _FAMILY_REPLACEMENTS: tuple[tuple[str, str], ...] = (

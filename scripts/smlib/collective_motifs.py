@@ -30,6 +30,7 @@ import sys
 from typing import Any
 
 from .adaptive_learning import AdaptiveLearningStore
+from .adaptive_patterns import compile_adaptive_regex, load_compiled_adaptive_regex_from_disk
 from .catalog import SECTION_META_BY_ID
 from .chronology import classify_witness_chronology
 from .hebrew_norm import (
@@ -52,6 +53,7 @@ __all__ = [
     "PROVIDER_PRECEDENCE",
     "VALID_RELATIONS",
     "EXTERNAL_BMAK_RE",
+    "get_external_bmak_regex",
     "compile_vague_cue_pattern",
     "discover_candidate_collective_cues",
     "classify_cue_family",
@@ -86,7 +88,15 @@ PROVIDER_PRECEDENCE: dict[str, int] = get_works_registry().get_provider_preceden
 
 VALID_RELATIONS: frozenset[str] = frozenset({"originator", "independent", "echoes_earlier", "same_lineage"})
 
-EXTERNAL_BMAK_RE = re.compile(r"(?:במק[\"״׳']א|במקום\s+אחר)")
+EXTERNAL_BMAK_RE = re.compile(
+    r"(?:במק[\"״׳']א|במ[\"״׳']א|במקו[\"״׳']א|במקומו|במקום\s+אחר|במקומות\s+אחרים|בכמה\s+מקומות|בדוכתא\s+אחריתא|בדוכתי\s+אחריני)"
+)
+
+
+def get_external_bmak_regex(*, learning_path: Path | None = None) -> re.Pattern[str]:
+    """Compile adaptive `bmak_locus_cues_he` regex dynamically from seed + `AdaptiveLearningStore`."""
+    return load_compiled_adaptive_regex_from_disk("bmak_locus_cues_he", learning_path=learning_path)
+
 
 # Prefix-free cue building blocks (proclitics added automatically at compile time).
 _PROCLITIC_PREFIX_RX = r"(?:[ושדכבלמה]{1,2})?"
@@ -345,7 +355,7 @@ def compile_vague_cue_pattern(store: AdaptiveLearningStore) -> re.Pattern[str]:
     if bmak_list:
         bmak_works_alt = "|".join(bmak_list)
         branches.append(
-            rf"(?:{_PROCLITIC_PREFIX_RX}(?:כמשל|בדברי|דברי|כמ[\"״]ש|כתבו?|שכתבו?|איתא|דאיתא|כדאיתא)\s+)?{_PROCLITIC_PREFIX_RX}(?:{bmak_works_alt})\s+(?:במק[\"״׳']א|במקום\s+אחר)"
+            rf"(?:{_PROCLITIC_PREFIX_RX}(?:כמשל|בדברי|דברי|כמ[\"״]ש|כתבו?|שכתבו?|איתא|דאיתא|כדאיתא)\s+)?{_PROCLITIC_PREFIX_RX}(?:{bmak_works_alt})\s+(?:{compile_adaptive_regex('bmak_locus_cues_he', store).pattern})"
         )
     if verbs_list and nouns_list:
         verbs_alt = "|".join(verbs_list)
@@ -411,7 +421,7 @@ def discover_candidate_collective_cues(
 def classify_cue_family(cue: str) -> str:
     """Classify a vague/collective attribution cue into its canonical family."""
     c_norm = strip_diacritics(norm_quotes(cue or ""))
-    if EXTERNAL_BMAK_RE.search(c_norm):
+    if get_external_bmak_regex().search(c_norm):
         return "external_work_bmak"
     if any(x in c_norm for x in ('אר"י', "אריז")):
         return "arizal_lurianic"

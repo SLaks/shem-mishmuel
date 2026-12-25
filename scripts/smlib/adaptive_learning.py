@@ -107,10 +107,16 @@ else:
     )
 
 BASE_LEFT_EDGE_POLARITY_STEMS: frozenset[str] = frozenset({"לא", "אין"})
+BASE_ANAPHORIC_SECTION_CUES: frozenset[str] = frozenset({"במקומו", "במועדו", "בשעתו"})
+BASE_RIGHT_EDGE_PARTICLE_STEMS: frozenset[str] = frozenset(
+    {"לו", "לה", "לי", "לך", "בו", "בה", "להם", "בנו", "הוא", "חי", "לב", "כולו", "תחת", "מתחת"}
+)
 
 __all__ = [
     "DEFAULT_LEARNING_PATH",
+    "BASE_ANAPHORIC_SECTION_CUES",
     "BASE_LEFT_EDGE_POLARITY_STEMS",
+    "BASE_RIGHT_EDGE_PARTICLE_STEMS",
     "RulePolicy",
     "PIPELINE_POLICIES",
     "AdaptiveLearningStore",
@@ -306,6 +312,7 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     "selfref": {
         "non_selfref_phrases": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
         "rejected_selfref_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
+        "anaphoric_section_cues": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
     },
     "unresolved_hunter": {
         "rejected_unresolved_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
@@ -322,11 +329,14 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
         "work_unattributed_precision": RulePolicy("accept", min_count=3, min_distinct_sources=2, min_rate=0.70),
         "paraphrase_to_primary_redirects": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
         "homonymous_title_priors": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=0.85),
+        "coordinated_authority_pairs": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
         "hard_negative_canaries": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
     },
     "span_alignment": {
         "learned_left_edge_particles": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
         "suppressed_left_edge_particles": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "learned_right_edge_particles": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
+        "suppressed_right_edge_particles": RulePolicy("reject", min_count=2, min_distinct_sources=2, min_rate=0.85),
         "learned_dangling_angle_tails": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.85),
     },
     "nikud": {
@@ -533,6 +543,17 @@ def is_plausible_rt_expansion(
         eff_idioms = load_effective_pattern_set_from_disk("classical_rt_idioms", learning_path=learning_path)
     if pair_key in eff_idioms:
         return True
+    a_nq = norm_quotes(a_raw)
+    e_nq = norm_quotes(e_raw)
+    for k_pref in (1, 2):
+        if (
+            len(a_nq) > k_pref + 2
+            and len(e_nq) > k_pref + 2
+            and a_nq[:k_pref] == e_nq[:k_pref]
+            and is_valid_proclitic_prefix(a_nq[:k_pref])
+            and f"{a_nq[k_pref:]}=>{e_nq[k_pref:]}" in eff_idioms
+        ):
+            return True
     # Explicit print-typo annotations; bare `(abbr)` requires exact anagram of expansion word initials
     if f"דפוס: {a_raw}" in e_raw or f"בכתיב: {a_raw}" in e_raw:
         return True
@@ -1327,6 +1348,12 @@ class AdaptiveLearningStore:
         suppressed = self.get_active_set("span_alignment", "suppressed_left_edge_particles")
         return frozenset((BASE_LEFT_EDGE_POLARITY_STEMS | promoted) - suppressed)
 
+    def get_learned_right_edge_particles(self) -> frozenset[str]:
+        """Return active Hebrew/Aramaic right-edge clitic/pronoun/particle tokens."""
+        promoted = self.get_active_set("span_alignment", "learned_right_edge_particles")
+        suppressed = self.get_active_set("span_alignment", "suppressed_right_edge_particles")
+        return frozenset((BASE_RIGHT_EDGE_PARTICLE_STEMS | promoted) - suppressed)
+
     def get_learned_dangling_angle_tails(self) -> frozenset[str]:
         """Return active prefix-free trailing tokens learned as incomplete angle-label endings."""
         return frozenset(self.get_active_set("span_alignment", "learned_dangling_angle_tails"))
@@ -1342,7 +1369,12 @@ class AdaptiveLearningStore:
         recorded = 0
         for item in outcomes:
             raw_tok = _strip_edge_punct(norm_quotes(strip_diacritics(item.particle_stem)))
-            if raw_tok in BASE_LEFT_EDGE_POLARITY_STEMS or raw_tok in _ARAMAIC_SHORT_POLARITY_SEEDS:
+            if (
+                item.kind == "right_edge_particle"
+                or raw_tok in BASE_LEFT_EDGE_POLARITY_STEMS
+                or raw_tok in BASE_RIGHT_EDGE_PARTICLE_STEMS
+                or raw_tok in _ARAMAIC_SHORT_POLARITY_SEEDS
+            ):
                 stem = raw_tok
             else:
                 stem = strip_proclitics(raw_tok, max_strip=1, min_stem_len=2)
@@ -1359,6 +1391,33 @@ class AdaptiveLearningStore:
                     run_id=run_id,
                     example=example,
                 )
+            elif item.kind == "right_edge_particle":
+                outcome_str = "accept" if item.accepted else "reject"
+                primary_sp = (
+                    "learned_right_edge_particles" if outcome_str == "accept" else "suppressed_right_edge_particles"
+                )
+                counter_sp = (
+                    "suppressed_right_edge_particles" if outcome_str == "accept" else "learned_right_edge_particles"
+                )
+                self.record_observation(
+                    "span_alignment",
+                    primary_sp,
+                    stem,
+                    outcome=outcome_str,
+                    source_id=item.maamar_id,
+                    run_id=run_id,
+                    example=example,
+                )
+                if stem in self.doc["pipelines"]["span_alignment"][counter_sp]:
+                    self.record_observation(
+                        "span_alignment",
+                        counter_sp,
+                        stem,
+                        outcome=outcome_str,
+                        source_id=item.maamar_id,
+                        run_id=run_id,
+                        example=example,
+                    )
             else:
                 outcome_str = "accept" if item.accepted else "reject"
                 primary_sp = (
@@ -1421,6 +1480,160 @@ class AdaptiveLearningStore:
     def get_learned_discourse_breaks(self) -> set[str]:
         """Return active promoted/pinned discourse-break phrases."""
         return self.get_active_set("citation_zone", "learned_discourse_breaks")
+
+    def record_coordinated_authority_pair(
+        self,
+        ref_a: str,
+        ref_b: str,
+        *,
+        cue_pair: str = "",
+        source_id: str = "",
+        run_id: str = "",
+    ) -> str:
+        """Record a verified coordinated dual-authority locus pair (`ובזוה"ק ובאר"י ז"ל`, `ברש"י וברמב"ן`)."""
+        ra = str(ref_a or "").strip()
+        rb = str(ref_b or "").strip()
+        if not ra or not rb or ra == rb:
+            return ""
+        r1, r2 = sorted((ra, rb))
+        key = f"{r1}<=>{r2}"
+        self.record_observation(
+            "core_citation",
+            "coordinated_authority_pairs",
+            key,
+            outcome="accept",
+            source_id=source_id,
+            run_id=run_id,
+            example=trim_word_boundary(f"{cue_pair}: {key}" if cue_pair else key, 140),
+            payload={"ref_a": r1, "ref_b": r2, "cue_pair": str(cue_pair or "").strip()},
+        )
+        return key
+
+    def get_coordinated_pair_partners(self, anchor_refs: Sequence[str] | set[str]) -> set[str]:
+        """Return partner `sefaria_ref`s promoted in `core_citation.coordinated_authority_pairs` for `anchor_refs`."""
+        anchors = {str(r).strip() for r in anchor_refs if str(r).strip()}
+        if not anchors:
+            return set()
+        partners: set[str] = set()
+        for pay in self.get_active_payloads("core_citation", "coordinated_authority_pairs").values():
+            ra = str(pay.get("ref_a") or "").strip()
+            rb = str(pay.get("ref_b") or "").strip()
+            if ra in anchors and rb and rb not in anchors:
+                partners.add(rb)
+            elif rb in anchors and ra and ra not in anchors:
+                partners.add(ra)
+        return partners
+
+    def record_anaphoric_section_cue(
+        self,
+        cue_token: str,
+        *,
+        source_id: str = "",
+        run_id: str = "",
+        example: str = "",
+    ) -> tuple[str, str]:
+        """Record a verified anaphoric section-locator token (`במקומו`, `במועדו`, `בשעתו`) in `selfref`."""
+        clean = norm_quotes(strip_diacritics(cue_token or "")).strip(".,;:?!()[]{}\"'")
+        if len(clean) < 4 or not re.fullmatch(r"[א-ת]+", clean):
+            return "observing", "observing"
+        return self.record_observation(
+            "selfref",
+            "anaphoric_section_cues",
+            clean,
+            outcome="accept",
+            source_id=source_id,
+            run_id=run_id,
+            example=trim_word_boundary(example or clean, 120),
+        )
+
+    def get_learned_anaphoric_section_cues(self) -> frozenset[str]:
+        """Return active anaphoric section-locator tokens (`BASE_ANAPHORIC_SECTION_CUES` + promoted)."""
+        return frozenset(BASE_ANAPHORIC_SECTION_CUES | self.get_active_set("selfref", "anaphoric_section_cues"))
+
+    def get_cocitation_partners(self, anchor_refs: Sequence[str] | set[str], *, section_id: str = "") -> set[str]:
+        """Return target `sefaria_ref`s co-cited with `anchor_refs` in promoted `empirical_learners.cocitation_priors`."""
+        anchors = {str(r).strip() for r in anchor_refs if str(r).strip()}
+        if not anchors:
+            return set()
+        sec_norm = str(section_id or "").strip().lower()
+        partners: set[str] = set()
+        for pay in self.get_active_payloads("empirical_learners", "cocitation_priors").values():
+            p_sec = str(pay.get("section_id") or "").strip().lower()
+            if sec_norm and p_sec and p_sec != sec_norm:
+                continue
+            ref_a = str(pay.get("ref_a") or "").strip()
+            ref_b = str(pay.get("ref_b") or "").strip()
+            if ref_a in anchors and ref_b and ref_b not in anchors:
+                partners.add(ref_b)
+            elif ref_b in anchors and ref_a and ref_a not in anchors:
+                partners.add(ref_a)
+        return partners
+
+    def get_boundary_pmi_closers(self, *, min_pmi: float = 1.8) -> frozenset[str]:
+        """Return high-PMI closing delimiter tokens (`"`/`'` abbreviations or function/break tokens) from `boundary_pmi_delimiters`."""
+        out: set[str] = set()
+        for pay in self.get_active_payloads("empirical_learners", "boundary_pmi_delimiters").values():
+            if str(pay.get("kind") or "") != "closing_delimiter":
+                continue
+            pmi_raw = pay.get("pmi")
+            pmi_val = float(pmi_raw) if isinstance(pmi_raw, (int, float)) and not isinstance(pmi_raw, bool) else 0.0
+            tok = norm_quotes(strip_diacritics(str(pay.get("token") or ""))).strip()
+            if pmi_val < min_pmi or not tok:
+                continue
+            if '"' in tok or "'" in tok or tok in STOPWORDS_HE:
+                out.add(tok)
+        return frozenset(out)
+
+    def get_learned_witness_upgrades(self) -> dict[str, str]:
+        """Return `{old_ref: new_ref}` from promoted/pinned `core_citation.learned_witness_upgrades`."""
+        out: dict[str, str] = {}
+        payloads = self.get_active_payloads("core_citation", "learned_witness_upgrades")
+        for key in self.get_active_set("core_citation", "learned_witness_upgrades"):
+            pay = payloads.get(key) or {}
+            old_r = str(pay.get("old_ref") or "").strip()
+            new_r = str(pay.get("new_ref") or "").strip()
+            if (not old_r or not new_r) and "=>" in key:
+                old_r, new_r = (p.strip() for p in key.split("=>", 1))
+            if old_r and new_r and old_r != new_r:
+                out[old_r] = new_r
+        return out
+
+    def record_witness_upgrade(
+        self,
+        old_ref: str,
+        new_ref: str,
+        *,
+        anchor_text: str = "",
+        source_id: str = "",
+        run_id: str = "",
+    ) -> None:
+        """Record a verified secondary/wrong-locus -> primary witness upgrade + hard-negative canary."""
+        old_s = str(old_ref or "").strip()
+        new_s = str(new_ref or "").strip()
+        if not old_s or not new_s or old_s == new_s:
+            return
+        key = make_witness_upgrade_key(old_s, new_s)
+        self.record_observation(
+            "core_citation",
+            "learned_witness_upgrades",
+            key,
+            outcome="accept",
+            source_id=source_id,
+            run_id=run_id,
+            example=trim_word_boundary(anchor_text or key, 120),
+            payload={"old_ref": old_s, "new_ref": new_s},
+        )
+        if anchor_text.strip() and source_id:
+            self.record_hard_negative_canary(
+                HardNegativeCanaryRecord(
+                    anchor_text=trim_word_boundary(anchor_text.strip(), 120),
+                    bad_sefaria_ref=old_s,
+                    maamar_id=source_id,
+                    defect_class="witness_upgrade_superseded",
+                    example_context_he=f"{old_s} -> {new_s}",
+                ),
+                run_id=run_id or "witness_upgrade",
+            )
 
     def _normalize_phrase_sig(self, phrase_text: str) -> str:
         from .hebrew_norm import expand_search_abbreviations, fold_final_letters, norm_search_text, strip_proclitics
@@ -1685,11 +1898,31 @@ class AdaptiveLearningStore:
                     pf_p, base_p = hit_poly
                     if len(exp_clean) - len(pf_p) >= 2:
                         abbr_exp_pairs.append((base_p, exp_clean[len(pf_p) :]))
-            elif '"' in abbr_norm:
+            elif '"' in abbr_norm and abbr_norm not in frozenset(
+                {
+                    'ב"ה',
+                    'כמ"ש',
+                    'מ"ש',
+                    'ב"ד',
+                    'ב"מ',
+                    'ב"נ',
+                    'ב"ח',
+                    'ב"ב',
+                    'ב"ק',
+                    'כ"ג',
+                    'כ"א',
+                    'כ"ה',
+                    'ה"ג',
+                    'ה"ה',
+                    'ל"ג',
+                    'ש"ס',
+                }
+            ):
                 q_pos = abbr_norm.find('"')
                 for k in (3, 2, 1):
                     if (
-                        q_pos >= k + 2
+                        q_pos >= k + 1
+                        and len(abbr_norm) - k >= 3
                         and abbr_norm[k] not in ('"', "'")
                         and is_valid_proclitic_prefix(abbr_norm[:k])
                         and exp_clean.startswith(abbr_norm[:k])
@@ -1806,7 +2039,10 @@ class AdaptiveLearningStore:
                 pf, stem = hit
                 rule = proclitic_stems[stem]
                 if not rule.left_ctx_required or any(m in left_ctx for m in rule.left_ctx_required):
-                    return f"{pf}{rule.expanded_he}", False
+                    exp_out = f"{pf}{rule.expanded_he}"
+                    if pf and f"(דפוס: {stem})" in exp_out:
+                        exp_out = exp_out.replace(f"(דפוס: {stem})", f"(דפוס: {pf}{stem})")
+                    return exp_out, False
                 return None, True
         return None, False
 
@@ -1870,12 +2106,34 @@ class AdaptiveLearningStore:
             hit_poly = strip_proclitic_prefix(abbr_norm, ("פ'", "פי'", "בר'"), allow_leading_he_drop=False)
             if hit_poly is not None and hit_poly[0]:
                 probe_forms.append((hit_poly[0], hit_poly[1]))
-        elif '"' in abbr_norm:
+        elif '"' in abbr_norm and abbr_norm not in frozenset(
+            {
+                'ב"ה',
+                'כמ"ש',
+                'מ"ש',
+                'ב"ד',
+                'ב"מ',
+                'ב"נ',
+                'ב"ח',
+                'ב"ב',
+                'ב"ק',
+                'כ"ג',
+                'כ"א',
+                'כ"ה',
+                'ה"ג',
+                'ה"ה',
+                'ל"ג',
+                'ש"ס',
+            }
+        ):
             q_pos = abbr_norm.find('"')
             probe_forms.extend(
                 (abbr_norm[:k], abbr_norm[k:])
                 for k in (3, 2, 1)
-                if q_pos >= k + 2 and abbr_norm[k] not in ('"', "'") and is_valid_proclitic_prefix(abbr_norm[:k])
+                if q_pos >= k + 1
+                and len(abbr_norm) - k >= 3
+                and abbr_norm[k] not in ('"', "'")
+                and is_valid_proclitic_prefix(abbr_norm[:k])
             )
 
         for pf, base_abbr in probe_forms:
@@ -2682,6 +2940,188 @@ def _extract_left_edge_preceding_token(text: str, pos: int) -> str:
     return text[i + 1 : end]
 
 
+def mine_corpus_nikud_and_rt_consensus(
+    shard_docs: Sequence[Mapping[str, object]],
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str,
+) -> tuple[int, int]:
+    """Closed-loop corpus consensus miner for `nikud.learned_unigram_canonicals` and `rashei_tevos.learned_rt_context_priors`.
+
+    1. Nikud canonical consensus: mines `>= 5`-letter non-homographic pointed forms that appear with
+       100% agreement (`>= 3` occurrences across `>= 2` distinct maamarim) into `nikud.learned_unigram_canonicals`.
+    2. Contextual Rashei Tevos priors: mines polysemous acronym disambiguations (`ג"ע`, `יו"ט`, `ע"כ`, `ע"ה`, `כמ"ש`)
+       with their left/right content neighbors across `>= 2` distinct maamarim into `rashei_tevos.learned_rt_context_priors`.
+    """
+    from .hebrew_text import canonicalize_pointed_hebrew_key
+
+    pointed_by_cons: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    occ_by_cons_pointed: dict[tuple[str, str], int] = defaultdict(int)
+    rt_outcomes: list[RTContextFeedback] = []
+    poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש')
+
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "").strip()
+        if not mid:
+            continue
+        segs_obj = doc.get("segments")
+        for seg in segs_obj if isinstance(segs_obj, Sequence) and not isinstance(segs_obj, (str, bytes)) else ():
+            if not isinstance(seg, Mapping):
+                continue
+            nk_text = str(seg.get("source_nikud") or "")
+            for raw_tok in nk_text.split():
+                core_p = raw_tok.strip(".,;:?!()[]{}\"'״׳–—-")
+                if not core_p or '"' in core_p or "'" in core_p or "״" in core_p or "׳" in core_p:
+                    continue
+                cons = strip_diacritics(core_p)
+                if len(cons) < 5 or not re.fullmatch(r"[א-ת]+", cons) or cons == core_p:
+                    continue
+                canon_p = canonicalize_pointed_hebrew_key(core_p)
+                if strip_diacritics(canon_p) == cons:
+                    pointed_by_cons[cons][canon_p].add(mid)
+                    occ_by_cons_pointed[(cons, canon_p)] += 1
+
+            raw_seg = str(seg.get("source_raw") or "")
+            rts_obj = seg.get("rashei_tevos")
+            for rt in rts_obj if isinstance(rts_obj, Sequence) and not isinstance(rts_obj, (str, bytes)) else ():
+                if not isinstance(rt, Mapping):
+                    continue
+                abbr_n = norm_quotes(strip_diacritics(str(rt.get("abbr") or ""))).strip()
+                exp_h = str(rt.get("expanded_he") or "").strip()
+                if strip_proclitic_prefix(abbr_n, poly_tracked_bases, allow_leading_he_drop=False) is None or not exp_h:
+                    continue
+                cs = int(rt.get("char_start") or 0)
+                ce = int(rt.get("char_end") or 0)
+                left_toks = re.findall(r"\S+", raw_seg[:cs])
+                right_toks = re.findall(r"\S+", raw_seg[ce:])
+                rt_outcomes.append(
+                    RTContextFeedback(
+                        abbr=abbr_n,
+                        expanded_he=exp_h,
+                        prev_tok=left_toks[-1] if left_toks else "",
+                        next_tok=right_toks[0] if right_toks else "",
+                        accepted=True,
+                        maamar_id=mid,
+                        example=trim_word_boundary(raw_seg[max(0, cs - 30) : min(len(raw_seg), ce + 30)], 90),
+                    )
+                )
+
+    nikud_recorded = 0
+    if not (run_id and store.has_applied_run("nikud", f"{run_id}:consensus")):
+        for cons, variants in sorted(pointed_by_cons.items()):
+            if len(variants) != 1:
+                continue
+            only_pointed, mids = next(iter(variants.items()))
+            if len(mids) < 2 or occ_by_cons_pointed[(cons, only_pointed)] < 3:
+                continue
+            for src_mid in sorted(mids)[:3]:
+                store.record_observation(
+                    "nikud",
+                    "learned_unigram_canonicals",
+                    f"{cons}=>{only_pointed}",
+                    outcome="accept",
+                    source_id=src_mid,
+                    run_id=f"{run_id}:consensus",
+                    example=only_pointed,
+                    payload={"core_cons": cons, "target_pointed": only_pointed},
+                )
+                nikud_recorded += 1
+        if run_id:
+            store.mark_run_applied("nikud", f"{run_id}:consensus")
+
+    rt_res = store.record_rt_context_feedback(f"{run_id}:rt_consensus", rt_outcomes) if rt_outcomes else {"recorded": 0}
+
+    # Also mine coordinated dual-authority locus pairs & anaphoric cross-section selfref cues idempotently
+    need_coord = not (run_id and store.has_applied_run("core_citation", f"{run_id}:coord_pairs"))
+    need_anaph = not (run_id and store.has_applied_run("selfref", f"{run_id}:anaphoric_selfref"))
+    if need_coord or need_anaph:
+        for doc in shard_docs:
+            mid_c = str(doc.get("maamar_id") or "").strip()
+            sec_c = str(doc.get("section_id") or "").strip()
+            if not mid_c:
+                continue
+            segs_c = doc.get("segments")
+            raw_by_si: dict[int, str] = {}
+            for seg_c in segs_c if isinstance(segs_c, Sequence) and not isinstance(segs_c, (str, bytes)) else ():
+                if isinstance(seg_c, Mapping):
+                    raw_by_si[int(seg_c.get("seg_index") or 0)] = str(seg_c.get("source_raw") or "")
+            cits_c = doc.get("citations")
+            cit_list = [
+                c_it
+                for c_it in (cits_c if isinstance(cits_c, Sequence) and not isinstance(cits_c, (str, bytes)) else ())
+                if isinstance(c_it, Mapping)
+                and c_it.get("source_text_available") is not False
+                and c_it.get("sefaria_ref")
+            ]
+            for i_c in range(len(cit_list) if need_coord else 0):
+                c1 = cit_list[i_c]
+                si1 = int(c1.get("seg_index") or 0)
+                anc1 = c1.get("source_anchor")
+                if not isinstance(anc1, Mapping):
+                    continue
+                cs1, ce1 = int(anc1.get("char_start") or 0), int(anc1.get("char_end") or 0)
+                r1 = str(c1.get("sefaria_ref") or "").strip()
+                cat1 = str(c1.get("category") or "")
+                for j_c in range(i_c + 1, len(cit_list)):
+                    c2 = cit_list[j_c]
+                    if int(c2.get("seg_index") or 0) != si1:
+                        continue
+                    r2 = str(c2.get("sefaria_ref") or "").strip()
+                    cat2 = str(c2.get("category") or "")
+                    if not r2 or r1 == r2 or r1.split(",")[0] == r2.split(",")[0]:
+                        continue
+                    if "tanach" in (cat1, cat2):
+                        continue
+                    anc2 = c2.get("source_anchor")
+                    if not isinstance(anc2, Mapping):
+                        continue
+                    cs2, ce2 = int(anc2.get("char_start") or 0), int(anc2.get("char_end") or 0)
+                    lo_p, hi_p = min(cs1, cs2), max(ce1, ce2)
+                    seg_raw_c = raw_by_si.get(si1, "")
+                    between_win = norm_quotes(seg_raw_c[max(0, lo_p - 28) : min(len(seg_raw_c), hi_p + 12)])
+                    if abs(cs2 - ce1) <= 45 and re.search(
+                        r"\bוב[א-ת\"']+\s+וב[א-ת\"']+|\bב[א-ת\"']+\s+וב[א-ת\"']+", between_win
+                    ):
+                        store.record_coordinated_authority_pair(
+                            r1,
+                            r2,
+                            cue_pair=trim_word_boundary(between_win, 48),
+                            source_id=mid_c,
+                            run_id=f"{run_id}:coord_pairs",
+                        )
+
+            srefs_c = doc.get("self_refs") if need_anaph else ()
+            for sr_it in srefs_c if isinstance(srefs_c, Sequence) and not isinstance(srefs_c, (str, bytes)) else ():
+                if not isinstance(sr_it, Mapping):
+                    continue
+                tgt_mid = str(sr_it.get("target_maamar_id") or "")
+                tgt_sec = tgt_mid.rsplit("-", 2)[0] if tgt_mid.count("-") >= 2 else ""
+                if not tgt_sec or tgt_sec == sec_c:
+                    continue
+                anc_sr = sr_it.get("source_anchor")
+                if not isinstance(anc_sr, Mapping):
+                    continue
+                ex_sr = norm_quotes(strip_diacritics(str(anc_sr.get("exact_text") or "")))
+                for tok_sr in re.findall(r"[א-ת]{4,8}", ex_sr):
+                    if (
+                        tok_sr.startswith(("ב", "ל", "וב", "ול"))
+                        and tok_sr.endswith("ו")
+                        and tok_sr not in ("בעצמו", "לעצמו")
+                    ):
+                        store.record_anaphoric_section_cue(
+                            tok_sr,
+                            source_id=mid_c,
+                            run_id=f"{run_id}:anaphoric_selfref",
+                            example=ex_sr,
+                        )
+        if run_id and need_coord:
+            store.mark_run_applied("core_citation", f"{run_id}:coord_pairs")
+        if run_id and need_anaph:
+            store.mark_run_applied("selfref", f"{run_id}:anaphoric_selfref")
+
+    return nikud_recorded, int(rt_res.get("recorded", 0))
+
+
 def mine_corpus_span_edge_particles(
     shards: Sequence[Mapping[str, Any]],
     store: AdaptiveLearningStore,
@@ -2754,6 +3194,48 @@ def mine_corpus_span_edge_particles(
                             accepted=True,
                             kind="left_edge_particle",
                             example_context_he=trim_word_boundary(excerpt[max(0, qs - 16) : int(sp[1]) + 10], 80),
+                        )
+                    )
+            anc_ce = int(anc.get("char_end") or 0)
+            right_raw_words = [
+                strip_diacritics(m.group(0)).strip(".,;:?!()[]\"'״׳–—-")
+                for m in _HE_WORD_EDGE_RE.finditer(seg_raw[max(0, anc_ce) : min(len(seg_raw), anc_ce + 28)])
+            ][:2]
+            right_evidence = [w for w in (anc_words[-2:] + right_raw_words) if w]
+            for sp in qspans:
+                if not isinstance(sp, (list, tuple)) or len(sp) < 2:
+                    continue
+                qe = int(sp[1])
+                i_r = qe
+                while i_r < len(excerpt) and (excerpt[i_r].isspace() or excerpt[i_r] in "«»\"'״׳–—-־()[]"):
+                    if _SPAN_EDGE_STOP_PUNCT_RE.match(excerpt[i_r]):
+                        i_r = len(excerpt)
+                        break
+                    i_r += 1
+                if i_r >= len(excerpt) or _SPAN_EDGE_STOP_PUNCT_RE.match(excerpt[i_r]):
+                    continue
+                j_r = i_r
+                while j_r < len(excerpt) and not excerpt[j_r].isspace() and excerpt[j_r] not in "«»–—-־()[].,;:?!":
+                    j_r += 1
+                nxt_clean = norm_quotes(strip_diacritics(excerpt[i_r:j_r])).strip(".,;:?!()[]\"'״׳–—-")
+                if (
+                    nxt_clean
+                    and 2 <= len(nxt_clean) <= 5
+                    and re.fullmatch(r"[א-ת]+", nxt_clean)
+                    and nxt_clean in BASE_RIGHT_EDGE_PARTICLE_STEMS
+                    and (mid, f"R:{nxt_clean}") not in seen_per_maamar
+                    and nxt_clean in right_evidence
+                ):
+                    seen_per_maamar.add((mid, f"R:{nxt_clean}"))
+                    outcomes.append(
+                        SpanEdgeFeedback(
+                            maamar_id=mid,
+                            particle_stem=nxt_clean,
+                            accepted=True,
+                            kind="right_edge_particle",
+                            example_context_he=trim_word_boundary(
+                                excerpt[max(0, int(sp[0])) : min(len(excerpt), j_r + 10)], 80
+                            ),
                         )
                     )
 

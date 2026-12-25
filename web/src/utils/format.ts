@@ -93,6 +93,8 @@ export function normalizeExternalUrl(explicitUrl: string | null | undefined): st
         rawPath
           .replace(/%3A/gi, ".")
           .replace(/:/g, ".")
+          .replace(/%2C/gi, ",")
+          .replace(/%27/gi, "'")
           .replace(/%20/gi, "_")
           .replace(/ /g, "_");
       return parsed.href;
@@ -152,4 +154,53 @@ export function truncateAtWordBoundary(
   const lastSpace = slice.lastIndexOf(" ");
   const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
   return `${cut.replace(/[\s,;:.־-]+$/u, "")}…`;
+}
+
+export interface OverlapScoreCitationLike {
+  readonly verification?:
+    | {
+        readonly accuracy_scores?:
+          | {
+              readonly dimensions?:
+                | {
+                    readonly lexical_fidelity?: number | null | undefined;
+                  }
+                | null
+                | undefined;
+            }
+          | null
+          | undefined;
+      }
+    | null
+    | undefined;
+}
+
+export interface OverlapScoreAuditLike {
+  readonly deterministic_checks?:
+    | {
+        readonly ngram_jaccard_overlap?: number | null | undefined;
+      }
+    | null
+    | undefined;
+}
+
+/**
+ * Compute localized deterministic overlap percentage `[0..100]`, guarding against
+ * legacy bag-of-words unigram recall values (`1.0` = `100%`) when localized
+ * `accuracy_scores.dimensions.lexical_fidelity` is materially lower.
+ */
+export function computeCitationOverlapPct(
+  citation: OverlapScoreCitationLike | null | undefined,
+  audit: OverlapScoreAuditLike | null | undefined,
+): number {
+  const rawAuditOv = audit?.deterministic_checks?.ngram_jaccard_overlap;
+  const hasValidAuditOv = typeof rawAuditOv === "number" && Number.isFinite(rawAuditOv);
+  const lexFid = citation?.verification?.accuracy_scores?.dimensions?.lexical_fidelity;
+  let effective = hasValidAuditOv ? rawAuditOv : 0;
+  if (typeof lexFid === "number" && Number.isFinite(lexFid)) {
+    if (!hasValidAuditOv || effective > lexFid + 0.15) {
+      effective = lexFid;
+    }
+  }
+  return Math.max(0, Math.min(100, Math.round(effective * 100)));
 }

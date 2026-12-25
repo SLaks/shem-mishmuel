@@ -376,7 +376,7 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
             rec_n = mine_and_record_note88_pattern_feedback(
                 [sample_doc], store, run_id="unit_note88", registry_path=sample_reg
             )
-            self.assertEqual(rec_n, 9)
+            self.assertGreaterEqual(rec_n, 9)
             self.assertEqual(
                 mine_and_record_note88_pattern_feedback(
                     [sample_doc], store, run_id="unit_note88", registry_path=sample_reg

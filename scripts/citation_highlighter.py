@@ -660,6 +660,7 @@ def _count_non_paren_words_in_span(text: str, start: int, end: int) -> int:
 
 
 _LEFT_EDGE_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
+_RIGHT_EDGE_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
 _EDGE_STOP_PUNCT_RE = re.compile(r"[.?!:;,\n]")
 _EDGE_WORD_RX = re.compile(rf"[\u05D0-\u05EA{DIACRITICS_RE.pattern[1:-1]}\"׳״'-]+")
 
@@ -686,6 +687,56 @@ def _resolve_left_edge_particles(learning_path: Path | None = None) -> frozenset
     particles = AdaptiveLearningStore.load(eff_path).get_learned_left_edge_particles()
     _LEFT_EDGE_CACHE[eff_path] = (sig[0], sig[1], particles)
     return particles
+
+
+def _resolve_right_edge_particles(learning_path: Path | None = None) -> frozenset[str]:
+    eff_path = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+    seed_set = load_effective_pattern_set_from_disk("quote_right_edge_particle_stems_he", learning_path=learning_path)
+    if not eff_path.is_file():
+        store = AdaptiveLearningStore.load(eff_path)
+        return frozenset(
+            (seed_set | store.get_learned_right_edge_particles())
+            - store.get_active_set("span_alignment", "suppressed_right_edge_particles")
+        )
+    try:
+        st = eff_path.stat()
+        sig = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        store = AdaptiveLearningStore.load(eff_path)
+        return frozenset(
+            (seed_set | store.get_learned_right_edge_particles())
+            - store.get_active_set("span_alignment", "suppressed_right_edge_particles")
+        )
+    cached = _RIGHT_EDGE_CACHE.get(eff_path)
+    if cached is not None and cached[:2] == sig:
+        return cached[2]
+    store = AdaptiveLearningStore.load(eff_path)
+    particles = frozenset(
+        (seed_set | store.get_learned_right_edge_particles())
+        - store.get_active_set("span_alignment", "suppressed_right_edge_particles")
+    )
+    _RIGHT_EDGE_CACHE[eff_path] = (sig[0], sig[1], particles)
+    return particles
+
+
+def _next_token_span(text: str, pos: int) -> tuple[int, int, str] | None:
+    """Return `(start, end, token)` of the Hebrew token immediately right of `pos` without crossing clause punct."""
+    n = len(text)
+    i = pos
+    while i < n and (text[i].isspace() or text[i] in "«»\"'״׳–—-־"):
+        if _EDGE_STOP_PUNCT_RE.match(text[i]):
+            return None
+        i += 1
+    if i >= n or _EDGE_STOP_PUNCT_RE.match(text[i]) or text[i] in "()[]":
+        return None
+    start = i
+    while i < n and not text[i].isspace() and text[i] not in "«»–—-־()[].,;:?!":
+        i += 1
+    end = i
+    while end > start and text[end - 1] in '"”':
+        # Keep internal acronym gershayim, strip outer closing quote
+        end -= 1
+    return (start, end, text[start:end]) if start < end else None
 
 
 def _prev_token_span(text: str, pos: int) -> tuple[int, int, str] | None:
@@ -760,6 +811,94 @@ def _extend_span_for_leading_edge_particle(
             if any(matches_with_proclitics(ew, (p2_clean,)) for ew in evidence_words):
                 new_start = p2_start
     return (new_start, span_end)
+
+
+def _right_token_matches_anchor_word(ex_tok_raw: str, an_tok_raw: str) -> bool:
+    from smlib.hebrew_norm import (
+        expand_divine_name,
+        expand_piotrkow_contractions,
+        expand_search_abbreviations,
+        fold_final_letters,
+        norm_search_text,
+        skeleton_vav_yod,
+    )
+
+    def _forms(s: str) -> set[str]:
+        out: set[str] = set()
+        for v in (
+            expand_divine_name(expand_piotrkow_contractions(s)),
+            expand_search_abbreviations(expand_divine_name(expand_piotrkow_contractions(s)), include_aramaic=True),
+        ):
+            ws = [fold_final_letters(skeleton_vav_yod(w)) for w in norm_search_text(v, expand_abbr=False).split() if w]
+            if ws:
+                joined = " ".join(ws)
+                out.add(joined)
+                if len(ws) == 1:
+                    w0 = ws[0]
+                    if w0 in ("יהוה", "אדני", "יהו", "אדנ"):
+                        out.update({"יהוה", "אדני"})
+                    if len(w0) >= 3 and w0[0] in ("ו", "ה"):
+                        out.add(w0[1:])
+        return out
+
+    ef = _forms(ex_tok_raw)
+    af = _forms(an_tok_raw)
+    return bool(ef and af and (ef & af))
+
+
+def _extend_span_for_trailing_edge_particle(
+    excerpt: str,
+    span_start: int,
+    span_end: int,
+    anchor_text: str,
+    *,
+    max_end: int | None = None,
+    right_edge_particles: frozenset[str],
+) -> tuple[int, int]:
+    """Magnetically extend `span_end` rightward by 1..2 anchor-attested trailing particles/clitics/short words."""
+    limit_end = len(excerpt) if max_end is None else min(len(excerpt), max_end)
+    if span_end >= limit_end or not anchor_text:
+        return (span_start, span_end)
+    anc_raw_toks = [
+        norm_quotes(strip_diacritics(m.group(0))).strip(".,;:?!()[]–—-") for m in _EDGE_WORD_RX.finditer(anchor_text)
+    ]
+    anc_tail = [w for w in anc_raw_toks if w and w not in ("וגו'", "וגו׳", "וכו'", "וכו׳")][-3:]
+    if not anc_tail:
+        return (span_start, span_end)
+
+    skip_meta = frozenset({"וגו'", "וגו׳", "וכו'", "וכו׳", "פי'", "פירש", "כלומר", 'עכ"ל', 'עכ"ד'})
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
+    dangling_right = {
+        norm_quotes(t) for t in load_effective_pattern_set_from_disk("quote_right_edge_dangling_tails_he")
+    } | {"ואין", "אין", "ולא", "לא", "כי", "עד", "אלא", "כמו", "כשם"}
+    ext_ends: list[tuple[str, int]] = []
+    cur_end = span_end
+    for _step in range(2):
+        nxt_info = _next_token_span(excerpt, cur_end)
+        if nxt_info is None:
+            break
+        _n_start, n_end, n_tok = nxt_info
+        if n_end > limit_end:
+            break
+        n_preserve = norm_quotes(strip_diacritics(n_tok)).strip(".,;:?!()[]–—-")
+        n_bare = n_preserve.strip("\"'״׳")
+        if not n_bare or not _HAS_HEB_RX.search(n_bare) or n_preserve in skip_meta or n_bare in skip_meta:
+            break
+        is_particle = (
+            n_preserve in right_edge_particles
+            or n_bare in right_edge_particles
+            or matches_with_proclitics(n_bare, right_edge_particles)
+        )
+        check_window = anc_tail if is_particle else anc_tail[-2:]
+        if any(_right_token_matches_anchor_word(n_preserve, aw) for aw in check_window):
+            ext_ends.append((n_bare, n_end))
+            cur_end = n_end
+        else:
+            break
+    while ext_ends and ext_ends[-1][0] in dangling_right:
+        ext_ends.pop()
+    return (span_start, ext_ends[-1][1] if ext_ends else span_end)
 
 
 def enforce_laminar_quote_and_diyuk_spans(
@@ -911,8 +1050,9 @@ def find_quoted_spans(
         return []
 
     left_edge_particles = _resolve_left_edge_particles(learning_path)
+    right_edge_particles = _resolve_right_edge_particles(learning_path)
     out: list[list[int]] = []
-    for s in merged:
+    for idx_m, s in enumerate(merged):
         start = ex_toks[s["ex_first"]].start
         end = ex_toks[s["ex_last"]].end
         start, end = _extend_span_for_leading_edge_particle(
@@ -924,6 +1064,27 @@ def find_quoted_spans(
             anchor_char_start=anchor_start,
             left_edge_particles=left_edge_particles,
         )
+        next_span_lim = ex_toks[merged[idx_m + 1]["ex_first"]].start if idx_m + 1 < len(merged) else len(excerpt)
+        _r_start, cand_r_end = _extend_span_for_trailing_edge_particle(
+            excerpt,
+            start,
+            end,
+            anchor_text,
+            max_end=next_span_lim,
+            right_edge_particles=right_edge_particles,
+        )
+        if cand_r_end > end:
+            added_w = _count_non_paren_words_in_span(excerpt, start, cand_r_end) - _count_non_paren_words_in_span(
+                excerpt, start, end
+            )
+            proj_cov = total_span_words + max(0, added_w)
+            proj_ratio = proj_cov / non_paren_words
+            proj_unhl = non_paren_words - proj_cov
+            if proj_ratio <= config.max_coverage_ratio and (
+                proj_unhl >= config.min_unhighlighted_words
+                or (non_paren_words >= 12 and proj_ratio <= 0.75 and proj_unhl >= 2)
+            ):
+                end = cand_r_end
         sub = excerpt[start:end]
         if sub.count("[") > sub.count("]") and end < len(excerpt) and excerpt[end] == "]":
             end += 1

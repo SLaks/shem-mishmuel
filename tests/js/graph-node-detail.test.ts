@@ -14,7 +14,7 @@ import type {
   TocEntry,
   TopicsDocument,
 } from "../../web/src/types/corpus.ts";
-import { normalizeExternalUrl, toSefariaUrl } from "../../web/src/utils/format.ts";
+import { computeCitationOverlapPct, normalizeExternalUrl, toSefariaUrl } from "../../web/src/utils/format.ts";
 import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
 
 describe("Sefaria URL normalization helpers", () => {
@@ -55,6 +55,36 @@ describe("Sefaria URL normalization helpers", () => {
     assert.equal(
       normalizeExternalUrl("https://he.wikisource.org/wiki/Test"),
       "https://he.wikisource.org/wiki/Test",
+    );
+    assert.equal(
+      normalizeExternalUrl(
+        "https://www.sefaria.org/Sha%27ar_HaKavanot%2C_Sermons_on_Passover_12.4",
+      ),
+      "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Passover_12.4",
+    );
+  });
+
+  it("caps inflated bag-of-words overlap percentages against localized lexical_fidelity", () => {
+    assert.equal(
+      computeCitationOverlapPct(
+        { verification: { accuracy_scores: { dimensions: { lexical_fidelity: 0.57 } } } },
+        { deterministic_checks: { ngram_jaccard_overlap: 1.0 } },
+      ),
+      57,
+    );
+    assert.equal(
+      computeCitationOverlapPct(
+        { verification: { accuracy_scores: { dimensions: { lexical_fidelity: 0.96 } } } },
+        { deterministic_checks: { ngram_jaccard_overlap: 0.99 } },
+      ),
+      99,
+    );
+    assert.equal(
+      computeCitationOverlapPct(
+        { verification: { accuracy_scores: { dimensions: { lexical_fidelity: 0.64 } } } },
+        { deterministic_checks: { ngram_jaccard_overlap: null } },
+      ),
+      64,
     );
   });
 });

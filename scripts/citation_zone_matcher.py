@@ -1097,6 +1097,7 @@ def scan_fts_candidates_in_segment(
     max_segment_seconds: float | None = 12.0,
     fts_cache: dict[str, list[tuple[str, str, str, str]]] | None = None,
     near_distance: int = 12,
+    learning_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     """
     Deterministically scan each zone with 4-word FTS5 queries against `local_db/sefaria.sqlite`
@@ -1155,6 +1156,12 @@ def scan_fts_candidates_in_segment(
     elif len(fts_cache) > 50_000:
         fts_cache.clear()
 
+    from smlib.adaptive_learning import get_cached_learning_store
+
+    cocite_store = get_cached_learning_store(learning_path)
+    matched_seg_refs: set[str] = set()
+    cocite_partners: set[str] = set()
+    coord_partners: set[str] = set()
     ancestor_cache: dict[tuple[str, str], tuple[str, str, str, str, float] | None] = {}
     coarse_tanach_cache: dict[tuple[str, str], tuple[str, str, str, float] | None] = {}
     for z in zones:
@@ -1259,13 +1266,22 @@ def scan_fts_candidates_in_segment(
                 if ov < min_thr:
                     continue
                 norm_cat = _REG.normalize_citation_category(canon_cat)
-                skey = (ov, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
+                cocite_boost = (
+                    0.06
+                    if (coord_partners and eff_sref in coord_partners)
+                    else (0.03 if (cocite_partners and eff_sref in cocite_partners) else 0.0)
+                )
+                skey = (ov + cocite_boost, -CLASSICAL_CAT_PRIORITY.get(norm_cat, 50))
                 if skey > best_key:
                     best_key = skey
                     best_hit = (eff_sref, eff_he_ref, canon_cat, eff_he, ov)
 
             if best_hit:
                 eff_sref, eff_he_ref, canon_cat, eff_he, ov = best_hit
+                if eff_sref not in matched_seg_refs:
+                    matched_seg_refs.add(eff_sref)
+                    cocite_partners = cocite_store.get_cocitation_partners(matched_seg_refs)
+                    coord_partners = cocite_store.get_coordinated_pair_partners(matched_seg_refs)
                 k = (z["z_idx"], eff_sref)
                 if k not in candidates_by_zone_ref:
                     candidates_by_zone_ref[k] = {
@@ -1302,6 +1318,25 @@ def scan_fts_candidates_in_segment(
             if nxt in ("וכו'", "וכו׳", "וגו'", "וגו׳"):
                 w1 += 1
         cs, ce, ex = trim_char_span(source_raw, tokens[w0]["cs"], tokens[w1]["ce"])
+        full_wit = str(item.get("full_he_text") or item.get("he_text") or "")
+        z_min_cs = int(tokens[max(0, min(len(tokens) - 1, int(item.get("z_sw", 0))))]["cs"]) if tokens else 0
+        z_max_ce = (
+            int(tokens[max(0, min(len(tokens) - 1, int(item.get("z_ew", len(tokens) - 1))))]["ce"])
+            if tokens
+            else len(source_raw)
+        )
+        if full_wit:
+            ref_cs, ref_ce = cm.refine_matched_span_edges(
+                source_raw,
+                cs,
+                ce,
+                full_wit,
+                min_cs=z_min_cs,
+                limit_ce=z_max_ce,
+                learning_path=learning_path,
+            )
+            if (ref_cs, ref_ce) != (cs, ce):
+                cs, ce, ex = trim_char_span(source_raw, ref_cs, ref_ce)
         if len(cm.extract_content_words(ex)) < 3:
             continue
         out.append(

@@ -408,9 +408,15 @@ def compute_girsa_word_diff(
     substituted: list[tuple[str, str]] = []
     matched_q = 0
 
+    proclitic_swaps = 0
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             matched_q += j2 - j1
+            for off_k in range(min(i2 - i1, j2 - j1)):
+                sw_eq = s_win_toks[i1 + off_k]
+                qw_eq = q_toks[j1 + off_k]
+                if skeleton_vav_yod(sw_eq) != skeleton_vav_yod(qw_eq):
+                    proclitic_swaps += 1
         elif tag == "replace":
             s_slice = s_win_toks[i1:i2]
             q_slice = q_toks[j1:j2]
@@ -436,7 +442,7 @@ def compute_girsa_word_diff(
 
     kind: GirsaVariantKind
     if sim >= 0.97 and not substantive_subs and not added and not omitted:
-        kind = "exact_match"
+        kind = "alternative_girsa" if (1 <= proclitic_swaps <= 2 and len(q_stems) >= 4) else "exact_match"
     elif has_verbal_diyuk and (substantive_subs or added):
         kind = "intentional_reframe"
     elif len(substantive_subs) in (1, 2) and sim >= 0.65 and len(added) <= 1 and len(omitted) <= 1:

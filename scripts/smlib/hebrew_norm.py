@@ -1189,6 +1189,56 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[i0] = (b0, new_m0)
             cls[i1] = (b1, new_m1)
             changed = True
+    # Definite article `הַרְ-` before resh without dagesh -> compensatory kamatz `הָרְ-`
+    # (excluding Hiphil imperatives/infinitives `הַרְבֵּה`, `הַרְבּוֹת`, `הַרְגֵּשׁ`, `הַרְאֵינִי` and construct `הַרְרֵי`).
+    _hiphil_har_prefixes = (
+        "הרבה",
+        "הרבו",
+        "הרגש",
+        "הרגיש",
+        "הראה",
+        "הראי",
+        "הראת",
+        "הראנ",
+        "הרחק",
+        "הרחיק",
+        "הרחב",
+        "הרחיב",
+        "הרכב",
+        "הרכיב",
+        "הרגל",
+        "הרגיל",
+        "הרשע",
+        "הרשיע",
+        "הררי",
+    )
+    for pref_len in (0, 1):
+        if len(heb_indices) >= pref_len + 4 and (pref_len == 0 or cons[0] in ("ו", "ש", "ד", "מ")):
+            sub_cons = cons[pref_len:]
+            if sub_cons.startswith("הר") and not sub_cons.startswith(_hiphil_har_prefixes):
+                ihe = heb_indices[pref_len]
+                iresh = heb_indices[pref_len + 1]
+                b_he, m_he = cls[ihe]
+                b_r, m_r = cls[iresh]
+                if b_he == "ה" and "\u05b7" in m_he and b_r == "ר" and "\u05b0" in m_r and "\u05bc" not in m_r:
+                    cls[ihe] = ("ה", m_he.replace("\u05b7", "\u05b8"))
+                    changed = True
+                break
+
+    # Passive participle masculine plural `-וּיָם` -> `-וּיִם` (`הָרְאוּיָם` -> `הָרְאוּיִם`, `הַמְצּוּיָם` -> `הַמְצּוּיִם`).
+    _passive_uyim_stems = ("ראוים", "קרואים", "מצוים", "תלוים", "עשוים", "בנוים", "גלוים", "צפוים", "שבוים")
+    if len(heb_indices) >= 4 and any(cons.endswith(st_u) for st_u in _passive_uyim_stems):
+        iv_u, iy_u, im_u = heb_indices[-3], heb_indices[-2], heb_indices[-1]
+        if (
+            cls[iv_u][0] == "ו"
+            and "\u05bc" in cls[iv_u][1]
+            and cls[iy_u][0] == "י"
+            and "\u05b8" in cls[iy_u][1]
+            and cls[im_u][0] == "ם"
+        ):
+            cls[iy_u] = ("י", cls[iy_u][1].replace("\u05b8", "\u05b4"))
+            changed = True
+
     for pos_h in range(1, len(heb_indices) - 1):
         iprev = heb_indices[pos_h - 1]
         iyod = heb_indices[pos_h]
@@ -1247,6 +1297,32 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "double_initial_shva"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):
         return "dagesh_after_quiescent_yod"
+    if re.match(r"^(?:[ושדמ][\u05b0-\u05c7]*)?ה\u05bc?\u05b7ר\u05b0", core) and not strip_proclitics(
+        cons_core, max_strip=1, min_stem_len=4
+    ).startswith(
+        (
+            "הרבה",
+            "הרבו",
+            "הרגש",
+            "הרגיש",
+            "הראה",
+            "הראי",
+            "הראת",
+            "הראנ",
+            "הרחק",
+            "הרחיק",
+            "הרחב",
+            "הרחיב",
+            "הרכב",
+            "הרכיב",
+            "הרגל",
+            "הרגיל",
+            "הרשע",
+            "הרשיע",
+            "הררי",
+        )
+    ):
+        return "def_article_patach_before_resh"
     return None
 
 
@@ -1764,7 +1840,61 @@ def _stem_for_concept(word: str) -> tuple[str, ...]:
         out.append(st[1:])
     elif len(st) >= 5 and st.startswith(("נת", "הת")):
         out.append(st[2:])
+    # Pe-Yod / Pe-Vav causative & nominal root unification (`מוליד`, `שהולידו`, `תולדות`, `נולדים` -> `ולד`)
+    if any(k in st for k in ("מולד", "הולד", "תלד", "נלד", "ילד", "ולד")):
+        out.append("ולד")
     return tuple(dict.fromkeys(s for s in out if len(s) >= 2))
+
+
+@lru_cache(maxsize=8)
+def _compile_conceptual_equivalence_rules(
+    raw_pairs: tuple[str, ...],
+) -> tuple[tuple[frozenset[str], str, frozenset[str], str], ...]:
+    """Compile `<lhs>=><rhs>` adaptive conceptual equivalence pairs into stem sets + optional multi-word guard substrings."""
+    abbr_map: dict[str, str] = _compiled_maps()["abbr_map"]
+
+    def _side_spec(expr: str) -> tuple[frozenset[str], str]:
+        cleaned = norm_quotes(expand_divine_name(clean_he(expr)))
+        stems: set[str] = set()
+        raw_words = [t.strip(".,;:?!()[]“”‘’") for t in cleaned.split() if t.strip(".,;:?!()[]“”‘’")]
+        plain_words: list[str] = []
+        for tok in raw_words:
+            if '"' in tok:
+                gval = parse_canonical_hebrew_gematria(tok)
+                exp_v = abbr_map.get(tok)
+                if gval is not None and gval >= 7:
+                    stems.add(f"num:{gval}")
+                if exp_v is not None or gval is None:
+                    acro = fold_final_letters(norm_search_text(tok, expand_abbr=False).replace(" ", ""))
+                    if len(acro) >= 2:
+                        stems.add(acro)
+                if exp_v:
+                    plain_words.extend(norm_search_text(exp_v, expand_abbr=False).split())
+            else:
+                plain_words.append(norm_search_text(tok, expand_abbr=False))
+        for pw in plain_words:
+            for w in pw.split():
+                if len(w) < 2 or w in STOPWORDS_HE:
+                    continue
+                stems.update(_stem_for_concept(w))
+                # Also index unstripped 3+ char Aramaic emphatic stems (`ירחא`, `סיהרא`) when distinct
+                raw_skel = fold_final_letters(skeleton_vav_yod(w))
+                if len(raw_skel) >= 3:
+                    stems.add(raw_skel)
+        norm_phrase = norm_search_text(cleaned, expand_abbr=False)
+        guard_sub = norm_phrase if (" " in norm_phrase and any(w in STOPWORDS_HE for w in norm_phrase.split())) else ""
+        return frozenset(stems), guard_sub
+
+    compiled: list[tuple[frozenset[str], str, frozenset[str], str]] = []
+    for pair in raw_pairs:
+        if "=>" not in pair:
+            continue
+        lhs_raw, rhs_raw = pair.split("=>", 1)
+        lhs_stems, lhs_guard = _side_spec(lhs_raw)
+        rhs_stems, rhs_guard = _side_spec(rhs_raw)
+        if lhs_stems and rhs_stems:
+            compiled.append((lhs_stems, lhs_guard, rhs_stems, rhs_guard))
+    return tuple(compiled)
 
 
 _DISCOURSE_CLOSER_ABBRS: frozenset[str] = frozenset({'ק"ל', 'דו"ק'})
@@ -1874,6 +2004,25 @@ def extract_conceptual_stems(
                     for pos in range(len(ordered_primary_stems) - plen + 1)
                 ):
                     out.add(acro_skel)
+
+    # 5. Adaptive Aramaic/Hebrew & Rabbinic conceptual equivalences (`conceptual_equivalence_pairs_he`)
+    from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+    eq_pairs = tuple(sorted(load_effective_pattern_set_from_disk("conceptual_equivalence_pairs_he")))
+    if eq_pairs and out:
+        norm_s = norm_search_text(s, expand_abbr=False)
+        # Also include raw Aramaic emphatic skeletons (`ירחא`, `סיהרא`) for single-token lookup
+        raw_skels = {fold_final_letters(skeleton_vav_yod(w)) for w in norm_s.split() if len(w) >= 3}
+        probe_pool = out | raw_skels
+        to_add: set[str] = set()
+        for lhs_stems, lhs_guard, rhs_stems, rhs_guard in _compile_conceptual_equivalence_rules(eq_pairs):
+            lhs_ok = (lhs_guard in norm_s) if lhs_guard else (lhs_stems <= probe_pool)
+            rhs_ok = (rhs_guard in norm_s) if rhs_guard else (rhs_stems <= probe_pool)
+            if lhs_ok and not rhs_ok:
+                to_add.update(rhs_stems)
+            elif rhs_ok and not lhs_ok:
+                to_add.update(lhs_stems)
+        out.update(to_add)
 
     return out
 

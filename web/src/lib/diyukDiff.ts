@@ -1201,6 +1201,7 @@ export function classifyGirsaVariantKind(
 
   const {
     sharedCount,
+    procliticCount,
     authorAddedCount,
     sourceOmittedCount,
     ellipsisCount,
@@ -1209,13 +1210,63 @@ export function classifyGirsaVariantKind(
   } = diff.summary;
   const note = (context?.girsaNoteHe ?? "").trim();
 
-  // 1. Exact or purely orthographic/proclitic match with zero content divergence
+  // Compute span-bounded internal source omissions so surrounding excerpt context
+  // (such as Rashi's leading Dibur HaMatchil or trailing continuation clause)
+  // is never miscounted as words forgotten from memory.
+  let firstSharedQ = -1;
+  let lastSharedQ = -1;
+  for (let qi = 0; qi < diff.quoteTokens.length; qi++) {
+    if (diff.quoteTokens[qi]?.kind === "shared") {
+      if (firstSharedQ === -1) firstSharedQ = qi;
+      lastSharedQ = qi;
+    }
+  }
+  let leadingAddedQ = 0;
+  let trailingAddedQ = 0;
+  if (firstSharedQ > 0) {
+    for (let qi = 0; qi < firstSharedQ; qi++) {
+      if (diff.quoteTokens[qi]?.isEllipsis === false) leadingAddedQ++;
+    }
+  }
+  if (lastSharedQ >= 0 && lastSharedQ + 1 < diff.quoteTokens.length) {
+    for (let qi = lastSharedQ + 1; qi < diff.quoteTokens.length; qi++) {
+      if (diff.quoteTokens[qi]?.isEllipsis === false) trailingAddedQ++;
+    }
+  }
+
+  let firstSharedS = -1;
+  let lastSharedS = -1;
+  for (let si = 0; si < diff.sourceTokens.length; si++) {
+    if (diff.sourceTokens[si]?.kind === "shared") {
+      if (firstSharedS === -1) firstSharedS = si;
+      lastSharedS = si;
+    }
+  }
+  let internalSourceOmittedCount = sourceOmittedCount;
+  if (firstSharedS >= 0 && lastSharedS >= firstSharedS) {
+    const minBoundS = Math.max(0, firstSharedS - leadingAddedQ);
+    const maxBoundS = Math.min(diff.sourceTokens.length - 1, lastSharedS + trailingAddedQ);
+    internalSourceOmittedCount = 0;
+    for (let si = minBoundS; si <= maxBoundS; si++) {
+      const st = diff.sourceTokens[si];
+      if (st?.kind === "source_omitted" && !st.isEllipsis) {
+        internalSourceOmittedCount++;
+      }
+    }
+  }
+  const nonEllipsisQuoteLen = Math.max(0, diff.quoteTokens.length - ellipsisCount);
+  const boundedDenom = nonEllipsisQuoteLen + sharedCount + internalSourceOmittedCount;
+  const boundedSimilarity =
+    boundedDenom > 0 ? (2 * sharedCount) / boundedDenom : similarity;
+
+  // 1. Exact or purely orthographic match with zero content divergence inside the quote span
   if (
     variantClass === "verbatim" ||
     (authorAddedCount === 0 &&
-      sourceOmittedCount === 0 &&
+      internalSourceOmittedCount === 0 &&
       ellipsisCount === 0 &&
-      similarity >= 0.95)
+      procliticCount === 0 &&
+      boundedSimilarity >= 0.95)
   ) {
     return buildGirsaResult(
       "exact_match",
@@ -1249,14 +1300,31 @@ export function classifyGirsaVariantKind(
     );
   }
 
-  // 4. Compact 1-2 word localized lexical swap inside a closely aligned quote
+  // 4a. Complete quote alignment with only 1-2 proclitic prefix swaps (e.g. `במרוצתם` vs `למרוצתם`)
+  if (
+    authorAddedCount === 0 &&
+    internalSourceOmittedCount === 0 &&
+    ellipsisCount === 0 &&
+    procliticCount >= 1 &&
+    procliticCount <= 2 &&
+    sharedCount >= 3
+  ) {
+    return buildGirsaResult(
+      "alternative_girsa",
+      "deterministic_heuristic",
+      "חילוף אות שימוש מקומי בתוך ציטוט מדויק",
+      "Localized proclitic prefix variant within an otherwise verbatim quote",
+    );
+  }
+
+  // 4b. Compact 1-2 word localized lexical swap inside a closely aligned quote
   if (
     authorAddedCount >= 1 &&
     authorAddedCount <= 2 &&
-    sourceOmittedCount >= 1 &&
-    sourceOmittedCount <= 2 &&
+    internalSourceOmittedCount >= 1 &&
+    internalSourceOmittedCount <= 2 &&
     sharedCount >= 2 &&
-    similarity >= 0.6
+    boundedSimilarity >= 0.6
   ) {
     return buildGirsaResult(
       "alternative_girsa",

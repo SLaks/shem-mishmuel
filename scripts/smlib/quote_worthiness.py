@@ -25,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from .adaptive_learning import AdaptiveLearningStore
+from .adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from .chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
@@ -211,6 +212,13 @@ def is_generic_cue_or_stock_formula(anchor_text: str) -> bool:
     if not raw:
         return True
     if raw in _GENERIC_GLUE_PHRASES:
+        return True
+    meta_rx = load_compiled_adaptive_regex_from_disk(
+        "non_citational_metalanguage_he",
+        prefix_expr=r"^(?:[ובהלמשכד]{0,2})",
+        suffix_expr=r"$",
+    )
+    if meta_rx.match(strip_diacritics(raw)):
         return True
     if _LOCUS_NUM_RE.search(raw) and any(k in raw for k in ("פרק", "דף", "סימן", "הלכות", "פ'", 'פ"', ":")):
         return False
@@ -707,9 +715,37 @@ def evaluate_citation_worthiness(
     if not exact:
         return WorthinessDecision(False, orig_mode, False, False, False, 0.0, "empty_anchor")
 
-    # 1. Adaptive non-citational prose/template suppression
+    # 1. Adaptive non-citational prose/template/metalanguage suppression
     if store.is_non_citational_phrase(exact):
         return WorthinessDecision(False, orig_mode, False, False, False, 2.0, "adaptive_non_citational_phrase")
+    meta_full_rx = load_compiled_adaptive_regex_from_disk(
+        "non_citational_metalanguage_he",
+        prefix_expr=r"^(?:[ובהלמשכד]{0,2})",
+        suffix_expr=r"$",
+        learning_path=store.path,
+    )
+    clean_exact_meta = norm_quotes(strip_diacritics(exact)).strip(".,;:?!()[]–—- ")
+    if clean_exact_meta and meta_full_rx.match(clean_exact_meta):
+        return WorthinessDecision(False, orig_mode, False, False, False, 2.0, "adaptive_non_citational_metalanguage")
+    # 1b. Unframed homonymous External:<Title> book-title ghosts (e.g. `כי שבת הוא נחלת יעקב` -> `External:נחלת יעקב`)
+    if sref.startswith("External:") and cit.get("source_text_available") is False:
+        ext_title_norm = norm_quotes(strip_diacritics(sref.split(":", 1)[1])).strip()
+        if (
+            ext_title_norm
+            and " " in ext_title_norm
+            and clean_exact_meta == ext_title_norm
+            and not clean_exact_meta.startswith(("ב", "וב", "שב", "כב", "מב"))
+        ):
+            pre_hom_toks = [
+                norm_quotes(strip_diacritics(t)).strip(".,;:?!()[]") for t in segment_raw[max(0, cs - 26) : cs].split()
+            ]
+            pre_hom_toks = [t for t in pre_hom_toks if t]
+            has_bib_cue = any(
+                t.lstrip("ובשדכלמ") in ("ספר", 'בס"', "כתב", "פירש", 'כמ"ש', "מבואר", "איתא", "בשם", "דברי")
+                for t in pre_hom_toks[-2:]
+            )
+            if not has_bib_cue:
+                return WorthinessDecision(False, orig_mode, False, False, False, 1.5, "unframed_homonymous_book_title")
 
     # 2. Ambiguous / homonymous work disambiguation against clause-local attribution cues
     pre_dis = segment_raw[max(0, cs - 55) : cs]

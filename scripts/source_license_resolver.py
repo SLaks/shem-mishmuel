@@ -421,6 +421,24 @@ class SourceLicenseResolver:
                         "url": _clean_url(doc.get("url")),
                     }
 
+    def _finalize_sefaria_meta(self, meta: dict[str, str], sefaria_ref: str, sefaria_url: str) -> dict[str, str]:
+        from smlib.sefaria_client import sefaria_web_url
+
+        out = dict(meta)
+        vurl = _clean_url(sefaria_url)
+        if vurl and "sefaria.org/" in vurl:
+            vurl = sefaria_web_url(vurl) or vurl
+        elif not vurl and sefaria_ref:
+            vurl = sefaria_web_url(sefaria_ref)
+        cur_vurl = _clean_url(out.get("source_version_url"))
+        if cur_vurl and "sefaria.org/" in cur_vurl:
+            out["source_version_url"] = sefaria_web_url(cur_vurl) or cur_vurl
+        elif vurl and (not cur_vurl or "nli.org.il" in cur_vurl):
+            out["source_version_url"] = vurl
+        if out.get("source_license") == "See Sefaria Source Edition" and vurl:
+            out["source_license_url"] = vurl
+        return out
+
     def _lookup_sefaria(self, sefaria_ref: str, sefaria_url: str = "") -> dict[str, str]:
         sref = (sefaria_ref or "").strip()
         candidates = [sref]
@@ -432,7 +450,7 @@ class SourceLicenseResolver:
             candidates.append(sref.replace("Chidushei ", "Chiddushei "))
         for c in candidates:
             if c in self.sef_by_ref:
-                return dict(self.sef_by_ref[c])
+                return self._finalize_sefaria_meta(self.sef_by_ref[c], sref, sefaria_url)
 
         # Try alias expansion before prefix scan
         search_refs = [sref]
@@ -443,17 +461,14 @@ class SourceLicenseResolver:
         for sr in search_refs:
             for b in self._sorted_books:
                 if sr == b or sr.startswith((b + " ", b + ",")):
-                    return dict(self.sef_by_book[b])
+                    return self._finalize_sefaria_meta(self.sef_by_book[b], sref, sefaria_url)
 
-        out: dict[str, str] = {
+        base_out: dict[str, str] = {
             "source_license": "See Sefaria Source Edition",
             "source_license_url": "https://www.sefaria.org/terms",
             "source_version_title": "Sefaria Digital Library",
         }
-        vurl = _clean_url(sefaria_url)
-        if vurl:
-            out["source_version_url"] = vurl
-        return out
+        return self._finalize_sefaria_meta(base_out, sref, sefaria_url)
 
     def resolve(
         self,

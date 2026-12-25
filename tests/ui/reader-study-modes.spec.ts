@@ -1,5 +1,6 @@
 import { HAS_NIKUD_RE, assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
 import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, SECOND_MAAMAR_ID, loadMaamar } from "./corpus.ts";
+import { normalizeExternalUrl } from "../../web/src/utils/format.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const secondMaamar = loadMaamar(SECOND_MAAMAR_ID);
@@ -33,7 +34,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
 
     const openingLink = mavo.getByRole("link", { name: /מקור הפתיחה:/ });
     await expect(openingLink).toHaveAttribute("target", "_blank");
-    await expect(openingLink).toHaveAttribute("href", openingUrl);
+    await expect(openingLink).toHaveAttribute("href", normalizeExternalUrl(openingUrl));
 
     const k1Card = mavo.getByRole("link", { name: /קושיא א׳/ });
     await k1Card.click();

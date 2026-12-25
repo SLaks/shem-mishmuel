@@ -231,7 +231,6 @@ NOUN_ENTRIES: dict[str, str] = {
     'יצ"ט': "יצר טוב",
     'יצה"ט': "יצר טוב",
     'לה"ר': "לשון הרע",
-    'ג"ע': "גילוי עריות",
     'שפ"ד': "שפיכות דמים",
     'יו"ט': "יום טוב",
     'ר"ח': "ראש חודש",
@@ -446,7 +445,7 @@ CLAUSE_BASE: dict[str, str] = {
     'ומש"ה': "ומשום הכי",
     'מש"ה': "משום הכי",
     'מה"ט': "מהאי טעמא",
-    'דה"ט': "דהאי טעמא",
+    'דה"ט': "דהיינו טעמא",
     'בלא"ה': "בלאו הכי",
     'בל"ז': "בלא זה",
     'דבל"ז': "דבלא זה",
@@ -680,9 +679,6 @@ CLAUSE_BASE: dict[str, str] = {
     'שברה"ר': "שברשות הרבים",
     'ברה"ר': "ברשות הרבים",
     'לרה"ר': "לרשות הרבים",
-    'לג"ע': "לגילוי עריות",
-    'וג"ע': "וגילוי עריות",
-    'דג"ע': "דגילוי עריות",
     'לשפ"ד': "לשפיכות דמים",
     'משפ"ד': "משפיכות דמים",
     'ושפ"ד': "ושפיכות דמים",
@@ -974,7 +970,15 @@ POLYSEMOUS_OPTIONS: dict[str, list[str]] = {
     'בט"ז': ['בטורי זהב (בט"ז)'],
     'והט"ז': ['והטורי זהב (הט"ז)'],
     'י"ח': ["שמונה עשרה", "ימי חנוכה"],
-    'מג"ע': ["מגילוי עריות", "ממגלה עמוקות"],
+    'ג"ע': ["גן עדן", "גילוי עריות"],
+    'הג"ע': ["הגן עדן", "הגילוי עריות"],
+    'בג"ע': ["בגן עדן", "בגילוי עריות"],
+    'לג"ע': ["לגן עדן", "לגילוי עריות"],
+    'וג"ע': ["וגן עדן", "וגילוי עריות"],
+    'דג"ע': ["דגילוי עריות", "דגן עדן"],
+    'שג"ע': ["שגן עדן", "שגילוי עריות"],
+    'מג"ע': ["מגילוי עריות", "מגן עדן", "ממגלה עמוקות"],
+    'ומג"ע': ["ומגילוי עריות", "ומגן עדן", "וממגלה עמוקות"],
     'ובמג"ע': ["ובמגלה עמוקות", "ובגילוי עריות"],
     'במג"ע': ["במגלה עמוקות", "בגילוי עריות"],
     'ע"ג': ["על גבי", "שבעים ושלושה"],
@@ -1055,7 +1059,7 @@ _RABI_GERESH_MAP: dict[str, str] = {
 # and `rashei_tevos.suppressed_geresh_tokens`).
 _BASE_GERESH_EXCEPTION_RULES: dict[str, LearnedGereshException] = {
     "הבחי'": LearnedGereshException(abbr="הבחי'", expanded_he="הבחינה", allow_proclitics=True),
-    "שאפו'": LearnedGereshException(abbr="שאפו'", expanded_he="שאפילו (דפוס: שאפו')", allow_proclitics=False),
+    "אפו'": LearnedGereshException(abbr="אפו'", expanded_he="אפילו (דפוס: אפו')", allow_proclitics=True),
     "בחו'": LearnedGereshException(abbr="בחו'", expanded_he="בבחינת (דפוס: בחו')", allow_proclitics=False),
     "אד'": LearnedGereshException(
         abbr="אד'", expanded_he="שם אדני", allow_proclitics=False, left_ctx_required=("הוי'", "שם")
@@ -1107,7 +1111,10 @@ def _lookup_geresh_exception_rule(
         pf, stem = hit
         rule = proclitic_bases[stem]
         if not rule.left_ctx_required or any(m in left_ctx for m in rule.left_ctx_required):
-            return f"{pf}{rule.expanded_he}", False
+            exp_out = f"{pf}{rule.expanded_he}"
+            if pf and f"(דפוס: {stem})" in exp_out:
+                exp_out = exp_out.replace(f"(דפוס: {stem})", f"(דפוס: {pf}{stem})")
+            return exp_out, False
         return None, True
     return None, False
 
@@ -1306,7 +1313,14 @@ def _resolve_commentator(norm_tok: str) -> str | None:
     return None
 
 
-def _det_polysemous_shortcut(norm_tok: str, raw: str, start: int, end: int) -> str | None:
+def _det_polysemous_shortcut(
+    norm_tok: str,
+    raw: str,
+    start: int,
+    end: int,
+    *,
+    learning_path: Path | None = None,
+) -> str | None:
     """High-precision local-context rules for completely unambiguous instances of polysemous forms."""
     left_ctx = raw[max(0, start - 24) : start]
     right_ctx = raw[end : min(len(raw), end + 28)].lstrip()
@@ -1364,10 +1378,58 @@ def _det_polysemous_shortcut(norm_tok: str, raw: str, start: int, end: int) -> s
             return "ורחמנא ליצלן" if norm_tok.startswith("ו") else "רחמנא ליצלן"
         return None
 
+    gc_hit = strip_proclitic_prefix(norm_tok, ('ג"ע',), allow_leading_he_drop=False)
+    if gc_hit is not None:
+        pf_gc = gc_hit[0]
+        lrn_gc = _get_rt_learning_store(learning_path)
+        if lrn_gc is not None:
+            left_toks_gc = re.findall(r"\S+", raw[:start])
+            right_toks_gc = re.findall(r"\S+", raw[end:])
+            learned_gc = lrn_gc.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=left_toks_gc[-1] if left_toks_gc else "",
+                next_tok=right_toks_gc[0] if right_toks_gc else "",
+                allowed_options=POLYSEMOUS_OPTIONS.get(norm_tok, ()),
+            )
+            if learned_gc is not None:
+                return learned_gc
+        if norm_tok in ('במג"ע', 'ובמג"ע'):
+            if not re.search(r"(?:ע[\"״']ז|שפ[\"״']ד|עבירות|חטא)", raw[max(0, start - 36) : min(len(raw), end + 36)]):
+                return "ובמגלה עמוקות" if norm_tok.startswith("ו") else "במגלה עמוקות"
+        wide_gc = raw[max(0, start - 72) : min(len(raw), end + 72)]
+        near_gc = raw[max(0, start - 28) : min(len(raw), end + 28)]
+        has_aveirah_near = bool(
+            re.search(
+                r"(?:ע[\"״']ז|שפ[\"״']ד|שמץ|עבירות|אביזרייהו|אחשורוש|תבעל|חייבי מיתות|אשתו|פתוך|בבית לבן|מסתכל)",
+                near_gc,
+            )
+        )
+        has_gan_eden_cue = norm_tok == 'הג"ע' or bool(
+            re.search(
+                r"(?:שערי|לשערי|ושערים|חומות|שבאדם|הלב הוא|דארעא|אילנא דחיי|לנשמות|גיהנם|פירות|ויניחהו|שנתגרשו|הכניסו|ירש|במדרגת|במעלת|בעולם הגדול)",
+                wide_gc,
+            )
+        )
+        if has_gan_eden_cue and not has_aveirah_near:
+            return f"{pf_gc}גן עדן"
+        if has_aveirah_near or re.search(
+            r"(?:ע[\"״']ז|שפ[\"״']ד|שמץ|עבירות|חטא|מושך|מושכים|מושכין|מדי|בגוף)",
+            wide_gc,
+        ):
+            return f"{pf_gc}גילוי עריות"
+        return None
+
     return None
 
 
-def resolve_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tuple[str | None, list[str] | None, str]:
+def resolve_gershayim_token(
+    raw: str,
+    start: int,
+    end: int,
+    norm_tok: str,
+    *,
+    learning_path: Path | None = None,
+) -> tuple[str | None, list[str] | None, str]:
     """Resolve gershayim token into either deterministic expansion or polysemous options."""
     if norm_tok in YEAR_SET:
         return None, None, "exempt_year"
@@ -1418,11 +1480,30 @@ def resolve_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tu
         if "תיקן" in left_ctx or re.match(r"^(?:נצוצין|ניצוצין|בר(?:\s|$|[,.]))", right_ctx):
             return "מאתיים ושניים", None, "deterministic_context"
 
+    yt_hit = strip_proclitic_prefix(norm_tok, ('יו"ט',), allow_leading_he_drop=False)
+    if yt_hit is not None:
+        pf_yt = yt_hit[0]
+        left_yt = raw[max(0, start - 24) : start]
+        lrn_yt = _get_rt_learning_store(learning_path)
+        if lrn_yt is not None:
+            left_toks_yt = re.findall(r"\S+", raw[:start])
+            right_toks_yt = re.findall(r"\S+", raw[end:])
+            learned_yt = lrn_yt.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=left_toks_yt[-1] if left_toks_yt else "",
+                next_tok=right_toks_yt[0] if right_toks_yt else "",
+                allowed_options=[f"{pf_yt}יום טוב", f"{pf_yt}ימים טובים"],
+            )
+            if learned_yt is not None:
+                return learned_yt, None, "deterministic_context"
+        if re.search(r"(?:שבתות|מועדים|רגלים|חגים)\s+$", left_yt):
+            return f"{pf_yt}ימים טובים", None, "deterministic_context"
+
     if norm_tok in CLAUSE_BASE and norm_tok not in POLYSEMOUS_OPTIONS:
         return CLAUSE_BASE[norm_tok], None, "deterministic_direct"
 
     if norm_tok in POLYSEMOUS_OPTIONS:
-        sc = _det_polysemous_shortcut(norm_tok, raw, start, end)
+        sc = _det_polysemous_shortcut(norm_tok, raw, start, end, learning_path=learning_path)
         if sc:
             return sc, None, "deterministic_context"
         return None, POLYSEMOUS_OPTIONS[norm_tok], "polysemous"
@@ -1620,7 +1701,7 @@ def extract_rashei_tevos(
             candidates.append((start, end, token, contextual_overrides[ov_key]))
             continue
 
-        det_exp, poly_opts, _ = resolve_gershayim_token(raw, start, end, norm_tok)
+        det_exp, poly_opts, _ = resolve_gershayim_token(raw, start, end, norm_tok, learning_path=learning_path)
         if det_exp:
             candidates.append((start, end, token, det_exp))
         elif poly_opts:
