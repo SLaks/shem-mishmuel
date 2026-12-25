@@ -512,6 +512,67 @@ class TestVayechi47SystemicFixes(unittest.TestCase):
         sync_shard_editorial(doc_sp, create_if_missing=True)
         self.assertEqual(len(doc_sp["segments"][0]["editorial"].get("sub_segments") or []), 3)
 
+    def test_cross_year_matrix_stratified_truncation_preserves_calendar_bridges_and_maamar_coverage(self) -> None:
+        from smlib.cross_year import build_cross_year_matrix
+        from typing import Any
+
+        shards: dict[str, Any] = {}
+        # 6 opening_anchor groups across miketz-5671 / miketz-5672
+        for idx in range(1, 7):
+            for yr_i, yr_he in ((5671, 'תרע"א'), (5672, 'תרע"ב')):
+                mid = f"miketz-{yr_i}-0{idx}"
+                cits = [
+                    {
+                        "citation_id": f"c-{mid}",
+                        "seg_index": 1,
+                        "usage_role": "opening_catalyst",
+                        "sefaria_ref": f"Genesis 41:{idx}",
+                        "display_ref_he": f"בראשית מ״א:{idx}",
+                        "source_anchor": {"char_start": 0, "char_end": 8, "exact_text": "ויהי מקץ"},
+                    }
+                ]
+                if idx == 1 and yr_i == 5672:
+                    cits.append(
+                        {
+                            "citation_id": "c-mk-br",
+                            "seg_index": 1,
+                            "usage_role": "supporting_proof",
+                            "sefaria_ref": "Genesis 2:1",
+                            "display_ref_he": "בראשית ב׳:א׳",
+                            "source_anchor": {"char_start": 0, "char_end": 8, "exact_text": "ויהי מקץ"},
+                        }
+                    )
+                shards[mid] = {
+                    "maamar_id": mid,
+                    "section_id": "miketz",
+                    "title": {"header_he": f"דרוש מקץ {idx}"},
+                    "year": {"numeric": yr_i, "hebrew": yr_he},
+                    "segments": [{"seg_index": 1, "source_raw": "ויהי מקץ שנתיים ימים"}],
+                    "citations": cits,
+                }
+        # Plus 1 calendar_bridge high_idf_anchor group connecting vayeshev-5671-01 <-> miketz-5672-01
+        shards["vayeshev-5671-01"] = {
+            "maamar_id": "vayeshev-5671-01",
+            "section_id": "vayeshev",
+            "title": {"header_he": "יוסף כבחינת שבת"},
+            "year": {"numeric": 5671, "hebrew": 'תרע"א'},
+            "segments": [{"seg_index": 1, "source_raw": "ויכלו השמים והארץ"}],
+            "citations": [
+                {
+                    "citation_id": "c-vs-br",
+                    "seg_index": 1,
+                    "usage_role": "supporting_proof",
+                    "sefaria_ref": "Genesis 2:1",
+                    "display_ref_he": "בראשית ב׳:א׳",
+                    "source_anchor": {"char_start": 0, "char_end": 11, "exact_text": "ויכלו השמים"},
+                }
+            ],
+        }
+        mat = build_cross_year_matrix(shards, max_groups=4)
+        self.assertEqual(len(mat.groups), 4)
+        self.assertIn("vayeshev-5671-01", mat.maamar_to_groups)
+        self.assertGreaterEqual(len(mat.calendar_bridges), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

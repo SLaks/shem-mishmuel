@@ -343,7 +343,7 @@ def build_cross_year_matrix(
     shard_docs: Mapping[str, Mapping[str, Any]],
     *,
     verified_edges: Sequence[CrossYearEdge] = (),
-    max_groups: int = 180,
+    max_groups: int = 240,
     generated_at: str | None = None,
 ) -> CrossYearMatrixDocument:
     """Deterministically build `data/indexes/cross_year_matrix.json` across loaded shards."""
@@ -628,8 +628,9 @@ def build_cross_year_matrix(
         "self_ref_chain": 3,
         "high_idf_anchor": 4,
     }
-    built_groups.sort(
-        key=lambda g: (
+
+    def _group_sort_key(g: CrossYearGroup) -> tuple[int, int, int, int, int, str]:
+        return (
             basis_rank.get(g.basis, 9),
             0 if g.is_calendar_bridge else 1,
             -(g.distinct_year_count or len({r.year_num for r in g.rows})),
@@ -637,9 +638,35 @@ def build_cross_year_matrix(
             -len(g.rows),
             g.group_id,
         )
-    )
+
+    built_groups.sort(key=_group_sort_key)
     if len(built_groups) > max_groups:
-        built_groups = built_groups[:max_groups]
+        selected: list[CrossYearGroup] = []
+        selected_ids: set[str] = set()
+        covered_mids: set[str] = set()
+        priority_cap = max_groups // 2
+        for g in built_groups:
+            if len(selected) >= priority_cap:
+                break
+            if g.basis in ("self_ref_chain", "calendar_bridge") or g.is_calendar_bridge:
+                selected.append(g)
+                selected_ids.add(g.group_id)
+                covered_mids.update(r.maamar_id for r in g.rows)
+        for g in built_groups:
+            if len(selected) >= max_groups:
+                break
+            if g.group_id not in selected_ids and any(r.maamar_id not in covered_mids for r in g.rows):
+                selected.append(g)
+                selected_ids.add(g.group_id)
+                covered_mids.update(r.maamar_id for r in g.rows)
+        for g in built_groups:
+            if len(selected) >= max_groups:
+                break
+            if g.group_id not in selected_ids:
+                selected.append(g)
+                selected_ids.add(g.group_id)
+        selected.sort(key=_group_sort_key)
+        built_groups = selected
         total_edges = sum(len(r.evolution_edges) for g in built_groups for r in g.rows)
         verified_edge_count = sum(
             1 for g in built_groups for r in g.rows for e in r.evolution_edges if e.provenance == "blind_verified"
