@@ -280,8 +280,18 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
 
             sample_raw = (
                 "סמך הכתוב לומר פירוש הכתוב תגלנה עצמות דכית, היינו עצמות, "
+                'כאמרם ז"ל ותלמוד תורה כנגד כולם, וכמו שאנו אומרים ישמח משה במתנת חלקו, '
                 'בענין גלות מצרים שישראל שלימים כמ"ש הרמב"ן, ולא ראה קרי, '
-                'ובלקוטי התורה מהאר"י ז"ל שבק"ל שנה תיקן.'
+                'ובלקוטי התורה מהאר"י ז"ל שבק"ל שנה תיקן חטא אדם הראשון.'
+            )
+            sample_reg = Path(td) / "auth_reg.json"
+            sample_reg.write_text(
+                '{"schema_version":"2.0.0","authorities":[],"disciple_witness_rules":[{'
+                '"master_id":"arizal_likkutei_torah","master_he":"האריז\\"ל","rule_kind":"parallel_redaction",'
+                '"category":"zohar_kabbalah","cited_work_he":"ליקוטי התורה",'
+                '"aliases_he":["ליקוטי התורה מהאר\\"י"],"disciple_sefaria_prefixes":["Sha\'ar HaPesukim%"],'
+                '"attribution_markers_he":[]}]}',
+                encoding="utf-8",
             )
             sample_doc = {
                 "maamar_id": "vayechi-test-88",
@@ -301,6 +311,28 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
                             "char_start": sample_raw.index("תגלנה עצמות דכית"),
                             "char_end": sample_raw.index("תגלנה עצמות דכית") + len("תגלנה עצמות דכית"),
                             "exact_text": "תגלנה עצמות דכית",
+                        },
+                    },
+                    {
+                        "citation_id": "c1b",
+                        "seg_index": 1,
+                        "category": "mishnah_tosefta",
+                        "source_text_available": True,
+                        "source_anchor": {
+                            "char_start": sample_raw.index("ותלמוד תורה כנגד כולם"),
+                            "char_end": sample_raw.index("ותלמוד תורה כנגד כולם") + len("ותלמוד תורה כנגד כולם"),
+                            "exact_text": "ותלמוד תורה כנגד כולם",
+                        },
+                    },
+                    {
+                        "citation_id": "c1c",
+                        "seg_index": 1,
+                        "category": "liturgy",
+                        "source_text_available": True,
+                        "source_anchor": {
+                            "char_start": sample_raw.index("ישמח משה במתנת חלקו"),
+                            "char_end": sample_raw.index("ישמח משה במתנת חלקו") + len("ישמח משה במתנת חלקו"),
+                            "exact_text": "ישמח משה במתנת חלקו",
                         },
                     },
                     {
@@ -329,22 +361,33 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
                         "citation_id": "c4",
                         "seg_index": 1,
                         "category": "zohar_kabbalah",
+                        "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayigash 7",
+                        "display_ref_he": "שער הפסוקים, פרשת ויגש ז׳",
                         "source_text_available": True,
                         "source_anchor": {
                             "char_start": sample_raw.index('שבק"ל שנה תיקן'),
-                            "char_end": sample_raw.index('שבק"ל שנה תיקן') + len('שבק"ל שנה תיקן'),
-                            "exact_text": 'שבק"ל שנה תיקן',
+                            "char_end": sample_raw.index('שבק"ל שנה תיקן חטא אדם הראשון')
+                            + len('שבק"ל שנה תיקן חטא אדם הראשון'),
+                            "exact_text": 'שבק"ל שנה תיקן חטא אדם הראשון',
                         },
                     },
                 ],
             }
-            rec_n = mine_and_record_note88_pattern_feedback([sample_doc], store, run_id="unit_note88")
-            self.assertEqual(rec_n, 7)
-            self.assertEqual(mine_and_record_note88_pattern_feedback([sample_doc], store, run_id="unit_note88"), 0)
+            rec_n = mine_and_record_note88_pattern_feedback(
+                [sample_doc], store, run_id="unit_note88", registry_path=sample_reg
+            )
+            self.assertEqual(rec_n, 9)
+            self.assertEqual(
+                mine_and_record_note88_pattern_feedback(
+                    [sample_doc], store, run_id="unit_note88", registry_path=sample_reg
+                ),
+                0,
+            )
 
     def test_seed_sqlite_merges_distinct_witness_windows_for_same_ref(self) -> None:
         import json
         import tempfile
+        from unittest import mock
         import bootstrap_local_witness_sqlite as blws
 
         with tempfile.TemporaryDirectory() as td:
@@ -383,18 +426,280 @@ class TestVayechi11SystemicFixes(unittest.TestCase):
                     ),
                     encoding="utf-8",
                 )
-            blws.seed_sqlite_from_tracked_witnesses(
-                sqlite_path=db_p,
-                shards_dir=base / "maamarim",
-                quote_memory_path=base / "none.json",
-                report_path=base / "rep.json",
-                dry_run=False,
-            )
+            with mock.patch.object(blws, "check_emergency_circuit_breaker"):
+                blws.seed_sqlite_from_tracked_witnesses(
+                    sqlite_path=db_p,
+                    shards_dir=base / "maamarim",
+                    quote_memory_path=base / "none.json",
+                    report_path=base / "rep.json",
+                    dry_run=False,
+                )
             with open_readonly_or_empty_sqlite(db_p) as con:
                 row = con.execute("SELECT he_text FROM segments WHERE sefaria_ref='Bereshit Rabbah 85:2'").fetchone()
                 self.assertIsNotNone(row)
                 self.assertIn("בלשצר המלך", row[0])
                 self.assertIn("בואו ונפזר עצמנו", row[0])
+
+    def test_unified_two_gear_quote_cue_and_indirect_witness_generalization(self) -> None:
+        import json
+        import tempfile
+        from smlib.adaptive_learning import AdaptiveLearningStore
+        from smlib.audits_store import audit_section_for_record
+        from smlib.hebrew_norm import extract_conceptual_stems, parse_hebrew_number_words
+        from smlib.obligation_ledger import extract_segment_obligations, load_authority_index
+
+        # 1. Compositional Hebrew number words + lexicon acronym/gematria concept stems
+        self.assertEqual(parse_hebrew_number_words("ימי שני מגורי שלשים ומאת שנה"), {130})
+        self.assertEqual(parse_hebrew_number_words("אבינו יעקב בן ארבעה ושמונים שנה היה"), {84})
+        self.assertEqual(parse_hebrew_number_words("בארץ מצרים שבע עשרה שנה"), {17})
+
+        stems_sm = extract_conceptual_stems('שבק"ל שנה תיקן חטא הק"ל שנה של אדם הראשון ובגילוי עריות')
+        stems_wt = extract_conceptual_stems('דאדה"ר חטא באותם שלשים ומאת שנה ונתקן עון ג"ע')
+        self.assertTrue({"num:130", "אדהר", "אדמ", "ראשנ", "גע", "תקנ"} <= (stems_sm & stems_wt))
+
+        # 2. Audit routing for cit-qc-* and cit-ob-*
+        self.assertEqual(audit_section_for_record({"audit_id": "aud-cit-qc-chanukah-5677-02-s02-01"}), "chanukah")
+        self.assertEqual(audit_section_for_record({"audit_id": "aud-cit-ob-miketz-5672-08-s02-01"}), "miketz")
+
+        # 3. Unified Two-Gear harvester across Tanach, Mishnah, Liturgy, Parallel Redactions, Disciple Carriers & Named Authorities
+        with tempfile.TemporaryDirectory() as td:
+            reg_p = Path(td) / "registry.json"
+            reg_p.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "2.0.0",
+                        "authorities": [
+                            {
+                                "authority_id": "auto_ketonet_pasim",
+                                "category": "acharonim_chassidus",
+                                "aliases_he": ["כתונת פסים"],
+                                "sefaria_book_prefixes": ["Ketonet Pasim%"],
+                                "status": "active",
+                            },
+                            {
+                                "authority_id": "auto_tanya",
+                                "category": "acharonim_chassidus",
+                                "aliases_he": ["תניא"],
+                                "sefaria_book_prefixes": ["Tanya%"],
+                                "status": "active",
+                            },
+                            {
+                                "authority_id": "etz_chaim",
+                                "category": "zohar_kabbalah",
+                                "aliases_he": ["עץ חיים"],
+                                "sefaria_book_prefixes": ["Etz Chaim%"],
+                                "status": "active",
+                            },
+                            {
+                                "authority_id": "tosafot",
+                                "category": "rishonim",
+                                "aliases_he": ["תוספות"],
+                                "sefaria_book_prefixes": ["Tosafot%"],
+                                "status": "active",
+                            },
+                            {
+                                "authority_id": "maharal",
+                                "category": "maharal",
+                                "aliases_he": ['מהר"ל'],
+                                "sefaria_book_prefixes": ["Gevurot Hashem%"],
+                                "status": "active",
+                            },
+                        ],
+                        "disciple_witness_rules": [
+                            {
+                                "master_id": "arizal_likkutei_torah",
+                                "master_he": 'האריז"ל',
+                                "rule_kind": "parallel_redaction",
+                                "category": "zohar_kabbalah",
+                                "cited_work_he": "ליקוטי התורה",
+                                "aliases_he": ['ליקוטי התורה מהאר"י'],
+                                "disciple_sefaria_prefixes": ["Sha'ar HaGilgulim%", "Sha'ar HaPesukim%"],
+                                "attribution_markers_he": [],
+                            },
+                            {
+                                "master_id": "tzavaat_harivash",
+                                "master_he": 'הבעש"ט והמגיד ממזריטש',
+                                "rule_kind": "parallel_redaction",
+                                "category": "acharonim_chassidus",
+                                "cited_work_he": 'צוואת הריב"ש',
+                                "aliases_he": ['צוואת הריב"ש'],
+                                "disciple_sefaria_prefixes": ["Ba'al Shem Tov%"],
+                                "attribution_markers_he": [],
+                            },
+                            {
+                                "master_id": "harim_gur",
+                                "master_he": 'חידושי הרי"ם מגור',
+                                "rule_kind": "disciple_carrier",
+                                "category": "acharonim_chassidus",
+                                "aliases_he": ['הרי"ם'],
+                                "disciple_sefaria_prefixes": ["Sefat Emet%"],
+                                "attribution_markers_he": ['אא"ז', 'מו"ז'],
+                            },
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            store = AdaptiveLearningStore.load(Path(td) / "learn.json")
+            alias_lookup, non_src = load_authority_index(reg_p)
+
+            with open_readonly_or_empty_sqlite(":memory:") as con:
+                con.execute("INSERT OR REPLACE INTO corpus_meta VALUES ('corpus_epoch', '1')")
+                rows = [
+                    (
+                        "Mishnah Peah 1:1",
+                        "https://www.sefaria.org/Mishnah_Peah.1.1",
+                        "mishnah_tosefta",
+                        "וְתַלְמוּד תּוֹרָה כְּנֶגֶד כֻּלָּם",
+                        "ותלמוד תורה כנגד כלם",
+                        "משנה פאה א׳:א׳",
+                        4,
+                    ),
+                    (
+                        "Otzar Midrashim, Test 1:1",
+                        "https://www.sefaria.org/Otzar_Midrashim,_Test.1.1",
+                        "midrash_aggadah",
+                        "בשביל צדיק אחד העולם עומד תמיד",
+                        "בשביל צדיק אחד העולם עומד תמיד",
+                        "אוצר מדרשים א׳:א׳",
+                        5,
+                    ),
+                    (
+                        "Siddur Ashkenaz, Shabbat, Shacharit",
+                        "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shacharit",
+                        "liturgy",
+                        "יִשְׂמַח מֹשֶׁה בְּמַתְּנַת חֶלְקוֹ כִּי עֶבֶד נֶאֱמָן קָרָאתָ לוֹ",
+                        "ישמח משה במתנת חלקו כי עבד נאמן קראת לו",
+                        "סידור אשכנז, שחרית לשבת",
+                        9,
+                    ),
+                    (
+                        "Sha'ar HaGilgulim 31:20",
+                        "https://www.sefaria.org/Sha'ar_HaGilgulim.31.20",
+                        "zohar_kabbalah",
+                        "חשבו אחי יוסף שיוסף פגם ביסוד במה שהביא דבתם רעה היפך השלום שהיה אומר שאכלו אבר מן החי",
+                        "חשבו אחי יוסף שיוסף פגם ביסוד במה שהביא דבתם רעה היפך השלום שהיה אומר שאכלו אבר מן החי",
+                        "שער הגלגולים ל״א:כ׳",
+                        17,
+                    ),
+                    (
+                        "Ba'al Shem Tov, Bereshit 12",
+                        "https://www.sefaria.org/Ba'al_Shem_Tov,_Bereshit.12",
+                        "acharonim_chassidus",
+                        "האדם הלומד תורה לשמה מתקשר באותיות התורה באהבה ויראה ומעלה הניצוצות הקדושים לשורשם העליון",
+                        "האדם הלומד תורה לשמה מתקשר באותיות התורה באהבה ויראה ומעלה הניצוצות הקדושים לשורשם העליון",
+                        "בעל שם טוב, בראשית י״ב",
+                        14,
+                    ),
+                    (
+                        "Sefat Emet, Genesis, Vayeshev 25:3",
+                        "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev.25.3",
+                        "acharonim_chassidus",
+                        'שמעתי מאא"ז מו"ר זצלה"ה שללימוד סדר קדשים צריכין מחשבות טהורות והלימוד מטהר את המחשבות',
+                        "שמעתי מאאז מור זצלהה שללימוד סדר קדשים צריכין מחשבות טהורות והלימוד מטהר את המחשבות",
+                        'שפת אמת, בראשית, וישב תרנ"ה',
+                        14,
+                    ),
+                    (
+                        "Gevurot Hashem 12:3",
+                        "https://www.sefaria.org/Gevurot_Hashem.12.3",
+                        "maharal",
+                        "יציאת מצרים היתה בחפזון גדול לבטל צורת הקליפה שלא תאחז בישראל בצאתם לחירות עולם",
+                        "יציאת מצרים היתה בחפזון גדול לבטל צורת הקליפה שלא תאחז בישראל בצאתם לחירות עולם",
+                        "גבורות ה' י״ב:ג׳",
+                        14,
+                    ),
+                ]
+                for r_item in rows:
+                    con.execute(
+                        "INSERT INTO segments (sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, word_count) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        r_item,
+                    )
+                con.execute("INSERT INTO segments_fts(segments_fts) VALUES('rebuild')")
+                cur = con.cursor()
+
+                # Postpositive trailing parsha/book locator check (`כמ"ש הרמב"ן בראשית,`)
+                pp_loc_raw = 'שאין להנבראים השגה בה כמ"ש הרמב"ן בראשית, אות נון רומז לחמשים שערי בינה.'
+                is_pp_loc, pp_cue_cs = is_postpositive_authority_span(
+                    pp_loc_raw, pp_loc_raw.index('הרמב"ן'), pp_loc_raw.index(" בראשית,")
+                )
+                self.assertTrue(is_pp_loc)
+                self.assertEqual(pp_loc_raw[pp_cue_cs : pp_loc_raw.index(' הרמב"ן')], 'כמ"ש')
+
+                # Homonymous book-title framing guard check (including `עה"ח` Biblical Tree of Life)
+                homonym_seg = {
+                    "seg_index": 1,
+                    "source_raw": 'יעקב עשה ליוסף כתונת פסים, וקיבל בתוספות כח, דתניא ושפך וכסה, עה"ח ועץ הדטו"ר.',
+                    "rashei_tevos": [
+                        {
+                            "abbr": 'עה"ח',
+                            "expanded_he": "עץ החיים",
+                            "char_start": 63,
+                            "char_end": 67,
+                        }
+                    ],
+                }
+                obs_h = extract_segment_obligations(
+                    homonym_seg,
+                    alias_lookup=alias_lookup,
+                    store=store,
+                    sqlite_cur=cur,
+                    non_source_aliases=non_src,
+                )
+                self.assertEqual([o["authority_id"] for o in obs_h], [])
+
+                doc: dict[str, Any] = {
+                    "maamar_id": "gen-5678-01",
+                    "provenance": {"sefaria_ref": "Shem MiShmuel, Vayeshev 1"},
+                    "segments": [
+                        {
+                            "seg_index": 1,
+                            "source_raw": (
+                                'כאמרם ז"ל ותלמוד תורה כנגד כולם. '
+                                'וכאמרם ז"ל בשביל צדיק אחד העולם עומד תמיד. '
+                                "וכמו שאנו אומרים ישמח משה במתנת חלקו. "
+                                'ובליקוטי תורה מהאר"י ז"ל שחשבו אחי יוסף שיוסף פגם ביסוד במה שהביא דבתם רעה היפך השלום שהי\' אומר שאכלו אבר מן החי. '
+                                'ובצוואת הריב"ש שהאדם הלומד תורה לשמה מתקשר באותיות התורה באהבה ויראה ומעלה הניצוצות הקדושים לשורשם העליון. '
+                                'וכמש"א הרי"ם מגור זצללה"ה אמר שללימוד סדר קדשים צריכין מחשבות טהורות והלימוד מטהר את המחשבות עכת"ד. '
+                                'וכמ"ש מהר"ל שיציאת מצרים היתה בחפזון גדול לבטל צורת הקליפה שלא תאחז בישראל בצאתם לחירות עולם.'
+                            ),
+                            "rashei_tevos": [
+                                {
+                                    "abbr": 'מהר"ל',
+                                    "expanded_he": "מורנו הרב רבי ליווא",
+                                    "char_start": 470,
+                                    "char_end": 475,
+                                }
+                            ],
+                        }
+                    ],
+                    "citations": [],
+                }
+                # Fix RT char offsets dynamically
+                sraw = doc["segments"][0]["source_raw"]
+                m_idx = sraw.index('מהר"ל')
+                doc["segments"][0]["rashei_tevos"][0]["char_start"] = m_idx
+                doc["segments"][0]["rashei_tevos"][0]["char_end"] = m_idx + len('מהר"ל')
+
+                audits: dict[str, dict[str, Any]] = {}
+                self.assertTrue(ccb.harvest_uncovered_cue_obligations(doc, cur, audits, None, registry_path=reg_p))
+                by_ref = {c["sefaria_ref"]: c for c in doc["citations"]}
+                self.assertIn("Mishnah Peah 1:1", by_ref)
+                self.assertNotIn("Otzar Midrashim, Test 1:1", by_ref)
+                self.assertIn("Siddur Ashkenaz, Shabbat, Shacharit", by_ref)
+                self.assertIn("Sha'ar HaGilgulim 31:20", by_ref)
+                self.assertIn("בשער הגלגולים", by_ref["Sha'ar HaGilgulim 31:20"]["attribution_note_he"])
+                self.assertIn("Ba'al Shem Tov, Bereshit 12", by_ref)
+                self.assertIn("בבעל שם טוב", by_ref["Ba'al Shem Tov, Bereshit 12"]["attribution_note_he"])
+                self.assertIn("Sefat Emet, Genesis, Vayeshev 25:3", by_ref)
+                self.assertIn("בספר שפת אמת", by_ref["Sefat Emet, Genesis, Vayeshev 25:3"]["attribution_note_he"])
+                self.assertEqual(
+                    by_ref["Sefat Emet, Genesis, Vayeshev 25:3"]["source_anchor"]["exact_text"],
+                    "שללימוד סדר קדשים צריכין מחשבות טהורות והלימוד מטהר את המחשבות",
+                )
+                self.assertIn("Gevurot Hashem 12:3", by_ref)
 
 
 if __name__ == "__main__":

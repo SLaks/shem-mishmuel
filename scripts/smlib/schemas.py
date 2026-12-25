@@ -49,6 +49,7 @@ __all__ = [
     "ZoneCompatibilityOutcome",
     "DiscipleWitnessRule",
     "DiscipleWitnessMatch",
+    "ExplicitQuoteCueWindow",
     "RerankSliceKey",
     "CoreCitationOutcome",
     "NikudRepairFeedback",
@@ -823,27 +824,47 @@ class ZoneCompatibilityOutcome(_StrictSchemaModel):
 
 
 class DiscipleWitnessRule(_StrictSchemaModel):
-    """Registry-backed mapping from an oral Chassidic master to printed disciple witness works."""
+    """Registry-backed mapping from an oral master or alternate-title recension to printed Sefaria witnesses."""
 
     master_id: str = Field(min_length=1)
     master_he: str = Field(min_length=1)
+    rule_kind: Literal["disciple_carrier", "parallel_redaction"] = "disciple_carrier"
+    category: str = Field(default="acharonim_chassidus")
+    cited_work_he: str = Field(default="")
     aliases_he: tuple[str, ...] = Field(default=())
     disciple_sefaria_prefixes: tuple[str, ...] = Field(default=())
     attribution_markers_he: tuple[str, ...] = Field(default=())
 
 
 class DiscipleWitnessMatch(_StrictSchemaModel):
-    """Resolved printed disciple witness preserving an oral master's teaching."""
+    """Resolved printed disciple or parallel-redaction witness preserving an attributed teaching."""
 
     master_id: str = Field(min_length=1)
+    rule_kind: Literal["disciple_carrier", "parallel_redaction"] = "disciple_carrier"
+    category: str = Field(default="acharonim_chassidus")
     sefaria_ref: str = Field(min_length=1)
     he_ref: str = Field(default="")
     sefaria_url: str = Field(default="")
     canonical_excerpt_he: str = Field(default="")
     overlap_stems: int = Field(ge=0)
+    overlap_ratio: float = Field(default=0.0, ge=0.0)
     has_attribution_marker: bool = False
+    attribution_note_he: str = Field(default="")
     score: float = Field(ge=0.0)
     learned: bool = False
+
+
+class ExplicitQuoteCueWindow(_StrictSchemaModel):
+    """Typed multi-stratum explicit quote-introducer window harvested from segment prose."""
+
+    stratum_id: Literal["tanach", "rabbinic", "liturgy_targum"]
+    cue_char_start: int = Field(ge=0)
+    cue_char_end: int = Field(ge=0)
+    cue_surface_he: str = Field(min_length=1)
+    target_categories: tuple[str, ...] = Field(default=())
+    target_prefixes: tuple[str, ...] = Field(default=())
+    tokens: tuple[tuple[int, int, str, str], ...] = Field(default=())
+    stopped_gloss_token: str = Field(default="")
 
 
 class RerankSliceKey(_StrictSchemaModel):

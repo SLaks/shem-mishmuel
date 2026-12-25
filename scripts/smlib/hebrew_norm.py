@@ -51,7 +51,10 @@ __all__ = [
     "parse_hebrew_gematria",
     "parse_canonical_hebrew_gematria",
     "parse_spelled_hebrew_letter_numeral",
+    "parse_hebrew_number_words",
     "int_to_hebrew_gematria",
+    "PLENE_TITLE_PAIRS",
+    "extract_conceptual_stems",
     "is_phonologically_impossible_nikud",
     "repair_impossible_phonological_nikud",
     "strip_spurious_leading_dagesh",
@@ -1499,3 +1502,386 @@ def center_chiddush_excerpt(
     pre = "..." if start_idx > 0 else ""
     suf = "..." if end_idx + 1 < len(sentences) else ""
     return f"{pre}{chunk}{suf}".strip()
+
+
+_HEBREW_UNIT_WORDS: dict[str, int] = {
+    "אחד": 1,
+    "אחת": 1,
+    "עשתי": 1,
+    "שנים": 2,
+    "שתים": 2,
+    "שני": 2,
+    "שתי": 2,
+    "שלש": 3,
+    "שלשה": 3,
+    "שלוש": 3,
+    "שלושה": 3,
+    "ארבע": 4,
+    "ארבעה": 4,
+    "חמש": 5,
+    "חמשה": 5,
+    "חמישה": 5,
+    "שש": 6,
+    "ששה": 6,
+    "שישה": 6,
+    "שבע": 7,
+    "שבעה": 7,
+    "שמנה": 8,
+    "שמונה": 8,
+    "תשע": 9,
+    "תשעה": 9,
+}
+
+_HEBREW_TEN_HEADS: frozenset[str] = frozenset({"עשר", "עשרה"})
+
+_HEBREW_TENS_WORDS: dict[str, int] = {
+    "עשרים": 20,
+    "שלשים": 30,
+    "שלושים": 30,
+    "ארבעים": 40,
+    "חמשים": 50,
+    "חמישים": 50,
+    "ששים": 60,
+    "שישים": 60,
+    "שבעים": 70,
+    "שמונים": 80,
+    "שמנים": 80,
+    "תשעים": 90,
+}
+
+_HEBREW_HUNDRED_WORDS: dict[str, int] = {
+    "מאה": 100,
+    "מאת": 100,
+    "מאתים": 200,
+    "מאתיים": 200,
+}
+
+_HEBREW_PLURAL_HUNDREDS: frozenset[str] = frozenset({"מאות"})
+
+_ALL_NUMBER_WORD_STEMS: frozenset[str] = frozenset(
+    set(_HEBREW_UNIT_WORDS)
+    | _HEBREW_TEN_HEADS
+    | set(_HEBREW_TENS_WORDS)
+    | set(_HEBREW_HUNDRED_WORDS)
+    | _HEBREW_PLURAL_HUNDREDS
+)
+
+
+def parse_hebrew_number_words(text: str | None, *, min_val: int = 7) -> set[int]:
+    """Extract compositional Hebrew cardinal number phrases (both Biblical ascending and Rabbinic descending orders)."""
+    if not text:
+        return set()
+    words = norm_search_text(text, expand_abbr=False).split()
+    if not words:
+        return set()
+
+    # Step 1: Resolve each word (allowing 1-2 letter proclitics like `ומאת`, `ושמונים`, `בשבע`) into atomic numeral slots
+    # Slot format: `(place_kind, value)` where `place_kind` in `{"unit", "teen_head", "tens", "hundreds", "hund_pl", "other"}`
+    slots: list[tuple[str, int]] = []
+    for w in words:
+        hit = strip_proclitic_prefix(w, _ALL_NUMBER_WORD_STEMS, allow_leading_he_drop=True)
+        stem = hit[1] if hit is not None else ""
+        if not stem:
+            slots.append(("other", 0))
+        elif stem in _HEBREW_UNIT_WORDS:
+            slots.append(("unit", _HEBREW_UNIT_WORDS[stem]))
+        elif stem in _HEBREW_TEN_HEADS:
+            slots.append(("teen_head", 10))
+        elif stem in _HEBREW_TENS_WORDS:
+            slots.append(("tens", _HEBREW_TENS_WORDS[stem]))
+        elif stem in _HEBREW_HUNDRED_WORDS:
+            slots.append(("hundreds", _HEBREW_HUNDRED_WORDS[stem]))
+        elif stem in _HEBREW_PLURAL_HUNDREDS:
+            slots.append(("hund_pl", 100))
+        else:
+            slots.append(("other", 0))
+
+    # Step 2: Fold tightly bound 2-word numeral compounds (`שבע עשרה` -> `teens:17`, `ארבע מאות` -> `hundreds:400`)
+    folded: list[tuple[str, int]] = []
+    idx = 0
+    n_sl = len(slots)
+    while idx < n_sl:
+        kind, val = slots[idx]
+        if kind == "unit" and idx + 1 < n_sl and slots[idx + 1][0] == "teen_head":
+            folded.append(("teens", 10 + val))
+            idx += 2
+            continue
+        if kind == "unit" and val >= 3 and idx + 1 < n_sl and slots[idx + 1][0] == "hund_pl":
+            folded.append(("hundreds", 100 * val))
+            idx += 2
+            continue
+        if kind == "teen_head":
+            folded.append(("tens", 10))
+            idx += 1
+            continue
+        if kind == "hund_pl":
+            folded.append(("other", 0))
+            idx += 1
+            continue
+        folded.append((kind, val))
+        idx += 1
+
+    # Step 3: Compose contiguous distinct-place runs (`שלשים ומאת` = 130, `מאה ושלשים` = 130, `ארבעה ושמונים` = 84)
+    # Allow a single intervening noun like `שנה`/`שנים`/`יום` inside Biblical split numerals (`שלשים שנה ומאת שנה` -> 130)
+    bridge_nouns = {"שנה", "שנים", "יום", "ימים", "איש", "נפש"}
+    # Build parallel bridge mask on folded tokens if needed; direct adjacency already covers `שלשים ומאת`, `ארבעה ושמונים`
+    out: set[int] = set()
+    i = 0
+    m_fl = len(folded)
+    while i < m_fl:
+        k0, v0 = folded[i]
+        if k0 == "other":
+            i += 1
+            continue
+        used_places = {k0}
+        # `teens` occupies both tens and unit places
+        if k0 == "teens":
+            used_places.update({"tens", "unit"})
+        total = v0
+        j = i + 1
+        while j < m_fl:
+            kj, vj = folded[j]
+            if kj == "other":
+                break
+            conflict = (kj in used_places) or (kj == "teens" and ("tens" in used_places or "unit" in used_places))
+            if conflict:
+                break
+            used_places.add(kj)
+            if kj == "teens":
+                used_places.update({"tens", "unit"})
+            total += vj
+            j += 1
+        if total >= min_val:
+            out.add(total)
+        i = j
+
+    # Also detect Biblical split-noun pattern `<numA> <שנה|יום> ו<numB> <שנה|יום>` (e.g. `שלשים שנה ומאת שנה` = 130)
+    for wi in range(len(words) - 2):
+        if words[wi + 1] in bridge_nouns:
+            h_left = parse_hebrew_number_words(words[wi], min_val=1)
+            h_right = parse_hebrew_number_words(words[wi + 2], min_val=1)
+            for vl in h_left:
+                for vr in h_right:
+                    if (vl < 10 <= vr < 100) or (vl < 100 <= vr) or (vr < 10 <= vl < 100) or (vr < 100 <= vl):
+                        if vl + vr >= min_val:
+                            out.add(vl + vr)
+    return out
+
+
+_CONCEPT_DISCOURSE_STOPS: frozenset[str] = frozenset(
+    {
+        "היה",
+        "היו",
+        "יהיה",
+        "הרי",
+        "אמר",
+        "אמרו",
+        "נראה",
+        "כמו",
+        "אמת",
+        "ידוע",
+        "נודע",
+        "היינו",
+    }
+)
+
+_NON_NUMERIC_QUOTE_ABBRS: frozenset[str] = frozenset(
+    {
+        'ז"ל',
+        'זצ"ל',
+        'זצללה"ה',
+        'זצוק"ל',
+        'ע"ה',
+        'ע"ש',
+        'עי"ש',
+        'עיי"ש',
+        'יעו"ש',
+        'נ"ל',
+        'ר"ל',
+        'ז"ש',
+        'זש"ה',
+        'מ"ש',
+        'מש"ה',
+        'מש"נ',
+        'עכ"ל',
+        'עכ"ד',
+        'א"כ',
+        'ע"כ',
+        'מ"מ',
+        'ב"ה',
+        'ה"נ',
+        'ש"מ',
+        'קמ"ל',
+        'א"ל',
+        'ס"ד',
+        'מ"ד',
+        "כו'",
+        "גו'",
+        "ה'",
+    }
+)
+
+
+@lru_cache(maxsize=1)
+def _reverse_abbr_concept_phrases() -> tuple[tuple[tuple[str, ...], str], ...]:
+    """Build `(expansion_stem_tuple, acronym_skeleton)` pairs dynamically from `matching-lexicon.json`."""
+    abbr_map: dict[str, str] = _compiled_maps()["abbr_map"]
+    pairs: dict[tuple[str, ...], str] = {}
+    for abbr_raw, expanded_raw in abbr_map.items():
+        if abbr_raw in _NON_NUMERIC_QUOTE_ABBRS:
+            continue
+        acro_cons = fold_final_letters(norm_search_text(abbr_raw, expand_abbr=False).replace(" ", ""))
+        if len(acro_cons) < 2:
+            continue
+        exp_words = [
+            w
+            for w in norm_search_text(expanded_raw, expand_abbr=False).split()
+            if len(w) >= 2 and w not in STOPWORDS_HE
+        ]
+        if not (2 <= len(exp_words) <= 4):
+            continue
+        stem_tuple = tuple(
+            skeleton_vav_yod(core_hebrew_stem(w, fold_finals=True))
+            for w in exp_words
+            if len(skeleton_vav_yod(core_hebrew_stem(w, fold_finals=True))) >= 2
+        )
+        if len(stem_tuple) >= 2:
+            pairs.setdefault(stem_tuple, acro_cons)
+            # For 3-4 word expansions ending in honorifics (`משה רבינו עליו השלום`), also index the 2-word head (`משה רבינו`)
+            if len(stem_tuple) >= 3:
+                pairs.setdefault(stem_tuple[:2], acro_cons)
+    return tuple(pairs.items())
+
+
+def _stem_for_concept(word: str) -> tuple[str, ...]:
+    """Return canonical root stem(s) for a normalized Hebrew word, including reflexive binyan folding."""
+    st = skeleton_vav_yod(core_hebrew_stem(word, fold_finals=True))
+    if len(st) < 2 or st in ("זל", "הי", "היה"):
+        return ()
+    out = [st]
+    # Reflexive Nithpa'el / Hithpa'el folding: `נתקן` (len 4) -> `תקנ`; `נתלבש`/`התלבש` (len >= 5) -> `לבש`
+    if len(st) == 4 and st.startswith("נת"):
+        out.append(st[1:])
+    elif len(st) >= 5 and st.startswith(("נת", "הת")):
+        out.append(st[2:])
+    return tuple(dict.fromkeys(s for s in out if len(s) >= 2))
+
+
+_DISCOURSE_CLOSER_ABBRS: frozenset[str] = frozenset({'ק"ל', 'דו"ק'})
+
+
+def extract_conceptual_stems(
+    text: str | None,
+    *,
+    extra_expansions: Sequence[str] = (),
+) -> set[str]:
+    """Extract corpus-agnostic conceptual stems with lexicon acronym equivalence and gematria/number-word unification.
+
+    Generalizes across all Rabbinic/Kabbalistic/Chassidic strata without hardcoding individual acronyms or numbers:
+      1. Proclitic-aware acronym lookup against `matching-lexicon.json` (`דאדה"ר` -> `אדם הראשון` + `אדהר`,
+         `בג"ע` -> `גילוי עריות` + `גע`, `למרע"ה` -> `משה רבינו` + `מרעה`) plus caller `extra_expansions`.
+      2. Reverse multi-word -> acronym equivalence so spelled-out phrases in witnesses (`אדם הראשון`, `גילוי עריות`,
+         `בית המקדש`) share the acronym token with abbreviated citations.
+      3. Canonical gematria <-> Hebrew number-word unification (`שבק"ל` / `הק"ל` / `ק"ל` <-> `שלשים ומאת` -> `num:130`,
+         `י"ז` <-> `שבע עשרה` -> `num:17`, `פ"ד` <-> `ארבעה ושמונים` -> `num:84`).
+      4. Divine-Name normalization and Nithpa'el/Hithpa'el reflexive binyan folding (`נתקן` <-> `תיקן`).
+    """
+    if not text and not extra_expansions:
+        return set()
+
+    abbr_map: dict[str, str] = _compiled_maps()["abbr_map"]
+    s = norm_quotes(expand_divine_name(clean_he(text or "")))
+    plain_tokens: list[str] = []
+    expanded_chunks: list[str] = [*(norm_quotes(expand_divine_name(clean_he(x))) for x in extra_expansions if x)]
+    out: set[str] = set()
+
+    # 1. Inspect quote-bearing tokens (`"` / `'`) with 0..2 letter proclitic stripping (Hebrew + Aramaic `ד`)
+    for raw_tok in s.split():
+        cleaned_tok = raw_tok.strip(".,;:?!()[]“”‘’")
+        if not cleaned_tok:
+            continue
+        if '"' not in cleaned_tok and "'" not in cleaned_tok:
+            plain_tokens.append(cleaned_tok)
+            continue
+        # Piotrkow contractions (`שהי'`, `בחי'`, `אפי'`) pass through to Piotrkow expansion
+        if "'" in cleaned_tok and '"' not in cleaned_tok:
+            piot_exp = expand_piotrkow_contractions(cleaned_tok)
+            if piot_exp != cleaned_tok:
+                plain_tokens.append(piot_exp)
+                continue
+        handled_quote_tok = False
+        for k in (0, 1, 2):
+            if len(cleaned_tok) - k < 2:
+                continue
+            pref = cleaned_tok[:k]
+            cand = cleaned_tok[k:]
+            if k > 0 and not (
+                is_valid_proclitic_prefix(pref)
+                or pref in ("ד", "וד", "בד", "כד", "לד", "מד", "דה", "מה", "לה", "בה", "כה", "שה")
+            ):
+                continue
+            if cand in _NON_NUMERIC_QUOTE_ABBRS:
+                handled_quote_tok = True
+                break
+            if '"' in cand and len(cand) >= 3:
+                gval = parse_canonical_hebrew_gematria(cand)
+                if gval is not None and gval >= 7:
+                    out.add(f"num:{gval}")
+                    handled_quote_tok = True
+            if cand not in _DISCOURSE_CLOSER_ABBRS:
+                exp_val = abbr_map.get(cand)
+                if exp_val is not None:
+                    acro_cons = fold_final_letters(norm_search_text(cand, expand_abbr=False).replace(" ", ""))
+                    if len(acro_cons) >= 2:
+                        out.add(acro_cons)
+                    expanded_chunks.append(exp_val)
+                    handled_quote_tok = True
+                    break
+            if handled_quote_tok:
+                break
+        if not handled_quote_tok:
+            # Unrecognized quoted word (e.g. `"ויחי"` wrapped in quotation marks) -> strip quotes and keep plain word
+            unquoted = cleaned_tok.strip("\"'")
+            if unquoted and '"' not in unquoted and "'" not in unquoted:
+                plain_tokens.append(unquoted)
+
+    # 2. Spelled-out Hebrew number words (`שלשים ומאת` -> `num:130`, `שבע עשרה` -> `num:17`, `ארבעה ושמונים` -> `num:84`)
+    for nval in parse_hebrew_number_words(s, min_val=7):
+        out.add(f"num:{nval}")
+
+    # 3. Extract content stems across plain tokens + expanded acronyms, tracking ordered stems for reverse acronym lookup
+    ordered_primary_stems: list[str] = []
+    all_chunks = [" ".join(plain_tokens), *expanded_chunks]
+    for chunk_idx, chunk in enumerate(all_chunks):
+        exp_chunk = expand_piotrkow_contractions(chunk)
+        for w in norm_search_text(exp_chunk, expand_abbr=False).split():
+            if len(w) < 2 or w in STOPWORDS_HE or matches_with_proclitics(w, _CONCEPT_DISCOURSE_STOPS):
+                continue
+            stems = _stem_for_concept(w)
+            if stems:
+                out.update(stems)
+                if chunk_idx == 0:
+                    ordered_primary_stems.append(stems[0])
+
+    # 4. Reverse multi-word -> acronym equivalence (`אדם הראשון` -> `אדהר`, `גילוי עריות` -> `גע`, `בית המקדש` -> `ביהמק`)
+    if len(ordered_primary_stems) >= 2:
+        primary_set = out.copy()
+        for phrase_stems, acro_skel in _reverse_abbr_concept_phrases():
+            plen = len(phrase_stems)
+            if all(ps in primary_set for ps in phrase_stems):
+                if any(
+                    tuple(ordered_primary_stems[pos : pos + plen]) == phrase_stems
+                    for pos in range(len(ordered_primary_stems) - plen + 1)
+                ):
+                    out.add(acro_skel)
+
+    return out
+
+
+PLENE_TITLE_PAIRS: tuple[tuple[str, str], ...] = (
+    ("ליקוטי", "לקוטי"),
+    ("תיקוני", "תקוני"),
+    ("חידושי", "חדושי"),
+    ("פירוש", "פרוש"),
+    ("ביאור", "באור"),
+)

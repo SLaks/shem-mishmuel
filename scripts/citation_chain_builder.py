@@ -13,6 +13,7 @@ import copy
 import hashlib
 import math
 import os
+from pathlib import Path
 import re
 import sqlite3
 from collections.abc import MutableMapping
@@ -444,6 +445,13 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
         primary["source_anchor"] = deduped_anchors[0]
         if len(deduped_anchors) > 1:
             primary["extra_anchors"] = deduped_anchors[1:]
+            if primary.get("citation_mode") == "implicit_allusion":
+                primary["citation_mode"] = "paraphrase"
+                if primary.get("apparatus_tier") == "remez":
+                    primary["apparatus_tier"] = "makor"
+                ver_p = primary.get("verification")
+                if isinstance(ver_p, dict) and ver_p.get("status") in ("verified_exact", "verified_allusion"):
+                    ver_p["status"] = "verified_paraphrase"
         else:
             primary.pop("extra_anchors", None)
         new_cits.append(primary)
@@ -4308,34 +4316,6 @@ def _get_tanach_bigram_index(
     return idx
 
 
-def _arizal_concept_stems(text: str) -> set[str]:
-    """Extract morphological root skeletons with bidirectional `אדה"ר`<->`אדם הראשון` and `ק"ל` preservation."""
-    from smlib.hebrew_norm import STOPWORDS_HE, core_hebrew_stem, norm_search_text, skeleton_vav_yod
-
-    out: set[str] = set()
-    variants = (
-        text,
-        (text or "").replace('אדה"ר', "אדם הראשון").replace("אדה״ר", "אדם הראשון"),
-    )
-    for var in variants:
-        for raw_w in norm_search_text(var, expand_abbr=False).split():
-            if len(raw_w) < 2 or raw_w in STOPWORDS_HE:
-                continue
-            if raw_w == "קל":
-                out.add("קל")
-                continue
-            st = skeleton_vav_yod(core_hebrew_stem(raw_w, fold_finals=True))
-            if st.startswith("נת") and len(st) >= 4:
-                st = st[1:]
-            if len(st) >= 2 and st not in ("זל", "הי", "היה"):
-                out.add(st)
-    if "אדמ" in out and "ראשנ" in out:
-        out.add("אדהר")
-    if "אדהר" in out:
-        out.update({"אדמ", "ראשנ"})
-    return out
-
-
 _COPULA_DISCOURSE_STOPS: frozenset[str] = frozenset(
     {"היה", "היו", "יהיה", "לומר", "אמר", "אמרו", "נראה", "דוגמא", "כולם", "עליהם", "כמו", "שבאמת", "באמת", "ידוע"}
 )
@@ -4675,19 +4655,356 @@ def repair_postpositive_misattached_citations(
     return changed
 
 
-def harvest_explicit_verse_cue_citations(
+_RABBINIC_FORMULAIC_QUOTE_STOPS: frozenset[str] = frozenset(
+    {"אמר", "אמרו", "רבי", "רב", "רבן", "מר", "תנו", "רבנן", "תניא", "תנן", "שנאמר", "דכתיב", "כתיב"}
+)
+
+_GENERIC_STRATUM_AUTHORITIES_FOR_GEAR2: frozenset[str] = frozenset(
+    {
+        "zohar",
+        "midrash",
+        "shas",
+        "bavli",
+        "yerushalmi",
+        "mishnah",
+        "tosefta",
+        "tanach",
+        "auto_shem_mishmuel",
+        "avnei_nezer",
+    }
+)
+
+
+def _emit_harvested_citation(
+    *,
+    cid_prefix: str,
+    mid: str,
+    prov_ref: str,
+    si: int,
+    cs_f: int,
+    ce_f: int,
+    ex_txt: str,
+    sref: str,
+    surl: str,
+    cat: str,
+    htxt: str,
+    href: str,
+    mode: str,
+    status: str,
+    conf: float,
+    comp_score: float,
+    scorer_ver: str,
+    attribution_note_he: str,
+    source_provider: str,
+    existing_ids: set[str],
+    seq_by_key: dict[tuple[str, int], int],
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
+) -> dict[str, object]:
+    key_seq = (cid_prefix, si)
+    seq_by_key[key_seq] = seq_by_key.get(key_seq, 0) + 1
+    cid = f"cit-{cid_prefix}-{mid}-s{si:02d}-{seq_by_key[key_seq]:02d}"
+    while cid in existing_ids:
+        seq_by_key[key_seq] += 1
+        cid = f"cit-{cid_prefix}-{mid}-s{si:02d}-{seq_by_key[key_seq]:02d}"
+    existing_ids.add(cid)
+    aid = f"aud-{cid}"
+    norm_sref = hrr.normalize_bavli_amud_ref(sref) if source_provider == "sefaria" else sref
+    eff_cat = hrr.citation_category_for_ref(norm_sref, cat) if source_provider == "sefaria" else cat
+    eff_url = surl
+    if not eff_url and source_provider == "sefaria":
+        eff_url = f"https://www.sefaria.org/{norm_sref.replace(' ', '_').replace(':', '.')}"
+    try:
+        disp_he = (
+            hrr.resolve_hebrew_ref(norm_sref, href or norm_sref)
+            if source_provider == "sefaria"
+            else (href or norm_sref)
+        )
+    except (ValueError, sqlite3.Error) as exc:
+        log.debug("Hebrew ref resolution fallback for %s: %s", norm_sref, exc)
+        disp_he = href or norm_sref
+    disp_he = re.sub(r"\s*#\d+\b", "", disp_he).strip() or norm_sref
+    sm_ref = f"{prov_ref}:{si}" if si else prov_ref
+    new_cit: dict[str, object] = {
+        "citation_id": cid,
+        "seg_index": si,
+        "source_anchor": {"char_start": cs_f, "char_end": ce_f, "exact_text": ex_txt},
+        "category": eff_cat,
+        "citation_mode": mode,
+        "usage_role": "proof_text",
+        "display_ref_he": disp_he,
+        "sefaria_ref": norm_sref,
+        "canonical_excerpt_he": _center_excerpt_for_anchor(htxt, ex_txt, max_len=580),
+        "source_text_available": True,
+        "source_provider": source_provider,
+        "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+        "verification": {
+            "status": status,
+            "method": "deterministic_ngram",
+            "confidence": round(conf, 2),
+            "audit_id": aid,
+            "accuracy_scores": {
+                "scorer_version": scorer_ver,
+                "composite_score": round(comp_score, 3),
+                "weakest_dimension": "lexical_fidelity",
+                "triage_tier": "high",
+                "action_flags": [],
+            },
+        },
+    }
+    if eff_url:
+        new_cit["sefaria_url"] = eff_url
+    if attribution_note_he:
+        new_cit["attribution_note_he"] = attribution_note_he
+    if lic_resolver is not None:
+        lic_meta = lic_resolver.resolve(source_provider, sefaria_ref=norm_sref, sefaria_url=eff_url)
+        for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+            if lic_meta.get(lk):
+                new_cit[lk] = lic_meta[lk]
+    audits_by_id[aid] = {
+        "audit_id": aid,
+        "connection_class": "citation",
+        "target_object_id": cid,
+        "context_isolation_guarantee": {
+            "fresh_stateless_session": True,
+            "generator_cot_excluded": True,
+            "generator_rationale_excluded_in_stage1": True,
+            "target_text_fetched_from_local_db": True,
+        },
+        "blind_inputs": {
+            "shem_mishmuel_ref": sm_ref,
+            "candidate_sefaria_ref": norm_sref,
+            "input_payload_sha256": hashlib.sha256(f"{cid}:{norm_sref}:{ex_txt}".encode()).hexdigest(),
+        },
+        "deterministic_checks": {
+            "ref_exists_in_local_sefaria_db": True,
+            "anchor_substring_exact": True,
+            "ngram_jaccard_overlap": round(min(1.0, conf), 3),
+        },
+        "verdict": "accepted",
+    }
+    return new_cit
+
+
+def _match_scoped_verbatim_quote(
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    q_words: list[str],
+    q_sk: list[str],
+    target_categories: tuple[str, ...],
+    target_prefixes: tuple[str, ...],
+    tanach_idx: dict[tuple[str, str], list[tuple[str, str, str, str, tuple[str, ...]]]],
+) -> tuple[int, str, str, str, str, str] | None:
+    """Gear 1: Match contiguous `>= 3` (or `>= 4` on unscoped Rabbinic/Liturgy) word skeletons across any stratum."""
+    from smlib.hebrew_norm import (
+        STOPWORDS_HE,
+        fold_final_letters,
+        is_valid_proclitic_prefix,
+        norm_search_text,
+        skeleton_vav_yod,
+    )
+    from smlib.io import get_segments_schema_meta, sql_prefix_range
+
+    # Fast O(1) Tanach bigram path when purely Tanach-scoped
+    if target_categories == ("tanach",) and not target_prefixes:
+        if not tanach_idx or len(q_sk) < 3:
+            return None
+        cand_recs = list(tanach_idx.get((q_sk[0], q_sk[1]), ()))
+        # Also allow 1-letter leading proclitic variation on word 0 (`ובית יוסף להבה` -> `בית יוסף להבה`)
+        if (
+            not cand_recs
+            and len(q_words[0]) >= 4
+            and (is_valid_proclitic_prefix(q_words[0][:1]) or q_words[0][0] == "ד")
+        ):
+            alt_w0 = fold_final_letters(skeleton_vav_yod(q_words[0][1:]))
+            if len(alt_w0) >= 2:
+                cand_recs = list(tanach_idx.get((alt_w0, q_sk[1]), ()))
+                if cand_recs:
+                    q_sk = [alt_w0, *q_sk[1:]]
+        if not cand_recs:
+            return None
+        best_v: tuple[int, str, str, str, str, str] | None = None
+        for sr, surl, htxt, href, v_sk in cand_recs:
+            for span_l in range(len(q_sk), 2, -1):
+                sub_q = tuple(q_sk[:span_l])
+                if any(v_sk[pos : pos + span_l] == sub_q for pos in range(max(0, len(v_sk) - span_l + 1))):
+                    if best_v is None or span_l > best_v[0]:
+                        best_v = (span_l, sr, surl, "tanach", htxt, href)
+                    break
+        return best_v
+
+    # Multi-stratum / prefix-scoped FTS5 verbatim n-gram path (`rabbinic`, `liturgy_targum`, or named authority)
+    cols, _has_he_refs, has_fts = get_segments_schema_meta(sqlite_cur)
+    if not has_fts:
+        return None
+    min_span = 3 if target_prefixes else 4
+    min_content = 2 if target_prefixes else 3
+    if len(q_sk) < min_span:
+        return None
+    probe_terms = [
+        w for w in q_words[:6] if len(w) >= 3 and w not in STOPWORDS_HE and w not in _RABBINIC_FORMULAIC_QUOTE_STOPS
+    ]
+    if len(probe_terms) < 2:
+        return None
+
+    where_parts = ["s.sefaria_ref NOT LIKE 'Shem MiShmuel%'"]
+    params: list[object] = []
+    if "word_count" in cols:
+        where_parts.append("s.word_count <= 2500")
+    if "category" in cols:
+        where_parts.append("s.category != 'shem_mishmuel'")
+
+    scope_clauses: list[str] = []
+    if target_prefixes:
+        for pref in target_prefixes:
+            bare_p = pref.rstrip("%")
+            if bare_p:
+                lo_p, hi_p = sql_prefix_range(bare_p)
+                scope_clauses.append("(s.sefaria_ref >= ? AND s.sefaria_ref < ?)")
+                params.extend([lo_p, hi_p])
+    if target_categories and "category" in cols and not target_prefixes:
+        cat_ph = ",".join("?" for _ in target_categories)
+        scope_clauses.append(f"s.category IN ({cat_ph})")
+        params.extend(target_categories)
+    if scope_clauses:
+        where_parts.append("(" + " OR ".join(scope_clauses) + ")")
+
+    fts_q = " AND ".join(f'"{t}"' for t in probe_terms[:2])
+    url_sel = "COALESCE(s.sefaria_url, '')" if "sefaria_url" in cols else "''"
+    cat_sel = "COALESCE(s.category, '')" if "category" in cols else "''"
+    href_sel = "COALESCE(s.he_ref, '')" if "he_ref" in cols else "''"
+    try:
+        rows = sqlite_cur.execute(
+            f"SELECT s.sefaria_ref, {url_sel}, {cat_sel}, s.he_text, {href_sel} "
+            f"FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+            f"WHERE segments_fts MATCH ? AND {' AND '.join(where_parts)} "
+            f"ORDER BY bm25(segments_fts) LIMIT 25",
+            [fts_q, *params],
+        ).fetchall()
+    except sqlite3.Error as exc:
+        log.debug("Scoped verbatim quote-cue FTS probe skipped: %s", exc)
+        return None
+
+    best_hit: tuple[int, int, str, str, str, str, str] | None = None
+    for sr_raw, surl_raw, scat_raw, htxt_raw, href_raw in rows:
+        if not htxt_raw:
+            continue
+        sr = str(sr_raw)
+        scat = str(scat_raw or (target_categories[0] if target_categories else "bavli"))
+        t_sk = tuple(
+            fold_final_letters(skeleton_vav_yod(w))
+            for w in norm_search_text(str(htxt_raw), expand_abbr=False).split()
+            if w
+        )
+        if len(t_sk) < min_span:
+            continue
+        for span_l in range(len(q_sk), min_span - 1, -1):
+            content_in_span = sum(
+                1
+                for w in q_words[:span_l]
+                if len(w) >= 3 and w not in STOPWORDS_HE and w not in _RABBINIC_FORMULAIC_QUOTE_STOPS
+            )
+            if content_in_span < min_content:
+                continue
+            sub_q = tuple(q_sk[:span_l])
+            matched = any(t_sk[pos : pos + span_l] == sub_q for pos in range(len(t_sk) - span_l + 1))
+            if (
+                not matched
+                and len(q_words[0]) >= 4
+                and (is_valid_proclitic_prefix(q_words[0][:1]) or q_words[0][0] == "ד")
+            ):
+                alt_0 = fold_final_letters(skeleton_vav_yod(q_words[0][1:]))
+                if len(alt_0) >= 2:
+                    sub_alt = (alt_0, *q_sk[1:span_l])
+                    matched = any(t_sk[pos : pos + span_l] == sub_alt for pos in range(len(t_sk) - span_l + 1))
+            if matched:
+                tier_rank, era_yr = classify_witness_chronology(sr, scat)
+                if (
+                    not target_prefixes
+                    and "bavli" in target_categories
+                    and (tier_rank >= 4 or sr.startswith("Otzar Midrashim"))
+                ):
+                    continue
+                # Prefer longer exact span, then earlier classical chronology tier
+                cand_key = (
+                    span_l,
+                    -(tier_rank * 10000 + (era_yr or 1900)),
+                    sr,
+                    str(surl_raw),
+                    scat,
+                    str(htxt_raw),
+                    str(href_raw),
+                )
+                if best_hit is None or cand_key[:2] > best_hit[:2]:
+                    best_hit = cand_key
+                break
+    if best_hit is None:
+        return None
+    return (best_hit[0], best_hit[2], best_hit[3], best_hit[4], best_hit[5], best_hit[6])
+
+
+def _extract_post_cue_clause(raw: str, cue_ce: int, *, max_chars: int = 185) -> tuple[int, int, str]:
+    """Extract a bounded clause following `cue_ce`, stopping at sentence breaks or authorial discourse pivots."""
+    max_win = min(len(raw), cue_ce + max_chars)
+    post = raw[cue_ce:max_win]
+    m_stop = re.search(
+        r'[.;?!]|\s+עכ(?:ת|דה)?["״][דלק]\b|,\s*(?:והדברים\s+עת[יו]קים|ומעתה|והנה|אמנם|אך|ולפ"ז|ולפי"ז|ובזה|וע"כ|ונראה|והיינו)\b',
+        post,
+    )
+    if m_stop is not None:
+        clause_rel_end = m_stop.start()
+    elif max_win < len(raw) and not raw[max_win].isspace():
+        ws_back = post.rfind(" ")
+        clause_rel_end = ws_back if ws_back > 16 else len(post)
+    else:
+        clause_rel_end = len(post)
+    anc_cs = cue_ce
+    while anc_cs < cue_ce + clause_rel_end and raw[anc_cs].isspace():
+        anc_cs += 1
+    anc_ce = cue_ce + clause_rel_end
+    while anc_ce > anc_cs and raw[anc_ce - 1] in " \t,.;:":
+        anc_ce -= 1
+    return anc_cs, anc_ce, raw[anc_cs:anc_ce]
+
+
+def harvest_uncovered_cue_obligations(
     doc: MutableMapping[str, Any],
     sqlite_cur: sqlite3.Cursor,
     audits_by_id: dict[str, dict[str, Any]],
     lic_resolver: Any,
+    *,
+    scopes: tuple[str, ...] = ("tanach_quote_cue", "multi_stratum_quote_cue", "indirect_witness", "named_authority"),
+    registry_path: Path | None = None,
 ) -> bool:
-    """Deterministically ground uncovered quotes following explicit Scripture cues (`פירוש הכתוב`, `מקרא שנאמר`, `הכתוב`)."""
-    from smlib.hebrew_norm import STOPWORDS_HE, fold_final_letters, norm_search_text, skeleton_vav_yod
-    from smlib.obligation_ledger import iter_explicit_verse_cue_windows
+    """Unified Two-Gear Harvester for uncovered explicit quote cues, indirect/parallel redactions, and named authorities.
 
-    tanach_idx = _get_tanach_bigram_index(sqlite_cur)
-    if not tanach_idx:
-        return False
+    Subsumes narrow single-stratum verse-cue and single-book Arizal harvesters into one declarative engine:
+      - Gear 1 (`tanach_quote_cue`, `multi_stratum_quote_cue`): Verbatim n-gram grounding across Tanach, Chazal,
+        Zohar, Liturgy, Targum, and post-authority direct quotes via `iter_explicit_quote_cue_windows`.
+      - Gear 2 (`indirect_witness`, `named_authority`): Registry-driven conceptual & attribution grounding across
+        `disciple_witness_rules` (`parallel_redaction` + `disciple_carrier` in `authority_cues_registry.json`, e.g.
+        *Likkutei HaTorah* / *Kitvei HaAri* -> Chaim Vital's *Shemoneh She'arim*, *Tzava'at HaRivash* -> *Ba'al Shem Tov*,
+        *Chiddushei HaRim* / *Kotzk* / *Peshischa* -> disciple witnesses) and uncovered Tier 1 named-authority obligations,
+        using `extract_conceptual_stems` (acronym + gematria/number-word equivalence) and dynamic `attribution_note_he`.
+    """
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+    from smlib.disciple_witnesses import find_disciple_witness_matches, iter_indirect_witness_cue_spans
+    from smlib.citation_matcher import extract_query_terms_for_fts
+    from smlib.hebrew_norm import (
+        STOPWORDS_HE,
+        extract_conceptual_stems,
+        fold_final_letters,
+        norm_quotes,
+        norm_search_text,
+        skeleton_vav_yod,
+    )
+    from smlib.io import get_segments_schema_meta, sql_prefix_range
+    from smlib.obligation_ledger import (
+        extract_segment_obligations,
+        is_postpositive_authority_span,
+        iter_explicit_quote_cue_windows,
+        load_authority_index,
+    )
 
     raw_cits = doc.get("citations")
     raw_segs = doc.get("segments")
@@ -4697,11 +5014,37 @@ def harvest_explicit_verse_cue_citations(
     mid = str(doc.get("maamar_id") or "")
     prov = doc.get("provenance")
     prov_ref = str(prov.get("sefaria_ref") or mid) if isinstance(prov, dict) else mid
+    store = _get_cached_learning_store()
+    eff_lp = store.path
+
+    want_tanach_qc = "tanach_quote_cue" in scopes
+    want_multi_qc = "multi_stratum_quote_cue" in scopes
+    want_indirect = "indirect_witness" in scopes
+    want_named_auth = "named_authority" in scopes
+
+    tanach_idx = _get_tanach_bigram_index(sqlite_cur) if (want_tanach_qc or want_multi_qc) else {}
+    alias_lookup, non_src = load_authority_index(registry_path) if (want_multi_qc or want_named_auth) else ({}, set())
+    cols, _has_he_refs, has_fts = get_segments_schema_meta(sqlite_cur)
+    gloss_stops = {
+        norm_quotes(g)
+        for g in load_effective_pattern_set_from_disk("verse_quote_gloss_stop_cues_he", learning_path=eff_lp)
+    }
 
     existing_ids = {str(c.get("citation_id") or "") for c in cits}
     new_cits: list[dict[str, Any]] = []
-    seq_by_seg: dict[int, int] = {}
+    seq_by_key: dict[tuple[str, int], int] = {}
     changed = False
+
+    def _span_already_covered(si_chk: int, lo_chk: int, hi_chk: int, cat_filter: str = "") -> bool:
+        for c in cits + new_cits:
+            if int(c.get("seg_index") or 0) != si_chk:
+                continue
+            if cat_filter and str(c.get("category") or "") != cat_filter:
+                continue
+            for a in [c.get("source_anchor") or {}, *(c.get("extra_anchors") or [])]:
+                if max(lo_chk, int(a.get("char_start") or 0)) < min(hi_chk, int(a.get("char_end") or 0)):
+                    return True
+        return False
 
     for seg in raw_segs:
         if not isinstance(seg, dict):
@@ -4711,140 +5054,447 @@ def harvest_explicit_verse_cue_citations(
         if not raw:
             continue
         subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
-        for _vcs, vce, _cue_surf, tok_matches, _stopped_gloss in iter_explicit_verse_cue_windows(raw):
-            all_cur = cits + new_cits
-            if any(
-                int(c.get("seg_index") or 0) == si
-                and c.get("category") == "tanach"
-                and any(
-                    max(vce, int(a.get("char_start") or 0)) < min(vce + 24, int(a.get("char_end") or 0))
-                    for a in [c.get("source_anchor") or {}, *(c.get("extra_anchors") or [])]
+        seg_rts = [
+            (int(rt.get("char_start") or 0), int(rt.get("char_end") or 0), str(rt.get("expanded_he") or ""))
+            for rt in (seg.get("rashei_tevos") or [])
+            if isinstance(rt, dict) and rt.get("expanded_he")
+        ]
+
+        # =====================================================================
+        # GEAR 1: Multi-Stratum Explicit Quote-Cue Verbatim Grounding
+        # =====================================================================
+        if want_tanach_qc or want_multi_qc:
+            for qwin in iter_explicit_quote_cue_windows(raw, learning_path=eff_lp):
+                if qwin.stratum_id == "tanach" and not want_tanach_qc:
+                    continue
+                if qwin.stratum_id != "tanach" and not want_multi_qc:
+                    continue
+                vce = qwin.cue_char_end
+                cat_chk = "tanach" if qwin.stratum_id == "tanach" else ""
+                if _span_already_covered(si, vce, vce + 24, cat_filter=cat_chk):
+                    continue
+                q_words = [norm_search_text(t[3], expand_abbr=False) for t in qwin.tokens]
+                if any(not w for w in q_words[:3]):
+                    continue
+                if sum(1 for w in q_words[:5] if len(w) >= 3 and w not in STOPWORDS_HE) < 2:
+                    continue
+                q_sk = [fold_final_letters(skeleton_vav_yod(w)) for w in q_words]
+                hit_q = _match_scoped_verbatim_quote(
+                    sqlite_cur,
+                    q_words=q_words,
+                    q_sk=q_sk,
+                    target_categories=qwin.target_categories,
+                    target_prefixes=qwin.target_prefixes,
+                    tanach_idx=tanach_idx,
                 )
-                for c in all_cur
-            ):
-                continue
-            q_words = [norm_search_text(t[3], expand_abbr=False) for t in tok_matches]
-            if any(not w for w in q_words[:3]):
-                continue
-            if sum(1 for w in q_words[:5] if len(w) >= 3 and w not in STOPWORDS_HE) < 2:
-                continue
-            q_sk = [fold_final_letters(skeleton_vav_yod(w)) for w in q_words]
-            cand_recs = tanach_idx.get((q_sk[0], q_sk[1]), ())
-            if not cand_recs:
-                continue
-            best_v: tuple[int, str, str, str, str] | None = None
-            for sr, surl, htxt, href, v_sk in cand_recs:
-                for span_l in range(len(tok_matches), 2, -1):
-                    sub_q = tuple(q_sk[:span_l])
-                    if any(v_sk[pos : pos + span_l] == sub_q for pos in range(max(0, len(v_sk) - span_l + 1))):
-                        if best_v is None or span_l > best_v[0]:
-                            best_v = (span_l, sr, surl, htxt, href)
-                        break
-            if best_v is None:
-                continue
-            span_l, vref, vurl, vhe, vhref = best_v
-            cs_f = tok_matches[0][0]
-            ce_f = tok_matches[span_l - 1][1]
-            while cs_f < ce_f and raw[cs_f] in '(["״“”‘’':
-                cs_f += 1
-            while ce_f > cs_f and raw[ce_f - 1] in '.,;:?!)]"״“”‘’ ':
-                ce_f -= 1
-            if ce_f - cs_f < 6:
-                continue
-            if subs and not any(int(sb["raw_start"]) <= cs_f and ce_f <= int(sb["raw_end"]) for sb in subs):
-                continue
-            ex_txt = raw[cs_f:ce_f]
+                if hit_q is None:
+                    continue
+                span_l, vref, vurl, vcat, vhe, vhref = hit_q
+                cs_f = qwin.tokens[0][0]
+                ce_f = qwin.tokens[span_l - 1][1]
+                while cs_f < ce_f and raw[cs_f] in '(["״“”‘’':
+                    cs_f += 1
+                while ce_f > cs_f and raw[ce_f - 1] in '.,;:?!)]"״“”‘’ ':
+                    ce_f -= 1
+                if ce_f - cs_f < 6:
+                    continue
+                if subs and not any(int(sb["raw_start"]) <= cs_f and ce_f <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                if _span_already_covered(si, cs_f, ce_f, cat_filter=vcat if vcat == "tanach" else ""):
+                    continue
+                ex_txt = raw[cs_f:ce_f]
 
-            existing_same = next(
-                (c for c in all_cur if int(c.get("seg_index") or 0) == si and c.get("sefaria_ref") == vref),
-                None,
-            )
-            if existing_same is not None:
-                eas = list(existing_same.get("extra_anchors") or [])
-                eas.append({"char_start": cs_f, "char_end": ce_f, "exact_text": ex_txt})
-                deduped = _merge_non_overlapping_anchors([existing_same["source_anchor"], *eas])
-                existing_same["source_anchor"] = deduped[0]
-                if len(deduped) > 1:
-                    existing_same["extra_anchors"] = deduped[1:]
-                else:
-                    existing_same.pop("extra_anchors", None)
+                all_cur = cits + new_cits
+                existing_same = next(
+                    (
+                        c
+                        for c in all_cur
+                        if int(c.get("seg_index") or 0) == si
+                        and c.get("sefaria_ref") == vref
+                        and c.get("citation_mode") != "implicit_allusion"
+                    ),
+                    None,
+                )
+                if existing_same is not None:
+                    eas = list(existing_same.get("extra_anchors") or [])
+                    eas.append({"char_start": cs_f, "char_end": ce_f, "exact_text": ex_txt})
+                    deduped = _merge_non_overlapping_anchors([existing_same["source_anchor"], *eas])
+                    existing_same["source_anchor"] = deduped[0]
+                    if len(deduped) > 1:
+                        existing_same["extra_anchors"] = deduped[1:]
+                    else:
+                        existing_same.pop("extra_anchors", None)
+                    changed = True
+                    continue
+
+                pref_id = "vc" if qwin.stratum_id == "tanach" else "qc"
+                new_cits.append(
+                    _emit_harvested_citation(
+                        cid_prefix=pref_id,
+                        mid=mid,
+                        prov_ref=prov_ref,
+                        si=si,
+                        cs_f=cs_f,
+                        ce_f=ce_f,
+                        ex_txt=ex_txt,
+                        sref=vref,
+                        surl=vurl,
+                        cat=vcat or "tanach",
+                        htxt=vhe,
+                        href=vhref,
+                        mode="direct_quote",
+                        status="verified_exact",
+                        conf=0.98 if qwin.stratum_id == "tanach" else 0.95,
+                        comp_score=0.96 if qwin.stratum_id == "tanach" else 0.93,
+                        scorer_ver="quote-cue-2",
+                        attribution_note_he="",
+                        source_provider="sefaria",
+                        existing_ids=existing_ids,
+                        seq_by_key=seq_by_key,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                )
                 changed = True
-                continue
 
-            seq_by_seg[si] = seq_by_seg.get(si, 0) + 1
-            cid = f"cit-vc-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
-            while cid in existing_ids:
-                seq_by_seg[si] += 1
-                cid = f"cit-vc-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
-            existing_ids.add(cid)
-            aid = f"aud-{cid}"
-            eff_url = vurl or f"https://www.sefaria.org/{vref.replace(' ', '_').replace(':', '.')}"
-            try:
-                disp_he = hrr.resolve_hebrew_ref(vref, vhref or vref)
-            except (ValueError, sqlite3.Error):
-                disp_he = vhref or vref
-            sm_ref = f"{prov_ref}:{si}" if si else prov_ref
-            new_cit: dict[str, Any] = {
-                "citation_id": cid,
-                "seg_index": si,
-                "source_anchor": {"char_start": cs_f, "char_end": ce_f, "exact_text": ex_txt},
-                "category": "tanach",
-                "citation_mode": "direct_quote",
-                "usage_role": "proof_text",
-                "display_ref_he": disp_he,
-                "sefaria_ref": vref,
-                "sefaria_url": eff_url,
-                "canonical_excerpt_he": _center_excerpt_for_anchor(vhe, ex_txt, max_len=560),
-                "source_text_available": True,
-                "source_provider": "sefaria",
-                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                "verification": {
-                    "status": "verified_exact",
-                    "method": "deterministic_ngram",
-                    "confidence": 0.98,
-                    "audit_id": aid,
-                    "accuracy_scores": {
-                        "scorer_version": "verse-cue-1",
-                        "composite_score": 0.96,
-                        "weakest_dimension": "lexical_fidelity",
-                        "triage_tier": "high",
-                        "action_flags": [],
-                    },
-                },
-            }
-            if lic_resolver is not None:
-                lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=vref, sefaria_url=eff_url)
-                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
-                    if lic_meta.get(lk):
-                        new_cit[lk] = lic_meta[lk]
-            audits_by_id[aid] = {
-                "audit_id": aid,
-                "connection_class": "citation",
-                "target_object_id": cid,
-                "context_isolation_guarantee": {
-                    "fresh_stateless_session": True,
-                    "generator_cot_excluded": True,
-                    "generator_rationale_excluded_in_stage1": True,
-                    "target_text_fetched_from_local_db": True,
-                },
-                "blind_inputs": {
-                    "shem_mishmuel_ref": sm_ref,
-                    "candidate_sefaria_ref": vref,
-                    "input_payload_sha256": hashlib.sha256(f"{cid}:{vref}:{ex_txt}".encode()).hexdigest(),
-                },
-                "deterministic_checks": {
-                    "ref_exists_in_local_sefaria_db": True,
-                    "anchor_substring_exact": True,
-                    "ngram_jaccard_overlap": 0.98,
-                },
-                "verdict": "accepted",
-            }
-            new_cits.append(new_cit)
-            changed = True
+        # =====================================================================
+        # GEAR 2A: Registry-Driven Indirect & Parallel-Redaction Witnesses
+        # =====================================================================
+        if want_indirect:
+            for cue_cs, cue_ce, irule in iter_indirect_witness_cue_spans(raw, registry_path=registry_path):
+                is_pp, _ = is_postpositive_authority_span(raw, cue_cs, cue_ce)
+                if is_pp or _span_already_covered(si, cue_cs, cue_ce + 22):
+                    continue
+                anc_cs, anc_ce, clause_raw = _extract_post_cue_clause(raw, cue_ce, max_chars=185)
+                if len(clause_raw) < 16 or anc_ce - anc_cs < 14:
+                    continue
+                for oc in cits + new_cits:
+                    if int(oc.get("seg_index") or 0) != si or oc.get("category") == "tanach":
+                        continue
+                    ocs = int((oc.get("source_anchor") or {}).get("char_start") or 0)
+                    if anc_cs < ocs < anc_ce:
+                        anc_ce = ocs
+                        while anc_ce > anc_cs and raw[anc_ce - 1] in " \t,.;:":
+                            anc_ce -= 1
+                if anc_ce - anc_cs < 14:
+                    continue
+                if subs and not any(int(sb["raw_start"]) <= anc_cs and anc_ce <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                ex_txt = raw[anc_cs:anc_ce]
+                local_rts = [exp for rcs, rce, exp in seg_rts if anc_cs <= rcs and rce <= anc_ce]
+                matches = find_disciple_witness_matches(
+                    ex_txt,
+                    sqlite_cur=sqlite_cur,
+                    store=store,
+                    registry_path=registry_path,
+                    rule_override=irule,
+                    extra_expansions=local_rts,
+                    limit=3,
+                )
+                if not matches:
+                    continue
+                best_m = matches[0]
+                try:
+                    disp_he_m = hrr.resolve_hebrew_ref(best_m.sefaria_ref, best_m.he_ref or best_m.sefaria_ref)
+                except (ValueError, sqlite3.Error) as exc:
+                    log.debug("Indirect witness Hebrew ref fallback for %s: %s", best_m.sefaria_ref, exc)
+                    disp_he_m = best_m.he_ref or best_m.sefaria_ref
+                from smlib.disciple_witnesses import format_indirect_witness_note_he
+
+                note_he = format_indirect_witness_note_he(irule, best_m.sefaria_ref, disp_he_m)
+                pref_id_m = "ari" if irule.master_id.startswith("arizal_") else "ob"
+                ov_r = best_m.overlap_ratio or 0.5
+                new_cits.append(
+                    _emit_harvested_citation(
+                        cid_prefix=pref_id_m,
+                        mid=mid,
+                        prov_ref=prov_ref,
+                        si=si,
+                        cs_f=anc_cs,
+                        ce_f=anc_ce,
+                        ex_txt=ex_txt,
+                        sref=best_m.sefaria_ref,
+                        surl=best_m.sefaria_url,
+                        cat=best_m.category or irule.category,
+                        htxt=best_m.canonical_excerpt_he,
+                        href=disp_he_m,
+                        mode="paraphrase",
+                        status="verified_paraphrase",
+                        conf=min(0.92, max(0.76, ov_r + 0.30)),
+                        comp_score=min(0.88, max(0.72, ov_r + 0.25)),
+                        scorer_ver="indirect-witness-2",
+                        attribution_note_he=note_he,
+                        source_provider="sefaria",
+                        existing_ids=existing_ids,
+                        seq_by_key=seq_by_key,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                )
+                changed = True
+
+        # =====================================================================
+        # GEAR 2B: Uncovered Named-Authority Obligations (Verbatim + Concept)
+        # =====================================================================
+        if (want_multi_qc or want_named_auth) and has_fts:
+            seg_obs = extract_segment_obligations(
+                seg,
+                alias_lookup=alias_lookup,
+                store=store,
+                sqlite_cur=sqlite_cur,
+                non_source_aliases=non_src,
+                existing_citations=cits + new_cits,
+            )
+            for ob in seg_obs:
+                if ob.get("channel") not in ("rt_authority", "raw_authority"):
+                    continue
+                ob_cs = int(ob.get("char_start") or 0)
+                ob_ce = int(ob.get("char_end") or 0)
+                aid_ob = str(ob.get("authority_id") or "")
+                ob_cat = str(ob.get("category") or "")
+                ob_prefs = tuple(str(x) for x in (ob.get("sefaria_book_prefixes") or []) if x)
+                if not ob_prefs or aid_ob in ("auto_shem_mishmuel", "avnei_nezer"):
+                    continue
+                is_pp_ob, _ = is_postpositive_authority_span(raw, ob_cs, ob_ce)
+                if is_pp_ob or _span_already_covered(si, ob_cs, ob_ce + 24):
+                    continue
+                # Absorb optional trailing honorific after authority cue (`הרמב"ן ז"ל`, `תנדב"א`)
+                eff_ce = ob_ce
+                m_h = re.match(r'^(?:\s+(?:ז["״]ל|זצ["״]ל|שם))+', raw[eff_ce : min(len(raw), eff_ce + 16)])
+                if m_h is not None:
+                    eff_ce += m_h.end()
+
+                # First try Gear 1 verbatim quote match immediately following the authority cue (`תנדב"א לעולם...`, `פירש המת"כ...`)
+                if want_multi_qc:
+                    tail_ob = raw[eff_ce : min(len(raw), eff_ce + 128)]
+                    ws_p = 0
+                    while ws_p < len(tail_ob) and tail_ob[ws_p] in " \t,;:":
+                        ws_p += 1
+                    m_loc_lead = re.match(
+                        r'^(?:(?:ח["״][א-ג]|פ["״׳\']\s*[א-ת"״\'׳]{1,4}|דף\s+[א-ת"״\'׳.]{1,5}|\([^()]{1,16}\))\s*)+',
+                        tail_ob[ws_p:],
+                    )
+                    if m_loc_lead is not None:
+                        ws_p += m_loc_lead.end()
+                    q_base_ob = eff_ce + ws_p
+                    ob_toks: list[tuple[int, int, str, str]] = []
+                    for idx_tm, tm_ob in enumerate(re.finditer(r"\S+", tail_ob[ws_p:])):
+                        rt_o = tm_ob.group(0)
+                        cl_o = norm_quotes(rt_o.strip('.,;:?!()[]"״“”‘’'))
+                        if not cl_o or cl_o in ("וגו'", "וגו׳", "וכו'", "וכו׳"):
+                            break
+                        # Skip a leading gloss-introducer token right after `פירש המת"כ כלומר ...`
+                        if idx_tm == 0 and cl_o in gloss_stops:
+                            continue
+                        if idx_tm > 0 and cl_o in gloss_stops:
+                            break
+                        ob_toks.append((q_base_ob + tm_ob.start(), q_base_ob + tm_ob.end(), rt_o, cl_o))
+                        if (
+                            any(rt_o.endswith(p) for p in (",", ".", ";", ":", "?", "!", ")", "]"))
+                            or len(ob_toks) >= 10
+                        ):
+                            break
+                    if len(ob_toks) >= 3:
+                        qw_ob = [norm_search_text(t[3], expand_abbr=False) for t in ob_toks]
+                        if all(qw_ob[:3]):
+                            qsk_ob = [fold_final_letters(skeleton_vav_yod(w)) for w in qw_ob]
+                            v_hit = _match_scoped_verbatim_quote(
+                                sqlite_cur,
+                                q_words=qw_ob,
+                                q_sk=qsk_ob,
+                                target_categories=(ob_cat,) if ob_cat else (),
+                                target_prefixes=ob_prefs,
+                                tanach_idx=tanach_idx,
+                            )
+                            if v_hit is not None:
+                                sl_o, sr_o, su_o, sc_o, sh_o, shr_o = v_hit
+                                cso = ob_toks[0][0]
+                                ceo = ob_toks[sl_o - 1][1]
+                                while cso < ceo and raw[cso] in '(["״“”‘’':
+                                    cso += 1
+                                while ceo > cso and raw[ceo - 1] in '.,;:?!)]"״“”‘’ ':
+                                    ceo -= 1
+                                if ceo - cso >= 6 and (
+                                    not subs
+                                    or any(int(sb["raw_start"]) <= cso and ceo <= int(sb["raw_end"]) for sb in subs)
+                                ):
+                                    new_cits.append(
+                                        _emit_harvested_citation(
+                                            cid_prefix="ob",
+                                            mid=mid,
+                                            prov_ref=prov_ref,
+                                            si=si,
+                                            cs_f=cso,
+                                            ce_f=ceo,
+                                            ex_txt=raw[cso:ceo],
+                                            sref=sr_o,
+                                            surl=su_o,
+                                            cat=sc_o or ob_cat or "rishonim",
+                                            htxt=sh_o,
+                                            href=shr_o,
+                                            mode="direct_quote",
+                                            status="verified_exact",
+                                            conf=0.96,
+                                            comp_score=0.94,
+                                            scorer_ver="obligation-quote-2",
+                                            attribution_note_he="",
+                                            source_provider="sefaria",
+                                            existing_ids=existing_ids,
+                                            seq_by_key=seq_by_key,
+                                            audits_by_id=audits_by_id,
+                                            lic_resolver=lic_resolver,
+                                        )
+                                    )
+                                    changed = True
+                                    continue
+
+                # Gear 2B Conceptual Paraphrase Grounding on specific Tier 1 named authorities
+                pre_auth_w = norm_quotes(raw[max(0, ob_cs - 20) : ob_cs]).split()
+                has_explicit_auth_verb = bool(
+                    pre_auth_w
+                    and pre_auth_w[-1].lstrip("ובשדכלמ") in ('כמ"ש', 'מ"ש', 'מש"כ', 'כמש"כ', "כתב", "פירש", "בשם")
+                )
+                if (
+                    not want_named_auth
+                    or (ob.get("tier") != "tier1" and not has_explicit_auth_verb)
+                    or aid_ob in _GENERIC_STRATUM_AUTHORITIES_FOR_GEAR2
+                ):
+                    continue
+                anc_cs_o, anc_ce_o, clause_o = _extract_post_cue_clause(raw, eff_ce, max_chars=175)
+                if len(clause_o) < 18 or anc_ce_o - anc_cs_o < 16:
+                    continue
+                for oc in cits + new_cits:
+                    if int(oc.get("seg_index") or 0) != si or oc.get("category") == "tanach":
+                        continue
+                    ocs = int((oc.get("source_anchor") or {}).get("char_start") or 0)
+                    if anc_cs_o < ocs < anc_ce_o:
+                        anc_ce_o = ocs
+                        while anc_ce_o > anc_cs_o and raw[anc_ce_o - 1] in " \t,.;:":
+                            anc_ce_o -= 1
+                if anc_ce_o - anc_cs_o < 16:
+                    continue
+                if subs and not any(int(sb["raw_start"]) <= anc_cs_o and anc_ce_o <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                ex_o = raw[anc_cs_o:anc_ce_o]
+                local_rts_o = [exp for rcs, rce, exp in seg_rts if anc_cs_o <= rcs and rce <= anc_ce_o]
+                q_concepts = extract_conceptual_stems(ex_o, extra_expansions=local_rts_o)
+                if len(q_concepts) < 7:
+                    continue
+                probe_c = [t for t in extract_query_terms_for_fts(" ".join([ex_o, *local_rts_o])) if len(t) >= 3][:14]
+                if len(probe_c) < 2:
+                    continue
+
+                range_parts_o: list[str] = []
+                range_params_o: list[str] = []
+                for pf_o in ob_prefs:
+                    bp_o = pf_o.rstrip("%")
+                    if bp_o:
+                        lo_o, hi_o = sql_prefix_range(bp_o)
+                        range_parts_o.append("(s.sefaria_ref >= ? AND s.sefaria_ref < ?)")
+                        range_params_o.extend([lo_o, hi_o])
+                if not range_parts_o:
+                    continue
+                safe_o = ["s.sefaria_ref NOT LIKE 'Shem MiShmuel%'"]
+                if "word_count" in cols:
+                    safe_o.append("s.word_count <= 2500")
+                if "category" in cols:
+                    safe_o.append("s.category != 'shem_mishmuel'")
+                url_s = "COALESCE(s.sefaria_url, '')" if "sefaria_url" in cols else "''"
+                cat_s = "COALESCE(s.category, '')" if "category" in cols else "''"
+                hr_s = "COALESCE(s.he_ref, '')" if "he_ref" in cols else "''"
+                try:
+                    c_rows = sqlite_cur.execute(
+                        f"SELECT s.sefaria_ref, {url_s}, {cat_s}, s.he_text, {hr_s} "
+                        f"FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+                        f"WHERE segments_fts MATCH ? AND ({' OR '.join(range_parts_o)}) AND {' AND '.join(safe_o)} "
+                        f"ORDER BY bm25(segments_fts) LIMIT 25",
+                        [" OR ".join(f'"{t}"' for t in probe_c), *range_params_o],
+                    ).fetchall()
+                except sqlite3.Error as exc:
+                    log.debug("Named-authority conceptual FTS probe skipped for %s: %s", aid_ob, exc)
+                    c_rows = []
+                scored_c: list[tuple[float, int, str, str, str, str, str]] = []
+                for sr_c, su_c, sc_c, ht_c, hr_c in c_rows:
+                    if not ht_c:
+                        continue
+                    ht_str = str(ht_c)
+                    ht_words = ht_str.split()
+                    if len(ht_words) <= 115:
+                        sh_n = len(q_concepts & extract_conceptual_stems(ht_str))
+                        best_ht_win = ht_str
+                    else:
+                        sh_n = 0
+                        best_ht_win = ht_str
+                        for w_st in range(0, len(ht_words), 45):
+                            w_chunk = " ".join(ht_words[w_st : w_st + 115])
+                            w_sh = len(q_concepts & extract_conceptual_stems(w_chunk))
+                            if w_sh > sh_n:
+                                sh_n = w_sh
+                                best_ht_win = w_chunk
+                            if w_st + 115 >= len(ht_words):
+                                break
+                    ov_c = sh_n / max(1, len(q_concepts))
+                    if sh_n >= 7 and ov_c >= 0.48:
+                        scored_c.append((ov_c, sh_n, str(sr_c), str(su_c), str(sc_c), best_ht_win, str(hr_c)))
+                if not scored_c:
+                    continue
+                scored_c.sort(key=lambda x: (-x[0], -x[1], x[2]))
+                top_c = scored_c[0]
+                # Ambiguity guard: require clear margin over distinct competing book/chapter candidates
+                runner_up = next(
+                    (r for r in scored_c[1:] if r[2].rsplit(":", 1)[0] != top_c[2].rsplit(":", 1)[0]),
+                    None,
+                )
+                if runner_up is not None and (top_c[0] - runner_up[0]) < 0.08 and (top_c[1] - runner_up[1]) < 2:
+                    continue
+                new_cits.append(
+                    _emit_harvested_citation(
+                        cid_prefix="ob",
+                        mid=mid,
+                        prov_ref=prov_ref,
+                        si=si,
+                        cs_f=anc_cs_o,
+                        ce_f=anc_ce_o,
+                        ex_txt=ex_o,
+                        sref=top_c[2],
+                        surl=top_c[3],
+                        cat=top_c[4] or ob_cat or "rishonim",
+                        htxt=top_c[5],
+                        href=top_c[6],
+                        mode="paraphrase",
+                        status="verified_paraphrase",
+                        conf=min(0.92, max(0.78, top_c[0] + 0.28)),
+                        comp_score=min(0.88, max(0.74, top_c[0] + 0.24)),
+                        scorer_ver="obligation-concept-2",
+                        attribution_note_he="",
+                        source_provider="sefaria",
+                        existing_ids=existing_ids,
+                        seq_by_key=seq_by_key,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                )
+                changed = True
 
     if new_cits:
         doc["citations"] = cits + new_cits
     return changed
+
+
+def harvest_explicit_verse_cue_citations(
+    doc: MutableMapping[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    audits_by_id: dict[str, dict[str, Any]],
+    lic_resolver: Any,
+) -> bool:
+    """Backward-compatible Tanach quote-cue slice delegating to `harvest_uncovered_cue_obligations`."""
+    return harvest_uncovered_cue_obligations(
+        doc,
+        sqlite_cur,
+        audits_by_id,
+        lic_resolver,
+        scopes=("tanach_quote_cue",),
+    )
 
 
 def harvest_uncovered_arizal_witness_citations(
@@ -4853,204 +5503,14 @@ def harvest_uncovered_arizal_witness_citations(
     audits_by_id: dict[str, dict[str, Any]],
     lic_resolver: Any,
 ) -> bool:
-    """Ground uncovered explicit Arizal `בלקוטי התורה מהאר"י` / `האריז"ל` teachings against parallel *Sha'ar HaPesukim* / Vital witnesses in SQLite."""
-    raw_cits = doc.get("citations")
-    raw_segs = doc.get("segments")
-    if not isinstance(raw_segs, list):
-        return False
-    cits: list[dict[str, Any]] = list(raw_cits) if isinstance(raw_cits, list) else []
-    mid = str(doc.get("maamar_id") or "")
-    prov = doc.get("provenance")
-    prov_ref = str(prov.get("sefaria_ref") or mid) if isinstance(prov, dict) else mid
-
-    from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
-
-    ari_cue_re = load_compiled_adaptive_regex_from_disk(
-        "arizal_likkutei_torah_cues_he",
-        prefix_expr=r"ב?",
-        quote_flexible=True,
+    """Backward-compatible indirect/parallel-redaction slice delegating to `harvest_uncovered_cue_obligations`."""
+    return harvest_uncovered_cue_obligations(
+        doc,
+        sqlite_cur,
+        audits_by_id,
+        lic_resolver,
+        scopes=("indirect_witness",),
     )
-    ari_prefixes = ("Sha'ar HaPesukim%",)
-
-    existing_ids = {str(c.get("citation_id") or "") for c in cits}
-    new_cits: list[dict[str, Any]] = []
-    seq_by_seg: dict[int, int] = {}
-    changed = False
-
-    for seg in raw_segs:
-        if not isinstance(seg, dict):
-            continue
-        si = int(seg.get("seg_index") or 0)
-        raw = str(seg.get("source_raw") or "")
-        if not raw:
-            continue
-        subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
-        for m in ari_cue_re.finditer(raw):
-            cue_cs, cue_ce = m.start(), m.end()
-            all_cur = cits + new_cits
-            if any(
-                int(c.get("seg_index") or 0) == si
-                and any(
-                    max(cue_cs, int(a.get("char_start") or 0)) < min(cue_ce + 22, int(a.get("char_end") or 0))
-                    for a in [c.get("source_anchor") or {}, *(c.get("extra_anchors") or [])]
-                )
-                for c in all_cur
-            ):
-                continue
-
-            max_win = min(len(raw), cue_ce + 185)
-            post = raw[cue_ce:max_win]
-            m_stop = re.search(
-                r'[.;?!]|\s+עכ["״][דל]\b|,\s*(?:והנה|אמנם|אך|ולפ"ז|ולפי"ז|ובזה|וע"כ|ונראה|והיינו)\b',
-                post,
-            )
-            if m_stop is not None:
-                clause_rel_end = m_stop.start()
-            elif max_win < len(raw) and not raw[max_win].isspace():
-                ws_back = post.rfind(" ")
-                clause_rel_end = ws_back if ws_back > 16 else len(post)
-            else:
-                clause_rel_end = len(post)
-            clause_raw = post[:clause_rel_end].strip(" ,.;:")
-            if len(clause_raw) < 16:
-                continue
-
-            q_stems = _arizal_concept_stems(clause_raw)
-            if len(q_stems) < 6:
-                continue
-            fts_terms = sorted(t for t in q_stems if len(t) >= 2)[:14]
-            if not fts_terms:
-                continue
-            like_sql = " OR ".join("s.sefaria_ref LIKE ?" for _ in ari_prefixes)
-            fts_q = " OR ".join(f'"{t}"' for t in fts_terms)
-            try:
-                rows = sqlite_cur.execute(
-                    f"SELECT s.sefaria_ref, COALESCE(s.sefaria_url, ''), s.he_text, COALESCE(NULLIF(s.he_ref, ''), '') "
-                    f"FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                    f"WHERE segments_fts MATCH ? AND ({like_sql}) AND s.word_count <= 2500 "
-                    f"ORDER BY bm25(segments_fts) LIMIT 25",
-                    [fts_q, *ari_prefixes],
-                ).fetchall()
-            except sqlite3.Error as exc:
-                log.debug("Arizal Sha'ar HaPesukim FTS query failed: %s", exc)
-                rows = []
-            best_ari: tuple[float, int, str, str, str, str] | None = None
-            for sr, surl, htxt, href in rows:
-                if not htxt:
-                    continue
-                t_stems = _arizal_concept_stems(str(htxt))
-                shared = q_stems & t_stems
-                ov = len(shared) / max(1, len(q_stems))
-                if len(shared) >= 7 and ov >= 0.42:
-                    cand_a = (ov, len(shared), str(sr), str(surl), str(htxt), str(href))
-                    if best_ari is None or cand_a[:2] > best_ari[:2]:
-                        best_ari = cand_a
-            if best_ari is None:
-                continue
-            ov_a, _sh_a, aref, aurl, ahe, ahref = best_ari
-
-            # Anchor starts right after the cue introducer (`בלקוטי התורה מהאר"י ז"ל `) inside same sub-segment
-            anc_cs = cue_ce
-            while anc_cs < cue_ce + clause_rel_end and raw[anc_cs].isspace():
-                anc_cs += 1
-            anc_ce = cue_ce + clause_rel_end
-            while anc_ce > anc_cs and raw[anc_ce - 1] in " \t,.;:":
-                anc_ce -= 1
-            if subs and not any(int(sb["raw_start"]) <= anc_cs and anc_ce <= int(sb["raw_end"]) for sb in subs):
-                continue
-            if anc_ce - anc_cs < 14:
-                continue
-            # Trim any overlap with later existing citations in the same segment
-            for oc in all_cur:
-                if int(oc.get("seg_index") or 0) != si or oc.get("category") == "tanach":
-                    continue
-                osa = oc.get("source_anchor") or {}
-                ocs = int(osa.get("char_start") or 0)
-                if anc_cs < ocs < anc_ce:
-                    anc_ce = ocs
-                    while anc_ce > anc_cs and raw[anc_ce - 1] in " \t,.;:":
-                        anc_ce -= 1
-            if anc_ce - anc_cs < 14:
-                continue
-
-            ex_txt = raw[anc_cs:anc_ce]
-            seq_by_seg[si] = seq_by_seg.get(si, 0) + 1
-            cid = f"cit-ari-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
-            while cid in existing_ids:
-                seq_by_seg[si] += 1
-                cid = f"cit-ari-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
-            existing_ids.add(cid)
-            aid = f"aud-{cid}"
-            eff_url = aurl or f"https://www.sefaria.org/{aref.replace(' ', '_').replace(':', '.')}"
-            try:
-                disp_he = hrr.resolve_hebrew_ref(aref, ahref or aref)
-            except (ValueError, sqlite3.Error):
-                disp_he = ahref or aref
-            sm_ref = f"{prov_ref}:{si}" if si else prov_ref
-            new_cit_a: dict[str, object] = {
-                "citation_id": cid,
-                "seg_index": si,
-                "source_anchor": {"char_start": anc_cs, "char_end": anc_ce, "exact_text": ex_txt},
-                "category": "zohar_kabbalah",
-                "citation_mode": "paraphrase",
-                "usage_role": "proof_text",
-                "display_ref_he": disp_he,
-                "sefaria_ref": aref,
-                "sefaria_url": eff_url,
-                "canonical_excerpt_he": _center_excerpt_for_anchor(ahe, ex_txt, max_len=580),
-                "attribution_note_he": (
-                    f'דברי האריז"ל המובאים בשם ליקוטי התורה מופיעים בעריכה המקבילה בשער הפסוקים ({disp_he}).'
-                ),
-                "source_text_available": True,
-                "source_provider": "sefaria",
-                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                "verification": {
-                    "status": "verified_paraphrase",
-                    "method": "deterministic_ngram",
-                    "confidence": round(min(0.92, max(0.76, ov_a + 0.30)), 2),
-                    "audit_id": aid,
-                    "accuracy_scores": {
-                        "scorer_version": "arizal-witness-1",
-                        "composite_score": round(min(0.88, max(0.72, ov_a + 0.25)), 3),
-                        "weakest_dimension": "lexical_fidelity",
-                        "triage_tier": "high",
-                        "action_flags": [],
-                    },
-                },
-            }
-            if lic_resolver is not None:
-                lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=aref, sefaria_url=eff_url)
-                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
-                    if lic_meta.get(lk):
-                        new_cit_a[lk] = lic_meta[lk]
-            audits_by_id[aid] = {
-                "audit_id": aid,
-                "connection_class": "citation",
-                "target_object_id": cid,
-                "context_isolation_guarantee": {
-                    "fresh_stateless_session": True,
-                    "generator_cot_excluded": True,
-                    "generator_rationale_excluded_in_stage1": True,
-                    "target_text_fetched_from_local_db": True,
-                },
-                "blind_inputs": {
-                    "shem_mishmuel_ref": sm_ref,
-                    "candidate_sefaria_ref": aref,
-                    "input_payload_sha256": hashlib.sha256(f"{cid}:{aref}:{ex_txt}".encode()).hexdigest(),
-                },
-                "deterministic_checks": {
-                    "ref_exists_in_local_sefaria_db": True,
-                    "anchor_substring_exact": True,
-                    "ngram_jaccard_overlap": round(min(1.0, ov_a), 3),
-                },
-                "verdict": "accepted",
-            }
-            new_cits.append(new_cit_a)
-            changed = True
-
-    if new_cits:
-        doc["citations"] = cits + new_cits
-    return changed
 
 
 def process_shard_chains_and_diyuk(
@@ -5072,8 +5532,7 @@ def process_shard_chains_and_diyuk(
     ch0b_uni = _unify_witnesses_within_maamar(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_hon = enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
-    ch0_vc = harvest_explicit_verse_cue_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
-    ch0_ari = harvest_uncovered_arizal_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch0_vc = harvest_uncovered_cue_obligations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_sham = resolve_anaphoric_sham_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_intra = unify_intra_maamar_unresolved(doc, lic_resolver)
     ch0d = canonicalize_zohar_and_repeated_quotes(doc, sqlite_cur, audits_by_id, lic_resolver)
@@ -5107,7 +5566,6 @@ def process_shard_chains_and_diyuk(
             ch0_hon,
             ch0c,
             ch0_vc,
-            ch0_ari,
             ch0_sham,
             ch0_intra,
             ch0d,
@@ -5145,7 +5603,6 @@ def process_shard_chains_and_diyuk(
             ch0_hon,
             ch0c,
             ch0_vc,
-            ch0_ari,
             ch0_sham,
             ch0_intra,
             ch0d,

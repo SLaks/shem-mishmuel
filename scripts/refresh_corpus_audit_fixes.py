@@ -179,9 +179,20 @@ def _refresh_parallels(
                 max_len=780,
             )
             if new_ex and new_ex != old_ex:
+                from smlib.citation_matcher import is_quote_only_parallel
+
+                seg_cits_ex = [
+                    str(c.get("canonical_excerpt_he") or "")
+                    for c in (doc.get("citations") or [])
+                    if int(c.get("seg_index") or 0) == si and c.get("canonical_excerpt_he")
+                ]
                 old_rec, _, _ = check_excerpt_footnote_entailment(old_ex, fn_he)
                 new_rec, _, _ = check_excerpt_footnote_entailment(new_ex, fn_he)
-                if new_rec >= old_rec:
+                if (
+                    new_rec >= old_rec
+                    and "... ... ..." not in new_ex
+                    and (is_quote_only_parallel(old_ex, seg_cits_ex) or not is_quote_only_parallel(new_ex, seg_cits_ex))
+                ):
                     par["target_excerpt_he"] = new_ex
                     changed = True
                     stats["parallel_excerpts_recentered"] += 1

@@ -880,11 +880,17 @@
         "פירוש הכתוב",
         "לשון הכתוב",
         "דברי הכתוב",
+        "אמר הכתוב",
         "הכתוב",
         "מקרא שנאמר",
         "לשון המקרא",
         "פירוש הפסוק",
-        "לשון הפסוק"
+        "לשון הפסוק",
+        "בפסוק",
+        "שנאמר",
+        "דכתיב",
+        "כמש\"ה",
+        "כמש\"נ"
       ]
     },
     "topic_framing_prepositions_he": {
@@ -973,30 +979,48 @@
         "וזהו"
       ]
     },
-    "arizal_likkutei_torah_cues_he": {
+    "rabbinic_explicit_quote_cues_he": {
       "kind": "phrase_tuple",
-      "description": "Explicit Likkutei HaTorah meHaAri / meHaArizal cue phrases introducing Arizal teachings grounded in parallel Sha'ar HaPesukim / Vital witnesses.",
+      "description": "Explicit Chazal / Talmud / Midrash / Zohar quote-introducer phrases signalling an immediately following verbatim or near-verbatim rabbinic quotation.",
       "proclitic_aware": true,
       "min_count": 2,
       "min_distinct_sources": 2,
       "min_rate": 0.92,
       "seeds": [
-        "ליקוטי התורה מהאר\"י ז\"ל",
-        "לקוטי התורה מהאר\"י ז\"ל",
-        "ליקוטי התורה מהאר\"י",
-        "לקוטי התורה מהאר\"י",
-        "ליקוטי התורה מהאריז\"ל",
-        "לקוטי התורה מהאריז\"ל",
-        "ליקוטי תורה מהאר\"י ז\"ל",
-        "לקוטי תורה מהאר\"י ז\"ל",
-        "ליקוטי תורה מהאר\"י",
-        "לקוטי תורה מהאר\"י",
-        "ליקוטי תורה מהאריז\"ל",
-        "לקוטי תורה מהאריז\"ל",
-        "ליקוטי תורה להאריז\"ל",
-        "לקוטי תורה להאריז\"ל",
-        "ליקוטי התורה להאר\"י",
-        "לקוטי התורה להאר\"י"
+        "אמרם ז\"ל",
+        "מאמרם ז\"ל",
+        "אמרו רז\"ל",
+        "אמרו חז\"ל",
+        "ארז\"ל",
+        "אחז\"ל",
+        "דתניא",
+        "דתנן",
+        "איתא בגמרא",
+        "איתא בגמ'",
+        "אמרו בגמרא",
+        "אמרו בגמ'",
+        "איתא במדרש",
+        "אמרו במדרש",
+        "איתא בזוה\"ק",
+        "איתא בזוהר"
+      ]
+    },
+    "liturgy_targum_explicit_quote_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Explicit liturgical and Targumic quote-introducer phrases signalling an immediately following prayer, piyyut, or Aramaic Targum quotation.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "כמו שאנו אומרים",
+        "שאנו אומרים",
+        "בנוסח התפלה",
+        "בנוסח הברכה",
+        "בפייט",
+        "בתרגום",
+        "תרגם אונקלוס",
+        "מתרגמינן"
       ]
     }
   }

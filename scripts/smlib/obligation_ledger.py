@@ -24,10 +24,12 @@ if _SCRIPTS_ROOT not in sys.path:
     sys.path.insert(0, _SCRIPTS_ROOT)
 
 from .adaptive_learning import AdaptiveLearningStore
+from .schemas import ExplicitQuoteCueWindow
 from .adaptive_patterns import load_effective_pattern_tuple_from_disk
 from .io import search_segments_by_prefix
 from .logging_utils import get_logger
 from .hebrew_norm import (
+    PLENE_TITLE_PAIRS,
     STOPWORDS_HE,
     expand_search_abbreviations,
     fold_final_letters,
@@ -35,6 +37,7 @@ from .hebrew_norm import (
     norm_quotes,
     norm_search_text,
     skeleton_vav_yod,
+    is_valid_proclitic_prefix,
     strip_proclitic_prefix,
 )
 from . import hebrew_ref_data as hrd
@@ -44,6 +47,9 @@ __all__ = [
     "fold_construct_he",
     "fold_title_plene",
     "is_postpositive_authority_span",
+    "iter_explicit_quote_cue_windows",
+    "iter_explicit_verse_cue_windows",
+    "mine_and_record_note88_pattern_feedback",
     "strip_trailing_locator",
     "load_authority_index",
     "match_authority_with_folding",
@@ -145,37 +151,44 @@ def _norm_tok(text: str) -> str:
     return norm_quotes(text or "").strip(".,;:?!()[]”’“‘ \t\n")
 
 
-_PLENE_TITLE_STEM_MAP: tuple[tuple[str, str], ...] = (
-    ("ליקוטי", "לקוטי"),
-    ("תיקוני", "תקוני"),
-    ("חידושי", "חדושי"),
-    ("פירוש", "פרוש"),
-    ("ביאור", "באור"),
+_QUOTE_CUE_STRATA_SPECS: tuple[tuple[Literal["tanach", "rabbinic", "liturgy_targum"], str], ...] = (
+    ("tanach", "tanach_explicit_verse_cues_he"),
+    ("rabbinic", "rabbinic_explicit_quote_cues_he"),
+    ("liturgy_targum", "liturgy_targum_explicit_quote_cues_he"),
 )
 
 
-def iter_explicit_verse_cue_windows(
+def _scope_for_quote_cue(
+    stratum_id: Literal["tanach", "rabbinic", "liturgy_targum"],
+    cue_surf: str,
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Derive `(target_categories, target_prefixes)` for a matched explicit quote-introducer surface."""
+    norm_c = norm_quotes(cue_surf)
+    if stratum_id == "tanach":
+        return (("tanach",), ())
+    if stratum_id == "rabbinic":
+        if "זוה" in norm_c or "זהר" in norm_c:
+            return (("zohar_kabbalah",), ("Zohar%", "Tikkunei Zohar%", "Zohar Chadash%"))
+        if "מדרש" in norm_c:
+            return (("midrash_aggadah", "midrash_halacha"), ())
+        if "גמ" in norm_c or "תניא" in norm_c or "תנן" in norm_c:
+            return (("bavli", "mishnah_tosefta", "yerushalmi"), ())
+        return (("bavli", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha", "yerushalmi"), ())
+    if "תרגום" in norm_c or "תרגם" in norm_c or "מתרגמ" in norm_c or "אונקלוס" in norm_c:
+        return (("tanach", "rishonim"), ("Onkelos%", "Targum%"))
+    return (("liturgy",), ("Siddur%", "Machzor%", "Pesach Haggadah%", "Kitzur%"))
+
+
+def iter_explicit_quote_cue_windows(
     raw: str,
     *,
     learning_path: Path | None = None,
-) -> list[tuple[int, int, str, list[tuple[int, int, str, str]], str]]:
-    """Yield `(cue_cs, cue_ce, cue_surface, tok_matches, stopped_gloss_tok)` for explicit Scripture cues in `raw`.
-
-    Each entry in `tok_matches` is `(abs_cs, abs_ce, raw_token, clean_token)` for up to 8 candidate quote words
-    following the cue, stopping at punctuation, `וכו'`/`וגו'`, or `verse_quote_gloss_stop_cues_he`.
-    Active-subject `<verb> הכתוב` clauses (`tanach_verse_cue_subject_verbs_he`) are filtered out.
-    """
+) -> list[ExplicitQuoteCueWindow]:
+    """Yield typed `ExplicitQuoteCueWindow` records across Tanach, Rabbinic, and Liturgical/Targumic quote cues."""
     if not raw:
         return []
     from .adaptive_patterns import load_effective_pattern_set_from_disk, load_effective_pattern_tuple_from_disk
 
-    verse_cues = sorted(
-        load_effective_pattern_tuple_from_disk("tanach_explicit_verse_cues_he", learning_path=learning_path),
-        key=len,
-        reverse=True,
-    )
-    if not verse_cues:
-        return []
     active_subj_verbs = load_effective_pattern_set_from_disk(
         "tanach_verse_cue_subject_verbs_he",
         learning_path=learning_path,
@@ -184,47 +197,90 @@ def iter_explicit_verse_cue_windows(
         norm_quotes(g)
         for g in load_effective_pattern_set_from_disk("verse_quote_gloss_stop_cues_he", learning_path=learning_path)
     }
-    vc_alt = "|".join(re.escape(c) for c in verse_cues)
-    vc_re = re.compile(rf"(?:^|[\s,(\[])([ובלכמשד]?)(?:{vc_alt})(?=\s)")
-    windows: list[tuple[int, int, str, list[tuple[int, int, str, str]], str]] = []
-    for m_vc in vc_re.finditer(raw):
-        vcs = m_vc.start()
-        while vcs < m_vc.end() and raw[vcs] in " \t\n,([":
-            vcs += 1
-        vce = m_vc.end()
-        cue_surf = raw[vcs:vce].strip()
-        if cue_surf.endswith("הכתוב") and len(cue_surf.split()) == 1:
-            pre_words = norm_search_text(raw[max(0, vcs - 18) : vcs], expand_abbr=False).split()
-            if pre_words and pre_words[-1] in active_subj_verbs:
+
+    windows: list[ExplicitQuoteCueWindow] = []
+    seen_cue_starts: set[int] = set()
+    for stratum_id, pat_id in _QUOTE_CUE_STRATA_SPECS:
+        cues = sorted(
+            load_effective_pattern_tuple_from_disk(pat_id, learning_path=learning_path),
+            key=len,
+            reverse=True,
+        )
+        if not cues:
+            continue
+        cue_alt = "|".join(re.escape(norm_quotes(c)).replace(r"\"", '["״]').replace(r"\'", "['׳]") for c in cues)
+        cue_re = re.compile(rf"(?:^|[\s,(\[])([ובלכמשד]{{0,2}})(?:{cue_alt})(?=\s)")
+        for m_qc in cue_re.finditer(raw):
+            vcs = m_qc.start()
+            while vcs < m_qc.end() and raw[vcs] in " \t\n,([":
+                vcs += 1
+            vce = m_qc.end()
+            if any(abs(vcs - prev_s) <= 2 for prev_s in seen_cue_starts):
                 continue
-        tail = raw[vce : min(len(raw), vce + 96)]
-        ws_pos = 0
-        while ws_pos < len(tail) and tail[ws_pos].isspace():
-            ws_pos += 1
-        if ws_pos < len(tail) and tail[ws_pos] == "(":
-            cp = tail.find(")", ws_pos)
-            if 0 < cp <= 24:
-                ws_pos = cp + 1
-                while ws_pos < len(tail) and tail[ws_pos].isspace():
-                    ws_pos += 1
-        sub_tail = tail[ws_pos:]
-        q_base = vce + ws_pos
-        tok_matches: list[tuple[int, int, str, str]] = []
-        stopped_gloss_tok = ""
-        for tm in re.finditer(r"\S+", sub_tail):
-            rt = tm.group(0)
-            clean_rt = norm_quotes(rt.strip('.,;:?!()[]"״“”‘’'))
-            if not clean_rt or clean_rt in ("וגו'", "וגו׳", "וכו'", "וכו׳"):
-                break
-            if clean_rt in gloss_stops:
-                stopped_gloss_tok = clean_rt
-                break
-            tok_matches.append((q_base + tm.start(), q_base + tm.end(), rt, clean_rt))
-            if any(rt.endswith(p) for p in (",", ".", ";", ":", "?", "!", ")", "]")) or len(tok_matches) >= 8:
-                break
-        if len(tok_matches) >= 3:
-            windows.append((vcs, vce, cue_surf, tok_matches, stopped_gloss_tok))
+            cue_surf = raw[vcs:vce].strip()
+            if stratum_id == "tanach" and cue_surf.endswith("הכתוב") and len(cue_surf.split()) == 1:
+                pre_words = norm_search_text(raw[max(0, vcs - 18) : vcs], expand_abbr=False).split()
+                if pre_words and pre_words[-1] in active_subj_verbs:
+                    continue
+            tail = raw[vce : min(len(raw), vce + 112)]
+            ws_pos = 0
+            while ws_pos < len(tail) and tail[ws_pos].isspace():
+                ws_pos += 1
+            if ws_pos < len(tail) and tail[ws_pos] == "(":
+                cp = tail.find(")", ws_pos)
+                if 0 < cp <= 28:
+                    ws_pos = cp + 1
+                    while ws_pos < len(tail) and tail[ws_pos].isspace():
+                        ws_pos += 1
+            sub_tail = tail[ws_pos:]
+            q_base = vce + ws_pos
+            tok_matches: list[tuple[int, int, str, str]] = []
+            stopped_gloss_tok = ""
+            max_toks = 8 if stratum_id == "tanach" else 10
+            for tm in re.finditer(r"\S+", sub_tail):
+                rt = tm.group(0)
+                clean_rt = norm_quotes(rt.strip('.,;:?!()[]"״“”‘’'))
+                if not clean_rt or clean_rt in ("וגו'", "וגו׳", "וכו'", "וכו׳"):
+                    break
+                if clean_rt in gloss_stops:
+                    stopped_gloss_tok = clean_rt
+                    break
+                tok_matches.append((q_base + tm.start(), q_base + tm.end(), rt, clean_rt))
+                if (
+                    any(rt.endswith(p) for p in (",", ".", ";", ":", "?", "!", ")", "]"))
+                    or len(tok_matches) >= max_toks
+                ):
+                    break
+            if len(tok_matches) >= 3:
+                seen_cue_starts.add(vcs)
+                t_cats, t_prefs = _scope_for_quote_cue(stratum_id, cue_surf)
+                windows.append(
+                    ExplicitQuoteCueWindow(
+                        stratum_id=stratum_id,
+                        cue_char_start=vcs,
+                        cue_char_end=vce,
+                        cue_surface_he=cue_surf,
+                        target_categories=t_cats,
+                        target_prefixes=t_prefs,
+                        tokens=tuple(tok_matches),
+                        stopped_gloss_token=stopped_gloss_tok,
+                    )
+                )
+    windows.sort(key=lambda w: (w.cue_char_start, w.cue_char_end))
     return windows
+
+
+def iter_explicit_verse_cue_windows(
+    raw: str,
+    *,
+    learning_path: Path | None = None,
+) -> list[tuple[int, int, str, list[tuple[int, int, str, str]], str]]:
+    """Backward-compatible Tanach slice of `iter_explicit_quote_cue_windows`."""
+    return [
+        (w.cue_char_start, w.cue_char_end, w.cue_surface_he, list(w.tokens), w.stopped_gloss_token)
+        for w in iter_explicit_quote_cue_windows(raw, learning_path=learning_path)
+        if w.stratum_id == "tanach"
+    ]
 
 
 def fold_title_plene(phrase: str) -> str:
@@ -235,7 +291,7 @@ def fold_title_plene(phrase: str) -> str:
     out: list[str] = []
     for w in words:
         replaced = w
-        for plene_w, def_w in _PLENE_TITLE_STEM_MAP:
+        for plene_w, def_w in PLENE_TITLE_PAIRS:
             if w == plene_w:
                 replaced = def_w
                 break
@@ -254,9 +310,12 @@ def is_postpositive_authority_span(raw: str, cs: int, ce: int) -> tuple[bool, in
     """Return `(True, cue_char_start)` when `raw[cs:ce]` is closed by `[,.;:?!)]` and preceded by `[ו]כמ"ש`."""
     if not raw or cs <= 0 or ce > len(raw):
         return False, cs
-    tail = raw[ce : min(len(raw), ce + 14)]
-    # Allow optional trailing honorific `ז"ל` or `שם` before closing punctuation
-    m_close = re.match(r'^(?:\s+(?:ז["״]ל|זצ["״]ל|שם))?\s*[,.;:?!)]', tail)
+    tail = raw[ce : min(len(raw), ce + 24)]
+    # Allow optional trailing honorific `ז"ל`/`שם` or 1-word parsha/book/section locator (`בראשית,`, `בהקדמתו,`, `בפרשתנו,`) before closing punctuation
+    m_close = re.match(
+        r"^(?:\s+(?:ז[\"״]ל|זצ[\"״]ל|שם|בהקדמתו|בפרשתנו|בפ[\"״׳']\s*[א-ת]{2,9}|בראשית|שמות|ויקרא|במדבר|דברים|ח[\"״][א-ד]))?\s*[,.;:?!)]",
+        tail,
+    )
     if m_close is None:
         return False, cs
     pre = raw[max(0, cs - 28) : cs]
@@ -383,6 +442,11 @@ def _has_bibliographic_frame(raw: str, cs: int, ce: int) -> tuple[bool, str]:
     return bool(has_pre or loc_str or has_post_cue), loc_str
 
 
+_TOSAFOT_ABSTRACT_COMPLEMENTS: frozenset[str] = frozenset(
+    {"כח", "כוח", "אור", "קדושה", "טהרה", "שמחה", "ברכה", "חיים", "דעת", "חכמה", "התלהבות", "מעלה", "שכר", "טובה"}
+)
+
+
 def extract_segment_obligations(
     seg: dict[str, Any],
     *,
@@ -391,6 +455,7 @@ def extract_segment_obligations(
     sqlite_cur: sqlite3.Cursor,
     non_source_aliases: set[str] | None = None,
     ner_spans: list[dict[str, Any]] | None = None,
+    existing_citations: Sequence[Mapping[str, Any]] = (),
 ) -> list[dict[str, Any]]:
     """Harvest Tier 1 and Tier 2 reference obligations from one segment."""
     raw = str(seg.get("source_raw") or "")
@@ -421,6 +486,14 @@ def extract_segment_obligations(
             ent, loc_in_phrase = auth_hit
             has_frame, post_loc = _has_bibliographic_frame(raw, cs, ce)
             locator = loc_in_phrase or post_loc
+            # Guard: Definite `עץ החיים` (`עה"ח`, especially paired with `עץ הדעת` / `הדטו"ר`) without bibliographic framing is the Biblical Tree of Life, not *Sefer Etz Chaim*
+            if (
+                str(ent.get("authority_id") or "") in ("etz_chaim", "auto_etz_chaim")
+                and not has_frame
+                and not locator
+                and norm_quotes(exp).strip().endswith("עץ החיים")
+            ):
+                continue
             tier = (
                 "tier1" if (has_frame or ent.get("category") != "tanach") and (has_frame or len(abbr) >= 4) else "tier2"
             )
@@ -495,6 +568,33 @@ def extract_segment_obligations(
             seen_spans.add(key)
             has_frame, post_loc = _has_bibliographic_frame(raw, ts, te)
             locator = loc_in_phrase or post_loc
+            aid_b = str(ent.get("authority_id") or "")
+            # Guard 1: Bare Aramaic baraita opener `דתניא`/`כדתניא` is not the Chassidic work *Tanya*
+            if (
+                aid_b == "auto_tanya"
+                and not has_frame
+                and not locator
+                and _norm_tok(raw[ts:te]).startswith(("ד", "כד"))
+            ):
+                continue
+            # Guard 2: Ordinary Hebrew noun construct `בתוספות כח / בתוספות קדושה` ("with added strength/holiness") is not *Tosafot*
+            if aid_b == "tosafot" and not has_frame and not locator and i + span_len < n_rt:
+                nxt_clean = norm_search_text(_norm_tok(raw_toks[i + span_len][2]), expand_abbr=False)
+                if nxt_clean in _TOSAFOT_ABSTRACT_COMPLEMENTS:
+                    continue
+            # Guard 3: Auto-seeded multi-word work titles homonymous with Biblical/liturgical phrases (`כתונת פסים`, `בית יוסף`, `נחלת יעקב`, `אור זרוע לצדיק`, `תורה אור`, `ישמח משה`)
+            if aid_b.startswith("auto_") and not has_frame and not locator:
+                inside_quote = any(
+                    str(ec.get("category") or "") in ("tanach", "liturgy")
+                    and any(
+                        int(anc.get("char_start") or 0) <= ts and te <= int(anc.get("char_end") or 0)
+                        for anc in [ec.get("source_anchor") or {}, *(ec.get("extra_anchors") or [])]
+                    )
+                    for ec in existing_citations
+                )
+                surf_first = _norm_tok(raw_toks[i][2])
+                if inside_quote or not surf_first.startswith(("ב", "וב", "שב", "כב", "לב", "מב", "דב")):
+                    continue
             tier = "tier1" if (has_frame or locator) else "tier2"
             obligations.append(
                 {
@@ -915,6 +1015,7 @@ def audit_maamar_obligations(
             store=store,
             sqlite_cur=sqlite_cur,
             ner_spans=(ner_spans_by_seg.get(si) if ner_spans_by_seg is not None else None),
+            existing_citations=scits,
         )
         for ob in seg_obs:
             aid = str(ob.get("authority_id") or "")
@@ -1075,24 +1176,52 @@ def mine_and_record_note88_pattern_feedback(
     store: AdaptiveLearningStore,
     *,
     run_id: str,
+    registry_path: Path | None = None,
 ) -> int:
-    """Mine verified corpus evidence and record adaptive feedback for all 7 Note 88 declarative pattern groups."""
+    """Mine verified corpus evidence for all declarative Note 88 pattern groups and indirect witness rules."""
     from .adaptive_patterns import (
-        compile_adaptive_regex,
         get_effective_pattern_tokens,
         get_effective_pattern_tuple,
         record_pattern_feedback,
     )
+    from .disciple_witnesses import iter_indirect_witness_cue_spans, record_disciple_witness_learning
     from .hebrew_norm import strip_proclitic_prefix
 
     post_cues = get_effective_pattern_tuple("postpositive_attribution_cues_he", store)
     verse_cues = sorted(get_effective_pattern_tuple("tanach_explicit_verse_cues_he", store), key=len, reverse=True)
+    rab_cues = sorted(get_effective_pattern_tuple("rabbinic_explicit_quote_cues_he", store), key=len, reverse=True)
+    lit_cues = sorted(
+        get_effective_pattern_tuple("liturgy_targum_explicit_quote_cues_he", store), key=len, reverse=True
+    )
     subj_verbs = get_effective_pattern_tokens("tanach_verse_cue_subject_verbs_he", store)
     gloss_stops = {norm_quotes(t) for t in get_effective_pattern_tokens("verse_quote_gloss_stop_cues_he", store)}
-    ari_cues = sorted(get_effective_pattern_tuple("arizal_likkutei_torah_cues_he", store), key=len, reverse=True)
-    ari_re = compile_adaptive_regex("arizal_likkutei_torah_cues_he", store, prefix_expr=r"ב?", quote_flexible=True)
     topic_stems = get_effective_pattern_tokens("topic_framing_prepositions_he", store)
     part_stems = get_effective_pattern_tokens("quote_left_edge_particle_stems_he", store)
+
+    rab_cats = frozenset(
+        {"bavli", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha", "yerushalmi", "zohar_kabbalah"}
+    )
+    lit_cats = frozenset({"liturgy", "tanach", "rishonim"})
+
+    def _matches_pre_cue(pre_text: str, cue_seeds: Sequence[str]) -> str:
+        for sc in cue_seeds:
+            sc_n = norm_quotes(sc)
+            idx0 = len(pre_text) - len(sc_n)
+            if (
+                idx0 >= 0
+                and pre_text.endswith(sc_n)
+                and (idx0 == 0 or pre_text[idx0 - 1].isspace() or pre_text[idx0 - 1] in ",([")
+            ):
+                return sc
+            for p_len in (1, 2):
+                idx_p = len(pre_text) - len(sc_n) - p_len
+                if idx_p >= 0 and pre_text[idx_p + p_len :] == sc_n:
+                    pref_c = pre_text[idx_p : idx_p + p_len]
+                    if (idx_p == 0 or pre_text[idx_p - 1].isspace() or pre_text[idx_p - 1] in ",([") and (
+                        is_valid_proclitic_prefix(pref_c) or pref_c in ("ד", "כד", "בד", "וד", "לד", "מד")
+                    ):
+                        return sc
+        return ""
 
     recorded_total = 0
     for doc in shard_docs:
@@ -1112,9 +1241,10 @@ def mine_and_record_note88_pattern_feedback(
         observed: dict[str, set[str]] = {
             "postpositive_attribution_cues_he": set(),
             "tanach_explicit_verse_cues_he": set(),
+            "rabbinic_explicit_quote_cues_he": set(),
+            "liturgy_targum_explicit_quote_cues_he": set(),
             "tanach_verse_cue_subject_verbs_he": set(),
             "verse_quote_gloss_stop_cues_he": set(),
-            "arizal_likkutei_torah_cues_he": set(),
             "topic_framing_prepositions_he": set(),
             "quote_left_edge_particle_stems_he": set(),
         }
@@ -1138,19 +1268,28 @@ def mine_and_record_note88_pattern_feedback(
                     if not has_tanach_right_after:
                         observed["tanach_verse_cue_subject_verbs_he"].add(v_word)
 
-            # Arizal Likkutei HaTorah verified witness confirmations
-            for m_ari in ari_re.finditer(raw):
-                ari_end = m_ari.end()
-                if any(
-                    c.get("category") == "zohar_kabbalah"
-                    and ari_end <= int((c.get("source_anchor") or {}).get("char_start") or -1) <= ari_end + 8
-                    for c in scits
-                ):
-                    surf_a = norm_quotes(m_ari.group(0)).lstrip("ובשד")
-                    for seed_a in ari_cues:
-                        if norm_quotes(seed_a) == surf_a:
-                            observed["arizal_likkutei_torah_cues_he"].add(seed_a)
-                            break
+            # Indirect / parallel-redaction witness confirmations (`core_citation.learned_disciple_witnesses`)
+            for _ics, ice, irule in iter_indirect_witness_cue_spans(raw, registry_path=registry_path):
+                for c in scits:
+                    sref_c = str(c.get("sefaria_ref") or "")
+                    sa_c = c.get("source_anchor")
+                    if not isinstance(sa_c, Mapping):
+                        continue
+                    ccs = int(sa_c.get("char_start") or -1)
+                    if ice <= ccs <= ice + 14 and any(
+                        sref_c.startswith(pf.rstrip("%")) for pf in irule.disciple_sefaria_prefixes if pf.rstrip("%")
+                    ):
+                        if record_disciple_witness_learning(
+                            store,
+                            master_id=irule.master_id,
+                            clause_he=str(sa_c.get("exact_text") or ""),
+                            sefaria_ref=sref_c,
+                            he_ref=str(c.get("display_ref_he") or ""),
+                            source_id=mid,
+                            run_id=f"{run_id}:indirect:{irule.master_id}:{mid}:{si}",
+                        ):
+                            recorded_total += 1
+                        break
 
             for c in scits:
                 sa = c.get("source_anchor")
@@ -1159,6 +1298,7 @@ def mine_and_record_note88_pattern_feedback(
                 cs = int(sa.get("char_start") or 0)
                 ce = int(sa.get("char_end") or 0)
                 ex = str(sa.get("exact_text") or "")
+                cat = str(c.get("category") or "")
                 if ce <= cs or not ex:
                     continue
 
@@ -1170,19 +1310,29 @@ def mine_and_record_note88_pattern_feedback(
                         observed["postpositive_attribution_cues_he"].add(pc)
                         break
 
-                # Explicit Tanach verse cue immediately before Tanach anchor + gloss stop immediately after
-                if c.get("category") == "tanach":
-                    pre_vc = norm_quotes(raw[max(0, cs - 36) : cs]).rstrip()
-                    for vc in verse_cues:
-                        vc_n = norm_quotes(vc)
-                        if pre_vc.endswith(vc_n) or any(pre_vc.endswith(f"{p}{vc_n}") for p in "ובלכמשד"):
-                            observed["tanach_explicit_verse_cues_he"].add(vc)
-                            after_tok_m = re.match(r"^[\s,.;:]*(\S+)", raw[ce : min(len(raw), ce + 24)])
-                            if after_tok_m is not None:
-                                aft_clean = norm_quotes(after_tok_m.group(1).strip('.,;:?!()[]"״“”‘’'))
-                                if aft_clean in gloss_stops:
-                                    observed["verse_quote_gloss_stop_cues_he"].add(aft_clean)
-                            break
+                # Multi-stratum explicit quote cues immediately before citation anchor + gloss stop immediately after
+                pre_qc = norm_quotes(raw[max(0, cs - 40) : cs]).rstrip()
+                matched_cue_group = ""
+                matched_seed = ""
+                if cat == "tanach":
+                    matched_seed = _matches_pre_cue(pre_qc, verse_cues)
+                    if matched_seed:
+                        matched_cue_group = "tanach_explicit_verse_cues_he"
+                if not matched_seed and cat in rab_cats:
+                    matched_seed = _matches_pre_cue(pre_qc, rab_cues)
+                    if matched_seed:
+                        matched_cue_group = "rabbinic_explicit_quote_cues_he"
+                if not matched_seed and cat in lit_cats:
+                    matched_seed = _matches_pre_cue(pre_qc, lit_cues)
+                    if matched_seed:
+                        matched_cue_group = "liturgy_targum_explicit_quote_cues_he"
+                if matched_cue_group and matched_seed:
+                    observed[matched_cue_group].add(matched_seed)
+                    after_tok_m = re.match(r"^[\s,.;:]*(\S+)", raw[ce : min(len(raw), ce + 24)])
+                    if after_tok_m is not None:
+                        aft_clean = norm_quotes(after_tok_m.group(1).strip('.,;:?!()[]"״“”‘’'))
+                        if aft_clean in gloss_stops:
+                            observed["verse_quote_gloss_stop_cues_he"].add(aft_clean)
 
                 # Pre-complementizer topic-framing preposition (`בענין <NP> שישראל...`)
                 first_w = _norm_tok(ex.split()[0]) if ex.split() else ""
