@@ -4175,7 +4175,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -4228,7 +4228,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7336,
+          "composite_score": 0.7333,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -4301,7 +4301,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -4358,7 +4358,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7876,
+          "composite_score": 0.7848,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -4415,7 +4415,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5008,
+          "composite_score": 0.4928,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -4452,6 +4452,68 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-iv-vayeshev-5678-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 121,
+        "char_end": 148,
+        "exact_text": "לא שלותי ולא שקטתי ולא נחתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "איוב ג׳:כ״ו",
+      "sefaria_ref": "Job 3:26",
+      "sefaria_url": "https://www.sefaria.org/Job_3.26",
+      "canonical_excerpt_he": "לֹ֤א שָׁלַ֨וְתִּי ׀ וְלֹ֖א שָׁקַ֥טְתִּי וְֽלֹא־נָ֗חְתִּי וַיָּ֥בֹא רֹֽגֶז׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayeshev-5678-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5678-01-s05-01",
+          "sefaria_ref": "Bereshit Rabbah 84:3",
+          "display_he": "בראשית רבה פ״ד:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-f99b1d3c",
+      "angle_label_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-s05-01",
       "seg_index": 5,
       "source_anchor": {
@@ -4483,7 +4545,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6581,
+          "composite_score": 0.6562,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -4525,20 +4587,20 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayeshev-5678-01-s05-01",
-      "seg_index": 5,
+      "citation_id": "cit-iv-vayeshev-5678-01-s06-01",
+      "seg_index": 6,
       "source_anchor": {
-        "char_start": 121,
-        "char_end": 148,
-        "exact_text": "לא שלותי ולא שקטתי ולא נחתי"
+        "char_start": 17,
+        "char_end": 35,
+        "exact_text": "וישלחהו מעמק חברון"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "איוב ג׳:כ״ו",
-      "sefaria_ref": "Job 3:26",
-      "sefaria_url": "https://www.sefaria.org/Job_3.26",
-      "canonical_excerpt_he": "לֹ֤א שָׁלַ֨וְתִּי ׀ וְלֹ֖א שָׁקַ֥טְתִּי וְֽלֹא־נָ֗חְתִּי וַיָּ֥בֹא רֹֽגֶז׃ {פ}",
+      "display_ref_he": "בראשית ל״ז:י״ד",
+      "sefaria_ref": "Genesis 37:14",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.14",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר ל֗וֹ לֶךְ־נָ֨א רְאֵ֜ה אֶת־שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת־שְׁל֣וֹם הַצֹּ֔אן וַהֲשִׁבֵ֖נִי דָּבָ֑ר וַיִּשְׁלָחֵ֙הוּ֙ מֵעֵ֣מֶק חֶבְר֔וֹן וַיָּבֹ֖א שְׁכֶֽמָה׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -4548,12 +4610,12 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayeshev-5678-01-s05-01",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayeshev-5678-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -4561,7 +4623,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -4575,15 +4637,21 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5678-01-s05-01",
-          "sefaria_ref": "Bereshit Rabbah 84:3",
-          "display_he": "בראשית רבה פ״ד:ג׳",
+          "citation_id": "cit-vayeshev-5678-01-s06-01",
+          "sefaria_ref": "Bereshit Rabbah 84:13",
+          "display_he": "בראשית רבה פ״ד:י״ג",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-f99b1d3c",
-      "angle_label_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים",
+      "quote_spans": [
+        [
+          102,
+          138
+        ]
+      ],
+      "angle_id": "ang-e82b3021",
+      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
       "apparatus_tier": "makor"
     },
     {
@@ -4614,7 +4682,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8333,
+          "composite_score": 0.8319,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -4661,74 +4729,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayeshev-5678-01-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 17,
-        "char_end": 35,
-        "exact_text": "וישלחהו מעמק חברון"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ל״ז:י״ד",
-      "sefaria_ref": "Genesis 37:14",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.14",
-      "canonical_excerpt_he": "וַיֹּ֣אמֶר ל֗וֹ לֶךְ־נָ֨א רְאֵ֜ה אֶת־שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת־שְׁל֣וֹם הַצֹּ֔אן וַהֲשִׁבֵ֖נִי דָּבָ֑ר וַיִּשְׁלָחֵ֙הוּ֙ מֵעֵ֣מֶק חֶבְר֔וֹן וַיָּבֹ֖א שְׁכֶֽמָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayeshev-5678-01-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5678-01-s06-01",
-          "sefaria_ref": "Bereshit Rabbah 84:13",
-          "display_he": "בראשית רבה פ״ד:י״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          102,
-          138
-        ]
-      ],
-      "angle_id": "ang-e82b3021",
-      "angle_label_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5678-01-s06-02",
       "seg_index": 6,
       "source_anchor": {
@@ -4754,7 +4754,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7762,
+          "composite_score": 0.7741,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -4927,6 +4927,59 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayeshev-5678-01-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 531,
+        "char_end": 544,
+        "exact_text": "קומי לך רעיתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שיר השירים ב׳:י׳",
+      "sefaria_ref": "Song of Songs 2:10",
+      "canonical_excerpt_he": "עָנָ֥ה דוֹדִ֖י וְאָ֣מַר לִ֑י ק֥וּמִי לָ֛ךְ רַעְיָתִ֥י יָפָתִ֖י וּלְכִי־לָֽךְ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayeshev-5678-01-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_2.10",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_2.10",
+      "angle_id": "ang-35623aad",
+      "angle_label_he": "קושיות על המדרש שיוסף הלך להשלים גזירת ועבדום וענו אותם",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-s07-01",
       "seg_index": 7,
       "source_anchor": {
@@ -4953,7 +5006,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9198,
+          "composite_score": 0.9191,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -5012,7 +5065,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5451,
+          "composite_score": 0.5375,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -5069,7 +5122,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7449,
+          "composite_score": 0.7457,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -5122,7 +5175,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9261,
+          "composite_score": 0.9253,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5178,7 +5231,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5237,7 +5290,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7774,
+          "composite_score": 0.7742,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -5296,7 +5349,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6277,
+          "composite_score": 0.622,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -5381,6 +5434,59 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayeshev-5678-01-s09-01",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 413,
+        "char_end": 439,
+        "exact_text": "קומי לך רעיתי יפתי ולכי לך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שיר השירים ב׳:י׳",
+      "sefaria_ref": "Song of Songs 2:10",
+      "canonical_excerpt_he": "עָנָ֥ה דוֹדִ֖י וְאָ֣מַר לִ֑י ק֥וּמִי לָ֛ךְ רַעְיָתִ֥י יָפָתִ֖י וּלְכִי־לָֽךְ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayeshev-5678-01-s09-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_2.10",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_2.10",
+      "angle_id": "ang-35623aad",
+      "angle_label_he": "קושיות על המדרש שיוסף הלך להשלים גזירת ועבדום וענו אותם",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-s09-05",
       "seg_index": 9,
       "source_anchor": {
@@ -5406,7 +5512,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s09-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5459,7 +5565,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s09-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -5519,7 +5625,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s09-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5578,7 +5684,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.685,
+          "composite_score": 0.6846,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -5653,7 +5759,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6359,
+          "composite_score": 0.6307,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -5713,7 +5819,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5769,7 +5875,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4818,
+          "composite_score": 0.4727,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
@@ -5819,7 +5925,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -5869,7 +5975,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s11-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -5928,7 +6034,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5855,
+          "composite_score": 0.5788,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
@@ -6000,7 +6106,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7921,
+          "composite_score": 0.7892,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -6069,7 +6175,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s12-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9327,
+          "composite_score": 0.9323,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6121,7 +6227,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s12-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6173,7 +6279,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s12-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6230,7 +6336,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6705,
+          "composite_score": 0.6657,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -6288,7 +6394,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s13-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.774,
+          "composite_score": 0.7711,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -6345,7 +6451,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s13-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8043,
+          "composite_score": 0.8014,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -6402,7 +6508,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7463,
+          "composite_score": 0.7465,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -6512,7 +6618,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -6571,7 +6677,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9377,
+          "composite_score": 0.9374,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6628,7 +6734,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7096,
+          "composite_score": 0.7082,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -6686,7 +6792,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6799,7 +6905,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s14-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6857,7 +6963,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -6915,7 +7021,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7923,
+          "composite_score": 0.7899,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -6950,75 +7056,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s15-03",
-      "seg_index": 15,
-      "source_anchor": {
-        "char_start": 225,
-        "char_end": 321,
-        "exact_text": "וישב יעקב בארץ מגורי אביו, ובזוה\"ק מאי מגורי אביו כד\"א מגור מסביב דכל יומוי הוה דחול והוה בדחילו"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, וישב א׳:כ׳",
-      "sefaria_ref": "Zohar, Vayeshev 1:20",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.20",
-      "canonical_excerpt_he": "תָּא חֲזֵי, וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו, מַאי מְגוּרֵי אָבִיו, כְּמָה דְאַתְּ אָמֵר, (ירמיהו ו׳:כ״ה) מָגוֹר מִסָבִיב, דְּכָל יוֹמוֹי הֲוָה דָחִיל וְהֲוָה בִּדְחִילוּ: וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו. רִבִּי אֶלְעָזָר אָמַר, דְאִתְקַשַּׁר וְיָתִיב בְּהַהוּא אֲתַר דְּאִתְאֲחִיד בַּחשֶׁךְ. אֶרֶץ מְגוּרֵי אָבִיו דַּיְיקָא, בְּאֶרֶץ כְּנָעַן, אִתְקַשַּׁר אַתְרָא בְּאַתְרֵיהּ. מְגוּרֵי אָבִיו, דָּא דִינָא קַשְׁיָא. בְּאֶרֶץ מְגוּרֵי אָבִיו, כְּמָה דְאִתְּמָר הַהוּא דִינָא רַפְיָא דְּאִיהִי אֶרֶץ, דְּאִתְאַחִיד מִן דִּינָא קַשְׁיָא...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בין דחול לדחיל בצירוף מילת הקישור ובזוה\"ק וקיצור כד\"א"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5678-01-s15-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.66,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.7688,
-            "relevance": 0.8654,
-            "topic_alignment": 0.8397,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.20",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5678-01-s15-02",
-          "sefaria_ref": "Genesis 37:1",
-          "display_he": "בראשית ל״ז:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          12,
-          180
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5678-01-s15-02",
       "seg_index": 15,
       "source_anchor": {
@@ -7044,7 +7081,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s15-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -7087,6 +7124,75 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vayeshev-5678-01-s15-03",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 225,
+        "char_end": 321,
+        "exact_text": "וישב יעקב בארץ מגורי אביו, ובזוה\"ק מאי מגורי אביו כד\"א מגור מסביב דכל יומוי הוה דחול והוה בדחילו"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, וישב א׳:כ׳",
+      "sefaria_ref": "Zohar, Vayeshev 1:20",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.20",
+      "canonical_excerpt_he": "תָּא חֲזֵי, וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו, מַאי מְגוּרֵי אָבִיו, כְּמָה דְאַתְּ אָמֵר, (ירמיהו ו׳:כ״ה) מָגוֹר מִסָבִיב, דְּכָל יוֹמוֹי הֲוָה דָחִיל וְהֲוָה בִּדְחִילוּ: וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו. רִבִּי אֶלְעָזָר אָמַר, דְאִתְקַשַּׁר וְיָתִיב בְּהַהוּא אֲתַר דְּאִתְאֲחִיד בַּחשֶׁךְ. אֶרֶץ מְגוּרֵי אָבִיו דַּיְיקָא, בְּאֶרֶץ כְּנָעַן, אִתְקַשַּׁר אַתְרָא בְּאַתְרֵיהּ. מְגוּרֵי אָבִיו, דָּא דִינָא קַשְׁיָא. בְּאֶרֶץ מְגוּרֵי אָבִיו, כְּמָה דְאִתְּמָר הַהוּא דִינָא רַפְיָא דְּאִיהִי אֶרֶץ, דְּאִתְאַחִיד מִן דִּינָא קַשְׁיָא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "חילוף נוסח בין דחול לדחיל בצירוף מילת הקישור ובזוה\"ק וקיצור כד\"א"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5678-01-s15-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6603,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7688,
+            "relevance": 0.8654,
+            "topic_alignment": 0.8397,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH",
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.20",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5678-01-s15-02",
+          "sefaria_ref": "Genesis 37:1",
+          "display_he": "בראשית ל״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          12,
+          180
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-s15-04",
       "seg_index": 15,
       "source_anchor": {
@@ -7112,7 +7218,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s15-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7170,7 +7276,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s15-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7228,7 +7334,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7280,7 +7386,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s16-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7762,
+          "composite_score": 0.7741,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -7346,7 +7452,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s16-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8159,
+          "composite_score": 0.8135,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -7418,7 +7524,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8192,
+          "composite_score": 0.8166,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
@@ -7476,7 +7582,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6557,
+          "composite_score": 0.6518,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -7547,7 +7653,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9327,
+          "composite_score": 0.9323,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7599,7 +7705,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7658,7 +7764,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7824,
+          "composite_score": 0.7796,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -7715,7 +7821,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8832,
+          "composite_score": 0.8816,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
@@ -7773,7 +7879,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8441,
+          "composite_score": 0.8422,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -7829,7 +7935,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -7882,7 +7988,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7662,
+          "composite_score": 0.7627,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -7939,7 +8045,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s17-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7676,
+          "composite_score": 0.7645,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -8004,7 +8110,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9043,
+          "composite_score": 0.9034,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -8121,7 +8227,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-01-s18-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7393,
+          "composite_score": 0.7356,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -8179,7 +8285,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5678-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7781,
+          "composite_score": 0.775,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -8238,7 +8344,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s18-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8463,
+          "composite_score": 0.8446,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -8294,7 +8400,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s18-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -8355,7 +8461,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5678-01-s19-314",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5891,
+          "composite_score": 0.5835,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
@@ -8412,7 +8518,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s19-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -8469,7 +8575,7 @@
         "audit_id": "aud-cit-vayeshev-5678-01-s19-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8338,
+          "composite_score": 0.8318,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {

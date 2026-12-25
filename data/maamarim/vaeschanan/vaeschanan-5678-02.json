@@ -1221,7 +1221,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5678-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9113,
+          "composite_score": 0.9109,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1279,7 +1279,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8689,
+          "composite_score": 0.8675,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
@@ -1337,7 +1337,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1420,7 +1420,7 @@
         "audit_id": "aud-cit-cue-vaeschanan-5678-02-s02-080",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8162,
+          "composite_score": 0.8145,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1527,7 +1527,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9176,
+          "composite_score": 0.9165,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1580,6 +1580,63 @@
         }
       ],
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-vc-vaeschanan-5678-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 321,
+        "char_end": 342,
+        "exact_text": "השוכן אתם בתוך טמאותם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא ט״ז:ט״ז",
+      "sefaria_ref": "Leviticus 16:16",
+      "canonical_excerpt_he": "וְכִפֶּ֣ר עַל־הַקֹּ֗דֶשׁ מִטֻּמְאֹת֙ בְּנֵ֣י יִשְׂרָאֵ֔ל וּמִפִּשְׁעֵיהֶ֖ם לְכׇל־חַטֹּאתָ֑ם וְכֵ֤ן יַעֲשֶׂה֙ לְאֹ֣הֶל מוֹעֵ֔ד הַשֹּׁכֵ֣ן אִתָּ֔ם בְּת֖וֹךְ טֻמְאֹתָֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vaeschanan-5678-02-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Leviticus_16.16",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_16.16",
+      "quote_spans": [
+        [
+          126,
+          165
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-10",
@@ -1659,23 +1716,21 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8313,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "CC-BY-SA",
@@ -1718,7 +1773,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9327,
+          "composite_score": 0.9323,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1869,7 +1924,7 @@
         "audit_id": "aud-cit-vaeschanan-5678-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T00:06:40.351543+00:00",
+  "generated_at": "2026-12-25T03:06:28.836357+00:00",
   "total_books": 342,
-  "total_loci": 3251,
-  "total_appearances": 5900,
+  "total_loci": 3275,
+  "total_appearances": 5950,
   "corpora": [
     {
       "corpus_id": "tanach",
@@ -11,43 +11,43 @@
       "order": 1,
       "shard_path": "data/indexes/sources/tanach.json",
       "book_count": 37,
-      "locus_count": 944,
-      "appearance_count": 2021,
+      "locus_count": 968,
+      "appearance_count": 2065,
       "books": [
         {
           "book_slug": "genesis",
           "title_he": "בראשית",
           "canonical_order": 1,
-          "locus_count": 243,
-          "appearance_count": 720
+          "locus_count": 244,
+          "appearance_count": 725
         },
         {
           "book_slug": "exodus",
           "title_he": "שמות",
           "canonical_order": 2,
-          "locus_count": 57,
-          "appearance_count": 107
+          "locus_count": 60,
+          "appearance_count": 113
         },
         {
           "book_slug": "leviticus",
           "title_he": "ויקרא",
           "canonical_order": 3,
-          "locus_count": 15,
-          "appearance_count": 21
+          "locus_count": 20,
+          "appearance_count": 26
         },
         {
           "book_slug": "numbers",
           "title_he": "במדבר",
           "canonical_order": 4,
           "locus_count": 34,
-          "appearance_count": 59
+          "appearance_count": 60
         },
         {
           "book_slug": "deuteronomy",
           "title_he": "דברים",
           "canonical_order": 5,
-          "locus_count": 64,
-          "appearance_count": 123
+          "locus_count": 65,
+          "appearance_count": 127
         },
         {
           "book_slug": "joshua",
@@ -68,7 +68,7 @@
           "title_he": "שמואל א",
           "canonical_order": 8,
           "locus_count": 16,
-          "appearance_count": 31
+          "appearance_count": 32
         },
         {
           "book_slug": "ii-samuel",
@@ -95,29 +95,29 @@
           "book_slug": "isaiah",
           "title_he": "ישעיהו",
           "canonical_order": 12,
-          "locus_count": 75,
-          "appearance_count": 144
+          "locus_count": 76,
+          "appearance_count": 146
         },
         {
           "book_slug": "jeremiah",
           "title_he": "ירמיהו",
           "canonical_order": 13,
-          "locus_count": 28,
-          "appearance_count": 40
+          "locus_count": 30,
+          "appearance_count": 42
         },
         {
           "book_slug": "ezekiel",
           "title_he": "יחזקאל",
           "canonical_order": 14,
           "locus_count": 25,
-          "appearance_count": 53
+          "appearance_count": 54
         },
         {
           "book_slug": "hosea",
           "title_he": "הושע",
           "canonical_order": 15,
           "locus_count": 9,
-          "appearance_count": 12
+          "appearance_count": 13
         },
         {
           "book_slug": "joel",
@@ -158,8 +158,8 @@
           "book_slug": "habakkuk",
           "title_he": "חבקוק",
           "canonical_order": 21,
-          "locus_count": 2,
-          "appearance_count": 9
+          "locus_count": 3,
+          "appearance_count": 10
         },
         {
           "book_slug": "zephaniah",
@@ -193,15 +193,15 @@
           "book_slug": "psalms",
           "title_he": "תהלים",
           "canonical_order": 26,
-          "locus_count": 114,
-          "appearance_count": 209
+          "locus_count": 118,
+          "appearance_count": 215
         },
         {
           "book_slug": "proverbs",
           "title_he": "משלי",
           "canonical_order": 27,
-          "locus_count": 56,
-          "appearance_count": 144
+          "locus_count": 57,
+          "appearance_count": 145
         },
         {
           "book_slug": "job",
@@ -214,22 +214,22 @@
           "book_slug": "song-of-songs",
           "title_he": "שיר השירים",
           "canonical_order": 29,
-          "locus_count": 15,
-          "appearance_count": 25
+          "locus_count": 17,
+          "appearance_count": 30
         },
         {
           "book_slug": "lamentations",
           "title_he": "איכה",
           "canonical_order": 30,
-          "locus_count": 6,
-          "appearance_count": 6
+          "locus_count": 7,
+          "appearance_count": 7
         },
         {
           "book_slug": "ecclesiastes",
           "title_he": "קהלת",
           "canonical_order": 31,
-          "locus_count": 26,
-          "appearance_count": 40
+          "locus_count": 27,
+          "appearance_count": 41
         },
         {
           "book_slug": "esther",
@@ -263,8 +263,8 @@
           "book_slug": "i-chronicles",
           "title_he": "דברי הימים א",
           "canonical_order": 36,
-          "locus_count": 5,
-          "appearance_count": 5
+          "locus_count": 6,
+          "appearance_count": 6
         },
         {
           "book_slug": "ii-chronicles",
@@ -282,7 +282,7 @@
       "shard_path": "data/indexes/sources/bavli.json",
       "book_count": 37,
       "locus_count": 345,
-      "appearance_count": 678,
+      "appearance_count": 680,
       "books": [
         {
           "book_slug": "berakhot",
@@ -485,7 +485,7 @@
           "title_he": "זבחים",
           "canonical_order": 29,
           "locus_count": 4,
-          "appearance_count": 5
+          "appearance_count": 7
         },
         {
           "book_slug": "menachot",
@@ -605,7 +605,7 @@
       "shard_path": "data/indexes/sources/mishnah_tosefta.json",
       "book_count": 12,
       "locus_count": 30,
-      "appearance_count": 49,
+      "appearance_count": 50,
       "books": [
         {
           "book_slug": "mishnah-tosefta",
@@ -654,7 +654,7 @@
           "title_he": "משנה ותוספתא משנה פאה",
           "canonical_order": 7,
           "locus_count": 1,
-          "appearance_count": 1
+          "appearance_count": 2
         },
         {
           "book_slug": "mishnah-sukkah",
@@ -1051,14 +1051,14 @@
       "shard_path": "data/indexes/sources/zohar_kabbalah.json",
       "book_count": 20,
       "locus_count": 282,
-      "appearance_count": 422,
+      "appearance_count": 423,
       "books": [
         {
           "book_slug": "zohar",
           "title_he": "זוהר הקדוש",
           "canonical_order": 1,
           "locus_count": 176,
-          "appearance_count": 280
+          "appearance_count": 281
         },
         {
           "book_slug": "zohar-chadash",
@@ -1682,7 +1682,7 @@
       "shard_path": "data/indexes/sources/maharal.json",
       "book_count": 11,
       "locus_count": 107,
-      "appearance_count": 141,
+      "appearance_count": 142,
       "books": [
         {
           "book_slug": "netzach-yisrael",
@@ -1710,7 +1710,7 @@
           "title_he": "גור אריה",
           "canonical_order": 4,
           "locus_count": 26,
-          "appearance_count": 32
+          "appearance_count": 33
         },
         {
           "book_slug": "tiferet-yisrael",
@@ -2481,14 +2481,14 @@
       "shard_path": "data/indexes/sources/liturgy.json",
       "book_count": 4,
       "locus_count": 42,
-      "appearance_count": 111,
+      "appearance_count": 112,
       "books": [
         {
           "book_slug": "siddur-ashkenaz",
           "title_he": "סידור ותפילה",
           "canonical_order": 1,
           "locus_count": 37,
-          "appearance_count": 100
+          "appearance_count": 101
         },
         {
           "book_slug": "pesach-haggadah",

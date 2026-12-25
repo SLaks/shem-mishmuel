@@ -576,7 +576,7 @@
         "audit_id": "aud-cit-vayechi-5672-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7822,
+          "composite_score": 0.7806,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -631,7 +631,7 @@
         "audit_id": "aud-cit-vayechi-5672-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9541,
+          "composite_score": 0.9544,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -768,7 +768,7 @@
         "audit_id": "aud-cit-vayechi-5672-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -821,7 +821,7 @@
         "audit_id": "aud-cit-vayechi-5672-03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -880,7 +880,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-03-s01-047",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -939,7 +939,7 @@
         "audit_id": "aud-cit-mem-vayechi-5672-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -971,6 +971,68 @@
       "apparatus_tier": "remez"
     },
     {
+      "citation_id": "cit-vc-vayechi-5672-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 427,
+        "char_end": 448,
+        "exact_text": "בן יצהר בן קהת בן לוי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברי הימים א ו׳:כ״ג",
+      "sefaria_ref": "I Chronicles 6:23",
+      "canonical_excerpt_he": "בֶּן־יִצְהָ֣ר בֶּן־קְהָ֔ת בֶּן־לֵוִ֖י בֶּן־יִשְׂרָאֵֽל׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5672-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/I_Chronicles_6.23",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/I_Chronicles_6.23",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5672-03-s01-048",
+          "sefaria_ref": "Rashi on Genesis 49:6:3",
+          "display_he": "רש\"י על בראשית מ״ט:ו׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-56b132e8",
+      "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-vayechi-5672-03-s01-048",
       "seg_index": 1,
       "source_anchor": {
@@ -998,7 +1060,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-03-s01-048",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7281,
+          "composite_score": 0.7276,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1021,7 +1083,16 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.6.3",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "chain_children": [
+        {
+          "citation_id": "cit-vc-vayechi-5672-03-s01-01",
+          "sefaria_ref": "I Chronicles 6:23",
+          "display_he": "דברי הימים א ו׳:כ״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-vayechi-5672-03-s01-049",
@@ -1101,7 +1172,7 @@
         "audit_id": "aud-cit-vayechi-5672-03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5508,
+          "composite_score": 0.55,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1212,7 +1283,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-03-s03-050",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7109,
+          "composite_score": 0.7068,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1269,7 +1340,7 @@
         "audit_id": "aud-cit-mem-vayechi-5672-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

@@ -979,7 +979,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9541,
+          "composite_score": 0.9544,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1059,7 +1059,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1147,7 +1147,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9269,
+          "composite_score": 0.9266,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1174,6 +1174,57 @@
           100
         ]
       ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-vc-vaeschanan-5670-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 184,
+        "char_end": 225,
+        "exact_text": "נוראות בצדק תעננו אלקי ישענו מבטח כל קצוי"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ס״ה:ו׳",
+      "sefaria_ref": "Psalms 65:6",
+      "canonical_excerpt_he": "נ֤וֹרָא֨וֹת ׀ בְּצֶ֣דֶק תַּ֭עֲנֵנוּ אֱלֹהֵ֣י יִשְׁעֵ֑נוּ מִבְטָ֥ח כׇּל־קַצְוֵי־אֶ֝֗רֶץ וְיָ֣ם רְחֹקִֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vaeschanan-5670-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_65.6",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_65.6",
       "apparatus_tier": "remez"
     },
     {
@@ -1205,7 +1256,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6534,
+          "composite_score": 0.6496,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1264,7 +1315,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9327,
+          "composite_score": 0.9323,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1344,7 +1395,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8674,
+          "composite_score": 0.8658,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1415,7 +1466,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8222,
+          "composite_score": 0.82,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1486,7 +1537,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.71,
+          "composite_score": 0.7057,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1544,7 +1595,7 @@
         "audit_id": "aud-cit-iv-vaeschanan-5670-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.769,
+          "composite_score": 0.7655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1624,7 +1675,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1762,7 +1813,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7762,
+          "composite_score": 0.7741,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1821,7 +1872,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7476,
+          "composite_score": 0.7486,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

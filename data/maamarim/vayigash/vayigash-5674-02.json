@@ -546,7 +546,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7431,
+          "composite_score": 0.7432,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -615,7 +615,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -678,7 +678,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.796,
+          "composite_score": 0.7933,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -710,6 +710,65 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayigash-5674-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 243,
+        "char_end": 259,
+        "exact_text": "תבואתה לראש יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ל״ג:ט״ז",
+      "sefaria_ref": "Deuteronomy 33:16",
+      "canonical_excerpt_he": "וּמִמֶּ֗גֶד אֶ֚רֶץ וּמְלֹאָ֔הּ וּרְצ֥וֹן שֹׁכְנִ֖י סְנֶ֑ה תָּב֙וֹאתָה֙ לְרֹ֣אשׁ יוֹסֵ֔ף וּלְקׇדְקֹ֖ד נְזִ֥יר אֶחָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayigash-5674-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.16",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.16",
+      "quote_spans": [
+        [
+          58,
+          87
+        ]
+      ],
+      "angle_id": "ang-7c4a1121",
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-vayigash-5674-02-s01-420",
       "seg_index": 1,
       "source_anchor": {
@@ -737,7 +796,7 @@
         "audit_id": "aud-cit-cue-vayigash-5674-02-s01-420",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5673,
+          "composite_score": 0.562,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -792,7 +851,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -862,7 +921,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1019,7 +1078,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1078,7 +1137,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1158,7 +1217,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9334,
+          "composite_score": 0.933,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1215,7 +1274,7 @@
         "audit_id": "aud-cit-vayigash-5674-02-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {

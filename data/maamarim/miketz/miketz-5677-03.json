@@ -342,12 +342,12 @@
             "checksum_3cons": "פתי"
           },
           "role_marginals": {
-            "opening": 0.0805,
-            "kushya": 0.7103,
-            "mashal": 0.0407,
-            "yesod": 0.0784,
-            "tirutz": 0.0731,
-            "avodah": 0.0169
+            "opening": 0.1318,
+            "kushya": 0.6707,
+            "mashal": 0.0384,
+            "yesod": 0.0741,
+            "tirutz": 0.0691,
+            "avodah": 0.016
           }
         },
         {
@@ -373,12 +373,12 @@
             "checksum_3cons": "דהנ"
           },
           "role_marginals": {
-            "opening": 0.0033,
-            "kushya": 0.2801,
-            "mashal": 0.1163,
-            "yesod": 0.4472,
-            "tirutz": 0.1381,
-            "avodah": 0.0149
+            "opening": 0.0036,
+            "kushya": 0.2971,
+            "mashal": 0.1146,
+            "yesod": 0.4384,
+            "tirutz": 0.1319,
+            "avodah": 0.0144
           },
           "resolves_step_id": "p1-m1"
         },
@@ -406,11 +406,11 @@
           },
           "role_marginals": {
             "opening": 0.001,
-            "kushya": 0.0254,
-            "mashal": 0.0527,
-            "yesod": 0.3124,
-            "tirutz": 0.5956,
-            "avodah": 0.0127
+            "kushya": 0.0256,
+            "mashal": 0.0532,
+            "yesod": 0.3159,
+            "tirutz": 0.5918,
+            "avodah": 0.0124
           },
           "resolves_step_id": "p1-m1"
         },
@@ -440,9 +440,9 @@
             "opening": 0.0005,
             "kushya": 0.0166,
             "mashal": 0.0295,
-            "yesod": 0.192,
-            "tirutz": 0.7354,
-            "avodah": 0.0259
+            "yesod": 0.1921,
+            "tirutz": 0.7355,
+            "avodah": 0.0258
           },
           "resolves_step_id": "p1-m1"
         },
@@ -472,7 +472,7 @@
             "opening": 0.0019,
             "kushya": 0.018,
             "mashal": 0.0146,
-            "yesod": 0.0406,
+            "yesod": 0.0405,
             "tirutz": 0.6891,
             "avodah": 0.2359
           },
@@ -511,7 +511,7 @@
         "audit_id": "aud-cit-miketz-5677-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7242,
+          "composite_score": 0.7244,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -536,6 +536,65 @@
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
       "angle_id": "ang-ff913088",
       "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-miketz-5677-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 141,
+        "char_end": 155,
+        "exact_text": "להעלות נר תמיד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא כ״ד:ב׳",
+      "sefaria_ref": "Leviticus 24:2",
+      "canonical_excerpt_he": "צַ֞ו אֶת־בְּנֵ֣י יִשְׂרָאֵ֗ל וְיִקְח֨וּ אֵלֶ֜יךָ שֶׁ֣מֶן זַ֥יִת זָ֛ךְ כָּתִ֖ית לַמָּא֑וֹר לְהַעֲלֹ֥ת נֵ֖ר תָּמִֽיד׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-miketz-5677-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Leviticus_24.2",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_24.2",
+      "quote_spans": [
+        [
+          90,
+          114
+        ]
+      ],
+      "angle_id": "ang-96ed1d23",
+      "angle_label_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר",
       "apparatus_tier": "makor"
     },
     {
@@ -567,7 +626,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-03-s01-191",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6924,
+          "composite_score": 0.6876,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
@@ -624,7 +683,7 @@
         "audit_id": "aud-cit-miketz-5677-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -685,7 +744,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-03-s01-193",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7869,
+          "composite_score": 0.7842,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -800,7 +859,7 @@
         "audit_id": "aud-cit-mem-miketz-5677-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -909,7 +968,7 @@
         "audit_id": "aud-cit-cue-miketz-5677-03-s01-196",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.735,
+          "composite_score": 0.7347,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -964,7 +1023,7 @@
         "audit_id": "aud-cit-allusion-a9f251c5",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7963,
+          "composite_score": 0.7941,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
@@ -1022,7 +1081,7 @@
         "audit_id": "aud-cit-miketz-5677-03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8281,
+          "composite_score": 0.8262,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {

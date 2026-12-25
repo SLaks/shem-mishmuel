@@ -31506,6 +31506,116 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-vc-vayeshev-5678-01-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vayeshev-5678-01-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:6",
+        "candidate_sefaria_ref": "Song of Songs 2:10",
+        "input_payload_sha256": "649f37a38e9fb19045efe5dbd5d3ef6ee7167895dbeb8903bdf3020d71c105cc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vayeshev-5678-01-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vayeshev-5678-01-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:9",
+        "candidate_sefaria_ref": "Song of Songs 2:10",
+        "input_payload_sha256": "abf312ce8a42ba53003bcc73cfd140eb037fbf84efa9c74802483af511be7716"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vayeshev-5678-02-s05-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vayeshev-5678-02-s05-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:20-24:5",
+        "candidate_sefaria_ref": "Genesis 2:3",
+        "input_payload_sha256": "2ffd6394156e9d99371a8b228d8ccae240a4b5927fb3e7611d2328bf550a8493"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vayeshev-5678-03-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vayeshev-5678-03-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:25-27:3",
+        "candidate_sefaria_ref": "Deuteronomy 29:17",
+        "input_payload_sha256": "395a148d00121b023e48208f627d9fcc3ce1c62e133048903966c836899c1f32"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vayeshev-5679-07-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vayeshev-5679-07-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:23-24:2",
+        "candidate_sefaria_ref": "Genesis 40:14",
+        "input_payload_sha256": "674a93b77d5a0f868655ab57eef7482c26d40cc0ba0c04897cf5da2976248940"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-par-vayeshev-5671-01-01",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-vayeshev-5671-01-01",

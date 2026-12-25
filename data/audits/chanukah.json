@@ -37919,6 +37919,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-qc-chanukah-5677-02-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-qc-chanukah-5677-02-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 36:2",
+        "candidate_sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7",
+        "input_payload_sha256": "d9f71d9ffb599cd8717cd9f43cbe7a0d9aff1abfb446456f6da2e2d0516c29cf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vag-chanukah-5671-01-04-001",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5671-01-04-001",
@@ -38500,6 +38522,28 @@
         "notes": "בפרי צדיק מובאת במפורש ההקבלה שטבת הוא בחינת עין ימין, אולם היא מופיעה בחיבור מקביל מאוחר יותר ולא בספרי המקובלים הקדומים, ובמסגרת שונה ללא אזכור חודש שבט כעין שמאל, מידת טובת עין או הרמז מספר יצירה על הרוגז."
       },
       "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vc-chanukah-5679-01-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-chanukah-5679-01-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 48:4",
+        "candidate_sefaria_ref": "Song of Songs 5:1",
+        "input_payload_sha256": "d4623141cd2ff7d20e00b0fb4390630a28d7d21dd5cc431f628ca9dd68b05577"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-par-chanukah-5671-01-01",

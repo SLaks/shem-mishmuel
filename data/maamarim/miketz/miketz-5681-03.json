@@ -258,7 +258,7 @@
         "audit_id": "aud-cit-miketz-5681-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8316,
+          "composite_score": 0.8293,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -285,7 +285,16 @@
           274
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-vc-miketz-5681-03-s01-01",
+          "sefaria_ref": "Genesis 42:9",
+          "display_he": "בראשית מ״ב:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5681-03-s01-01",
@@ -315,7 +324,7 @@
         "audit_id": "aud-cit-mem-miketz-5681-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -347,6 +356,83 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-miketz-5681-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 222,
+        "char_end": 256,
+        "exact_text": "ויזכור יוסף את החלומות אשר חלם להם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ב:ט׳",
+      "sefaria_ref": "Genesis 42:9",
+      "canonical_excerpt_he": "וַיִּזְכֹּ֣ר יוֹסֵ֔ף אֵ֚ת הַחֲלֹמ֔וֹת אֲשֶׁ֥ר חָלַ֖ם לָהֶ֑ם וַיֹּ֤אמֶר אֲלֵהֶם֙ מְרַגְּלִ֣ים אַתֶּ֔ם לִרְא֛וֹת אֶת־עֶרְוַ֥ת הָאָ֖רֶץ בָּאתֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-miketz-5681-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7897,
+          "weakest_dimension": "chain_coherence",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 0.55,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MULTI_PARENT_NO_CONTAINMENT"
+          ],
+          "recommended_action": "repair_chain_links"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Genesis_42.9",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_42.9",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5681-03-03",
+          "sefaria_ref": "Ramban on Genesis 42:9:1",
+          "display_he": "רמב\"ן על בראשית מ״ב:ט׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-cue-miketz-5681-03-s01-290",
+          "sefaria_ref": "Rashi on Genesis 42:9:1",
+          "display_he": "רש\"י על בראשית מ״ב:ט׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          59
+        ]
+      ],
+      "angle_id": "ang-0e399d6c",
+      "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-miketz-5681-03-s01-290",
       "seg_index": 1,
       "source_anchor": {
@@ -375,7 +461,7 @@
         "audit_id": "aud-cit-cue-miketz-5681-03-s01-290",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6657,
+          "composite_score": 0.6631,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -400,7 +486,16 @@
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_42.9.1",
       "angle_id": "ang-e61a4910",
       "angle_label_he": "טעם הבאת בנימין קודם בוא יעקב לשם התבטלות והתאחדות השבטים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-vc-miketz-5681-03-s01-01",
+          "sefaria_ref": "Genesis 42:9",
+          "display_he": "בראשית מ״ב:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5681-03-s01-291",
@@ -481,7 +576,7 @@
         "audit_id": "aud-cit-miketz-5681-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8213,
+          "composite_score": 0.8188,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -541,7 +636,7 @@
         "audit_id": "aud-cit-miketz-5681-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7687,
+          "composite_score": 0.7657,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {

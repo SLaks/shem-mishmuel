@@ -461,6 +461,131 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayechi-5672-04-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 73,
+        "exact_text": "אקרא לאלקים עליון לאל גומר עלי, אקרא לאלקים עליון בר\"ה לאל שגמר עלי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "תהלים נ״ז:ג׳",
+      "sefaria_ref": "Psalms 57:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_57.3",
+      "canonical_excerpt_he": "אֶ֭קְרָא לֵאלֹהִ֣ים עֶלְי֑וֹן לָ֝אֵ֗ל גֹּמֵ֥ר עָלָֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayechi-5672-04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.853,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7437,
+            "relevance": 0.9404,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_url": "https://www.sefaria.org/Psalms_57.3",
+      "angle_id": "ang-8a10dcff",
+      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5672-04-s01-051",
+          "sefaria_ref": "Bereshit Rabbah 98:1-2",
+          "display_he": "בראשית רבה צ״ח:א׳–ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5672-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 216,
+        "char_end": 224,
+        "exact_text": "כל משפטו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי ט״ז:ל״ג",
+      "sefaria_ref": "Proverbs 16:33",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_16.33",
+      "canonical_excerpt_he": "בַּ֭חֵיק יוּטַ֣ל אֶת־הַגּוֹרָ֑ל וּ֝מֵיְהֹוָ֗ה כׇּל־מִשְׁפָּטֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5672-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5672-04-s01-051",
+          "sefaria_ref": "Bereshit Rabbah 98:1-2",
+          "display_he": "בראשית רבה צ״ח:א׳–ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "remez",
+      "angle_id": "ang-bd072700",
+      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים"
+    },
+    {
       "citation_id": "cit-cue-vayechi-5672-04-s01-051",
       "seg_index": 1,
       "source_anchor": {
@@ -488,7 +613,7 @@
         "audit_id": "aud-cit-cue-vayechi-5672-04-s01-051",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9504,
+          "composite_score": 0.9506,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -572,131 +697,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5672-04-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 73,
-        "exact_text": "אקרא לאלקים עליון לאל גומר עלי, אקרא לאלקים עליון בר\"ה לאל שגמר עלי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "תהלים נ״ז:ג׳",
-      "sefaria_ref": "Psalms 57:3",
-      "sefaria_url": "https://www.sefaria.org/Psalms_57.3",
-      "canonical_excerpt_he": "אֶ֭קְרָא לֵאלֹהִ֣ים עֶלְי֑וֹן לָ֝אֵ֗ל גֹּמֵ֥ר עָלָֽי׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5672-04-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8539,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7437,
-            "relevance": 0.9404,
-            "topic_alignment": 0.9125,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "source_url": "https://www.sefaria.org/Psalms_57.3",
-      "angle_id": "ang-8a10dcff",
-      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5672-04-s01-051",
-          "sefaria_ref": "Bereshit Rabbah 98:1-2",
-          "display_he": "בראשית רבה צ״ח:א׳–ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayechi-5672-04-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 216,
-        "char_end": 224,
-        "exact_text": "כל משפטו"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "משלי ט״ז:ל״ג",
-      "sefaria_ref": "Proverbs 16:33",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_16.33",
-      "canonical_excerpt_he": "בַּ֭חֵיק יוּטַ֣ל אֶת־הַגּוֹרָ֑ל וּ֝מֵיְהֹוָ֗ה כׇּל־מִשְׁפָּטֽוֹ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayechi-5672-04-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5672-04-s01-051",
-          "sefaria_ref": "Bereshit Rabbah 98:1-2",
-          "display_he": "בראשית רבה צ״ח:א׳–ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-bd072700",
-      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים"
-    },
-    {
       "citation_id": "cit-vayechi-5672-04-08",
       "seg_index": 1,
       "source_anchor": {
@@ -744,6 +744,116 @@
         }
       },
       "unresolved_source_id": "unres-cit-vayechi-5672-04-08",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-vayechi-5672-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 808,
+        "char_end": 821,
+        "exact_text": "לפני ה' תטהרו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא ט״ז:ל׳",
+      "sefaria_ref": "Leviticus 16:30",
+      "canonical_excerpt_he": "כִּֽי־בַיּ֥וֹם הַזֶּ֛ה יְכַפֵּ֥ר עֲלֵיכֶ֖ם לְטַהֵ֣ר אֶתְכֶ֑ם מִכֹּל֙ חַטֹּ֣אתֵיכֶ֔ם לִפְנֵ֥י יְהֹוָ֖ה תִּטְהָֽרוּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5672-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Leviticus_16.30",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_16.30",
+      "quote_spans": [
+        [
+          84,
+          113
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-vayechi-5672-04-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 948,
+        "char_end": 966,
+        "exact_text": "מעין ובור מקוה מים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא י״א:ל״ו",
+      "sefaria_ref": "Leviticus 11:36",
+      "canonical_excerpt_he": "אַ֣ךְ מַעְיָ֥ן וּב֛וֹר מִקְוֵה־מַ֖יִם יִהְיֶ֣ה טָה֑וֹר וְנֹגֵ֥עַ בְּנִבְלָתָ֖ם יִטְמָֽא׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5672-04-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Leviticus_11.36",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_11.36",
+      "angle_id": "ang-fbb08110",
+      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
       "apparatus_tier": "makor"
     },
     {
@@ -824,7 +934,7 @@
         "audit_id": "aud-cit-vayechi-5672-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7331,
+          "composite_score": 0.7328,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {

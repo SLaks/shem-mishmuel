@@ -955,7 +955,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9263,
+          "composite_score": 0.9255,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1038,7 +1038,7 @@
         "audit_id": "aud-cit-cue-vayigash-5681-02-s01-552",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8874,
+          "composite_score": 0.8868,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1117,7 +1117,7 @@
         "audit_id": "aud-cit-iv-vayigash-5681-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1187,7 +1187,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1247,7 +1247,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.831,
+          "composite_score": 0.8285,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1290,6 +1290,65 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayigash-5681-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 281,
+        "char_end": 296,
+        "exact_text": "בחבלי אדם אמשכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הושע י״א:ד׳",
+      "sefaria_ref": "Hosea 11:4",
+      "canonical_excerpt_he": "בְּחַבְלֵ֨י אָדָ֤ם אֶמְשְׁכֵם֙ בַּעֲבֹת֣וֹת אַהֲבָ֔ה וָאֶהְיֶ֥ה לָהֶ֛ם כִּמְרִ֥ימֵי עֹ֖ל עַ֣ל לְחֵיהֶ֑ם וְאַ֥ט אֵלָ֖יו אוֹכִֽיל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayigash-5681-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Hosea_11.4",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_11.4",
+      "quote_spans": [
+        [
+          0,
+          30
+        ]
+      ],
+      "angle_id": "ang-167914be",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayigash-5681-02-04",
       "seg_index": 1,
       "source_anchor": {
@@ -1317,7 +1376,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1378,7 +1437,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9043,
+          "composite_score": 0.9034,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1431,7 +1490,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1490,7 +1549,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1543,7 +1602,7 @@
         "audit_id": "aud-cit-cue-vayigash-5681-02-s01-553",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5828,
+          "composite_score": 0.5811,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1619,6 +1678,74 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-iv-vayigash-5681-02-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 37,
+        "char_end": 47,
+        "exact_text": "ומושך הזרע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עמוס ט׳:י״ג",
+      "sefaria_ref": "Amos 9:13",
+      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
+      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5681-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-vayigash-5681-02-s02-01",
+          "sefaria_ref": "Bereshit Rabbah 93:5",
+          "display_he": "בראשית רבה צ״ג:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          91,
+          112
+        ]
+      ],
+      "angle_id": "ang-c5ccf652",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-mem-vayigash-5681-02-s02-01",
       "seg_index": 2,
       "source_anchor": {
@@ -1646,7 +1773,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9043,
+          "composite_score": 0.9034,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1700,74 +1827,6 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-iv-vayigash-5681-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 37,
-        "char_end": 47,
-        "exact_text": "ומושך הזרע"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "עמוס ט׳:י״ג",
-      "sefaria_ref": "Amos 9:13",
-      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
-      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayigash-5681-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8186,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-mem-vayigash-5681-02-s02-01",
-          "sefaria_ref": "Bereshit Rabbah 93:5",
-          "display_he": "בראשית רבה צ״ג:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          91,
-          112
-        ]
-      ],
-      "angle_id": "ang-c5ccf652",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayigash-5681-02-09",
       "seg_index": 2,
       "source_anchor": {
@@ -1795,7 +1854,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8441,
+          "composite_score": 0.8422,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1879,7 +1938,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7443,
+          "composite_score": 0.7403,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1937,7 +1996,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.929,
+          "composite_score": 0.9284,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2007,7 +2066,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2147,7 +2206,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2267,7 +2326,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5305,
+          "composite_score": 0.5232,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2320,7 +2379,7 @@
         "audit_id": "aud-cit-mem-vayigash-5681-02-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7353,
+          "composite_score": 0.7313,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2381,7 +2440,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2452,7 +2511,7 @@
         "audit_id": "aud-cit-vayigash-5681-02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9318,
+          "composite_score": 0.9313,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {

@@ -8471,6 +8471,94 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-vc-vaeschanan-5670-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vaeschanan-5670-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:1-7:2",
+        "candidate_sefaria_ref": "Psalms 65:6",
+        "input_payload_sha256": "c732135af485e8b6eb15cebf131a2e5983471ae898f7525f7662e4b9d62d2007"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vaeschanan-5670-03-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vaeschanan-5670-03-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:13-15:2",
+        "candidate_sefaria_ref": "Song of Songs 5:6",
+        "input_payload_sha256": "cd58f471c34fef0e3d614e2a7f06b766f987261faaa4147376ca79c98a696279"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vaeschanan-5675-02-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vaeschanan-5675-02-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:12-14:2",
+        "candidate_sefaria_ref": "Deuteronomy 6:6",
+        "input_payload_sha256": "a334872841ad44576d3878fe069016f244e6331946e07db259f62c6fbb5d220e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vaeschanan-5675-03-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vaeschanan-5675-03-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:1",
+        "candidate_sefaria_ref": "Deuteronomy 3:26",
+        "input_payload_sha256": "8e193b0d5e1354f5e579a55fe02e7e425996847724791f4b32d16ed361759624"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vc-vaeschanan-5675-05-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-vc-vaeschanan-5675-05-s01-01",
@@ -8484,6 +8572,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:31-34:1",
         "candidate_sefaria_ref": "Psalms 51:10",
         "input_payload_sha256": "91cb4a37aa4bda8b1000ac7d2f921e4085856d2bbab926909467d3d294d0e176"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-vaeschanan-5678-02-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-vaeschanan-5678-02-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 6:10-19:4",
+        "candidate_sefaria_ref": "Leviticus 16:16",
+        "input_payload_sha256": "a59764181982e9e40632f35547aacea67fcf91571512ce3692ab71d27b677d3d"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

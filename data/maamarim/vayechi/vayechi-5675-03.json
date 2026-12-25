@@ -1039,82 +1039,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-cue-vayechi-5675-03-s01-169",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 264,
-        "exact_text": "המלאך הגואל אותי מכל רע וגו' א\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה בלידה כתיב בעצב תלדי בנים בפרנסה כתיב בעצבון תאכלנה כל ימי חייך, ר' אלעזר אומר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום אף גאולה בכל יום ור' שמואל"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה צ״ז:ג׳",
-      "sefaria_ref": "Bereshit Rabbah 97:3",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "canonical_excerpt_he": "הַמַּלְאָךְ הַגֹּאֵל אֹתִי מִכָּל רָע וגו' (בראשית מח, טז), אָמַר רַבִּי יוֹסֵי בַּר חֲלַפְתָּא, קָשָׁה הִיא הַפַּרְנָסָה כִּפְלַיִם כַּלֵּדָה, בַּלֵּדָה כְּתִיב (בראשית ג, טז): בְּעֶצֶב תֵּלְדִי בָנִים. בַּפַּרְנָסָה כְּתִיב (בראשית ג, יז): בְּעִצָּבוֹן תֹּאכֲלֶנָּה כֹּל יְמֵי חַיֶּיךָ. רַבִּי אֶלְעָזָר וְרַבִּי שְׁמוּאֵל בַּר נַחְמָן, רַבִּי אֶלְעָזָר אָמַר הִקִּישׁ גְּאֻלָּה לְפַרְנָסָה, וּפַרְנָסָה לִגְאֻלָּה, מַה גְּאֻלָּה כִּפְלַיִם אַף פַּרְנָסָה כִּפְלַיִם. מַה פַּרְנָסָה בְּכָל יוֹם, אַף גְּאֻלָּה בְּכָל יוֹם....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5675-03-s01-169",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.952,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.9808,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayechi-5675-03-s01-01",
-          "sefaria_ref": "Genesis 48:16",
-          "display_he": "בראשית מ״ח:ט״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vayechi-5675-03-s01-02",
-          "sefaria_ref": "Genesis 3:16",
-          "display_he": "בראשית ג׳:ט״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vayechi-5675-03-07",
-          "sefaria_ref": "Genesis 3:17",
-          "display_he": "בראשית ג׳:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-342a173c",
-      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
-    },
-    {
       "citation_id": "cit-iv-vayechi-5675-03-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -1142,7 +1066,7 @@
         "audit_id": "aud-cit-iv-vayechi-5675-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1223,7 +1147,7 @@
         "audit_id": "aud-cit-iv-vayechi-5675-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1291,7 +1215,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1332,6 +1256,82 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-vayechi-5675-03-s01-169",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 264,
+        "exact_text": "המלאך הגואל אותי מכל רע וגו' א\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה בלידה כתיב בעצב תלדי בנים בפרנסה כתיב בעצבון תאכלנה כל ימי חייך, ר' אלעזר אומר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום אף גאולה בכל יום ור' שמואל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה צ״ז:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 97:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "canonical_excerpt_he": "הַמַּלְאָךְ הַגֹּאֵל אֹתִי מִכָּל רָע וגו' (בראשית מח, טז), אָמַר רַבִּי יוֹסֵי בַּר חֲלַפְתָּא, קָשָׁה הִיא הַפַּרְנָסָה כִּפְלַיִם כַּלֵּדָה, בַּלֵּדָה כְּתִיב (בראשית ג, טז): בְּעֶצֶב תֵּלְדִי בָנִים. בַּפַּרְנָסָה כְּתִיב (בראשית ג, יז): בְּעִצָּבוֹן תֹּאכֲלֶנָּה כֹּל יְמֵי חַיֶּיךָ. רַבִּי אֶלְעָזָר וְרַבִּי שְׁמוּאֵל בַּר נַחְמָן, רַבִּי אֶלְעָזָר אָמַר הִקִּישׁ גְּאֻלָּה לְפַרְנָסָה, וּפַרְנָסָה לִגְאֻלָּה, מַה גְּאֻלָּה כִּפְלַיִם אַף פַּרְנָסָה כִּפְלַיִם. מַה פַּרְנָסָה בְּכָל יוֹם, אַף גְּאֻלָּה בְּכָל יוֹם....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayechi-5675-03-s01-169",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9522,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.9808,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayechi-5675-03-s01-01",
+          "sefaria_ref": "Genesis 48:16",
+          "display_he": "בראשית מ״ח:ט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayechi-5675-03-s01-02",
+          "sefaria_ref": "Genesis 3:16",
+          "display_he": "בראשית ג׳:ט״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayechi-5675-03-07",
+          "sefaria_ref": "Genesis 3:17",
+          "display_he": "בראשית ג׳:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-342a173c",
+      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
+    },
+    {
       "citation_id": "cit-mem-vayechi-5675-03-s01-02",
       "seg_index": 1,
       "source_anchor": {
@@ -1359,7 +1359,7 @@
         "audit_id": "aud-cit-mem-vayechi-5675-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
+          "composite_score": 0.9305,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1412,7 +1412,7 @@
         "audit_id": "aud-cit-mem-vayechi-5675-03-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1472,7 +1472,7 @@
         "audit_id": "aud-cit-vag-vayechi-5675-03-02-037-w1",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6141,
+          "composite_score": 0.6116,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1546,7 +1546,7 @@
         "audit_id": "aud-cit-cue-vayechi-5675-03-s02-170",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7691,
+          "composite_score": 0.7658,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1603,7 +1603,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1734,7 +1734,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1761,8 +1761,8 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ab5a3313",
-      "angle_label_he": "ביאור מקור קושי הלידה והפרנסה מהתגשמות הגוף והמזון אחר",
+      "angle_id": "ang-d706fa28",
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5675-03-s02-171",
@@ -1871,7 +1871,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1940,7 +1940,7 @@
         "audit_id": "aud-cit-cue-vayechi-5675-03-s02-173",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6141,
+          "composite_score": 0.6079,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1995,7 +1995,7 @@
         "audit_id": "aud-cit-mem-vayechi-5675-03-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.929,
+          "composite_score": 0.9284,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2052,7 +2052,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7579,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2111,7 +2111,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2219,7 +2219,7 @@
         "audit_id": "aud-cit-vag-vayechi-5675-03-05-039",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5266,
+          "composite_score": 0.5199,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2272,7 +2272,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2338,7 +2338,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2400,7 +2400,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9359,
+          "composite_score": 0.9356,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2466,7 +2466,7 @@
         "audit_id": "aud-cit-vayechi-5675-03-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2505,6 +2505,119 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayechi-5675-03-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 367,
+        "char_end": 380,
+        "exact_text": "עולם חסד יבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״ט:ג׳",
+      "sefaria_ref": "Psalms 89:3",
+      "canonical_excerpt_he": "כִּֽי־אָמַ֗רְתִּי ע֭וֹלָם חֶ֣סֶד יִבָּנֶ֑ה שָׁמַ֓יִם ׀ תָּכִ֖ן אֱמוּנָתְךָ֣ בָהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayechi-5675-03-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_89.3",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_89.3",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5675-03-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 843,
+        "char_end": 856,
+        "exact_text": "כי לעולם חסדו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים קל״ו:כ״ד",
+      "sefaria_ref": "Psalms 136:24",
+      "sefaria_url": "https://www.sefaria.org/Psalms_136.24",
+      "canonical_excerpt_he": "וַיִּפְרְקֵ֥נוּ מִצָּרֵ֑ינוּ כִּ֖י לְעוֹלָ֣ם חַסְדּֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5675-03-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5675-03-s06-174",
+          "sefaria_ref": "Bereshit Rabbah 20:9",
+          "display_he": "בראשית רבה כ׳:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-395c98e1",
+      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא"
+    },
+    {
       "citation_id": "cit-cue-vayechi-5675-03-s06-174",
       "seg_index": 6,
       "source_anchor": {
@@ -2532,7 +2645,7 @@
         "audit_id": "aud-cit-cue-vayechi-5675-03-s06-174",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8226,
+          "composite_score": 0.8204,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2571,68 +2684,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayechi-5675-03-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 843,
-        "char_end": 856,
-        "exact_text": "כי לעולם חסדו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים קל״ו:כ״ד",
-      "sefaria_ref": "Psalms 136:24",
-      "sefaria_url": "https://www.sefaria.org/Psalms_136.24",
-      "canonical_excerpt_he": "וַיִּפְרְקֵ֥נוּ מִצָּרֵ֑ינוּ כִּ֖י לְעוֹלָ֣ם חַסְדּֽוֹ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayechi-5675-03-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5675-03-s06-174",
-          "sefaria_ref": "Bereshit Rabbah 20:9",
-          "display_he": "בראשית רבה כ׳:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-395c98e1",
-      "angle_label_he": "יישוב משפט הבוקר והסבר היות הפרנסה בידי השם ובמדרגת עתיקא"
-    },
-    {
       "citation_id": "cit-cue-vayechi-5675-03-s06-175",
       "seg_index": 6,
       "source_anchor": {
@@ -2660,7 +2711,7 @@
         "audit_id": "aud-cit-cue-vayechi-5675-03-s06-175",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4957,
+          "composite_score": 0.4875,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2715,7 +2766,7 @@
         "audit_id": "aud-cit-mem-vayechi-5675-03-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9401,
+          "composite_score": 0.9399,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2772,7 +2823,7 @@
         "audit_id": "aud-cit-cue-vayechi-5675-03-s06-176",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8459,
+          "composite_score": 0.844,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
