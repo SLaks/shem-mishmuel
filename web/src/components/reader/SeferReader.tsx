@@ -683,12 +683,143 @@ const HearotSection = memo(function HearotSection({
   );
 });
 
-interface IyunimSectionProps {
+interface SugyaDossiersAndBlueprintSectionProps {
   readonly maamar: Maamar;
-  readonly tier1Pars: readonly Parallel[];
   readonly compositeThreads: readonly CompositeSugyaThread[];
   readonly dossiersById: Readonly<Record<string, SugyaDossierEntry>>;
   readonly blueprintMatches: readonly BlueprintMatchPair[];
+  readonly uiLang: UiLang;
+  readonly actions: Partial<AppBridgeActions>;
+}
+
+const SugyaDossiersAndBlueprintSection = memo(function SugyaDossiersAndBlueprintSection({
+  maamar,
+  compositeThreads,
+  dossiersById,
+  blueprintMatches,
+  uiLang,
+  actions,
+}: SugyaDossiersAndBlueprintSectionProps): ReactNode {
+  if (compositeThreads.length === 0 && blueprintMatches.length === 0) {
+    return null;
+  }
+  const dir = getUiDir(uiLang);
+  const regionLabel =
+    uiLang === "en"
+      ? "Multi-Stratum Sugya Essays & Discourse Counterparts"
+      : "עיונים משולבים בסוגיא ומקבילות מבניות";
+
+  return (
+    <section className="sugya-dossiers-box" aria-label={regionLabel}>
+      {compositeThreads.length > 0 && (
+        <div className="composite-threads-grid" data-composite-threads="1" dir="rtl">
+          <div className="composite-threads-heading" dir={dir}>
+            {uiLang === "en"
+              ? "Multi-Stratum Sugya Essays (Chazal → Rishonim → Beit Midrash)"
+              : "עיונים משולבים בסוגיא (מן המקור בחז״ל והמפרשים עד בית המדרש החסידי)"}
+          </div>
+          {compositeThreads.map((thr) => {
+            const linkedDossier =
+              thr.sugya_dossier_id !== undefined
+                ? dossiersById[thr.sugya_dossier_id]
+                : undefined;
+            const primaryMid = linkedDossier?.primary_maamar_id;
+            const primaryHref =
+              primaryMid !== undefined && primaryMid !== maamar.maamar_id
+                ? actions.buildMaamarUrl?.(primaryMid, {
+                    seg: linkedDossier?.primary_seg_index ?? 1,
+                  }) ?? `/maamar/${primaryMid}`
+                : "";
+            return (
+              <div key={thr.thread_id} className="composite-thread-card" dir="rtl">
+                <div className="composite-thread-head">
+                  <strong>
+                    אות {intToGematria(thr.seg_index)} · ד״ה {thr.dibur_hamatchil_he}
+                  </strong>
+                  <span className="composite-thread-sub">{thr.title_he}</span>
+                </div>
+                {thr.see_dossier_ref_he !== undefined && thr.see_dossier_ref_he !== "" && (
+                  <div className="dossier-crossref-banner" data-dossier-pointer="1">
+                    {primaryHref !== "" ? (
+                      <a href={primaryHref} className="dossier-pointer-link" dir="rtl">
+                        {thr.see_dossier_ref_he} ←
+                      </a>
+                    ) : (
+                      <span dir="rtl">{thr.see_dossier_ref_he}</span>
+                    )}
+                  </div>
+                )}
+                <ol className="composite-thread-steps">
+                  {thr.steps.map((step, sIdx) => (
+                    <li
+                      key={`${thr.thread_id}-${String(sIdx)}`}
+                      className={
+                        step.is_biographical_bracket === true
+                          ? "composite-step is-biographical"
+                          : "composite-step"
+                      }
+                    >
+                      <span className="composite-step-stratum">
+                        {stratumLabelUi(uiLang, step.stratum)}
+                      </span>
+                      {" · "}
+                      <strong>{step.display_ref_he}:</strong>{" "}
+                      <span>
+                        {formatBiographicalBracket(
+                          step.note_he,
+                          step.is_biographical_bracket === true,
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {blueprintMatches.length > 0 && (
+        <div className="blueprint-matches-strip no-print" data-blueprint-matches="1" dir={dir}>
+          <div className="composite-threads-heading" dir={dir}>
+            {uiLang === "en"
+              ? "Whole-Discourse Structural Counterparts"
+              : "מקבילות מבניות לכלל מהלך המאמר"}
+          </div>
+          <div className="blueprint-matches-cards">
+            {blueprintMatches.slice(0, 3).map((bm) => {
+              const targetHref =
+                bm.target_maamar_id !== undefined && bm.target_maamar_id !== ""
+                  ? actions.buildMaamarUrl?.(bm.target_maamar_id) ??
+                    `/maamar/${bm.target_maamar_id}`
+                  : "";
+              return (
+                <div key={bm.match_id} className="blueprint-match-card" dir="rtl">
+                  <div className="blueprint-match-top">
+                    <strong dir="rtl">{bm.target_display_he}</strong>
+                    <span className="blueprint-arc-badge" dir={dir}>
+                      {formatArcSignatureUi(bm.arc_signature, uiLang)}
+                    </span>
+                  </div>
+                  <div className="blueprint-match-summary" dir="rtl">{bm.summary_he}</div>
+                  {targetHref !== "" && (
+                    <a href={targetHref} className="dossier-pointer-link" dir={dir}>
+                      {uiLang === "en" ? "Open Counterpart Discourse →" : "פתח מאמר מקביל ←"}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+});
+
+interface IyunimSectionProps {
+  readonly maamar: Maamar;
+  readonly tier1Pars: readonly Parallel[];
   readonly triad: LineageTriadItem | undefined;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
@@ -698,9 +829,6 @@ interface IyunimSectionProps {
 const IyunimSection = memo(function IyunimSection({
   maamar,
   tier1Pars,
-  compositeThreads,
-  dossiersById,
-  blueprintMatches,
   triad,
   tocById,
   uiLang,
@@ -713,11 +841,7 @@ const IyunimSection = memo(function IyunimSection({
     () => new Set(),
   );
 
-  if (
-    tier1Pars.length === 0 &&
-    compositeThreads.length === 0 &&
-    blueprintMatches.length === 0
-  ) {
+  if (tier1Pars.length === 0) {
     return null;
   }
 
@@ -849,109 +973,6 @@ const IyunimSection = memo(function IyunimSection({
           </div>
         )}
       </div>
-
-      {compositeThreads.length > 0 && (
-        <div className="composite-threads-grid" data-composite-threads="1" dir="rtl">
-          <div className="composite-threads-heading" dir={dir}>
-            {uiLang === "en"
-              ? "Multi-Stratum Sugya Essays (Chazal → Rishonim → Beit Midrash)"
-              : "עיונים משולבים בסוגיא (מן המקור בחז״ל והמפרשים עד בית המדרש החסידי)"}
-          </div>
-          {compositeThreads.map((thr) => {
-            const linkedDossier =
-              thr.sugya_dossier_id !== undefined
-                ? dossiersById[thr.sugya_dossier_id]
-                : undefined;
-            const primaryMid = linkedDossier?.primary_maamar_id;
-            const primaryHref =
-              primaryMid !== undefined && primaryMid !== maamar.maamar_id
-                ? actions.buildMaamarUrl?.(primaryMid, {
-                    seg: linkedDossier?.primary_seg_index ?? 1,
-                  }) ?? `/maamar/${primaryMid}`
-                : "";
-            return (
-              <div key={thr.thread_id} className="composite-thread-card" dir="rtl">
-                <div className="composite-thread-head">
-                  <strong>
-                    אות {intToGematria(thr.seg_index)} · ד״ה {thr.dibur_hamatchil_he}
-                  </strong>
-                  <span className="composite-thread-sub">{thr.title_he}</span>
-                </div>
-                {thr.see_dossier_ref_he !== undefined && thr.see_dossier_ref_he !== "" && (
-                  <div className="dossier-crossref-banner" data-dossier-pointer="1">
-                    {primaryHref !== "" ? (
-                      <a href={primaryHref} className="dossier-pointer-link" dir="rtl">
-                        {thr.see_dossier_ref_he} ←
-                      </a>
-                    ) : (
-                      <span dir="rtl">{thr.see_dossier_ref_he}</span>
-                    )}
-                  </div>
-                )}
-                <ol className="composite-thread-steps">
-                  {thr.steps.map((step, sIdx) => (
-                    <li
-                      key={`${thr.thread_id}-${String(sIdx)}`}
-                      className={
-                        step.is_biographical_bracket === true
-                          ? "composite-step is-biographical"
-                          : "composite-step"
-                      }
-                    >
-                      <span className="composite-step-stratum">
-                        {stratumLabelUi(uiLang, step.stratum)}
-                      </span>
-                      {" · "}
-                      <strong>{step.display_ref_he}:</strong>{" "}
-                      <span>
-                        {formatBiographicalBracket(
-                          step.note_he,
-                          step.is_biographical_bracket === true,
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {blueprintMatches.length > 0 && (
-        <div className="blueprint-matches-strip no-print" data-blueprint-matches="1" dir={dir}>
-          <div className="composite-threads-heading" dir={dir}>
-            {uiLang === "en"
-              ? "Whole-Discourse Structural Counterparts"
-              : "מקבילות מבניות לכלל מהלך המאמר"}
-          </div>
-          <div className="blueprint-matches-cards">
-            {blueprintMatches.slice(0, 3).map((bm) => {
-              const targetHref =
-                bm.target_maamar_id !== undefined && bm.target_maamar_id !== ""
-                  ? actions.buildMaamarUrl?.(bm.target_maamar_id) ??
-                    `/maamar/${bm.target_maamar_id}`
-                  : "";
-              return (
-                <div key={bm.match_id} className="blueprint-match-card" dir="rtl">
-                  <div className="blueprint-match-top">
-                    <strong dir="rtl">{bm.target_display_he}</strong>
-                    <span className="blueprint-arc-badge" dir={dir}>
-                      {formatArcSignatureUi(bm.arc_signature, uiLang)}
-                    </span>
-                  </div>
-                  <div className="blueprint-match-summary" dir="rtl">{bm.summary_he}</div>
-                  {targetHref !== "" && (
-                    <a href={targetHref} className="dossier-pointer-link" dir={dir}>
-                      {uiLang === "en" ? "Open Counterpart Discourse →" : "פתח מאמר מקביל ←"}
-                    </a>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {triad !== undefined && (
         <div className="triad-diagram" dir={dir}>
@@ -3106,6 +3127,14 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             <IyunimSection
               maamar={m}
               tier1Pars={tier1Pars}
+              triad={triad}
+              tocById={tocById}
+              uiLang={uiLang}
+              actions={actions}
+            />
+
+            <SugyaDossiersAndBlueprintSection
+              maamar={m}
               compositeThreads={m.composite_threads ?? []}
               dossiersById={dossiersById}
               blueprintMatches={(blueprintMatchesQuery.data?.matches ?? []).filter(
@@ -3113,8 +3142,6 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
                   bm.source_maamar_id === m.maamar_id ||
                   bm.target_maamar_id === m.maamar_id,
               )}
-              triad={triad}
-              tocById={tocById}
               uiLang={uiLang}
               actions={actions}
             />
